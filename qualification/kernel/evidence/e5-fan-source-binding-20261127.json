@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "scope": "source-derived stock allocation; no device access",
+  "inputs": {
+    "Image.private.bin": "6ece1e2eecfa407ad3b045cd689b5e3d88bc741861e9085b80fb3743f8610cc8",
+    "stock.dtb.private": "4492bb9bec4e33ba987506020b382fa202478539f3beaa4cbf2d5717733b8118",
+    "fan-init.private": "d4e782210959a40f0b7bb2aeabd4c7304dcb795a2456cad2ba743cb5bc33a035"
+  },
+  "module-inventory-sha256": "a799ad93371743a87018d8d808048b23eeeeee6f8e88fc99064a03b57326edd4",
+  "derivation-tool-sha256": "3cafae365387dccb914aa976250b2ea77cbf41d9e39d8a01d0e3cc0aac6ad031",
+  "elf-import-reader-sha256": "5cbe65aba26280b53b81f9ad9c41a1c2c30ea4ec2eedaca6d53916b9c458774c",
+  "fdt-reader-sha256": "6ea3514e6a92e6a1d0dcf227874504e7e4f7a70a14f4b7339c0b8f3b1504e9dc",
+  "gpio-controller": "/pinctrl@10005000",
+  "stock-controller-lines": 244,
+  "stock-dynamic-base-derived": 268,
+  "stock-global-gpio": 277,
+  "native-controller-line-derived": 9,
+  "active-low": false,
+  "pwm-channel": 3,
+  "pwm-period-ns": 1000000,
+  "derivation": "Exact stock allocator + sole binding controller + complete stock module inventory + stock enable/disable script",
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "limits": [
+    "No stock runtime gpiochip-base capture or fan actuation in this packet",
+    "Physical polarity, cooling, sequencing, reboot and thermal policy still need an authorised trial",
+    "Native global numbering differs; use controller-relative DT descriptors only"
+  ]
+}

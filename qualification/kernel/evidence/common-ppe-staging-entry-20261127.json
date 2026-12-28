@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-27",
+  "work-packets": [
+    "B-PPE-02",
+    "B-PPE-04",
+    "B-PPE-05"
+  ],
+  "scope": "Source-declared placement into ordinary staged FOE buffers, never live table memory",
+  "jobs": [
+    {
+      "job": "e5-250ma-ppe-entry-checks-20261127t225122z-47a3",
+      "source": {
+        "branch": "codex/ppe-resource-drain",
+        "commit": "145c989213a902c92784f9213009278d331d07a6",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "b4cb508f5e04d5a0f2a0fe0b422c104d432f997d"
+      },
+      "recipe-sha256": "b7ada228d5cd8dda211ccef4773fe8abbcdebedf51c3bba8aec9e8fe72cc2031",
+      "inputs": [
+        {
+          "dest": "reference",
+          "id": "mt6990-hnat-reference-source-v1",
+          "sha256": "42bf89f44c195d5b8ef598b75b31c4e5497e924c6f7771bf831f103a877d79f2",
+          "size": 1274496,
+          "unpack": "tar.gz"
+        },
+        {
+          "dest": "recipe",
+          "id": "common-ppe-entry-tools-v2",
+          "sha256": "d4a518fde9bfb76f8083fef51ce7580d09c4b69cfc9c39a313dd433837a9b5b2",
+          "size": 3737600,
+          "unpack": "tar"
+        }
+      ],
+      "worker": "debian-13-openwrt",
+      "archive-manifest-sha256": "ff3eb1146d7e66c84fbd13d8abc655c1a5e897413a9ca7282b7518cc5b0dbab3",
+      "artifact-count": 4,
+      "all-retrieved-artifacts-hash-verified": true,
+      "independent-nas-verification": true,
+      "entry-placement-sanitizers.txt": "PASS: format 1, 133518 source-layout staging cases; 96-byte comparisons, eight alignments, packet/state bounds and unchanged errors; no hardware\nPASS: format 2, 133614 source-layout staging cases; 96-byte comparisons, eight alignments, packet/state bounds and unchanged errors; no hardware\nPASS: wrong placement and packet-type alias regression controls rejected",
+      "destination-source-oracle.txt": "PASS: format 1, 133371 cases; scalar formatter only, no hardware\nPASS: format 2, 133371 cases; scalar formatter only, no hardware\nPASS: receive-marker, extended-port and channel-namespace negative controls rejected"
+    },
+    {
+      "job": "e5-250ma-ppe-entry-compile-20261127t225124z-ddba",
+      "source": {
+        "branch": "codex/ppe-resource-drain",
+        "commit": "145c989213a902c92784f9213009278d331d07a6",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "b4cb508f5e04d5a0f2a0fe0b422c104d432f997d"
+      },
+      "recipe-sha256": "72ec5bfdd81462cfc5aedd08cf0b3798d257b96ce4692c105072521bb9c58ec6",
+      "inputs": [
+        {
+          "dest": "source",
+          "id": "e5-kernel94-inputs",
+          "sha256": "344f0ae78d044307050a6fb4a2964086fbab4670df9f076b35ce447b9d027afb",
+          "size": 331702456,
+          "unpack": "tar.gz"
+        },
+        {
+          "dest": "reference",
+          "id": "mt6990-hnat-reference-source-v1",
+          "sha256": "42bf89f44c195d5b8ef598b75b31c4e5497e924c6f7771bf831f103a877d79f2",
+          "size": 1274496,
+          "unpack": "tar.gz"
+        },
+        {
+          "dest": "recipe",
+          "id": "common-ppe-entry-tools-v2",
+          "sha256": "d4a518fde9bfb76f8083fef51ce7580d09c4b69cfc9c39a313dd433837a9b5b2",
+          "size": 3737600,
+          "unpack": "tar"
+        }
+      ],
+      "worker": "alpine-3.24-gcc15",
+      "archive-manifest-sha256": "62e90bd3d073b2275026ec5440bf68b44856502125e9869572bdc79613b126ac",
+      "artifact-count": 14,
+      "all-retrieved-artifacts-hash-verified": true,
+      "independent-nas-verification": true,
+      "native-proof": {
+        "version": 1,
+        "native-destination-formatter-object": true,
+        "warning-count": 0,
+        "word-structure-bytes": 8,
+        "minfo-offset": 4,
+        "winfo-offset": 6,
+        "contract-version": 1,
+        "source-abi-shape-unchanged": true,
+        "provider-selected": false,
+        "mmio-or-dma-operation": false,
+        "product-cohort-changed": false,
+        "hardware-qualified": false,
+        "native-staging-entry-object": true,
+        "source-entry-bytes": 96,
+        "source-entry-alignment": 4,
+        "source-field-masks-verified": true,
+        "entry-encoder-contract-version": 1,
+        "live-table-or-bind": false
+      },
+      "object": {
+        "sha256": "2d0f3ed045534d24431ae56d670b1435900adae9fc694ff4b9b3bd1c5f002258",
+        "bytes": 1520,
+        "elf": "ELF64 little-endian ARM64 ET_REL"
+      },
+      "native-field-mask-bytes": "0000000e00000030"
+    },
+    {
+      "job": "er701-ppe-entry-compile-20261127t225125z-ac85",
+      "source": {
+        "branch": "codex/ppe-resource-drain",
+        "commit": "145c989213a902c92784f9213009278d331d07a6",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "b4cb508f5e04d5a0f2a0fe0b422c104d432f997d"
+      },
+      "recipe-sha256": "396993c9b0eb0ea6ba731e798370ba73f680494d3a55b4c841bde028a2456768",
+      "inputs": [
+        {
+          "dest": "source",
+          "id": "mt6990-common-source-v1",
+          "sha256": "ffc28b2cd9f95d972f03e48d2143395cde534637fe5b3f7168dce56c13d7b084",
+          "size": 191288970,
+          "unpack": "tar.zst"
+        },
+        {
+          "dest": "config",
+          "id": "er701-kernel3-original-config-v1",
+          "name": "kernel.config",
+          "sha256": "7dc203381674814c246f3775e03b897b40cea094865df28b9e901ec12ed2aff5",
+          "size": 165351,
+          "unpack": "none"
+        },
+        {
+          "dest": "reference",
+          "id": "mt6990-hnat-reference-source-v1",
+          "sha256": "42bf89f44c195d5b8ef598b75b31c4e5497e924c6f7771bf831f103a877d79f2",
+          "size": 1274496,
+          "unpack": "tar.gz"
+        },
+        {
+          "dest": "recipe",
+          "id": "common-ppe-entry-tools-v2",
+          "sha256": "d4a518fde9bfb76f8083fef51ce7580d09c4b69cfc9c39a313dd433837a9b5b2",
+          "size": 3737600,
+          "unpack": "tar"
+        }
+      ],
+      "worker": "alpine-3.24-gcc15",
+      "archive-manifest-sha256": "c52384a09504d549d7cc35d5d0ca9fec450838f10c45aca7d5806929ae507aa1",
+      "artifact-count": 14,
+      "all-retrieved-artifacts-hash-verified": true,
+      "independent-nas-verification": true,
+      "native-proof": {
+        "version": 1,
+        "native-destination-formatter-object": true,
+        "warning-count": 0,
+        "word-structure-bytes": 8,
+        "minfo-offset": 4,
+        "winfo-offset": 6,
+        "contract-version": 1,
+        "source-abi-shape-unchanged": true,
+        "provider-selected": false,
+        "mmio-or-dma-operation": false,
+        "product-cohort-changed": false,
+        "hardware-qualified": false,
+        "native-staging-entry-object": true,
+        "source-entry-bytes": 96,
+        "source-entry-alignment": 4,
+        "source-field-masks-verified": true,
+        "entry-encoder-contract-version": 1,
+        "live-table-or-bind": false
+      },
+      "object": {
+        "sha256": "5f32d997ba74271b10308a24f2cf1e56ec8e0f1b89d266f93d718a4ae250b597",
+        "bytes": 17656,
+        "elf": "ELF64 little-endian ARM64 ET_REL"
+      },
+      "native-field-mask-bytes": "0000800f00000030"
+    }
+  ],
+  "source-layout-sanitizer-cases": 267132,
+  "independent-scalar-oracle-cases": 266742,
+  "public-derived-vector-cases": 3456,
+  "native-compiler": {
+    "both-pinned-kernels": true,
+    "new-warnings": 0,
+    "real-source-struct-entry-bytes": 96,
+    "real-source-struct-alignment": 4,
+    "actual-packet-and-state-bitfield-bytes-verified": true
+  },
+  "supported-packet-types": [
+    "IPv4 NAPT type 0",
+    "IPv6 five-tuple route type 5"
+  ],
+  "bounds-and-lifetime": [
+    "Exactly 96 bytes; eight tested alignments",
+    "Reject bound/FIN snapshots and unsupported packet/format/type/channel/ring",
+    "All errors leave the entire input unchanged",
+    "Only destination words change, little endian; preserve tuples, state, timestamps and unrelated bytes"
+  ],
+  "regression-controls": [
+    "Wrong IPv4 IB2 placement",
+    "Narrowed V2 packet-type alias"
+  ],
+  "limits": [
+    "Actual hardware table stride/ENTRY_80B/reset/ring ownership and profile remain unqualified",
+    "No complete tuple serialization, synchronized DMA/table commit, registration or provider",
+    "Nft replacement/destroy/timeout/stats and functional acceleration remain open",
+    "No hardware or product cohort changed"
+  ],
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

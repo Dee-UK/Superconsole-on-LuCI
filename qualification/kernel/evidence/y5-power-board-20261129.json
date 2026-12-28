@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "cohort-id": "y5-6.12.112-sc-power.1",
+  "baseline": "y5-6.12.112-sc-memory.1",
+  "jobs": [
+    "y5-210mu-power-board-20261129t014103z-3588",
+    "y5-210mu-power-board-20261129t014135z-360e"
+  ],
+  "board-artifacts-reproduced": 13,
+  "changed-baseline-artifacts": [
+    "BUILD-STATUS.txt",
+    "boot-memory-framed.json",
+    "boot-memory.json",
+    "kernel-native-board.dtb",
+    "kernel-native-board.dtimg"
+  ],
+  "release-artifacts": 76,
+  "kernel-config-modules-byte-identical": true,
+  "native-power-links": 12,
+  "reserved-memory-preserved": true,
+  "new-kernel-C-compilation": false,
+  "firmware-assembly-admitted": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

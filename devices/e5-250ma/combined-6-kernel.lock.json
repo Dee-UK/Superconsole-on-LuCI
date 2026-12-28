@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "status": "frozen",
+  "integration-target": "platform-alpha",
+  "cohort-id": "e5-6.12.112-sc-combined.6",
+  "manifest": "platform/kernel/mt6890/cohorts/e5-combined-6.json",
+  "manifest-sha256": "86402c7ac6fd94fc7462643074b93e5900da4723dde4c400d8eecd82b58b7d2b",
+  "cas": {
+    "id": "e5-6.12.112-sc-combined.6",
+    "sha256": "246c3c5be9a34484f24093d8365cf2fdf040a3a8c8183545ac69598aa3646752",
+    "bytes": 22241280,
+    "format": "tar",
+    "private": true,
+    "release-directory": "cohort"
+  },
+  "contract-version": 3,
+  "admission-stage": "kernel-input",
+  "qualification-target": "platform-alpha",
+  "verifier-source-commit": "66f7dc687377f3b609340dd72b3b65478f516db6",
+  "binary-source-cohort": "e5-6.12.112-sc-combined-native.6",
+  "compiler-source-commit": "62778b7f2685920bcd8ce8041daf1c42277fe943",
+  "original-scbuild-job": "e5-250ma-combined-kernel-20261201t150242z-4a61",
+  "kernel-release": "6.12.112",
+  "kernel-image-sha256": "c01623bd47e2cf0a0c08b85e0938ffece3b976bde42864052b2358f387649419",
+  "module-cohort-sha256": "72d5d064805941d560cef54b9f9502d5866846e92a3e8f4209dda9f8a522b146",
+  "device-tree-artifacts": [
+    "kernel-runtime-calibration.dtb",
+    "kernel-runtime-calibration.dtimg"
+  ],
+  "runtime-kernel-notes-sha256": "4a1631216461525afc44d58b47b1c1c834515d044c7bce46f3ebdc73e8c656d8",
+  "consumer-contracts": {
+    "hardware-identity": "1363a54c238a559c40adf37f9e00e53d3c49fb72d58567e27cf182c100377f61",
+    "wireless-calibration": "fd6708b081ecd9a75b8256592436d511cb83614bf52f3739e762f178de272def",
+    "wireless-firmware": "2984d8d08f2ba5a5076b40c1e4f820c762c61f0c2d03313774f1e6909374052e",
+    "ethernet-switch": "ba1d1573d66dd5928c4cc1372cd42a2c7f86004990730a5f6d48e45dc214e712"
+  },
+  "runtime-image-admission-required": true,
+  "change-policy": "B-PPE-05/B-KRN-08 stage2: native DSA GDMA switch-tag parsing per actual conduit; CPU tags/software checksum handling preserved. Combined.5 config, DT, bootstrap, matching modules, cellular, thermal and protected boot-success remain byte-identical. Software assembly admitted after native sanitizer gate and one exact-input full kernel; hardware DSA ingress fix requires a new authorised trial. All previous frozen cohorts unchanged.",
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "assembly-version": 3,
+  "hardware-identity-version": 2,
+  "runtime-image-version": 2,
+  "required-runtime-checks": [
+    "calibration-chip-and-factory-mac",
+    "calibration-exact-size",
+    "calibration-missing-invalid-refused",
+    "calibration-precal-policy",
+    "factory-read-only",
+    "identity-collisions-observable",
+    "identity-existing-uci-preserved",
+    "identity-stable-physical-roles",
+    "kernel-notes-consumer-checked",
+    "native-fstools-contract-checked",
+    "switch-dsa-native-topology",
+    "switch-dsa-physical-identity",
+    "virtual-cellular-unchanged"
+  ],
+  "runtime-consumer-file-roles-required": 6,
+  "qualification-scope": "Bounded development correction, one clean full native build plus native sanitizer gate; reproducible inputs pinned, no second full compilation claimed"
+}

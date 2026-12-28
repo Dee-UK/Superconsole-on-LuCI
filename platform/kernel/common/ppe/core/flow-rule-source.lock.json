@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "contract": "native-nft-ipv4-tcp-request-v1",
+  "scope": "Stateless exact native match/action parser; no flow registration, resource ownership or hardware activation",
+  "native": {
+    "mt6890": {
+      "cas": "e5-kernel94-inputs",
+      "files": {
+        "net/netfilter/nf_flow_table_offload.c": "989f070f32cef311be7c39c5ea434175a7f7d53e93e867c733c9ea9955d781c4",
+        "include/net/flow_offload.h": "0c0718246c1440d52886fb27289266a52fe83c734b882470cddc41d62eda352a",
+        "include/net/flow_dissector.h": "d32b0459acf41d630b755c6575f79a678041ab9b34c929a6dd3ae00e0b1ee73e"
+      }
+    },
+    "mt6990": {
+      "cas": "mt6990-common-source-v1",
+      "files": {
+        "net/netfilter/nf_flow_table_offload.c": "20c33ea7a4cc7fac9c927da28963780ad96c9d0ef5a6b49f4aec24900c9f79f8",
+        "include/net/flow_offload.h": "4d58526f329e0f3c694792c6db7536a5cfb1bfec572d3ce2dfa75a106e19312e",
+        "include/net/flow_dissector.h": "d32b0459acf41d630b755c6575f79a678041ab9b34c929a6dd3ae00e0b1ee73e"
+      }
+    }
+  },
+  "owned": {
+    "mtk_ppe_flow_rule.c": "4adca00601bd1c81497b9dfe9f4f87f51cc8fc9351ea01de4562c43c32f32b58",
+    "mtk_ppe_flow_rule.h": "c495dfc0d54bd3d5de295c67041b072f5347d4b9414091cbfe07a078e4f3edf2"
+  },
+  "unsupported": [
+    "VLAN/PPPoE/tunnel transformations",
+    "IPv6, UDP and advanced protocols",
+    "TOS rewrite and immediate/per-action hardware statistics",
+    "partial matches, repeated field writes and non-native action shapes"
+  ],
+  "hardware-dscp-ecn-preservation-qualified": false,
+  "native-object-qualified": false,
+  "active-provider": false,
+  "primary-source-review": {
+    "repository": "https://github.com/mediatek/mtk-openwrt-feeds",
+    "tree-sha1": "13164c723d9834ba57fdcca64dc17c2770116301",
+    "keep-dscp-patch": {
+      "path": "25.12/files/target/linux/mediatek/patches-6.12/999-ppe-23-mtk_ppe-add-keep-dscp-toggle.patch",
+      "blob-sha1": "a34b13d77073519cfe177dbe256c6b70a661e81a",
+      "sha256": "c56758fb89081e63adc6b88d5228951403e2f8f3b6327373b4745722574b70a0",
+      "url": "https://api.github.com/repos/mediatek/mtk-openwrt-feeds/git/blobs/a34b13d77073519cfe177dbe256c6b70a661e81a",
+      "finding": "Published keep-DSCP/ECN controls are conditional on NETSYS v3 or greater; no applicability to older hardware inferred"
+    },
+    "dscp-learning-patch": {
+      "path": "25.12/files/target/linux/mediatek/patches-6.12/999-ppe-17-nft_flow_offload-DSCP-learning-flow.patch",
+      "blob-sha1": "351b228580dc3ce7e431b42f6f9eaf900179cf89",
+      "sha256": "a43660b6b1e9e064a1467bc5551e694cb94881552a29acf97a3f16df4a80d9ba",
+      "finding": "Vendor conntrack-QoS learning is not silently imported; current native rule source has no TOS match"
+    }
+  }
+}

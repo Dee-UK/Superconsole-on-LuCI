@@ -1,0 +1,13 @@
+#!/bin/sh
+. /lib/functions.sh
+. /lib/functions/uci-defaults.sh
+
+board_config_update
+case "$(board_name)" in
+  mediatek,evb6890v1_600lxx_cpe_emmc|evb6890v1_600lxx_cpe_emmc)
+    # The external PHY is on MAC0, exposed as eth1.
+    ucidef_set_interface_lan "eth1"
+    ucidef_set_interface "wan" protocol "cellular"
+    ;;
+esac
+board_config_flush

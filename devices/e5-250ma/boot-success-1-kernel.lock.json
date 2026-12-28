@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "status": "frozen",
+  "integration-target": "platform-alpha",
+  "cohort-id": "e5-6.12.112-sc-boot-success.1",
+  "manifest": "platform/kernel/mt6890/cohorts/e5-boot-success-1.json",
+  "manifest-sha256": "fc9289eba9d69a4d777f51bb69911d7285a27efe571c47e25464d3ceb2bbb4bf",
+  "cas": {
+    "id": "e5-6.12.112-sc-boot-success.1",
+    "sha256": "1578ddacf8f946842c09d7717116704d20e3ab0b71980c063f3c8c7b4888b334",
+    "bytes": 21954560,
+    "format": "tar",
+    "private": true,
+    "release-directory": "cohort"
+  },
+  "contract-version": 3,
+  "admission-stage": "kernel-input",
+  "qualification-target": "platform-alpha",
+  "verifier-source-commit": "88784fbcd762305151b91e1747ce719eb0f79fee",
+  "binary-source-cohort": "e5-6.12.112-sc-boot-success-native.1",
+  "compiler-source-commit": "b33e25936d937f6fb5abe41abe62ed70e37b94f2",
+  "original-scbuild-job": "e5-250ma-boot-success-kernel-20261129t220019z-6f4d",
+  "kernel-release": "6.12.112",
+  "kernel-image-sha256": "262f09d82dddc8fd6d30bf22f15b3db36d6f121b9c28595c0013e7f81879febe",
+  "module-cohort-sha256": "270389ac6598583eaccb77e096f4162bed5cc72101a10245aaac1c3853132254",
+  "device-tree-artifacts": [
+    "kernel-runtime-calibration.dtb",
+    "kernel-runtime-calibration.dtimg"
+  ],
+  "runtime-kernel-notes-sha256": "5de862498b2520a0e208d22cff46d4d6a492fb1971d5c20d50cdb94d1f4c5703",
+  "consumer-contracts": {
+    "hardware-identity": "102e410495449bf20ca42ffd7147c8a167b73cf617276af285a584f285b378b0",
+    "wireless-calibration": "fd6708b081ecd9a75b8256592436d511cb83614bf52f3739e762f178de272def",
+    "wireless-firmware": "2984d8d08f2ba5a5076b40c1e4f820c762c61f0c2d03313774f1e6909374052e"
+  },
+  "runtime-image-admission-required": true,
+  "change-policy": "Independent opt-in KR-11 native NAND boot-success software assembly target. Automatic acknowledgement is unselected. Existing frozen targets stay unchanged; SC-OWRT explicitly selects this lock for a separately assembled trial. Hardware writes/reboots and deployment require owner approval.",
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "reproduction-scbuild-job": "e5-250ma-boot-success-kernel-20261129t222335z-7abb"
+}

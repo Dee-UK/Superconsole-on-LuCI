@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-only
+config GPIO_PHASE_STEPPER
+	tristate "Bounded four-phase GPIO stepper"
+	depends on GPIOLIB && OF
+	help
+	  Relative half-step motion through an external four-phase power driver.
+	  Board wiring and motion limits come from device tree. No automatic
+	  movement or position calibration is performed. If unsure, say N.

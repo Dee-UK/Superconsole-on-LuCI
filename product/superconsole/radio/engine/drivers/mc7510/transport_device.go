@@ -1,0 +1,30 @@
+//go:build operatortool && mc7510device
+
+package mc7510
+
+// On-device transport for the MC7510 console: modem OS commands run as local
+// processes rather than over SSH. Single programs run without a shell; only
+// multi-step scripts go through `sh -c`.
+
+import (
+	"context"
+	"os/exec"
+)
+
+type localTransport struct{}
+
+func (localTransport) local() bool { return true }
+
+func (localTransport) command(ctx context.Context, _ Config, prog string, args []string) *exec.Cmd {
+	cmd := exec.CommandContext(ctx, prog, args...)
+	hideConsole(cmd)
+	return cmd
+}
+
+func (localTransport) shell(ctx context.Context, _ Config, script string) *exec.Cmd {
+	cmd := exec.CommandContext(ctx, "sh", "-c", script)
+	hideConsole(cmd)
+	return cmd
+}
+
+func init() { tp = localTransport{} }

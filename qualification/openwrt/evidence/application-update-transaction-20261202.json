@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "observed-date": "2026-12-02",
+  "job": "luci-app-superconsole-native-update-check-20261202t092107z-b4a4",
+  "source": "2c9eb97",
+  "result": {
+    "schema": 1,
+    "manifest-sha256": "0f9e2728e24470b7bb1d1ea5b938709646fb14d85274e6fe44916179e78e477f",
+    "checks": [
+      {
+        "stage": "upgrade",
+        "package-versions": {
+          "luci-app-superconsole": "0.6.3-r2",
+          "luci-app-superconsole-heritage": "0.3.2-r1",
+          "superconsole-t750-backend-e5": "1.0.0-r9"
+        },
+        "payloads-exact": true,
+        "non-product-files-unchanged": true,
+        "configuration-preserved": true,
+        "native-incoming-defaults": {
+          "etc/config/superconsole_cellular.apk-new": "5287cf39df02fa83c02627011340403b6323eee0b04572a7c1521cd79429f5d6"
+        }
+      },
+      {
+        "stage": "rollback",
+        "package-versions": {
+          "luci-app-superconsole": "0.6.3-r1",
+          "luci-app-superconsole-heritage": "0.3.1-r1",
+          "superconsole-t750-backend-e5": "1.0.0-r8"
+        },
+        "payloads-exact": true,
+        "non-product-files-unchanged": true,
+        "configuration-preserved": true,
+        "native-incoming-defaults": {
+          "etc/config/superconsole_cellular.apk-new": "5287cf39df02fa83c02627011340403b6323eee0b04572a7c1521cd79429f5d6"
+        }
+      }
+    ],
+    "native-APK-operation-log-retained": true,
+    "base-packages": 164,
+    "scripts-executed": false,
+    "device-accessed": false,
+    "hardware-qualified": false,
+    "trust-note": "allow-untrusted is confined to this offline fixture; no device trust policy or key is changed"
+  },
+  "live-device-accessed": false,
+  "signature-note": "Offline transaction qualification used untrusted fixture inputs only; strict live signatures are mandatory. Signing changes hashes, not payloads."
+}

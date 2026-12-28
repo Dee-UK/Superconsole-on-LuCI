@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-29",
+  "preceding-committed-release-decision": "3eca9b3",
+  "controller-receipts": [
+    {
+      "job": "er701-ppe-trial-20261128t115811z-da04",
+      "reclaimed": {
+        "at": 1795966617.015636,
+        "bytes": 2773610496,
+        "release_manifest_sha256": "4f7292228f3159b9ee84a8873762cc3ff17ab0b18884f1716023d51f1925b0b1",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "mc7510-nft-device-compile-20261129t130119z-5709",
+      "reclaimed": {
+        "at": 1795966619.317356,
+        "bytes": 1105481728,
+        "release_manifest_sha256": "75e5a51530ba65fa8e8bb8b057a318f34187ab92bd85e010860ccdff44ef9497",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "mc7510-nft-device-compile-20261129t130409z-a248",
+      "reclaimed": {
+        "at": 1795966621.7639182,
+        "bytes": 1130688512,
+        "release_manifest_sha256": "52f2bfe7bbb26dd2d77b618299a575890aea529c6c517bdfe63175b0a6ad6fcc",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "mc7510-nft-set-compile-20261129t131325z-305f",
+      "reclaimed": {
+        "at": 1795966624.1617038,
+        "bytes": 1131466752,
+        "release_manifest_sha256": "ef4b980a13096de7308c962333c50738529282eda932e9c1190c0169d30006ed",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "mc7510-nft-source-compile-20261129t120507z-01ed",
+      "reclaimed": {
+        "at": 1795966626.524509,
+        "bytes": 1093881856,
+        "release_manifest_sha256": "578d6420274efe58bf2c9ed91222cfa2331fff4cd0a972377cc3c6bd260d885c",
+        "why": "scbuild clean"
+      }
+    }
+  ],
+  "reclaimed-bytes": 7235129344,
+  "queued-build": {
+    "id": "openwrt-25.12.6-distribution-e5-dev-20261129t151321z-fc9d",
+    "observed-status": "running",
+    "same-job-resources": {
+      "disk_gb": 20,
+      "max_jobs": 6,
+      "mem_mb": 3500
+    },
+    "kernel-input-cohort": "e5-6.12.112-sc-cellular.1",
+    "declared-kernel-artifacts-verified": 65,
+    "runtime-image-admission-remains-required": true,
+    "not-restarted-or-reconfigured-by-Codex": true
+  },
+  "controller-reserve-or-resource-rules-changed": false,
+  "current-integrated-ER701-MC7510-and-E5-source-pins-retained": true,
+  "active-failed-WED-workspaces-and-frozen-cohorts-unchanged": true,
+  "full-workspace-CAS-snapshots-and-indices-independently-NAS-verified": true,
+  "raw-deletion-used": false,
+  "hardware-accessed": false
+}

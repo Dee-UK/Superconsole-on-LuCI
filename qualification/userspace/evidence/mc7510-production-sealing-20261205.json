@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "publisher": "6eb8d5a1802c42d13a732f61917d78dfa1f2e62680ca841f5f3be29191d445ff",
+  "publisher_use": "production",
+  "date": "2026-12-05",
+  "app": "sc25-0.9.0-2-e63cc1451b93",
+  "app_manifest_sha256": "e63cc1451b93ae9198699530e1eb6d0c3c52a2e1191ad9de1e3734182873e889",
+  "root_version": "0.6.3",
+  "root_sha256": "a25b42786f4d83de11db0ee1ed74a85a1b2bd08528cacbdb612aa848319594f9",
+  "composition_source": "807f42312bd9e849615e542f43b50a96b9606d97",
+  "app_signature_sha256": "fd15ec79e2ca5f7c60f56b206294e8fec2f64a28cfd86818e2efbd64fd12df90",
+  "root_signature_sha256": "07f45806e568d7e807a147de2454f529166542206c9173008447ad281c8ff2a0",
+  "both_verifiers_pass": true,
+  "development_only_authority_rejects": true,
+  "cross_domain_substitution_refused": true,
+  "private_key_exported": false,
+  "kernel_changed": false,
+  "hardware_qualified": false,
+  "build_id": "mc7510-userspace-root-admission-20261205t014832z-04db",
+  "build_source": "946293e8",
+  "manifest_sha256": "ac5e7c475ead61be3a8ffb403812cd68c6c8d2ee83e470377af573367851b362",
+  "complete_node_readback": 8831,
+  "changed_paths": [
+    "ow25/bootstrap/authority.json",
+    "ow25/consolidated/PROFILE.json"
+  ],
+  "production_apk_identity": false,
+  "production_readiness_claim": false,
+  "device_enrollment": false,
+  "live_root_write": false
+}

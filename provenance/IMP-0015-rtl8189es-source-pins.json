@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "import": "IMP-0015",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "6415809ab2ccacf22e5583065226fc13ba2d7519",
+  "byte_identical": false,
+  "purpose": "Recover reviewed driver source/port pins only; no vendor C, unit calibration, MAC or historical module imported into Git",
+  "files": [
+    {
+      "source_path": "device/er701-wifi/rtl8189es-port.json",
+      "source_blob": "f2278a57e78f5b816d3b7ef68428085c0843b845",
+      "source_sha256": "22b381e48579a7c864bef76e0934f9a36faa8b53e313f695e9f796288924873b",
+      "dest_path": "platform/kernel/common/wireless/rtl8189es/source.lock.json",
+      "sha256": "c77451e10dc88543a666d3b013f328425ddd228d302277033cd3e12ed8eb8def",
+      "mode": "100644",
+      "transformation": "Retain all 42 API before/after pins; add independently observed exact public archive and complete source inventory identities"
+    }
+  ]
+}

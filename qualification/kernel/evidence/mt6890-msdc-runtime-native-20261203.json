@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "work-packets": [
+    "B-KRN-03",
+    "B-KRN-05"
+  ],
+  "source-commit": "5c98c41e",
+  "native-job": "e5-250ma-msdc-runtime-compile-20261203t114223z-836a",
+  "manifest-sha256": "3e3dc71487260cb4049f4e51dcf97ad0f894431cf087ea62e8fcd9c641e9987d",
+  "artifacts-independently-NAS-read-back": 16,
+  "compiler-modes": {
+    "builtin": {
+      "baseline": 0,
+      "runtime": 0,
+      "new-or-increased": []
+    },
+    "module": {
+      "baseline": 0,
+      "runtime": 0,
+      "new-or-increased": []
+    }
+  },
+  "actual-callback-cases": 7,
+  "actual-eligibility-cases": 16,
+  "driver-source": {
+    "version": 1,
+    "soc-family": "mt6890",
+    "native-compatible-aliases": [
+      "mediatek,mt6880-mmc",
+      "mediatek,mt6890-mmc"
+    ],
+    "before": "fd75a415d4e805631f1606f1fa00b3d349fa9a5894cbcdafb04c1ec0df95dd87",
+    "after": "d6ee7bdab3746bfc2828dc0aca9625548748b228034bc97b9328a44ca9e022ce",
+    "proposal-safe-postimage": "165087fb16c39f4eaf0c6873d2f230704b2f88aa7addfd2ebacd30626e951db0",
+    "hardware-evidence": "Y5 session isolated MMC-only normal-path physical-clock and same-frame controls; issue3",
+    "hardware-qualification-transfer": "normal-path evidence only; no new cohort or MT6990 hardware claim",
+    "binding": {
+      "source": "Documentation/devicetree/bindings/mmc/mtk-sd.yaml",
+      "before": "a179957f9610cdc89890139e088d301ade2eba8b81b72f795a69854468726057",
+      "after": "627f6f3af1ffa5fe5d853e51ae6ac9e44257c2b1a16ac860d75f12b4ca7c908d",
+      "schema-validation-claimed": false
+    }
+  },
+  "device-session-evidence": {
+    "original-commits": [
+      "d0d1ebd01fe0f96b5bba9e5a22deb680414983fb",
+      "d078f55809dbf58992520c3df0eda85fc037f383"
+    ],
+    "reviewed-evidence-integration": [
+      "b6cc72ad",
+      "ea73a456"
+    ],
+    "observed-by": "Y5 session, not a fresh principal device operation",
+    "isolated-MMC-normal-path-clocks-and-wire": "passed in the device evidence; partial-clock failure branch modeled only"
+  },
+  "understood-failure": {
+    "job": "e5-250ma-msdc-runtime-compile-20261203t114022z-5e00",
+    "cause": "test runner defaulted to absent clang; changed to native cc",
+    "driver-source-changed-for-retry": false,
+    "compact-evidence-independently-verified": {
+      "guest.tar.zst": {
+        "sha256": "a3bca69f8187ee565301177979b53a7a91457cec673a2cdcfc5a7e51dbf0d70b",
+        "bytes": 27137,
+        "independent-readback": true
+      },
+      "console.log": {
+        "sha256": "ad00d7cb45608c2c1b0ac22a6a892189f0384e1c8f70317216fc0ee7e090a2e2",
+        "bytes": 846,
+        "independent-readback": true
+      },
+      "controller.tar.zst": {
+        "sha256": "4fad482701aa6081c13c9c92a56225a1c8e59b7a2cfa8fd97955169d6c66aeb3",
+        "bytes": 10240,
+        "independent-readback": true
+      }
+    },
+    "workspace-reclaimed": true
+  },
+  "successful-workspace-reclaimed-after-verified-archive": true,
+  "principal-device-contact": false,
+  "new-cohort-published": false,
+  "MT6990-or-frozen-cohorts-changed": false,
+  "WED": "parked"
+}

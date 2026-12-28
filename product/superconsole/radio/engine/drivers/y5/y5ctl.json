@@ -1,0 +1,24 @@
+{
+  "router": "https://192.168.0.1",
+  "verify_tls": false,
+  "timeout": 20,
+  "username": "admin",
+  "token_env": "Y5_TOKEN",
+  "password_env": "Y5_PASSWORD",
+  "token_cache": "~/.cache/y5ctl/token.json",
+  "tune_duration": 60,
+  "tune_interval": 1,
+  "ssh_host": "y5-1",
+  "factory": {
+    "4G": ["B1", "B3", "B5", "B7", "B8", "B20", "B28", "B32", "B38", "B40", "B41", "B42", "B43"],
+    "5G": ["N1", "N3", "N5", "N7", "N8", "N20", "N28", "N38", "N40", "N41", "N75", "N76", "N77", "N78"]
+  },
+  "presets": {
+    "all": {
+      "4G": ["B1", "B3", "B5", "B7", "B8", "B20", "B28", "B32", "B38", "B40", "B41", "B42", "B43"],
+      "5G": ["N1", "N3", "N5", "N7", "N8", "N20", "N28", "N38", "N40", "N41", "N75", "N76", "N77", "N78"]
+    },
+    "b7-only": {"4G": ["B7"], "5G": []},
+    "b1-b8": {"4G": ["B1", "B8"], "5G": []}
+  }
+}

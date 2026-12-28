@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "observed-date": "2026-12-01",
+  "jobs": [
+    {
+      "job": "e5-250ma-combined-kernel-20261201t010319z-9647",
+      "reclaimed": {
+        "at": 1796138929.480822,
+        "bytes": 4036833280,
+        "release_manifest_sha256": "9f360939f3f3c4f686222be89522784fb3e47ef858c14d0b543b3db80ccb427b",
+        "why": "scbuild clean"
+      },
+      "release-manifest-independently-verified": true
+    },
+    {
+      "job": "e5-250ma-combined-kernel-20261201t150242z-4a61",
+      "reclaimed": {
+        "at": 1796139817.655023,
+        "bytes": 4037513216,
+        "release_manifest_sha256": "e19165281d2ab3c5361e159859a615843eaa75fc823d50d8967b005d17f4bda3",
+        "why": "scbuild clean"
+      },
+      "release-manifest-independently-verified": true
+    }
+  ],
+  "measured-bytes-reclaimed": 8074346496,
+  "policy": "Release superseded/completed compiler state after necessary diagnostics, actual ELF/bootstrap/source references and reproducible inputs are preserved; no complete source-tree archive",
+  "frozen-release-artifacts-shared-caches-other-sessions-and-WED-preserved": true,
+  "hardware-modified": false
+}

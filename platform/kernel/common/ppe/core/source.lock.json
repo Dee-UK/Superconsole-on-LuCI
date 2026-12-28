@@ -1,0 +1,61 @@
+{
+  "version": 5,
+  "scope": "Resource contract v3 adds built-in-owner permanent quarantine: drain users, suppress callbacks and retain exclusivity after an unproven DMA stop. RTNL/v2 worker APIs remain unchanged.",
+  "owned": {
+    "drivers/net/mediatek-ppe/mtk_ppe_resources.c": {
+      "source": "mtk_ppe_resources.c",
+      "sha256": "2e6451192bb885f2fcab5d5c22da50b7ac66ef2aecc5a44e9df4cfe2d42a87fd"
+    },
+    "drivers/net/mediatek-ppe/mtk_ppe_resources.h": {
+      "source": "mtk_ppe_resources.h",
+      "sha256": "72fa8696b7fca28280ee4423a2b9c06aec3d7504fd6c075d3a65c919712770c0"
+    },
+    "drivers/net/mediatek-ppe/Kconfig": {
+      "source": "Kconfig",
+      "sha256": "5a55e91d0d5eb3f3d1d24a9205da9d1f14e8d0c9c498d1bf528f38167fd9bb8d"
+    },
+    "drivers/net/mediatek-ppe/Makefile": {
+      "source": "Makefile",
+      "sha256": "a572071c27c0d2221c6e4639d6aa10d5de99a7b0d03dba0708ee4270e8b0dd05"
+    }
+  },
+  "sources": {
+    "mt6890": {
+      "drivers/net/Kconfig": {
+        "before": "29cdc7f9a6b774edae45ce520b204d175211003946ca05870d1bf823ef661c31",
+        "after": "77453577a9534f45a22882c7e49d5659e5a9e5c25e23df27dba9f876f99dc320"
+      },
+      "drivers/net/Makefile": {
+        "before": "8e1d4f533a71ef1fd3212b3349c9a75b75ed1ddc90c1c9c3c2410629c649d41c",
+        "after": "e241317c9e5b79717301c08775c9d4d46e5f21c2fc5093629bf5b6a5c7215285"
+      }
+    },
+    "mt6990": {
+      "drivers/net/Kconfig": {
+        "before": "3307d16995afa9ac4b1d6bc9ed6a3c53e78a789098ccf7bf92abe8b59f764749",
+        "after": "10b6aaf94bd2c78cd3cf141d82817fda409048a0887c88fa3c3c4188c4da337a"
+      },
+      "drivers/net/Makefile": {
+        "before": "6c23a9ad7fe8add2dba970de813a58343fe75a3f7469459fbe594ad21adda3af",
+        "after": "ac23888f3add105f26206ed0d99198cb7a1724f36c0f65977486175c73f8c440"
+      }
+    }
+  },
+  "initialization": {
+    "built-in": "subsys_initcall_sync; after network core subsystem init and before Ethernet device probes",
+    "module": "module_init unchanged",
+    "reservation-admission": "Successful global netdev notifier registration required; EAGAIN before initialization/after failed registration/after exit",
+    "native-network-init": {
+      "mt6890": {
+        "path": "net/core/dev.c",
+        "sha256": "8f17f2cb88a02cc8125c8b70de1f9cccab06a7e4ca46aa5aac90c2135173d244",
+        "declaration": "subsys_initcall(net_dev_init);"
+      },
+      "mt6990": {
+        "path": "net/core/dev.c",
+        "sha256": "f87c67efa7cd9de521f80569e55b2da6b6f202b1c7e42cbfa7f5c47ec4965477",
+        "declaration": "subsys_initcall(net_dev_init);"
+      }
+    }
+  }
+}

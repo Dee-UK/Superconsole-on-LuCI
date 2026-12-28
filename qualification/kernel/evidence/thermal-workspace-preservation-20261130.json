@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "scope": "Complete preservation of two successful superseded thermal workspaces, followed by separately recorded named controller release. No competing B-BLD-13 implementation.",
+  "jobs": [
+    {
+      "version": 1,
+      "job": "e5-250ma-native-cooling-kernel-20261130t001627z-4077",
+      "observed-status": "succeeded",
+      "target": "e5-250ma",
+      "source": {
+        "branch": "codex/e5-ppe-dsa-readiness",
+        "commit": "398adb956f8b5fc7dc29a6f73867bd1bf7016c43",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+        },
+        "tree": "a50455f2c293735fe98e214eb3c01c31419b7433"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 205420,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-native-thermal-retention/20261130T012600Z",
+      "files": {
+        "e5-250ma-native-cooling-kernel-20261130t001627z-4077-console.log": {
+          "sha256": "631936aa90f354de8952957f09b4b97d3d720ebbb45d082f6e8987b38de275fc",
+          "bytes": 281833
+        },
+        "e5-250ma-native-cooling-kernel-20261130t001627z-4077-controller.tar.zst": {
+          "sha256": "a3b7b18e76048592f5299d6328db37a54dbfd852883d02c42c47b308e10b79e6",
+          "bytes": 11607
+        },
+        "e5-250ma-native-cooling-kernel-20261130t001627z-4077-guest.tar.zst": {
+          "sha256": "47bbf0568eec11b80b3bcb42804d9897e55c129ed9c29bce5c01130bf238e962",
+          "bytes": 594365761
+        },
+        "e5-250ma-native-cooling-kernel-20261130t001627z-4077-inventory.json": {
+          "sha256": "122b0ba9476cfcaf4be0bea81512763210ddad6543fad1ee4a85796c1eb8a19b",
+          "bytes": 42218629
+        },
+        "e5-250ma-native-cooling-kernel-20261130t001627z-4077-SHA256SUMS": {
+          "sha256": "2c478722bfba7f09d27dd366314f68de1ab780b3feb3657f1716b252150010e3",
+          "bytes": 536
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Standing owner capacity authority; only named successful superseded thermal workspaces, after complete independent preservation and recorded release; existing controller unpin/clean only"
+    },
+    {
+      "version": 1,
+      "job": "e5-250ma-native-cooling-kernel-20261130t004320z-6487",
+      "observed-status": "succeeded",
+      "target": "e5-250ma",
+      "source": {
+        "branch": "codex/e5-ppe-dsa-readiness",
+        "commit": "21b0391e02509721ee494dc1b8b6878e945e3ee2",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+        },
+        "tree": "2d3767442e84e19763011506345c4161319759b4"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 205436,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-native-thermal-retention/20261130T012600Z",
+      "files": {
+        "e5-250ma-native-cooling-kernel-20261130t004320z-6487-console.log": {
+          "sha256": "5cc784281480e616699a37e8d0be8d11a00caddd7067bfdab5daee835abbbcc6",
+          "bytes": 281823
+        },
+        "e5-250ma-native-cooling-kernel-20261130t004320z-6487-controller.tar.zst": {
+          "sha256": "adac5ea7c2aab80caa11428f23929f9f876a8eef6743652e7d90f64f47fa1885",
+          "bytes": 11762
+        },
+        "e5-250ma-native-cooling-kernel-20261130t004320z-6487-guest.tar.zst": {
+          "sha256": "e585fe8b0bf5cbd44d8d8cba71d2836619b9186233f4621b7f119f14f47359fa",
+          "bytes": 594366116
+        },
+        "e5-250ma-native-cooling-kernel-20261130t004320z-6487-inventory.json": {
+          "sha256": "a1c50ac2e2d5af78783dc958612f02b19bdc4d632a34198c54da63431b22b53f",
+          "bytes": 42222118
+        },
+        "e5-250ma-native-cooling-kernel-20261130t004320z-6487-SHA256SUMS": {
+          "sha256": "456b166e195f4a08295960563a67db7afc430b33d71ea5f1cd9f7f4bdb11c9ba",
+          "bytes": 536
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Standing owner capacity authority; only named successful superseded thermal workspaces, after complete independent preservation and recorded release; existing controller unpin/clean only"
+    }
+  ],
+  "retained-corrective-original": "e5-250ma-native-cooling-kernel-20261130t002646z-4adb",
+  "retained-boot-success-original-and-repeat": true,
+  "PPE-DSA-and-frozen-artifacts-changed": false,
+  "Claude-active-work-or-files-changed": false,
+  "hardware-accessed": false,
+  "workspace-reclamation-observed": false
+}

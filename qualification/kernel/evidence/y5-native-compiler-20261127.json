@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-27",
+  "work-packets": [
+    "B-KRN-02",
+    "B-HW-E5-05"
+  ],
+  "scope": "Successful independent Y5 native software pipeline and cohort; no hardware operation",
+  "job": "y5-210mu-native-kernel-20261127t232416z-8ca0",
+  "source": {
+    "branch": "codex/y5-native-continuation",
+    "commit": "61cc782f57fd6f78fa9d8c29fb9acd2128719785",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+    },
+    "tree": "e626fe7c245719c3f5ea2a151938a2f30599ea9a"
+  },
+  "archive-manifest-sha256": "88088f31537e1c521f2a5b1dfb217b479f38526bb460ce31ffc86c3b5c4bb8d9",
+  "all-native-artifacts-retrieved-and-hash-verified": 46,
+  "published-artifacts": 47,
+  "kernel-release": "6.12.112",
+  "module-count": 50,
+  "matching-crc-imports": 2267,
+  "complete-module-report-independently-recomputed": true,
+  "compiler-warnings": {
+    "schema": 1,
+    "profile": "y5-210mu",
+    "observed-warning-count": 414,
+    "observed-signature-count": 406,
+    "new-or-increased": [],
+    "removed-or-decreased": [
+      {
+        "path": "drivers/misc/mediatek/eccci/fsm/ccci_fsm_ioctl.c",
+        "message": "suggest braces around empty body in an 'else' statement [-Wempty-body]",
+        "source-origin": "pinned MT6890 BSP overlay",
+        "classification": "inherited diagnostic; remediation tracked separately",
+        "warning-option": "-Wempty-body",
+        "source-review": "CCCI_IOC_DL_TRAFFIC_CONTROL currently no-op, returns success and does not propagate copy fault. Not a supported queue-control capability; B-KRN-02 UAPI gap.",
+        "count": 1
+      }
+    ],
+    "passed": true,
+    "scope": "compiler diagnostics only; inherited warnings are not correctness acceptance",
+    "baseline-sha256": "11e07914ae685423a1d3ba6b538bbaa44bcd94f7078a75024e2cd8b32851e921"
+  },
+  "new-installed-board-input": "4303168e5e3fe975ef2ff5cff7330baa48273e092a55301c2b5fe4d20eba1f2a",
+  "normalized-dtb": "22db5059e4a3eeff7f3fd173a9fe5478ff3817bee0afbdfe1fd4f906e0c53e7f",
+  "final-native-dtb": "59bb60e998b254ea20bc8898e57792cf39c26abe70b2a54acca95f8b4ec07c25",
+  "new-cohort": "y5-6.12.112-sc-native.1",
+  "frozen-e5-alpha-unchanged": true,
+  "hardware-qualified": false,
+  "firmware-ready": false,
+  "deployment-authorised": false,
+  "reproduction-job": "y5-210mu-native-kernel-20261127t234101z-0e22",
+  "reproduction-status-at-publication": "running",
+  "distribution-admission": {
+    "features": [
+      "base",
+      "router",
+      "pppoe"
+    ],
+    "findings": 0,
+    "passed": true
+  },
+  "firmware-assembly-admission": {
+    "admitted": false,
+    "first-refusal": "feature requirements unresolved",
+    "integration-scope": "module-packaging"
+  }
+}

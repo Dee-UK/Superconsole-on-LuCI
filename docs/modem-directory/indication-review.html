@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SuperConsole · Which radio events are worth using?</title>
+<style>
+:root{--ink:#132d43;--teal:#006b60;--line:#d5e2e6;--mist:#eef5f5;--muted:#4c6475;--paper:white;--bg:#f4f7f7;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.55 system-ui,-apple-system,sans-serif;color:var(--ink)}
+header{background:#112d41;color:white}main,.wrap{margin:auto;width:min(1160px,93%)}header .wrap{padding:24px 0 34px}nav,.bar,.actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}nav{padding-bottom:17px;border-bottom:1px solid #335066}
+a,summary{color:var(--teal);font-weight:650;text-underline-offset:3px;cursor:pointer}
+header a,header .label{color:#9fe5d6}.label{display:block;color:var(--teal);font-size:12px;letter-spacing:1.3px;font-weight:750;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4.3vw,54px);line-height:1.08;letter-spacing:-.04em;margin:28px 0 14px}header p{color:#e0ecf1;max-width:860px;font-size:18px}h2{font-size:clamp(23px,2.7vw,31px);letter-spacing:-.025em;line-height:1.2;margin:4px 0 15px}h3{font-size:18px;line-height:1.35;margin:4px 0 9px}
+section{margin-top:33px}article,.box{background:var(--paper);padding:21px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.extra{margin-top:14px}.results{padding-left:20px;font-size:14px;color:#314c60}.results li+li{margin-top:5px}.grid p,.box p{font-size:15px;color:#314c60}
+p+p{margin-top:9px}article a,td a{font:650 15px/1.4 var(--mono)}.focus{background:#e2f3ee;border-left:4px solid var(--teal);padding:14px 18px;margin-top:14px;border-radius:4px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:22px 0 16px;list-style:none;padding:0}
+.stages li{border-top:3px solid var(--teal);position:relative;padding:14px 15px 0 0;line-height:1.45;font-size:14px}
+.stages li:before{content:"";position:absolute;left:0;top:-8px;width:13px;height:13px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px white}
+.stages time{display:block;font:700 20px/1.25 var(--mono);color:var(--teal)}.stages b{display:block;margin:4px 0}
+small{display:block;color:var(--muted);margin-top:5px;font-size:13px}.box details{font-size:14px}.box details p{margin:8px 0}.source{margin:14px 0 30px}
+code{font:13px/1.5 var(--mono);overflow-wrap:anywhere}td code{display:block;color:var(--muted);margin:6px 0;overflow-wrap:anywhere;font-size:12.5px}
+.controls{display:flex;align-items:end;flex-wrap:wrap;gap:10px;padding:14px 0}
+label{display:grid;gap:4px;font-size:13px;font-weight:600}label:first-child{flex:2 1 220px}
+input,select,button{font:15px/1.4 system-ui;min-height:42px;color:var(--ink);border:1px solid #b5cbd2;border-radius:7px;padding:8px;background:white;max-width:100%;min-width:0}button{cursor:pointer;color:var(--teal);font-weight:600}
+:is(a,summary,input,select,button):focus-visible{outline:3px solid #eea037;outline-offset:2px}
+table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:15px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{background:var(--mist);font-size:13px}th:first-child{width:24%}th:nth-child(2){width:22%}tbody tr:last-child td{border:0}td details{margin-top:7px}.box td p{font-size:14px;margin-top:3px}
+.badge{display:inline-block;padding:3px 8px;border-radius:5px;font-size:12px;font-weight:700;background:#e9eff2;color:#405566}
+.First{color:#005749;background:#c9f2e4}.Keep{background:#deeaff;color:#254a78}.Next{background:#e0eeef;color:#285864}.Research{background:#fff0cf;color:#744804}
+[hidden]{display:none!important}#n{color:var(--teal);font-weight:700;padding-bottom:10px}
+footer{padding:16px 0 40px;color:var(--muted);font-size:14px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}.box,article{padding:15px}.stages{grid-template-columns:1fr;gap:0}.stages li{border:0;border-left:3px solid var(--teal);padding:0 0 15px 18px}.stages li:before{left:-8px;top:6px}.stages li:last-child{padding-bottom:0}
+thead{display:none}table,tbody,tr,td{display:block;width:100%}tr{padding:15px 0;border-top:1px solid var(--line)}td{border:0;padding:4px 0}
+.controls label{min-width:0;flex:1 1 100%}header p{font-size:16px}.label{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><span class="label">SuperConsole &nbsp; / &nbsp; Radio research</span><div class="actions"><a href="radio-panel.html">Page preview</a><a href="radio-assessment.html">Research replay</a><a href="#catalogue">209 indications</a><a href="Modem%20Directory.html">Modem Directory</a></div></nav>
+<h1>Which cells is the modem considering?</h1>
+<p>Use the existing RRC history to identify frequencies the network asked the modem to measure. Add cell readings and carrier changes when the evidence supports them. Prioritise three MIPC feeds for anchor and carrier state. The strongest pre-add evidence comes from separate ICD records.</p>
+</div></header>
+<main>
+<section><span class="label">01 &nbsp; / &nbsp; Evidence from the MC7510</span>
+<h2>One n78 addition took 439 milliseconds</h2>
+<div class="box">
+<p>In the saved P35 replay, a measurement on NR channel 641376 preceded the uplink report by just 70 ms. The times below use a single modem clock and show event order.</p>
+<ol class="stages">
+<li><time>0 ms</time><b>Requested</b>LTE signalling links the NR measurement rule to 641376. A PCI can still be unknown.</li>
+<li><time>325 ms</time><b>Measured</b>The best-cell record shows PCI 284 at −108 dBm RSRP and −11.5 dB RSRQ.</li>
+<li><time>395 ms</time><b>Reported</b>The modem reports PCI 284 to the network. This is evidence of a report only.</li>
+<li><time>439 ms</time><b>Configured</b>The network adds 641376/284 and 628032/584. Only 284 appeared in that report.</li>
+</ol>
+<p><b>After configuration.</b> The P35 physical configuration confirmed two 100 MHz NR downlink carriers at +483 ms. The first serving measurements arrived at +518 and +544 ms. At +1,165 ms the NR secondary group recorded 5.804 Mbit/s downlink including padding. The first carrier-specific scheduling summary at +1,499 ms covered the NR primary only. PCI 584’s share remains unknown.</p>
+<p><a href="radio-assessment.html">Step through the three offline replays</a> to compare this sequence with the Y5 retry and a separate four-carrier upload.</p>
+<p><b>The practical implication</b> is that a one-second screen can show sub-second events if the receiver timestamps and retains them. Polling can miss the whole sequence. Even roughly four neighbour queries per second missed a transient reading during a successful Y5 addition.</p>
+<p>ICD <code>0x7102</code> supplies RRC instructions and reports. The separate optional <code>0x7109</code> best-cell record is the strongest evidence for measurements before addition. It worked in this archived replay. The short filter trials did not deliver a cell to the live API. The option remains off in the reviewed records. Neither ICD source is one of the 209 MIPC indications.</p>
+</div></section>
+<section><span class="label">02 &nbsp; / &nbsp; Background measurements</span>
+<h2>Which channels can we actually see?</h2>
+<div class="grid">
+<article><div class="bar"><code>ICD 0x7102 + 0x7002</code><span class="badge First">P35 replay</span></div>
+<h3>LTE measurements beyond the primary</h3>
+<p>The primary stayed on B20, EARFCN 6175, PCI 273. At +110 ms the network linked five LTE frequencies to A5, a two-threshold measurement event with a 480 ms time to trigger. The physical layer then returned five records on three of those frequencies.</p>
+<ul class="results">
+<li><b>B7</b> 2850 / PCI 414 · −91 dBm · +957 and +1,378 ms</li>
+<li><b>B1</b> 76 / PCI 443 · −87 dBm · +1,118 and +1,518 ms</li>
+<li><b>B3</b> 1363 / PCI 405 · −84 dBm · +1,278 ms</li>
+</ul>
+<p>EARFCNs 99 and 1392 had no matching 0x7002 result here. At +1,585 ms the network removed all five links. No matching A5 uplink report was seen. This establishes off-primary measurements during an A5 window. Their purpose could include mobility. The records do not identify a CA decision. The channel and PCI are essential here. The physical-layer carrier-type code alone would have missed the distinction.</p></article>
+<article><div class="bar"><code>ICD 0x7109 v2</code><span class="badge First">P35 replay</span></div>
+<h3>Read the NR list before selecting a best cell</h3>
+<p>Each version 2 record has room for six frequencies and eight PCIs per frequency, plus a separate best B1 result. Across two December 24 sessions and a partial December 10 upload, 28 of 29 records indicated no NR measurement. The one populated list contained 641376 / 284, −108 dBm RSRP, −11.5 dB RSRQ and +8 dB SINR. Its best B1 entry agreed on identity, RSRP and RSRQ.</p>
+<p>The current C receiver requires a valid best result and Go reads only that block. This can hide ordinary measurements if they occur without a best result. An isolated synthetic test confirmed that a populated ordinary list alone produced no event. Adding the valid best result produced one event. The archive did not contain a list-only example. Multiple simultaneous candidates remain unverified.</p>
+<p><b>Value.</b> Preserve a valid ordinary list separately from the B1 result. Its SINR already adds a measurement. Qualify delivery before expanding the filter.</p></article>
+<article><div class="bar"><code>Y5 · QNWCFG and EDMFAPP 6,5</code><span class="badge Keep">Paired readings</span></div>
+<h3>Two ways to check an NR sighting</h3>
+<p>In 497 paired LTE-only samples the Quectel <code>errc_nr_meas</code> and EDMFAPP NR cell lists agreed on identity throughout. Thirty contained 641376 / 284. Two of those also contained 424130 / 237. None showed an NR carrier or a recorded NR access attempt. These are two readouts that could share the same data source.</p>
+<p>The n78 band appeared in 125 samples. Only 24 of those also contained 641376 / 284. Six sightings fell outside the band listing. Keep the timestamps separate. Use an existing snapshot for corroboration when available. Adding two polling loops would duplicate work.</p></article>
+<article><div class="bar"><a href="Modem%20Directory.html#MIPC-4410">AT ECELL and MIPC 0x4410</a><span class="badge Context">Deprioritised</span></div>
+<h3>ECELL stayed on the primary frequency</h3>
+<p>All 31 Y5 reads on EARFCN 76 included PCI 443. Twelve also had PCI 441 on 76. None showed the other four serving channels, 10220, 1363, 2850 and 6300, present in all 62 surrounding carrier snapshots. All 25 follow-up reads contained only 6175 / 273.</p>
+<p>This tests the AT path on P44. It does not establish a firmware-wide restriction on the native indication. The native decoder discards LTE neighbours, and the sampled caches gave no positive off-primary evidence. Reconsider only after a native record independently shows useful pre-add data. The 497 paired reads were a separate experiment.</p></article>
+</div>
+<div class="box extra"><details><summary>Other ICD records and the cost of collecting them</summary>
+<p><b>0x7101 and 0x9101.</b> No inter-frequency result appeared in the 71 valid LTE or 32 valid NR measurement arrays. The one 0x710A neighbour inventory was empty. They remain secondary to the observed LTE physical-layer results.</p>
+<p><b>0x9002 and 0x9022.</b> The first NR neighbour record in the addition window came at +589 ms, 150 ms after configuration. The first nearby synchronisation record came at +483 ms. These could help investigate reception after addition. Neither explained the pre-report observation here.</p>
+<p><b>Additional four-carrier check.</b> In the partial 10 December upload, 0x7101 identified serving frequencies 2850, 10220, 1363 and 76. All five 0x7002 neighbour PCIs shared those channels. Four were off the primary frequency. The 0x7001 subset alone missed the B1 serving channel. Compare neighbours against a current, complete serving list before describing any new frequency.</p>
+<p><b>Frame volume in the two 24 December sessions only.</b> The selected 0x7102 frames totalled 5,868 bytes, 0x7109 totalled 24,304 bytes, 0x7002 totalled 65,748 bytes and 0x9002 totalled 9,760 bytes including the 20-byte framing. Only five of 220 LTE neighbour frames were off-primary. Count these as historical frame volumes. The incremental router and modem costs and isolated delivery of 0x7002 are unknown.</p>
+</details></div>
+</section>
+<section><span class="label">03 &nbsp; / &nbsp; Priorities for the shared receiver</span>
+<h2>Three MIPC feeds to qualify first</h2>
+<div class="grid">
+<article><div class="bar"><code>ICD 0x7102</code><span class="badge Keep">Existing selection</span></div>
+<h3>Start with the network instructions</h3>
+<p>The current shared history follows NR B1 requests, reports and withdrawals. Extend the interpretation of the same RRC records to LTE objects, A5 events and their removal. This would show which EARFCNs are requested without an extra subscription. The physical-layer readings would still require a separate source.</p>
+<p>On Y5 the earlier n78 mapping was replaced by n28. A later n78 request used a new ID. Its uplink report came at +374 ms and an NR secondary-group configuration followed at +432 ms. A withdrawn mapping can be displayed even if its measurement is unknown.</p></article>
+<article><div class="bar"><a href="Modem%20Directory.html#MIPC-4403">0x4403 · PS</a><span class="badge First">New subscription candidate</span></div>
+<h3>Is EN-DC available or restricted?</h3>
+<p>Inspect <code>is_endc_available</code>, <code>is_dcnr_restricted</code> and <code>is_nr_available</code>. Separate cached EN-DC state and calculated 5G icon values. The four registration structures are all 40 bytes. Match by tag, since the same length can mean different fields. Missing flags remain unknown.</p>
+<p><b>Test first.</b> Compare the same anchor against GET_PS (040D/040E) and RRC transitions. The basic registration tag is 0x103 in the indication and 0x104 in the confirmation. Use 4408 for the SIB-related flag and 441E for camping context only if they add coverage. Neither proves a live NR carrier.</p></article>
+<article><div class="bar"><a href="Modem%20Directory.html#MIPC-440B">0x440B · CAINFO</a><span class="badge Next">Already requested</span></div>
+<h3>Which secondary cells became active?</h3>
+<p>There are four directional lists for LTE and NR. Each can include carrier index, channel, PCI, bandwidth, cell state and two codeword CQIs. Of the four 24-byte lists (tags 0x104 to 0x107) the helper reads only 0x106, keeping NR downlink band, PCI and channel. It cannot show an LTE change.</p>
+<p><b>Test first.</b> Check identity and activation against Carrier Detail. In 42 MC7510 comparisons a secondary state code changed while identities stayed fixed. Keep assignment, activation and per-carrier traffic separate. MAC totals cannot attribute bytes to a specific carrier.</p></article>
+<article><div class="bar"><a href="Modem%20Directory.html#MIPC-4419">0x4419 · PHYSICAL CHANNEL CONFIGS</a><span class="badge First">New subscription candidate</span></div>
+<h3>When did the carrier layout change?</h3>
+<p>The 24-byte base record and 40-byte v1 list carry PCI and status. The v1 record separates uplink and downlink channels and bandwidths. Four of 16 Y5 identity changes would be invisible to a count-only trigger. These describe the resulting channel layout. Compare additions and removals against 04C7/04C8 and existing snapshots.</p>
+<p><b>Test first.</b> Use a real change to mark old detail stale. Coalesce bursts and share the next read across viewers. Retain five-second full reads until coverage of missed transitions is known.</p></article>
+</div>
+<div class="focus"><b>Resolve a blind spot before expanding.</b> The helper reports “listening” if any subscription succeeds. Measure registration success, callback counts, accepted records, drops by reason and last arrival separately for each ID. Retain only counters and timestamps for these checks. No additional modem polls are needed for this instrumentation.</div>
+</section>
+<section><span class="label">04 &nbsp; / &nbsp; Signal control and sensitivity</span><h2>Show the gap to the network rule</h2>
+<div class="grid">
+<article><h3>Measured headroom</h3><p>For a matching, current B1 rule, show measured RSRP minus the decoded entry boundary, including known offsets and hysteresis. Show the required duration separately. A single sample cannot establish how long the filtered signal satisfied the rule.</p>
+<p>On Y5, an earlier 641376 instruction required filtered RSRP above −116 dBm for 256 ms. Later searches peaked at −117.25 dBm, 1.25 dB below that earlier reference. The rule was not captured in those later windows. This is a historical comparison only.</p>
+<p>In another 16 complete automatic Y5 windows, nine saw 641376. The strongest simultaneous reading was −117 dBm. Show detections per observed window alongside peak and age. Keep unobserved cells and missing samples distinct from weak readings.</p></article>
+<article><h3>Three different thresholds</h3>
+<p><b>Reporting.</b> 4402 gives headline signal. Investigate its raw quarter-unit fields without assuming extra accuracy. 040F sets cadence and change thresholds. On both units, interval-only writes cleared RSSI and RSRP thresholds. The other two fields were already zero. Explicit values preserved RSSI 5, error rate 0, RSRP 2 dB and SNR 0 dB at one second and again at five seconds. Verify with 0411/0412. Separate 049B criteria describe host reporting.</p>
+<p><b>Network rule.</b> B1 describes when to report a measurement. A2 and B1 offset controls 0461 and 0463 provide no qualified scale, effective readback or evidence of sensitivity gain.</p>
+<p><b>Receiver.</b> None of these 209 definitions establishes a feed of per-path search gain, detector thresholds or candidate elimination. Keep receiver selection automatic. 4004 has frequency and noise fields, but their units and relation to reception remain unverified.</p></article>
+</div>
+<div class="box extra"><p><b>What changes with one-second reporting?</b> In the matched 60-second comparison both devices delivered 60 distinct LTE timestamps, and MC7510 delivered 60 NR timestamps. Summed radio CPU on MC7510 went from 4.02% to 3.88% of one core and peak sampled RSS from 31.88 to 32.02 MiB. On Y5 the figures were 6.18% to 5.90% and 35.58 to 35.44 MiB. No clear increase was visible in that brief trial. Traffic varied and Y5 lacked WAN ping replies. This cannot establish a CPU saving or the cost of additional feeds.</p>
+<p><b>Where sensitivity disappears from view.</b> The separate P44 detector study found zero screened cells on nine command 4 pages with a recorded count and no cancellation. Command 3 returned PCI 284 twice. A missing report can arise before software has a cell to score. No indication in the review distinguishes that state from an unreported result. Leave receiver settings unchanged.</p></div></section>
+<section><span class="label">05 &nbsp; / &nbsp; Other opportunities</span><h2>Where extra events could explain behaviour</h2>
+<div class="box">
+<p><b>Limited aggregation.</b> 4435 distinguishes main and secondary group power-saving preference reports for carrier count, MIMO layers, bandwidth and DRX. Pair with 4436 overheating reports and 4002 temperature. Report status does not give the requested limit or establish that the network applied it.</p>
+<p><b>Benefit after addition.</b> 420D includes separate secondary DL and UL capacity estimates in dual connectivity. Compare with observed NR MAC activity. Do not sum estimates whose scope overlaps. 4429 gives a compact CA state and 440F gives secondary counts if the detailed feed is incomplete.</p>
+<p><b>Mobility or failure.</b> 4409 can add signalling state. 4439 carries handover results and 4437 includes secondary-group timer changes. A handover failure, a NAS reject, the loss of an RRC mapping and a missing callback are four different things.</p>
+<p><b>What the user should see.</b> Identify the LTE anchor, rule ID and lifetime, frequency, optional PCI, best and last measurement, margin, report, configuration, activation and first traffic evidence. End a record with the observed release or remapping, or “no further event observed”. Never count silence as rejection. Invalidate associations on a new RRC context or clock reset.</p>
+</div></section>
+<section id="catalogue"><span class="label">06 &nbsp; / &nbsp; Complete assessment</span>
+<div class="bar"><h2>All 209 indications</h2><a href="indication-review.csv">Open the CSV</a></div>
+<div class="box">
+<p>Qualify three first. Five already deliver useful readings. Ten merit a second pass, ten need research and 49 provide supporting context, including ECELL. The other 132 fall outside this radio view. Priority applies to this use case only.</p>
+<div class="controls"><label>Search names, members or findings<input id="query" type="search" placeholder="Try 4403, cell_state, noise or restriction"></label>
+<label>Priority<select id="tier"><option value="">All priorities</option><option value="First">Qualify first (3)</option><option value="Keep">Already used (5)</option><option value="Next">Second pass (10)</option><option value="Research">Research only (10)</option><option value="Context">Supporting context (49)</option><option value="Exclude">Outside scope (132)</option></select></label>
+<label>Family<select id="family"><option value="">All families</option><option value="APN">APN (3)</option><option value="CALL">CALL (34)</option><option value="DATA">DATA (27)</option><option value="ECALL">ECALL (1)</option><option value="EMBMS">EMBMS (5)</option><option value="IMS">IMS (10)</option><option value="INTERNAL">INTERNAL (4)</option><option value="NW">NW (55)</option><option value="PHB">PHB (1)</option><option value="SIM">SIM (20)</option><option value="SMS">SMS (8)</option><option value="SS">SS (5)</option><option value="STK">STK (3)</option><option value="SYS">SYS (25)</option><option value="WFC">WFC (8)</option></select></label>
+<button id="clear" type="button">Reset</button></div>
+<div id="n" role="status" aria-live="polite">209 of 209</div>
+<table><thead><tr><th>Indication</th><th>Priority and evidence</th><th>SuperConsole use and limits</th></tr></thead><tbody>
+<tr data-tier="First" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4403">0x4403</a><code>MIPC_NW_PS_IND</code></td>
+<td><span class="badge First">Qualify first</span><small>Definition only in this review</small></td>
+<td><b>EN-DC availability and restriction on the LTE anchor</b><p>Keep availability, restriction, cached connection and icon calculations separate. The 40-byte basic and extended records differ. Match tag and version with 040D/040E on the same anchor. 0495 can affect caching. Never treat a flag as an assignment.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match · P35 size and member checks (bytes) nw_ps_reg_info 40, nw_gsm_cell 160, nw_umts_cell 156, nw_lte_cell 180, nw_nr_cell 184, nw_cdma_cell 44, nw_extend_ps_reg_info 40, nw_ps_reg_info_v1 40, nw_extend_ps_reg_info_v1 40, nw_nr_cell_v2 208, nw_cdma_cell_v1 44</p>
+<code>TACH, DATA_SPEED, NW_FREQUENCY, REG_INFO, CELL_TYPE, CELL_INFO, GSM_CELL_INFO, UMTS_CELL_INFO, LTE_CELL_INFO, NR_CELL_INFO, CDMA_CELL_INFO, EXTEND_REG_INFO, REG_INFO_V1, EXTEND_REG_INFO_V1, NR_CELL_INFO_V2, CDMA_CELL_INFO_V1</code><code>nw_ps_reg_info — stat, rat, reason_for_denial, max_data_calls, is_vops_supported, is_emc_bearer_supported, is_endc_available, is_dcnr_restricted, is_nr_available, roaming_ind, is_in_prl, def_roaming_ind, cell_id, cache_endc_connect, lac_tac | nw_gsm_cell — state, provider_id, lac, cid, ta, arfcn, base_station_id, rx_level, bitErrorRate, registered, long_name, short_name | nw_umts_cell — state, provider_id, lac, cid, uarfcn, psc, rscp, ecno, registered, long_name, short_name | nw_lte_cell — state, provider_id, cid, earfcn, physical_cell_id, tac, rsrp, rsrq, ta, rsrp_in_qdbm, rsrq_in_qdbm, rssnr, cqi, dl_freq_band, registered, long_name, short_name | nw_nr_cell — state, provider_id, cid, physical_cell_id, nr_arfcn, tac, rsrp, rsrq, sinr, ta, csirsrp, csirsrq, csisinr, dl_freq_band, registered, long_name, short_name | nw_cdma_cell — networkId, systemId, basestationId, longitude, latitude, dbm_cdma, ecio_cdma, dbm_evdo, ecio_evdo, snr_evdo, state, registered | nw_extend_ps_reg_info — stat, rat, reason_for_denial, max_data_calls, is_vops_supported, is_emc_bearer_supported, is_endc_available, is_endc_available_calc, is_dcnr_restricted, is_nr_available, is_nr_available_calc, roaming_ind, is_in_prl, def_roaming_ind, cell_id | nw_ps_reg_info_v1 — stat, padding1, rat, reason_for_denial, max_data_calls, is_vops_supported, is_emc_bearer_supported, is_endc_available, is_dcnr_restricted, is_nr_available, roaming_ind, is_in_prl, padding2, def_roaming_ind, cell_id, cache_endc_connect, padding3, lac_tac | nw_extend_ps_reg_info_v1 — stat, padding1, rat, reason_for_denial, max_data_calls, is_vops_supported, is_emc_bearer_supported, is_endc_available, is_endc_available_calc, is_dcnr_restricted, is_nr_available, is_nr_available_calc, roaming_ind, is_in_prl, padding2, def_roaming_ind, padding, cell_id | nw_nr_cell_v2 — state, provider_id, cid, physical_cell_id, nr_arfcn, tac, rsrp, rsrq, sinr, ta, csirsrp, csirsrq, csisinr, dl_freq_band, registered, long_name, short_name, csi_cqi_table_index, csi_cqi_report_num, csi_cqi_report_list, padding | nw_cdma_cell_v1 — networkId, systemId, basestationId, longitude, latitude, dbm_cdma, ecio_cdma, dbm_evdo, ecio_evdo, snr_evdo, state, registered, padding</code></details></td></tr>
+<tr data-tier="First" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-440B">0x440B</a><code>MIPC_NW_CAINFO_IND</code></td>
+<td><span class="badge First">Qualify first</span><small>Subscription attempted, delivery unresolved</small></td>
+<td><b>Carrier state, identity and CQI by direction</b><p>Four directional lists use 24-byte records. The helper selects only NR DL identity. Decode LTE as well, validate state codes against 1101/1102 and keep scheduling separate. 04FD/04FE describes a latest CA snapshot.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match · P35 size and member checks (bytes) nw_lte_nr_ca_info 24, nw_lte_nr_ca_ext_info 8</p>
+<code>LTE_DL_SERVING_CELL_COUNT, LTE_UL_SERVING_CELL_COUNT, NR_DL_SERVING_CELL_COUNT, NR_UL_SERVING_CELL_COUNT, LTE_DL_SERVING_CELL_LIST, LTE_UL_SERVING_CELL_LIST, NR_DL_SERVING_CELL_LIST, NR_UL_SERVING_CELL_LIST, LTE_DL_SERVING_CELL_EXT_INFO_LIST, LTE_UL_SERVING_CELL_EXT_INFO_LIST, NR_DL_SERVING_CELL_EXT_INFO_LIST, NR_UL_SERVING_CELL_EXT_INFO_LIST</code><code>nw_lte_nr_ca_info — cell_index, cell_state, cc_cw0_cqi, cc_cw1_cqi, cell_bandwidth, cell_band, cc_pci, cc_arfcn, cell_bandwidth_str | nw_lte_nr_ca_ext_info — LAC, Frequency</code></details></td></tr>
+<tr data-tier="First" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4419">0x4419</a><code>MIPC_NW_PHYSICAL_CHANNEL_CONFIGS_IND</code></td>
+<td><span class="badge First">Qualify first</span><small>Definition only in this review</small></td>
+<td><b>Physical channel changes and carrier role</b><p>Check 24-byte legacy and 40-byte v1 records by tag. Match status, PCI and channel to 04C7/04C8. Four Y5 identity changes retained the carrier count. No pre-add measurements.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match · P35 size and member checks (bytes) physical_channel_info 24, physical_channel_info_v1 40</p>
+<code>PHYSICAL_CH_INFO_LIST_COUNT, PHYSICAL_CH_INFO_LIST, PHYSICAL_CH_INFO_LIST_V1</code><code>physical_channel_info — rat, status, cell_bandwidth_downlink, channel_number, num_cids, physical_cell_id | physical_channel_info_v1 — rat, status, cell_bandwidth_downlink, cell_bandwidth_uplink, downlink_channel_number, uplink_channel_number, num_cids, physical_cell_id, band, frequency_range</code></details></td></tr>
+<tr data-tier="Keep" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4402">0x4402</a><code>MIPC_NW_SIGNAL_IND</code></td>
+<td><span class="badge Keep">Already used</span><small>P44/P35 saved readings</small></td>
+<td><b>Fresh LTE and NR signal cards</b><p>Mapped LTE/NR records are 24/28 bytes. The helper forwards the first 16. The separate 56-byte raw layout has quarter-unit fields but no PCI. Verify that tag before using it. 040F/0411 set and read reporting parameters. No RF gain control.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match · P35 size and member checks (bytes) nw_gsm_signal_strength 12, nw_umts_signal_strength 16, nw_lte_signal_strength 24, nw_nr_signal_strength 28, nw_raw_signal_info 56, nw_cdma_signal_strength 12</p>
+<code>SIGNAL_STRENGTH_INTERVAL, RSSI_THRESHOLD, ERR_RATE_THRESHOLD, RSRP_THRESHOLD, SNR_THRESHOLD, SIGNAL_TYPE, GSM_SIGNAL, UMTS_SIGNAL, LTE_SIGNAL, NR_SIGNAL, RAW_SIGNAL_INFO_LIST, RAW_SIGNAL_INFO_COUNT, CDMA_SIGNAL</code><code>nw_gsm_signal_strength — signal_strength, bit_error_rate, timing_advance | nw_umts_signal_strength — signal_strength, bit_error_rate, rscp, ecno | nw_lte_signal_strength — signal_strength, rsrp, rsrq, rssnr, cqi, timing_advance | nw_nr_signal_strength — signal_strength, ss_rsrp, ss_rsrq, ss_sinr, csi_rsrp, csi_rsrq, csi_sinr | nw_raw_signal_info — sig1, sig2, rssi_in_qdbm, rscp_in_qdbm, ecn0_in_qdbm, rsrq_in_qdbm, rsrp_in_qdbm, eact, sig3, serv_band, second_rsrq_in_qdbm, second_rsrp_in_qdbm, second_sig3, signal_type | nw_cdma_signal_strength — dbm, ecio, snr</code></details></td></tr>
+<tr data-tier="Keep" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-4009">0x4009</a><code>MIPC_SYS_EL2_MAC_UL_IND</code></td>
+<td><span class="badge Keep">Already used</span><small>P44/P35 saved readings</small></td>
+<td><b>LTE uplink MAC rate</b><p>One aggregate direction. No per-carrier attribution or candidate evidence.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TX_BPS</code><code></code></details></td></tr>
+<tr data-tier="Keep" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-400A">0x400A</a><code>MIPC_SYS_EL2_MAC_DL_IND</code></td>
+<td><span class="badge Keep">Already used</span><small>P44/P35 saved readings</small></td>
+<td><b>LTE downlink MAC rate</b><p>Use as load context. Active grants and bytes on a specific carrier still need a separate measurement.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TX_BPS</code><code></code></details></td></tr>
+<tr data-tier="Keep" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-400D">0x400D</a><code>MIPC_SYS_NL2_MAC_UL_IND</code></td>
+<td><span class="badge Keep">Already used</span><small>P44/P35 saved readings</small></td>
+<td><b>NR uplink MAC rate</b><p>Compare with 420D estimates and separate traffic from NR assignment. Zero does not establish the absence of a configured NR carrier.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TX_BPS</code><code></code></details></td></tr>
+<tr data-tier="Keep" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-400E">0x400E</a><code>MIPC_SYS_NL2_MAC_DL_IND</code></td>
+<td><span class="badge Keep">Already used</span><small>P44/P35 saved readings</small></td>
+<td><b>NR downlink MAC rate</b><p>Useful evidence of NR activity following configuration. It cannot identify which NR component carried data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TX_BPS</code><code></code></details></td></tr>
+<tr data-tier="Next" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4408">0x4408</a><code>MIPC_NW_CS_IND</code></td>
+<td><span class="badge Next">Second pass</span><small>Definition only in this review</small></td>
+<td><b>EN-DC broadcast and restriction context</b><p>INFO and INFO_V1 include endc_sib_status, endc_available and dcnr_restricted. Check whether a data-only CPE publishes changes. Do not assume identical semantics to 4403.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match · P35 size and member checks (bytes) nw_reg_change_info 32, nw_gsm_cell 160, nw_umts_cell 156, nw_lte_cell 180, nw_nr_cell 184, nw_cdma_cell 44, nw_reg_change_info_v1 32, nw_nr_cell_v2 208, nw_cdma_cell_v1 44</p>
+<code>INFO, CELL_TYPE, CELL_INFO, GSM_CELL_INFO, UMTS_CELL_INFO, LTE_CELL_INFO, NR_CELL_INFO, CDMA_CELL_INFO, INFO_V1, NR_CELL_INFO_V2, CDMA_CELL_INFO_V1</code><code>nw_reg_change_info — stat, lac_tac, cell_id, eact, rac, nw_existence, roam_indicator, cause_type, reject_cause, dcnr_restricted, endc_sib_status, endc_available | nw_gsm_cell — state, provider_id, lac, cid, ta, arfcn, base_station_id, rx_level, bitErrorRate, registered, long_name, short_name | nw_umts_cell — state, provider_id, lac, cid, uarfcn, psc, rscp, ecno, registered, long_name, short_name | nw_lte_cell — state, provider_id, cid, earfcn, physical_cell_id, tac, rsrp, rsrq, ta, rsrp_in_qdbm, rsrq_in_qdbm, rssnr, cqi, dl_freq_band, registered, long_name, short_name | nw_nr_cell — state, provider_id, cid, physical_cell_id, nr_arfcn, tac, rsrp, rsrq, sinr, ta, csirsrp, csirsrq, csisinr, dl_freq_band, registered, long_name, short_name | nw_cdma_cell — networkId, systemId, basestationId, longitude, latitude, dbm_cdma, ecio_cdma, dbm_evdo, ecio_evdo, snr_evdo, state, registered | nw_reg_change_info_v1 — stat, padding1, lac_tac, cell_id, eact, rac, nw_existence, roam_indicator, cause_type, reject_cause, dcnr_restricted, endc_sib_status, endc_available, padding2 | nw_nr_cell_v2 — state, provider_id, cid, physical_cell_id, nr_arfcn, tac, rsrp, rsrq, sinr, ta, csirsrp, csirsrq, csisinr, dl_freq_band, registered, long_name, short_name, csi_cqi_table_index, csi_cqi_report_num, csi_cqi_report_list, padding | nw_cdma_cell_v1 — networkId, systemId, basestationId, longitude, latitude, dbm_cdma, ecio_cdma, dbm_evdo, ecio_evdo, snr_evdo, state, registered, padding</code></details></td></tr>
+<tr data-tier="Next" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-441E">0x441E</a><code>MIPC_NW_CAMP_STATE_IND</code></td>
+<td><span class="badge Next">Second pass</span><small>Definition only in this review</small></td>
+<td><b>Availability when camping on an anchor</b><p>Shares the basic PS registration structure, including the cached EN-DC flag. Prefer this as a fallback when 4403 lacks transitions.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match · P35 size and member checks (bytes) nw_ps_reg_info 40</p>
+<code>REG_INFO, PLMN_ID, NW_NAME</code><code>nw_ps_reg_info — stat, rat, reason_for_denial, max_data_calls, is_vops_supported, is_emc_bearer_supported, is_endc_available, is_dcnr_restricted, is_nr_available, roaming_ind, is_in_prl, def_roaming_ind, cell_id, cache_endc_connect, lac_tac</code></details></td></tr>
+<tr data-tier="Next" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4409">0x4409</a><code>MIPC_NW_CSCON_IND</code></td>
+<td><span class="badge Next">Second pass</span><small>Definition only in this review</small></td>
+<td><b>Signalling connection transitions</b><p>Distinguish an idle window from a connected one. Compare with 1151/1152. The detailed state field is described for UTRAN. Use the RRC reader to establish NR request withdrawal.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match · P35 size and member checks (bytes) nw_cscon_status 4</p>
+<code>STATUS</code><code>nw_cscon_status — mode, state, access, core_network</code></details></td></tr>
+<tr data-tier="Next" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4424">0x4424</a><code>MIPC_NW_CH_INFO_IND</code></td>
+<td><span class="badge Next">Second pass</span><small>Definition only in this review</small></td>
+<td><b>Camped band and channel with EN-DC flag</b><p>No PCI. Use for changing anchor context only. This is the camped channel, not a candidate frequency.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>RAT, BAND, CHANNEL, IS_ENDC</code><code></code></details></td></tr>
+<tr data-tier="Next" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4426">0x4426</a><code>MIPC_NW_NR_CA_BAND_IND</code></td>
+<td><span class="badge Next">Second pass</span><small>Definition only in this review</small></td>
+<td><b>NR serving bands and EN-DC flag</b><p>Compare with 04C3/04C4. The list lacks PCI and channel, so two n78 cells need additional evidence.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match · P35 size and member checks (bytes) nr_ca_band 40</p>
+<code>IS_ENDC, BAND_NUM, BAND</code><code>nr_ca_band — band</code></details></td></tr>
+<tr data-tier="Next" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4429">0x4429</a><code>MIPC_NW_CA_INFO_IND</code></td>
+<td><span class="badge Next">Second pass</span><small>Definition only in this review</small></td>
+<td><b>Compact aggregation state and bandwidths</b><p>The 24-byte summary carries CA state and five bandwidth slots. Compare 049D/049E. Its state values cannot be assumed to decode directional 440B. No identity.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match · P35 size and member checks (bytes) nw_ecainfo 24</p>
+<code>CAINFO</code><code>nw_ecainfo — ca_info, pcell_bw, scell_bw1, scell_bw2, scell_bw3, scell_bw4</code></details></td></tr>
+<tr data-tier="Next" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-440F">0x440F</a><code>MIPC_NW_PSBEARER_IND</code></td>
+<td><span class="badge Next">Second pass</span><small>Definition only in this review</small></td>
+<td><b>Secondary carrier counts for each direction</b><p>Use DL and UL count changes only as hints. Four of 16 Y5 identity changes kept the same count in archived comparisons.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CELL_DATA_SPEED_SUPPORT, MAX_DATA_BEARER_CAPABILITY, SEC_CELL_NUM_IN_DL, SEC_CELL_NUM_IN_UL</code><code></code></details></td></tr>
+<tr data-tier="Next" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4439">0x4439</a><code>MIPC_NW_HANDOVER_INFO_IND</code></td>
+<td><span class="badge Next">Second pass</span><small>Definition only in this review</small></td>
+<td><b>Handover outcome with source and target channels</b><p>Record successful and failed moves separately. A handover is a different event from adding an NR secondary group.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match · P35 size and member checks (bytes) nw_handover_rat_info 32, nw_handover_rat_info_v1 32</p>
+<code>HO_TYPE, HO_RESULT, SOURCE_RAT_INFO, TARGET_RAT_INFO, SOURCE_RAT_INFO_V1, TARGET_RAT_INFO_V1</code><code>nw_handover_rat_info — para_number, rat, mcc, mnc, mnc_digit_num, padding1, area_code, cell_id, band, padding2, arfcn | nw_handover_rat_info_v1 — cell_id, para_number, rat, mnc_digit_num, padding1, mcc, mnc, band, padding2, area_code, arfcn, padding3</code></details></td></tr>
+<tr data-tier="Next" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4444">0x4444</a><code>MIPC_NW_CONFIGURED_BAND_UNSUPPORT_IND</code></td>
+<td><span class="badge Next">Second pass</span><small>Definition only in this review</small></td>
+<td><b>Warn about an unsupported configured band</b><p>Display the offending LTE or NR band only when populated. No conclusion about a complete CA combination or network admission.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>UNSUPPORTED_RAT, LTE_BAND_TLV_ARRAY, NR_BAND_TLV_ARRAY</code><code></code></details></td></tr>
+<tr data-tier="Next" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-420D">0x420D</a><code>MIPC_DATA_LINK_CAPACITY_ESTIMATE_IND</code></td>
+<td><span class="badge Next">Second pass</span><small>Definition only in this review</small></td>
+<td><b>Secondary capacity estimates in dual connectivity</b><p>Secondary uplink and downlink estimates in kbit/s could explain limited benefit after addition. 021D sets reporting criteria. Do not add them to the primary estimate without establishing its scope. Distinct from traffic and pre-add eligibility.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>DL_KBPS, UL_KBPS, SECOND_DL_KBPS, SECOND_UL_KBPS</code><code></code></details></td></tr>
+<tr data-tier="Research" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-4004">0x4004</a><code>MIPC_SYS_ADPCLK_IND</code></td>
+<td><span class="badge Research">Research only</span><small>Definition only in this review</small></td>
+<td><b>Possible frequency-specific noise context</b><p>Centre frequency, spread, noise power, relative strength and connection state. Unknown scale, receiver relevance and cadence. No PCI. Compare with 0025/0026. The unsigned noise word has no documented dBm conversion. Do not label it a noise floor.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match · P35 size and member checks (bytes) sys_adpclk_freq_info 24</p>
+<code>FREQ_INFO_COUNT, FREQ_INFO_LIST</code><code>sys_adpclk_freq_info — center_frequency, frequency_spread, noise_power, relative_signal_strength, connect_status</code></details></td></tr>
+<tr data-tier="Research" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4435">0x4435</a><code>MIPC_NW_NRRC_POWERSAVING_UAI_IND</code></td>
+<td><span class="badge Research">Research only</span><small>Definition only in this review</small></td>
+<td><b>Power-saving preference reports by cell group</b><p>Observe report status for carrier count, bandwidth, MIMO layers, DRX and scheduling offset. No requested values, grant or proof of a cap.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CELL_GROUP_ID, MAXCC_PREFERENCE_STATUS, MAXMIMO_LAYERPREFERENCE_STATUS, DRX_PREFERENCE_STATUS, MAXBW_PREFERENCE_STATUS, MINSCHEDULINGOFFSET_PREFERENCE_STATUS</code><code></code></details></td></tr>
+<tr data-tier="Research" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4436">0x4436</a><code>MIPC_NW_NRRC_OVERHEATINGASSISTANCE_UAI_IND</code></td>
+<td><span class="badge Research">Research only</span><small>Definition only in this review</small></td>
+<td><b>Overheating assistance report status</b><p>Correlate a sent report with temperature and a later reduction in carriers or layers. The report alone cannot establish throttling.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>REPORT_STATUS</code><code></code></details></td></tr>
+<tr data-tier="Research" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-4002">0x4002</a><code>MIPC_SYS_THERMAL_SENSOR_IND</code></td>
+<td><span class="badge Research">Research only</span><small>Definition only in this review</small></td>
+<td><b>Temperature and threshold context</b><p>Check sensor identity, scale and cadence against 0011/0012 or 0065/0066. A threshold crossing does not prove a radio limit.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match · P35 size and member checks (bytes) sys_thermal_sensor_config 28, sys_thermal_sensor_info 8, sys_thermal_sensor_config_e 28, sys_thermal_sensor_info_e 8</p>
+<code>TEMPERATURE, THRESHOLD, INFO_COUNT, INFO, CONFIG_E, INFO_E</code><code>sys_thermal_sensor_config — enable, sensor_id, alarm_id, threshold, hysteresis, interval, alarm_type | sys_thermal_sensor_info — sensor_id, temperature | sys_thermal_sensor_config_e — enable, sensor_id, alarm_id, threshold, hysteresis, interval, alarm_type | sys_thermal_sensor_info_e — sensor_id, temperature</code></details></td></tr>
+<tr data-tier="Research" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4437">0x4437</a><code>MIPC_NW_NRRC_TIMER_STATUS_IND</code></td>
+<td><span class="badge Research">Research only</span><small>Definition only in this review</small></td>
+<td><b>Secondary group timer evidence</b><p>T304_SCG and other named timer events could help time failed transitions. This does not expose B1 time-to-trigger progress or a rejection cause.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TIMER_NAME, TIMER_STATUS, TIMER_VALUE</code><code></code></details></td></tr>
+<tr data-tier="Research" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4421">0x4421</a><code>MIPC_NW_ETXPWR_IND</code></td>
+<td><span class="badge Research">Research only</span><small>Definition only in this review</small></td>
+<td><b>Uplink transmit power in eighths of a dBm</b><p>Documented ACT values cover UTRAN and LTE. Compare against serving-cell uplink power under load. No direct NR receiver sensitivity measurement.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>ACT, TX_POWER</code><code></code></details></td></tr>
+<tr data-tier="Research" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4422">0x4422</a><code>MIPC_NW_ETXPWRSTUS_IND</code></td>
+<td><span class="badge Research">Research only</span><small>Definition only in this review</small></td>
+<td><b>High or low transmit-power event and SAR scenario</b><p>Look for coincidence with uplink problems. 0047/0048 is a SAR cross-check. No applied power limit or receive gain is supplied.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>EVENT, SAR_SCENARIO_INDEX</code><code></code></details></td></tr>
+<tr data-tier="Research" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4431">0x4431</a><code>MIPC_NW_ENWCFGINFO_IND</code></td>
+<td><span class="badge Research">Research only</span><small>Definition only in this review</small></td>
+<td><b>Changes in reported 4×4 and QAM state</b><p>Potential configuration context. Do not convert these flags into instantaneous MIMO rank, throughput or a per-carrier modulation sample.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>4X4MINO_STATE, 256QAM_STATE, 64QAM_STATE</code><code></code></details></td></tr>
+<tr data-tier="Research" data-family="WFC">
+<td><a href="Modem%20Directory.html#MIPC-4B00">0x4B00</a><code>MIPC_WFC_CELL_SIGNAL_IND</code></td>
+<td><span class="badge Research">Research only</span><small>Definition only in this review</small></td>
+<td><b>Alternate type-specific cellular signal alert</b><p>Wi-Fi calling context. 0B00 describes its own time and thresholds. No PCI, uncertain enablement and scale for quality metrics. Existing 4402 has stronger evidence.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>SIGNAL_TYPE, VALUE</code><code></code></details></td></tr>
+<tr data-tier="Research" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4417">0x4417</a><code>MIPC_NW_NETWORK_INFO_IND</code></td>
+<td><span class="badge Research">Research only</span><small>Definition only in this review</small></td>
+<td><b>Unclassified network information</b><p>Opaque type and value. Reassess only if a saved payload resolves the subtype and adds something beyond known feeds.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TYPE, NW_INFO</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4410">0x4410</a><code>MIPC_NW_ECELL_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Subscription attempted, delivery unresolved</small></td>
+<td><b>Serving and neighbour context only</b><p>Y5 AT ECELL stayed on the primary EARFCN in 56 reads. Native 4410 has distinct LTE and NR layouts but no verified off-primary sample in this audit. The helper limits accepted layouts and the decoder drops LTE neighbours. Reconsider only with an identified native pre-add measurement.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match · P35 size and member checks (bytes) nw_gsm_cell 160, nw_umts_cell 156, nw_tdscdma_cell 4, nw_lte_cell 180, nw_cdma_cell 44, nw_nr_cell 184</p>
+<code>GSM_CELL_COUNT, GSM_CELL_LIST, UMTS_CELL_COUNT, UMTS_CELL_LIST, TDSCDMA_CELL_COUNT, TDSCDMA_CELL_LIST, LTE_CELL_COUNT, LTE_CELL_LIST, CDMA_CELL_COUNT, CDMA_CELL_LIST, NR_CELL_COUNT, NR_CELL_LIST, FAIL_CAUSE</code><code>nw_gsm_cell — state, provider_id, lac, cid, ta, arfcn, base_station_id, rx_level, bitErrorRate, registered, long_name, short_name | nw_umts_cell — state, provider_id, lac, cid, uarfcn, psc, rscp, ecno, registered, long_name, short_name | nw_tdscdma_cell — TBD | nw_lte_cell — state, provider_id, cid, earfcn, physical_cell_id, tac, rsrp, rsrq, ta, rsrp_in_qdbm, rsrq_in_qdbm, rssnr, cqi, dl_freq_band, registered, long_name, short_name | nw_cdma_cell — networkId, systemId, basestationId, longitude, latitude, dbm_cdma, ecio_cdma, dbm_evdo, ecio_evdo, snr_evdo, state, registered | nw_nr_cell — state, provider_id, cid, physical_cell_id, nr_arfcn, tac, rsrp, rsrq, sinr, ta, csirsrp, csirsrq, csisinr, dl_freq_band, registered, long_name, short_name</code></details></td></tr>
+<tr data-tier="Context" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4401">0x4401</a><code>MIPC_NW_REGISTER_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Registration transition</b><p>Useful for connection history. Registration errors are distinct from aggregation failures. The reference marks FAIL_CAUSE invalid for this indication.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>STATE, NW_ERR, MODE, DATA_SPEED, NW_NAME, ROAMING_TEXT, FAIL_CAUSE, NW_LONG_NAME</code><code>nw_reg_state — ps_state, cs_state, plmn, padding, cs_plmn, padding2, lac, cs_lac, ci, cs_ci, is_roaming, cs_is_roaming, padding3</code></details></td></tr>
+<tr data-tier="Context" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4404">0x4404</a><code>MIPC_NW_RADIO_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Radio power state</b><p>Invalidate stale serving data on radio shutdown. No per-cell evidence.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>SW_STATE, HW_STATE</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4407">0x4407</a><code>MIPC_NW_LOCATION_INFO_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Location or serving identity transition</b><p>Use an anonymous anchor-change marker if needed. Avoid retaining location identifiers.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>INFO, INFO_V1</code><code>nw_location_info — location_area_code, tracking_area_code, cell_id | nw_location_info_v1 — location_area_code, tracking_area_code, cell_id</code></details></td></tr>
+<tr data-tier="Context" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-440E">0x440E</a><code>MIPC_NW_EGMSS_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>System selection or current access technology</b><p>Useful for changes in technology. Preference and selection state cannot establish an active secondary carrier.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>RAT, MCC, STATUS, CUR_REPORTED_RAT, IS_HOME_COUNTRY</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-441D">0x441D</a><code>MIPC_NW_CURRENT_RAT_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>System selection or current access technology</b><p>Useful for changes in technology. Preference and selection state cannot establish an active secondary carrier.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CURRENT_BIT_RAT, CURRENT_RAT, PREFER_RAT</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4412">0x4412</a><code>MIPC_NW_IRAT_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Inter-technology transition status</b><p>Use as corroboration for mobility if 4439 is missing. No channel or secondary group identity.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>INFO</code><code>nw_irat_info — irat_status, is_successful</code></details></td></tr>
+<tr data-tier="Context" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4413">0x4413</a><code>MIPC_NW_EREGINFO_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Routing or tracking area update</b><p>A registration event may coincide with a move. It says nothing about the candidate set.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>ACT, EVENT_TYPE</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4414">0x4414</a><code>MIPC_NW_EMODCFG_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Reported modulation</b><p>Insufficient carrier and direction detail for Carrier Detail. Existing scheduling evidence is stronger.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>MODULATION</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4415">0x4415</a><code>MIPC_NW_EPCELLINFO_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>LTE primary band</b><p>Useful fallback on older builds. Band alone cannot identify an anchor or candidate.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>LTE_BAND</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-441B">0x441B</a><code>MIPC_NW_BARRING_INFO_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Service barring timeline</b><p>May explain service denial. Barring applies to services and does not show a cell failing a measurement rule.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>COUNT, BARRING_LIST, RAT</code><code>nw_barring_info — service_type, barring_type, factor, time_seconds, is_barred</code></details></td></tr>
+<tr data-tier="Context" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-441C">0x441C</a><code>MIPC_NW_RADIO_CAPABILITY_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Current radio capability mask</b><p>Capability changes can explain loss of a technology. It gives no serving combination or RF margin.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>RADIO_CAPABILITY</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-441F">0x441F</a><code>MIPC_NW_NR_SWITCH_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>NR SIM selection</b><p>Potential multi-SIM diagnostic. The payload names the NR SIM, without a candidate or activation state.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>NR_SIM</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4427">0x4427</a><code>MIPC_NW_NR_SCS_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>NR subcarrier spacing</b><p>Supplement serving context in kHz. No channel identity, per-cell breakdown or eligibility.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>SCS</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-442F">0x442F</a><code>MIPC_NW_ENWREJAC_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Access or session rejection reasons</b><p>Potential Health &amp; Events explanation for lost service. NAS and session rejects do not prove the network refused an NR secondary cell.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>AUTH_REJ_CAUSE, MM_LU_REJ_CAUSE, ATTACH_REJ_CAUSE, REG_UPDATE_REJ_CAUSE, MM_LU_ATTEMPT_COUNTER, ATTACH_ATTEMPT_COUNTER, REG_UPDATE_ATTEMPT_COUNTER, RAT, SERVICE_REJ_CAUSE, ESM_REJ_CAUSE, PROC_RESULT, NAS_PROC, PLMN_ID</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-4212">0x4212</a><code>MIPC_DATA_NETWORK_REJECT_CAUSE_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Access or session rejection reasons</b><p>Potential Health &amp; Events explanation for lost service. NAS and session rejects do not prove the network refused an NR secondary cell.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>EMM_CAUSE, ESM_CAUSE, EVENT</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-4218">0x4218</a><code>MIPC_DATA_PDN_NW_CAUSE_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Access or session rejection reasons</b><p>Potential Health &amp; Events explanation for lost service. NAS and session rejects do not prove the network refused an NR secondary cell.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>EMM_CAUSE, ESM_CAUSE, APN</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4434">0x4434</a><code>MIPC_NW_NRRC_RRC_RELEASE_UAI_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>RRC release preference signalling</b><p>Reports a preference, not a release. Resolve the SDK comment versus enum discrepancy before decoding preferred state.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>REPORT_STATUS, CONNECTED_REPORTING, PREFERRED_RRC_STATE</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-4003">0x4003</a><code>MIPC_SYS_CONFIG_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Configuration or operator profile changes</b><p>Correlate profile changes with capability changes. No per-frequency decision evidence.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>REASON, CLASS</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-4005">0x4005</a><code>MIPC_SYS_MCF_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Configuration or operator profile changes</b><p>Correlate profile changes with capability changes. No per-frequency decision evidence.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TYPE, RESULT</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-4006">0x4006</a><code>MIPC_SYS_SBP_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Configuration or operator profile changes</b><p>Correlate profile changes with capability changes. No per-frequency decision evidence.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>SBP_ID, SIM_SBP_ID</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-4012">0x4012</a><code>MIPC_SYS_MD_INIT_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Modem health and lifecycle</b><p>Possible restart, warning or protective-action context. Keep a bounded event marker and exclude raw diagnostic text.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>INIT_ID</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-4013">0x4013</a><code>MIPC_SYS_WARNING_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Modem health and lifecycle</b><p>Possible restart, warning or protective-action context. Keep a bounded event marker and exclude raw diagnostic text.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>INFO</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-4014">0x4014</a><code>MIPC_SYS_NV_SIG_ERR_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Modem health and lifecycle</b><p>Possible restart, warning or protective-action context. Keep a bounded event marker and exclude raw diagnostic text.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>ERROR_CODE</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-4016">0x4016</a><code>MIPC_SYS_THERMAL_ACTUATOR_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Modem health and lifecycle</b><p>Possible restart, warning or protective-action context. Keep a bounded event marker and exclude raw diagnostic text.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>IMS_ONLY_IND, FLIGHT_MODE_IND, CHARGE_IND</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-4007">0x4007</a><code>MIPC_SYS_EL2_IP_UL_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Compare IP, PDCP and MAC rate layers</b><p>These are separate accounting layers. Test timing and scope before interpreting differences. Never sum across layers.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TX_BPS</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-4008">0x4008</a><code>MIPC_SYS_EL2_IP_DL_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Compare IP, PDCP and MAC rate layers</b><p>These are separate accounting layers. Test timing and scope before interpreting differences. Never sum across layers.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TX_BPS</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-400B">0x400B</a><code>MIPC_SYS_EL2_PDCP_UL_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Compare IP, PDCP and MAC rate layers</b><p>These are separate accounting layers. Test timing and scope before interpreting differences. Never sum across layers.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TX_BPS</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-400C">0x400C</a><code>MIPC_SYS_EL2_PDCP_DL_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Compare IP, PDCP and MAC rate layers</b><p>These are separate accounting layers. Test timing and scope before interpreting differences. Never sum across layers.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TX_BPS</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-400F">0x400F</a><code>MIPC_SYS_NL2_PDCP_UL_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Compare IP, PDCP and MAC rate layers</b><p>These are separate accounting layers. Test timing and scope before interpreting differences. Never sum across layers.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TX_BPS</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-4010">0x4010</a><code>MIPC_SYS_NL2_PDCP_DL_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Compare IP, PDCP and MAC rate layers</b><p>These are separate accounting layers. Test timing and scope before interpreting differences. Never sum across layers.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TX_BPS</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-4201">0x4201</a><code>MIPC_DATA_ACT_CALL_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Session and bearer lifecycle</b><p>Separate session loss from RF loss. Retain the transition only. Avoid addresses, network credentials and identifiers.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>ID, APN, PDP_TYPE, V4_COUNT, V4_0, V4_1, V4_2, V4_3, V6_COUNT, V6_0, V6_1, V6_2, V6_3, DNS_V4_COUNT, DNS_V4_0, DNS_V4_1, DNS_V4_2, DNS_V4_3, DNS_V6_COUNT, DNS_V6_0, DNS_V6_1, DNS_V6_2, DNS_V6_3, PCSCF_V4_COUNT, PCSCF_V4_0, PCSCF_V4_1, PCSCF_V4_2, PCSCF_V4_3, PCSCF_V6_COUNT, PCSCF_V6_0, PCSCF_V6_1, PCSCF_V6_2, PCSCF_V6_3, GW_V4, GW_V6, MTU_V4, MTU_V6, INTERFACE_ID, P_ID, FB_ID, TRANS_ID, IPv4_NETMASK, RAN_INFO, BEARER_ID, IM_CN_SIGNALLING_FLAG, MTU_ETHERNET</code><code>data_v4_addr — addr | data_v6_addr — addr</code></details></td></tr>
+<tr data-tier="Context" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-4202">0x4202</a><code>MIPC_DATA_DEACT_CALL_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Session and bearer lifecycle</b><p>Separate session loss from RF loss. Retain the transition only. Avoid addresses, network credentials and identifiers.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>ID, RES, NEW_RES</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-4203">0x4203</a><code>MIPC_DATA_MOD_CALL_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Session and bearer lifecycle</b><p>Separate session loss from RF loss. Retain the transition only. Avoid addresses, network credentials and identifiers.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>ID, APN, PDP_TYPE, V4_COUNT, V4_0, V4_1, V4_2, V4_3, V6_COUNT, V6_0, V6_1, V6_2, V6_3, DNS_V4_COUNT, DNS_V4_0, DNS_V4_1, DNS_V4_2, DNS_V4_3, DNS_V6_COUNT, DNS_V6_0, DNS_V6_1, DNS_V6_2, DNS_V6_3, PCSCF_V4_COUNT, PCSCF_V4_0, PCSCF_V4_1, PCSCF_V4_2, PCSCF_V4_3, PCSCF_V6_COUNT, PCSCF_V6_0, PCSCF_V6_1, PCSCF_V6_2, PCSCF_V6_3, GW_V4, GW_V6, MTU_V4, MTU_V6, INTERFACE_ID, TRANS_ID, RAN_INFO, BEARER_ID, IM_CN_SIGNALLING_FLAG, P_ID, MTU_ETHERNET, CHANGE_REASON, EVENT_TYPE, MT_PMIC_TRACK_ID, PMIC</code><code>data_v4_addr — addr | data_v6_addr — addr</code></details></td></tr>
+<tr data-tier="Context" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-4205">0x4205</a><code>MIPC_DATA_WWAN_ACT_CALL_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Session and bearer lifecycle</b><p>Separate session loss from RF loss. Retain the transition only. Avoid addresses, network credentials and identifiers.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>INTERFACE_ID, CID, APN, APN_TYPE, PDP_TYPE, V4_MTU, V6_MTU, V4_ADDR_COUNT, V4_ADDR_LIST, V6_ADDR_COUNT, V6_ADDR_LIST, DNS_V4_ADDR_COUNT, DNS_V4_ADDR_LIST, DNS_V6_ADDR_COUNT, DNS_V6_ADDR_LIST</code><code>addr — addr_len, addr</code></details></td></tr>
+<tr data-tier="Context" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-4206">0x4206</a><code>MIPC_DATA_WWAN_DEACT_CALL_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Session and bearer lifecycle</b><p>Separate session loss from RF loss. Retain the transition only. Avoid addresses, network credentials and identifiers.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>INTERFACE_ID, CID, APN, APN_TYPE</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-420A">0x420A</a><code>MIPC_DATA_MD_ACT_CALL_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Session and bearer lifecycle</b><p>Separate session loss from RF loss. Retain the transition only. Avoid addresses, network credentials and identifiers.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CID, APN, APN_IDX</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-420B">0x420B</a><code>MIPC_DATA_MD_DEACT_CALL_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Session and bearer lifecycle</b><p>Separate session loss from RF loss. Retain the transition only. Avoid addresses, network credentials and identifiers.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CID</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-420E">0x420E</a><code>MIPC_DATA_NW_LIMIT_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Network limitation, retry or session conflict</b><p>Possible outage explanation. No evidence of a radio measurement decision.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>STATE</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-420F">0x420F</a><code>MIPC_DATA_TIMER_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Network limitation, retry or session conflict</b><p>Possible outage explanation. No evidence of a radio measurement decision.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>SRC_ID, APN, CAUSE, TIMER_STATE, EXPIRE_TIME</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-4215">0x4215</a><code>MIPC_DATA_RETRY_TIMER_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Network limitation, retry or session conflict</b><p>Possible outage explanation. No evidence of a radio measurement decision.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>APN_NAME</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-421E">0x421E</a><code>MIPC_DATA_RELEASE_CONFLICT_IF_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Network limitation, retry or session conflict</b><p>Possible outage explanation. No evidence of a radio measurement decision.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>APN_NAME</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-4211">0x4211</a><code>MIPC_DATA_MOBILE_DATA_USAGE_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Data usage counters</b><p>May distinguish data activity from idle service. No LTE/NR carrier attribution. Existing interface counters cover most uses.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TX_BYTES, TX_PACKETS, RX_BYTES, RX_PACKETS</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="INTERNAL">
+<td><a href="Modem%20Directory.html#MIPC-4303">0x4303</a><code>MIPC_INTERNAL_HO_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Internal handover progress</b><p>Prefer the explicit radio handover feed. This can describe service movement without identifying a radio target.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>ID, PROGRESS, SRC_RAN, DST_RAN, IS_SUCC, V4_ADDR, V6_ADDR, TRANS_ID</code><code>data_v4_addr — addr | data_v6_addr — addr</code></details></td></tr>
+<tr data-tier="Context" data-family="INTERNAL">
+<td><a href="Modem%20Directory.html#MIPC-4304">0x4304</a><code>MIPC_INTERNAL_MIPC_PENDING_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>Pending MIPC operations</b><p>Potential health evidence for contention or stale reads. Do not expose internal transaction details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TRACK_LIST</code><code>track_item — track_index, mipc_msg_id, pending_time, mipc_txid, mipc_id</code></details></td></tr>
+<tr data-tier="Context" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-4501">0x4501</a><code>MIPC_SIM_STATE_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>SIM availability and change</b><p>Use only to explain registration interruptions. No radio measurements.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>STATE, SIM_ID, PS_ID, IS_PRESENT, SUB_STATE</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-4502">0x4502</a><code>MIPC_SIM_STATUS_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>SIM availability and change</b><p>Use only to explain registration interruptions. No radio measurements.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>STATUS, SIM_ID, PS_ID</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-4505">0x4505</a><code>MIPC_SIM_STATUS_CHANGE_WITH_CAUSE_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>SIM availability and change</b><p>Use only to explain registration interruptions. No radio measurements.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>IS_SIM_INSERTED, CAUSE, ADDITIONAL_CAUSE</code><code></code></details></td></tr>
+<tr data-tier="Context" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-4514">0x4514</a><code>MIPC_SIM_STATUS_CHANGED_IND</code></td>
+<td><span class="badge Context">Supporting context</span><small>Definition only in this review</small></td>
+<td><b>SIM availability and change</b><p>Use only to explain registration interruptions. No radio measurements.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID matches, no specific tags</p>
+<code>No dedicated fields</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-4001">0x4001</a><code>MIPC_SYS_AT_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Generic AT forwarding</b><p>Unstructured responses could include unrelated private material. Prefer typed feeds. No verified candidate content.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>ATCMD</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-4011">0x4011</a><code>MIPC_SYS_GEO_LOCATION_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Location data</b><p>Privacy exposure without a radio-selection benefit.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>ACCOUNT_ID, BROADCAST_FLAG, LATITUDE, LONGITUDE, ACCURACY, METHOD, CITY, STATE, ZIP, COUNTRY_CODE, UE_WLAN_MAC, CONFIDENCE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-4015">0x4015</a><code>MIPC_SYS_VODATA_STATISTICS_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Voice data, heartbeat and timer housekeeping</b><p>No useful carrier identity, signal rule or measurement outcome.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>SIM_ID, TX_BYTES, RX_BYTES, TX_PKT, RX_PKT</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-401A">0x401A</a><code>MIPC_SYS_HBA_TIMEOUT_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Voice data, heartbeat and timer housekeeping</b><p>No useful carrier identity, signal rule or measurement outcome.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>PROXY_KEY, IPV4_TOS, IPV4_TTL, IPV4_ID, IPV6_FLOW_LABEL, IPV6_HOP_LIMIT, IPV6_TCLASS, TCP_RCV_WSCALE, TCP_SND_WSCALE, TCP_WSCALE_OK, TCP_SND_WINDOW, TCP_RCV_WINDOW, TCP_SND_NXT_SEQ, TCP_RCV_NXT_SEQ, CURRENT_CYCLE, SEND_COUNT, RECV_COUNT, SHORT_RRC_COUNT, HITCHHIKE_COUNT</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-401B">0x401B</a><code>MIPC_SYS_HBA_HW_FILTER_SRC_STATE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Voice data, heartbeat and timer housekeeping</b><p>No useful carrier identity, signal rule or measurement outcome.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>HW_FILTER_SRC_STATE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SYS">
+<td><a href="Modem%20Directory.html#MIPC-401C">0x401C</a><code>MIPC_SYS_TIMER_EXPIRE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Voice data, heartbeat and timer housekeeping</b><p>No useful carrier identity, signal rule or measurement outcome.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TIMER_EXPIRE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="APN">
+<td><a href="Modem%20Directory.html#MIPC-4101">0x4101</a><code>MIPC_APN_IA_CFG_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Profile, routing, internal or session maintenance</b><p>Outside the radio assessment view. Avoid extra callback load and any private session data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID matches, no specific tags</p>
+<code>No dedicated fields</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="APN">
+<td><a href="Modem%20Directory.html#MIPC-4102">0x4102</a><code>MIPC_APN_PROFILE_CFG_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Profile, routing, internal or session maintenance</b><p>Outside the radio assessment view. Avoid extra callback load and any private session data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID matches, no specific tags</p>
+<code>No dedicated fields</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="APN">
+<td><a href="Modem%20Directory.html#MIPC-4103">0x4103</a><code>MIPC_APN_VZW_CHG_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Profile, routing, internal or session maintenance</b><p>Outside the radio assessment view. Avoid extra callback load and any private session data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>APN_COUNT, APN_LIST</code><code>vzw_apn_profile — apn, apnb, pdp_type, id, apnclass, enabled, max_conn, max_conn_t, wait_time, act_state, reserve1, reserve2, reserve3</code></details></td></tr>
+<tr data-tier="Exclude" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-4204">0x4204</a><code>MIPC_DATA_MOD_PCO_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Profile, routing, internal or session maintenance</b><p>Outside the radio assessment view. Avoid extra callback load and any private session data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>ID, PCO_COUNT, PCO_LIST</code><code>data_pco_ie — ie, padding, content</code></details></td></tr>
+<tr data-tier="Exclude" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-4207">0x4207</a><code>MIPC_DATA_CALL_ACT_REG_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Profile, routing, internal or session maintenance</b><p>Outside the radio assessment view. Avoid extra callback load and any private session data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID matches, no specific tags</p>
+<code>No dedicated fields</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-4208">0x4208</a><code>MIPC_DATA_CALL_DEACT_REG_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Profile, routing, internal or session maintenance</b><p>Outside the radio assessment view. Avoid extra callback load and any private session data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID matches, no specific tags</p>
+<code>No dedicated fields</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-4209">0x4209</a><code>MIPC_DATA_CALL_MOD_REG_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Profile, routing, internal or session maintenance</b><p>Outside the radio assessment view. Avoid extra callback load and any private session data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID matches, no specific tags</p>
+<code>No dedicated fields</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-420C">0x420C</a><code>MIPC_DATA_IWLAN_PRIORITY_LIST_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Profile, routing, internal or session maintenance</b><p>Outside the radio assessment view. Avoid extra callback load and any private session data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CMD, TYPE, SETUP_PRIORITY, CELLULAR_PRIORITY, WIFI_PRIORITY, DESCRIPTION, RAT_NUM, RAT_LIST</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-4210">0x4210</a><code>MIPC_DATA_KEEPALIVE_STATUS_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Profile, routing, internal or session maintenance</b><p>Outside the radio assessment view. Avoid extra callback load and any private session data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>SESSION_HANDLE, STATUS_CODE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-4213">0x4213</a><code>MIPC_DATA_DSDA_STATE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Profile, routing, internal or session maintenance</b><p>Outside the radio assessment view. Avoid extra callback load and any private session data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>DSDA_ALLOWED, DSDA_STATE, IS_DR_DSDA, IS_DR_DSDS</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-4214">0x4214</a><code>MIPC_DATA_UMTS_PS_STATE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Profile, routing, internal or session maintenance</b><p>Outside the radio assessment view. Avoid extra callback load and any private session data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CONN_STATUS</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-4216">0x4216</a><code>MIPC_DATA_URSP_REEVAL_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Profile, routing, internal or session maintenance</b><p>Outside the radio assessment view. Avoid extra callback load and any private session data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>ID_LIST_LEN, ID_LIST, EVENT</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-4217">0x4217</a><code>MIPC_DATA_URSP_UE_POLICY_CHG_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Profile, routing, internal or session maintenance</b><p>Outside the radio assessment view. Avoid extra callback load and any private session data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>PLMN_ID, EVENT</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-421A">0x421A</a><code>MIPC_DATA_TSN_TIME_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Profile, routing, internal or session maintenance</b><p>Outside the radio assessment view. Avoid extra callback load and any private session data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>DAY, SECOND, MILLISECOND, NANOSECOND, UNCERTAINTY, TIMEINFO_TYPE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="DATA">
+<td><a href="Modem%20Directory.html#MIPC-421B">0x421B</a><code>MIPC_DATA_IP_PACKET_RECV_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Profile, routing, internal or session maintenance</b><p>Outside the radio assessment view. Avoid extra callback load and any private session data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID matches, no specific tags</p>
+<code>No dedicated fields</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="INTERNAL">
+<td><a href="Modem%20Directory.html#MIPC-4301">0x4301</a><code>MIPC_INTERNAL_TEST_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Profile, routing, internal or session maintenance</b><p>Outside the radio assessment view. Avoid extra callback load and any private session data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID matches, no specific tags</p>
+<code>No dedicated fields</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="INTERNAL">
+<td><a href="Modem%20Directory.html#MIPC-4302">0x4302</a><code>MIPC_INTERNAL_EIF_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Profile, routing, internal or session maintenance</b><p>Outside the radio assessment view. Avoid extra callback load and any private session data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TRANSID, CMD, CAUSE, MTU, NET_V4_ADDR_COUNT, NET_V4_ADDR_LIST, NET_V6_ADDR_COUNT, NET_V6_ADDR_LIST, PDP_TYPE</code><code>v4_full_addr — mtu, addr, mask | v6_full_addr — mtu, addr, prefix</code></details></td></tr>
+<tr data-tier="Exclude" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4405">0x4405</a><code>MIPC_NW_IA_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Initial attach profile</b><p>Contains credential fields. No place in a signal observer.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>APN, RAT, PDP_TYPE, AUTH_TYPE, USERID, PASSWORD, APN_INDEX, CAUSE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4406">0x4406</a><code>MIPC_NW_NITZ_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Time, provider naming or operator metadata</b><p>No new carrier-level or pre-add evidence.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>INFO, TYPE</code><code>nw_nitz_info — year, month, day, hour, minute, second, time_zone_offset_minutes, daylight_saving_offset_minutes</code></details></td></tr>
+<tr data-tier="Exclude" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-440C">0x440C</a><code>MIPC_NW_EONS_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Time, provider naming or operator metadata</b><p>No new carrier-level or pre-add evidence.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>PNN, OPL</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-440D">0x440D</a><code>MIPC_NW_CIEV_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Time, provider naming or operator metadata</b><p>No new carrier-level or pre-add evidence.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CIEV_TYPE, ECBM_STATUS, PLMN_ID, NW_NAME_LONG, NW_NAME_SHORT, PRL_ID</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4418">0x4418</a><code>MIPC_NW_MCCMNC_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Time, provider naming or operator metadata</b><p>No new carrier-level or pre-add evidence.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>PLMN_ID</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-442B">0x442B</a><code>MIPC_NW_FIRST_PLMN_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Time, provider naming or operator metadata</b><p>No new carrier-level or pre-add evidence.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>MCC, MNC</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-440A">0x440A</a><code>MIPC_NW_PREFERRED_PROVIDER_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Preferred operator list</b><p>Provider-level RSSI lacks candidate channel and PCI. Not a serving or neighbour measurement stream.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>PROVIDER_COUNT, PROVIDER_LIST</code><code>nw_provider — index, plmn_id, padding, network_name, network_short_name, act, act_supported, state, rssi, error_rate, padding2</code></details></td></tr>
+<tr data-tier="Exclude" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4411">0x4411</a><code>MIPC_NW_ANBR_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Access network bitrate recommendation</b><p>Bearer guidance has different semantics from measured load, scheduling or a target cell.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>INFO</code><code>nw_anbr_info — anbrq_config, ebi, is_ul, beare_id, bitrate, pdu_session_id, ext_param</code></details></td></tr>
+<tr data-tier="Exclude" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4416">0x4416</a><code>MIPC_NW_PSEUDO_CELL_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Pseudo-cell list</b><p>Special classification rather than a general measured-neighbour list. Keep out of candidate scoring.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CELL_COUNT, PSEUDOCELL_LIST</code><code>nw_pseudocell_info — type, plmn, long_name, short_name, lac, cell_id, arfcn, bsic, si3_raw_data</code></details></td></tr>
+<tr data-tier="Exclude" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-441A">0x441A</a><code>MIPC_NW_OTACMSG_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Special access, state or configuration messages</b><p>No substantiated link to an aggregation decision. An opaque session ID or bitmap is inadequate.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>OTA_STATE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4420">0x4420</a><code>MIPC_NW_FEMTOCELL_INFO_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Special access, state or configuration messages</b><p>No substantiated link to an aggregation decision. An opaque session ID or bitmap is inadequate.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TYPE, IS_1X_FEMTOCELL, IS_EVDO_FEMTOCELL, IS_FEMTOCELL, DOMAIN, STATE, ACT, IS_CSG_CELL, CSG_ID, CSG_ICON_TYPE, CAUSE, PLMN_ID, OPER_NAME, HNBNAME</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4423">0x4423</a><code>MIPC_NW_IWLAN_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Special access, state or configuration messages</b><p>No substantiated link to an aggregation decision. An opaque session ID or bitmap is inadequate.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>STATUS</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4432">0x4432</a><code>MIPC_NW_EMSR_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Special access, state or configuration messages</b><p>No substantiated link to an aggregation decision. An opaque session ID or bitmap is inadequate.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>SESSION_ID</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4433">0x4433</a><code>MIPC_NW_LCM_HOPPING_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Special access, state or configuration messages</b><p>No substantiated link to an aggregation decision. An opaque session ID or bitmap is inadequate.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>MIPI_BITMAP</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4449">0x4449</a><code>MIPC_NW_REGISTER_CONFIG_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Special access, state or configuration messages</b><p>No substantiated link to an aggregation decision. An opaque session ID or bitmap is inadequate.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TYPE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4425">0x4425</a><code>MIPC_NW_NRUW_INFO_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Commercial 5G display states</b><p>Band and bandwidth criteria may drive logos. These do not establish live contribution or an NR decision.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>DISPLAY_5GUW, ON_N77_BAND, ON_FR2_BAND, 5GUW_ALLOWED</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-442A">0x442A</a><code>MIPC_NW_NRUC_INFO_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Commercial 5G display states</b><p>Band and bandwidth criteria may drive logos. These do not establish live contribution or an NR decision.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>DISPLAY_5GUC, ON_UC_BAND, AGG_BW</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4428">0x4428</a><code>MIPC_NW_NETWORK_SCAN_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Active network scan results</b><p>Partial or complete scan records have useful cell identity, but the scan is a separate active workflow. Do not present it as passive assessment.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>SCAN_STATUS, RECORD_LIST</code><code>nw_scan_info — rat, xarfcn, pcid, plmn_id, cell_id, lac_or_tac, plmn_status, registered, srv_cell_status, sig1, sig2, sig3, sig4, sig5</code></details></td></tr>
+<tr data-tier="Exclude" data-family="NW">
+<td><a href="Modem%20Directory.html#MIPC-4430">0x4430</a><code>MIPC_NW_BASEMENT_DETECTION_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Basement classification</b><p>A coarse environment flag cannot quantify signal headroom or receiver sensitivity.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>STATUS</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-4503">0x4503</a><code>MIPC_SIM_EUICC_SLOTS_STATUS_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>SIM provisioning or identity</b><p>No relevant RF telemetry. Avoid collecting subscriber identifiers or application data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>SLOTS_INFO_COUNT, SLOTS_INFO_LIST, CARD_STATE, SLOTS_STATE, LOGICAL_IDX, ATR, EID, ICCID</code><code>sim_slots_info — card_state, slots_state, logical_idx, padding, atr, eid, iccid</code></details></td></tr>
+<tr data-tier="Exclude" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-4504">0x4504</a><code>MIPC_SIM_ICCID_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>SIM provisioning or identity</b><p>No relevant RF telemetry. Avoid collecting subscriber identifiers or application data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>ICCID</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-4506">0x4506</a><code>MIPC_SIM_PHYSICAL_SLOTS_MAPPING_DONE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>SIM provisioning or identity</b><p>No relevant RF telemetry. Avoid collecting subscriber identifiers or application data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID matches, no specific tags</p>
+<code>No dedicated fields</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-4507">0x4507</a><code>MIPC_SIM_CSIM_IMSI_CHANGE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>SIM provisioning or identity</b><p>No relevant RF telemetry. Avoid collecting subscriber identifiers or application data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>STATUS</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-4508">0x4508</a><code>MIPC_SIM_SML_STATUS_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>SIM provisioning or identity</b><p>No relevant RF telemetry. Avoid collecting subscriber identifiers or application data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>LOCK_RULE, LOCK_SUB_RULE, DEVICE_LOCK_STATE, RULE_POLICY, SIM_VALIDITY, DEVICE_LOCK_REMAIN_CNT</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-4509">0x4509</a><code>MIPC_SIM_SML_RSU_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>SIM provisioning or identity</b><p>No relevant RF telemetry. Avoid collecting subscriber identifiers or application data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>OPERATOR_ID, EVENT_ID, EVENT_STRING</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-450C">0x450C</a><code>MIPC_SIM_VSIM_RESET_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>SIM provisioning or identity</b><p>No relevant RF telemetry. Avoid collecting subscriber identifiers or application data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID matches, no specific tags</p>
+<code>No dedicated fields</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-450D">0x450D</a><code>MIPC_SIM_VSIM_APDU_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>SIM provisioning or identity</b><p>No relevant RF telemetry. Avoid collecting subscriber identifiers or application data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>DATA</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-450E">0x450E</a><code>MIPC_SIM_VSIM_EVENT_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>SIM provisioning or identity</b><p>No relevant RF telemetry. Avoid collecting subscriber identifiers or application data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>EVENT, DATA</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-450F">0x450F</a><code>MIPC_SIM_SIMAPP_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>SIM provisioning or identity</b><p>No relevant RF telemetry. Avoid collecting subscriber identifiers or application data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>APP_ID, CH_ID, MCC, MNC</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-4510">0x4510</a><code>MIPC_SIM_TEST_SIM_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>SIM provisioning or identity</b><p>No relevant RF telemetry. Avoid collecting subscriber identifiers or application data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TEST_SIM</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-4511">0x4511</a><code>MIPC_SIM_CT3G_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>SIM provisioning or identity</b><p>No relevant RF telemetry. Avoid collecting subscriber identifiers or application data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TYPE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-4512">0x4512</a><code>MIPC_SIM_CARD_TYPE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>SIM provisioning or identity</b><p>No relevant RF telemetry. Avoid collecting subscriber identifiers or application data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>USIM_STATE, CSIM_STATE, ISIM_STATE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-4513">0x4513</a><code>MIPC_SIM_SIMIND_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>SIM provisioning or identity</b><p>No relevant RF telemetry. Avoid collecting subscriber identifiers or application data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>EVENT, APP_ID, SPN, IMSI, GID1, PNN_FULL_NAME, IMPI, FILE_NUM, FILE_LIST</code><code>file_list — path, data</code></details></td></tr>
+<tr data-tier="Exclude" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-4515">0x4515</a><code>MIPC_SIM_ESLOTESIM_STATE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>SIM provisioning or identity</b><p>No relevant RF telemetry. Avoid collecting subscriber identifiers or application data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>ESIM_SUPPORT, ESIM_PSIM_STATE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SIM">
+<td><a href="Modem%20Directory.html#MIPC-4517">0x4517</a><code>MIPC_SIM_UICC_CHANNEL_STATUS_CHANGE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>SIM provisioning or identity</b><p>No relevant RF telemetry. Avoid collecting subscriber identifiers or application data.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CHANNEL_ID, STATUS, CAUSE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SMS">
+<td><a href="Modem%20Directory.html#MIPC-4601">0x4601</a><code>MIPC_SMS_CFG_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Messaging, supplementary service, SIM toolkit or phone book</b><p>No candidate measurements. Keep messages and subscriber data outside radio history.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>FORMAT, SCA, SMS_STATE, MAX_MESSAGE, PREFER_ACK, PREFER_STORAGE, USED_MESSAGE, PREFER_STORAGE_C2K, USED_MESSAGE_C2K, MAX_MESSAGE_C2K, W_R_D_STORAGE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SMS">
+<td><a href="Modem%20Directory.html#MIPC-4602">0x4602</a><code>MIPC_SMS_NEW_SMS_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Messaging, supplementary service, SIM toolkit or phone book</b><p>No candidate measurements. Keep messages and subscriber data outside radio history.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>FORMAT, PDU_COUNT, PDU_LIST, PDU_C2K</code><code>sms_pdu — message_index, pdu_len, status, sms_class, padding, pdu</code></details></td></tr>
+<tr data-tier="Exclude" data-family="SMS">
+<td><a href="Modem%20Directory.html#MIPC-4603">0x4603</a><code>MIPC_SMS_STORE_STATUS_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Messaging, supplementary service, SIM toolkit or phone book</b><p>No candidate measurements. Keep messages and subscriber data outside radio history.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>FLAG, MESSAGE_INDEX, STORAGE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SMS">
+<td><a href="Modem%20Directory.html#MIPC-4606">0x4606</a><code>MIPC_SMS_NEW_STATUS_REPORT_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Messaging, supplementary service, SIM toolkit or phone book</b><p>No candidate measurements. Keep messages and subscriber data outside radio history.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>PDU</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SMS">
+<td><a href="Modem%20Directory.html#MIPC-4607">0x4607</a><code>MIPC_SMS_NEW_CBM_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Messaging, supplementary service, SIM toolkit or phone book</b><p>No candidate measurements. Keep messages and subscriber data outside radio history.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CBM_TYPE, WARNING_TYPE, MESSAGE_ID, SERIAL_NUMBER, DCS, DATA, SECUR_INFO, FORMAT, PDU_C2K, PDU_3GPP_SEG, WAC_INFO</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SMS">
+<td><a href="Modem%20Directory.html#MIPC-4608">0x4608</a><code>MIPC_SMS_SCBM_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Messaging, supplementary service, SIM toolkit or phone book</b><p>No candidate measurements. Keep messages and subscriber data outside radio history.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>STATUS_UPDATE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SMS">
+<td><a href="Modem%20Directory.html#MIPC-4609">0x4609</a><code>MIPC_SMS_EXT_INFO_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Messaging, supplementary service, SIM toolkit or phone book</b><p>No candidate measurements. Keep messages and subscriber data outside radio history.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>EPSI, ESN_OLD, ESN_NEW</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SMS">
+<td><a href="Modem%20Directory.html#MIPC-460A">0x460A</a><code>MIPC_SMS_DUP_NEW_SMS_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Messaging, supplementary service, SIM toolkit or phone book</b><p>No candidate measurements. Keep messages and subscriber data outside radio history.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>FORMAT, PDU</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SS">
+<td><a href="Modem%20Directory.html#MIPC-4701">0x4701</a><code>MIPC_SS_USSD_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Messaging, supplementary service, SIM toolkit or phone book</b><p>No candidate measurements. Keep messages and subscriber data outside radio history.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>USSD_RESPONSE, USSD_SESSION_STATE, DCS, PAYLOAD_LEN, PAYLOAD, PAYLOAD_LEN_EX, PAYLOAD_EX</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SS">
+<td><a href="Modem%20Directory.html#MIPC-4702">0x4702</a><code>MIPC_SS_ECMCCSS_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Messaging, supplementary service, SIM toolkit or phone book</b><p>No candidate measurements. Keep messages and subscriber data outside radio history.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CALL_ID, SERVICE, RAW_STRING</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SS">
+<td><a href="Modem%20Directory.html#MIPC-4703">0x4703</a><code>MIPC_SS_CFU_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Messaging, supplementary service, SIM toolkit or phone book</b><p>No candidate measurements. Keep messages and subscriber data outside radio history.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>STATUS, LINE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SS">
+<td><a href="Modem%20Directory.html#MIPC-4704">0x4704</a><code>MIPC_SS_XCAP_RCN_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Messaging, supplementary service, SIM toolkit or phone book</b><p>No candidate measurements. Keep messages and subscriber data outside radio history.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CODE, RESPONSE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="SS">
+<td><a href="Modem%20Directory.html#MIPC-4705">0x4705</a><code>MIPC_SS_IMS_XUI_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Messaging, supplementary service, SIM toolkit or phone book</b><p>No candidate measurements. Keep messages and subscriber data outside radio history.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>ACCOUNT_ID, BROADCAST_FLAG, XUI_INFO</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="STK">
+<td><a href="Modem%20Directory.html#MIPC-4801">0x4801</a><code>MIPC_STK_PAC_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Messaging, supplementary service, SIM toolkit or phone book</b><p>No candidate measurements. Keep messages and subscriber data outside radio history.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>PAC_TYPE, PAC_LEN, PAC</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="STK">
+<td><a href="Modem%20Directory.html#MIPC-4802">0x4802</a><code>MIPC_STK_SIM_REFRESH_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Messaging, supplementary service, SIM toolkit or phone book</b><p>No candidate measurements. Keep messages and subscriber data outside radio history.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>SIM_REFRESH_RESULT, EF_ID, AID</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="STK">
+<td><a href="Modem%20Directory.html#MIPC-4803">0x4803</a><code>MIPC_STK_BIP_EVENT_NOTIFY_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Messaging, supplementary service, SIM toolkit or phone book</b><p>No candidate measurements. Keep messages and subscriber data outside radio history.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CMD_DATA</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="PHB">
+<td><a href="Modem%20Directory.html#MIPC-4C00">0x4C00</a><code>MIPC_PHB_READY_STATE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Messaging, supplementary service, SIM toolkit or phone book</b><p>No candidate measurements. Keep messages and subscriber data outside radio history.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>READY</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4901">0x4901</a><code>MIPC_CALL_STATUS_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CALLID, DIRECTION, MODE, TON, NUMBER, TYPE, DETAIL_INFO, VIDEO_CAP, MSG_TYPE, DISC_CAUSE, PAU</code><code>call_detail_info — number_present, padding, number, name_present, padding2, name, display_name, verstat, privacy | call_video_cap — local_video_cap_present, local_video_cap, remote_video_cap_present, remote_video_cap</code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4902">0x4902</a><code>MIPC_CALL_EVENT_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>EVENT, REJECT_REASON, SRVCCH, REDIRECT_NUMBER, AUDIO_CODEC, SPEECH_ON, SPEECH_RAT, SPEECH_IRHO_ON, RAT, COUNT, CALL_ID</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4903">0x4903</a><code>MIPC_CALL_MODE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CALLID, MODE, SDP_CAMERA_DIRECTION, SDP_AUDIO_DIRECTION, SDP_AUDIO_CODEC</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4904">0x4904</a><code>MIPC_CALL_SIP_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CALLID, DIRECTION, MSG_TYPE, METHOD, RESPONSE_CODE, REASON_TEXT</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4905">0x4905</a><code>MIPC_CALL_CONFERENCE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CONF_CALLID, COUNT, DIRECTION, PARTICIPANT_NUMBER, PARTICIPANT_NAME, PARTICIPANT_STATUS, PARTICIPANT_USER_ENTITY, PARTICIPANT_ENDPOINT_ENTITY</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4906">0x4906</a><code>MIPC_CALL_IMS_EVENT_PACKAGE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CALLID, TYPE, DATA</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4907">0x4907</a><code>MIPC_CALL_ECC_LIST_CHANGE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID matches, no specific tags</p>
+<code>No dedicated fields</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4908">0x4908</a><code>MIPC_CALL_SS_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CODE1, CODE2, INDEX, NUMBER, TOA, SUBADDR, SATYPE, RAW_STRING</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4909">0x4909</a><code>MIPC_CALL_ECBM_CHANGE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>MODE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-490A">0x490A</a><code>MIPC_CALL_CRSS_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CRSS_TYPE, NUMBER, CALL_NUMBER_TYPE, NUMBER_PRESENTATION, SUB_ADDRESS, SA_TYPE, ALPHAID, NAME</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-490B">0x490B</a><code>MIPC_CALL_ECT_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CALL_ID, ECT_RESULT, CAUSE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-490C">0x490C</a><code>MIPC_CALL_CIPHER_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>SIM_CIPHER_IND, MM_CONNECTION, CS_CIPHER_ON, PS_CIPHER_ON</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-490D">0x490D</a><code>MIPC_CALL_RTT_AUDIO_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CALL_ID, TYPE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-490E">0x490E</a><code>MIPC_CALL_RTT_CAPABILITY_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CALL_ID, LOCAL_TEXT_CAPABILITY, REMOTE_TEXT_CAPABILITY, LOCAL_TEXT_STATUS, REAL_REMOTE_TEXT_CAPABILITY</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-490F">0x490F</a><code>MIPC_CALL_LOCAL_RTT_MODIFY_RESULT_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CALL_ID, RESULT</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4910">0x4910</a><code>MIPC_CALL_PEER_RTT_MODIFY_RESULT_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CALL_ID, OP</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4911">0x4911</a><code>MIPC_CALL_RTT_TEXT_RECEIVE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CALL_ID, LEN, TEXT</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4912">0x4912</a><code>MIPC_CALL_RCS_DIGITS_LINE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>DIGITS_LINE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4913">0x4913</a><code>MIPC_CALL_DISPLAY_AND_SIGNALS_INFO_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>DISPLAY, SIGNAL_TYPE, ALERT_PITCH, SIGNAL</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4914">0x4914</a><code>MIPC_CALL_EXTENDED_DISPLAY_INFO_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>DISPLAY_TAG, INFO</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4915">0x4915</a><code>MIPC_CALL_LINE_CONTROL_INFO_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>POLARITY_INCLUDED, TOGGLE_MODE, REVERSE_POLARITY, POWER_DENIAL_TIME</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4916">0x4916</a><code>MIPC_CALL_REDIRECTING_NUMBER_INFO_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>EXT_BIT_1, NUMBER_TYPE, NUMBER_PLAN, EXT_BIT_2, PI, SI, EXT_BIT_3, REDIRECTION_REASON, NUMBER</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4917">0x4917</a><code>MIPC_CALL_GWSD_EVENT_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>EVENT, CALL_ID, UPDATE_STATUS, TON, NUMBER, RESULT</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4918">0x4918</a><code>MIPC_CALL_ECONF_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CONF_CALL_ID, OPERATION, NUMBER, RESULT, CAUSE, JOINED_CALL_ID</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4919">0x4919</a><code>MIPC_CALL_IMS_SIP_HEADER_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CALL_ID, HEADER_TYPE, TOTAL_COUNT, INDEX, VALUE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-491B">0x491B</a><code>MIPC_CALL_ECC_REDIAL_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CALL_ID</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-491C">0x491C</a><code>MIPC_CALL_EMERGENCY_BEARER_SUPPORT_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>S1_SUPPORT, RAT, SUPPORT_EMC, EMB_IU_SUPP, EMS_5G_SUPP, EMF_5G_SUPP</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-491D">0x491D</a><code>MIPC_CALL_UIS_INFO_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CALLID, TYPE, DATA, RESULT, CAUSE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-491E">0x491E</a><code>MIPC_CALL_CALL_ADDITIONAL_INFO_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CALLID, MODE, TYPE, TOTAL, INDEX, COUNT, ADDITIONAL_INFO</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-491F">0x491F</a><code>MIPC_CALL_MT_SIP_INVITE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>FROM_NUMBER, TOTAL_COUNT, INDEX, MT_SIP_INVITE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4920">0x4920</a><code>MIPC_CALL_RECV_DTMF_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>MODE, DIGIT</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4921">0x4921</a><code>MIPC_CALL_DC_CONFIG_INIT_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CALL_ID, IF_NAME, NUM_DC_CONFIG, INDEX, DC_TYPE, IP_ADDR_TYPE, REMOTE_UDP_PORT, REMOTE_SCTP_PORT, LOCAL_UDP_PORT, LOCAL_SCTP_PORT, REMOTE_ADDR, LOCAL_ADDR, REMOTE_DTLS_SETUP, LOCAL_DTLS_SETUP, REMOTE_TLS_ID, LOCAL_TLS_ID, FP_HASH_FUNC, REMOTE_FP_STR, LOCAL_FP_STR, REMOTE_MAX_MESSAGE_SIZE, LOCAL_MAX_MESSAGE_SIZE, DATA_B_AS, QOS_HINT, NUM_DCMAP, DCMAP_STREAM_ID, DCMAP_PRIORITY, DC_CONFIG_INDEX, DCMAP_ORDERED, DCMAP_MAX_RETR, DCMAP_MAX_TIME, DCMAP_LABEL, DCMAP_SUBPROTOCOL</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4922">0x4922</a><code>MIPC_CALL_DC_CONFIG_UPDATE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CALL_ID, IF_NAME, NUM_DC_CONFIG, INDEX, DC_TYPE, IP_ADDR_TYPE, REMOTE_UDP_PORT, REMOTE_SCTP_PORT, LOCAL_UDP_PORT, LOCAL_SCTP_PORT, REMOTE_ADDR, LOCAL_ADDR, REMOTE_DTLS_SETUP, LOCAL_DTLS_SETUP, REMOTE_TLS_ID, LOCAL_TLS_ID, FP_HASH_FUNC, REMOTE_FP_STR, LOCAL_FP_STR, REMOTE_MAX_MESSAGE_SIZE, LOCAL_MAX_MESSAGE_SIZE, DATA_B_AS, QOS_HINT, NUM_DCMAP, DCMAP_STREAM_ID, DCMAP_PRIORITY, DC_CONFIG_INDEX, DCMAP_ORDERED, DCMAP_MAX_RETR, DCMAP_MAX_TIME, DCMAP_LABEL, DCMAP_SUBPROTOCOL</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="CALL">
+<td><a href="Modem%20Directory.html#MIPC-4923">0x4923</a><code>MIPC_CALL_DC_CONFIG_DEINIT_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CALL_ID</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="ECALL">
+<td><a href="Modem%20Directory.html#MIPC-5000">0x5000</a><code>MIPC_ECALL_STATUS_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Call or emergency session</b><p>Call events, including call signalling and data channels, do not supply candidate measurements for the router. Avoid sensitive call details.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>STATE, CALL_ID</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="IMS">
+<td><a href="Modem%20Directory.html#MIPC-4A00">0x4A00</a><code>MIPC_IMS_CONFIG_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>IMS and Wi-Fi calling services</b><p>Service registration or access transfer cannot establish an LTE carrier or EN-DC addition.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>REASON, CONFIG_DATA</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="IMS">
+<td><a href="Modem%20Directory.html#MIPC-4A01">0x4A01</a><code>MIPC_IMS_STATE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>IMS and Wi-Fi calling services</b><p>Service registration or access transfer cannot establish an LTE carrier or EN-DC addition.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>EVENT, REG_STATE, EXT_INFO, WFC, ACCOUNT_ID, URI, EXPIRE_TIME, ERROR_CODE, ERROR_MESSAGE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="IMS">
+<td><a href="Modem%20Directory.html#MIPC-4A02">0x4A02</a><code>MIPC_IMS_SUPPORT_ECC_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>IMS and Wi-Fi calling services</b><p>Service registration or access transfer cannot establish an LTE carrier or EN-DC addition.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>RAT, SUPPORT_EMC</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="IMS">
+<td><a href="Modem%20Directory.html#MIPC-4A03">0x4A03</a><code>MIPC_IMS_PDN_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>IMS and Wi-Fi calling services</b><p>Service registration or access transfer cannot establish an LTE carrier or EN-DC addition.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>IND_TYPE, ID, PDN_STATE, APN_TYPE, INTERFACE_ID, V4_DNS_ADDR_COUNT, V4_DNS_ADDR_LIST, V6_DNS_ADDR_COUNT, V6_DNS_ADDR_LIST, ERROR_CAUSE</code><code>data_v4_addr — addr | data_v6_addr — addr</code></details></td></tr>
+<tr data-tier="Exclude" data-family="IMS">
+<td><a href="Modem%20Directory.html#MIPC-4A04">0x4A04</a><code>MIPC_IMS_NAPTR_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>IMS and Wi-Fi calling services</b><p>Service registration or access transfer cannot establish an LTE carrier or EN-DC addition.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>TRANSACTION_ID, MOD_ID, FQDN</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="IMS">
+<td><a href="Modem%20Directory.html#MIPC-4A05">0x4A05</a><code>MIPC_IMS_REG_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>IMS and Wi-Fi calling services</b><p>Service registration or access transfer cannot establish an LTE carrier or EN-DC addition.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>REG_STATE, REG_TYPE, EXT_INFO, DEREG_CAUSE, IMS_RETRY, RAT, SIP_URI_TYPE, REG_SUB_STATE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="IMS">
+<td><a href="Modem%20Directory.html#MIPC-4A06">0x4A06</a><code>MIPC_IMS_SIP_REG_INFO_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>IMS and Wi-Fi calling services</b><p>Service registration or access transfer cannot establish an LTE carrier or EN-DC addition.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>ACCOUNT_ID, DIRECTION, SIP_MSG_TYPE, METHOD, RESPONSE_CODE, REASON_PHRASE, WARN_TEXT</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="IMS">
+<td><a href="Modem%20Directory.html#MIPC-4A07">0x4A07</a><code>MIPC_IMS_VOPS_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>IMS and Wi-Fi calling services</b><p>Service registration or access transfer cannot establish an LTE carrier or EN-DC addition.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>NWIMSVOPS</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="IMS">
+<td><a href="Modem%20Directory.html#MIPC-4A08">0x4A08</a><code>MIPC_IMS_REG_REMAIN_TIME_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>IMS and Wi-Fi calling services</b><p>Service registration or access transfer cannot establish an LTE carrier or EN-DC addition.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>REG_REMAIN_TIME, SUB_REMAIN_TIME</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="IMS">
+<td><a href="Modem%20Directory.html#MIPC-4A09">0x4A09</a><code>MIPC_IMS_UI_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>IMS and Wi-Fi calling services</b><p>Service registration or access transfer cannot establish an LTE carrier or EN-DC addition.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>ICONFLAG</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="WFC">
+<td><a href="Modem%20Directory.html#MIPC-4B01">0x4B01</a><code>MIPC_WFC_WIFI_PDN_COUNT_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>IMS and Wi-Fi calling services</b><p>Service registration or access transfer cannot establish an LTE carrier or EN-DC addition.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>COUNT</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="WFC">
+<td><a href="Modem%20Directory.html#MIPC-4B02">0x4B02</a><code>MIPC_WFC_PDN_HO_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>IMS and Wi-Fi calling services</b><p>Service registration or access transfer cannot establish an LTE carrier or EN-DC addition.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>PDN_TYPE, STATUS, SRC_RAT, DST_RAT</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="WFC">
+<td><a href="Modem%20Directory.html#MIPC-4B03">0x4B03</a><code>MIPC_WFC_ROVE_OUT_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>IMS and Wi-Fi calling services</b><p>Service registration or access transfer cannot establish an LTE carrier or EN-DC addition.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>IFNAME, RVOUT, MOBIKE_IND</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="WFC">
+<td><a href="Modem%20Directory.html#MIPC-4B04">0x4B04</a><code>MIPC_WFC_SSAC_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>IMS and Wi-Fi calling services</b><p>Service registration or access transfer cannot establish an LTE carrier or EN-DC addition.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>BF_VOICE, BF_VIDEO, BT_VOICE, BT_VIDEO</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="WFC">
+<td><a href="Modem%20Directory.html#MIPC-4B05">0x4B05</a><code>MIPC_WFC_WIFI_PDN_ERR_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>IMS and Wi-Fi calling services</b><p>Service registration or access transfer cannot establish an LTE carrier or EN-DC addition.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>CAUSE, SUB_CAUSE, LAST_RETRY</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="WFC">
+<td><a href="Modem%20Directory.html#MIPC-4B06">0x4B06</a><code>MIPC_WFC_WIFI_PDN_OOS_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>IMS and Wi-Fi calling services</b><p>Service registration or access transfer cannot establish an LTE carrier or EN-DC addition.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>APN, CID, OOS_STATE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="WFC">
+<td><a href="Modem%20Directory.html#MIPC-4B07">0x4B07</a><code>MIPC_WFC_WFC_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>IMS and Wi-Fi calling services</b><p>Service registration or access transfer cannot establish an LTE carrier or EN-DC addition.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>WIFI_PDN_STATE, DATA_SIM, IFNAME, LOCK, WIFI_IMS_PDN_STATE</code><code></code></details></td></tr>
+<tr data-tier="Exclude" data-family="EMBMS">
+<td><a href="Modem%20Directory.html#MIPC-4D00">0x4D00</a><code>MIPC_EMBMS_EMSRV_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Broadcast service</b><p>Broadcast neighbour frequencies and session changes are specific to that service. Exclude from unicast aggregation.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>STATUS, AREA_ID_INFO</code><code>embms_area_id_info — num_area_ids, padding1, area_id</code></details></td></tr>
+<tr data-tier="Exclude" data-family="EMBMS">
+<td><a href="Modem%20Directory.html#MIPC-4D01">0x4D01</a><code>MIPC_EMBMS_EMSLUI_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Broadcast service</b><p>Broadcast neighbour frequencies and session changes are specific to that service. Exclude from unicast aggregation.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>NUM_SESSIONS, SESSIONS_INFO</code><code>embms_session_info — index, padding1, tmgi, padding2, session_id, status</code></details></td></tr>
+<tr data-tier="Exclude" data-family="EMBMS">
+<td><a href="Modem%20Directory.html#MIPC-4D02">0x4D02</a><code>MIPC_EMBMS_EMSAILNF_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Broadcast service</b><p>Broadcast neighbour frequencies and session changes are specific to that service. Exclude from unicast aggregation.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>MBMS_NB_FREQ_INFO</code><code>embms_nb_req_info — num_nf, index, padding1, nf, num_bands_nf, padding2, band_nf, num_sais_nf, padding3, sai_nf</code></details></td></tr>
+<tr data-tier="Exclude" data-family="EMBMS">
+<td><a href="Modem%20Directory.html#MIPC-4D03">0x4D03</a><code>MIPC_EMBMS_EMSESS_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Broadcast service</b><p>Broadcast neighbour frequencies and session changes are specific to that service. Exclude from unicast aggregation.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>NUM_SESSIONS, MBMS_SESSION_INFO, CAUSE, SUB_CAUSE</code><code>embms_session_info — index, padding1, tmgi, padding2, session_id, status</code></details></td></tr>
+<tr data-tier="Exclude" data-family="EMBMS">
+<td><a href="Modem%20Directory.html#MIPC-4D04">0x4D04</a><code>MIPC_EMBMS_EHVOLTE_IND</code></td>
+<td><span class="badge Exclude">Outside scope</span><small>Definition only in this review</small></td>
+<td><b>Broadcast service</b><p>Broadcast neighbour frequencies and session changes are specific to that service. Exclude from unicast aggregation.</p><details><summary>Payload and evidence</summary><p>MC7510 P35 metadata · ID and tags match</p>
+<code>MODE</code><code></code></details></td></tr>
+</tbody></table>
+</div></section>
+<section><span class="label">07 &nbsp; / &nbsp; Evidence and scope</span><h2>What the archives establish</h2>
+<div class="box">
+<p><b>Independent metadata check.</b> The P35 enumeration matches all 209 FG370 indication symbols and numeric IDs, including 55 network indications. Every one of the 882 message-specific tag names has a matching numeric value. Eleven indications have no dedicated tags. Across the original 29 shortlisted indications, all 34 distinct structure sizes matched P35. The metadata also contained matching sequences for 317 member names, offsets and widths. This does not establish the wire layout used on a given device or callback delivery. The earlier 218 text matches include five field names, two result labels and two longer internal names. No equivalent P44 enumeration was available in the reviewed files.</p>
+<p><b>Saved cache audit.</b> 30 windows with the listener active gave 1,020 unique reads, 520 on MC7510 across 16 windows and 500 on Y5 across 14. None contained a PCI-tagged signal. MC7510 history held three distinct requests and two withdrawals. No measured or configured cell event reached these samples. These are sampled caches, not counts of callbacks. The periods included quiet service. No conclusion about support follows from silence.</p>
+<p><b>Carrier comparisons.</b> Of 232 nonempty full snapshots in those windows, adjacent snapshots with strictly increasing observation times yielded 100 comparisons on MC7510 and 96 on Y5. Six duplicate-time pairs were skipped. Technology, channel and PCI sets changed once on MC7510 and 16 times on Y5. With those identities unchanged, secondary activation codes changed 42 and two times respectively. The NR identity set never changed in any pair. The quiet NR-only CA path therefore had no confirmed NR identity change to test against. These counts describe sampled differences and can miss fast transitions.</p>
+<p><b>Coverage.</b> Both units supplied LTE signal and four MAC series. MC7510 also supplied sustained one-second NR signal in NSA. Y5 loaded throughput and its one-second NR cadence remain open. No extrapolation to E5 or ER701. No extra CPU or RAM cost has been measured for the proposed feeds.</p>
+<details class="source"><summary>Local sources and method</summary>
+<p>The <a href="MIPC.md">directory evidence report</a> and <a href="mipc-fields.csv">field dictionary</a> supply the FG370 definitions. The P35 numeric check uses a pinned private metadata image. No raw capture or vendor file is embedded here.</p>
+<p>The streamed radio design and qualification record (private archive) and earlier notification trial (private archive) distinguish saved observations from registration. The older Y5 notification channel saw 106 cell messages. That count cannot be assigned to a specific MIPC ID or to valid NR neighbours.</p>
+<p>Source reviewed at c995b4f2 included the helper (private archive) and the signal (private archive) and RRC decoders (private archive). Cache sampling used archived hybrid, cadence, events, interval, dashboard and WAN recovery windows. It excluded the older r64 controls and the trial that held the native channel.</p>
+<p>See the Y5 addition (private archive), B1 timing evidence (private archive), automatic windows (private archive) and later search (private archive). Device observations are historical. Product priorities and proposed tests are recommendations.</p>
+<p>See the Y5 ECELL trial (private archive), detector comparison (private archive) and <a href="README.md">reproduction notes</a>. The LTE A5 setup, withdrawal and uplink NR report re-encoded byte for byte. Some P35 and Y5 configuration messages did not, so the results are confined to the decoded fields. The existing Go decoder reproduced the P35 NR event sequence in an isolated offline test. The LTE and NR list checks are separate research code. Synthetic inputs also confirmed the decoder drops LTE 0x4410 neighbour and 0x440B downlink rows while accepting the NR downlink assignment. These tests exercise software only.</p>
+</details></div></section>
+<footer>Private SuperConsole research · 26 December 2026 · Offline review · No device access</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().replace(/[_-]+/g,' ').trim();
+const index=Array.from(document.querySelectorAll('tbody tr'),row=>({row,text:norm(row.textContent)}));
+function filter(){
+ const terms=$('query').value.trim().split(/\s+/).map(norm),t=$('tier').value,f=$('family').value;
+ let count=0;
+ for(const {row,text} of index){
+  row.hidden=!!((t&&row.dataset.tier!==t)||(f&&row.dataset.family!==f)||!terms.every(term=>text.includes(term)));
+  if(!row.hidden)count++;
+ }
+ $('n').textContent=count+' of '+index.length+(count?'':' · No match. Try resetting the filters.');
+}
+for(const id of ['tier','family']) $(id).onchange=filter;
+$('query').oninput=filter;
+$('clear').onclick=()=>{for(const id of ['query','tier','family'])$(id).value='';filter();$('query').focus()};
+filter();
+</script>
+</body></html>

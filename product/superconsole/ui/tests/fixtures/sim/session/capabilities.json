@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "backend": "simulator",
+ "ip_families": [
+  "ipv4",
+  "ipv6",
+  "ipv4v6"
+ ],
+ "auth_methods": [
+  "none",
+  "pap",
+  "chap",
+  "pap-chap"
+ ],
+ "apn_from_sim": true,
+ "multiple_contexts": false,
+ "live_status": true,
+ "mtu_reported": true
+}

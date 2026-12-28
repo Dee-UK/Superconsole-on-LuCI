@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-27",
+  "work-packets": [
+    "B-PPE-02",
+    "B-PPE-04",
+    "B-PPE-05"
+  ],
+  "contract-version": 1,
+  "scope": "Common MDMA scalar destination-word formatting, no FOE placement or active provider",
+  "jobs": [
+    {
+      "job": "e5-250ma-ppe-mdma-tx-checks-20261127t222238z-e8cc",
+      "source": {
+        "branch": "codex/ppe-resource-drain",
+        "commit": "19af886be9536c88f36b2ee889f4b437a7b47867",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "189cdf15c516c5e9271601f05ef65d8b6e3a7b9e"
+      },
+      "recipe-sha256": "f8170d6456a4ddcd853b3212e0166c71634ca2e03a2ade48b2591d41c137fad2",
+      "inputs": [
+        {
+          "dest": "reference",
+          "id": "mt6990-hnat-reference-source-v1",
+          "sha256": "42bf89f44c195d5b8ef598b75b31c4e5497e924c6f7771bf831f103a877d79f2",
+          "size": 1274496,
+          "unpack": "tar.gz"
+        },
+        {
+          "dest": "recipe",
+          "id": "common-ppe-mdma-tx-tools-v2",
+          "sha256": "a24f638c79ac95c10a6b576049a22edf58f52f43d8f7b2914d65528cc6882092",
+          "size": 3553280,
+          "unpack": "tar"
+        }
+      ],
+      "worker": "debian-13-openwrt",
+      "archive-manifest-sha256": "e0199d971c09d3215d89295b7bffda7eebc9557249e26b34a4fa174c054c658f",
+      "artifact-count": 4,
+      "all-retrieved-artifacts-hash-verified": true,
+      "independent-nas-verification": true,
+      "destination-source-oracle.txt": "PASS: format 1, 133371 cases; scalar formatter only, no hardware\nPASS: format 2, 133371 cases; scalar formatter only, no hardware\nPASS: receive-marker, extended-port and channel-namespace negative controls rejected",
+      "destination-public-vectors.txt": "PASS: format 1, 2324 cases; scalar formatter only, no hardware\nPASS: format 2, 2324 cases; scalar formatter only, no hardware\nPASS: receive-marker, extended-port and channel-namespace negative controls rejected"
+    },
+    {
+      "job": "e5-250ma-ppe-mdma-tx-compile-20261127t220505z-00df",
+      "source": {
+        "branch": "codex/ppe-resource-drain",
+        "commit": "39b0b7fb89de5122f1950e4846966931911c5ed2",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "d4d5494a1117e427c3871c11120bf7b4599b0840"
+      },
+      "recipe-sha256": "a57efd30d98e2829965b182567e8f4d20ede767af7ea37fc71a3df6fc6aec01f",
+      "inputs": [
+        {
+          "dest": "source",
+          "id": "e5-kernel94-inputs",
+          "sha256": "344f0ae78d044307050a6fb4a2964086fbab4670df9f076b35ce447b9d027afb",
+          "size": 331702456,
+          "unpack": "tar.gz"
+        },
+        {
+          "dest": "recipe",
+          "id": "common-ppe-mdma-tx-tools-v1",
+          "sha256": "2536a9e16686d765a42ec3af9d3385fd74759e5fa027b7160456660a28482c25",
+          "size": 2775040,
+          "unpack": "tar"
+        }
+      ],
+      "worker": "alpine-3.24-gcc15",
+      "archive-manifest-sha256": "ae0d8a7d160d5c908e033808f8bce4d95c654f8cc03dcdfd971e29fabd0f3c6b",
+      "artifact-count": 12,
+      "all-retrieved-artifacts-hash-verified": true,
+      "independent-nas-verification": true,
+      "native-proof": {
+        "version": 1,
+        "native-destination-formatter-object": true,
+        "warning-count": 0,
+        "word-structure-bytes": 8,
+        "minfo-offset": 4,
+        "winfo-offset": 6,
+        "contract-version": 1,
+        "source-abi-shape-unchanged": true,
+        "provider-selected": false,
+        "mmio-or-dma-operation": false,
+        "product-cohort-changed": false,
+        "hardware-qualified": false
+      },
+      "object": {
+        "sha256": "fb4ed1d5fbfb2a279655f4fbc5920d1cdb4c10e1cb1fe3ae907e6716fd5906e6",
+        "bytes": 1504,
+        "elf": "ELF64 little-endian ARM64 ET_REL"
+      }
+    },
+    {
+      "job": "er701-ppe-mdma-tx-compile-20261127t220506z-1a41",
+      "source": {
+        "branch": "codex/ppe-resource-drain",
+        "commit": "39b0b7fb89de5122f1950e4846966931911c5ed2",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "d4d5494a1117e427c3871c11120bf7b4599b0840"
+      },
+      "recipe-sha256": "21c28dceba36b40612bcadf8f07d269a38fa8b4eb52e86548a9cdecaee7a7d7f",
+      "inputs": [
+        {
+          "dest": "source",
+          "id": "er701-kernel3-inputs",
+          "sha256": "5ef88a75789cf9b2da8bddefa70b53d01ebc6c8774b8027d295561084a4f5674",
+          "size": 330060658,
+          "unpack": "tar.gz"
+        },
+        {
+          "dest": "recipe",
+          "id": "common-ppe-mdma-tx-tools-v1",
+          "sha256": "2536a9e16686d765a42ec3af9d3385fd74759e5fa027b7160456660a28482c25",
+          "size": 2775040,
+          "unpack": "tar"
+        }
+      ],
+      "worker": "alpine-3.24-gcc15",
+      "archive-manifest-sha256": "26b63c14e1d76bd57f192f4eedb0e441cf0c340a9d0695b3d08148e869213071",
+      "artifact-count": 12,
+      "all-retrieved-artifacts-hash-verified": true,
+      "independent-nas-verification": true,
+      "native-proof": {
+        "version": 1,
+        "native-destination-formatter-object": true,
+        "warning-count": 0,
+        "word-structure-bytes": 8,
+        "minfo-offset": 4,
+        "winfo-offset": 6,
+        "contract-version": 1,
+        "source-abi-shape-unchanged": true,
+        "provider-selected": false,
+        "mmio-or-dma-operation": false,
+        "product-cohort-changed": false,
+        "hardware-qualified": false
+      },
+      "object": {
+        "sha256": "a8d962ce1e10da2b9ebf66cc5185caaa4528dbb014d4cc677bd9f29c4a59cc54",
+        "bytes": 14576,
+        "elf": "ELF64 little-endian ARM64 ET_REL"
+      }
+    }
+  ],
+  "source-oracle-cases": 266742,
+  "public-vector-cases": 4648,
+  "negative-controls": [
+    "RX/TX marker confusion",
+    "Missing extended destination port bit",
+    "Widened unowned channel namespace"
+  ],
+  "failed-first-check": {
+    "job": "e5-250ma-ppe-mdma-tx-checks-20261127t220503z-670f",
+    "cause": "Host test shim recursively shadowed glibc Linux errno definitions; native kernel object gates unaffected",
+    "fixed": "Test-only include_next Linux errno or sys/errno on other hosts; tools v2",
+    "workspace-protected": true
+  },
+  "limits": [
+    "Only type zero, 32-channel namespace and ring zero; per-instance endpoint ownership still mandatory",
+    "Scalar host values only; no full FOE stride/offset/endianness placement qualification",
+    "Actual host/ring/profile/reset/DMA/flow lifecycle and functional acceleration remain unqualified"
+  ],
+  "product-cohort-changed": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

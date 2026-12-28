@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packets": [
+    "B-PPE-02",
+    "B-PPE-04",
+    "B-PPE-05"
+  ],
+  "contract": "native-med-host-owner-v1",
+  "scope": "Existing built-in MED owner, authenticated CCMNI export and native DPMAIF consumer; real object and source-model qualification, no complete kernel trial",
+  "tools": {
+    "model-v1": "63164985d24afaf94652891147882290539abf6d29138b56f7e374da36b1a9a5",
+    "compiler-v3": "b9c6047dfc48aae28a07244f21208c0200797e3976d59b93b4de46cf0ba79f12"
+  },
+  "jobs": [
+    {
+      "job": "e5-250ma-ppe-med-owner-compile-20261128t022920z-cee6",
+      "source": {
+        "branch": "codex/e5-native-ppe",
+        "commit": "a25de36850a331b65bdb5cbda27ce7dddec117bd",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "eca159b89409d995267483394bf1dff443cb1778"
+      },
+      "archive-manifest-sha256": "725a73f8a1cd2600d042c8459f231d1a6e705a6282191871caeec874a2b07c20",
+      "all-artifacts-independently-retrieved-and-verified": 29,
+      "artifact-hashes": {
+        "BUILD-STATUS.txt": "5048d9f4ec4060068fe550651b85f43560aa246e1da24aab4eea2e1ca54f45f9",
+        "baseline.config": "3e0734a7021db05ab1c2c42c739fd091741fa61985a00baa47c6e11baf6d3275",
+        "ccmni-symbols.txt": "eba8ebf70ea7fa922fee8f9da4ab838579be4122ac0274af3d9bd84f75cbbaf0",
+        "compile.log": "7f83cd68f43c09574fd3814f4f5ccc36b20312c60bc7ed24a44ddae9423d5676",
+        "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+        "config.diff": "e84763a6f1afaf94362ea41095173e1423892529803a20d913687b39e59bbd6b",
+        "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+        "dpmaif-relocations.txt": "ab8cd5c5db0211de651675352c72abdb0b73f90eea419c876bd1441b1fb4f3b9",
+        "kernel.config": "c824f6fc86dccf52895489c638592cf865e796a7231a029db6e8d6c714e406bd",
+        "med-owner-proof.json": "b21e2070fa7f5402114ad37638f0962df0333b98cf1ea4854c7547e40762d2da",
+        "med-owner-source.json": "d8590fd62ecb4478e33f7f46e6b4722603ceb04ef78badd0fd282dd1216206a2",
+        "med-symbols.txt": "8c554bb9a92dc6c977b6d7083da53cef0ffc6cd2bb9bac633636a3286276bdf2",
+        "native-ccmni-owner.o": "0b71cb14d2974cff2cba362d3e2d84cb1015bf306b75d7553bd35f0a30bf3b7a",
+        "native-dpmaif-owner.o": "6351415118fe4c59f161b495a7fb7f7ce46ba5941e5f64ce3d5d391c1c7f8eee",
+        "native-med-owner.o": "34884325fe2958ce2d14afbbce3ff6424ec08f6957b318b98cbede5c5c39eedf",
+        "native-path-source.json": "0e18fbb24b918734a98808acf7ea6c7c63e2cd644fcf22713a62b44604f8895c",
+        "native-proof.json": "c479f4247db8c41aaf2091fa28c0038a310f32dc1bf865b5c5b48a5a381d003a",
+        "native-resources.o": "e71963b279d6d6584b93a964a7eb2c211968b3f3d80a37d929f9809861fb8ed8",
+        "owner-baseline-compile.log": "ea389c53db3736044d866c352aabda1b0effb23e0b3ac94d6e074ea447b40458",
+        "owner-baseline.config": "47f9c171eacf14a308a182e64e7f3c851070d3f5f1a1c0aa8dc5a310f9e24ed0",
+        "owner-config.diff": "5e80e5c1df351af2fa207fd0345e7219d10c60e3d289c82df5277575c77bd518",
+        "owner-configure.log": "da2bde1794373a0e472666175d9fc0976af975e21c04349b1edbf7e6a343a9fd",
+        "owner-native-compile.log": "95b2125f389a4a7d5e52f8b72e2006fb4ec4c196baaa88918622aa02a9454945",
+        "owner-prepare.log": "b516571d305ae193d4b77dd683bd833c6e01a2dab88aa0220a2584f9f12b58ab",
+        "path-abi-source.json": "06dca4b4cdc7e296750ceedad62c85bc10177b8e62692dc6ff4ef1e2b9961619",
+        "prepare.log": "bb0f586c77cee37d1686426b1a29ccf6e0907df3063f60723ac59f040150d7d9",
+        "resource-modinfo.txt": "5905733c890882096673be9b5a1604e9d9483098a37caae1da79e25f06a4e7e3",
+        "resource-source.json": "d06c5f45a1d803e50ad43d37f59cd275d584394faa94c7e7e512de357ae75cac",
+        "resource-symbols.txt": "fc73cb46939a79a0480ad3ff0a29b4dc61d14cdb57d4787d22e6383358101b85"
+      },
+      "med-owner-proof.json": {
+        "version": 1,
+        "contract": "native-med-host-owner-v1",
+        "native-med-ccmni-dpmaif-objects": true,
+        "baseline-warning-count": 36,
+        "native-warning-count": 35,
+        "new-or-increased-warnings": [],
+        "built-in-med-owner": true,
+        "legacy-hnat-excluded": true,
+        "dpmaif-native-consumer-relocation": true,
+        "legacy-consumer-relocations": false,
+        "active-provider": false,
+        "full-kernel-link-qualified": false,
+        "hardware-qualified": false
+      },
+      "med-owner-source.json": {
+        "version": 1,
+        "contract": "native-med-host-owner-v1",
+        "soc": "mt6890",
+        "source-variant": "ppe-med-owner-mt6890-reference",
+        "files": {
+          "drivers/misc/mediatek/medmcu/rv33/medmcu_helper.c": {
+            "before": "8c61f4d56992cd614f9a94e88dc29ad92692ccba6cdc165effe25b1acc06d639",
+            "after": "c452e0989641e00f92bbf8629da4e24b5d0571faaa6b9b481b489f8c45e5f88f"
+          },
+          "drivers/misc/mediatek/ccmni/ccmni.c": {
+            "before": "32cd3000d73d12d45c34e22fd70ae8c4a616e72bc3b1230d156f9de3ea6bed20",
+            "after": "963a1d68413dc65551bf9d5615e3390aeb7f1ed7b816c883933bd98a1c1b0081"
+          },
+          "drivers/misc/mediatek/eccci/hif/ccci_hif_dpmaif.c": {
+            "before": "c30d80010a35550a3775788f5aeb86fa94f5c13753630f5087a719706584c0ae",
+            "after": "21f0e4d29ab8f9687246bc35d5a335ca055d7c1076a48fad4758478fd26643e6"
+          },
+          "drivers/misc/mediatek/medmcu/Kconfig": {
+            "before": "d6ce844521ad95b2e650c107e4ac304543b9d0fee49bd70254180255e4b94f8c",
+            "after": "a9a3200de833a46458d1c4172481fe6fbc34498e9b6ca07772770444a122db7c"
+          }
+        },
+        "owned": {
+          "mdma/mtk_ppe_med.h": "b26e625a7a302432aa37b8c9ed3252ffb7a8d9e8a03604f42407f0d88bcae5d2",
+          "mdma/native-med-owner.inc": "db523701ee5b7704a61b54a92b151e2bf2a230d980e54bb23ee0545e1c4091b6",
+          "mdma/Kconfig.native-med": "078d141dffeca996996342005de4e5336a5c146bb164449b2813853888bc6ae3",
+          "ccmni/native-endpoint-owner.inc": "c0cca11a83093de393fe135c2cb141510df1c459bc0b47c238686421cd8628e6"
+        },
+        "ring-owner": "existing built-in MED driver; DPMAIF consumes once per frame/drop",
+        "new-mapping": false,
+        "legacy-owners-mutually-excluded-by-kconfig": true,
+        "active-provider": false,
+        "hardware-qualified": false
+      }
+    },
+    {
+      "job": "er701-ppe-med-owner-compile-20261128t022923z-a828",
+      "source": {
+        "branch": "codex/e5-native-ppe",
+        "commit": "a25de36850a331b65bdb5cbda27ce7dddec117bd",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "eca159b89409d995267483394bf1dff443cb1778"
+      },
+      "archive-manifest-sha256": "90aa83daab9be4a72e346a6012595868bbc05471ae12a3df02f7dedc010485e4",
+      "all-artifacts-independently-retrieved-and-verified": 29,
+      "artifact-hashes": {
+        "BUILD-STATUS.txt": "5048d9f4ec4060068fe550651b85f43560aa246e1da24aab4eea2e1ca54f45f9",
+        "baseline.config": "7dc203381674814c246f3775e03b897b40cea094865df28b9e901ec12ed2aff5",
+        "ccmni-symbols.txt": "2724882a74931d6b18ffdf4823d9521cb700245b1b4129d7875e634ff957fac1",
+        "compile.log": "7f83cd68f43c09574fd3814f4f5ccc36b20312c60bc7ed24a44ddae9423d5676",
+        "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+        "config.diff": "b9a06ba3b504b26e70b8f51c59b29587057c876d609071099bced96e5b379399",
+        "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+        "dpmaif-relocations.txt": "aac9a3e8a9a1bafc159e8f20f849cc0b5278b89b43c92ae84036704f518ac90d",
+        "kernel.config": "985ed36849e5874b84456e8a9a5f14bc93c86bfde4e6a3c18dbac2cb06d4935d",
+        "med-owner-proof.json": "e464a61d683c373fef022e4e3e0cff88acd661bfa60f5fcba06535dea4b65438",
+        "med-owner-source.json": "e8b853e7672d7aab5f0f84b55b2007fca5f2f48fba2c120b5b991503ffc6e7b2",
+        "med-symbols.txt": "1552379afbfac4eab50538466c5af01eab44c2f797737622dc7c739c3ec0700b",
+        "native-ccmni-owner.o": "c9d064e535519a3262a159a3ab96a8b18f851142598ed0f046b2d4e17cc8690d",
+        "native-dpmaif-owner.o": "13f842bcacdb9cfdf9d2667cc63d462b1c2735e8f227b8ef475a5f11f4104d86",
+        "native-med-owner.o": "1b65da8c3118532b5c1cbde781709368649995f233d1b6f23ea6d8d5b8f5ed7b",
+        "native-path-source.json": "909220aab4e680c1572b341036b70ff1fed225002309641f659d923b35ff44a2",
+        "native-proof.json": "c479f4247db8c41aaf2091fa28c0038a310f32dc1bf865b5c5b48a5a381d003a",
+        "native-resources.o": "69ae9c739b6d547e3625c24db35d8a48b8fb963bb11f1768dc446f147ebcf57f",
+        "owner-baseline-compile.log": "a0e4816ff1a2d996e42e7e0ea76487dadff936dceea51d6b244337fee5483a97",
+        "owner-baseline.config": "ed527c6a15d9032d2e85ec4bc41f7ca62adb5aa0719d3f6cecb4821efe13b759",
+        "owner-config.diff": "887885f39cafd47d557d12a0e82bffd75fd04fd3223a61293bc3c6973f7f48c1",
+        "owner-configure.log": "da2bde1794373a0e472666175d9fc0976af975e21c04349b1edbf7e6a343a9fd",
+        "owner-native-compile.log": "322dfdb847de9037e9c5fc751539b0198a6e00db82b5f495788b8ae19ea1ca8a",
+        "owner-prepare.log": "b516571d305ae193d4b77dd683bd833c6e01a2dab88aa0220a2584f9f12b58ab",
+        "path-abi-source.json": "6a9f4964e28e4142db60bea99a2aece618956487765115b191dd3d72dd8d55e8",
+        "prepare.log": "748e0a7527f24f1da7e360bf56259e14b1fd35bab337f2d9cc3765ea9579c2a1",
+        "resource-modinfo.txt": "5905733c890882096673be9b5a1604e9d9483098a37caae1da79e25f06a4e7e3",
+        "resource-source.json": "12811270e62b5b2a9702f5c0004659b867a52652c88988b205347894e636f259",
+        "resource-symbols.txt": "3818414958035f71f8f57a4b20a9c13476423fd9390db55355a88dd21ca39aa5"
+      },
+      "med-owner-proof.json": {
+        "version": 1,
+        "contract": "native-med-host-owner-v1",
+        "native-med-ccmni-dpmaif-objects": true,
+        "baseline-warning-count": 0,
+        "native-warning-count": 0,
+        "new-or-increased-warnings": [],
+        "built-in-med-owner": true,
+        "legacy-hnat-excluded": true,
+        "dpmaif-native-consumer-relocation": true,
+        "legacy-consumer-relocations": false,
+        "active-provider": false,
+        "full-kernel-link-qualified": false,
+        "hardware-qualified": false
+      },
+      "med-owner-source.json": {
+        "version": 1,
+        "contract": "native-med-host-owner-v1",
+        "soc": "mt6990",
+        "source-variant": "ppe-med-owner-mt6990",
+        "files": {
+          "drivers/misc/mediatek/medmcu/rv33/medmcu_helper.c": {
+            "before": "c7937c999e60257a5472ee410721b7bf6a956388967c9e5c51d659bee3a3c5e3",
+            "after": "fcfc2024c4e2dc906cdf583daacea04c12cd8fd77b3d6d601b3845673e96ab11"
+          },
+          "drivers/misc/mediatek/ccmni/ccmni.c": {
+            "before": "1a2654a6d62611a433771ef945421ebf4c429573af515b9c48edec734fc2e594",
+            "after": "1eac721e95267379841dfa3e45ca7404f7508b5e9bfa3d2006ad06e547251fcd"
+          },
+          "drivers/misc/mediatek/eccci/hif/ccci_hif_dpmaif.c": {
+            "before": "e091f35eceee6ef1ab31c5d4f955ede39836f6f6a8a8853cbb818d4ba591e0c3",
+            "after": "89f1ac747a1612bba94c933fe9e5f8fef9e964e8525f0543f419b351307658f1"
+          },
+          "drivers/misc/mediatek/medmcu/Kconfig": {
+            "before": "d6ce844521ad95b2e650c107e4ac304543b9d0fee49bd70254180255e4b94f8c",
+            "after": "a9a3200de833a46458d1c4172481fe6fbc34498e9b6ca07772770444a122db7c"
+          }
+        },
+        "owned": {
+          "mdma/mtk_ppe_med.h": "b26e625a7a302432aa37b8c9ed3252ffb7a8d9e8a03604f42407f0d88bcae5d2",
+          "mdma/native-med-owner.inc": "db523701ee5b7704a61b54a92b151e2bf2a230d980e54bb23ee0545e1c4091b6",
+          "mdma/Kconfig.native-med": "078d141dffeca996996342005de4e5336a5c146bb164449b2813853888bc6ae3",
+          "ccmni/native-endpoint-owner.inc": "c0cca11a83093de393fe135c2cb141510df1c459bc0b47c238686421cd8628e6"
+        },
+        "ring-owner": "existing built-in MED driver; DPMAIF consumes once per frame/drop",
+        "new-mapping": false,
+        "legacy-owners-mutually-excluded-by-kconfig": true,
+        "active-provider": false,
+        "hardware-qualified": false
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-med-owner-checks-20261128t022045z-715d",
+      "source": {
+        "branch": "codex/e5-native-ppe",
+        "commit": "6075bd816b211441fd399cced64fab728791c3f4",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "25fd4de91aa8b70077896d58c1178993e68ec49a"
+      },
+      "archive-manifest-sha256": "53c16a726b1ffc89bcae53c9154afc4f3bb5ba63644c1ab0eb048b7fccf2316b",
+      "all-artifacts-independently-retrieved-and-verified": 3,
+      "artifact-hashes": {
+        "BUILD-STATUS.txt": "e08a24649667d0372417659b9db80a85d77b3aa5982d79c705660aae55f8cf5f",
+        "native-endpoint-owner-checks.txt": "0a4fa05445be75fa1efbc68e8f22b67319761be584e5c429e14e28f7cee210bb",
+        "native-med-owner-checks.txt": "b159199296acef3ccc0a0b9c64610e50e1c0aaa8e431d69a053451b5116802a6"
+      },
+      "native-med-owner-checks.txt": "PASS: 32855 actual MED-owner/native-bitfield scenarios; range/order/ACK/fault/epoch/drop and concurrent once-only consumption; modeled MMIO/notifiers, no hardware\nPASS: omitted bounds, snapshot ordering, permanent fault latch and drop clearing mutations rejected\n",
+      "native-endpoint-owner-checks.txt": "PASS: 1380 actual CCMNI-owner scenarios; bounds/controller membership/driver/MED/IP-mode refusal and cleared output; private lifetime models, no hardware\nPASS: omitted controller ownership, MED readiness and instance membership mutations rejected\n"
+    },
+    {
+      "job": "er701-ppe-med-owner-checks-20261128t022048z-d6d4",
+      "source": {
+        "branch": "codex/e5-native-ppe",
+        "commit": "6075bd816b211441fd399cced64fab728791c3f4",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "25fd4de91aa8b70077896d58c1178993e68ec49a"
+      },
+      "archive-manifest-sha256": "bac7d424a0370e0435bbbb73674a07df11c8f9af6ece5a96783b27182bf8e9dc",
+      "all-artifacts-independently-retrieved-and-verified": 3,
+      "artifact-hashes": {
+        "BUILD-STATUS.txt": "e08a24649667d0372417659b9db80a85d77b3aa5982d79c705660aae55f8cf5f",
+        "native-endpoint-owner-checks.txt": "0a4fa05445be75fa1efbc68e8f22b67319761be584e5c429e14e28f7cee210bb",
+        "native-med-owner-checks.txt": "b159199296acef3ccc0a0b9c64610e50e1c0aaa8e431d69a053451b5116802a6"
+      },
+      "native-med-owner-checks.txt": "PASS: 32855 actual MED-owner/native-bitfield scenarios; range/order/ACK/fault/epoch/drop and concurrent once-only consumption; modeled MMIO/notifiers, no hardware\nPASS: omitted bounds, snapshot ordering, permanent fault latch and drop clearing mutations rejected\n",
+      "native-endpoint-owner-checks.txt": "PASS: 1380 actual CCMNI-owner scenarios; bounds/controller membership/driver/MED/IP-mode refusal and cleared output; private lifetime models, no hardware\nPASS: omitted controller ownership, MED readiness and instance membership mutations rejected\n"
+    }
+  ],
+  "owned-source-and-models-unchanged-between-model-and-compiler-tools": true,
+  "native-med-model-cases-per-soc": 32855,
+  "ccmni-owner-model-cases": 1380,
+  "compiler-new-or-increased-warnings": 0,
+  "inherited-native-warning-counts": {
+    "mt6890": 35,
+    "mt6990": 0
+  },
+  "preparation-failures": {
+    "protected-jobs": [
+      "e5-250ma-ppe-med-owner-compile-20261128t022039z-d5cd",
+      "er701-ppe-med-owner-compile-20261128t022042z-087a",
+      "e5-250ma-ppe-med-owner-compile-20261128t022352z-772a",
+      "er701-ppe-med-owner-compile-20261128t022355z-1f23"
+    ],
+    "causes": [
+      "Formatting error in v1 wrapper stopped before compilation",
+      "v2 lacked the existing separately pinned MT6990 baseline config",
+      "v2 did not explicitly select its declared RV33 built-in option; actual MED Kbuild already follows MEDMCU_SUPPORT=y"
+    ],
+    "source-guards-or-lifetime-guards-weakened": false,
+    "failed-cleanup-authorised": false
+  },
+  "active-provider": false,
+  "full-kernel-link-or-ethernet-host-integration-qualified": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "frozen-alpha2-unchanged": true,
+  "next-required": "Authenticated Ethernet host wiring, readiness/notifier/reset/clock teardown integration, whole kernel link/reproduction and separate E5 PPE trial cohort"
+}

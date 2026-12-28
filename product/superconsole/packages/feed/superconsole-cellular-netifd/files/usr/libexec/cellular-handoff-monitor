@@ -1,0 +1,40 @@
+#!/bin/sh
+# netifd supervises this protocol worker; it only polls the existing radio owner.
+INCLUDE_ONLY=1
+. /lib/functions.sh
+. /lib/netifd/netifd-proto.sh
+. /usr/share/libubox/jshn.sh
+. /lib/netifd/proto/cellular.sh
+. /lib/netifd/proto/scpassthrough.sh
+. /lib/functions/sc-handoff-dhcp.sh
+# A session that stays unusable is not waited for: a band or mode change ends the modem's data
+# context, and the same session never returns (observed on the ER701, 16 Dec 2026: the lease
+# stayed withdrawn and nothing redialled). Like cellular-session-monitor, ask netifd for a native
+# retry once reconciliation has failed for SC_HANDOFF_LOST_POLLS consecutive polls (default
+# 15, ~30 s). A brief same-bearer withdrawal (the netns fixture's address change) recovers well
+# within that and is still not redialled.
+failures=0
+lost_polls=${SC_HANDOFF_LOST_POLLS:-15}
+while :; do
+	sleep 2
+ if cellular_lifecycle_lost; then
+  sc_handoff_withdraw "$1" "$2" || exit 1
+  logger -t cellular "$1 modem/SIM lost; native netifd session retry required"
+  proto_setup_failed "$1"
+  exit 1
+ fi
+	sc_handoff_reconcile "$1" "$2"
+	result=$?
+	[ "$result" != 2 ] || exit 0
+	if [ "$result" = 0 ]; then
+		failures=0
+		continue
+	fi
+	failures=$((failures+1))
+	[ "$failures" -gt 1 ] || logger -t cellular "$1 handoff reconciliation failed; retrying with lease admission closed"
+	if [ "$failures" -ge "$lost_polls" ]; then
+		logger -t cellular "$1 session lost; native netifd retry with a new session"
+		proto_setup_failed "$1"
+		exit 1
+	fi
+done

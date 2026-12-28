@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Radio lifecycle observation v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "state",
+    "runtime",
+    "sim",
+    "attempts",
+    "observed_at"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "state": {
+      "enum": [
+        "unknown",
+        "ready",
+        "starting",
+        "stopped",
+        "fault",
+        "disabled",
+        "thermal",
+        "sim_absent",
+        "sim_initializing",
+        "sim_locked",
+        "recovering",
+        "backoff",
+        "exhausted",
+        "blocked",
+        "stopping"
+      ]
+    },
+    "runtime": {
+      "enum": [
+        "ready",
+        "starting",
+        "stopped",
+        "fault",
+        "disabled",
+        "thermal",
+        "unknown",
+        "stopping"
+      ]
+    },
+    "sim": {
+      "enum": [
+        "ready",
+        "absent",
+        "initializing",
+        "pin",
+        "puk",
+        "unknown"
+      ]
+    },
+    "attempts": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 3
+    },
+    "next_retry_at": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "observed_at": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "ready"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "runtime": {
+            "const": "ready"
+          },
+          "sim": {
+            "const": "ready"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "recovering"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "runtime": {
+            "enum": [
+              "fault",
+              "stopped"
+            ]
+          },
+          "attempts": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        }
+      }
+    }
+  ],
+  "$id": "https://superconsole.invalid/api/cellular-session/v1/lifecycle.schema.json"
+}

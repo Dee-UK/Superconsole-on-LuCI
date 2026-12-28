@@ -1,0 +1,38 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://superconsole.invalid/api/v3/cellular-connection.schema.json",
+ "title": "Read-only connection observations, additive contract v3",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "automatic_apn": {
+   "type": "boolean",
+   "description": "True when the WAN handler selects the APN automatically without a configured override. Omit when unknown."
+  },
+  "network_apn": {
+   "type": "string"
+  },
+  "saved_apn": {
+   "type": "string"
+  },
+  "authentication": {
+   "type": "string"
+  },
+  "protocol": {
+   "type": "string"
+  },
+  "configured_protocol": {
+   "type": "string"
+  },
+  "source": {
+   "type": "string"
+  },
+  "observed_at": {
+   "type": "integer"
+  },
+  "active_apn": {
+   "type": "string",
+   "description": "APN accepted for the current owned session, not a modem network echo."
+  }
+ }
+}

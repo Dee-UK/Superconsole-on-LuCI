@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "work-packet": "B-KRN-08",
+  "stage": 1,
+  "status": "implemented, compiled and software-qualified; published for module packaging",
+  "cohort": "e5-6.12.112-sc-dsa.1",
+  "manifest": "platform/kernel/mt6890/cohorts/e5-dsa-1.json",
+  "cas": {
+    "id": "e5-6.12.112-sc-dsa.1",
+    "sha256": "21e514c92a76c0dc12becc557668a0cc3cac43c3ed527b31fe666d2e1d777eb2",
+    "private": true
+  },
+  "build": {
+    "job": "e5-250ma-dsa-e5-20261127t153128z-34de",
+    "source": {
+      "branch": "codex/b-krn-01-inputs",
+      "commit": "d0bdff98df2635adb0c4d9dd9848e53b1b147c85",
+      "dirty": false,
+      "repository": {
+        "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+        "origin": "https://github.com/Dee-UK/superconsole.git",
+        "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+      },
+      "tree": "3012847e2f2b71661f0b3a7f193d734d54f34b95"
+    },
+    "archive-manifest-sha256": "25e792922d14c3eb2947b97cc1ffa78715997b7578dad58100b8be797d9409f6",
+    "artifacts": 40,
+    "modules": 60,
+    "matching-imports": 3313,
+    "workspace-pinned": true
+  },
+  "native-gates": {
+    "job": "e5-250ma-dsa-checks-20261127t153136z-16d5",
+    "archive-manifest-sha256": "77b9a8308c58eab12eb129252ff73083d532947e1dccf082f6a139e2e971d7f5",
+    "reports": {
+      "native-dsa-boundaries.txt": "PASS: actual native MTK tag TX 18/VLAN preservation; RX 16/absent ports/truncation; 32 mixed-MAC routes; 32 native MDIO/error cases; four ownership combinations; ASan/UBSan\nNative tag source SHA256: d1c610b42950e3380417fa1afbc79e647d1bb4154d38b5f8c264be6d83eebe97\n",
+      "native-dsa-vlan-reset.txt": "PASS: native VLAN CPU5 awareness; 1792 membership/tag/isolation/add/delete cases; invalid-entry refusal; default and E5 reset timings plus five no-I/O error paths; ASan/UBSan\n"
+    }
+  },
+  "producer-artifact-verifier": {
+    "passed": true,
+    "artifacts": 40
+  },
+  "distribution-consumer": {
+    "passed": true,
+    "features": [
+      "base",
+      "pppoe",
+      "router",
+      "storage-nand-ubi",
+      "wifi-mt76"
+    ],
+    "require-dtb": true,
+    "findings": []
+  },
+  "independent-scbuild-nas-verification": {
+    "build": true,
+    "native-gate": true
+  },
+  "review-actions-for-claude": [
+    "Consume exact DSA cohort/manifest together through the switch-dsa alternative when preparing a software candidate; do not alter the active swconfig build",
+    "Extend distribution kernel requirements with explicit switching-provider checks where appropriate; current native consumer checks base/router/PPPoE/NAND/Wi-Fi, producer/gates additionally enforce DSA selection and ownership",
+    "Preserve explicit DSA lan1 identity via native OpenWrt per-device MAC configuration or per-port DT/NVMEM; conduit is not a bridge user port"
+  ],
+  "stage2": "E5 hardware qualification and migration remain B-KRN-08, not a new work-packet ID; explicit owner authorization required",
+  "reference": "integration.4 remains immutable swconfig default",
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

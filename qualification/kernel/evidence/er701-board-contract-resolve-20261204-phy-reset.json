@@ -1,0 +1,17 @@
+{
+  "record": "ER701 board contract resolution with the PHY reset opt-in",
+  "date": "2026-12-04T20:11:47Z",
+  "session": "nsmith1979 / ER701 - nsmith1979/er701-bringup (Claude session)",
+  "label": "observed: resolver run by nsmith1979 on his workstation against the private captures; log and contract read directly by the Claude session from the shared work folder",
+  "input-sha256": "7263eef8c798833c2083dab1a06f7c78b8ef059b845af7f8f6f44d6ebe7541b2",
+  "reference-sha256": "94fd58c2d0f341f6c4fba041f0c529738c615cbbf9aa0fd7e7e5f1fc61368e74",
+  "intent": "devices/er701/board/er701-board-intent.json (this commit)",
+  "contract-sha256": "50c8329248352a56760e4063a004ea9593afdbcd194744077e533f5c336b1651",
+  "previous-contract-sha256": "672016d3a706e35704fb7c29e19869c9871cfcd3004a959fcf5d6c806ec8f3c0",
+  "difference": "one added set entry: /netsys@15100000/ethernet@15100000/mdio-bus mediatek,er701-phy-reset (empty)",
+  "validator": "PASS",
+  "identity": "local-mac-address left-as-stock; no unit identity copied",
+  "not-run": ["dtc application / semantic comparison (no native dtc in this session)"],
+  "exception": "docs/adr/ADR-0027-er701-phy-reset-opt-in.md",
+  "hardware": "none"
+}

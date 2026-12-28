@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Legacy stock-kernel nftables dependency reference v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "scope",
+    "kernel-image-sha256",
+    "embedded-config-sha256",
+    "core-sha256",
+    "provider-sha256",
+    "module-metadata",
+    "core-strong-imports",
+    "provider-strong-imports",
+    "provider-native-exports",
+    "core-import-resolution",
+    "provider-import-resolution",
+    "complete-symbol-reference-closure",
+    "symbol-crc-validations",
+    "historical-acceptance",
+    "additional-C-type-layout-qualification-claimed",
+    "new-module-admission",
+    "packet-filtering-or-NAT-qualified",
+    "full-fw4-qualified",
+    "kernel-handover-qualified",
+    "hardware-contacted",
+    "deployment-authorised"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "scope": {
+      "const": "Read-only exact historical legacy nft core/provider link-reference facts"
+    },
+    "kernel-image-sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "embedded-config-sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "core-sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "provider-sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "module-metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "core",
+        "provider"
+      ],
+      "properties": {
+        "core": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "provider": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "core-strong-imports": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "provider-strong-imports": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "provider-native-exports": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/module-witness"
+      }
+    },
+    "core-import-resolution": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/resolution"
+      }
+    },
+    "provider-import-resolution": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/resolution"
+      }
+    },
+    "complete-symbol-reference-closure": {
+      "type": "boolean"
+    },
+    "symbol-crc-validations": {
+      "const": 0
+    },
+    "historical-acceptance": {
+      "type": "string",
+      "minLength": 1
+    },
+    "additional-C-type-layout-qualification-claimed": {
+      "const": false
+    },
+    "new-module-admission": {
+      "const": false
+    },
+    "packet-filtering-or-NAT-qualified": {
+      "const": false
+    },
+    "full-fw4-qualified": {
+      "const": false
+    },
+    "kernel-handover-qualified": {
+      "const": false
+    },
+    "hardware-contacted": {
+      "const": false
+    },
+    "deployment-authorised": {
+      "const": false
+    }
+  },
+  "$defs": {
+    "module-witness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "section",
+        "section-offset",
+        "namespace",
+        "GPL-only",
+        "native-relocations-checked"
+      ],
+      "properties": {
+        "section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section-offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "GPL-only": {
+          "type": "boolean"
+        },
+        "native-relocations-checked": {
+          "enum": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "kernel-witness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entry-offset",
+        "value-offset",
+        "namespace",
+        "table",
+        "status",
+        "kallsyms-value-corroborated",
+        "module-abi-qualification-claimed"
+      ],
+      "properties": {
+        "entry-offset": {
+          "type": "integer",
+          "minimum": 64
+        },
+        "value-offset": {
+          "type": "integer",
+          "minimum": 64
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "table": {
+          "type": "string"
+        },
+        "status": {
+          "const": "native-export-observed"
+        },
+        "kallsyms-value-corroborated": {
+          "type": "boolean"
+        },
+        "module-abi-qualification-claimed": {
+          "const": false
+        }
+      }
+    },
+    "resolution": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "owner",
+            "witness"
+          ],
+          "properties": {
+            "owner": {
+              "const": "retained-kernel"
+            },
+            "witness": {
+              "$ref": "#/$defs/kernel-witness"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "owner",
+            "witness"
+          ],
+          "properties": {
+            "owner": {
+              "const": "stock-nfnetlink"
+            },
+            "witness": {
+              "$ref": "#/$defs/module-witness"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "owner",
+            "meaning"
+          ],
+          "properties": {
+            "owner": {
+              "const": "not-observed"
+            },
+            "meaning": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    }
+  }
+}

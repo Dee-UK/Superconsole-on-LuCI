@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packets": [
+    "KR-08",
+    "B-HRD-01"
+  ],
+  "scope": "Observed successful native corrective kernel and independent source/module/boot-memory verification; reproduction still running",
+  "job": "e5-250ma-sspm-alpha-20261128t002653z-1743",
+  "source": {
+    "branch": "codex/e5-kr08-sspm",
+    "commit": "e4494b078f79a3b27faff9dee30b17475aae504b",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+    },
+    "tree": "e857c5071edbe461e4a5124e9d8344a6baca8024"
+  },
+  "archive-manifest-sha256": "a9862e747bdb45f95cb429415f4605e7f3d69e315656e7c2da4e885e034f8d56",
+  "archive-manifest-independently-retrieved": true,
+  "native-artifact-count": 48,
+  "all-native-artifacts-independently-retrieved-and-hash-verified": true,
+  "original-native-artifacts-changed": [
+    "Image.gz",
+    "System.map"
+  ],
+  "module-count": 52,
+  "crc-imports": 3102,
+  "all-modules-and-crcs-independently-recomputed": true,
+  "compiler-warnings": {
+    "schema": 1,
+    "profile": "e5-250ma-swconfig",
+    "observed-warning-count": 442,
+    "observed-signature-count": 432,
+    "new-or-increased": [],
+    "removed-or-decreased": [
+      {
+        "path": "drivers/misc/mediatek/eccci/fsm/ccci_fsm_ioctl.c",
+        "message": "suggest braces around empty body in an 'else' statement [-Wempty-body]",
+        "source-origin": "pinned MT6890 BSP overlay",
+        "classification": "inherited diagnostic; remediation tracked separately",
+        "warning-option": "-Wempty-body",
+        "source-review": "CCCI_IOC_DL_TRAFFIC_CONTROL currently no-op, returns success and does not propagate copy fault. Not a supported queue-control capability; B-KRN-02 UAPI gap.",
+        "count": 1
+      }
+    ],
+    "passed": true,
+    "scope": "compiler diagnostics only; inherited warnings are not correctness acceptance",
+    "baseline-sha256": "11e07914ae685423a1d3ba6b538bbaa44bcd94f7078a75024e2cd8b32851e921"
+  },
+  "actual-sspm-source-hashes": {
+    "sspm_reservedmem.c": "7772494726778b3ffe39ce862ab41e72be0c3a3fc5befbf3b641016693677fc0",
+    "sspm_helper.c": "19f181745fdd4b0bbff3f91ae64bba27313d793980fc301cf8045c14df1f7272"
+  },
+  "regression-tests-sha256": "70559a157cf8d73b228765e9f5a6938cc6adad26a4b71f1b04ccb1e22e9a7101",
+  "native-kernel-identity": {
+    "version": 1,
+    "kernel-image-sha256": "e8594e02bdd49dd6282999b1a6027097f8a70c86bd4ddaf87008151df3b58072",
+    "vmlinux-sha256": "43febf083656bb18cb8608231769a19ea8e6fc48914e825ad3e77048d9baa87d",
+    "gnu-build-id": "df853e7b5b1548b86cebceb0eb14f6f226f0b66f",
+    "notes-sha256": "1678d9a15f164fc85bd216116e423274580944e4e8f929be49478e2356ff48b7",
+    "notes-bytes": 84,
+    "runtime-interface": "/sys/kernel/notes",
+    "runtime-check": "sha256sum of the complete notes file",
+    "bootstrap-sha256": "71a6bb554d94a80b577aca3eba2039495ab84a9b0080624b0c521f8682355e04",
+    "embedded-bootstrap-sha256": "e913ca93391e0e8a810d19a9b774644b060aff7f42a81d58d378dc3bb3d76395",
+    "bootstrap-compression": "zstd",
+    "bootstrap-exactly-carried-by-image": true,
+    "hardware-qualified": false,
+    "deployment-authorised": false
+  },
+  "preliminary-boot-memory-admission": {
+    "version": 1,
+    "fix": "sspm-checked-shared-memory-v1",
+    "artifacts": {
+      "Image.gz": "e8594e02bdd49dd6282999b1a6027097f8a70c86bd4ddaf87008151df3b58072",
+      "kernel.config": "82d3a2aef44abd256a380f0f8e7c733b4367801b2240daf86e09e21e0176dbbb",
+      "kernel-runtime-calibration.dtb": "db0a05ad84bfd09e657f5665db09add27714ca0ee6f4755d58de091bccaeef9f",
+      "kernel-runtime-calibration.dtimg": "53a6693f175579872b6182e87ad2d17249aa36cab4ff2ef1a7b3971ccdb502f3",
+      "sspm-source.json": "59e570a2163f43ed22fbe72b4073bb5092eaee5d01d54a0b2b4edd4a44761816",
+      "sspm-regression-tests.txt": "70559a157cf8d73b228765e9f5a6938cc6adad26a4b71f1b04ccb1e22e9a7101"
+    },
+    "dt": {
+      "fdt-memory-reservations": [],
+      "address-cells": 2,
+      "size-cells": 2,
+      "regions": {
+        "/reserved-memory/reserve-memory-medmcu_share": {
+          "compatible": "mediatek,reserve-memory-medmcu_share",
+          "no-map": true,
+          "enabled": true,
+          "size": 3311360,
+          "alignment": 65536,
+          "allocation-ranges": [
+            {
+              "base": 1610612736,
+              "size": 268435456
+            }
+          ]
+        },
+        "/reserved-memory/gps-reserve-memory": {
+          "compatible": "mediatek,gps-reserve-memory",
+          "no-map": true,
+          "enabled": true,
+          "size": 393216,
+          "alignment": 65536,
+          "allocation-ranges": [
+            {
+              "base": 1073741824,
+              "size": 2147483648
+            }
+          ]
+        },
+        "/reserved-memory/reserve-memory-mcupm_share": {
+          "compatible": "mediatek,reserve-memory-mcupm_share",
+          "no-map": true,
+          "enabled": true,
+          "size": 2162688,
+          "alignment": 65536,
+          "allocation-ranges": [
+            {
+              "base": 1073741824,
+              "size": 1610612736
+            }
+          ]
+        },
+        "/reserved-memory/reserve-memory-sspm_share": {
+          "compatible": "mediatek,reserve-memory-sspm_share",
+          "no-map": true,
+          "enabled": true,
+          "size": 2162688,
+          "alignment": 65536,
+          "allocation-ranges": [
+            {
+              "base": 1073741824,
+              "size": 1610612736
+            }
+          ]
+        },
+        "/reserved-memory/wocpu0_emi@50000000": {
+          "compatible": "mediatek,wocpu0_emi",
+          "no-map": true,
+          "enabled": true,
+          "ranges": [
+            {
+              "base": 1342177280,
+              "size": 524288
+            }
+          ]
+        },
+        "/reserved-memory/wocpu1_emi@50040000": {
+          "compatible": "mediatek,wocpu1_emi",
+          "no-map": true,
+          "enabled": true,
+          "ranges": [
+            {
+              "base": 1342701568,
+              "size": 524288
+            }
+          ]
+        },
+        "/reserved-memory/wocpu_data@50100000": {
+          "compatible": "mediatek,wocpu_data",
+          "no-map": true,
+          "enabled": true,
+          "ranges": [
+            {
+              "base": 1343225856,
+              "size": 1572864
+            }
+          ]
+        },
+        "/reserved-memory/wocpu0_msg@50280000": {
+          "compatible": "mediatek,wocpu0_msg",
+          "no-map": true,
+          "enabled": true,
+          "ranges": [
+            {
+              "base": 1344798720,
+              "size": 1572864
+            }
+          ]
+        },
+        "/reserved-memory/wocpu1_msg@50400000": {
+          "compatible": "mediatek,wocpu1_msg",
+          "no-map": true,
+          "enabled": true,
+          "ranges": [
+            {
+              "base": 1346371584,
+              "size": 1572864
+            }
+          ]
+        }
+      },
+      "sspm-device": "/sspm@10400000",
+      "sspm-share": "/reserved-memory/reserve-memory-sspm_share",
+      "sspm-share-bytes": 2162688
+    },
+    "sspm-layout-bytes": 1110016,
+    "source-lock-sha256": "8aeeb14e7af00b686dc928d2d0b44e74869dc4964c07c71f0478da4b3ae82825",
+    "software-qualified": true,
+    "hardware-qualified": false
+  },
+  "frozen-alpha1-unchanged": true,
+  "corrective-cohort-frozen": false,
+  "reproduction-job": "e5-250ma-sspm-alpha-20261128t002654z-f157",
+  "reproduction-status": "running",
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

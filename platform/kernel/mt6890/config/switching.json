@@ -1,0 +1,5 @@
+{
+  "swconfig-mt753x": "feature-mt753x.config",
+  "dsa-mt7530": "feature-dsa-mt7530.config",
+  "none": "feature-no-switch.config"
+}

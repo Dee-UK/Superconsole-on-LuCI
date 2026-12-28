@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: Network Scan as a MIPC cell survey on the T830",
+ "recorded": "2026-12-09",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "classification": {
+  "observed": [
+   "product-scan-ca-probe 13:31: /dev/ttyCMIPC0-14 present, none held by any process",
+   "vm-scan-helper 13:33: drivers/mc7510/modem/network-scan-native.c (source sha256 prefix a34efc65775a21f0, at b8815ff2) built static for aarch64 with the OpenWrt gcc 14.3.0 toolchain, helper sha256 prefix 513d9d1ee3138800",
+   "product-scan-trial 13:35 (nsmith1979's go-ahead): mask 4 settled with status 0 after 9.8 s, one 2912-byte reply frame decoding with core.DecodeNativeNetworkScan to 37 LTE cell records across four UK PLMNs; mask 128 settled with status 0 after 19.4 s, one 768-byte frame with 7 NR records (n78, n28); internet up and wan up before and after each",
+   "first trial run 13:34 did not start: the router has no timeout(1); the helper also treats end of input as stop, so the adapter feeds it from a FIFO it keeps open"
+  ],
+  "reported_by_nsmith1979": [
+   "13:49, after product-sim-install of 8e2eac54 (radiod r28 provider, radio-control scan-cells/scan-stop, helper at /usr/libexec/superconsole/mipc-network-scan): Network Scan in LuCI worked"
+  ],
+  "not_claimed": [
+   "the superconsole-mipc-scan package build in the SDK (not yet built)",
+   "cell lock from a scan selection (not yet tried)"
+  ]
+ }
+}

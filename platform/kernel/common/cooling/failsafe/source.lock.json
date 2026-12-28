@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "scope": "Optional native thermal fault floor and complete standard-DT binding inventory, internal source interface2; no board selection",
+  "files": {
+    "include/linux/thermal.h": {
+      "before": "144dfdb732b94adcc731e3957c8ac3d411ca9306847a3e878f5857c20003dac1",
+      "after": "7281ef50aab6b03972cde3bf99fb363f46547690199c66498ed43371b802dfb6"
+    },
+    "drivers/thermal/thermal_core.h": {
+      "before": "31baa52d6bfab43a4478a2a2a90e793fbc4be32212cfe62539602e394889d649",
+      "after": "1ce4d3afa86a102ce97df003b8a6955e9d2a8867981ea5406fb62b94a372436f"
+    },
+    "drivers/thermal/thermal_core.c": {
+      "before": "1f8aa41faab486cb8465c5b7a35a6c48d02562bfd271ed39bf12f6c98b0ff249",
+      "after": "993107c7f5dac3484027a5afb80801a662b1395df663007bf6b4e5c22b0fe2fc"
+    },
+    "drivers/thermal/thermal_helpers.c": {
+      "before": "50d9c7bd2c85a4a848c9bec77a4d0849d652996d5c3b43dde0dc5a375b00e811",
+      "after": "be7e61412c761228f53db3f3bae528d6ec6fa5ff9cfa6c7fe314e1d8f38064fe"
+    },
+    "drivers/hwmon/pwm-fan.c": {
+      "before": "45eb80c9dd8048ef3fadc628e7a452d1cb8d78029f31638e7bd30ed9b67d0f56",
+      "after": "ff777d543c767d54a39fbf574bc29a324d362075b5401ac321d16d031a39efb1"
+    },
+    "drivers/thermal/Kconfig": {
+      "before": "b04e019b4a768135f76bf584a2c0373fd8066037a82b0949c23b848fc716db74",
+      "after": "5ea3a85c2e6070f954363e2b9351eeb81869bee2b44da595a4bb3cb28495417c"
+    }
+  },
+  "owned": {
+    "drivers/thermal/sc-thermal-failsafe.h": "ac740e9760037d8d92bb94887e295ec7113c2e35315bad7f920d03ba41c1e900",
+    "drivers/thermal/sc-thermal-sensor.inc": "2b1e189505ed0176ccdf571220738349ad350822f2e47d89406b4c9308a35610",
+    "drivers/thermal/sc-thermal-bindings.inc": "b8eed7e178883ddb4d00d32c546ca683cf5243d1bac8e2341dffce2b3f71af45"
+  }
+}

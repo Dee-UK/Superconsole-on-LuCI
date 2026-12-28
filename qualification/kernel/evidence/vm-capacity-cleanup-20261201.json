@@ -1,0 +1,1511 @@
+{
+  "version": 1,
+  "observed-date": "2026-12-01",
+  "evidence-class": "observed-owner-authorised-private-NAS-preservation-and-controller-reclamation",
+  "owner-authority": "Owner 1 December 2026: clear as much from the VM as possible to allow all streams to operate in parallel; private NAS backup authorised.",
+  "full-payload-approval": "Owner approved full private-NAS backup and verified reclamation of these exact 41 workspaces, including complete source, outputs and any credentials present, in response to automatic review clarification,1 December2026",
+  "preservation": {
+    "complete-content-mode-owner-mtime-verification": true,
+    "unchanged-guest-reinspection": true,
+    "NAS-checksums-and-independent-full-readback": true
+  },
+  "jobs": [
+    {
+      "job": "e5-250ma-dsa-checks-20261127t144555z-941e",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1728208896,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 94117,
+      "files": {
+        "e5-250ma-dsa-checks-20261127t144555z-941e-console.log": {
+          "sha256": "f55e282119bec3b0357c9c98fa0384445c3d7cf6d7aa47abe3ef47cc75ac6dcc",
+          "bytes": 1989
+        },
+        "e5-250ma-dsa-checks-20261127t144555z-941e-controller.tar.zst": {
+          "sha256": "49008563810bfdb9b07560b9b6cbdff3763f9f65b026e22df4c9317232e2e1d7",
+          "bytes": 4468
+        },
+        "e5-250ma-dsa-checks-20261127t144555z-941e-guest.tar.zst": {
+          "sha256": "51ca740fe97652c66d0f0f54fbabac0f05bcd1a8f305620de3bb5c83985017ac",
+          "bytes": 244315132
+        },
+        "e5-250ma-dsa-checks-20261127t144555z-941e-inventory.json": {
+          "sha256": "e12c48d064ce1ca7f706c6b726a1dd3356a2604e38b04424ac30126c44fe6c94",
+          "bytes": 19161328
+        },
+        "e5-250ma-dsa-checks-20261127t144555z-941e-SHA256SUMS": {
+          "sha256": "5114a63a6e72fb8bc8e99b6bd10589a5fef6e8cf3f304cb81f725debffce19bc",
+          "bytes": 492
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126544.5429819,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-fan-e5-20261127t113934z-d446",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 3477426176,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 190961,
+      "files": {
+        "e5-250ma-fan-e5-20261127t113934z-d446-console.log": {
+          "sha256": "364cf368d76862a6768443e44345a4f38dc66ef98225edeb2f616c24a0ddd682",
+          "bytes": 4516
+        },
+        "e5-250ma-fan-e5-20261127t113934z-d446-controller.tar.zst": {
+          "sha256": "e994bb38362c759cf34051af1b9d03c72f977636fba4bef04e7da939de256cb4",
+          "bytes": 4748
+        },
+        "e5-250ma-fan-e5-20261127t113934z-d446-guest.tar.zst": {
+          "sha256": "60e24ca8629892d818fba18c79126a1a29d92620d7c4a1e38068cfe9b80b8fbc",
+          "bytes": 479258907
+        },
+        "e5-250ma-fan-e5-20261127t113934z-d446-inventory.json": {
+          "sha256": "251e3438a9b3a80caa3ec847852c4dccc363ba28ac68969b6b3b99e2e83fcd67",
+          "bytes": 39200676
+        },
+        "e5-250ma-fan-e5-20261127t113934z-d446-SHA256SUMS": {
+          "sha256": "252df805be70d8e06cf9022875e17aeb39b4b7351359e887eb4ca053fcc2cff6",
+          "bytes": 476
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796130039.243603,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-k1-kernel-20261127t021838z-a788",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1804537856,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 99459,
+      "files": {
+        "e5-250ma-k1-kernel-20261127t021838z-a788-console.log": {
+          "sha256": "e2f8766c602a8b1a5a0d02f7616c7964bc49b94db76911aae4f342438a648ca1",
+          "bytes": 45085
+        },
+        "e5-250ma-k1-kernel-20261127t021838z-a788-controller.tar.zst": {
+          "sha256": "a44dd4574b775a8b33a0141b76c41177ffb4582d7c3527a11fe09527076ed53c",
+          "bytes": 4001
+        },
+        "e5-250ma-k1-kernel-20261127t021838z-a788-guest.tar.zst": {
+          "sha256": "4e8098aeac4ee9aaf27054338f5f3098a6ecb58692bc0db6b4c03db1c5c60957",
+          "bytes": 237702825
+        },
+        "e5-250ma-k1-kernel-20261127t021838z-a788-inventory.json": {
+          "sha256": "07fc17e466552d95adb4a0bb282a8dcd932534c9aa8aa6a02ed99e6af78a3dbe",
+          "bytes": 21085411
+        },
+        "e5-250ma-k1-kernel-20261127t021838z-a788-SHA256SUMS": {
+          "sha256": "5dde5a4437d20808069c4cff18d1b17c22729bd850f88703c8d1d1572cab7d4e",
+          "bytes": 488
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796129566.01717,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-k1-kernel-20261127t022803z-5c77",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1808269312,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 99494,
+      "files": {
+        "e5-250ma-k1-kernel-20261127t022803z-5c77-console.log": {
+          "sha256": "4242d388a4b53d53af0f855bbb7f329324addb7618a342b652240e655fde68f6",
+          "bytes": 44940
+        },
+        "e5-250ma-k1-kernel-20261127t022803z-5c77-controller.tar.zst": {
+          "sha256": "fd8fc8bca22f9fc6d6cf2d7d9a0f069aaa24778a495a76b9b04538c1ae7fe383",
+          "bytes": 4000
+        },
+        "e5-250ma-k1-kernel-20261127t022803z-5c77-guest.tar.zst": {
+          "sha256": "47f5f2e0b35f1487e6cf1ace9fdd7c469e6ef54c3288be054253ac73688d9f78",
+          "bytes": 238086757
+        },
+        "e5-250ma-k1-kernel-20261127t022803z-5c77-inventory.json": {
+          "sha256": "4cf5831d5033320e2fa7a919dd48a133c57fa7fd1bc8979c54d09538344fdfe3",
+          "bytes": 21092937
+        },
+        "e5-250ma-k1-kernel-20261127t022803z-5c77-SHA256SUMS": {
+          "sha256": "292c10ea3c8a96d4d38345e83aea1645e80a0038f5bd32cf92e72f085727f732",
+          "bytes": 488
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796129711.2426639,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-kernel-20261126t133842z-dfb1",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1813581824,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 98184,
+      "files": {
+        "e5-250ma-kernel-20261126t133842z-dfb1-console.log": {
+          "sha256": "b08742633620f7d273bdb74a896467fc64de036c2467a52370b750219eae9b07",
+          "bytes": 36934
+        },
+        "e5-250ma-kernel-20261126t133842z-dfb1-controller.tar.zst": {
+          "sha256": "ee9e68701237bc238dbfb3f41eaa34699cf359f53622f7349374382f36fb71b8",
+          "bytes": 3876
+        },
+        "e5-250ma-kernel-20261126t133842z-dfb1-guest.tar.zst": {
+          "sha256": "d32511a99440d4fd2adc9d9b3306e222d1ad2d3fd5bcd39e14da196d60c4e5ae",
+          "bytes": 251894984
+        },
+        "e5-250ma-kernel-20261126t133842z-dfb1-inventory.json": {
+          "sha256": "136c453e0c3b79c697291818783b26ba2729a350203f98242b68f866bb8d41dd",
+          "bytes": 19999137
+        },
+        "e5-250ma-kernel-20261126t133842z-dfb1-SHA256SUMS": {
+          "sha256": "e1ed22278db09be76c30a8f1d608dec8d059a85655384558468e3d6834fc55d9",
+          "bytes": 476
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796129763.418835,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-kernel-20261126t134722z-5b90",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1944043520,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 104907,
+      "files": {
+        "e5-250ma-kernel-20261126t134722z-5b90-console.log": {
+          "sha256": "3e6f1205ef086036e32ea72719a4559e2a822cfd5aa513186c7aa6b380f932de",
+          "bytes": 235561
+        },
+        "e5-250ma-kernel-20261126t134722z-5b90-controller.tar.zst": {
+          "sha256": "4b835a20ae3b9de24154a3953be9967093c5f939c9831d88651dc2caa4b1057f",
+          "bytes": 4339
+        },
+        "e5-250ma-kernel-20261126t134722z-5b90-guest.tar.zst": {
+          "sha256": "74d465cb9ef697b1aa82b9e52559af87280d042f86b27dd6cb2cd7da3b79e818",
+          "bytes": 260380891
+        },
+        "e5-250ma-kernel-20261126t134722z-5b90-inventory.json": {
+          "sha256": "e3d062c62cc50e4b14b971f53ec1794f1acc45dff5a7dce9e2981bab25b9e12c",
+          "bytes": 21381687
+        },
+        "e5-250ma-kernel-20261126t134722z-5b90-SHA256SUMS": {
+          "sha256": "3e8a62fcfff37ece09fa8c259214fbbadee14d38ecad58f30305cac2ab60c64d",
+          "bytes": 476
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796129837.196202,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-lifecycle-checks-20261127t162325z-1af2",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1691283456,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 92857,
+      "files": {
+        "e5-250ma-lifecycle-checks-20261127t162325z-1af2-console.log": {
+          "sha256": "e6ac3c8fcaebc7021fab08b4f1eed0a55381b824162f07d71ba9e9b932f401c7",
+          "bytes": 2668
+        },
+        "e5-250ma-lifecycle-checks-20261127t162325z-1af2-controller.tar.zst": {
+          "sha256": "a400fe421548657557dd4c5355afee161690593e523f2301651f11fe536f1569",
+          "bytes": 4828
+        },
+        "e5-250ma-lifecycle-checks-20261127t162325z-1af2-guest.tar.zst": {
+          "sha256": "5ba6cd841727b6c94bdba92502d5b3d271f67c54a0708648109ef24b6fc3aec9",
+          "bytes": 226849239
+        },
+        "e5-250ma-lifecycle-checks-20261127t162325z-1af2-inventory.json": {
+          "sha256": "530db53ffa97acca1075c1ea2982be0030590d2b81b3a9facd40f44fc545c034",
+          "bytes": 19736977
+        },
+        "e5-250ma-lifecycle-checks-20261127t162325z-1af2-SHA256SUMS": {
+          "sha256": "17577f9ee78b1c20fdf4c05d7503aa3b66a867f741b0a7f1883ec81091d39e08",
+          "bytes": 516
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126533.851539,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-medmcu-compile-20261127t150859z-d1f7",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1733353472,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 96199,
+      "files": {
+        "e5-250ma-medmcu-compile-20261127t150859z-d1f7-console.log": {
+          "sha256": "ddb58d408add19d5871488e29c184a9649c8160d890262a5afeed52a48e4f836",
+          "bytes": 809
+        },
+        "e5-250ma-medmcu-compile-20261127t150859z-d1f7-controller.tar.zst": {
+          "sha256": "a7eda13a629db9514aeb4a66ebd4db923d1955ec0082f842657819836bfb95a2",
+          "bytes": 4774
+        },
+        "e5-250ma-medmcu-compile-20261127t150859z-d1f7-guest.tar.zst": {
+          "sha256": "0be41c8a18692b3912a21b08ea61135abcc4d8c83bf06ce4c6214b6751ee33e8",
+          "bytes": 245233471
+        },
+        "e5-250ma-medmcu-compile-20261127t150859z-d1f7-inventory.json": {
+          "sha256": "8b317e6bfdbb168a720e386e7e797d27d41e5ce77894eb9d74ea8551547348cc",
+          "bytes": 19617370
+        },
+        "e5-250ma-medmcu-compile-20261127t150859z-d1f7-SHA256SUMS": {
+          "sha256": "1dcd70e75b22b7a85d95993a44a7db97a4463aae56847032d133b6009fc27f1c",
+          "bytes": 508
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126697.34313,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-power-consumer-compile-20261129t022945z-d4ae",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1737158656,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 96503,
+      "files": {
+        "e5-250ma-power-consumer-compile-20261129t022945z-d4ae-console.log": {
+          "sha256": "f838f66a61bd7a6f343a29ccef1cb3eac69f118613f80586280f3bcf725760e2",
+          "bytes": 857
+        },
+        "e5-250ma-power-consumer-compile-20261129t022945z-d4ae-controller.tar.zst": {
+          "sha256": "3757cf65b3f23317bf5659243d166c52f2026af38156f2ad81554c63f9edf8c1",
+          "bytes": 7778
+        },
+        "e5-250ma-power-consumer-compile-20261129t022945z-d4ae-guest.tar.zst": {
+          "sha256": "89f9c0e9c3672716dddb6d7fb08c717d134717b6af388384d3307e3c099b3cee",
+          "bytes": 246413365
+        },
+        "e5-250ma-power-consumer-compile-20261129t022945z-d4ae-inventory.json": {
+          "sha256": "ddbee28a23160ab9a907752fc426327efabc0237d0f54768a60a6ff5fb4b6b6f",
+          "bytes": 19668826
+        },
+        "e5-250ma-power-consumer-compile-20261129t022945z-d4ae-SHA256SUMS": {
+          "sha256": "0267de3c50f368187b38b128781fb4af483baef452ecade9be5385ed9bf69637",
+          "bytes": 540
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126902.9085178,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-eth-host-checks-20261130t204219z-e1af",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1746845696,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 96194,
+      "files": {
+        "e5-250ma-ppe-eth-host-checks-20261130t204219z-e1af-console.log": {
+          "sha256": "887d1dc0334f87f6b36c74d604a4647b762da1294d272abfbc35d221702896ac",
+          "bytes": 1147
+        },
+        "e5-250ma-ppe-eth-host-checks-20261130t204219z-e1af-controller.tar.zst": {
+          "sha256": "f828220d1898397bc0165cc0e45e7ec63ae88a416f32717f9b6d75bdb193fbb9",
+          "bytes": 8154
+        },
+        "e5-250ma-ppe-eth-host-checks-20261130t204219z-e1af-guest.tar.zst": {
+          "sha256": "fbbb983a6fb49bcc7f2a31b7a8a919be717538737a4fe43cf576f2264d32fd43",
+          "bytes": 247689916
+        },
+        "e5-250ma-ppe-eth-host-checks-20261130t204219z-e1af-inventory.json": {
+          "sha256": "c386147f248dd8a2c58e2c61ce1f0f97bf540c5cca08bb48cce48cd0c3c14049",
+          "bytes": 19924952
+        },
+        "e5-250ma-ppe-eth-host-checks-20261130t204219z-e1af-SHA256SUMS": {
+          "sha256": "82a67cc39f2b834d9129e437c4979d00c46a4935a17a45f07868649b377a27ae",
+          "bytes": 528
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796127044.614659,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-flow-authority-compile-20261127t195212z-7b0a",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1731022848,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 96032,
+      "files": {
+        "e5-250ma-ppe-flow-authority-compile-20261127t195212z-7b0a-console.log": {
+          "sha256": "dacf8a01eb96b5e9e8eb2987db0d30786a7a62a71efd8095dcf79f9850461956",
+          "bytes": 878
+        },
+        "e5-250ma-ppe-flow-authority-compile-20261127t195212z-7b0a-controller.tar.zst": {
+          "sha256": "270f97e419f6b33f8ff50e1967fc707143280ae0639356618998a43d5910f4b8",
+          "bytes": 4966
+        },
+        "e5-250ma-ppe-flow-authority-compile-20261127t195212z-7b0a-guest.tar.zst": {
+          "sha256": "ed64826c87a3ae8b633b6cb2be59d22b9cd031088aeeda33e277ed58075abdc5",
+          "bytes": 245600359
+        },
+        "e5-250ma-ppe-flow-authority-compile-20261127t195212z-7b0a-inventory.json": {
+          "sha256": "524a4c6e719b5b82e0d52f1c0693101ab8231c1b251c6bfa1a850aedd72a5b62",
+          "bytes": 19560524
+        },
+        "e5-250ma-ppe-flow-authority-compile-20261127t195212z-7b0a-SHA256SUMS": {
+          "sha256": "071e5f8cca41e419ac121619bc2a4067c56eb76366d0d229b99c2eeb51465a60",
+          "bytes": 556
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126629.0776908,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-initial-checks-20261127t235717z-d004",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 10579968,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 518,
+      "files": {
+        "e5-250ma-ppe-initial-checks-20261127t235717z-d004-console.log": {
+          "sha256": "916568875dfeb77a3d7d5ffd2b31d90025c44b826588aa3abb3ffeb1de8d8399",
+          "bytes": 886
+        },
+        "e5-250ma-ppe-initial-checks-20261127t235717z-d004-controller.tar.zst": {
+          "sha256": "240d11c1416fc7f3efd7c9e03a5c7c701d600c3f275010d304bbeef136acb5a2",
+          "bytes": 6025
+        },
+        "e5-250ma-ppe-initial-checks-20261127t235717z-d004-guest.tar.zst": {
+          "sha256": "5abb20c5244c5ca027f603633d620d3aa56f52891643ac8cfbed6c94879db620",
+          "bytes": 1397198
+        },
+        "e5-250ma-ppe-initial-checks-20261127t235717z-d004-inventory.json": {
+          "sha256": "22002c14e8e45fdf8257034337c0a14d666c2509b8082485bd7ebeaf2041c530",
+          "bytes": 114510
+        },
+        "e5-250ma-ppe-initial-checks-20261127t235717z-d004-SHA256SUMS": {
+          "sha256": "8c2df2e99c579f07f9bc4a660688c20f90ce95f3d6967e7720137a3fb8e20b70",
+          "bytes": 524
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126432.936615,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-initial-compile-20261128t000628z-981b",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1736114176,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 96443,
+      "files": {
+        "e5-250ma-ppe-initial-compile-20261128t000628z-981b-console.log": {
+          "sha256": "17678e18acff8292bed4f7647efe4b6b4f05906c54215a2086198be5561e0ca2",
+          "bytes": 830
+        },
+        "e5-250ma-ppe-initial-compile-20261128t000628z-981b-controller.tar.zst": {
+          "sha256": "cdc372211c8ce96a7c9aefbef5113ae0b798357d06867877b0f5e65b8edfc7f3",
+          "bytes": 6960
+        },
+        "e5-250ma-ppe-initial-compile-20261128t000628z-981b-guest.tar.zst": {
+          "sha256": "2d2cb24f1b111fc3d292072079efd3d0bfef77a28ecf5920af4c8dac7cee24c9",
+          "bytes": 246004663
+        },
+        "e5-250ma-ppe-initial-compile-20261128t000628z-981b-inventory.json": {
+          "sha256": "dd91008c1c5ec19debb6310d093241e7cc61241528885ee709b39bb3683f5d6d",
+          "bytes": 19653641
+        },
+        "e5-250ma-ppe-initial-compile-20261128t000628z-981b-SHA256SUMS": {
+          "sha256": "89f0b6e71e0cec970447634cde10e39702a265e2938bb96f0b001ead17ebf95c",
+          "bytes": 528
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126814.437407,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-initial-compile-20261128t015402z-49cb",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1736536064,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 96480,
+      "files": {
+        "e5-250ma-ppe-initial-compile-20261128t015402z-49cb-console.log": {
+          "sha256": "0139028f68f206934aaa371b7da7a09069d82bb33322d5ddae03d0e0520b9ae0",
+          "bytes": 1388
+        },
+        "e5-250ma-ppe-initial-compile-20261128t015402z-49cb-controller.tar.zst": {
+          "sha256": "30cc75741de698f4aa687e9c94548c3210bb50440804db27c9ef62c0a0d79825",
+          "bytes": 7347
+        },
+        "e5-250ma-ppe-initial-compile-20261128t015402z-49cb-guest.tar.zst": {
+          "sha256": "ebc79a7b6f5ff6eaf32f414667b8596128e144611593190e700b204308ed59be",
+          "bytes": 246006392
+        },
+        "e5-250ma-ppe-initial-compile-20261128t015402z-49cb-inventory.json": {
+          "sha256": "302d7df6eecedcc7518b6371b181585f9ded32eca3b06ae772dcd3737dc91d5a",
+          "bytes": 19662280
+        },
+        "e5-250ma-ppe-initial-compile-20261128t015402z-49cb-SHA256SUMS": {
+          "sha256": "35bd5964f51d91ccabae5fb10fa7d7f9f27daf511ca57f02134c6f166f786d93",
+          "bytes": 528
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126814.79971,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-mdma-path-checks-20261127t201938z-2ec3",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 3509403648,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 193210,
+      "files": {
+        "e5-250ma-ppe-mdma-path-checks-20261127t201938z-2ec3-console.log": {
+          "sha256": "3b06a7847eb6447e1460e7facefc28ad80a0fbf559c9b20e78e7f26c8abd5dda",
+          "bytes": 4787
+        },
+        "e5-250ma-ppe-mdma-path-checks-20261127t201938z-2ec3-controller.tar.zst": {
+          "sha256": "5c66f5bd879444801ce347c1476990bbf9a8997d1835b4314b1d5d6f6ea84dcc",
+          "bytes": 5860
+        },
+        "e5-250ma-ppe-mdma-path-checks-20261127t201938z-2ec3-guest.tar.zst": {
+          "sha256": "d1966dafda9e27e14956e75816c1e6eca0720803fe33d6eca1af96da119a2fe6",
+          "bytes": 484402760
+        },
+        "e5-250ma-ppe-mdma-path-checks-20261127t201938z-2ec3-inventory.json": {
+          "sha256": "762598f59e71e3ad7d6b464d7ade82f0ab9a1198706900528da1adb4b9499c9f",
+          "bytes": 39371156
+        },
+        "e5-250ma-ppe-mdma-path-checks-20261127t201938z-2ec3-SHA256SUMS": {
+          "sha256": "d14f63933d74e914484b7d39951f450abb7b1b7eaf99827724610adb7275bb68",
+          "bytes": 532
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796130303.9418812,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-mdma-path-compile-20261127t201941z-aa18",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1734381568,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 96308,
+      "files": {
+        "e5-250ma-ppe-mdma-path-compile-20261127t201941z-aa18-console.log": {
+          "sha256": "74f5854cc8e47420172026131c965e5989dda37e4e084d1b9e334b5152585c6d",
+          "bytes": 4754
+        },
+        "e5-250ma-ppe-mdma-path-compile-20261127t201941z-aa18-controller.tar.zst": {
+          "sha256": "a037040e602b1b785fd1da2673a2330a3ec0c372f04dcd2e884cd23c31cd0f50",
+          "bytes": 5217
+        },
+        "e5-250ma-ppe-mdma-path-compile-20261127t201941z-aa18-guest.tar.zst": {
+          "sha256": "3daf545384265eb01250490197f4ada0f8fd23188950169250293e42f42395b7",
+          "bytes": 245880474
+        },
+        "e5-250ma-ppe-mdma-path-compile-20261127t201941z-aa18-inventory.json": {
+          "sha256": "58dc5d70decefe7990d337f9d6986f4c88c18f7b28c9d58cb5c720f69a09fcc2",
+          "bytes": 19622932
+        },
+        "e5-250ma-ppe-mdma-path-compile-20261127t201941z-aa18-SHA256SUMS": {
+          "sha256": "d58b2a3dd2038b620820a834e6f91a249dd2793ad059b76f557f456db312cf0a",
+          "bytes": 536
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126755.7859619,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-mdma-tx-checks-20261127t220503z-670f",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 9277440,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 451,
+      "files": {
+        "e5-250ma-ppe-mdma-tx-checks-20261127t220503z-670f-console.log": {
+          "sha256": "51d04ec70306e52933df7639c47cdf2be825f82e5c09a03d9c5cb985e25571b6",
+          "bytes": 9807
+        },
+        "e5-250ma-ppe-mdma-tx-checks-20261127t220503z-670f-controller.tar.zst": {
+          "sha256": "d81971120ec1c8ca8b98f5cd10002999c93055aa2ff7f23ca78801f9b9ed15a7",
+          "bytes": 6020
+        },
+        "e5-250ma-ppe-mdma-tx-checks-20261127t220503z-670f-guest.tar.zst": {
+          "sha256": "4cab1e700381c90337bbd9d983e85b8055600e7b548d5f72a440a0de5285bb32",
+          "bytes": 1241677
+        },
+        "e5-250ma-ppe-mdma-tx-checks-20261127t220503z-670f-inventory.json": {
+          "sha256": "1b77ac3797c7b5aa13d9ef06e46e10d6b270432e556f422c07367cc3f9faf549",
+          "bytes": 99069
+        },
+        "e5-250ma-ppe-mdma-tx-checks-20261127t220503z-670f-SHA256SUMS": {
+          "sha256": "46f6c46dad9ddf1e3061dfde1242bfee392b931ab2d45b5d00d4c92b917c29b1",
+          "bytes": 524
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126432.8168309,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-med-owner-compile-20261128t022039z-d5cd",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1731788800,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 94402,
+      "files": {
+        "e5-250ma-ppe-med-owner-compile-20261128t022039z-d5cd-console.log": {
+          "sha256": "5e2244a720133cff610a51b5ecd00f276e9ad0f123fe986a177e873f0dd36389",
+          "bytes": 979
+        },
+        "e5-250ma-ppe-med-owner-compile-20261128t022039z-d5cd-controller.tar.zst": {
+          "sha256": "930165286e17d9162c93409cf486ecbe82796837530b6c11469ec8c8c664e049",
+          "bytes": 7402
+        },
+        "e5-250ma-ppe-med-owner-compile-20261128t022039z-d5cd-guest.tar.zst": {
+          "sha256": "75c79d8250f7504152652351bc9d645fc2e77f95394eac5e48026d17912bca7c",
+          "bytes": 245335131
+        },
+        "e5-250ma-ppe-med-owner-compile-20261128t022039z-d5cd-inventory.json": {
+          "sha256": "6ca21c8d48ea3456aa9e32792a668804619539b1210916378d06fffddfb5eabc",
+          "bytes": 19226470
+        },
+        "e5-250ma-ppe-med-owner-compile-20261128t022039z-d5cd-SHA256SUMS": {
+          "sha256": "42d3c5e993cdfd096f58446d8fb108635f8492cae3e6c908c3ba79115c6d6620",
+          "bytes": 536
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126697.4097059,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-med-owner-compile-20261128t022352z-772a",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1737404416,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 96498,
+      "files": {
+        "e5-250ma-ppe-med-owner-compile-20261128t022352z-772a-console.log": {
+          "sha256": "0b2d2945057dd385c513fd9eb3e11985acbfc4ffea6a7035b3030d0a0cf9391b",
+          "bytes": 855
+        },
+        "e5-250ma-ppe-med-owner-compile-20261128t022352z-772a-controller.tar.zst": {
+          "sha256": "0f942ae936f388d05dc80b5dbab3a80c7b0e5d70e4e02cb05836a142883ec58b",
+          "bytes": 7507
+        },
+        "e5-250ma-ppe-med-owner-compile-20261128t022352z-772a-guest.tar.zst": {
+          "sha256": "d26a481dbe89231ca6101211b044960e8d53255ecfaa19e0033d1270e2c84f76",
+          "bytes": 246197783
+        },
+        "e5-250ma-ppe-med-owner-compile-20261128t022352z-772a-inventory.json": {
+          "sha256": "160c1b8978490af3298a6fd11a351f05ef12b28f7bf536f9312f3369caf71105",
+          "bytes": 19665829
+        },
+        "e5-250ma-ppe-med-owner-compile-20261128t022352z-772a-SHA256SUMS": {
+          "sha256": "0f33671ad2da985e29f4068e89c0ee4e7814edae57c203579a0469f6c8a34e27",
+          "bytes": 536
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126907.224036,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-native-match-checks-20261129t010531z-68f5",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 2019328,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 322,
+      "files": {
+        "e5-250ma-ppe-native-match-checks-20261129t010531z-68f5-console.log": {
+          "sha256": "4da95b51801fe9c8509f8b22bb4245769eb4b605946eb77174762043275344ab",
+          "bytes": 963
+        },
+        "e5-250ma-ppe-native-match-checks-20261129t010531z-68f5-controller.tar.zst": {
+          "sha256": "3dac33699eb77885015e84350fc652d3c9ce797c109eb043ea3cd9fed504c574",
+          "bytes": 7255
+        },
+        "e5-250ma-ppe-native-match-checks-20261129t010531z-68f5-guest.tar.zst": {
+          "sha256": "daa286f0ba872e2f181b0bef45ba37e9e11561407f0e0a053eef9de58e1af195",
+          "bytes": 338065
+        },
+        "e5-250ma-ppe-native-match-checks-20261129t010531z-68f5-inventory.json": {
+          "sha256": "fa82425714272c74d522c8dd45d9b325622c89f3bf2f710c4ad8a0e7e8b7803a",
+          "bytes": 70738
+        },
+        "e5-250ma-ppe-native-match-checks-20261129t010531z-68f5-SHA256SUMS": {
+          "sha256": "a3b15f551f0d7d70e15619afffac7c8c52216f736407744971924e0d895a782b",
+          "bytes": 544
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126430.7897758,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-resources-compile-20261127t211530z-c216",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1731371008,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 96124,
+      "files": {
+        "e5-250ma-ppe-resources-compile-20261127t211530z-c216-console.log": {
+          "sha256": "56a409ca9ea397f9f5f38284acf511486079becca432a71fdaf0420e997fbd64",
+          "bytes": 925
+        },
+        "e5-250ma-ppe-resources-compile-20261127t211530z-c216-controller.tar.zst": {
+          "sha256": "460981e8f46098526d67e32d812c1c621d9ec4d329bc2a0a0bb5ec659d67dc80",
+          "bytes": 5384
+        },
+        "e5-250ma-ppe-resources-compile-20261127t211530z-c216-guest.tar.zst": {
+          "sha256": "bd08c531e315e50d2ca8c0deb0dec06feb4ab3f013252252c29e71d74a8f86f9",
+          "bytes": 245412624
+        },
+        "e5-250ma-ppe-resources-compile-20261127t211530z-c216-inventory.json": {
+          "sha256": "7f8f13172598499bd2346fc8a232eef0f04759f30909b77c7a3a4f5aa251a633",
+          "bytes": 19585903
+        },
+        "e5-250ma-ppe-resources-compile-20261127t211530z-c216-SHA256SUMS": {
+          "sha256": "d559e3a80ab043df6960ff65e9eb7016059f1d5a4287243f36c3e260de38c1e1",
+          "bytes": 536
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126629.866059,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-resources-compile-20261127t211859z-6a37",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1734529024,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 96343,
+      "files": {
+        "e5-250ma-ppe-resources-compile-20261127t211859z-6a37-console.log": {
+          "sha256": "4330c758847dcdddf07282623c8dc488b4b1dfa4f2f54799b1d8c527cce063a5",
+          "bytes": 1053
+        },
+        "e5-250ma-ppe-resources-compile-20261127t211859z-6a37-controller.tar.zst": {
+          "sha256": "e831d8d27c77b19edf3bf2679f0a77e645f93fe3f194920c57f5ef82b511f3f0",
+          "bytes": 5454
+        },
+        "e5-250ma-ppe-resources-compile-20261127t211859z-6a37-guest.tar.zst": {
+          "sha256": "179c40f4ea7f6f9d56721e613076e44dd17697929404481e05b2f9a46f80bc74",
+          "bytes": 245877465
+        },
+        "e5-250ma-ppe-resources-compile-20261127t211859z-6a37-inventory.json": {
+          "sha256": "fd46bd6ea50ed6a9f6843484dd4eba612ed031e626a46f2d8f3ae0e5aa3bab7f",
+          "bytes": 19630999
+        },
+        "e5-250ma-ppe-resources-compile-20261127t211859z-6a37-SHA256SUMS": {
+          "sha256": "02fb32e4bd5c49ef07d31e1b26f2069822022e256ccbf97967eeb244d0a47c2f",
+          "bytes": 536
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126755.7710888,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-software-checks-20261127t100527z-b08f",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1764007936,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 96925,
+      "files": {
+        "e5-250ma-software-checks-20261127t100527z-b08f-console.log": {
+          "sha256": "c21f8c97d6ea5698f17e0233fff9922d2e988e3dbbfa69696b1d11d9b2368df4",
+          "bytes": 1628
+        },
+        "e5-250ma-software-checks-20261127t100527z-b08f-controller.tar.zst": {
+          "sha256": "08da56de979fd0c5e8984c00c7d83b47afc7f057cbde43249f1e4a87e2d54043",
+          "bytes": 4270
+        },
+        "e5-250ma-software-checks-20261127t100527z-b08f-guest.tar.zst": {
+          "sha256": "685c845941b6fc6d319cc62d7509fbdbf535b7782400544c31eedcdb6e408a66",
+          "bytes": 249538294
+        },
+        "e5-250ma-software-checks-20261127t100527z-b08f-inventory.json": {
+          "sha256": "726ac533760859c14b8906dddf0a35c74a6a65827f7ce5bfce8705bcc3ac8547",
+          "bytes": 19750821
+        },
+        "e5-250ma-software-checks-20261127t100527z-b08f-SHA256SUMS": {
+          "sha256": "d3d2761729bfb10aa59117af875a0b1710fc306099ed285be7f2d54611879932",
+          "bytes": 512
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796127945.289539,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-software-checks-20261127t171309z-14a9",
+      "target": "e5-250ma",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1761619968,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 96563,
+      "files": {
+        "e5-250ma-software-checks-20261127t171309z-14a9-console.log": {
+          "sha256": "e665fb775d0dae45819ec82086e71bd772ab2b74993c89dfde4addeeeaec9122",
+          "bytes": 2239
+        },
+        "e5-250ma-software-checks-20261127t171309z-14a9-controller.tar.zst": {
+          "sha256": "9b2200ec7ccecd7cb2fd62f9ea4862d98c31be31f152da826ce8d38580394e02",
+          "bytes": 5258
+        },
+        "e5-250ma-software-checks-20261127t171309z-14a9-guest.tar.zst": {
+          "sha256": "03e26ead260929c0ee191c70120ffe3851c0b9789dfb97ff10dc842a40ebb489",
+          "bytes": 248827875
+        },
+        "e5-250ma-software-checks-20261127t171309z-14a9-inventory.json": {
+          "sha256": "342c2fe383c308eed51f82ed581f6cd4f8d487b5ea3f45122148a7aa4c097968",
+          "bytes": 19669932
+        },
+        "e5-250ma-software-checks-20261127t171309z-14a9-SHA256SUMS": {
+          "sha256": "82358663b546be6ec534fb9b3dbc251a6570dd3b413553128909a7b71620a1c4",
+          "bytes": 512
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796127065.041229,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "er701-kernel-20261126t125006z-3fed",
+      "target": "er701",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1779724288,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 98975,
+      "files": {
+        "er701-kernel-20261126t125006z-3fed-console.log": {
+          "sha256": "4190a1ca6ddf1afab82c42e525eff85bab90d332bc33f1b4cb414bd473174264",
+          "bytes": 557
+        },
+        "er701-kernel-20261126t125006z-3fed-controller.tar.zst": {
+          "sha256": "a24ca42854229b0a06c51c61804c512f1eb38d93011f45e7c10d64a22a450e3b",
+          "bytes": 3806
+        },
+        "er701-kernel-20261126t125006z-3fed-guest.tar.zst": {
+          "sha256": "95fcbfa0609b94f46c5ca296851d6e27b7910f55818fe60797bbbf526cdf94ef",
+          "bytes": 238353153
+        },
+        "er701-kernel-20261126t125006z-3fed-inventory.json": {
+          "sha256": "d17690165a82cfb202271a6942cd270e05717bb52da8f6d1f79252f03ecf9b4f",
+          "bytes": 20182156
+        },
+        "er701-kernel-20261126t125006z-3fed-SHA256SUMS": {
+          "sha256": "40d92fd5f0cdbf9fafd6a57a7700b8a1824b4fb2fff5e8b008f21f519d7eb27b",
+          "bytes": 464
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796129090.7238379,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "er701-ppe-eth-host-compile-20261128t030717z-0203",
+      "target": "er701",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1783828480,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 100925,
+      "files": {
+        "er701-ppe-eth-host-compile-20261128t030717z-0203-console.log": {
+          "sha256": "a05403f4fccb93a1703df7833ecd35649b2f84847872eed6283c1d13e19ae5b7",
+          "bytes": 1016
+        },
+        "er701-ppe-eth-host-compile-20261128t030717z-0203-controller.tar.zst": {
+          "sha256": "868b917c1153191e4a368d8291206372cb3afaed0f8c6486a01193208e6eaab4",
+          "bytes": 6389
+        },
+        "er701-ppe-eth-host-compile-20261128t030717z-0203-guest.tar.zst": {
+          "sha256": "59c731989a3a7aa832c717b8178d4eb96ecebcb0b85ad166b619680c1a933c25",
+          "bytes": 239781376
+        },
+        "er701-ppe-eth-host-compile-20261128t030717z-0203-inventory.json": {
+          "sha256": "1230e9a3e9e854417ada82da4bb7267f256c6de112f3c61f93a5acab7b3f1b1f",
+          "bytes": 20613969
+        },
+        "er701-ppe-eth-host-compile-20261128t030717z-0203-SHA256SUMS": {
+          "sha256": "173ba342af53fa53ac319f511605935d3d03ef11613a554a168de8407b685577",
+          "bytes": 520
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796129261.9137669,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "er701-ppe-initial-compile-20261128t000750z-a947",
+      "target": "er701",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1774305280,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 100041,
+      "files": {
+        "er701-ppe-initial-compile-20261128t000750z-a947-console.log": {
+          "sha256": "2f9e18e29862acfe3364835e89899d1ebc69f9315560453473304a0c51eaae94",
+          "bytes": 969
+        },
+        "er701-ppe-initial-compile-20261128t000750z-a947-controller.tar.zst": {
+          "sha256": "629eb7d36cd9549b62973f95ed193189d9601f1e0c6e9b5399a5864dbfc9d494",
+          "bytes": 5851
+        },
+        "er701-ppe-initial-compile-20261128t000750z-a947-guest.tar.zst": {
+          "sha256": "8671bbd8a54f7fb985e7cd55a1be98e0f7a8ea1b11ac1a7730a63587bed7b68c",
+          "bytes": 238070152
+        },
+        "er701-ppe-initial-compile-20261128t000750z-a947-inventory.json": {
+          "sha256": "b4d6e0975c039fc6412097082fc6ac295ce1339c45ccb6e1aa1d136dd0849333",
+          "bytes": 20417358
+        },
+        "er701-ppe-initial-compile-20261128t000750z-a947-SHA256SUMS": {
+          "sha256": "5228849a0e1eb9f6f04ea676beaaf2ffcaad6ae339b88fb2649ae55ed324f1ff",
+          "bytes": 516
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796129013.85934,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "er701-ppe-med-owner-compile-20261128t022042z-087a",
+      "target": "er701",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1769586688,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z-retry-087a",
+      "verified-entries": 98302,
+      "files": {
+        "er701-ppe-med-owner-compile-20261128t022042z-087a-console.log": {
+          "sha256": "acfe405d24894e94069c0488358a732298b8b529c01517ad309e2061313e0333",
+          "bytes": 960
+        },
+        "er701-ppe-med-owner-compile-20261128t022042z-087a-controller.tar.zst": {
+          "sha256": "e74891c01a3aade36575e42eb9d0c0426924ffb12eef88f6b95914f72916b3b0",
+          "bytes": 6100
+        },
+        "er701-ppe-med-owner-compile-20261128t022042z-087a-guest.tar.zst": {
+          "sha256": "d981ae69216443a8881acd377b22b2edd9722409e3e9e16330eeb562a9e63296",
+          "bytes": 237334135
+        },
+        "er701-ppe-med-owner-compile-20261128t022042z-087a-inventory.json": {
+          "sha256": "ef7256fcb7c4ecb9768075a0130e931b849d8586c7a5cd8e4e41132b6bde4547",
+          "bytes": 20053935
+        },
+        "er701-ppe-med-owner-compile-20261128t022042z-087a-SHA256SUMS": {
+          "sha256": "32983f81c9d8c1d5b234852bf01780560ca86272223b0f901d58b04b3c743b39",
+          "bytes": 524
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796128677.925845,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z-retry-087a)"
+      }
+    },
+    {
+      "job": "er701-ppe-med-owner-compile-20261128t022355z-1f23",
+      "target": "er701",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1769586688,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 98303,
+      "files": {
+        "er701-ppe-med-owner-compile-20261128t022355z-1f23-console.log": {
+          "sha256": "eacb1fcce2f999ae6860552935af45fffaec831887d5cb0a8086eddcaad47141",
+          "bytes": 934
+        },
+        "er701-ppe-med-owner-compile-20261128t022355z-1f23-controller.tar.zst": {
+          "sha256": "75f5ced17cbdb06d1880323f20c75e692c634e52579dbfc2cdecbda1a9c612d2",
+          "bytes": 6176
+        },
+        "er701-ppe-med-owner-compile-20261128t022355z-1f23-guest.tar.zst": {
+          "sha256": "94ddbfc3be3b89d218986a18591e4e6b2d6ad99ed81ce0daf1c451d967af1cb4",
+          "bytes": 237348354
+        },
+        "er701-ppe-med-owner-compile-20261128t022355z-1f23-inventory.json": {
+          "sha256": "9a43f148458e96df43c2f47f038c9ce58f708b7769b654fce7211b2cfe765a56",
+          "bytes": 20054033
+        },
+        "er701-ppe-med-owner-compile-20261128t022355z-1f23-SHA256SUMS": {
+          "sha256": "5f5b073f1db69133608b0573d3f1fd6b2e092f63abdbf965b3e353d6dddf080d",
+          "bytes": 524
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796128747.974103,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "er701-ppe-native-match-checks-20261129t010542z-09f0",
+      "target": "er701",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 2019328,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 322,
+      "files": {
+        "er701-ppe-native-match-checks-20261129t010542z-09f0-console.log": {
+          "sha256": "620c23f14ec4188b7360bce0d05ba16fb1178fd92afb874821cee83dd3d7f0fb",
+          "bytes": 802
+        },
+        "er701-ppe-native-match-checks-20261129t010542z-09f0-controller.tar.zst": {
+          "sha256": "8b0d79a2fa4906d30f8a1b30197406e320e9bd35cf5459cf63f9441f336a9697",
+          "bytes": 6280
+        },
+        "er701-ppe-native-match-checks-20261129t010542z-09f0-guest.tar.zst": {
+          "sha256": "185d25d28115050fc68ae46ecc971110d0f4c6724e96871ec1ef60a7d2503c45",
+          "bytes": 337240
+        },
+        "er701-ppe-native-match-checks-20261129t010542z-09f0-inventory.json": {
+          "sha256": "36a4b2c7880f2a320cce01be61ef06c77e9b2f5f02cb68a0678b604bb51c3c2a",
+          "bytes": 70738
+        },
+        "er701-ppe-native-match-checks-20261129t010542z-09f0-SHA256SUMS": {
+          "sha256": "d93e49e2f35297f11db1c7597a91b483aabda490be252e21b859503e7497fdc1",
+          "bytes": 532
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126430.789258,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "er701-ppe-resources-compile-20261127t211532z-5c9e",
+      "target": "er701",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1787424768,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 101060,
+      "files": {
+        "er701-ppe-resources-compile-20261127t211532z-5c9e-console.log": {
+          "sha256": "106002fd1132f82b65965d2ed861245aff872d0fd586eae2222d105cf76a4f21",
+          "bytes": 1205
+        },
+        "er701-ppe-resources-compile-20261127t211532z-5c9e-controller.tar.zst": {
+          "sha256": "52e1b9f85de231d3477abdbf97aa5cb789e75eca2d20300f6c7caf9137275c12",
+          "bytes": 3812
+        },
+        "er701-ppe-resources-compile-20261127t211532z-5c9e-guest.tar.zst": {
+          "sha256": "e216d11d58265fd222eceddddca45ef3acf554d253ce6e454776c977fdb0cbf3",
+          "bytes": 240252014
+        },
+        "er701-ppe-resources-compile-20261127t211532z-5c9e-inventory.json": {
+          "sha256": "b2de55b77a96949e0e2114e347926c05cefa0d0647e7c9c91fd27a285bf74969",
+          "bytes": 20624045
+        },
+        "er701-ppe-resources-compile-20261127t211532z-5c9e-SHA256SUMS": {
+          "sha256": "c6cafa222b21a1e6810c457a0fbe49d4801b2faa79f1f55e6b0a3fa28cf2473b",
+          "bytes": 524
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796129306.6389918,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "er701-ppe-resources-compile-20261127t211900z-5d6d",
+      "target": "er701",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1787473920,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 101063,
+      "files": {
+        "er701-ppe-resources-compile-20261127t211900z-5d6d-console.log": {
+          "sha256": "786b11a9a284c645843cfb293edf016b68f13bef0acc66d9cb94c2f774815b73",
+          "bytes": 1542
+        },
+        "er701-ppe-resources-compile-20261127t211900z-5d6d-controller.tar.zst": {
+          "sha256": "1ae00227f83caa73e3eac1cb38ed05ad827f99f5ace839dac9c350a6cc7075c3",
+          "bytes": 3956
+        },
+        "er701-ppe-resources-compile-20261127t211900z-5d6d-guest.tar.zst": {
+          "sha256": "aca263589a896e72d19061ef80bf3b99ac0761dc3745e5874ab20ff2d9b3cee1",
+          "bytes": 240326975
+        },
+        "er701-ppe-resources-compile-20261127t211900z-5d6d-inventory.json": {
+          "sha256": "755d69cfe21543c9bd387ec5bedc8e19ca6313d9ea5002d89aaf898ed3505b0d",
+          "bytes": 20624709
+        },
+        "er701-ppe-resources-compile-20261127t211900z-5d6d-SHA256SUMS": {
+          "sha256": "9682849e1946729c61da7352af47012b38230d51819b68832f2e533085a9ac25",
+          "bytes": 524
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796129499.0954728,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "er701-wireless-config-20261127t232511z-6442",
+      "target": "er701",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 1770291200,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 99789,
+      "files": {
+        "er701-wireless-config-20261127t232511z-6442-console.log": {
+          "sha256": "4ec415d976f097c8be31e2a7bffba21d255d451f998535cabf9aa10edc45a82e",
+          "bytes": 2166
+        },
+        "er701-wireless-config-20261127t232511z-6442-controller.tar.zst": {
+          "sha256": "ca72037d3416c67ff5c843d27033066959f5b34bfe53f278d3eef9c211775337",
+          "bytes": 5516
+        },
+        "er701-wireless-config-20261127t232511z-6442-guest.tar.zst": {
+          "sha256": "652e0f4102e201e3453e5ae8e61e16b35a6cb25d9e5bf884db66468061a82187",
+          "bytes": 237302467
+        },
+        "er701-wireless-config-20261127t232511z-6442-inventory.json": {
+          "sha256": "1eca23f7fbbcc559f958503e69c2f237d588a43e205a09bba6ab4a5d024f3784",
+          "bytes": 20374984
+        },
+        "er701-wireless-config-20261127t232511z-6442-SHA256SUMS": {
+          "sha256": "536810955be8f7939e21b9677bdc852eb7ae1d291267490796ef8dc3f029d18a",
+          "bytes": 500
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796128787.989069,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "openwrt-25.12.6-apks-e5-20261130t205830z-3c65",
+      "target": "openwrt-25.12.6",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 4291420160,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 93260,
+      "files": {
+        "openwrt-25.12.6-apks-e5-20261130t205830z-3c65-console.log": {
+          "sha256": "003e9f5ae953342cf81f08c3e981db7a6b255c77ba47916d85a637a8c8ff0ec7",
+          "bytes": 624719
+        },
+        "openwrt-25.12.6-apks-e5-20261130t205830z-3c65-controller.tar.zst": {
+          "sha256": "30ce1c5709113dbe31389ac828b4f8546772a407127d8f4c4e03e1a86d1bac0b",
+          "bytes": 7827
+        },
+        "openwrt-25.12.6-apks-e5-20261130t205830z-3c65-guest.tar.zst": {
+          "sha256": "4382f0d78730e398ee5e2c3261f7ddb55edea55dc7be0990d66c0b1599616701",
+          "bytes": 3072754875
+        },
+        "openwrt-25.12.6-apks-e5-20261130t205830z-3c65-inventory.json": {
+          "sha256": "5722df515e3af5e81fe79d5b086d13d3b8f590735b089bf11c128c885d821e21",
+          "bytes": 23558165
+        },
+        "openwrt-25.12.6-apks-e5-20261130t205830z-3c65-SHA256SUMS": {
+          "sha256": "ebcd328e5058f3513fa1bca72f5a708d3b867d6893fe90644983a9764725ddce",
+          "bytes": 508
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796130734.415485,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "openwrt-25.12.6-apks-e5-20261130t210221z-b990",
+      "target": "openwrt-25.12.6",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 4291416064,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 93260,
+      "files": {
+        "openwrt-25.12.6-apks-e5-20261130t210221z-b990-console.log": {
+          "sha256": "bd4421d9c62ced2083add133d0b697e83f80c399fd9a893c141c32318fe508c6",
+          "bytes": 625941
+        },
+        "openwrt-25.12.6-apks-e5-20261130t210221z-b990-controller.tar.zst": {
+          "sha256": "6bc25d951bb75ff52d1e2cd23774d3303ab0c8ff92c5134e7f7cb982f6c52fd9",
+          "bytes": 7994
+        },
+        "openwrt-25.12.6-apks-e5-20261130t210221z-b990-guest.tar.zst": {
+          "sha256": "a8906b77fa7564e7ce91d73cef9dd8f8f9db0f35c05e13f65be5bc59a5bcf1c3",
+          "bytes": 3072755672
+        },
+        "openwrt-25.12.6-apks-e5-20261130t210221z-b990-inventory.json": {
+          "sha256": "1ab390948c4337f1aac8bf63dddc554f695a779a517f1e596a62a1127c9758d4",
+          "bytes": 23558165
+        },
+        "openwrt-25.12.6-apks-e5-20261130t210221z-b990-SHA256SUMS": {
+          "sha256": "10b79da75502dbfea923e6d12375cd01e850fd07ff659d369b8d153519f46541",
+          "bytes": 508
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796130688.302891,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "openwrt-25.12.6-apks-e5-20261130t211058z-bb29",
+      "target": "openwrt-25.12.6",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 4289708032,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 93106,
+      "files": {
+        "openwrt-25.12.6-apks-e5-20261130t211058z-bb29-console.log": {
+          "sha256": "60929819f49f97333a24fb986d8fcccbe0f874ceab4dfa7573415e1d847ffd17",
+          "bytes": 623468
+        },
+        "openwrt-25.12.6-apks-e5-20261130t211058z-bb29-controller.tar.zst": {
+          "sha256": "47d0f2936e51a972e86a0fc1f350feeddf5739cd1501f1e976221b3fe6d8a5ef",
+          "bytes": 7953
+        },
+        "openwrt-25.12.6-apks-e5-20261130t211058z-bb29-guest.tar.zst": {
+          "sha256": "50573621ba1648e3b90d8c8b179b86a65357a8f577a3014b1971975daeb2b3f9",
+          "bytes": 3072257117
+        },
+        "openwrt-25.12.6-apks-e5-20261130t211058z-bb29-inventory.json": {
+          "sha256": "e8c60782a9a499e0edbfd046db641654301808e11953f706bd9d2d5272821dfe",
+          "bytes": 23512686
+        },
+        "openwrt-25.12.6-apks-e5-20261130t211058z-bb29-SHA256SUMS": {
+          "sha256": "1e744096a0b7fbbd6bd7e74c253855a30fc6585804e22228a217fa6636f97694",
+          "bytes": 508
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796130342.920715,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "openwrt-25.12.6-apks-e5-20261201t021851z-ef6c",
+      "target": "openwrt-25.12.6",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 5163429888,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T114715Z",
+      "verified-entries": 123991,
+      "files": {
+        "openwrt-25.12.6-apks-e5-20261201t021851z-ef6c-console.log": {
+          "sha256": "14ca0dd42ba3decaeacc98dd158f82830ba57740bd37a0a14e07082398215793",
+          "bytes": 626813
+        },
+        "openwrt-25.12.6-apks-e5-20261201t021851z-ef6c-controller.tar.zst": {
+          "sha256": "d109b0e7ef09948442b8c4145c6ffa002bac520aa34af40914910605e783f4d7",
+          "bytes": 7826
+        },
+        "openwrt-25.12.6-apks-e5-20261201t021851z-ef6c-guest.tar.zst": {
+          "sha256": "3473369e1a580b69bda6d776a27f64d01ba5c56425578cc33155b7afad782bc2",
+          "bytes": 3329885925
+        },
+        "openwrt-25.12.6-apks-e5-20261201t021851z-ef6c-inventory.json": {
+          "sha256": "e4ff8b2a177034652eb1d56bb5bee384f30c3893b58008adad7b7ee361f0a339",
+          "bytes": 32767035
+        },
+        "openwrt-25.12.6-apks-e5-20261201t021851z-ef6c-SHA256SUMS": {
+          "sha256": "30b6fcd47be04d8965165db87564148ddc7d0538725d997f406f2333d8dd089e",
+          "bytes": 508
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126242.3904588,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T114715Z)"
+      }
+    },
+    {
+      "job": "openwrt-25.12.6-apks-e5-20261201t022733z-01f1",
+      "target": "openwrt-25.12.6",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 4309762048,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T114715Z",
+      "verified-entries": 95912,
+      "files": {
+        "openwrt-25.12.6-apks-e5-20261201t022733z-01f1-console.log": {
+          "sha256": "29c551ccd19e673a5c31e6a0f3deb5a672ede9d79039757fe4102be468f7e285",
+          "bytes": 625414
+        },
+        "openwrt-25.12.6-apks-e5-20261201t022733z-01f1-controller.tar.zst": {
+          "sha256": "382b5b7912c9069f7a942949d77e6b168a050786f47d7c6660c9d14797d317c7",
+          "bytes": 7869
+        },
+        "openwrt-25.12.6-apks-e5-20261201t022733z-01f1-guest.tar.zst": {
+          "sha256": "cb1c38bac8b3fb03f824cf4416e45fc18bc39fdafa47cf47053af2956b8b7886",
+          "bytes": 3075660474
+        },
+        "openwrt-25.12.6-apks-e5-20261201t022733z-01f1-inventory.json": {
+          "sha256": "ec6a3778da154ffd236427d9a099f00a895fce4374bb1714b73a4b4f52116f83",
+          "bytes": 24329909
+        },
+        "openwrt-25.12.6-apks-e5-20261201t022733z-01f1-SHA256SUMS": {
+          "sha256": "757378b3e78688496590c57069ab08d050b3c925569fd1a6dbf915ece1860436",
+          "bytes": 508
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126244.628302,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T114715Z)"
+      }
+    },
+    {
+      "job": "y5-210mu-lk-root-board-20261129t023600z-97eb",
+      "target": "y5-210mu",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 20762624,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 634,
+      "files": {
+        "y5-210mu-lk-root-board-20261129t023600z-97eb-console.log": {
+          "sha256": "d457778dbfc8ad07350b3795f21c83d8e9b898ab2b6d7dfc389e92efd808526f",
+          "bytes": 1276
+        },
+        "y5-210mu-lk-root-board-20261129t023600z-97eb-controller.tar.zst": {
+          "sha256": "f52749b6d87db854a6277289354e98117a2a6ba5a52092f5e12f4c727943a6a5",
+          "bytes": 5558
+        },
+        "y5-210mu-lk-root-board-20261129t023600z-97eb-guest.tar.zst": {
+          "sha256": "1f58affb89f47ccf25742751096013464712dcfcec367adf84c808c0f6ef00a0",
+          "bytes": 11081591
+        },
+        "y5-210mu-lk-root-board-20261129t023600z-97eb-inventory.json": {
+          "sha256": "a80fc9cdd5c55a196b5b0e9e56c54ef39ce73230866e01e1cf32ce8093eb9eac",
+          "bytes": 138219
+        },
+        "y5-210mu-lk-root-board-20261129t023600z-97eb-SHA256SUMS": {
+          "sha256": "280f037689113fe15c2ca924bac2ddd31a566ba4876867d5537bb587f0b83314",
+          "bytes": 504
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126439.031323,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "y5-210mu-lk-root-board-20261129t023622z-def2",
+      "target": "y5-210mu",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 20762624,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 634,
+      "files": {
+        "y5-210mu-lk-root-board-20261129t023622z-def2-console.log": {
+          "sha256": "468b186a885cb20e40e3144a52c97f918c50314a01ddf6f3128cf012447aad56",
+          "bytes": 1057
+        },
+        "y5-210mu-lk-root-board-20261129t023622z-def2-controller.tar.zst": {
+          "sha256": "31b7273ec38cc5f75133ae05652478dbc0687c7b558915b93dc7964acc553529",
+          "bytes": 5610
+        },
+        "y5-210mu-lk-root-board-20261129t023622z-def2-guest.tar.zst": {
+          "sha256": "5fff579ff831292dda70536ad4579fd124e95e298a3ad813ea5e90a8337f0cd8",
+          "bytes": 11081430
+        },
+        "y5-210mu-lk-root-board-20261129t023622z-def2-inventory.json": {
+          "sha256": "74ab9caae80e026990b73784b8be434eedbada1eb3c1e395fef2118d39edc00a",
+          "bytes": 138219
+        },
+        "y5-210mu-lk-root-board-20261129t023622z-def2-SHA256SUMS": {
+          "sha256": "c03bdf5d46bcf94af82c9a7bea331457cfede79a38e3008625e1a3e60eda8d2c",
+          "bytes": 504
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126439.189151,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "y5-210mu-native-macs-compile-20261127t223249z-72f0",
+      "target": "y5-210mu",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 3475845120,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 192622,
+      "files": {
+        "y5-210mu-native-macs-compile-20261127t223249z-72f0-console.log": {
+          "sha256": "2d0e03fe05034d902a02dd99173f2d80d756999a9dacf16858551a4b9375ef2a",
+          "bytes": 3382
+        },
+        "y5-210mu-native-macs-compile-20261127t223249z-72f0-controller.tar.zst": {
+          "sha256": "a2590e71e249f52899f0a56d2ae2a6ad0bb1fea2755525531e68e1c853b4a897",
+          "bytes": 4710
+        },
+        "y5-210mu-native-macs-compile-20261127t223249z-72f0-guest.tar.zst": {
+          "sha256": "18626dd88256090c4a60608bbb5b8b988a850d6633d19d96bc31cc6c94c638b0",
+          "bytes": 478910966
+        },
+        "y5-210mu-native-macs-compile-20261127t223249z-72f0-inventory.json": {
+          "sha256": "d4f0135254af124f24ae93834e7deaf15e378a5a2f437569509bb1693c8855c0",
+          "bytes": 39544409
+        },
+        "y5-210mu-native-macs-compile-20261127t223249z-72f0-SHA256SUMS": {
+          "sha256": "6aaa4463b61582e9cbfa132bec6cc9bdec8999ec3cfd487e3a44c9eae6b24030",
+          "bytes": 528
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796129980.373989,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "y5-210mu-power-board-20261129t014028z-f2bb",
+      "target": "y5-210mu",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 16150528,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 384,
+      "files": {
+        "y5-210mu-power-board-20261129t014028z-f2bb-console.log": {
+          "sha256": "e3081d55e29f01578c8e23d6788cda8efec3d14de5d6d17eca3c35825280c232",
+          "bytes": 1388
+        },
+        "y5-210mu-power-board-20261129t014028z-f2bb-controller.tar.zst": {
+          "sha256": "147304caeddca5b73a7f7f687b8003fd6ebe6796477596a541880a3c82e8b960",
+          "bytes": 5209
+        },
+        "y5-210mu-power-board-20261129t014028z-f2bb-guest.tar.zst": {
+          "sha256": "be1d450fe037f7a92aae6159a68a4a0430e958bd79a4d5552141e34616ef2ada",
+          "bytes": 10604006
+        },
+        "y5-210mu-power-board-20261129t014028z-f2bb-inventory.json": {
+          "sha256": "1e562dbb3f654b4aaa478b865b2c438cdcc36314bd8cef8854cdc112128b2ac8",
+          "bytes": 83567
+        },
+        "y5-210mu-power-board-20261129t014028z-f2bb-SHA256SUMS": {
+          "sha256": "64c2424a7753ef4bd1706ff16fd7587762af5cb007a0f38ab9e32256740b2c09",
+          "bytes": 496
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126436.0242748,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    },
+    {
+      "job": "y5-210mu-power-board-20261129t014037z-28e0",
+      "target": "y5-210mu",
+      "terminal-status": "failed",
+      "measured-workspace-bytes": 16150528,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T115844Z",
+      "verified-entries": 384,
+      "files": {
+        "y5-210mu-power-board-20261129t014037z-28e0-console.log": {
+          "sha256": "30d0fe499a7602a61b65e47258cdfa0238853cb374463fb848729d106ae626e8",
+          "bytes": 1166
+        },
+        "y5-210mu-power-board-20261129t014037z-28e0-controller.tar.zst": {
+          "sha256": "d3dbaa5a03c4ce0954949a5566321c27ade80f97d6a3725f0471d05dbc5aca08",
+          "bytes": 5261
+        },
+        "y5-210mu-power-board-20261129t014037z-28e0-guest.tar.zst": {
+          "sha256": "d2ca1cc0a85f95141696ffdd9643910104e987e92d3a2bc96ee68ec8e88b2748",
+          "bytes": 10604007
+        },
+        "y5-210mu-power-board-20261129t014037z-28e0-inventory.json": {
+          "sha256": "001cf125d013e9e8802c9ff1da92adac7fb9132546e06de14dd87c476066d46e",
+          "bytes": 83567
+        },
+        "y5-210mu-power-board-20261129t014037z-28e0-SHA256SUMS": {
+          "sha256": "70e53efdc6571e06a1a35adc2fcf74a964d29530007b0f9fd76bb36de1e76b1d",
+          "bytes": 496
+        }
+      },
+      "controller-reclamation": {
+        "at": 1796126435.9530299,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261201T115844Z)"
+      }
+    }
+  ],
+  "reclaimed-jobs": 43,
+  "measured-workspace-bytes-reclaimed": 80534413312,
+  "recovered-attempt-errors": [
+    "er701-ppe-med-owner-compile-20261128t022042z-087a"
+  ],
+  "VM-free-before-cleanup-bytes": 16944971776,
+  "VM-free-after-cleanup-bytes": 54565154816,
+  "protected-existing-workspaces-and-pins-unchanged": [
+    "e5-250ma-combined-kernel-20261130t173845z-4001",
+    "er701-rtl8189es-product-20261128t084757z-3535",
+    "y5-210mu-native-kernel-20261127t224743z-e93a",
+    "e5-250ma-combined-kernel-20261130t025950z-ac8e",
+    "mc7510-nft-device-compile-20261129t125925z-46fb",
+    "e5-250ma-combined-kernel-20261130t144107z-bf25",
+    "e5-250ma-combined-kernel-20261201t010319z-9647",
+    "e5-250ma-wed-firmware-compile-20261128t122449z-e20e",
+    "y5-210mu-native-kernel-20261127t230459z-614a",
+    "er701-rtl8189es-kernel-20261128t085510z-4ce5",
+    "mc7510-nft-firewall-compile-20261129t134850z-e97c",
+    "er701-rtl8189es-compile-20261128t043448z-e8d5",
+    "e5-250ma-common-variant-20261127t171309z-719a",
+    "er701-integrated-kernel-20261129t104849z-ea8e",
+    "er701-integrated-kernel-20261129t114832z-5b81",
+    "y5-210mu-common-variant-20261127t171310z-c5ec",
+    "y5-210mu-native-kernel-20261127t225011z-b908",
+    "e5-250ma-dsa-e5-20261127t171311z-d946",
+    "mc7510-nft-source-compile-20261129t120115z-6aea",
+    "mc7510-nft-source-compile-20261129t115925z-a6d8",
+    "er701-common-kernel-20261127t164746z-1aa9",
+    "e5-250ma-combined-kernel-20261130t143924z-f78e",
+    "e5-250ma-native-cooling-kernel-20261130t002646z-4adb"
+  ],
+  "shared-toolchains-cache-and-scratch-pruned": false,
+  "frozen-cohort-or-device-changes-by-this-cleanup": false,
+  "scope-limit": "Reclaim only the 43 exact terminal unpinned failed workspaces after complete preservation; retain active jobs, all existing pins, WED, shared caches and unarchived successes."
+}

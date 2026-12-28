@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-29",
+  "work-packet": "B-BLD-13 / kernel retention",
+  "preservation-evidence": "nand-failed-workspace-preservation-20261129.json",
+  "named-release-commit": "8e8c46a",
+  "observed-controller-cleanups": {
+    "e5-250ma-nandx-pm-compile-20261129t203346z-b99d": {
+      "reclaimed": {
+        "at": 1795986725.715886,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261129T211000Z)"
+      },
+      "last-measured-workspace-bytes": 1739726848
+    },
+    "e5-250ma-nandx-ab0-preflight-compile-20261129t210625z-aac4": {
+      "reclaimed": {
+        "at": 1795986735.4718301,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261129T211000Z)"
+      },
+      "last-measured-workspace-bytes": 1739730944
+    }
+  },
+  "total-last-measured-workspace-bytes": 3479457792,
+  "normal-controller-only": true,
+  "other-failed-or-active-contexts-affected": false,
+  "archives-and-frozen-cohorts-changed": false
+}

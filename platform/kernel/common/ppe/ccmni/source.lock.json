@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "scope": "Optional native CCMNI terminal metadata with guarded native nft path recognition; no active provider or product cohort change",
+  "header-sha256": "84f8475c22f7f6f449f09c09e1df6f0901fccba14a40d2a41df02d0ee560b1d2",
+  "sources": {
+    "mt6890": {
+      "nft-path-source": "net/netfilter/nft_flow_offload.c",
+      "files": {
+        "drivers/misc/mediatek/ccmni/ccmni.c": {
+          "origins": [
+            {
+              "source": "preserved-mt6890-source",
+              "before": "4dfc1b9c2da10ab8767220df8bc108c22ff8ed76d155779dbbc8ef91184ffa41",
+              "after": "304f714cddf130de910a5ac5108ba02ce181e8bf1de34b953355b260f3c5c3c6"
+            },
+            {
+              "source": "e5-kernel94-inputs preserved reference; reviewed statistics-only difference from common composition",
+              "before": "6ad50f8b49652fe5c5ee28a713bd85732e8ad59e11211e1ca0fd0fea2b16078e",
+              "after": "32cd3000d73d12d45c34e22fd70ae8c4a616e72bc3b1230d156f9de3ea6bed20"
+            }
+          ]
+        },
+        "drivers/misc/mediatek/ccmni/Kconfig": {
+          "origins": [
+            {
+              "source": "preserved-mt6890-source",
+              "before": "be1e10bc86c825a0fba59dabc04814b6c0d358cc99c4ecf56e70cea09c999ef0",
+              "after": "38e8c2dd945f13c868e8f668b161e2bf7c1b7c688fcae0f6085de17ae9c6c295"
+            }
+          ]
+        },
+        "net/netfilter/nft_flow_offload.c": {
+          "origins": [
+            {
+              "source": "preserved-mt6890-source",
+              "before": "4c7483a3476cc2ddf6a4f92cb2826b5d254ceab57e34818b0a95dc4d528b84b7",
+              "after": "a0f5cc1ccdd0be0887b9f571a8d74502abfa7774a26b646c95d4516a28740b05"
+            }
+          ]
+        }
+      },
+      "read-only": {
+        "net/core/dev.c": "8f17f2cb88a02cc8125c8b70de1f9cccab06a7e4ca46aa5aac90c2135173d244",
+        "drivers/misc/mediatek/ccmni/ccmni.h": "d8c70adc44eb500008894e4b0ac4b5be815ecfc05c0d8eeb70b462dfd9c771c7"
+      }
+    },
+    "mt6990": {
+      "nft-path-source": "net/netfilter/nf_flow_table_path.c",
+      "files": {
+        "drivers/misc/mediatek/ccmni/ccmni.c": {
+          "origins": [
+            {
+              "source": "preserved-mt6990-source",
+              "before": "4a2a4ead0e560d9a088e788949697e5894d608e07a2687eed0b1846a2618a101",
+              "after": "1a2654a6d62611a433771ef945421ebf4c429573af515b9c48edec734fc2e594"
+            }
+          ]
+        },
+        "drivers/misc/mediatek/ccmni/Kconfig": {
+          "origins": [
+            {
+              "source": "preserved-mt6990-source",
+              "before": "be1e10bc86c825a0fba59dabc04814b6c0d358cc99c4ecf56e70cea09c999ef0",
+              "after": "38e8c2dd945f13c868e8f668b161e2bf7c1b7c688fcae0f6085de17ae9c6c295"
+            }
+          ]
+        },
+        "net/netfilter/nf_flow_table_path.c": {
+          "origins": [
+            {
+              "source": "preserved-mt6990-source",
+              "before": "b9f3776c52b2ae5160a12924aee06a6c5032513967c9c0b116add5a7178b586d",
+              "after": "f6692cc397610e40b09e967c88e49f5fbd0d52c765a51fa47569a4fa1aa6bc49"
+            }
+          ]
+        }
+      },
+      "read-only": {
+        "net/core/dev.c": "f87c67efa7cd9de521f80569e55b2da6b6f202b1c7e42cbfa7f5c47ec4965477",
+        "drivers/misc/mediatek/ccmni/ccmni.h": "4d3995f5b12d4a497b501b3a4d07e49218f3bb067032e7af69358fffc4101fc8"
+      }
+    }
+  }
+}

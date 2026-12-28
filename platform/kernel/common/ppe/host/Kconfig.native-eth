@@ -1,0 +1,29 @@
+
+config MTK_PPE_NATIVE_ETH
+	bool "Native MediaTek nftables Ethernet/cellular PPE trial"
+	depends on MTK_PPE_NATIVE_MED && MTK_NET_CCMNI = y
+	depends on NF_TABLES = y && NF_FLOW_TABLE = y && NFT_FLOW_OFFLOAD = y
+	depends on MTK_ETHERNET_SOC = y || NET_MEDIATEK_SOC = y
+	depends on MTK_ETHERNET_SOC != m && NET_MEDIATEK_SOC != m
+	depends on !HW_NAT && !NETFILTER_XT_TARGET_FLOWOFFLOAD
+	depends on !NET_MEDIATEK_SOC_WED && !MTK_WED_SUPPORT
+	select MTK_PPE_RESOURCE_CORE
+	default n
+	help
+	  Built-in first-trial native nftables IPv4 TCP offload between one actual
+	  Ethernet LAN and one IP-mode cellular endpoint. The existing native host
+	  retains clocks, reset and DMA ownership. Legacy HNAT/XT and WED are not
+	  admitted. Unsupported requests retain standard software forwarding.
+	  Native flowtable recreation is required after ownership/epoch changes.
+
+config MTK_PPE_NATIVE_SOFTWARE_RX
+	bool "Native MED baseline software receive transport"
+	depends on MTK_PPE_NATIVE_ETH
+	default n
+	help
+	  Initialize valid empty PPE tables and CPU-only miss delivery whenever the
+	  native host and MED resources are live, independently of nft flow grants.
+	  Keep Ethernet ingress on its normal software route until an admitted flow
+	  requires hardware routing. Host clock/reset withdrawal quiesces the same
+	  single owner; no legacy HNAT, modem reset or competing controller is used.
+	  Select only in a separately qualified kernel cohort.

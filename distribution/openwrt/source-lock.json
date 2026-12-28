@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "remote": "https://git.openwrt.org/openwrt/openwrt.git",
+  "tag": "v25.12.6",
+  "tag_object": "22dd0e28678a6cd6fbadea2d5aaded3a805ab8a4",
+  "commit": "64900e756efa667774214f9c6b17c113222e01f7",
+  "commit_epoch": 1792282260,
+  "keyring": {
+    "commit": "f0670054fd3aa9616bcd8d0d0357a1a15c65b758",
+    "remote": "https://git.openwrt.org/keyring.git"
+  },
+  "evidence": {
+    "job": "openwrt-25.12.6-fetch-20261127t021652z-bbfb",
+    "artifact": "sources.lock.json",
+    "sha256": "17751b4bceb554f54ddf4eb66cb4f3fb35e429fa115a92ae3ee78ac59c847249",
+    "status": "observed: NAS bytes match retained controller artifact hash"
+  },
+  "artifacts": {
+    "tree": {
+      "id": "openwrt-25.12.6-tree",
+      "sha256": "511c6dff91412e04cd165bee41877332fe3030d23c7e8dcb08552b564a55099a",
+      "size": 40691390
+    },
+    "dl": {
+      "id": "openwrt-25.12.6-dl",
+      "sha256": "06639b36384a9b118ceb5504aa04a80e9fe466f4f8bc0af800bc11f02b6ad0a7",
+      "size": 2710062311
+    },
+    "sdk": {
+      "id": "openwrt-25.12.6-sdk",
+      "sha256": "40d283b89a2acaa8f72b183b416e15dfe66df00637fd2b3136c40bd147cd5408",
+      "size": 122758716
+    }
+  },
+  "scope": "Common distribution source baseline; SDK target armsr/armv8 does not establish E5 target or kernel ABI equivalence."
+}

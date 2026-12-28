@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: multi-cell lock through the common page on the T830",
+ "recorded": "2026-12-09",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "source": "ed9988ce (provider list worker, radio-control cell-list/reselect, mipc-cell-lock helper), 882652d8 (LTE band dropped from scan-picked cells), installed with vm-update, vm-radiod-build and product-sim-install",
+ "classification": {
+  "observed": [
+   "go test -race ./providers/t830/ passes at 882652d8 and ebfeccd6 on a local copy (go directive lowered to 1.24)"
+  ],
+  "reported_by_nsmith1979": [
+   "before 882652d8: Apply refused with 'cell 1: an LTE band follows from this channel'",
+   "about 14:43, after installing 882652d8: Apply succeeded and the result named one cell as engaged (expected: the modem uses one listed cell at a time; ebfeccd6 now names every cell in use)",
+   "14:52: on band 3, a listed cell, and holding",
+   "16:21: still on band 3, about 1.5 hours after Apply"
+  ],
+  "not_claimed": [
+   "the exact cells nsmith1979 listed or the verification message text",
+   "ebfeccd6 on the router (message change only; not yet installed)",
+   "behaviour across a reboot, a SIM change or a dropped connection",
+   "whether the CA whitelist package was in effect at the same time (not checked; independent controls)",
+   "clearing a list through the page on the router",
+   "the packages built in the SDK"
+  ]
+ }
+}

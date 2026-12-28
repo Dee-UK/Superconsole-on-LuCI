@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "observed-date": "2026-12-03",
+  "scope": "Complete exact motor.1 firmware software admission and signed boot, no hardware operation",
+  "trial-manifest": "devices/e5-250ma/motor-trial.1.json",
+  "kernel-cohort": "e5-6.12.112-sc-motor.1",
+  "kernel-build": "e5-250ma-native-motor-kernel-20261203t203122z-ce34",
+  "kernel-modules-built": 58,
+  "kernel-imports-verified": 3247,
+  "packages": 169,
+  "modules-installed": 16,
+  "firmware-files": 5,
+  "assembled-image-findings": [],
+  "runtime-image-checks": 13,
+  "original-build-final-provenance-failure-preserved": true,
+  "compiled-root-and-unsigned-boot-reused": true,
+  "no-second-native-distribution-compilation": true,
+  "all-source-members-identical-apart-from-SOURCE_COMMIT": true,
+  "existing-assembly-job": "openwrt-25.12.6-assemble-e5-motor-20261203t210932z-7a49",
+  "existing-LK-signing-job": "openwrt-25.12.6-sign-e5-motor-20261203t210934z-4048",
+  "independent-NAS-readback": true,
+  "installed-files-proof": {
+    "scope": "Read-only exact compiled root tree used by successful no-compile image admission",
+    "files": {
+      "etc/apk/keys/superconsole-development.pem": "319e22fc74f35bb089b5f947237ca303f1bad36278e73d76182a12107200a6e4",
+      "usr/libexec/superconsole/indicators": "8546235054d95330f5492831ed987feddc81748af9379eb8ee8dcc11f465fa3d",
+      "usr/lib/lua/superconsole/indicator_policy.lua": "7fa422f21500eb143ed6b0c86bfe96417a77325c4d663bc350d0be2bba8512d3",
+      "usr/lib/lua/superconsole/platform/indicators.lua": "ef0e4a4f4526b57f41fe6cbd380fb5d1b259bc9b2f39dbcdd8d1951829acde49",
+      "etc/config/superconsole_indicators": "0b58b7e71be838493c07ad2bab0586079989b389b95776d8efb20c319df882e1",
+      "usr/libexec/e5-radio/supervise.sh": "5241b47ba6ff01b67cef3830943cb3ab3f1db15ffbfe53e2cb75499c2fe1dd7b",
+      "usr/sbin/superconsole-radiod": "aef63fe7ddf9a02805da35f14485e61884f5f1d890fe3a859ab4d597a04499c0"
+    },
+    "public-key-matches-persistent-identity": true,
+    "radiod-ELF-equal-native-SDK-r11": false,
+    "hardware-accessed": false
+  },
+  "radiod-build-context": {
+    "schema": 1,
+    "scope": "Offline native package extraction with strict established trust and ELF section comparison; no binary executed or device accessed",
+    "same-package-source": true,
+    "image-ELF-sha256": "aef63fe7ddf9a02805da35f14485e61884f5f1d890fe3a859ab4d597a04499c0",
+    "SDK-ELF-sha256": "8c9a603f75c908bc64d0b0b1e918558475f2839438c260f1bc2b9c8344223f8f",
+    "whole-ELF-byte-identical": false,
+    "changed-sections": [
+      ".note.gnu.build-id",
+      ".note.go.buildid"
+    ],
+    "same-section-names": true,
+    "text-equal": true,
+    "rodata-equal": true,
+    "data-equal": true,
+    "temporary-VM-state-removed": true,
+    "all-file-bytes-outside-the-two-build-id-notes-identical": true
+  },
+  "UBI-reassembly": {
+    "compiled-root-unchanged": true,
+    "same-PEB-count": 49,
+    "only-EC-image-sequence-and-header-CRC-change": true,
+    "reason": "Existing assembly uses explicit SOURCE_DATE_EPOCH=1792282260 rather than OpenWrt image epoch1792273538",
+    "new-container-passes-static-root/layout/alignment/runtime-admission": true,
+    "hardware-accessed": false
+  },
+  "trial-defaults": {
+    "scope": "Read-only extraction of exact compiled SquashFS with existing host tool",
+    "active-flow-offloading-rows": [],
+    "PPE-enabled-by-image-default": false,
+    "public-trust-key-confirmed-directly-from-SquashFS": true,
+    "hardware-accessed": false
+  },
+  "artifacts": {
+    "boot-full": {
+      "cas": "e5-motor-1-signed-boot-full",
+      "bytes": 33554432,
+      "sha256": "14d9628481a699ddec813f7d5ebb6656642dc86fabbb5c4189c1dd66764629d0",
+      "padding": "Signed prefix unchanged, remaining partition bytes0xff as established installer requires"
+    },
+    "rootfs-ubi": {
+      "cas": "e5-motor-1-rootfs-ubi",
+      "bytes": 12845056,
+      "sha256": "f098c59ea3ad081ef3bbaabd5da16d0d94a6a7dd13b2d4e42c8ab242e72f368f",
+      "static-bytes": 11706368,
+      "static-sha256": "131936747f0a672afbc0aa04866117bd30f33666bc19991c79ae0847b0bde2bc"
+    },
+    "rootfs-squashfs": {
+      "cas": "e5-motor-1-compiled-rootfs",
+      "sha256": "2cbd3746695d4cde52d9aed0367688187a90733adb104e8073dcbc2b34012572"
+    },
+    "operator": {
+      "cas": "common-stepper-bench-v1-arm64",
+      "sha256": "3a404f692aeaffc09699a278a5c3290d2a9486457f0ac0cec1db4c119022ea92",
+      "deployment": "temporary RAM diagnostic only; not a product daemon or firmware file"
+    }
+  },
+  "software-versions": {
+    "modem-runtime-rg500l": "1.0.0-r5",
+    "superconsole-cellular-netifd": "1.2.0-r5",
+    "superconsole-core": "0.2.0-r11",
+    "superconsole-device-e5-250ma": "1.0.0-r7",
+    "superconsole-indicators": "0.1.0-r3",
+    "superconsole-keyring": "0.1.0-r1",
+    "superconsole-radiod": "0.2.0-r11"
+  },
+  "cleanup": "Both successful assembly/signing workspaces reclaimed automatically; understood provenance-only failed native workspace reclaimed after compact independently NAS-verified outputs/diagnostics. Shared caches/toolchains and earlier frozen cohorts retained.",
+  "current-hardware-check": "Separate pinned read-only checkpoint confirmed unchanged RGB.1, native runtime/SIM/state ready and attempts0; reservation released; no new device operation",
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "motor-moved": false,
+  "frozen-cohorts-changed": false,
+  "WED-resumed": false
+}

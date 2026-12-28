@@ -1,0 +1,5 @@
+#!/bin/sh
+# Settings kept from before the antenna search existed still say the long press is unsupported.
+[ "$(uci -q get superconsole_indicators.front.long_action)" = unsupported ] || exit 0
+uci -q set superconsole_indicators.front.long_action=antenna_search
+uci -q commit superconsole_indicators

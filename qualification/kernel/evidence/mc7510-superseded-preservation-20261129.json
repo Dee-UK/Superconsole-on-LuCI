@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-29",
+  "scope": "Four exact successful superseded contexts only; current/active/failed jobs stay pinned",
+  "complete-native-inventory-compared-to-every-archive-file-mode-and-symlink": true,
+  "all-four-workspace-CAS-independently-NAS-read-back-and-hashed": true,
+  "private-indices-CAS": {
+    "id": "mc7510-success-workspace-indices-v1",
+    "sha256": "1bde99d2cc8a87405311b4956b4f6fd602e06ecba3f7f255df3ddb7c7b40d80d",
+    "independently-NAS-read-back-and-hashed": true
+  },
+  "jobs": [
+    {
+      "job": "mc7510-nft-compat-compile-20261129t132303z-044a",
+      "status": "succeeded",
+      "archive-entries": 73047,
+      "complete-workspace-gzip-sha256": "6d4a337d8cfcd26f8e05dde9c963af8ed331ec2adb8601925090115503160282",
+      "archive-bytes": 204768690,
+      "inventory-sha256": "23098b1991783b6571c126e8a564e3c063ce496db000b023b53f5a2bbffada05",
+      "all-file-contents-modes-and-symlink-targets-verified": true,
+      "NASHASHverified": true,
+      "source-workspace-modified": false,
+      "reclamation-authorised": false,
+      "private-CAS-id": "mc7510-success-044a-workspace-v1",
+      "NAS-readback-sha256": "6d4a337d8cfcd26f8e05dde9c963af8ed331ec2adb8601925090115503160282",
+      "reclamation-authorised-after-record-integrated": true
+    },
+    {
+      "job": "mc7510-nft-device-compile-20261129t130818z-5800",
+      "status": "succeeded",
+      "archive-entries": 72987,
+      "complete-workspace-gzip-sha256": "0e935d30346c1767a4d1e4ee825de29ba1a06d09f1e7b81e03350ccf8dcc12d8",
+      "archive-bytes": 196811706,
+      "inventory-sha256": "b6acbeb1ffbee5e23ebdccad542e4d59551cd40bbccd1aa391d5bf6670611e29",
+      "all-file-contents-modes-and-symlink-targets-verified": true,
+      "NASHASHverified": true,
+      "source-workspace-modified": false,
+      "reclamation-authorised": false,
+      "private-CAS-id": "mc7510-success-5800-workspace-v1",
+      "NAS-readback-sha256": "0e935d30346c1767a4d1e4ee825de29ba1a06d09f1e7b81e03350ccf8dcc12d8",
+      "reclamation-authorised-after-record-integrated": true
+    },
+    {
+      "job": "mc7510-nft-route-compile-20261129t133611z-c8bd",
+      "status": "succeeded",
+      "archive-entries": 73101,
+      "complete-workspace-gzip-sha256": "009f1d30ff663d86edbd79625b163ed2199c4540af68b056a8c4095690b582ab",
+      "archive-bytes": 211581694,
+      "inventory-sha256": "554650c5fc91fbc9ff0c66384ceb31efd2fdfc91399e05a9373c85b3961be2ad",
+      "all-file-contents-modes-and-symlink-targets-verified": true,
+      "NASHASHverified": true,
+      "source-workspace-modified": false,
+      "reclamation-authorised": false,
+      "private-CAS-id": "mc7510-success-c8bd-workspace-v1",
+      "NAS-readback-sha256": "009f1d30ff663d86edbd79625b163ed2199c4540af68b056a8c4095690b582ab",
+      "reclamation-authorised-after-record-integrated": true
+    },
+    {
+      "job": "mc7510-nft-set-compile-20261129t131855z-a5dd",
+      "status": "succeeded",
+      "archive-entries": 72989,
+      "complete-workspace-gzip-sha256": "91d0037977c9468cbff26d8bf928641c6576bb1b3d606fa62db5c9d51b0a85fa",
+      "archive-bytes": 197493042,
+      "inventory-sha256": "a1a5e907d55320be90a76b4cb92ac1dbf47081fdfb1cd319e58fd7acb7199d98",
+      "all-file-contents-modes-and-symlink-targets-verified": true,
+      "NASHASHverified": true,
+      "source-workspace-modified": false,
+      "reclamation-authorised": false,
+      "private-CAS-id": "mc7510-success-a5dd-workspace-v1",
+      "NAS-readback-sha256": "91d0037977c9468cbff26d8bf928641c6576bb1b3d606fa62db5c9d51b0a85fa",
+      "reclamation-authorised-after-record-integrated": true
+    }
+  ],
+  "controller-action": "After this record is integrated, unpin and normal named successful-workspace cleanup, with controller independent release archive checks. No raw deletion or failed workspace release.",
+  "reclamation-observed": false
+}

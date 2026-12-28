@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "mac": "/ethernet@15100000/mac@0",
+  "phy": "/ethernet@15100000/mdio-bus/eth-phy@1",
+  "interface": "2500base-x",
+  "address": 1,
+  "transport": "c45",
+  "required-config": {
+    "CONFIG_REALTEK_PHY": "y"
+  },
+  "required-symbols": [
+    "e5_rtl8221_match_driver",
+    "e5_rtl8221_probe",
+    "rtl822x_c45_get_features"
+  ]
+}

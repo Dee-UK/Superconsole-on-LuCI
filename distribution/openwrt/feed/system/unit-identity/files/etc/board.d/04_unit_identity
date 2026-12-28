@@ -1,0 +1,94 @@
+#!/bin/sh
+# Stable per-unit identity from the verified, read-only factory identity (SC-KERNEL board
+# contract hardware-identity; owner direction 27 Nov 2026). Native board.d: runs when OpenWrt
+# (re)creates its board configuration, so a configuration reset reproduces the same
+# addresses; existing UCI settings are never rewritten here. No unit values in firmware;
+# nothing is written to the factory partition and NAND write protection is not touched.
+#
+#   bridge    factory bridge field (macbr), unchanged
+#   Wi-Fi     factory identities (the radios' own calibration MAC, checked at load time)
+#   Ethernet  explicit stock per-port address if present and valid, else SC-KERNEL's
+#             domain-separated-local-v1: SHA-256("SuperConsole/hardware-identity/v1\0" ||
+#             bridge || "\0" || DT node)[0:6], locally administered, unicast
+#   DSA user  a fitted DSA user port (DSA_USER_PORTS) carries its conduit's allocation
+#
+# All addresses are computed and validated first (distinct physical identities,
+# case-insensitive; the bridge is a declared relationship); only a complete, valid set is
+# applied. The outcome is recorded in /var/run/unit-identity.json and logged as an error
+# whenever the physical identity is not provisioned, so it stays observable.
+. /lib/unit-identity/factory.sh
+[ -n "$UNIT_IDENTITY_DRY_RUN" ] || . /lib/functions/uci-defaults.sh
+STATUS=${UNIT_IDENTITY_STATUS:-/var/run/unit-identity.json}
+DOMAIN='SuperConsole/hardware-identity/v1'
+
+record() {	# $1 state, $2 reason, $3 port list "ifname=addr:source ..."
+	local ports="" p
+	for p in $3; do ports="$ports${ports:+,}\"${p%%=*}\":{\"address\":\"$(echo "${p#*=}" | cut -d@ -f1)\",\"source\":\"${p##*@}\"}"; done
+	mkdir -p "$(dirname "$STATUS")"
+	printf '{"schema":1,"state":"%s","reason":"%s","ports":{%s}}\n' "$1" "$2" "$ports" > "$STATUS"
+	[ "$1" = provisioned ] && ui_log "physical identity provisioned" || ui_log "ERROR: physical identity $1: $2"
+}
+
+derive_local() {	# $1 bridge MAC, $2 DT node path
+	local esc= b h first
+	for b in $(echo "$1" | tr ':' ' '); do esc="$esc$(printf '\\%03o' "0x$b")"; done
+	h=$( { printf '%s' "$DOMAIN"; printf '\000'; printf "$esc"; printf '\000'; printf '%s' "$2"; } | sha256sum | cut -c1-12)
+	first=$(( (0x$(echo "$h" | cut -c1-2) | 2) & 0xfe ))
+	printf '%02x:%s\n' "$first" "$(echo "$h" | cut -c3-12 | sed 's/../&:/g; s/:$//')"
+}
+
+ui_load_conf || { record unprovisioned "no identity profile for this board" ""; exit 0; }
+ui_factory_open || { record unprovisioned "factory partition unavailable" ""; exit 0; }
+trap ui_factory_close EXIT
+ffile=$UI_FACTORY/$FACTORY_FILE
+[ -f "$ffile" ] || { record unprovisioned "factory identity record missing" ""; exit 0; }
+
+bridge=$(ui_norm_mac "$(ui_field "$ffile" "$FIELD_BRIDGE")")
+wifi2=$(ui_norm_mac "$(ui_field "$ffile" "$FIELD_WIFI2")")
+wifi5=$(ui_norm_mac "$(ui_field "$ffile" "$FIELD_WIFI5")")
+[ -n "$bridge" ] && [ -n "$wifi2" ] && [ -n "$wifi5" ] || { record invalid "factory identity incomplete or invalid" ""; exit 0; }
+
+# Compute the complete set before changing anything.
+seen=" $wifi2 $wifi5 "
+case " $wifi2 " in " $wifi5 "|" $bridge ") record invalid "duplicate factory identities" ""; exit 0;; esac
+[ "$wifi5" != "$bridge" ] || { record invalid "duplicate factory identities" ""; exit 0; }
+seen="$seen$bridge "
+plan=
+for pair in $ETHERNET_PORTS; do	# ifname|dt-node|stock-file
+	ifname=${pair%%|*}; rest=${pair#*|}; node=${rest%|*}; stock=${rest##*|}
+	addr=; src=derived
+	if [ -n "$stock" ] && [ -f "$UI_FACTORY/$stock" ]; then
+		addr=$(ui_norm_mac "$(head -c 17 "$UI_FACTORY/$stock")"); src=explicit
+		[ -n "$addr" ] || { record invalid "$ifname: explicit stock address invalid" ""; exit 0; }
+	fi
+	[ -n "$addr" ] || addr=$(derive_local "$bridge" "$node")
+	case "$seen" in *" $addr "*) record invalid "$ifname: address collides with another identity" ""; exit 0;; esac
+	seen="$seen$addr "
+	plan="$plan $ifname=$addr@$src"
+done
+
+# DSA user ports (hardware-identity v2 native-interface-roles): a fitted user port is the
+# physical identity of its conduit's allocation, and the conduit keeps that same address as
+# a declared relationship. The user port is provisioned explicitly: it took the conduit's
+# address when it was created, so a later conduit setting would not reach it.
+for pair in $DSA_USER_PORTS; do	# user|conduit
+	user=${pair%%|*}; conduit=${pair#*|}
+	[ -d "${UNIT_IDENTITY_SYSFS:-/sys/class/net}/$user" ] || continue
+	related=
+	for p in $plan; do [ "${p%%=*}" = "$conduit" ] && related=${p#*=}; done
+	[ -n "$related" ] || { record invalid "$user: conduit $conduit has no allocation" ""; exit 0; }
+	plan="$plan $user=$related"
+done
+
+# Apply the validated set (board.json defaults only; existing UCI settings are kept).
+if [ -n "$UNIT_IDENTITY_DRY_RUN" ]; then
+	echo "$BRIDGE_DEVICE $bridge"
+	for p in $plan; do echo "${p%%=*} $(echo "${p#*=}" | cut -d@ -f1)"; done
+else
+	board_config_update
+	ucidef_set_network_device_mac "$BRIDGE_DEVICE" "$bridge"
+	for p in $plan; do ucidef_set_network_device_mac "${p%%=*}" "$(echo "${p#*=}" | cut -d@ -f1)"; done
+	board_config_flush
+fi
+record provisioned "" "$BRIDGE_DEVICE=$bridge@factory$plan"
+exit 0

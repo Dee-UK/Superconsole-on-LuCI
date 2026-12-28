@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "scope": "Unchanged stock NAT helpers, existing extension lookup or confirmed no-allocation paths only",
+  "retained-kernel-sha256": "7887dc8ee7d423085672f55d349c0b698462b4224be31620e5d0b819e1fa50f7",
+  "stock-providers": {
+    "nf_nat.ko": "4cb35fc6c590911b6cbe1b0598ec254f02c37e4ce91867444f566f7b0a667507",
+    "nf_conntrack.ko": "45c67f85136aae9f68f8f3129178f4c199f20b90cdd2befdd7be464babbe5f05"
+  },
+  "source-build-id": "mc7510-nft-fib-device-compile-20261129t145139z-6600",
+  "source-manifest-sha256": "12605d2358bfdcf15e142fed4a83174da7358c15504b0ac34c0633a2593fc275",
+  "compiler-artifact": "firewall-retained-nft_ct.reference.o",
+  "compiler-artifact-sha256": "e6fd1900cd148588ab3b5aa754f1a190dfb5af35beca3e3250a116e639b743b2",
+  "compiler-types": {
+    "nf_conn": {
+      "byte-size": 256,
+      "direct-members": {
+        "ct_general": 0,
+        "lock": 4,
+        "timeout": 8,
+        "zone": 12,
+        "tuplehash": 16,
+        "status": 128,
+        "cpu": 136,
+        "ct_net": 144,
+        "nat_bysource": 152,
+        "__nfct_init_offset": 168,
+        "master": 168,
+        "mark": 176,
+        "ext": 184,
+        "proto": 192
+      },
+      "unresolved-or-bit-members": []
+    },
+    "nf_ct_ext": {
+      "byte-size": 24,
+      "direct-members": {
+        "rcu": 0,
+        "offset": 16,
+        "len": 21,
+        "data": 22
+      },
+      "unresolved-or-bit-members": []
+    }
+  },
+  "native-witnesses": {
+    "extension-export-file-offset": 1964,
+    "setup-export-file-offset": 2916,
+    "extension-ID": 1,
+    "status-byte-offset": 128,
+    "confirmed-bit": 3,
+    "thread-canary-byte-offset": 1056,
+    "lookup-leaf-sha256": "e002e748dd8f7481c9af4dc655d0eada46d1254103bfd47e25c085f254867dda",
+    "executed-relocation-free-section-ranges": [
+      [
+        1876,
+        1920
+      ],
+      [
+        1932,
+        1944
+      ],
+      [
+        620,
+        660
+      ],
+      [
+        2828,
+        2896
+      ],
+      [
+        3352,
+        3360
+      ],
+      [
+        2952,
+        2976
+      ],
+      [
+        4620,
+        4652
+      ]
+    ]
+  },
+  "extension-helper-cases": 16962,
+  "confirmed-setup-cases": 132,
+  "synthetic-objects-and-guards-unchanged": true,
+  "range-pointer-not-read-in-confirmed-scope": true,
+  "fixture-ELF-sha256": "29cac516669d4c8c073a9abedba5561eaf001f9927288a2b695e92d7cc029e51",
+  "guest-log-sha256": "b158d51387e784d63aba911864c363bdc0037462c7fee00e36350dbd0b855148",
+  "source-sha256": {
+    "check-nat-guards.py": "bdf09e482665b3a0059cbca4ba70187b3d0f7e3a205c775c16d57d6df81209fd",
+    "nat-guard-fixture.c": "f827a429741c46647990241559b89207a75d3e20849cac546a9b23d7c5155ff4"
+  },
+  "extension-allocation-destruction-or-RCU-qualified": false,
+  "unconfirmed-NAT-or-packet-checksum-qualified": false,
+  "whole-conntrack-net-layout-qualified": false,
+  "Linux-booted": false,
+  "stock-module-loaded": false,
+  "new-module-admission": false,
+  "full-fw4-qualified": false,
+  "hardware-accessed": false,
+  "frozen-E5-cohorts-changed": false,
+  "WED-resumed": false,
+  "observed-date": "2026-11-29",
+  "work-packet": "B-PLAT-03 / retained signed MC7510 kernel compatibility",
+  "evidence-class": "observed-unchanged-native-instructions-in-isolated-software-fixture",
+  "CI-guard-test-groups": 4,
+  "arbitrary-extension-offset-values": "Decoder/consumer paths only, not a claim of valid extension allocations",
+  "private-evidence-CAS": {
+    "id": "mc7510-nat-guards-evidence-v1",
+    "sha256": "676df155d49b7ce57cc39b91954ada67944722214cf85ccde5f6abea0afc158e",
+    "bytes": 686080,
+    "independently-NAS-read-back-and-hashed": true
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "record-format": "mediatek-lk-ab0",
+  "record-bytes": 16,
+  "magic-bytes": [
+    0,
+    65,
+    66,
+    48,
+    255,
+    255,
+    255,
+    255
+  ],
+  "slots": {
+    "a": {
+      "priority": 8,
+      "retry": 9,
+      "success": 10,
+      "opaque": 11
+    },
+    "b": {
+      "priority": 12,
+      "retry": 13,
+      "success": 14,
+      "opaque": 15
+    }
+  },
+  "historical-E5-geometry": {
+    "partition-label": "misc",
+    "erase-bytes": 262144,
+    "page-bytes": 4096,
+    "record-offset": 2048,
+    "copies": 4,
+    "permitted-ack-slots": [
+      "a"
+    ]
+  },
+  "evidence": "Recovered helper source describes earlier captured layout; helper was not built/hardware-qualified at that checkpoint. Current device/OOB/ECC/actual LK copy selection unverified.",
+  "native-write-transport-implemented": false,
+  "hardware-accessed": false
+}

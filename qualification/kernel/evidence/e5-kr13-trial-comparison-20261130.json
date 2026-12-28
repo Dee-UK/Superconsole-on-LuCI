@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "observed": "Archived private UART captures retrieved read-only; no live device access",
+  "NAS": "private/e5-250ma/backups/platform-alpha-5-trial-uart-20261130",
+  "captures": {
+    "c5-first-boot-uart.private": {
+      "sha256": "a5c67ad038e6e180c422ca988421461da2fcfad6d0230150dde991a882b8ecbf",
+      "bytes": 1102938,
+      "SSPM-ok-occurrences": 3,
+      "PMT-bad-block-diagnostics": 12,
+      "PMT-50-partitions-occurrences": 0,
+      "provider-ENODEV-occurrences": 3,
+      "UBI-mtd29-ENODEV-occurrences": 3
+    },
+    "c4-after-rollback-boot-uart.private": {
+      "sha256": "4d46da752aca535e569779435b350ff8089d2de2f5826f2156062a3231780046",
+      "bytes": 566342,
+      "SSPM-ok-occurrences": 1,
+      "PMT-bad-block-diagnostics": 0,
+      "PMT-50-partitions-occurrences": 1,
+      "provider-ENODEV-occurrences": 0,
+      "UBI-mtd29-ENODEV-occurrences": 0
+    }
+  }
+}

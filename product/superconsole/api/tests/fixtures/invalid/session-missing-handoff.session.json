@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "id": "ql:1",
+ "state": "connected",
+ "interface": "ccmni0",
+ "mode": "passthrough",
+ "ipv4": {
+  "address": "198.51.100.10",
+  "prefix_length": 28
+ },
+ "mtu": 1428,
+ "dns": [],
+ "apn_from_sim": false,
+ "status_source": "cached"
+}

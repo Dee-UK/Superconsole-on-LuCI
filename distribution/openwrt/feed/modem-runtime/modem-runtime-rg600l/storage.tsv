@@ -1,0 +1,8 @@
+# GPT label, Linux 512-byte sectors, historical mountpoint
+nvcfg 65536 /mnt/vendor/nvcfg
+nvdata 65536 /mnt/vendor/nvdata
+protect1 16384 /mnt/vendor/protect_f
+protect2 16384 /mnt/vendor/protect_s
+mcf1_SLOT 16384 /mnt/vendor/mdota
+mcf2_SLOT 16384 /mnt/vendor/mdota2
+user_data 5883776 /data

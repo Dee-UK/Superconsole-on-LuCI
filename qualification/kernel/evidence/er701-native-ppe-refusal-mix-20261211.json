@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "record": "ER701 slot B: which flows the native PPE refuses, by conntrack family/protocol and refusal reason over 60 s",
+  "recorded": "2026-12-11",
+  "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+  "kernel": "image build er701-amd64-4jpd1ubk (kernel 6.18.44-sc-mt6990.5 diagnostic, current PPE source); SMS delete overlay present (userspace only); not release-qualified",
+  "method": "product-ppe-refusal-mix 12:12:49 (read-only): /proc/net/nf_conntrack counted by family, protocol and offload flag (HW_OFFLOAD = hw, OFFLOAD = sw) twice 60 s apart, and the native_ppe_ refusal counters before and after. Counts only; no addresses or ports.",
+  "classification": {
+    "observed_in_router_output": {
+      "uptime": "83094 s at start",
+      "conntrack_start": "ipv4 tcp hw 16, ipv4 tcp sw 12, ipv4 tcp none 16, ipv4 udp sw 19, ipv4 udp none 67, ipv6 udp none 72; total 202",
+      "conntrack_60s": "ipv4 tcp hw 11, ipv4 tcp sw 8, ipv4 tcp none 17, ipv4 udp sw 16, ipv4 udp none 30, ipv6 udp none 25; total 107",
+      "hardware_offloaded": "only ipv4 tcp entries carry HW_OFFLOAD; no udp or ipv6 entry does",
+      "counters_start": "accepted 77715, refused 171115: rule 135750, table 33751, full 1490, topology 124, unavailable/endpoint/duplicate 0",
+      "counters_60s_change": "accepted +44, refused +146: rule +124, table +22, all others +0",
+      "flowtable": "devices ccmni1 and eth0"
+    },
+    "source_reading": [
+      "core/mtk_ppe_flow_rule.c mtk_ppe_flow_rule_parse admits only n_proto ETH_P_IP and ip_proto IPPROTO_TCP; anything else is MTK_PPE_REFUSED_RULE (also counted as rule: a failing mtk_ppe_ipv4_prepare)",
+      "core/mtk_ppe_native_flow.c counts MTK_PPE_REFUSED_TABLE when entry allocation, ethernet selection, hw_start or mtk_ppe_native_hw_commit fails; hw_commit returns -EEXIST when the same IPv4 4-tuple is already bound in the 4-way bucket and -ENOSPC when all 4 ways are used (PPE_WAYS 4)"
+    ],
+    "inference": [
+      "the rule refusals are the software-offloaded UDP flows (19 then 16 'sw' entries) and other non-IPv4-TCP flows offered to the hardware flowtable; this is the provider's stated initial scope (IPv4 TCP), not a fault",
+      "IPv6 flows here are UDP and are not offloaded even in software; IPv6 offload is deferred scope (B-PPE-02/04/05)"
+    ],
+    "unknown": [
+      "whether table refusals (about 20% of all refusals, +22 per minute) are mostly -EEXIST (the same 4-tuple offered again) or -ENOSPC (bucket full, which with about 32 flows over 4096 buckets would suggest slots not being freed); a per-errno split is needed",
+      "the share of QUIC within the UDP flows"
+    ],
+    "reported_by_nsmith1979": [
+      "he switched the SIM before this look, which moved the WAN back to ccmni1 (ccmni2 at 06:43)"
+    ]
+  },
+  "next": "UDP offload needs the flow-rule parser, ipv4 prepare and entry format to accept UDP (kernel change, needs a new kernel). Splitting the table counter by -EEXIST/-ENOSPC is a small kernel diagnostic for the same build.",
+  "not_recorded": "addresses, ports, hosts"
+}

@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "observed-date": "2026-12-02",
+  "status": "installed-and-native-boot-verified; physical fan confirmation and optical trial pending",
+  "candidate": "E5 native RGB.1 development trial",
+  "admission": "qualification/kernel/evidence/e5-rgb-1-admission-20261202.json",
+  "kernel-cohort": "e5-6.12.112-sc-rgb.1",
+  "runtime-kernel-notes-sha256": "9ae063316d5942265b081c49cf67e4031598b78eb690e5663866ad12c4873308",
+  "authorisation": "Owner2Dec2026 expressly authorised matching RGB kernel cohort and hardware trial; physical power-cycle Done received",
+  "recovery-install": {
+    "fresh-USB-identity-verified": true,
+    "current55-boot-and-stockB-preflight-match": true,
+    "quiesced-root-A-backup-bytes": 67108864,
+    "unchanged-one-shot-control-write-and-readback-pass": true,
+    "installer-check-only-pass": true,
+    "admitted-A-root-and-boot-full-readbacks-pass": true,
+    "four-A-boot-records-verified-by-installer": true,
+    "stock-B-unchanged-at-install-readback": true
+  },
+  "native-boot": {
+    "SSPM-initialisation-pass": true,
+    "PMT-partitions": 50,
+    "overlay-filesystem": "persistent UBIFS on /dev/ubi0_1",
+    "SPI-consumer": "spi0.0 / spi-rgb-chain",
+    "native-multicolor-LED-devices": 27,
+    "multi_index": [
+      "green",
+      "red",
+      "blue"
+    ],
+    "initial-off-frame-probe-return": 0,
+    "all27-read-brightness-zero": true,
+    "userspace-light-test-writes-performed": false,
+    "physical-ring-count-colour-function-unverified": true
+  },
+  "restoration": {
+    "native-data-only-files-hash-verified": 21,
+    "original-SSH-host-identity-fresh-connection-verified": true,
+    "existing-approved-four-MAC-roles-timed-native-UCI-confirmed": true,
+    "factory-calibration-and21-CCMNI-identities-unchanged-within-transaction": true,
+    "executables-modules-or-package-database-overlaid": false
+  },
+  "cooling": {
+    "native-PWM": 77,
+    "native-fan-binding-count": 10,
+    "idle-maximum-sampled-temperature-mC": 44226,
+    "physical-fan-confirmation": "pending; owner asked, no light tests until reply",
+    "load-test-performed": false
+  },
+  "PPE": {
+    "native_ppe_ready": 1,
+    "native_ppe_enabled": 0,
+    "native_ppe_dma_safe": 1,
+    "native_ppe_active_up": 0,
+    "native_ppe_active_down": 0,
+    "native_ppe_slots_up": 0,
+    "native_ppe_slots_down": 0,
+    "native_ppe_packets_up": 0,
+    "native_ppe_packets_down": 0,
+    "native_ppe_hw_faults": 0
+  },
+  "boot-success": {
+    "state": "eligible",
+    "armed": false,
+    "provider-opened": false
+  },
+  "kernel-diagnostics": {
+    "new-Oops-panic-BUG-observed": false,
+    "known-scpsys-Ethernet-power-ack-warning-retained": "KR-09, same mtk-scpsys.c:1741 warning; no new bypass",
+    "SPI-probe-return": 0
+  },
+  "private-evidence-inventory-sha256": "da7268ce0c31525d763944c03085634706ab4c96fe8bbcf59b14a60041c79de1",
+  "private-evidence-location": "/Users/dee_uk/SuperConsole/scratch/e5-native-rgb-20261202",
+  "hardware-qualified": false,
+  "frozen-earlier-cohorts-changed": false,
+  "WED-resumed": false
+}

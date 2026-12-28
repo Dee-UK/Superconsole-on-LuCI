@@ -1,0 +1,74 @@
+{
+  "linux": {
+    "release": "6.12.112",
+    "archive_sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+  },
+  "openwrt": {
+    "release": "25.12.6",
+    "commit": "64900e756efa667774214f9c6b17c113222e01f7",
+    "overlays": [
+      "files",
+      "files-6.12"
+    ],
+    "patch_groups": [
+      "backport-6.12",
+      "pending-6.12",
+      "hack-6.12"
+    ],
+    "tree_cas": "openwrt-25.12.6-k1-reference-tree",
+    "tree_sha256": "5f763cd9a48e5c89e0da53005f42951804ed7008213325f4ae5bd8a6432c4f52",
+    "build_receipt": "openwrt-25.12.6-fetch-20261126t225230z-3424",
+    "inventory_sha256": "a74cdfd3559f01d0a6f8a960a36f5edaa8f3071c1a4a063399ea3ba5c29cc2b2"
+  },
+  "heritage_recipes": {
+    "repository": "Dee-UK/luci-superconsole",
+    "e5": {
+      "commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+      "path": "device/e5-kernel612/prepare-vendor-kernel.py",
+      "blob": "21a8cfb79ec341e89a50c6327343695478c5ec7d"
+    },
+    "y5": {
+      "commit": "9bf82cd0833300342f9e3eaae27d86da01082897",
+      "path": "device/y5-kernel612/prepare.py",
+      "blob": "39219f5f68df673f319ff0a725e5324a92612fa1"
+    }
+  },
+  "memory": {
+    "input_cas": "fg370-gem6xxx-files-5.15",
+    "expected_output_cas": "e5-kernel94-inputs",
+    "files": [
+      {
+        "path": "drivers/memory/mediatek/emi-cen.c",
+        "callback": "emicen_remove",
+        "donor_sha256": "ab77836e86f4cfd3c92cd0019a28aaf7d78e926bceac6fd06263cc09fc66e83e",
+        "adapted_sha256": "16b72398df4c4fd2637f4018bb173415c13374d06cf15d4d5a1db8375b8fbcb7"
+      },
+      {
+        "path": "drivers/memory/mediatek/emi-isu.c",
+        "callback": "emiisu_remove",
+        "donor_sha256": "4dd1744e85b38ecb71f35a5088102f4f6158eb9db3a3995bb48532abc3d38b85",
+        "adapted_sha256": "73dcf6f22ea6db2775b2ef63ec475d7347316feb92414a61e5aaeba4486124db"
+      },
+      {
+        "path": "drivers/memory/mediatek/emi-mpu.c",
+        "callback": "emimpu_remove",
+        "donor_sha256": "6e2d8a863f2675b867af2dfe8467007d51b70f32e323ebe420059ac128eb3579",
+        "adapted_sha256": "5066461e872537c81ba193ce7ff33ea99db3f33962a6ecab57684214fe8397b4"
+      },
+      {
+        "path": "drivers/memory/mediatek/emi-fake-eng.c",
+        "callback": "emi_fake_eng_remove",
+        "donor_sha256": "f29150c7fdb732e25b4d1ed32faf6c8afd2f1f6a7c948ef4001188c404026cef",
+        "adapted_sha256": "24e15cda15bbbe6270adbee6db8521197b3593a3321e312a3200b09a8e463e60"
+      },
+      {
+        "path": "drivers/memory/mediatek/dramc.c",
+        "callback": "dramc_remove",
+        "donor_sha256": "1aa4febf94729fed9bd218e30c7bb3446ffed6b7b0abd05bc6d8402f268817fe",
+        "adapted_sha256": "ed49ed1b34e62d27f20cb1284911b460e9c133a98bee33374dc1c90d358ea775"
+      }
+    ],
+    "parent_cas": "fg370-sdk-and-drivers",
+    "parent_sha256": "2ab6dd60f1ac415c0b855d52182e4ecb77ef94431efe444bab307a794792e530"
+  }
+}

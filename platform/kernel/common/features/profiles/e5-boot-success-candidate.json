@@ -1,0 +1,559 @@
+{
+  "schema": 1,
+  "device": "e5-250ma",
+  "soc": "mt6890",
+  "features": {
+    "wireless-stack": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "wireless-mt7915": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "ubi": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "emmc": {
+      "selection": "not-selected",
+      "alpha-required": false
+    },
+    "usb": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "fan-pwm": {
+      "selection": "selected",
+      "reason": "Native PWM, hwmon and pwm-fan selected built-in for early full-output cooling. Controller-relative enable supply derived from exact stock source/DT/module evidence; physical/thermal trial remains unqualified.",
+      "alpha-required": true
+    },
+    "fan-gpio": {
+      "selection": "not-selected",
+      "reason": "Stock evidence uses PWM plus enable GPIO, rather than a GPIO-only speed controller. Keep unselected pending final board binding.",
+      "alpha-required": false
+    },
+    "recovery": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "native-ppe": {
+      "selection": "not-selected",
+      "reason": "Independent native PPE workstream; not required for the initial product release.",
+      "alpha-required": false
+    },
+    "nand": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "ethernet-switch": {
+      "selection": "selected",
+      "alpha-required": true,
+      "implementation": "swconfig-mt753x",
+      "reason": "Owner accepts the existing integration.4 swconfig configuration for Platform Alpha; DSA is preferred and tracked separately."
+    },
+    "buttons-gpio": {
+      "selection": "selected",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "leds-gpio": {
+      "selection": "selected",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "led-strip": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "thermal-cooling": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "hardware-entropy": {
+      "selection": "selected",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "power-reboot": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "rtc": {
+      "selection": "selected",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "temperature-sensors": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "mac-provisioning": {
+      "selection": "selected",
+      "alpha-required": true,
+      "reason": "Stable physical Ethernet and wireless identity is mandatory for Platform Alpha; virtual CCMNI random addresses are a separate interface class."
+    },
+    "calibration-nvmem": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "gpio": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "status-indicators": {
+      "selection": "selected",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "hardware-crypto": {
+      "selection": "selected",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "watchdog-observability": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "board-identity": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "usb-recovery": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "numeric-display": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "physical-keys": {
+      "selection": "selected",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "serial-recovery": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "usb-host": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "watchdog": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "pwm": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "power-regulators": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "leds-multicolor": {
+      "selection": "pending",
+      "alpha-required": false,
+      "reason": "Framework/provider selection and board channel grouping await a native binding; no qualification inferred from physical fitment."
+    },
+    "leds-group-multicolor": {
+      "selection": "pending",
+      "alpha-required": false,
+      "reason": "Framework/provider selection and board channel grouping await a native binding; no qualification inferred from physical fitment."
+    },
+    "wireless-mt7996": {
+      "selection": "not-selected",
+      "alpha-required": false,
+      "reason": "No accepted device profile selects this in-tree driver family; software candidate, firmware identity and per-unit calibration qualification are independent."
+    },
+    "wireless-rtl8189es": {
+      "selection": "not-selected",
+      "alpha-required": false,
+      "reason": "Independent selectable SDIO radio candidate; fitted hardware, board binding and complete cohort qualification determine selection."
+    },
+    "power-domain-retention": {
+      "selection": "not-selected",
+      "alpha-required": false,
+      "reason": "No additional E5 lifetime consumers declared; preserve existing functional device ownership."
+    },
+    "boot-success": {
+      "selection": "selected",
+      "alpha-required": false,
+      "reason": "Independent KR-11 native lifecycle software candidate. Frozen Alpha/cellular/PPE/DSA cohorts unchanged; physical NAND/recovery qualification outstanding."
+    }
+  },
+  "board-contracts": {
+    "fan-control": {
+      "status": "Native PWM fan and GPIO-backed fixed supply binding implemented for an uninstalled software candidate; hardware qualification pending",
+      "reference-inputs": {
+        "etc/init.d/fan": "d4e782210959a40f0b7bb2aeabd4c7304dcb795a2456cad2ba743cb5bc33a035",
+        "usr/bin/fan": "c9a439fda03406681e0fa1872a6b3865008b3af89ca655114e9302b4960367a8",
+        "usr/lib/opkg/info/fan.control": "b0495819df89c34cb2554c1d571fe16b34c0a42ac42fc46481d933ee8f4529d3"
+      },
+      "observed-reference": {
+        "pwm-channel": 3,
+        "period-ns": 1000000,
+        "legacy-global-enable-gpio": 277
+      },
+      "kernel-integration": "Standard pwm-fan/hwmon/thermal plus regulator-fixed using controller-relative GPIO9 derived from exact stock allocation. No global sysfs GPIO in runtime firmware.",
+      "runtime-policy-owner": "SC-OWRT/SC-PRODUCT; consume the supplied kernel interface; stock vendor fan binary is evidence only",
+      "hardware-qualified": false,
+      "native-binding": {
+        "gpio-controller": "/pinctrl@10005000",
+        "enable-line-derived": 9,
+        "active-low": false,
+        "mapping-evidence": "qualification/kernel/evidence/e5-fan-source-binding-20261127.json",
+        "mapping-status": "Source-derived allocation, not measured stock runtime base or physical actuation",
+        "power-provider": "native regulator-fixed enable gate; voltage unspecified",
+        "driver-startup": "built-in hwmon/pwm-fan, native MAX_PWM startup; no rootfs module or vendor helper prerequisite",
+        "initial-cooling-levels": [
+          255
+        ],
+        "thermal-thresholds": "Not invented; keep full-output fallback until native platform policy is qualified",
+        "hardware-qualified": false
+      }
+    },
+    "inventory": {
+      "evidence": "read-only existing-kernel inventory, 27 November 2026",
+      "running-cohort-identity": "not established from release string alone",
+      "factory-data": "two Wi-Fi EEPROM DT properties and Ethernet DT MAC property match the preserved reference; raw values remain private",
+      "mac-provenance": "Ethernet NET_ADDR_RANDOM observed; factory/per-port identity unresolved",
+      "minor-peripheral-policy": "defer optional indicators/display/strip refinements to backlog; do not require vendor SuperConsole scripts"
+    },
+    "peripherals": {
+      "gpio-controller": {
+        "dt-path": "/pinctrl@10005000",
+        "observed-lines": 244,
+        "global-base-is-not-a-board-binding": true
+      },
+      "status-leds": [
+        {
+          "label": "sys-red",
+          "gpio-offset": 12,
+          "active-low": false
+        },
+        {
+          "label": "sys-green",
+          "gpio-offset": 13,
+          "active-low": false
+        }
+      ],
+      "buttons": [
+        {
+          "role": "reset",
+          "gpio-offset": 6,
+          "active-low": true,
+          "linux-keycode": 264
+        },
+        {
+          "role": "wps",
+          "gpio-offset": 7,
+          "active-low": true,
+          "linux-keycode": 529
+        }
+      ],
+      "pmic-keys": {
+        "native-input-name": "mtk-pmic-keys",
+        "physical-actions-not-exercised": true
+      },
+      "thermal": {
+        "observed-zones": 9,
+        "observed-wifi-hwmon-sensors": 2,
+        "observed-cooling-devices": 10,
+        "modem-rf-reading": "unavailable in this snapshot; never zero"
+      },
+      "watchdog": {
+        "dt-path": "/watchdog@10007000",
+        "native-driver": "mtk-wdt",
+        "sysfs-diagnostics": "not exposed by inspected config",
+        "device-never-opened-during-inventory": true
+      },
+      "usb": {
+        "host-root-hubs-observed": 2,
+        "udc-dt-path": "/usb@11201000",
+        "gadget-state": "not attached at inventory",
+        "qualification": "no role/function changes or recovery trial performed"
+      },
+      "serial-console": {
+        "observed": "ttyS0",
+        "mechanism": "native kernel console"
+      },
+      "crypto": {
+        "native-driver": "crypto-safexcel",
+        "registration-observed": true,
+        "hardware-correctness-or-throughput-qualified": false
+      },
+      "numeric-display": {
+        "fitted": "unestablished",
+        "native-instance-observed": false,
+        "alpha-required": false
+      },
+      "indicator-strip": {
+        "stock-interface": "libledstrip via SPI",
+        "native-transport-child-bound": false,
+        "native-led-driver-identified": false,
+        "alpha-required": false,
+        "evidence-record": "qualification/kernel/front-panel-evidence.json",
+        "stock-device": "/dev/spidev0.0",
+        "stock-configured-pixels": 27,
+        "protocol-family": "WS2812-style inference; exact chip unverified"
+      },
+      "factory-data": {
+        "live-dt-properties-match-preserved-reference": true,
+        "wifi-eeprom-properties": 2,
+        "ethernet-dt-mac-property": 1,
+        "raw-unit-values-in-manifest": false
+      },
+      "wireless-pci": {
+        "vendor": "14c3",
+        "device": "7915",
+        "devices-observed": 2,
+        "driver": "mt7915e",
+        "active-firmware-variant": "mt7915",
+        "other-module-declared-variants": "not evidence of fitted MT7916 hardware"
+      },
+      "entropy": {
+        "hardware-rng-registered": false,
+        "native-kernel-csprng": "standard baseline; no random material read"
+      }
+    },
+    "hardware-identity": {
+      "version": 1,
+      "factory-format": "uci-options",
+      "factory-fields": {
+        "bridge": "macbr",
+        "wifi-2ghz": "mac24g",
+        "wifi-5ghz": "mac5g"
+      },
+      "factory-source": "nvcfg YAFFS2 factory_conf, read-only; not a raw fixed-offset NVMEM cell",
+      "ethernet-policy": "explicit-provisioning-required",
+      "ethernet-nodes": [
+        "/ethernet@15100000/mac@0",
+        "/ethernet@15100000/mac@1"
+      ],
+      "wireless-nodes": {
+        "wifi-2ghz": {
+          "path": "/pcie@11288000/pcie@0,0/wifi@0,0",
+          "property": "mediatek,eeprom-data",
+          "size": 3584,
+          "mac-offset": 4
+        },
+        "wifi-5ghz": {
+          "path": "/pcie@11280000/pcie@0,0/wifi@0,0",
+          "property": "mediatek,eeprom-data",
+          "size": 3584,
+          "mac-offset": 4
+        }
+      },
+      "ethernet-factory-allocation": "No independent per-port record found. Both expected mac files and chosen properties absent; do not infer offsets from bridge/baseplate.",
+      "ethernet-origin": "No recovered per-port factory pair. Owner-approved explicit local provisioning verified on one development unit using native OpenWrt UCI; preserve per-unit settings separately from common source/firmware. Common-image preservation/admission evidence remains pending.",
+      "kernel-consumers": "Native per-MAC mac-address/local-mac-address or nvmem-cells/mac-address binding; declared provider failure/defer must not silently randomize.",
+      "userspace-consumers": "Existing native OpenWrt per-device UCI MAC settings and netifd bridge identity; optional validated stock-file import must explicitly choose the board mapping and preserve any already provisioned setting. No vendor AT Ethernet setter.",
+      "firmware-policy": "Common firmware contains no unit MAC values. Resolve each unit from its preserved provisioning at runtime or its bootloader. Generated per-unit DT is a private qualification fixture only.",
+      "virtual-cellular": "CCMNI virtual interface random addresses are not a physical identity defect; do not rewrite them.",
+      "software-provisioning-complete": false,
+      "hardware-qualified": false,
+      "alpha-required": true,
+      "stock-file-import": {
+        "format": "17 ASCII colon-separated hex characters, no newline",
+        "stock-board-mapping": {
+          "mac0": "eth0",
+          "mac1": "eth1"
+        },
+        "stock-atcid-mapping": {
+          "mac0": "eth1",
+          "mac1": "eth0"
+        },
+        "current-native-consumer": "none; active board configuration does not import these files",
+        "current-persistence": "merged nvcfg upper is in RAM, factory lower and MTD write range protected",
+        "raw-factory-writes-authorised": false
+      },
+      "derived-fixture-policy": "The older domain-separated-local-v1 tool is an offline candidate only; not selected as unit provisioning and must never override explicit provisioned addresses.",
+      "factory-files": {
+        "factory-conf": "factory_conf",
+        "wifi-2ghz": "e2p-2g",
+        "wifi-5ghz": "e2p-5g",
+        "scope": "Paths relative to read-only nvcfg YAFFS2 root; mac0/mac1 absent in earliest preserved and current evidence"
+      }
+    },
+    "wireless-firmware": {
+      "version": 1,
+      "selected-driver-variant": "mt7915",
+      "pci-vendor": "14c3",
+      "pci-device": "7915",
+      "fitted-radio-count-observed": 2,
+      "source-commit": "39c960c3ada558b4c2e7915772483d3731573d09",
+      "files": {
+        "mediatek/mt7915_rom_patch.bin": "43883a5d78758e895b2a294478e3fd136cf98737100fe44ba1f57cb54332317f",
+        "mediatek/mt7915_wa.bin": "686d6a049a7fa07b47bd09fdcb86c7b807f66f6a9808af55440d5e5276e4c860",
+        "mediatek/mt7915_wm.bin": "73ae4c95fcef55f2e537e2d122d267d4cb666f896e96ec5e88573839bcf985b2"
+      },
+      "calibration": {
+        "chip-id-little-endian": 30997,
+        "native-eeprom-bytes": 3584,
+        "precal-flag-offset": 98,
+        "observed-precal-flag-values": [
+          0,
+          0
+        ],
+        "external-precal-required-for-observed-data": false,
+        "source-rule": "mt7915_eeprom_load_precal returns without requesting external precal if DO_PRE_CAL is zero; node calibration must remain unit-owned",
+        "fallback-policy": "Reject missing/wrong-unit/invalid calibration for product admission; do not substitute a generic EEPROM to claim board support",
+        "alpha-required-precal-flag": 0
+      },
+      "module-conditional-variants": "mt7915e also declares MT7916 firmware; those entries are not required for fitted MT7915 PCI devices and are not evidence of fitted MT7916 hardware",
+      "regulatory-files": {
+        "regulatory.db": "7e236caecd939c8ec98be4870bf30422f28ffef2565a38aaaa2d9ddabd0c2641",
+        "regulatory.db.p7s": "50332f0db09b8bcc719235ec4985c27377f2cc2f42abb7b5dcf951866c5a888a"
+      },
+      "regulatory-policy": "Validate the detached signature against the keys exported by each exact kernel cohort; existing integration.3 proof includes tamper rejection",
+      "userspace-contract": "Native OpenWrt firmware APK installs these payload bytes and exact cohort modules; no independent wireless driver/kernel reconstruction",
+      "hardware-qualified": false
+    },
+    "ethernet-switching": {
+      "version": 1,
+      "selected-implementation": "swconfig-mt753x",
+      "strategic-preference": "dsa-mt7530",
+      "alpha-disposition": "preserve known working integration.4 Ethernet/switch configuration",
+      "dsa-migration-required-for-alpha": false,
+      "userspace-owner": "SC-OWRT native platform/device profile; no device-specific SuperConsole switching logic",
+      "universal-swconfig-dependency": false
+    },
+    "front-panel": {
+      "version": 1,
+      "evidence-record": "qualification/kernel/front-panel-evidence.json",
+      "owner-reported-fitment": [
+        "illuminated colour-changing status button, possibly WPS",
+        "base reset button with short/long press use",
+        "circumferential RGB band",
+        "active cooling fan"
+      ],
+      "gpio-leds": {
+        "dt-node": "/d5h_leds",
+        "channels": [
+          "sys-red",
+          "sys-green"
+        ],
+        "physical-status-button-mapping": "unverified; DT channel labels alone do not establish the illuminated button wiring"
+      },
+      "buttons": {
+        "stock-dt-node": "/d5h_buttons",
+        "reset": {
+          "gpio-offset": 6,
+          "active-low": true,
+          "linux-keycode": 264
+        },
+        "wps": {
+          "gpio-offset": 7,
+          "active-low": true,
+          "linux-keycode": 529
+        },
+        "physical-role-confirmation": "owner reports possible WPS; do not infer a press test from a DT label",
+        "duration-policy-owner": "standard OpenWrt button hotplug; no reset/short-long policy in a board-specific kernel driver"
+      },
+      "rgb-band": {
+        "feature": "led-strip",
+        "stock-device": "/dev/spidev0.0",
+        "dt-node": "/spi0@1100a000/spidev_user@0",
+        "stock-configured-pixels": 27,
+        "physical-link": "strong inference from stock ring daemon and SPI transport; exact chip/wiring unverified",
+        "native-controller-bound": false,
+        "native-driver-implemented": false,
+        "alpha-required": false
+      },
+      "fan-contract": "board-contracts.fan-control",
+      "hardware-qualified": false
+    },
+    "firmware-services": {
+      "version": 1,
+      "work-packets": [
+        "B-KRN-02",
+        "B-KRN-03"
+      ],
+      "missing-property": "not selected; never infer from root board identity",
+      "bindings": [
+        {
+          "compatible": "mediatek,mddriver",
+          "property": "mediatek,hw-remap-sync",
+          "enabled": true
+        },
+        {
+          "compatible": "mediatek,mt6890-dvfsrc",
+          "property": "mediatek,linux-owned-policy",
+          "enabled": true
+        },
+        {
+          "compatible": "mediatek,medmcu",
+          "property": "mediatek,short-resource-map",
+          "enabled": true
+        }
+      ],
+      "userspace-requirement": "Consume the matching kernel/DT cohort; no userspace SMC or voltage setup helpers.",
+      "hardware-qualified": false
+    },
+    "wireless-calibration": {
+      "version": 1,
+      "source": "linux-firmware-loader",
+      "driver": "mt7915",
+      "property": "mediatek,eeprom-firmware",
+      "factory-partition": {
+        "name": "nvcfg",
+        "filesystem": "yaffs2",
+        "read-only": true
+      },
+      "radios": [
+        {
+          "node": "/pcie@11288000/pcie@0,0/wifi@0,0",
+          "firmware": "mediatek/calibration/wifi-2g.bin",
+          "factory-file": "e2p-2g",
+          "offset": 0,
+          "length": 3584
+        },
+        {
+          "node": "/pcie@11280000/pcie@0,0/wifi@0,0",
+          "firmware": "mediatek/calibration/wifi-5g.bin",
+          "factory-file": "e2p-5g",
+          "offset": 0,
+          "length": 3584
+        }
+      ],
+      "remove-mac-addresses-from": [
+        "/ethernet@11021000"
+      ],
+      "software-integration-complete": false
+    },
+    "boot-success": {
+      "version": 1,
+      "contract": "logical NVMEM acknowledgementv1",
+      "provider-compatible": "mediatek,lk-ab0-nandx",
+      "binding-node": "/nfi@11005000/boot-control",
+      "provider-size-bytes": 1,
+      "acknowledgement-payload-hex": "00",
+      "permitted-slots": [
+        "a"
+      ],
+      "backing-partition": "misc",
+      "backing-partition-must-remain-read-only": true,
+      "required-config": {
+        "CONFIG_NVMEM": "y",
+        "CONFIG_NVMEM_SYSFS": "y",
+        "CONFIG_SC_LK_AB0_BOOT_CONTROL": "y",
+        "CONFIG_SC_LK_AB0_NANDX": "y"
+      },
+      "required-modules": [],
+      "firmware": [],
+      "hardware-qualified": false,
+      "userspace-owner": "SC-OWRT; native procd/APK boot-success policy",
+      "physical-write-qualification-required": true,
+      "deployment-authorised": false
+    }
+  },
+  "catalogue": {
+    "file": "catalogue-v4.json",
+    "sha256": "0db60d4e15583a3a1d0b1b82cdea2711b745bbe2c10ada53a66fe05074bbab76"
+  }
+}

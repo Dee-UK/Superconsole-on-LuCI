@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "classification": "Observed offboard native/source qualification; no product kernel or hardware operation",
+  "work-packets": [
+    "B-PPE-02",
+    "B-PPE-04"
+  ],
+  "authority": "TC_SETUP_FT only. TC_SETUP_BLOCK returns EOPNOTSUPP; no competing generic tc classifier binding authority.",
+  "sources": "platform/kernel/common/ppe/compat/flow-authority.lock.json",
+  "source-test-coverage-per-soc": {
+    "dispatch-error-version-cases": 2064,
+    "serialized-flow-command-cases": 136,
+    "sanitizers": [
+      "ASan",
+      "UBSan"
+    ],
+    "predecessor-negative-control": "restoring ordinary TC_SETUP_BLOCK predecessor must fail"
+  },
+  "jobs": [
+    {
+      "target": "er701",
+      "job": "er701-ppe-flow-authority-compile-20261127t195215z-a9ed",
+      "artifact-count": 9,
+      "archive-manifest-sha256": "13b350976327022558ec8a9382cb913ba3e322e9d775e1359295ecf777dc4308",
+      "independent-nas-verification": true,
+      "all-retrieved-artifact-hashes-matched": true,
+      "native-objects": {
+        "wed-dispatch-probe.o": {
+          "sha256": "93af98fa8ed54c9d1342d0f45da6e7e89be5c4900e8727a528e813dc95c0e459",
+          "bytes": 12496,
+          "elf": "ELF64 little-endian ARM64 ET_REL"
+        },
+        "native-ppe-offload.o": {
+          "sha256": "c8bcfc88bd07695eee7954534820ccc8e2a6cbfec5061ad111e389c70bf3f3c8",
+          "bytes": 120688,
+          "elf": "ELF64 little-endian ARM64 ET_REL"
+        }
+      },
+      "native-proof": null
+    },
+    {
+      "target": "e5-250ma",
+      "job": "e5-250ma-ppe-flow-authority-checks-20261127t195219z-b19b",
+      "artifact-count": 5,
+      "archive-manifest-sha256": "916a5be68fe6329ab5c922ee595130cb6a6afef784d675053f47aaf1286d3751",
+      "independent-nas-verification": true,
+      "all-retrieved-artifact-hashes-matched": true,
+      "native-objects": {},
+      "native-proof": null
+    },
+    {
+      "target": "e5-250ma",
+      "job": "e5-250ma-ppe-flow-authority-compile-20261127t195545z-8c28",
+      "artifact-count": 9,
+      "archive-manifest-sha256": "166883a2c7ef0b61e66af21657df1095e51d852d0a7004f40b0ca6976eb51a35",
+      "independent-nas-verification": true,
+      "all-retrieved-artifact-hashes-matched": true,
+      "native-objects": {
+        "native-ppe-offload.o": {
+          "sha256": "592c7255afe49438a4b6eff7f6a0ab565fb5bc575b9d42ba15b41efe4c12f896",
+          "bytes": 11888,
+          "elf": "ELF64 little-endian ARM64 ET_REL"
+        }
+      },
+      "native-proof": {
+        "version": 1,
+        "soc": "mt6890",
+        "actual-native-ethernet-object": true,
+        "wed-dispatch-native-headers": false,
+        "wed-backend": "modelled when probe is compiled; never a full WED driver",
+        "unselected-wed-api": "Retain disabled provider; no claim of native WED header/backend qualification",
+        "product-cohort-changed": false,
+        "hardware-qualified": false
+      }
+    }
+  ],
+  "limits": [
+    "Only native Ethernet offload objects compile on both revisions; no active provider, flow binding, packet, DMA, MMIO, register or product-cohort operation",
+    "MT6990 WED dispatcher compiled with native headers and modelled backend, not the complete WED driver",
+    "MT6890 baseline disables native NET_MEDIATEK_SOC_WED header API; preserved Kconfig assigns WED ownership to drivers/misc/mediatek/wed. Native WED header/backend integration remains unqualified. No Kconfig/provider ownership was forced to make a probe pass.",
+    "Initial MT6890 probe failed on absent .hw and mtk_wed_is_v1; workspace and evidence remain protected. Corrected recipe reports unselected WED coverage explicitly.",
+    "PPE profile/reset/ENTRY80B and complete provider integration remain independent engineering gates; Alpha cohort and freeze unchanged"
+  ],
+  "failed-protected-job": "e5-250ma-ppe-flow-authority-compile-20261127t195212z-7b0a",
+  "hardware-qualified": false,
+  "product-cohort-changed": false,
+  "deployment-authorised": false
+}

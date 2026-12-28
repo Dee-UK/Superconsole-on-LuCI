@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "record": "Addendum to er701-boot-diagnosis-20261206.json: no-rebuild routes to supply /dev at root mount",
+ "recorded": "2026-12-06",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "classification": "observed from slot A pstore after warm-reset slot B attempts on nsmith1979's unit; all trials DIAGNOSTIC ONLY",
+ "base_trial": "vmmc trial (reaches eMMC, rootfs_b found, 'Failed to create /dev/root: -2')",
+ "trials": [
+  {"id": "tailrd", "change": "root layout cpio appended to the cohort Image past image_size (kernel section re-gzipped, 21 MB unpacked) + /chosen initrd", "observed": "no new pstore record; board returned to slot A by itself"},
+  {"id": "iso-props", "change": "only /chosen linux,initrd-start/end (0x81400000, nothing loaded there); kernel section exactly the cohort Image.gz", "observed": "boots as the base trial and logs 'Unpacking initramfs... Initramfs unpacking failed: no cpio magic': the kernel honours DT initrd properties"},
+  {"id": "dtcarrier", "change": "cpio carried inside the board DT (node /sc-initrd-carrier, 32 KiB zero pads), /chosen initrd 16 KiB either side; DT 194030 B", "observed": "kernel logs 'invalid magic at start of compressed archive', 'OF: fdt: ... CRC check failed', 'no mediatek,medmcu device node', and no MMC probe; stops at 'Waiting for root device'"}
+ ],
+ "inference": [
+  "tailrd vs iso-props: the enlarged kernel section, not the initrd properties, stops the boot (LK-side limit or overlap; not further isolated)",
+  "dtcarrier: LK does not place the DT byte-for-byte at the header dtb address, or does not accept a DT of that size intact; the window held non-zero DT data and device nodes went missing",
+  "earlier initrd/initrd2 (boot image ramdisk section): LK does not start images with a ramdisk section"
+ ],
+ "conclusion": "No route without a kernel rebuild was found. The fix remains an MT6990 cohort whose built-in initramfs is the Linux root layout (prepare-root-initramfs.py); the local kit carries no kernel source (observed: only the binary cohort and OpenWrt's 6.12 toolchain headers)."
+}

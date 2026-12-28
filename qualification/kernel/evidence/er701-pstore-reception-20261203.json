@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "observed-date": "2026-12-03",
+  "scope": "Offline authenticated ER701 heritage pstore receipt and bounded common-driver review; no device access",
+  "ciphertext-sha256": "3532b136e6b97d0181e932022646310d73edba8588af1e7de8b2c5b90f967795",
+  "ciphertext-bytes": 33444,
+  "plaintext-sha256": "67c957c602a6eea06ae60a7402489a777e56edb834326f5960467ae85b16ccc1",
+  "CMS-authenticated-decryption": true,
+  "archive-safe-paths-and-regular-files": true,
+  "private-CAS-id": "er701-usb-pstore-20261203-private",
+  "independent-NAS-readback": true,
+  "private-members": {
+    "er701-ramoops/dmesg-ramoops-0": {
+      "bytes": 6767,
+      "sha256": "3eca8de81e437e7cf918a8bfc2ed4303019c4be00a11fcf9025b0dbabdc14c90"
+    },
+    "er701-ramoops/console-ramoops-0": {
+      "bytes": 262132,
+      "sha256": "3c6733a9809816135a50000e3709830b1eacb23d6b3987597157f2fc28aeb8b1"
+    }
+  },
+  "observed": [
+    "Repeated MTU3 RX endpoint2 length-error messages before the incident",
+    "Native global hang detector reports missing CPU0 and invokes panic",
+    "A recorded IRQ-thread stack contains mtu3_irq and softirq handling"
+  ],
+  "inference": [
+    "USB receive-error/IRQ storm is associated with a native CPU stall; console pressure may contribute but sole causality is not established"
+  ],
+  "unverified": [
+    "Underlying RX length-error cause, interrupt acknowledgement/rearm behavior and effect of ratelimiting alone",
+    "Whether the integrated common kernel reproduces this heritage USB fault"
+  ],
+  "source-note": "nsmith1979 input4 indicates native SPMI/MT6361 VMC providers must bind without heritage S98 scripts; final common config/loader closure remains to verify",
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "raw-capture-published": false
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exact-build unversioned module verification report v2",
+  "type": "object",
+  "required": ["module-verification-version", "verification_mode", "kernel_release", "symvers_sha256", "module_count", "versioned_imports_matching", "unversioned_imports_resolved", "modules", "origin", "firmware_requirements_complete", "hardware_qualified"],
+  "properties": {
+    "module-verification-version": {"const": 2},
+    "verification_mode": {"const": "unversioned-exact-build-origin"},
+    "kernel_release": {"type": "string", "minLength": 1},
+    "symvers_sha256": {"$ref": "#/$defs/sha256"},
+    "module_count": {"type": "integer", "minimum": 1},
+    "versioned_imports_matching": {"const": 0},
+    "unversioned_imports_resolved": {"type": "integer", "minimum": 0},
+    "firmware_requirements_complete": {"const": false},
+    "hardware_qualified": {"const": false},
+    "origin": {
+      "type": "object",
+      "required": ["artifact", "kernel_image_artifact", "sha256", "build_id", "source_commit", "archive_manifest_sha256", "kernel_config_sha256", "kernel_image_sha256"],
+      "properties": {
+        "artifact": {"$ref": "#/$defs/artifact"},
+        "kernel_image_artifact": {"$ref": "#/$defs/artifact"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "build_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+        "source_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+        "archive_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "kernel_config_sha256": {"$ref": "#/$defs/sha256"},
+        "kernel_image_sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "additionalProperties": false
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["path", "name", "sha256", "versioned_imports", "unversioned_imports_resolved", "unresolved_weak_imports", "vermagic", "depends", "import_owners"],
+        "properties": {
+          "versioned_imports": {"const": 0},
+          "unversioned_imports_resolved": {"type": "integer", "minimum": 0},
+          "unresolved_weak_imports": {"type": "array", "items": {"type": "string"}},
+          "sha256": {"$ref": "#/$defs/sha256"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "artifact": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._+-]*$"}
+  }
+}

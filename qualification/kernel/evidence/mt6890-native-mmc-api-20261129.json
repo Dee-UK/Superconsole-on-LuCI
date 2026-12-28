@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "job": "y5-210mu-mmc-native-compile-20261129t030246z-1ab9",
+  "source": {
+    "branch": "codex/mt6890-native-mmc",
+    "commit": "71e9daccb5b9b858a7c11ad87e545d864eb08444",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-mt6890-native-mmc"
+    },
+    "tree": "0a7ac959ef245098f3bf40cb8384dc1616ca7d19"
+  },
+  "observed": {
+    "native-objects": {
+      "version": 1,
+      "compiler-modes": {
+        "builtin": {
+          "baseline-warning-count": 0,
+          "native-warning-count": 0,
+          "new-or-increased": []
+        },
+        "module": {
+          "baseline-warning-count": 0,
+          "native-warning-count": 0,
+          "new-or-increased": []
+        }
+      },
+      "full-kernel-link-qualified": false,
+      "native-DT-binding-proof-required": true,
+      "firmware-admitted": false,
+      "hardware-qualified": false
+    },
+    "native-model": {
+      "version": 1,
+      "cases": 1745,
+      "mutations-refused": 4,
+      "sanitizers": false,
+      "native-preimage-transformed": true,
+      "stock-source-checked": true,
+      "before": "37f8a6cb89e7946c2852d9e0902993e96447915e4813c635c7e7ef62e8cfa27c",
+      "after": "fd75a415d4e805631f1606f1fa00b3d349fa9a5894cbcdafb04c1ec0df95dd87",
+      "hardware-qualified": false
+    },
+    "independently-nas-verified-artifacts": 16,
+    "artifact-sums": {
+      "BUILD-STATUS.txt": "3dcb5dc61f4f274aad5e097f084a16d07dfe59803bed27bb2ad5b3f9815ab64c",
+      "baseline-builtin.log": "1d120ded4c53842ada230e94d674aec346c9ef24af5fbe3d9111a97485d77fa3",
+      "baseline-builtin.o": "c22ba59bbe3542c47bbbce045eca18db73d02fb463fe4274b8378f99fb30b9a2",
+      "baseline-module.log": "b493ef895a65de4af4aa5f98457b44c9dda9b70526a11729a91b84749d0d9a2a",
+      "baseline-module.o": "0b962fcab5197bc305200b39e602f6fd9f7a9be8ed4a5e3f9d84b2a5ab2f9e72",
+      "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+      "kernel.config": "5b6a0a1189ea15b94eaf21559eb9e8476b62ee8569dc866f9fe76a40dde6edd3",
+      "mmc-model.json": "bb56fc07ee38fac0c1cf3aa619343d1cbde9cb352f9f18a60021e197a323478c",
+      "mmc-model.log": "492fb3bd82fdb847e338641d779aa5bef0379ef33156ed60348b4087269e28b9",
+      "mmc-native-qualification.json": "7bbd8f537fc2a04dbeac5df2f1054f56f6532edc653072d21e268c172dcbe3c6",
+      "mmc-source.json": "f9fdd57462f7eb9369f1c0a67d21e2a31c46c9a6b77f1a2465816a708630eb61",
+      "native-builtin.log": "b493ef895a65de4af4aa5f98457b44c9dda9b70526a11729a91b84749d0d9a2a",
+      "native-builtin.o": "2ccb0595e016d3d3125a1c3e69406f809b8d42e0c384c0a9f0ba93fcda07c06f",
+      "native-module.log": "b493ef895a65de4af4aa5f98457b44c9dda9b70526a11729a91b84749d0d9a2a",
+      "native-module.o": "f8ffa236d237b8c094ad144615c69daa4b25144ac49ae534a8232433bb375de9",
+      "prepare.log": "2bdbc332b5fef8830655ad35cc9b83e709c37b07a97e1b6c66210c22da18ac56"
+    },
+    "host-ASan-UBSan-cases": 1745,
+    "mutations-refused": 4
+  },
+  "qualification-scope": "Native MMC source/resource object/API proof only; no complete future kernel/firmware/hardware admission",
+  "new-retention-pin-required": false,
+  "frozen-cohorts-changed": false,
+  "hardware-qualified": false
+}

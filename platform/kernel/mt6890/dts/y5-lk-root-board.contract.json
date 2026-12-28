@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "input-sha256": "599d16a6b293974c7ade015cdc2ed02fe9e688e761eeaef73c0eddba869cc471",
+  "require": [],
+  "delete": [],
+  "set": [
+    {
+      "node": "/chosen",
+      "property": "bootargs",
+      "value-hex": "636f6e736f6c653d74747953302c3932313630306e3120726f6f743d2f6465762f6d6d63626c6b3070333220726f6f747761697420726f20726f6f746673747970653d737175617368667300"
+    }
+  ],
+  "forbid-embedded-unit-identity": true
+}

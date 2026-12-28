@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "input-sha256": "95ed1aa1d904e24cdf0a5db0fc9d984e4f1a043c5cd329dea3feb40a5ca26c7f",
+  "require": [
+    {
+      "node": "/clkao",
+      "property": "compatible",
+      "value-hex": "73696d706c652d62757300"
+    },
+    {
+      "node": "/clkao/bring-up-pd-msdc",
+      "property": "power-domains",
+      "value-hex": "000000100000000a"
+    }
+  ],
+  "delete": [],
+  "set": [
+    {
+      "node": "/clkao/bring-up-pd-sgmii_0_phy",
+      "property": "status",
+      "value-hex": "64697361626c656400"
+    },
+    {
+      "node": "/clkao/bring-up-pd-sgmii_0_top",
+      "property": "status",
+      "value-hex": "64697361626c656400"
+    },
+    {
+      "node": "/clkao/bring-up-pd-sgmii_1_phy",
+      "property": "status",
+      "value-hex": "64697361626c656400"
+    },
+    {
+      "node": "/clkao/bring-up-pd-sgmii_1_top",
+      "property": "status",
+      "value-hex": "64697361626c656400"
+    },
+    {
+      "node": "/clkao/bring-up-pd-msdc",
+      "property": "status",
+      "value-hex": "6f6b617900"
+    }
+  ],
+  "forbid-embedded-unit-identity": true
+}

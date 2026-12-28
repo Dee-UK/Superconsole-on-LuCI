@@ -1,0 +1,115 @@
+{
+  "version": 7,
+  "contract": "native-ethernet-host-v3",
+  "scope": "Source integration and native object admission; full linked kernel and hardware remain separate",
+  "owned": {
+    "host/Kconfig.native-eth": "cf6750d72789bcfc2d982086c1f7c9045818dcc9f63bbc6b5b07ba4ded08484b",
+    "host/mtk_ppe_native_eth.c": "087cb67dfff8bfddffa8a2b78eb4bb9932297b083851181fe76580299008a229",
+    "host/mtk_ppe_native_eth.h": "9011959399f1070f512f07cc327a705904894e4f16fbda9672391bc667b6473f",
+    "host/native-ethernet-adapter.inc": "f7a0e6dc81675c834124914eef43e091485fd3bc5667eeed12e53119a8c2a062"
+  },
+  "prepared-context": {
+    "drivers/net/mediatek-ppe/Kconfig": "5a55e91d0d5eb3f3d1d24a9205da9d1f14e8d0c9c498d1bf528f38167fd9bb8d",
+    "drivers/net/mediatek-ppe/Makefile": "a572071c27c0d2221c6e4639d6aa10d5de99a7b0d03dba0708ee4270e8b0dd05",
+    "drivers/net/mediatek-ppe/mtk_ppe_native_ft.h": "dd9fb5eabcde5122876de46ba4a1420901f878439630a031c698b2686d1d6ab8",
+    "drivers/net/mediatek-ppe/mtk_ppe_native_flow.h": "993a39ff6f6f8973a7cca969e0e8f346a06eaca79e1b4822ff462f34ceee0aa2",
+    "drivers/net/mediatek-ppe/mtk_ppe_native_hw.h": "8cfb484013bfe75e38b0225ac51281a29348da5862999d56db5e27fd4a246480",
+    "drivers/net/mediatek-ppe/mtk_ppe_resources.c": "2e6451192bb885f2fcab5d5c22da50b7ac66ef2aecc5a44e9df4cfe2d42a87fd",
+    "include/linux/mtk_ppe_med.h": "b26e625a7a302432aa37b8c9ed3252ffb7a8d9e8a03604f42407f0d88bcae5d2"
+  },
+  "native": {
+    "mt6890": {
+      "driver": "drivers/misc/mediatek/ethernet",
+      "variants": [
+        {
+          "id": "composed-common-swconfig",
+          "files": {
+            "drivers/misc/mediatek/ethernet/mtk_eth_soc.c": {
+              "before": "bbba7f01715c4542ab50cd9200e24e1038bc51a77812df237d03e136effc85d6",
+              "after": "0cf5022d2f43daa980fca6d6c56776663e81b48d54a44f3be5e21163c86ea3f7"
+            },
+            "drivers/misc/mediatek/ethernet/mtk_eth_soc.h": {
+              "before": "f5b9272cdbe5d26212c7e68c4e29c1b613593c5723f4614a302c81c9c1488655",
+              "after": "682a7ed866fb3e1f9e63157ee262564ddad67d3dc83df4f89691d034c6ddd89c"
+            }
+          },
+          "product-source": true
+        },
+        {
+          "id": "composed-common-dsa",
+          "files": {
+            "drivers/misc/mediatek/ethernet/mtk_eth_soc.c": {
+              "before": "6afc53395d761b2fbdfd6d1db9fa81af6f74a2a7a73cecdde6a6941e91ad31ad",
+              "after": "2ee19d02a58d142178402c2c4eff2ee025bfdbcfc8c786c833ae6a95dea03bff"
+            },
+            "drivers/misc/mediatek/ethernet/mtk_eth_soc.h": {
+              "before": "f5b9272cdbe5d26212c7e68c4e29c1b613593c5723f4614a302c81c9c1488655",
+              "after": "682a7ed866fb3e1f9e63157ee262564ddad67d3dc83df4f89691d034c6ddd89c"
+            }
+          },
+          "product-source": true
+        },
+        {
+          "id": "composed-common-static-direct-phy",
+          "files": {
+            "drivers/misc/mediatek/ethernet/mtk_eth_soc.c": {
+              "before": "a20d0fe5f8b482de774db52b73a4b8b2adbb5a0fcbcd0c8b6cacf7e1aa6f37fd",
+              "after": "8a243d3a7e3463d9dc5ece2c01f93378d7040f77dbf25e9cfde68a5c03e46ad7"
+            },
+            "drivers/misc/mediatek/ethernet/mtk_eth_soc.h": {
+              "before": "f5b9272cdbe5d26212c7e68c4e29c1b613593c5723f4614a302c81c9c1488655",
+              "after": "682a7ed866fb3e1f9e63157ee262564ddad67d3dc83df4f89691d034c6ddd89c"
+            }
+          },
+          "product-source": true
+        },
+        {
+          "id": "persistent94-api-only",
+          "files": {
+            "drivers/misc/mediatek/ethernet/mtk_eth_soc.c": {
+              "before": "49c75ae374886b9f860a8e6c1298845eb2fcaf686df6ae65de6cd360d938f09d",
+              "after": "b06b45ef5a334b05b31562f4219c9379e7117e3a8ccb3cfe67c4bc74b745f792"
+            },
+            "drivers/misc/mediatek/ethernet/mtk_eth_soc.h": {
+              "before": "f5b9272cdbe5d26212c7e68c4e29c1b613593c5723f4614a302c81c9c1488655",
+              "after": "682a7ed866fb3e1f9e63157ee262564ddad67d3dc83df4f89691d034c6ddd89c"
+            }
+          },
+          "product-source": false
+        }
+      ]
+    },
+    "mt6990": {
+      "driver": "drivers/net/ethernet/mediatek",
+      "variants": [
+        {
+          "id": "composed-common",
+          "files": {
+            "drivers/net/ethernet/mediatek/mtk_eth_soc.c": {
+              "before": "a7c6ab98c9edda9828d845ddf0167d42ab01293c3a59402ade282f10bfe564bb",
+              "after": "d8bbaae0822eb146ffec7c9ca087aaed535d08449379028f86b222ac815f6b16"
+            },
+            "drivers/net/ethernet/mediatek/mtk_eth_soc.h": {
+              "before": "d747890f87435ae3e0e211424404fa713612686a8e8bf00c1cbb1a3c63a1d4b9",
+              "after": "faad1f95442b5e753e4f9627794f5f95e927038a9101a4ee3c38ac8ecd120af9"
+            },
+            "drivers/net/ethernet/mediatek/Kconfig": {
+              "before": "fd242edb29a34f1192226eefa6910c623fefac400509c95abf095d284ad31e87",
+              "after": "713f4912d515fa92693d7cd9c2905d55c9d1d16e7632b1d97540cd8ee840ace4"
+            }
+          },
+          "product-source": true
+        }
+      ]
+    }
+  },
+  "observability": {
+    "interface": "standard ethtool -S",
+    "stat-layout-version": 1,
+    "count": 30,
+    "source": "cached native FT MIB deltas; diagnostics perform no destructive counter read",
+    "global-per-host": true,
+    "direction-up": "PPE0 Ethernet LAN to cellular",
+    "direction-down": "PPE1 cellular to Ethernet LAN"
+  }
+}

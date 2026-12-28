@@ -1,0 +1,53 @@
+schema = 1
+device = "y5-210mu"
+status = "offline development boot prefix; firmware admission and deployment pending"
+
+[boot]
+partition = "boot_a"
+loader = "installed MediaTek LK"
+container = "Android boot image v2"
+partition_bytes = 33554432
+certificate_reserve = 65536
+kernel = "Image.gz"
+device_tree = "kernel-native-board.dtimg"
+initramfs = "empty CPIO embedded in the cohort kernel; Android ramdisk absent"
+certificate_metadata = "optional, copied verbatim from the pinned historical Y5 reference for development framing"
+compatibility_reference_sha256 = "e7bcda0ae78ec784da1f57e6e597148dc150ee2e3193eeb6a37335c294c0fbb2"
+payload_authenticated = false
+
+[boot.header]
+board = "mt6890"
+# Historical build8 terminates this header field with a space.
+cmdline = "bootopt=64S3,32N2,64N2 "
+os_version = 0x20000
+page = 2048
+base = 0x40000000
+offsets = { kernel = 0x80000, ramdisk = 0x1000000, second = 0xf00000, tags = 0x2f00000, dtb = 0x1f00000 }
+
+[root]
+identity = "none"
+partition = "rootfs_a"
+medium = "emmc-gpt"
+filesystem = "squashfs"
+partition_bytes = 67108864
+overlay_alignment = 65536
+minimum_fresh_overlay_bytes = 8388608
+# LK substitutes this exact DT seed for the selected root.
+lk_root_seed = "/dev/mmcblk0p32"
+handoff_contract = "platform/kernel/mt6890/dts/y5-lk-root.contract.json"
+persistent_overlay_qualified = false
+
+[slots.a]
+boot = "boot_a"
+root = "rootfs_a"
+root_signature = "rootfs_sig_a"
+
+[slots.b]
+boot = "boot_b"
+root = "rootfs_b"
+root_signature = "rootfs_sig_b"
+
+[upgrade]
+sysupgrade = "refused pending a qualified Y5 writer and recovery procedure"
+production_authentication_qualified = false
+deployment_authorised = false

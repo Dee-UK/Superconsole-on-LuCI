@@ -1,0 +1,23 @@
+{
+  "CAS": "e5-combined-3-gdma-source-debug-20261130",
+  "sha256": "43a6840182b0c90c7ae1b09eee4f479fa4b79948941c1c17755f4b23bce6d9ff",
+  "bytes": 266240,
+  "files-match-frozen-compiler-receipt": {
+    "drivers/misc/mediatek/ethernet/mtk_eth_soc.c": "901e3ae23e80633ca87f32d803d60d894ee33815bbbe4616f593d775f776f40e",
+    "drivers/misc/mediatek/ethernet/mtk_eth_soc.h": "682a7ed866fb3e1f9e63157ee262564ddad67d3dc83df4f89691d034c6ddd89c",
+    "drivers/misc/mediatek/ethernet/sc_native_ethernet.inc": "854fa62e2af8630b730f8ccd39bebd8d1eb7b380b1617426e95f4eeea126cfc4"
+  },
+  "independent-NAS-readback": true,
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "workspace": "e5-250ma-combined-kernel-20261130t175210z-f5be",
+  "existing-ELF-bootstrap-native-source-proof-archive": {
+    "CAS": "e5-combined-3-publication-evidence-20261130",
+    "sha256": "1902d2eb6250f1b90cee41eb82e7c12d25880e8210f050a6db1a548cfd506b5c",
+    "bytes": 87961600,
+    "independent-NAS-readback-preserved": true,
+    "fresh-NAS-hash-recheck": true
+  },
+  "decision": "Release redundant successful combined.3 compiler workspace through existing controller after preserving every unique fault-comparison input. Immutable cohort, firmware, stock backups and private hardware evidence stay unchanged. Reconstructible object/source cache is no longer needed; new corrected original0075 stays pinned.",
+  "failed-workspaces-released": false
+}

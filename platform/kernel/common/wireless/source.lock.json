@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "contract-version": 1,
+  "scope": "Optional native Linux firmware-loader per-unit EEPROM source and generic default-bin bounds; no board-name decisions",
+  "sources": {
+    "mt6890": {
+      "drivers/net/wireless/mediatek/mt76/eeprom.c": {
+        "before": "1f60ffc50512f7d8ba153499f39c62f0db9786f5b678b8016965b91b9d4cdd5a",
+        "after": "956bd3865477bf14e3a1e6dadc556c90db90b04cde0e077691edbf4c620a1aae"
+      },
+      "drivers/net/wireless/mediatek/mt76/mt7915/eeprom.c": {
+        "before": "c57b20889f3c8d2c1caa7a1c54fd43fc89d73b2e90a4ab9510eeb72823602014",
+        "after": "5477ac58ea6082290c8f7984c38c415ff1637c2edc75e23f095a1817457f568d"
+      },
+      "Documentation/devicetree/bindings/net/wireless/mediatek,mt76.yaml": {
+        "before": "3cbae225c71cf2dfae89f8cf310fc27cb6af986c677f8e315e2cc18e08fba007",
+        "after": "1615d8e60c80544672e82d2b36a4737fe9ccfb270b0041fdb2f5a61fc12366d2"
+      }
+    },
+    "mt6990": {
+      "drivers/net/wireless/mediatek/mt76/eeprom.c": {
+        "before": "1f60ffc50512f7d8ba153499f39c62f0db9786f5b678b8016965b91b9d4cdd5a",
+        "after": "956bd3865477bf14e3a1e6dadc556c90db90b04cde0e077691edbf4c620a1aae"
+      },
+      "drivers/net/wireless/mediatek/mt76/mt7915/eeprom.c": {
+        "before": "606f67e8d2d65077363aa478da2e2953108cb0328fb6a89b905165b876c0eff8",
+        "after": "1f1da9a8965a49cd1bbe5812007ed2f6f63cc1dad4d599e8d343eec9c2fc3d07"
+      },
+      "Documentation/devicetree/bindings/net/wireless/mediatek,mt76.yaml": {
+        "before": "3cbae225c71cf2dfae89f8cf310fc27cb6af986c677f8e315e2cc18e08fba007",
+        "after": "1615d8e60c80544672e82d2b36a4737fe9ccfb270b0041fdb2f5a61fc12366d2"
+      }
+    }
+  },
+  "origins": {
+    "mt6890": "linux-6.12.112-upstream plus pinned unchanged wireless sources",
+    "mt6990": "er701-kernel3-inputs pinned Linux6.18.44 wireless sources"
+  },
+  "property": "mediatek,eeprom-firmware",
+  "upstream-status": "Maintained common kernel binding extension, not a claim of upstream acceptance"
+}

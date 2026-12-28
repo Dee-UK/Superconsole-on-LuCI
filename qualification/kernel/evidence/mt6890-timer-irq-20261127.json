@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "work-packets": [
+    "B-HRD-01",
+    "B-KRN-06"
+  ],
+  "observed-date": "2026-11-27",
+  "gates": [
+    {
+      "job": "e5-250ma-lifecycle-checks-20261127t162809z-9378",
+      "source": {
+        "branch": "codex/b-krn-01-inputs",
+        "commit": "29333573331e97ab24cd823af7eb867a1cd8761d",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+        },
+        "tree": "a8e0795b0bbd088880717b8b48caee6a0f33537c"
+      },
+      "worker": "debian-13-openwrt",
+      "worker-definition-sha256": "7146669b41b93d3afbfc521c2e1cc341fa172a411c424eb7095a41d6e37f0c3d",
+      "archive-manifest-sha256": "a4be44d844856929ada153c854244873fa139bfede045e58b0a8064e0f501d45",
+      "artifacts": {
+        "BUILD-STATUS.txt": "29987ec048fac3a0c0078b4b66408fe83595e136435302fca2e1d09c6a53be94",
+        "timer-irq-boundaries.txt": "f9409376172ad3b00a27dfca223ab8e8ba99cebfabebbff3cd0193c0972bc734",
+        "timer-irq.json": "ad814ec73391a943f8c4667156f075687dd2a4307c75baf4e1e073cb9d4b56b8"
+      },
+      "independent-scbuild-verify": true
+    },
+    {
+      "job": "e5-250ma-lifecycle-compile-20261127t162810z-4af8",
+      "source": {
+        "branch": "codex/b-krn-01-inputs",
+        "commit": "29333573331e97ab24cd823af7eb867a1cd8761d",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+        },
+        "tree": "a8e0795b0bbd088880717b8b48caee6a0f33537c"
+      },
+      "worker": "alpine-3.24-gcc15",
+      "worker-definition-sha256": "f1f92776c7de568b40c1429026ab314a49cee5a0735e08ed39cbc3edaad40c7a",
+      "archive-manifest-sha256": "66d8d5116070d164d81723d18153fca51318c1a1d7a46a702a2ee0464a789c5d",
+      "artifacts": {
+        "BUILD-STATUS.txt": "858605f43851998d8411b8bdda9c13903d3c4d4f450491e2bdb2b76cda2fa92f",
+        "compile.log": "f8301cb4d429607167eddc6500619c0b7f56a3289e19be039a795d34368c53f3",
+        "kconfig.log": "b4a13bec1f7aacce205e498bf4363f09c00a67c44fe2a3eff76c023215ee9946",
+        "kernel.config": "726ebf9515b1e45d6fef6e3025dcb6dc0b6747d1cd3b2ac1ba2d6d279968cdf9",
+        "timer-irq.json": "ad814ec73391a943f8c4667156f075687dd2a4307c75baf4e1e073cb9d4b56b8",
+        "timer-mediatek.o": "cdef95c120160cf39133a3086f1891231a0ee210a8d965ec5bc220c27ec0f407"
+      },
+      "independent-scbuild-verify": true
+    }
+  ],
+  "scope": "Source/object and sanitizer qualification, no live timer or device operation",
+  "hardware-qualified": false,
+  "failed-predecessor": {
+    "job": "e5-250ma-lifecycle-checks-20261127t162325z-1af2",
+    "reason": "Existing Alpine compiler worker has no ASan/UBSan libraries; no kernel compiler failure or source test result claimed",
+    "resolution": "Existing Debian sanitizer worker and existing Alpine GCC15 object worker, both independently verified; no package/environment change",
+    "workspace": "protected; no reclamation authorization"
+  },
+  "observed": [
+    "192 actual native handler NULL/live/removed callback cases pass ASan/UBSan with acknowledgement order and IRQ return preserved",
+    "Actual timer-mediatek.o compiled natively with GCC15 from the pinned generic source; MTK_TIMER=y required",
+    "No global warning suppression, fallback sanitizer bypass or new build environment"
+  ]
+}

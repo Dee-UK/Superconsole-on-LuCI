@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "work-packet": "B-PLAT-03 / SC-KERNEL",
+  "evidence-class": "observed-read-only-native-metadata",
+  "observed-date": "2026-11-29",
+  "native-export-result": {
+    "version": 1,
+    "scope": "Exact retained native export licensing/namespace metadata only, not C/loader ABI admission",
+    "kernel-image-sha256": "7887dc8ee7d423085672f55d349c0b698462b4224be31620e5d0b819e1fa50f7",
+    "native-table-entries": 9897,
+    "classification": {
+      "native-table-0": {
+        "GPL-only": false,
+        "native-license-enum": 0,
+        "positive-search-record-offset": 10008800,
+        "entries": 5024
+      },
+      "native-table-1": {
+        "GPL-only": true,
+        "native-license-enum": 1,
+        "positive-search-record-offset": 10008832,
+        "entries": 4873
+      }
+    },
+    "proof-sha256": "2ef3a84579eead8a6704fece4709647d737fd06d331385f50c5b104fee82786f",
+    "MODVERSIONS": "n",
+    "native-CRC-records-present": false,
+    "symbol-CRC-validations": 0,
+    "new-module-admission": false,
+    "hardware-accessed": false
+  },
+  "current-compiler-imports": {
+    "total-accounted-names": 234,
+    "retained-kernel-names": 158,
+    "retained-GPL-only-names": 42
+  },
+  "stock-module-record-observation": {
+    "pinned-binaries": 11,
+    "record-bytes": 640,
+    "name-offset": 24,
+    "present-init-relocation-offset": 336,
+    "present-exit-relocation-offset": 600,
+    "compiler-reference-agrees-for-these-fields": true,
+    "whole-loader-ABI-qualified": false
+  },
+  "private-evidence-CAS": {
+    "id": "mc7510-native-export-module-metadata-v1",
+    "sha256": "f01d9413b4572f25a5f0287c783dd0c9acda1e164f323b27ba592318aa968996",
+    "bytes": 1249280,
+    "independently-NAS-read-back-and-hashed": true
+  },
+  "qualified-release-reuse-CAS": {
+    "id": "mc7510-fib-device-qualified-release-v1",
+    "sha256": "b97a06271b003840a0674a6cad085f5401f8918b0e8cb9b1a609d913d8fb89b7",
+    "bytes": 140697600,
+    "independently-NAS-read-back-and-hashed": true,
+    "authoritative-inventory": "original manifest.json; no copied Git artifact allow-list"
+  },
+  "new-regression-test-groups": 9,
+  "new-module-admission": false,
+  "hardware-accessed": false
+}

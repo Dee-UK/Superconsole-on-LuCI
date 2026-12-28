@@ -1,0 +1,1 @@
+{"schema":1,"provider":"mediatek-t750","connection":"qldatacall","platform":"mt6890","description":"E5-250MA (MT6890, Quectel RG500L)","antenna":{"steps_per_degree":71,"wind_back_degrees":300,"sweep_degrees":270}}

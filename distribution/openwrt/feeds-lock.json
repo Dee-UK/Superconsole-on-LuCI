@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source_commit": "64900e756efa667774214f9c6b17c113222e01f7",
+  "archive": {
+    "id": "openwrt-25.12.6-tree",
+    "sha256": "511c6dff91412e04cd165bee41877332fe3030d23c7e8dcb08552b564a55099a",
+    "size": 40691390
+  },
+  "feeds": [
+    {
+      "commit": "093d551675b1119a06ef224d419905e8d6b2af1a",
+      "name": "packages",
+      "url": "https://git.openwrt.org/feed/packages.git"
+    },
+    {
+      "commit": "75a306df84a020c57a631ef5b4c02ace56d93387",
+      "name": "luci",
+      "url": "https://git.openwrt.org/project/luci.git"
+    },
+    {
+      "commit": "48c808034414a2112cf9d5261a20a320e8d0d170",
+      "name": "routing",
+      "url": "https://git.openwrt.org/feed/routing.git"
+    },
+    {
+      "commit": "2618106d5846a4a542fdf5809f0d3ed228ce439b",
+      "name": "telephony",
+      "url": "https://git.openwrt.org/feed/telephony.git"
+    },
+    {
+      "commit": "094bf58da6682f895255a35a84349a79dab4bf95",
+      "name": "video",
+      "url": "https://github.com/openwrt/video.git"
+    }
+  ],
+  "evidence": {
+    "job": "openwrt-25.12.6-fetch-20261127t021652z-bbfb",
+    "artifact": "sources.lock.json",
+    "sha256": "17751b4bceb554f54ddf4eb66cb4f3fb35e429fa115a92ae3ee78ac59c847249",
+    "status": "observed: NAS bytes match retained controller artifact hash"
+  }
+}

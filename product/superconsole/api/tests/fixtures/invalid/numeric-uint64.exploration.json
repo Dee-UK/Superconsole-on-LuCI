@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "scope": "performance",
+ "started_at": 100,
+ "observed_at": 101,
+ "boot_id": "test-boot",
+ "configuration_stable": false,
+ "reports": {
+  "rlc": {
+   "lte_dl": 9007199254740993,
+   "lte_ul": "0",
+   "nr_dl": "9007199254740993",
+   "nr_ul": "0"
+  }
+ },
+ "unavailable": [
+  "grants",
+  "nr_rate",
+  "lte_rate"
+ ]
+}

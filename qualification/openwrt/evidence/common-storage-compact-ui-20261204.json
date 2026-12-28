@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "scope": "Common compact Device & Firmware filesystem rows; presentation only",
+  "source-commit": "2304b916c6f541a1472378fea5834ab56ca0fc79",
+  "package": "luci-app-superconsole-heritage-0.3.2-r4",
+  "native-contract-and-backing-identity": "unchanged from schema1 / common r3",
+  "observed-software-checks": {
+    "overview-checks": 67,
+    "wide-panel": "actual shared component rendered with usage and metadata side by side",
+    "narrow-panel": "320px panel stacks metadata; long aliases wrap; no horizontal overflow",
+    "device-specific-UI": false
+  },
+  "native-build": {
+    "job": "superconsole-radiod-heritage-apk-20261204t121605z-c6fe",
+    "manifest-sha256": "93eeb94a56649048aa57206f2404d5edd769c299f2fb1e4ee081c688a4f3754b",
+    "artifacts-independently-verified": 6,
+    "changed-runtime-files-match-tested-source": 2,
+    "unsigned-input-APK-sha256": "f3fc304cf5e3c2ff192654fa161f138a90de2b37521a7a9933e8efb2f17baeb6",
+    "source-input": "superconsole-distribution-2304b916c6f5"
+  },
+  "publication": {
+    "job": "superconsole-apk-publication-heritage-20261204t121950z-98ee",
+    "manifest-sha256": "14b254e5f42d3e3a5140937a0c3a1558718d8814400e7935f7bbfa6add4d50ed",
+    "artifacts-independently-verified": 15,
+    "signed-APK-sha256": "da970a85c93fceabc7af2dc59581111f21f7c04696b0d7f2f7444a7b5d996e31",
+    "identity": "existing persistent superconsole-development-v1",
+    "native-signature-index-metadata-preservation-and-negative-trust-tamper": "passed"
+  },
+  "source-pin-check": "An initial build reproduced the previous r3 source input and was not selected. Existing pin-source.sh registered current common source; corrected build metadata and payload hashes verify r4. Both compiler workspaces reclaimed after verified archive.",
+  "device-installation": {
+    "installed": true,
+    "approval": "Owner explicitly approved UI-only E5 update in principal chat",
+    "version": "luci-app-superconsole-heritage-0.3.2-r4",
+    "strict-trust-and-single-package-solver": "passed on E5",
+    "changed-runtime-file-hashes-verified": 2,
+    "native-HTTP-served-changed-files": 2,
+    "boot-kernel-notes-and-package-intent": "unchanged",
+    "staging": "removed",
+    "install-log-sha256": "5e956a40d2f390a600be4fb22f126adaeb5a843fffd6f0c0b4579fb194f5b3c1",
+    "no-explicit-service-radio-restart-kernel-reboot-or-motor-action": true,
+    "browser": "owner refresh to observe; no browser-session change"
+  },
+  "kernel-radio-motor-or-reboot-action": false,
+  "Y5-RX": "trial11 returned to protected r43 B; original-PIT activity without post-MED output; no new kernel candidate",
+  "new-backup": false,
+  "frozen-cohorts-changed": false,
+  "WED": "parked"
+}

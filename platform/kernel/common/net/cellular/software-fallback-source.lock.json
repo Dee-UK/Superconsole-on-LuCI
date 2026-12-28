@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "source-family": "mt6890-common",
+  "source-reference": "Preserved alpha.2 source from e5-250ma-sspm-alpha-20261128t002653z-1743, input e5-kernel94-inputs plus declared common transformations",
+  "source-before-sha256": "d8f2cec50351ad9fbfa05f5b314f5d0c99eace2b0095079dc9f4a91de4505d35",
+  "source-after-sha256": "111ea093d41f759936c6c4bc8949517eefe8a736bbabfafc185c63a80161e058",
+  "function-before-sha256": "9c83aac860d54ca3c52f79b7d12121c57dae782af7e2237f8cfe258284c1b764",
+  "function-after-sha256": "75c415f7f1edbacc2e6e13e43e44b10762a776fec0c040d5c378e381f838be0b",
+  "scope": "Optional legacy-hook glue must retain ordinary software delivery when no owner is bound; no native PPE owner or source replacement",
+  "applicability": "Shared MT6890 source, including future E5/Y5 profiles. Native-PPE candidates already exclude legacy HW_NAT and do not use this conditional path. Other source families require an independently reviewed preimage."
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "import": "IMP-0027",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "90f2b7efb36dc09915b825044436cfbfb2b066a1",
+  "byte_identical": false,
+  "purpose": "Continue the existing explicit exported IPv4 routing boundary without copying vendor struct net internals; retain incomplete packet/result ABI gate",
+  "files": [
+    {
+      "source_path": "device/mc7510-nft-compat/route_view54.h",
+      "source_blob": "f32fe8526540c0a53000c6b529d1bede57a58542",
+      "source_sha256": "a6fbaaaf4b149ba33805017ff62c45e26cb5f21dc2df880a08021b0a9e1aae19",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/route_view54.h",
+      "sha256": "a6fbaaaf4b149ba33805017ff62c45e26cb5f21dc2df880a08021b0a9e1aae19",
+      "mode": "100644",
+      "transformation": "Byte-identical reviewed header. This packet wires only its IPv4 NOREF entrypoint; IPv6 helper and whole route/result layout admission remain separate."
+    }
+  ]
+}

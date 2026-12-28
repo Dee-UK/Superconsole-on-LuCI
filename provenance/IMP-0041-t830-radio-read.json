@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "import": "IMP-0041",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+  "byte_identical": false,
+  "purpose": "Project-owned T830 telemetry source; source import originally IMP-0033 on ER701 and temporarily IMP-0038 during review, renumbered to reserve existing MC7510 IMP-0033..0040; excludes vendor inputs and unit data",
+  "files": [
+    {
+      "source_path": "device/er701-radio/parser/carriers.go",
+      "source_blob": "142a61cf43f11d6206193608cc27c73a25471643",
+      "source_sha256": "db9ca8ab2f95e00292bd9c2c28f6f0d182b6d6f1fca17431477f1528b825f990",
+      "dest_path": "product/superconsole/radio/engine/providers/t830/carriers.go",
+      "sha256": "5048c8af22c704d055754a65622fdd9b2e2556e76087202ea6ad23731fadd303",
+      "mode": "100644",
+      "transformation": "Retain provider model and complete-frame validation; delegate shared EDMFAPP decoding and bandwidth to mtkphy to prevent divergent fixes"
+    },
+    {
+      "source_path": "device/er701-radio/parser/channels.go",
+      "source_blob": "deb968824e0d755e3153013a9570935e79cc0367",
+      "source_sha256": "d26c6b2cb2e5294b7d5b2752057976c9c8aabf013ec5e123fc676ce498459086",
+      "dest_path": "product/superconsole/radio/engine/providers/t830/channels.go",
+      "sha256": "a99bd7625b2fbd963d181a85f8ba6174c22957c39b3c67b892cbf35f00448734",
+      "mode": "100644",
+      "transformation": "Package rename and gofmt"
+    },
+    {
+      "source_path": "device/er701-radio/parser/measurements.go",
+      "source_blob": "79246669c1f0fbee203ca4ff777cf76e26190975",
+      "source_sha256": "4373d50a1fd5ef53e3ffeafab99b4cda90ff5067c1a4ff863b1a63a18cae1359",
+      "dest_path": "product/superconsole/radio/engine/providers/t830/measurements.go",
+      "sha256": "5652dac7fc4738c1deeb5cb0473a5caab20c6421a8fa207ca30f7cbde2c3ba4c",
+      "mode": "100644",
+      "transformation": "Package rename and gofmt; reconciled common T830 family telemetry and RAT-specific NR encodings from ER701 8166ef59"
+    },
+    {
+      "source_path": "device/er701-radio/parser/paths.go",
+      "source_blob": "720c7f30afc163628b70112afa3f7c0961dc08eb",
+      "source_sha256": "f45f95f2bd13764dd060f96bfe5f623e901594d50cd53526a68091cab124bfde",
+      "dest_path": "product/superconsole/radio/engine/providers/t830/paths.go",
+      "sha256": "e87f308f1261a8d32d5aab6e3d411c14a0dc125b1fd576a56132428f7b93836a",
+      "mode": "100644",
+      "transformation": "Package rename and gofmt"
+    },
+    {
+      "source_path": "device/er701-radio/parser/serving.go",
+      "source_blob": "fc8b4987d5ff2013d0b75f5ae9424716d2166ae0",
+      "source_sha256": "cbe533e539b11b3d7dad89d79baa0936bfd9426ebf76ebdbffb8111dbbc24008",
+      "dest_path": "product/superconsole/radio/engine/providers/t830/serving.go",
+      "sha256": "fc4d5105c7e9e89b200c6c00459e1301aafdd2f2d7aa6ebe66b1df7af5ff7675",
+      "mode": "100644",
+      "transformation": "Package rename and gofmt; reconciled common T830 family telemetry and RAT-specific NR encodings from ER701 8166ef59"
+    },
+    {
+      "source_path": "device/er701-radio/parser/main.go",
+      "source_blob": "1f1b0501492fdc96d426774637f89fdd708e0078",
+      "source_sha256": "d1e4db4b09a5bf3e83d2543b07ef0611f5ac18d92c8a636dd3d4358073940e6e",
+      "dest_path": "product/superconsole/radio/engine/providers/t830/sample.go",
+      "sha256": "35462326b2e1e679fced371e6064eb9dda8482022ff88df09d1e72165cb789aa",
+      "mode": "100644",
+      "transformation": "Retain fixed queries and decode, remove old CLI/cache and platform paths, reject malformed registration and modem errors, map receive-path SNR to the shared contract"
+    }
+  ]
+}

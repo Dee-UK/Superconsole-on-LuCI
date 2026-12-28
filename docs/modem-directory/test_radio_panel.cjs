@@ -1,0 +1,31 @@
+const {parseHTML}=require('linkedom'),fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');
+const {document}=parseHTML(fs.readFileSync(path.join(__dirname,'radio-panel.html'),'utf8'));
+const js=document.querySelector('script').textContent;
+const app=document.getElementById('app');
+const buttons=[...document.querySelectorAll('nav button')];
+function control(name){return [...app.querySelectorAll('button')].find(e=>e.textContent===name);}
+const done=()=>new Promise(f=>setImmediate(f));
+(async()=>{
+ vm.runInNewContext(js,{document});
+ await done();
+ assert.match(app.textContent,/44 ms after report/);
+ assert.equal(app.querySelectorAll('tbody tr').length,4);
+ control('Pause history').click();
+ const slider=app.querySelector('input');
+ slider.value='0';
+ slider.dispatchEvent(new document.defaultView.Event('input'));
+ assert.equal(app.querySelectorAll('tbody tr').length,1);
+ assert.doesNotMatch(app.textContent,/284|628032/);
+ for(let i=1;i<10;i++)control('Next').click();
+ assert.match(app.textContent,/\+8 dB/);
+ control('Resume live').click();
+ await done();
+ assert.match(app.textContent,/44 ms after report/);
+ buttons[1].click();await done();
+ assert.equal(app.querySelector('input').max,'4');
+ buttons[2].click();await done();
+ assert.match(app.textContent,/No NR events/);
+ assert.equal(app.querySelectorAll('tbody tr').length,0);
+ assert.equal(app.querySelector('a').hasAttribute('href'),false);
+ console.log('All three local examples, ten event steps, navigation and replay controls passed.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

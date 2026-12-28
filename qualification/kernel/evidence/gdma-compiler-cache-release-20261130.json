@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "purpose": "Restore existing VM admission capacity for native APK/corrective firmware assembly while preserving all engineering state",
+  "authority": "Owner standing instruction to free unneeded VM/kernel workspaces and principal implementation authority for routine capacity management; exact recorded Codex release after complete independently verified preservation",
+  "failed-jobs": [
+    {
+      "version": 1,
+      "job": "e5-250ma-ppe-eth-host-compile-20261130t204212z-3939",
+      "observed-status": "failed",
+      "target": "e5-250ma",
+      "source": {
+        "branch": "codex/e5-ppe-dsa-readiness",
+        "commit": "6cebd57aebdb72ff8a0bec3a8916547f0196d50f",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+        },
+        "tree": "72dcda1c9e6f452508cb753673986fe14389971c"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 98302,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261130T211654Z",
+      "files": {
+        "e5-250ma-ppe-eth-host-compile-20261130t204212z-3939-console.log": {
+          "sha256": "928c567e82869b92ca58cb0decc01a5fe3fdd89c4b318a4727ed2497021744d4",
+          "bytes": 848
+        },
+        "e5-250ma-ppe-eth-host-compile-20261130t204212z-3939-controller.tar.zst": {
+          "sha256": "41da3aa6ae0946b39b51b0d139af0368e22d79f131cef024fad7f6a2cb516360",
+          "bytes": 9103
+        },
+        "e5-250ma-ppe-eth-host-compile-20261130t204212z-3939-guest.tar.zst": {
+          "sha256": "511e0024a4677c9cd5c8645d078e431c4363daa3bffd76def9b5781eef746ef8",
+          "bytes": 248624510
+        },
+        "e5-250ma-ppe-eth-host-compile-20261130t204212z-3939-inventory.json": {
+          "sha256": "274e81f6677b1db5aadf932a3c635eef5be7edebe3be88a1ad3c5fc871a2096e",
+          "bytes": 20084956
+        },
+        "e5-250ma-ppe-eth-host-compile-20261130t204212z-3939-SHA256SUMS": {
+          "sha256": "8afe8117f5cb15cf8b80db7e3320273236e099fd5034c9b73b3abd2a74584e9e",
+          "bytes": 532
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Owner request 29 November to free VM space for Claude; existing controller clean only after recorded preservation review"
+    },
+    {
+      "version": 1,
+      "job": "er701-ppe-eth-host-compile-20261130t204216z-6796",
+      "observed-status": "failed",
+      "target": "er701",
+      "source": {
+        "branch": "codex/e5-ppe-dsa-readiness",
+        "commit": "6cebd57aebdb72ff8a0bec3a8916547f0196d50f",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+        },
+        "tree": "72dcda1c9e6f452508cb753673986fe14389971c"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 101896,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261130T211654Z",
+      "files": {
+        "er701-ppe-eth-host-compile-20261130t204216z-6796-console.log": {
+          "sha256": "c59b5b24134ff1f42e71ff8462a925469c74d0ee986cbe73884467d55bda4838",
+          "bytes": 1011
+        },
+        "er701-ppe-eth-host-compile-20261130t204216z-6796-controller.tar.zst": {
+          "sha256": "fe6242612edab10520d15b056ba631dd7619512a12336f4ca2cd857dbb8d8efb",
+          "bytes": 8014
+        },
+        "er701-ppe-eth-host-compile-20261130t204216z-6796-guest.tar.zst": {
+          "sha256": "0734efc3e930cdf0b6140418631f0bfea371df18f44e384fa6b21f6fe50f6306",
+          "bytes": 240864424
+        },
+        "er701-ppe-eth-host-compile-20261130t204216z-6796-inventory.json": {
+          "sha256": "899baca208df4975f6fa553b3e6733efd68c8a85ca9e2625b5d55e8e67fa5438",
+          "bytes": 20847753
+        },
+        "er701-ppe-eth-host-compile-20261130t204216z-6796-SHA256SUMS": {
+          "sha256": "10c80d95c7cada964989d9fc5db512a835f469c6872bdc637c3c025462994603",
+          "bytes": 520
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Owner request 29 November to free VM space for Claude; existing controller clean only after recorded preservation review"
+    }
+  ],
+  "successful-reproduction": {
+    "job": "e5-250ma-combined-kernel-20261130t204939z-23fb",
+    "cohort": "e5-6.12.112-sc-combined.4",
+    "native-release-verified": true,
+    "all76-native-artifacts-identical-to-pinned-original": true,
+    "debug-and-independent-native-source-ELF-bootstrap-derivation-archive": {
+      "files": 15,
+      "sha256": "1502a1888d62dfa22c2dc114b9e44a23e547d1c43e171ba497a9f1a6f3df758e",
+      "bytes": 87941120,
+      "contains": "Two independently captured compiler ELF/bootstrap/native source/firmware proofs plus invocation records and canonical package/readback receipts; no hardware UART or screenshots",
+      "independent-NAS-readback": true
+    }
+  },
+  "decision": "Authorise existing scbuild clean with exact failed job IDs and evidence directory only; unpin only the redundant successful reproduction after source/debug preservation. Original0075 stays pinned. No accepted artifact, device capture, live job, Claude/nsmith1979 workspace or WED state is removed.",
+  "controller-actions-observed": {
+    "e5-250ma-ppe-eth-host-compile-20261130t204212z-3939": {
+      "at": 1796073651.488321,
+      "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261130T211654Z)"
+    },
+    "er701-ppe-eth-host-compile-20261130t204216z-6796": {
+      "at": 1796073655.110267,
+      "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261130T211654Z)"
+    },
+    "e5-250ma-combined-kernel-20261130t204939z-23fb": {
+      "at": 1796074122.431208,
+      "bytes": 4036464640,
+      "release_manifest_sha256": "2a967233872d919356c61b4b926ff6a656e1f8fb8f3222a8d5a2232c0c6c92b2",
+      "why": "scbuild clean"
+    }
+  }
+}

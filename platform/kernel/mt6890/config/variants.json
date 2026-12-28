@@ -1,0 +1,23 @@
+{
+  "e5-250ma": [
+    "common.config",
+    "feature-no-emmc.config",
+    "feature-nandx-ubi.config",
+    "feature-mt753x.config",
+    "feature-wifi.config",
+    "feature-no-medmcu-lk.config",
+    "feature-med-reduced-bat.config",
+    "feature-fan-pwm.config"
+  ],
+  "y5-210mu": [
+    "common.config",
+    "feature-emmc.config",
+    "../../common/config/filesystem-ext4.config",
+    "feature-no-nand-ubi.config",
+    "feature-no-switch.config",
+    "y5-outdoor.config",
+    "feature-medmcu-lk.config",
+    "feature-med-full-bat.config",
+    "feature-software-forwarding.config"
+  ]
+}

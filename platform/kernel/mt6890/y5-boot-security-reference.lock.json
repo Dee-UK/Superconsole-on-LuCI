@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "scope": "Generic SDK producer/prebuilt-LK reference recovery; no installed-Y5 equivalence or firmware admission",
+  "private-CAS": {
+    "id": "y5-boot-security-reference-v1",
+    "sha256": "789207cd5faa953a7b6d02a66a0d69226c57d5bee8f88deb835ccc851b459246",
+    "bytes": 37642240,
+    "format": "tar",
+    "private": true
+  },
+  "original-SDK": {
+    "id": "fg360-release-sdk",
+    "sha256": "e50470103ca05d80093eb4b46125d25a8ab19c0a03d689c0346727367d68ec10",
+    "independent-full-checksum-observed": true
+  },
+  "members": {
+    "SDK-root-ro-total.hash": {
+      "sha256": "bd8a61e8b4cc1404b023a678ca10205979d91d52491f00cad15b4c91875db2eb",
+      "bytes": 32
+    },
+    "get-rootfs-sig-info-disassembly.private.txt": {
+      "sha256": "e44e84daae1207eb2f8c332aaecc23c1dcf972eedc836ef9540c9ea99a228140",
+      "bytes": 9489
+    },
+    "inputs/mtk/ext_kernel-4.19/.config": {
+      "sha256": "d48978092b131f0bf6daf6bddad34b1c95d87231f55c511947a7cc62deb5e7ef",
+      "bytes": 160477
+    },
+    "inputs/mtk/ext_kernel-4.19/drivers/md/dm-verity-avb.c": {
+      "sha256": "0d4f48b3ce9c57fbe5827542a806ce459a521c9e9037dda93c1c6e614fd8fe80",
+      "bytes": 5743
+    },
+    "inputs/mtk/ext_kernel-4.19/init/do_mounts.c": {
+      "sha256": "51301cf6675ba305b7d95137fb9a4ca4fa1c05298b53575568aee2966ec5ca3d",
+      "bytes": 15026
+    },
+    "inputs/mtk/prebuilt/boot/lk/evb6890v1_64_cpe/lk.elf": {
+      "sha256": "585d82114e3ac75718dbac25ecb1ed8d1b40dcc6d23980aeeae94fc14c7b1d76",
+      "bytes": 2039888
+    },
+    "inputs/mtk/prebuilt/boot/lk/evb6890v1_64_cpe/lk.img": {
+      "sha256": "7b51ae5e67a2f3ebea1f57bf41edcb1a3ef4558d1432090ae49ae3dd2f123b42",
+      "bytes": 268800
+    },
+    "inputs/mtk/prebuilt/boot/lk/evb6890v1_64_cpe/lk_raw.img": {
+      "sha256": "697495de11b95d3658c3be52aca3c9e849a7ea4967f8a408a51ba82afd7ef039",
+      "bytes": 295040
+    },
+    "inputs/mtk/tools/common/security/tool/cert_gen.py": {
+      "sha256": "9e62ec359e10eb336e5019fcdfbe80c65c0f385913947a8f7b48557ec59d1a7f",
+      "bytes": 9515
+    },
+    "inputs/mtk/tools/common/security/tool/pbp.py": {
+      "sha256": "177ccf4040b69b6de133fb2769848446a2123cc3dc8d071dd6af8c04b25581b1",
+      "bytes": 13762
+    },
+    "inputs/mtk/tools/common/security/tool/sign.py": {
+      "sha256": "4ec62a5412955e9220e2cd23878a9da558c836a73a719193252e36cff3c03295",
+      "bytes": 39565
+    },
+    "inputs/mtk/tools/common/security/tool/sign_flow.py": {
+      "sha256": "43c626eec18253026ddafee47b3ead4f6af663f9dd3cc27acb7c2da79846e72e",
+      "bytes": 18867
+    },
+    "inputs/mtk/tools/common/security/tool/sign_image.sh": {
+      "sha256": "ec1a67690cf764529fe4ecba8bab263db8847c5baddfab4b3c08797abe6404e1",
+      "bytes": 643
+    },
+    "inputs/openwrt/debug_download_image/root_ro.sig": {
+      "sha256": "250fb32f8af45f8cc5305de38d6fa4666c3b9d77e743da32fba347d352ea6e99",
+      "bytes": 3680
+    },
+    "inputs/openwrt/debug_download_image/root_ro.squashfs": {
+      "sha256": "67312717e7c4e7e5b4d912c19d1f4a0045946cb244286a72114712efb120dc54",
+      "bytes": 34722118
+    },
+    "inputs/openwrt/sign_image.sh": {
+      "sha256": "b5c852fc8a1e9740f78d4af9eceec4301e38110a5070a909d067b61be3ad5e02",
+      "bytes": 1022
+    },
+    "recovery-provenance.json": {
+      "sha256": "08fdb58bc1900eb1109c0aef72ecef086b3541df708b0785823dc9a65b61ef12",
+      "bytes": 4875
+    },
+    "rootfs-sig-vfy-disassembly.private.txt": {
+      "sha256": "153f4649e1141c99da606949f40e5f294c5843e909b0c14ea75af5c52fb543aa",
+      "bytes": 12441
+    },
+    "selection.json": {
+      "sha256": "3f93ba5fadcf62e4b1c2af0de06d614706b7daf8f4e5ab04b02af3591cf60a22",
+      "bytes": 1208
+    },
+    "signature-format-analysis.json": {
+      "sha256": "c3d44dda4837c3b2234f7f82223e75f5fa1456c23958043341f21ae95491e6f6",
+      "bytes": 1730
+    }
+  },
+  "private-key-files-selected": false,
+  "hardware-accessed": false,
+  "installed-LK-key-root-enforcement-equivalence": false,
+  "firmware-admitted": false
+}

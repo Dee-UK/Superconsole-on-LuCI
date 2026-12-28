@@ -1,0 +1,292 @@
+{
+ "version": 1,
+ "observed-date": "2026-12-03",
+ "work-packet": "B-KRN-20 (input 4, step 1)",
+ "session": "nsmith1979 / ER701 — nsmith1979/er701-bringup (Claude session)",
+ "procedure": {
+  "record": "qualification/kernel/ER701-FIRMWARE.md",
+  "tool": "devices/er701/tools/read-firmware-slots.sh",
+  "tool-commit": "292603c",
+  "link": "Ethernet management link"
+ },
+ "evidence-basis": "observed by nsmith1979 on his unit at 2026-12-03T18:49:58Z (bootslot=b, 6.18.44-er701-openwrt3); transcribes the reviewed SUMMARY.tsv. The Claude session did not contact the device.",
+ "observed": {
+  "partitions": {
+   "lk_a": {
+    "bytes": 2097152,
+    "sha256": "f483ab3e7937afe9eb08f2479e863347d10457861391130e81f46e8c08d4678f",
+    "non-00-FF-bytes": 648488
+   },
+   "lk_b": {
+    "bytes": 2097152,
+    "sha256": "75fd8d1f3f60c5d54f4eb14c736ef2409cc1de31c7a7f72045dcec1ab0b19e0d",
+    "non-00-FF-bytes": 649412
+   },
+   "tee_a": {
+    "bytes": 1048576,
+    "sha256": "5f75f313733b1aa002507b6b145f11f8d3ee7a403f15ba450b8ee8f4fbb721c8",
+    "non-00-FF-bytes": 143428
+   },
+   "tee_b": {
+    "bytes": 1048576,
+    "sha256": "abd9da866bcd78e8f547e39198ebd2831455d3cc868d5b6c83d8b77f9a270f84",
+    "non-00-FF-bytes": 143428
+   },
+   "spmfw_a": {
+    "bytes": 1048576,
+    "sha256": "7b59b2efa8938ebe5afc61f6149e88f0ba6845bc815896daa4f953775306b294",
+    "non-00-FF-bytes": 14498,
+    "header-strings": [
+     "spmfw",
+     "3MPS05",
+     "spm_firmware.bin"
+    ]
+   },
+   "spmfw_b": {
+    "bytes": 1048576,
+    "sha256": "01f419d01be2c183e1dfaee5803afe5bb36b4722ca63d50d0eae75fdf0a145e0",
+    "non-00-FF-bytes": 14499,
+    "header-strings": [
+     "spmfw",
+     "3MPS05",
+     "spm_firmware.bin"
+    ]
+   },
+   "sspm_a": {
+    "bytes": 1048576,
+    "sha256": "1dd4436e5725e8c734104dd0f680eade56be7bb561f2c6a5450f871c4fdc6112",
+    "non-00-FF-bytes": 434233,
+    "header-strings": [
+     "tinysys-sspm",
+     "vip_clk_ctrl: clk NULL",
+     "vpd->ops NULL",
+     "vpd->ops->power_on NULL"
+    ]
+   },
+   "sspm_b": {
+    "bytes": 1048576,
+    "sha256": "551766d97dbabe7263353c185d8543dcd4cd53717469b0fe8163fc9941193577",
+    "non-00-FF-bytes": 434230,
+    "header-strings": [
+     "tinysys-sspm",
+     "vip_clk_ctrl: clk NULL",
+     "vpd->ops NULL",
+     "vpd->ops->power_on NULL"
+    ]
+   },
+   "mcupm_a": {
+    "bytes": 1048576,
+    "sha256": "d89183d86fed8e9bd0b7ffb2a92f644720c3eda3cdc7be8f5b46dfeeba224e2b",
+    "non-00-FF-bytes": 78068,
+    "header-strings": [
+     "tinysys-mcupm-RV33_A"
+    ]
+   },
+   "mcupm_b": {
+    "bytes": 1048576,
+    "sha256": "e22b786b9dea28c7036f479df1f46d372dca3c31294a37c0e3877e3e93c31627",
+    "non-00-FF-bytes": 78068,
+    "header-strings": [
+     "tinysys-mcupm-RV33_A"
+    ]
+   },
+   "dpm_a": {
+    "bytes": 1048576,
+    "sha256": "b809fd721ea24f424f4db1e66f4a422b5d852b99d020875e1c2766a40f5f083e",
+    "non-00-FF-bytes": 318006,
+    "header-strings": [
+     "dpmpm"
+    ]
+   },
+   "dpm_b": {
+    "bytes": 1048576,
+    "sha256": "99883571e36f738549c9d64c33ab9fb0f68be6f1c3d233cea584a0b72f0d9748",
+    "non-00-FF-bytes": 318005,
+    "header-strings": [
+     "dpmpm"
+    ]
+   },
+   "pi_img_a": {
+    "bytes": 1048576,
+    "sha256": "a3601332b109576d86d242e69acef8abf2073597d8b155d0754f92475c89a77a",
+    "non-00-FF-bytes": 2643,
+    "header-strings": [
+     "pi_img",
+     "cert1"
+    ]
+   },
+   "pi_img_b": {
+    "bytes": 1048576,
+    "sha256": "5ac397876f203a20fa1417c1555425715a9f0cd207aa010274c328fd632ad4ee",
+    "non-00-FF-bytes": 2646,
+    "header-strings": [
+     "pi_img",
+     "cert1"
+    ]
+   },
+   "medmcu_a": {
+    "bytes": 1048576,
+    "sha256": "035e095a2969a0d4bda2cc98434b0a73f592d3960786b16900dfce1823f06b6b",
+    "non-00-FF-bytes": 102198,
+    "header-strings": [
+     "tinysys-medmcu-RV33_A"
+    ]
+   },
+   "medmcu_b": {
+    "bytes": 1048576,
+    "sha256": "f96f92aa90d43702d6bee20530f84b3a6e740f4a9016690d5b04b5ae44360403",
+    "non-00-FF-bytes": 102195,
+    "header-strings": [
+     "tinysys-medmcu-RV33_A"
+    ]
+   },
+   "md1img_a": {
+    "bytes": 83886080,
+    "sha256": "e2136f066258a6b301105b766bdfa16b8643f7883e287ea44c1eef4ea283aff5",
+    "non-00-FF-bytes": 48123214,
+    "header-strings": [
+     "md1rom"
+    ]
+   },
+   "md1img_b": {
+    "bytes": 83886080,
+    "sha256": "e02c1c441ed07ef977c42cbdfd5505a43adea03046154bcffde878b4e7c4861d",
+    "non-00-FF-bytes": 48123210,
+    "header-strings": [
+     "md1rom"
+    ]
+   },
+   "md1dsp_a": {
+    "bytes": 10485760,
+    "sha256": "76eba122c5426ec50d885552ef2db24bf4efd2a3538726d0c8380e0825f72a97",
+    "non-00-FF-bytes": 5261103,
+    "header-strings": [
+     "md1dsp",
+     "FILE_INFO",
+     "CHIP11087",
+     "DEFAULT_ASIC_FR1_ONLY",
+     "MOLY.NR16.R2.MD800.MP.V52.P33"
+    ]
+   },
+   "md1dsp_b": {
+    "bytes": 10485760,
+    "sha256": "4015455acde1964f9a5325678a2415ebaf00dab08e9371710cfbda2a1255ea94",
+    "non-00-FF-bytes": 5261101,
+    "header-strings": [
+     "md1dsp",
+     "FILE_INFO",
+     "CHIP11087",
+     "DEFAULT_ASIC_FR1_ONLY",
+     "MOLY.NR16.R2.MD800.MP.V52.P33"
+    ]
+   },
+   "connsys_gnss_a": {
+    "bytes": 8388608,
+    "sha256": "c6d97ffd53cdf04c2a0e87ed56dca6fe94fc0187a60fa713a7ad3d4a44191368",
+    "non-00-FF-bytes": 244717,
+    "header-strings": [
+     "connsys_gnss"
+    ]
+   },
+   "connsys_gnss_b": {
+    "bytes": 8388608,
+    "sha256": "dac224dc53c4b8979b74557a35ab24ebfdd0284d5e114e98bdb3a02bf537fcd7",
+    "non-00-FF-bytes": 244715,
+    "header-strings": [
+     "connsys_gnss"
+    ]
+   },
+   "mcf1_a": {
+    "bytes": 8388608,
+    "sha256": "d0cef075a0eec43360403b5c5ce158675e611f40a3dbdb618212f588107aea6a",
+    "non-00-FF-bytes": 769
+   },
+   "mcf1_b": {
+    "bytes": 8388608,
+    "sha256": "e9a2300c07ce054072328bdff7fd3772a169fa63ff6e79942956e8a74983cda4",
+    "non-00-FF-bytes": 528
+   },
+   "mcf2_a": {
+    "bytes": 8388608,
+    "sha256": "1ee9724113f4167fbe242a0f98543a2cf6dd94396edf753f58dd829d31e159d2",
+    "non-00-FF-bytes": 2425644
+   },
+   "mcf2_b": {
+    "bytes": 8388608,
+    "sha256": "960736588873232bc3ee1b418c9dbf9e7b997ba75f36ef9ee074e59534830c4d",
+    "non-00-FF-bytes": 2328556
+   },
+   "boot_para": {
+    "bytes": 2097152,
+    "sha256": "08609bb65338e9b8a7f8e2eba3d2543f764aa2e4ac49fa906f94952ad3f09001",
+    "non-00-FF-bytes": 1736
+   },
+   "misc": {
+    "bytes": 524288,
+    "sha256": "5552d1c631cabd574bbe8794a829e66fde1887940ba75c55a6bbcfdb09af92e3",
+    "non-00-FF-bytes": 9
+   },
+   "seccfg": {
+    "bytes": 524288,
+    "sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+    "non-00-FF-bytes": 0
+   }
+  },
+  "ab-equality": {
+   "lk": "A != B",
+   "tee": "A != B",
+   "spmfw": "A != B",
+   "sspm": "A != B",
+   "mcupm": "A != B",
+   "dpm": "A != B",
+   "pi_img": "A != B",
+   "medmcu": "A != B",
+   "md1img": "A != B",
+   "md1dsp": "A != B",
+   "connsys_gnss": "A != B",
+   "mcf1": "A != B",
+   "mcf2": "A != B"
+  },
+  "files": [
+   {
+    "path": "/opt/er701-modem-private/firmware/md1img-b.bin",
+    "bytes": 83886080,
+    "sha256": "e02c1c441ed07ef977c42cbdfd5505a43adea03046154bcffde878b4e7c4861d",
+    "equals-partition": "md1img_b"
+   },
+   {
+    "path": "/lib/firmware/regulatory.db",
+    "bytes": 6332,
+    "sha256": "c682b8e0f2f61385929586409f092638ba84dd795503d220be15b5c3d16dd75d",
+    "equals-partition": "-"
+   },
+   {
+    "path": "/lib/firmware/er701/recovery-misc.sha256",
+    "bytes": 65,
+    "sha256": "8faefcff7f33050276b591dfa2955feb87023aae03cb735e2ca490bc641ae95b",
+    "equals-partition": "-"
+   },
+   {
+    "path": "/lib/firmware/er701/wifi-calibration.bin",
+    "bytes": 128,
+    "sha256": "837f306ad9e3e0f353de032daf806f7f645d42f0c462ddf958a89f33a55d5b05",
+    "equals-partition": "-"
+   }
+  ],
+  "header-strings-note": "only header tokens present in both slots are kept (removes binary noise)"
+ },
+ "inference": [
+  "Every A/B firmware pair differs by hash, yet each pair has the same partition size, the same header name/version strings (for example md1dsp MOLY.NR16.R2.MD800.MP.V52.P33 in both) and non-blank byte counts within 0-4 bytes (tee and mcupm equal). That pattern fits two builds or re-signings of the same images rather than functionally different firmware; slot B may hold a different TP-Link release's set. Which one is stock-current is unverified.",
+  "lk differs more (non-blank 648,488 vs 649,412 bytes): the bootloader in slot B is the most likely modified or differently versioned base image.",
+  "The heritage modem image file /opt/er701-modem-private/firmware/md1img-b.bin is byte-identical to the whole md1img_b partition: heritage loads slot B's own modem image from an overlay copy rather than a modified modem.",
+  "/lib/firmware/er701/wifi-calibration.bin is the 128-byte ER701CAL profile already matched to the factory records (837f306ad9e3...); /lib/firmware/regulatory.db (6,332 bytes) is the database heritage cfg80211 rejects.",
+  "seccfg is blank (no non-00/FF bytes)."
+ ],
+ "unverified": [
+  "deeper version/build strings of each image (beyond the first 1 KiB)",
+  "whether slot A or slot B base/modem set is the newer TP-Link release",
+  "what the 924-byte lk difference is"
+ ],
+ "device-contacted-by-session": false,
+ "device-state-changed": false
+}

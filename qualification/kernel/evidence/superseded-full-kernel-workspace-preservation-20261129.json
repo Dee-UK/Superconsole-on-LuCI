@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-29",
+  "work-packet": "B-BLD-13 existing controller retention / kernel capacity",
+  "evidence-class": "observed-complete-inactive-kernel-workspace-preservation-before-named-release",
+  "proofs": {
+    "er701-composed-kernel-20261127t214102z-8ffd": {
+      "version": 1,
+      "job": "er701-composed-kernel-20261127t214102z-8ffd",
+      "observed-status": "succeeded",
+      "target": "er701",
+      "source": {
+        "branch": "codex/post-alpha-publication",
+        "commit": "4667513eb2b5e63e6e4a6850ca941fbeb776efc0",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+        },
+        "tree": "9af443bda497bada3ecfe7b91509237ab8b35b8b"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 110937,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T220800Z",
+      "files": {
+        "er701-composed-kernel-20261127t214102z-8ffd-console.log": {
+          "sha256": "1192b22d6be3d74fc2b9057a98a5cc3bc461cbc4a99f11a35fa8c29901f9a25a",
+          "bytes": 2016
+        },
+        "er701-composed-kernel-20261127t214102z-8ffd-controller.tar.zst": {
+          "sha256": "ac6ebbf738dffed9a230b28dd63dfd936a593a8139abf84e785261dd74bdd8ad",
+          "bytes": 7000
+        },
+        "er701-composed-kernel-20261127t214102z-8ffd-guest.tar.zst": {
+          "sha256": "408fb920b2494c8e7b732869be35d932206d712656b0fdcd733d20695068c8b2",
+          "bytes": 502310349
+        },
+        "er701-composed-kernel-20261127t214102z-8ffd-inventory.json": {
+          "sha256": "9bee78933bd51b9542fd67a57973204bfa5afd8e1078e16bd11834238f67d4de",
+          "bytes": 22654019
+        },
+        "er701-composed-kernel-20261127t214102z-8ffd-SHA256SUMS": {
+          "sha256": "79cc38a627c0efeae5b19f632f125efce9e3bc8b01c7176bab581092fb904d50",
+          "bytes": 500
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Standing owner authority to reclaim unneeded kernel workspaces and address build capacity; existing controller only after recorded preservation review"
+    },
+    "e5-250ma-sspm-alpha-20261128t002653z-1743": {
+      "version": 1,
+      "job": "e5-250ma-sspm-alpha-20261128t002653z-1743",
+      "observed-status": "succeeded",
+      "target": "e5-250ma",
+      "source": {
+        "branch": "codex/e5-kr08-sspm",
+        "commit": "e4494b078f79a3b27faff9dee30b17475aae504b",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "e857c5071edbe461e4a5124e9d8344a6baca8024"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 203667,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T220800Z",
+      "files": {
+        "e5-250ma-sspm-alpha-20261128t002653z-1743-console.log": {
+          "sha256": "e3e9363fb1dac3cd0b43160232e0f88db3356368525e5e2480b5b53cc500753e",
+          "bytes": 280317
+        },
+        "e5-250ma-sspm-alpha-20261128t002653z-1743-controller.tar.zst": {
+          "sha256": "98495935fcc9f87de3f787cfc9484fb3c2d40397945b358921af94115eb9c198",
+          "bytes": 9297
+        },
+        "e5-250ma-sspm-alpha-20261128t002653z-1743-guest.tar.zst": {
+          "sha256": "6c146e65e9ae0abe3ab0e304e3d2848d152784dfa4d0bbe07aef7cf8cc185326",
+          "bytes": 590709525
+        },
+        "e5-250ma-sspm-alpha-20261128t002653z-1743-inventory.json": {
+          "sha256": "20057bbd38ff8badafcd1571bd013e4cd50d2098e7daca4f4b9bd679e7a94802",
+          "bytes": 41814525
+        },
+        "e5-250ma-sspm-alpha-20261128t002653z-1743-SHA256SUMS": {
+          "sha256": "28c0bc5f3ea2e8b484a78007625620c6a065593af809d9f39ecf167e34092e73",
+          "bytes": 492
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Standing owner authority to reclaim unneeded kernel workspaces and address build capacity; existing controller only after recorded preservation review"
+    },
+    "e5-250ma-sspm-dsa-20261128t011026z-7a29": {
+      "version": 1,
+      "job": "e5-250ma-sspm-dsa-20261128t011026z-7a29",
+      "observed-status": "succeeded",
+      "target": "e5-250ma",
+      "source": {
+        "branch": "codex/e5-native-ppe",
+        "commit": "337408c5b69fd02b2199e3369173e8a3e624f27d",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "e116210394da6fc6c964480a54f648bc501174f4"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 203831,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T220800Z",
+      "files": {
+        "e5-250ma-sspm-dsa-20261128t011026z-7a29-console.log": {
+          "sha256": "f9bcf885f5336f9134cb8238ba841bd6daadd7f0f3daf52597f949a716381a70",
+          "bytes": 287087
+        },
+        "e5-250ma-sspm-dsa-20261128t011026z-7a29-controller.tar.zst": {
+          "sha256": "d4717bee15f683968d3879483e769a9ad355e9adfb6f545b03ac21c052d72aa6",
+          "bytes": 9358
+        },
+        "e5-250ma-sspm-dsa-20261128t011026z-7a29-guest.tar.zst": {
+          "sha256": "1455ff8d625ddee2a66aa067182dcfd171dfeccc263c1d1d482b80d3322195c5",
+          "bytes": 591832393
+        },
+        "e5-250ma-sspm-dsa-20261128t011026z-7a29-inventory.json": {
+          "sha256": "d1a1a5e1c77ec376268ff666c4c5ec79b5a97babd4d5f27fde73a0adbff521b8",
+          "bytes": 41848290
+        },
+        "e5-250ma-sspm-dsa-20261128t011026z-7a29-SHA256SUMS": {
+          "sha256": "f4cbecd21aa06b1e72459f27db3bcad6ab06e49379c77b589c091bdc1e9bc5a1",
+          "bytes": 484
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Standing owner authority to reclaim unneeded kernel workspaces and address build capacity; existing controller only after recorded preservation review"
+    },
+    "e5-250ma-ppe-trial-20261128t031920z-39a7": {
+      "version": 1,
+      "job": "e5-250ma-ppe-trial-20261128t031920z-39a7",
+      "observed-status": "succeeded",
+      "target": "e5-250ma",
+      "source": {
+        "branch": "codex/e5-native-ppe",
+        "commit": "4304f50b86cd1dfa4c538067d7c621a3fadb15ef",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "3b66367679bf1464aa36d466cb65d24b546bff67"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 204970,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T220800Z",
+      "files": {
+        "e5-250ma-ppe-trial-20261128t031920z-39a7-console.log": {
+          "sha256": "27ca789fb1907b45293b4ac5569d8efa6d3f726a7d22d13decd3547747aef6d4",
+          "bytes": 281780
+        },
+        "e5-250ma-ppe-trial-20261128t031920z-39a7-controller.tar.zst": {
+          "sha256": "e5082d366bb80b99bdc76ebcc483a0a0803fe7d0b017199eb7423b25dbe89418",
+          "bytes": 11988
+        },
+        "e5-250ma-ppe-trial-20261128t031920z-39a7-guest.tar.zst": {
+          "sha256": "88c4f66e77c7b6fda86ca754bba6c406c46013bd8b624abb2cb7cfc263a46777",
+          "bytes": 592391384
+        },
+        "e5-250ma-ppe-trial-20261128t031920z-39a7-inventory.json": {
+          "sha256": "48b726539ee6f694d8ea8188765a1743c1108bb7bbc495c648c42cf1f7be9abd",
+          "bytes": 42102787
+        },
+        "e5-250ma-ppe-trial-20261128t031920z-39a7-SHA256SUMS": {
+          "sha256": "38a5d88a48d122fabdee1cb03ceafad120d188aa0388b825bdf1222b1ed32acb",
+          "bytes": 488
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Standing owner authority to reclaim unneeded kernel workspaces and address build capacity; existing controller only after recorded preservation review"
+    },
+    "y5-210mu-sspm-native-20261128t035811z-4de8": {
+      "version": 1,
+      "job": "y5-210mu-sspm-native-20261128t035811z-4de8",
+      "observed-status": "succeeded",
+      "target": "y5-210mu",
+      "source": {
+        "branch": "codex/y5-sspm-repro",
+        "commit": "87d5e5587603c531fb72bd96b285c9b40991476e",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "7fceb4d81d5262d56dc0bf9fe3ced14b2fa26507"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 204690,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T220800Z",
+      "files": {
+        "y5-210mu-sspm-native-20261128t035811z-4de8-console.log": {
+          "sha256": "2816ec93cc72a73c797f0e8d88ea085e530240f50afa4a66a3b5d3697d59a433",
+          "bytes": 269461
+        },
+        "y5-210mu-sspm-native-20261128t035811z-4de8-controller.tar.zst": {
+          "sha256": "daede9f26ff9cbf216fafdc964adfc368b13171ce831424b57a5abc22fffa8e3",
+          "bytes": 7593
+        },
+        "y5-210mu-sspm-native-20261128t035811z-4de8-guest.tar.zst": {
+          "sha256": "0e4289b743457162bb90b95675398466617848eda6984fed761ab8f20d5b04c3",
+          "bytes": 574186426
+        },
+        "y5-210mu-sspm-native-20261128t035811z-4de8-inventory.json": {
+          "sha256": "71901f9e078a0bec44a43f1d91e63f04edb31b9380486aa1bdbd58e59dd41f9b",
+          "bytes": 42061596
+        },
+        "y5-210mu-sspm-native-20261128t035811z-4de8-SHA256SUMS": {
+          "sha256": "85898276187e424df389f8547b4b39bfd8fe8f53b633432a0a9dbe1b51eeca49",
+          "bytes": 496
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Standing owner authority to reclaim unneeded kernel workspaces and address build capacity; existing controller only after recorded preservation review"
+    },
+    "er701-rtl8189es-kernel-20261128t103049z-eb37": {
+      "version": 1,
+      "job": "er701-rtl8189es-kernel-20261128t103049z-eb37",
+      "observed-status": "succeeded",
+      "target": "er701",
+      "source": {
+        "branch": "codex/rtl8189es-regulatory",
+        "commit": "73af58a2c3203592671c85cc0cbb4adf993a1e63",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "3362a28071a02a0279c669fd205c8888837b52fb"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 114630,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T220800Z",
+      "files": {
+        "er701-rtl8189es-kernel-20261128t103049z-eb37-console.log": {
+          "sha256": "d699aa4ff4af5d497e482feab4ac257c205e2b7409f3de4af6346d4b3a43c627",
+          "bytes": 2188
+        },
+        "er701-rtl8189es-kernel-20261128t103049z-eb37-controller.tar.zst": {
+          "sha256": "c6a239a76c4a8124e2ca6a1272e60129c8495458c4aafec79af41dc0deecd390",
+          "bytes": 9012
+        },
+        "er701-rtl8189es-kernel-20261128t103049z-eb37-guest.tar.zst": {
+          "sha256": "5e69dfebcb786ea86a9d9bec8fe1b2d1cdeb50b6ea32f4d4fd4e180f20fadecd",
+          "bytes": 504693516
+        },
+        "er701-rtl8189es-kernel-20261128t103049z-eb37-inventory.json": {
+          "sha256": "4d48d36f52df933b1e77377737ec6355e0272dc2040720a5e854c6e875f6bef7",
+          "bytes": 23489780
+        },
+        "er701-rtl8189es-kernel-20261128t103049z-eb37-SHA256SUMS": {
+          "sha256": "c7aa00d73deeaf8bf46e0e9d5571009e0a53bb3ed71b4a4faa4c499858c932f2",
+          "bytes": 504
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Standing owner authority to reclaim unneeded kernel workspaces and address build capacity; existing controller only after recorded preservation review"
+    },
+    "y5-210mu-storage-kernel-20261129t101902z-1863": {
+      "version": 1,
+      "job": "y5-210mu-storage-kernel-20261129t101902z-1863",
+      "observed-status": "succeeded",
+      "target": "y5-210mu",
+      "source": {
+        "branch": "codex/native-domain-retention",
+        "commit": "e7f42decf6d8bcfc28edb7c431ca18a2cbce48fc",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-native-domain-retention"
+        },
+        "tree": "c99dd994d445905dbab62930943bc94753eb6b75"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 205127,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T220800Z",
+      "files": {
+        "y5-210mu-storage-kernel-20261129t101902z-1863-console.log": {
+          "sha256": "85c92aca8a40f9e55a97d27f754c7e34c8635c0a256575d3e45b6ebcf485aba2",
+          "bytes": 4504
+        },
+        "y5-210mu-storage-kernel-20261129t101902z-1863-controller.tar.zst": {
+          "sha256": "917a3e8b2ad6d02fe96eaca8f4f937ca6f375ccca8666545b46340705d88cf79",
+          "bytes": 11415
+        },
+        "y5-210mu-storage-kernel-20261129t101902z-1863-guest.tar.zst": {
+          "sha256": "e59c8facb7cf30c8ad35b7fcf0fa67c8c7a5dd107e640b4ab6de3a160ace9a17",
+          "bytes": 575808496
+        },
+        "y5-210mu-storage-kernel-20261129t101902z-1863-inventory.json": {
+          "sha256": "5392c3f2213103d798787a743150a76f8d366f4e99df7e78d8c2490f3a96c3e0",
+          "bytes": 42150960
+        },
+        "y5-210mu-storage-kernel-20261129t101902z-1863-SHA256SUMS": {
+          "sha256": "fc9c1661167ce8d759effd8fbcf0bee28de6a18cf17cb25f0caab6cb9dc7d58c",
+          "bytes": 508
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Standing owner authority to reclaim unneeded kernel workspaces and address build capacity; existing controller only after recorded preservation review"
+    }
+  },
+  "release-decision": "Authorize normal controller unpin/reclaim only for these seven inactive superseded fully preserved workspaces; independently reverify each immutable release through existing controller first",
+  "preserved": "Every guest file/mode/owner/mtime/symlink, full source and unstripped ELF, controller state and console; independent NAS readback",
+  "protected": "Current original E5 cellular5046, MT6990 integrated5b81, new boot-success6f4d/7abb, active/queued jobs, all other failures, parked WED and every frozen release artifact",
+  "frozen-cohort-or-release-bytes-changed": false,
+  "source-debug-restoration": "Exact complete guest archive on private NAS; extraction is a later separate operation, not performed here"
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "linux-input-inventory-sha256": "a2772fd3970a8574ab9a8f417a2870821ca73f6b868e223bc0ddd56551fbbc41",
+  "driver-input-inventory-sha256": "9295c9ff4d28d4db99096e0d87bc115717a24bea1ff09f782e1cb2c656603618",
+  "selection-kconfig-sha256": "49885edf7a97151554f663c5488bcb393e94f25324f8b9633e3c04e083c85eca",
+  "parents": {
+    "drivers/net/wireless/realtek/Kconfig": {
+      "before": "7ebd53c472d897076441e28f98a48abfda74e934829b8053fb539a821fe5d174",
+      "after": "68353e4f4b2850c4c763c38ca0677a56b9c097eab25996dbdb2506011e80586a",
+      "anchor": "endif # WLAN_VENDOR_REALTEK",
+      "replacement": "source \"drivers/net/wireless/realtek/rtl8189es/Kconfig\"\n\nendif # WLAN_VENDOR_REALTEK"
+    },
+    "drivers/net/wireless/realtek/Makefile": {
+      "before": "e8eb0b38a3470e9e14890db75124624741722e0dfca52734f00d742af5cf5bc1",
+      "after": "52b9eafd343720970e73378fe35f2cef4229cd6bfe1bb6a6ddb2d40ce3e633c2",
+      "anchor": "obj-$(CONFIG_RTW89)\t\t+= rtw89/",
+      "replacement": "obj-$(CONFIG_RTW89)\t\t+= rtw89/\nobj-$(CONFIG_RTL8189ES)\t\t+= rtl8189es/"
+    }
+  },
+  "linux-output-inventory-sha256": "ee7424ee265f4da94124e57467969fdd0cc3003a3756a299b760a03a0af8c5e1",
+  "linux-with-native-eeprom-inventory-sha256": "9f7e6ca8405ccbdab7018fc05031588e5a40748c10c65427dfb0e8a6d765d376",
+  "linux-output-entries": 92291
+}

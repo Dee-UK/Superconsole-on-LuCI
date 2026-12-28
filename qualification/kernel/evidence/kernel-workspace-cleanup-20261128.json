@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "evidence-class": "Observed authoritative controller cleanup after independently NAS preserved exact source/debug state",
+  "work-packet": "B-BLD-13 retention coordination / existing kernel backlog",
+  "authorising-record-commit": "2a39b6b78a5d0776bc20adec2d4b22677520ac76",
+  "common-linux-extra-source-check": "a2772fd3970a8574ab9a8f417a2870821ca73f6b868e223bc0ddd56551fbbc41",
+  "jobs": [
+    {
+      "job": "e5-250ma-dsa-e5-20261127t184137z-8f16",
+      "status": "succeeded",
+      "reclamation": {
+        "at": 1795857031.811251,
+        "bytes": 4017106944,
+        "release_manifest_sha256": "3a2e44253e4ac9feb61072d964ed58f2a11dc3d191d2694b43573cd276e49f6d",
+        "why": "before admission"
+      },
+      "archive-manifest-sha256": "3a2e44253e4ac9feb61072d964ed58f2a11dc3d191d2694b43573cd276e49f6d"
+    },
+    {
+      "job": "y5-210mu-native-kernel-20261127t232416z-8ca0",
+      "status": "succeeded",
+      "reclamation": {
+        "at": 1795857035.608146,
+        "bytes": 3969466368,
+        "release_manifest_sha256": "88088f31537e1c521f2a5b1dfb217b479f38526bb460ce31ffc86c3b5c4bb8d9",
+        "why": "scbuild clean"
+      },
+      "archive-manifest-sha256": "88088f31537e1c521f2a5b1dfb217b479f38526bb460ce31ffc86c3b5c4bb8d9"
+    },
+    {
+      "job": "er701-rtl8189es-native-stack-20261128t052426z-e855",
+      "status": "succeeded",
+      "reclamation": {
+        "at": 1795857031.020702,
+        "bytes": 1924509696,
+        "release_manifest_sha256": "0a947cebcc2e55b62ab85304ed8e23c15bb3d8db883a11eedccf7c1316cf1731",
+        "why": "scbuild clean"
+      },
+      "archive-manifest-sha256": "0a947cebcc2e55b62ab85304ed8e23c15bb3d8db883a11eedccf7c1316cf1731"
+    }
+  ],
+  "bytes-reclaimed": 9911083008,
+  "active-or-failed-jobs-reclaimed": false,
+  "frozen-cohorts-changed": false,
+  "additional-preservation": "Seven further superseded successful workspaces selected for read-only preservation before any pin release. Current cohort originals remain pinned.",
+  "historical-jobs-kept": [
+    "er701-kernel-20261126t124714z-1ac6",
+    "er701-kernel-20261126t124845z-27b2"
+  ],
+  "historical-kept-reason": "Controller refuses cleanup: not archived. Historical status says succeeded but result.exit_code=1 and artifact inventory is empty; not treated as validated successful compiles."
+}

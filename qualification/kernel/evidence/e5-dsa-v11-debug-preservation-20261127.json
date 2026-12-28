@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "job": "e5-250ma-dsa-e5-20261127t144835z-7c88",
+  "source-commit": "6a966107463102ec68959c1923d9b4b64dd1cf1a",
+  "origin-release-manifest-sha256": "eee605502a3e473556049939d69e2f7ff93d44c58b72073d04c994faf6bb0640",
+  "cache-sha256": "4d37247dde9a567082aaa32ce48b3f39af8aa9e4bdcfdc9f227366c5e4d31302",
+  "cache-bytes": 331072503,
+  "manifest-sha256": "6ac55b16725ee0ae59dc97018939f5655c344e6802718e125d20477110cab1a8",
+  "source-entry-count": 88005,
+  "output-entry-count": 12348,
+  "source-inventory-sha256": "da207ec1aebf11ace695896379317727e9fea81b771803a12e394d436e6af86f",
+  "output-inventory-sha256": "d484af358d5da269796bb13725a9edcb320d832a0524ce792bbbec9aff14083f",
+  "bootstrap-sha256": "71a6bb554d94a80b577aca3eba2039495ab84a9b0080624b0c521f8682355e04",
+  "all-archive-members-verified": true,
+  "omitted-generated-source-link": {
+    "target": "/work/source/linux",
+    "type": "symlink"
+  },
+  "scope": "Preserved development/debug state; not a clean release input or module compatibility claim",
+  "observed-date": "2026-11-27",
+  "private-cas": {
+    "cache": "e5-dsa-v11-engineering-state-v1",
+    "inventory": "e5-dsa-v11-engineering-inventory-v1"
+  },
+  "independent-nas-sha256-verification": true,
+  "current-workspace-inventories-match-cache": true,
+  "coverage": {
+    "preserved-exactly": [
+      "work/source/linux",
+      "work/output",
+      "work/product-bootstrap.cpio"
+    ],
+    "pinned-cas-inputs": [
+      "work/board",
+      "work/buttons",
+      "work/compiler",
+      "work/donor",
+      "work/recipe",
+      "work/reference"
+    ],
+    "released-artifacts-or-deterministically-regenerable": [
+      "work/certs",
+      "work/native-dt",
+      "work/native-features.config",
+      "work/source/reference"
+    ],
+    "failed-workspaces-affected": false,
+    "active-jobs-affected": false
+  }
+}

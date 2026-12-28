@@ -1,0 +1,12 @@
+{
+ "schema": 1,
+ "id": "ql:1",
+ "state": "connected",
+ "ipv4": {
+  "address": "192.0.2.4",
+  "prefix_length": 32
+ },
+ "dns": [],
+ "apn_from_sim": false,
+ "status_source": "cached"
+}

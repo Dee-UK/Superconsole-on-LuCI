@@ -1,0 +1,24 @@
+#!/bin/sh
+# superconsole-t750-backend: the radio capability gate read by radio_runtime.lua (heritage
+# format SUPERCONSOLE_RADIO_V1). Written only when the installed Quectel SDK library is the
+# accepted one for this profile; otherwise the backend stays disabled (adapter_disabled) and
+# the script exits non-zero, so OpenWrt keeps it and retries at the next boot or upgrade
+# (E5, 29 Nov: it ran before the unstripped modem runtime arrived and was then deleted).
+ABI=e5-qlril-c751236f
+LIB=/usr/lib/e5-radio/e5-modem-compat/lib/libqlril.so
+LIB_SHA256=c751236fcf010ec8d0b8d0bc7b7af55a8995e8bf8643904c8eaecae2ce1e74b4
+WORKER=/usr/libexec/superconsole/radio-snapshot
+DIR=${SUPERCONSOLE_DIR:-/etc/superconsole}
+have=$(sha256sum "$LIB" 2>/dev/null | cut -d' ' -f1)
+if [ "$have" != "$LIB_SHA256" ]; then
+	logger -t superconsole "radio capability not written: $LIB is not the accepted $ABI library"
+	exit 1
+fi
+worker=$(sha256sum "$WORKER" | cut -d' ' -f1)
+mkdir -p "$DIR" && chmod 0700 "$DIR"
+umask 077
+printf 'SUPERCONSOLE_RADIO_V1\nenabled=1\nlibrary_validated=1\nhardware_accepted=1\nabi=%s\nlibrary_sha256=%s\nworker_sha256=%s\n' \
+	"$ABI" "$LIB_SHA256" "$worker" > "$DIR/radio-capability.new" && chmod 0600 "$DIR/radio-capability.new" &&
+	mv "$DIR/radio-capability.new" "$DIR/radio-capability"
+logger -t superconsole "radio capability written ($ABI)"
+exit 0

@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: third IPv4 passthrough trial (bring-up overlay, handler release 10 content)",
+ "recorded": "2026-12-14",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "authority": "nsmith1979 authorised trial 3 at 12:14 under the 4 Dec ER701 completion delegation and ran every router step himself, including the final slot B reboot (about 12:50).",
+ "inputs": {
+  "overlay": "passthrough-files-r10.tar sha256 e4df91725362fd17...: e480da0a netifd handlers, sc-handoff-dhcp.sh (carrier DNS) and protocol/scpassthrough.js; core/UI/ACLs at 612e4af; t830-session.json with passthrough_ipv4 true",
+  "radiod": "2721dadc1c5349cf (612e4af)",
+  "image": "slot B 8166ef59, unchanged",
+  "client": "Windows laptop on a LAN port (DHCP); multi-cell lock off"
+ },
+ "observed": {
+  "install_12_16": "12 files installed and hash-checked; kernel accepted the bridge rule; passthrough supported; router mode, internet up; trial log capture process started",
+  "passthrough_12_21": "wan up in scpassthrough on ccmni1, no errors; public handoff address bound to the client MAC, gateway in the same /24; four fw4 handoff rules and the bridge table present; client 2 min lease renewed repeatedly; router internet up",
+  "client_reported_by_nsmith1979": "laptop held the public address, used non-router DNS servers, opened websites; LuCI showed the wan with protocol scpassthrough and the 169.254.2.1/16 placeholder; continuous use for about ten minutes without loss",
+  "undo_12_34": "radiod reported the passthrough session connected; the undo set router mode and then lost its SSH session when it removed the client's host route; later reads show it went on to restore the files and remove the trial backup but radiod, rpcd, netifd and dnsmasq were not restarted",
+  "look_12_42": "router mode config, image handler files and routed declaration restored, proxy_arp 0; radiod still advertised passthrough_ipv4 and rpcd still exposed the WAN mode methods; wan down",
+  "finish_12_46": "handoff state moved aside; radiod and rpcd restarted; network and dnsmasq reloaded; WAN not back within about one minute, then ifup wan; nsmith1979 rebooted slot B"
+ },
+ "findings": [
+  "Passthrough with handler release 10 content worked for about ten minutes with the carrier DNS fix; no dropout.",
+  "The trial log capture (logread -f -F) kept only 2 lines; the method does not work on this image.",
+  "The trial undo procedure was faulty: it removed the client host route from an SSH session carried over that route, and its detached launch used start-stop-daemon -x /bin/sh without a pid file (refused as already running). Both are corrected in run.ps1; the corrected undo is not yet exercised.",
+  "Unexplained: after a clean restart of radiod/rpcd and a network reload in router mode the WAN did not return without a reboot (as in trial 1). Not diagnosed; no log captured."
+ ],
+ "not_observed": ["the state after the reboot (pending a read-only look)", "any L2 fixture run"]
+}

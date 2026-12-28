@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-27",
+  "work-packet": "B-HW-E5-05",
+  "scope": "Reusable native TM1646 controller software; Y5 board binding remains provisional",
+  "source-lock": "platform/kernel/common/display/tm1646/source.lock.json",
+  "jobs": [
+    {
+      "job": "e5-250ma-native-display-checks-20261127t210126z-c343",
+      "source": {
+        "branch": "codex/post-alpha-kernel-qualification",
+        "commit": "ead8fd0a18c3330844b5fb8c37d7dd7d8a864966",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+        },
+        "tree": "3537ba90f20886e561e2a2a828b9ade4cdf0fa61"
+      },
+      "recipe-sha256": "5dd202e9a9a178e757fa9cb28dc724ea57584cd414bebcf22fe790263bd5ab1d",
+      "archive-manifest-sha256": "03143b12fce1ea31f9dcf54a24b8e6628a757e653b56c07e31fbe7c624d5c06f",
+      "artifact-count": 3,
+      "all-retrieved-artifact-hashes-match": true,
+      "independent-nas-verification": true,
+      "schema-tool-availability.json": {
+        "version": 1,
+        "tools": {
+          "yaml": false,
+          "jsonschema": false,
+          "dtschema": false
+        },
+        "full-dt-schema-qualification": "Not inferred from C/protocol tests"
+      },
+      "sanitizer-result": "PASS: 827 cases; 100 preserved glyph patterns, 144 RAM bits, 18-byte initialization/16-byte packet limit, brightness, every GPIO error, real callback generation/stop/teardown; ASan/UBSan; no hardware access"
+    },
+    {
+      "job": "e5-250ma-native-display-compile-20261127t210129z-bcd9",
+      "source": {
+        "branch": "codex/post-alpha-kernel-qualification",
+        "commit": "ead8fd0a18c3330844b5fb8c37d7dd7d8a864966",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+        },
+        "tree": "3537ba90f20886e561e2a2a828b9ade4cdf0fa61"
+      },
+      "recipe-sha256": "46b906898e2584dcbfe025ff5d18b47d293835d28d58f3238c75983fdc17e564",
+      "archive-manifest-sha256": "0fb54c3e520525a90bf4347f162bb05a4bd89b865ca5a35640e1dd07a8ffea34",
+      "artifact-count": 13,
+      "all-retrieved-artifact-hashes-match": true,
+      "independent-nas-verification": true,
+      "native-proof.json": {
+        "version": 1,
+        "native-controller-object": true,
+        "native-linedisp-object": true,
+        "warning-count": 0,
+        "module-namespace": "LINEDISP",
+        "board-binding-selected": false,
+        "driver-loaded": false,
+        "gpio-access": false,
+        "product-cohort-changed": false,
+        "hardware-qualified": false
+      }
+    },
+    {
+      "job": "er701-native-display-compile-20261127t210133z-0006",
+      "source": {
+        "branch": "codex/post-alpha-kernel-qualification",
+        "commit": "ead8fd0a18c3330844b5fb8c37d7dd7d8a864966",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+        },
+        "tree": "3537ba90f20886e561e2a2a828b9ade4cdf0fa61"
+      },
+      "recipe-sha256": "99198e7616a3ef320b0afd4de3d5b8847708deeb631f010141c5f747c548f954",
+      "archive-manifest-sha256": "5428da80470c6627b475ea4a117fb36be4f600a7a3d9e5a8fc7fc9ddd10bdf68",
+      "artifact-count": 13,
+      "all-retrieved-artifact-hashes-match": true,
+      "independent-nas-verification": true,
+      "native-proof.json": {
+        "version": 1,
+        "native-controller-object": true,
+        "native-linedisp-object": true,
+        "warning-count": 0,
+        "module-namespace": "LINEDISP",
+        "board-binding-selected": false,
+        "driver-loaded": false,
+        "gpio-access": false,
+        "product-cohort-changed": false,
+        "hardware-qualified": false
+      }
+    }
+  ],
+  "observed": [
+    "Native ARM64 controller and line-display objects compile with zero warnings on both pinned kernels",
+    "Standard LED class and LINEDISP module namespace supported on both kernels",
+    "827 real protocol/callback lifecycle cases pass ASan/UBSan, including all 100 preserved numeric patterns and complete 18-byte RAM initialization"
+  ],
+  "historical-evidence": [
+    "IMP-0012 display pattern provenance; manufacturer v1 protocol reference pinned separately in CAS"
+  ],
+  "unverified": [
+    "Fitted Y5 physical controller identity and electrical timing",
+    "Y5 LCD GPIO claims resolved in an admitted board binding",
+    "Full DT schema validation: yaml/jsonschema/dtschema absent in existing workers",
+    "Hardware output and physical button/display behavior"
+  ],
+  "product-cohorts-changed": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

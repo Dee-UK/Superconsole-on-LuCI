@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "source": "drivers/mtd/nandx/core/core_io.c",
+  "before": "561aad3cdcf9d42273157ef3cc205eca0ce77d8b9e467f41ed53d9292e883499",
+  "after": "95724f19c2b1f3c1ed2f2a76985559eb5c3d912efe33e44c29e5a4f0ea9a6655",
+  "scope": "Read-only internal boot-record media preflight; existing guards and flags unchanged"
+}

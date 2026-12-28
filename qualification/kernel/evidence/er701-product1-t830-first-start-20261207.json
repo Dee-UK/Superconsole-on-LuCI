@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: first T830 modem start on the local product kernel and image reaches MD ready (md1:4)",
+ "recorded": "2026-12-07",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "authority": "nsmith1979 (device owner) ran the start himself on slot B, after the steps and safeguards were described to him.",
+ "classification": {
+  "observed": "product-modem-start output, slot B, image of er701-product1-wifi-20261207.json",
+  "not_claimed": ["no network registration checked", "no data session", "no throughput", "diagnostic trial runtime only, not the product supervisor", "per-unit state is nsmith1979's own heritage snapshot on the overlay (bring-up decision, 7 Dec)"]
+ },
+ "method": {
+  "island": "vendor runtime from nsmith1979's private heritage image, staged to /opt/sc-t830/root on the overlay (58 MiB incl. per-unit modem state); chroot",
+  "modem_image": "private regular-file copy of md1img_b (83,886,080 B, read once and compared byte for byte with the partition), bound READ-ONLY at /dev/block/md1img and md1img_b; a write open was refused before any daemon started",
+  "factory_partitions": "never written: nvram and proinfo are bound to the private copies under mnt/vendor/nvram; md1img_b is only read",
+  "order": "nvram_daemon (exits after creating /tmp/nvram_init in 1 s), ccci_fsd 0 0 100, ccci_rpcd_com 0, ccci_mdinit 0; no respawn",
+  "rejected_approaches": ["read-only bind of the md1img_b device node (a read-only mount does not stop writes through a device node; the start's own check refused it)", "read-only loop device (no losetup in the image)"]
+ },
+ "observed": {
+  "before": "/sys/kernel/ccci/boot md1:0",
+  "after_4_s": "/sys/kernel/ccci/boot md1:4",
+  "kernel": "ccci fsm 'md_state change from 3 to 4'",
+  "vendor": "ccci_rpcd_com 'md status is: MD_STA_EV_READY'",
+  "daemons_after": {"ccci_fsd": "running", "ccci_rpcd_com": "running", "ccci_mdinit": "running", "nvram_daemon": "exited (one-shot)"},
+  "ccmni0_2": "down (no data session requested)",
+  "noise": "ccci_fsd reports missing optional MD config files (SAR tables, raw OTA, operator OTA under mnt/vendor/mdota*) with error 2; the modem reached ready regardless; rpc 'Unknown op_id=0x00004016' once"
+ },
+ "next": ["query SIM and registration read-only", "data session on ccmni through the heritage MIPC tools, then the radiod T830 provider", "product: owned procd supervisor and modem-runtime-t830 package; losetup (util-linux) in the image so md1img_b is read by label through a read-only loop instead of an 80 MiB copy"]
+}

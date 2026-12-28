@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: cellular WAN through the common product path (modem-t830 supervisor, superconsole-radiod t830session backend, netifd 'cellular' protocol, fw4 wan zone) carries LAN traffic for a 5-minute watch",
+ "recorded": "2026-12-07",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "classification": {
+  "observed": "product-wan-install (21:44) and product-modem-watch (21:45-21:51) outputs on slot B, diagnostic kernel 6.18.44-sc-mt6990.5 with the corrected MED owner",
+  "inference": "none beyond the outputs",
+  "not_claimed": ["boot-time start without any manual step (services were installed and started by the trip; the hands-off reboot test is next)", "release qualification (files staged on the overlay, not APKs; radiod is a diagnostic go1.26.9 build with empty Y5/MC7510 helper placeholders)", "session-helper admission (heritage island programs from nsmith1979's own unit)", "IPv6, authentication, SIM slot selection, reconnect after modem fault"]
+ },
+ "source": {
+  "branch_commits": ["7af713cd", "74a7f991"],
+  "radiod": {"build": "linux/arm64, CGO off, go1.26.9 (go.dev SHA-256 verified), GOPROXY file layout of the five go.sum modules", "sha256_prefix": "c66aede3090cabde", "tests": "go test -race ./session/... ./providers/t830/... ./cmd/superconsole-radiod/... passed on the VM"},
+  "staged_files_tar_sha256_prefix": "17b221427b0cccca",
+  "pending_shared_pr_consumed": "#54 at 638229db"
+ },
+ "observed": {
+  "supervisor": "modem-t830: preparing, starting, 'ready after 4s' (md1:4)",
+  "radiod": "session ready true; device profile provider mediatek-t830, connection t830session",
+  "netifd": "'cellular: wan up on ccmni1 (session t830:cid1)' about 17 s after READY; wan up=true, l3_device ccmni1; default route dev ccmni1",
+  "firewall": "default wan zone (networks wan wan6, mtu_fix 1); no hand-made nft rules (fw4_rules=0)",
+  "traffic": "ping 0% loss; DNS through dnsmasq; 15 samples over 334 s all ok; 'WATCH: link held for 5 minutes'",
+  "noted": "while radiod was not yet running, netifd logged repeated 'notify_proto ... Permission denied' from the cellular protocol's error path before the backoff took over; to be examined"
+ },
+ "next": ["hands-off test: boot slot B with nothing run by hand and watch wan come up", "APK packaging once the private island tar is registered", "T830 radio provider reader admission (B-RAD-02) for status and cell lock"]
+}

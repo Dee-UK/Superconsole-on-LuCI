@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "input-cas": "mc7510-alpha-complete-signing-input-v1",
+  "sha256": "14cf92c189ca32276a85f2d930dd1b7b7eb02865f4f0c01a5ce39b5625679bbf",
+  "bytes": 12564480,
+  "package-count": 39,
+  "native-netifd-payload-byte-matches-qualified-overlay": true,
+  "native-common-root-ACLs": true,
+  "packages": [
+    {
+      "name": "dnsmasq-2.93-r3.apk",
+      "sha256": "8c15e2340c841c1bff91c19e392f6e6368558640bd9b937753f443ca10b60569",
+      "origin": "corrected native SDK/fakeroot device input 3d2d125a"
+    },
+    {
+      "name": "firewall4-2025.03.17~b6e51575-r4.apk",
+      "sha256": "c75e5fc988a8070701b8ded89b79b5e16973f49a01f1d755ddb46c14022d9790",
+      "origin": "corrected native SDK/fakeroot device input 3d2d125a"
+    },
+    {
+      "name": "ip-full-6.18.0-r2.apk",
+      "sha256": "8185ace3253bb6b3a76ff57677736aac346156e8a3b8ac7719aea0323314db9e",
+      "origin": "authenticated official iproute2 dependency input ef43a192"
+    },
+    {
+      "name": "libbpf1-1.6.2-r1.apk",
+      "sha256": "e4293c51c3645e79c5fc70374a5dcd0d48426614fcd5778b2db4e325c075b0b7",
+      "origin": "authenticated official iproute2 dependency input ef43a192"
+    },
+    {
+      "name": "libcap-ng-0.8.4-r2.apk",
+      "sha256": "d81f2dee6a45c817646347c435b23a1a22d84fb6e66b54992e8351db8fdc32f9",
+      "origin": "authenticated official VPN dependency input e5cf2f2f"
+    },
+    {
+      "name": "libelf1-0.192-r1.apk",
+      "sha256": "c5232f4f5f95cf8897a467924e98072f6b0f05ffe69cf000c1540b88f2dcc77c",
+      "origin": "authenticated official iproute2 dependency input ef43a192"
+    },
+    {
+      "name": "liblua5.1.5-5.1.5-r11.apk",
+      "sha256": "296167f0475417a4e182020b551f9f5fd0f62d07760ee937b776842fb15a92ac",
+      "origin": "unchanged signed routed25 input; job69f8"
+    },
+    {
+      "name": "liblucihttp-lua-2023.03.15~9b5b683f-r1.apk",
+      "sha256": "b2fa3d2670cbce818c7d1ebdb14af31689adf008009da4d610363bd1f603f1fb",
+      "origin": "unchanged signed routed25 input; job69f8"
+    },
+    {
+      "name": "liblz4-1-1.10.0-r1.apk",
+      "sha256": "52fcd682a73e013f175893843e895ec1a706a805b22e90dd254ffe1a0eca6984",
+      "origin": "authenticated official VPN dependency input e5cf2f2f"
+    },
+    {
+      "name": "liblzo2-2.10-r5.apk",
+      "sha256": "b2910c7e485662bd29ad14440f145d2e067cc6e341ef4255b580a05dda801943",
+      "origin": "authenticated official VPN dependency input e5cf2f2f"
+    },
+    {
+      "name": "libopenssl3-3.5.9-r1.apk",
+      "sha256": "651a1c4be34feac5ecbaaaf7e8c97aa0b67207176ef4b2e7e36a0ff675294770",
+      "origin": "authenticated official VPN dependency input e5cf2f2f"
+    },
+    {
+      "name": "libubus-lua-2026.06.28~24864e78-r2.apk",
+      "sha256": "53f3124cd2281fc826c78dc1be64f019d5374a1d166bdc75cfbbbdeb8cea49e8",
+      "origin": "unchanged signed routed25 input; job69f8"
+    },
+    {
+      "name": "libuci-lua-2025.12.02~66127cd7-r1.apk",
+      "sha256": "eb6815cdc0529beab78b5491c10ca46e6d4c2f62632b434f0d73f61e840f5f78",
+      "origin": "unchanged signed routed25 input; job69f8"
+    },
+    {
+      "name": "lua-5.1.5-r11.apk",
+      "sha256": "7b524adb260c9c3b96eff8a0c2616c7f7b960a0ea4f1c7f4718281ee84414ede",
+      "origin": "unchanged signed routed25 input; job69f8"
+    },
+    {
+      "name": "luci-app-openvpn-26.331.75246~a3a5e96.apk",
+      "sha256": "cbdb51fbf426bb8a4b823c40527c166a957958c7ad00cc61ad79963e09b28dad",
+      "origin": "authenticated official VPN dependency input e5cf2f2f"
+    },
+    {
+      "name": "luci-app-superconsole-0.6.3-r1.apk",
+      "sha256": "030c5cd1c6ecff6edce69c514eeb60d407c8942a9e49d77f50b1fdba258e374e",
+      "origin": "unchanged signed routed25 input; job69f8"
+    },
+    {
+      "name": "luci-app-superconsole-0.6.3-r2.apk",
+      "sha256": "22ea7c12dc231af73b219ad14aee3459e0c969186e1c46d24a944efeb8409baf",
+      "origin": "unchanged signed routed25 input; job69f8"
+    },
+    {
+      "name": "luci-app-superconsole-heritage-0.3.1-r1.apk",
+      "sha256": "eb0d6fd0c8b03ecc15b1056b96520bedb8b72b08dba639800cb6cd4d2118a1d3",
+      "origin": "unchanged signed routed25 input; job69f8"
+    },
+    {
+      "name": "luci-app-superconsole-heritage-0.3.2-r2.apk",
+      "sha256": "f2dca4bd2a0d4635e8067d0949ef139f9363f3a9a1305cba50650bf69f7fcf09",
+      "origin": "unchanged signed routed25 input; job69f8"
+    },
+    {
+      "name": "luci-compat-26.331.75246~a3a5e96.apk",
+      "sha256": "1043dd156bde10610812fd99444cf8e87f89182b46d63a355983444ce37a7106",
+      "origin": "authenticated official VPN dependency input e5cf2f2f"
+    },
+    {
+      "name": "luci-lib-base-26.291.00660~5f05dd4.apk",
+      "sha256": "98efd53eae6f13d7760c96c83ecee6152b7514518e3a9856dfc6569402834e0b",
+      "origin": "unchanged signed routed25 input; job69f8"
+    },
+    {
+      "name": "luci-lib-ip-26.291.00660~5f05dd4.apk",
+      "sha256": "39d9effdda6a396a05b117446598f479cb2c915db4a4ef4ced8e6a9c7d330b05",
+      "origin": "unchanged signed routed25 input; job69f8"
+    },
+    {
+      "name": "luci-lib-jsonc-26.291.00660~5f05dd4.apk",
+      "sha256": "f9afe2cd2d2fa810b82bd65c1211ebb755376a28e5425ae60da606fa92d15c8b",
+      "origin": "unchanged signed routed25 input; job69f8"
+    },
+    {
+      "name": "luci-lib-nixio-26.291.00660~5f05dd4.apk",
+      "sha256": "de60c917d5c5116845359e96b547f8fa1dcc3ae0b3594e133f050b74d8541389",
+      "origin": "unchanged signed routed25 input; job69f8"
+    },
+    {
+      "name": "luci-lua-runtime-26.291.00660~5f05dd4.apk",
+      "sha256": "5b0a93dbffc422a100917c49b3b9fa8c58a1a16a60e6ad6e0d49c77edc9d4869",
+      "origin": "unchanged signed routed25 input; job69f8"
+    },
+    {
+      "name": "luci-theme-superconsole-0.14.2.2-r1.apk",
+      "sha256": "642b962ec2a6fd8047063df97a182620dbb7b195d0a1be7efd4ad6c5839189c2",
+      "origin": "unchanged signed routed25 input; job69f8"
+    },
+    {
+      "name": "nftables-json-1.1.6-r4.apk",
+      "sha256": "94f4d404e3fe64a3411179ce39ab0695bb38f65188273a5ee2a14bc4a50c6a58",
+      "origin": "corrected native SDK/fakeroot device input 3d2d125a"
+    },
+    {
+      "name": "openvpn-openssl-2.7.7-r2.apk",
+      "sha256": "7990e7beae842c3508b097575807ecc0797e5dfcb34d8cc6e2d28028a17d9bd9",
+      "origin": "corrected native SDK/fakeroot device input 3d2d125a"
+    },
+    {
+      "name": "superconsole-cellular-netifd-1.2.0-r4.apk",
+      "sha256": "a761b21f2645230b374048c68b9d568894d14d3c3b2c70213475736abef1fa71",
+      "origin": "native shared job superconsole-radiod-common-apks-20261203t101819z-3576; all outputs independently NAS read back"
+    },
+    {
+      "name": "superconsole-core-0.2.0-r10.apk",
+      "sha256": "d79ae67bdbd2f997cbd3bf302c52f75c011bef53eaf2f8ed10891502230afe3c",
+      "origin": "native shared job superconsole-radiod-common-apks-20261203t101819z-3576; all outputs independently NAS read back"
+    },
+    {
+      "name": "superconsole-device-mc7510-1.0.0-r3.apk",
+      "sha256": "c7ab8933e0d3261131d1072a538cb5d9f627bedf33804d2462effb7a2d772ed8",
+      "origin": "corrected native SDK/fakeroot device input 3d2d125a"
+    },
+    {
+      "name": "superconsole-keyring-0.1.0-r1.apk",
+      "sha256": "5f53dbf54ea71d0d54060f5bf35ff377a67f65790245160caaee12318b86fc75",
+      "origin": "unchanged signed routed25 input; job69f8"
+    },
+    {
+      "name": "superconsole-mc7510-firewall-1.0.0-r2.apk",
+      "sha256": "0e16799bfed08ad33eadbe2d32d1d29bdf5ae1102ec14761a3dbf509a568f227",
+      "origin": "corrected native SDK/fakeroot device input 3d2d125a"
+    },
+    {
+      "name": "superconsole-mc7510-nftables-1.0.0-r2.apk",
+      "sha256": "048b260ffdf4c33c67a6114bc97ace68d1afb48d23929a9a730e229c09602adb",
+      "origin": "corrected native SDK/fakeroot device input 3d2d125a"
+    },
+    {
+      "name": "superconsole-mc7510-radio-tools-1.0.0-r2.apk",
+      "sha256": "d17a9a0f77267b012509003571e7620b531ade72238ddebabe0f2acbcc7010d8",
+      "origin": "corrected native SDK/fakeroot device input 3d2d125a"
+    },
+    {
+      "name": "superconsole-mc7510-tun-5.4.238-r2.apk",
+      "sha256": "d9e098a044dade284d6478b9f8137a24fa4e3d12f26f8663f599448d6336b21a",
+      "origin": "corrected native SDK/fakeroot device input 3d2d125a"
+    },
+    {
+      "name": "superconsole-radiod-0.2.0-r8.apk",
+      "sha256": "35e1bb346ae635060dd8c8567a27c6fe6726eef299a3333f274fec95b4ee8efd",
+      "origin": "native shared job superconsole-radiod-common-apks-20261203t101819z-3576; all outputs independently NAS read back"
+    },
+    {
+      "name": "ucode-mod-lua-1.apk",
+      "sha256": "761353402cd102e18e6ba61ef01b958e8d352e078344b9007ef148d9baa84167",
+      "origin": "unchanged signed routed25 input; job69f8"
+    },
+    {
+      "name": "ucode-mod-socket-2026.01.16~85922056-r2.apk",
+      "sha256": "5d19123af0da6ab3b0830a28ca4620c5569e693db8980189167bc557587df23a",
+      "origin": "unchanged signed routed25 input; job69f8"
+    }
+  ],
+  "excluded-earlier-variants": "old r6 radio/r9 core/r1 netifd; nobody-owned MC module/policy and fw4/nft r3; earlier archives remain unchanged",
+  "no-signing-private-key-selected": true,
+  "native-build": {
+    "job": "superconsole-radiod-common-apks-20261203t101819z-3576",
+    "manifest-sha256": "b1fc661a0b96afcb5e5513639708fb9cbac34367c000a3bfac9dea3b5b27e679",
+    "artifacts": 12,
+    "all-independent-NAS-readback": true,
+    "source-cas": "superconsole-common-radio-renewal-src-v1",
+    "source-cas-sha256": "21d28b45756e5dcbe2eafa1ff152c4a1f829db42891c507e2fb8be461a139e86"
+  },
+  "status": "input selected for native signing; not a signed release or hardware admission"
+}

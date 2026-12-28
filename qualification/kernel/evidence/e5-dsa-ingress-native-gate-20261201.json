@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "observed-date": "2026-12-01",
+  "work-packets": [
+    "B-PPE-05",
+    "B-KRN-08 stage2"
+  ],
+  "source-commit": "62778b7f2685920bcd8ce8041daf1c42277fe943",
+  "job": "e5-250ma-dsa-checks-20261201t150222z-35d0",
+  "status": "succeeded",
+  "archive-manifest-sha256": "305ab3feef011b1cd75357c9721ea5baaff1779fd0222ee2217bdac8845234af",
+  "artifact-sums": {
+    "BUILD-STATUS.txt": "fc5eabdd6ebc7b5b76956c93e65ba561d2dc8e6a2b2752e856e74226f05e08d7",
+    "dsa-dt-negatives.txt": "56e03afda220e7ba78bbcecf9a2e53a0149cfc3e311fa10bbd01b25e8e5ba671",
+    "dsa-source.json": "2e5cd355bffeae58f0f3dbe6601a23ffaf1e5ae87c071127864ffdf6894a2247",
+    "mac-identity.json": "4338ac6cd0c421f8d816ec9a9ee4c45fde9931a7182d4096ee557eb57cece8ca",
+    "native-dsa-boundaries.txt": "def98dbdd09f2752dd9955daba3b3be1e2948a6da77b738b31e7a2d01fad56bc",
+    "native-dsa-vlan-reset.txt": "ef2d7701176ae6cba0182ed141a22058f54b70a6184313bd162e902aaa311230",
+    "variant-config-tests.txt": "b1c0783b1993e43f23280938602167c380614d927268d2949eab768689b6dd5d"
+  },
+  "independent-NAS-readback-verified": true,
+  "native-sanitizers": true,
+  "coverage": [
+    "actual per-MAC parser programming, either conduit, absent MACs, stale flags, preserved selectors, unchanged legacy branch",
+    "CPU tag stripping remains disabled",
+    "native tag/VLAN preservation, MDIO/error handling, switch ownership/configuration combinations",
+    "existing CPU5 VLAN/isolation and reset boundaries"
+  ],
+  "full-kernel-job": "e5-250ma-combined-kernel-20261201t150242z-4a61",
+  "hardware-qualified": false,
+  "device-modified": false,
+  "WED-resumed": false
+}

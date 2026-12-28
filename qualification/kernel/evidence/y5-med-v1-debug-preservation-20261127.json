@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "job": "y5-210mu-common-variant-20261127t160528z-25fb",
+  "entries": 106530,
+  "all-archive-members-verified": true,
+  "guest-state-unchanged-after-cache": true,
+  "scope": "Exact engineering source/debug state, not a product/firmware input",
+  "files": {
+    "y5-common-med-v1-engineering.json": {
+      "sha256": "ca63079cf69d072252a5efccd0af7b0598e0ff1d9f9f94a4078c94274a4b0cad",
+      "bytes": 18269057
+    },
+    "y5-common-med-v1-engineering.tar.zst": {
+      "sha256": "1f4fe26f45f7e470a78787493149511f2fb853a51764af7ea71271f689dcc155",
+      "bytes": 312941533
+    }
+  },
+  "observed-date": "2026-11-27",
+  "source-commit": "26486c28faa64662342284d70989ac0f4ff0f2be",
+  "independent-nas-sha256-verification": true,
+  "cache-cas-id": "y5-common-med-v1-engineering-state-v1",
+  "inventory-cas-id": "y5-common-med-v1-engineering-inventory-v1",
+  "preserved-paths": [
+    "work/source/linux",
+    "work/output",
+    "work/product-bootstrap.cpio"
+  ],
+  "omitted-generated-link": "output/source -> /work/source/linux",
+  "remaining-workspace-coverage": "All other original source/donor/tool inputs pinned in immutable job spec CAS; release outputs independently archived; no manual engineering edits",
+  "release-condition": "Official unpin after repository commit; controller independent NAS verification remains authoritative",
+  "failed-or-active-workspaces-affected": false
+}

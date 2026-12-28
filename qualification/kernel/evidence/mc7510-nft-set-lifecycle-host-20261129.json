@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "source-sha256": "944698259a414eacebfc63909712c727d733cc367187b72e1dbf2f6b89c251f5",
+  "actual-generated-bodies-equal-fixture": [
+    "nft_pipapo_prepare",
+    "nft_pipapo_commit",
+    "nft_pipapo_abort",
+    "nft_pipapo_destroy"
+  ],
+  "actual-routine-cases": 4096,
+  "unsafe-lifecycle-mutations-rejected": 6,
+  "sanitizers": true,
+  "allocation-RCU-and-element-ownership-boundaries": "explicit synthetic fixtures",
+  "Linux-RCU-qualified": false,
+  "concurrent-packet-path-qualified": false,
+  "module-loaded": false,
+  "full-fw4-qualified": false,
+  "hardware-accessed": false
+}

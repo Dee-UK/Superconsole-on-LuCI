@@ -1,0 +1,245 @@
+{
+ "schema": 1,
+ "note": "Files moved after import. tools/check-architecture.py follows these from provenance dest_path to the current path.",
+ "moves": [
+  {
+   "from": "product/superconsole/radio/engine/cmd/sc-radio-mc7510/firmware_test.go",
+   "to": "product/superconsole/radio/engine/providers/zte/firmware_test.go",
+   "packet": "B-RAD-04",
+   "commit_subject": "Select radio providers at runtime and separate operator tooling (B-RAD-04)",
+   "reason": "ZTE adapter moved from package main into providers/zte; the old command is a compatibility wrapper"
+  },
+  {
+   "from": "product/superconsole/radio/engine/cmd/sc-radio-mc7510/live.go",
+   "to": "product/superconsole/radio/engine/providers/zte/live.go",
+   "packet": "B-RAD-04",
+   "commit_subject": "Select radio providers at runtime and separate operator tooling (B-RAD-04)",
+   "reason": "ZTE adapter moved from package main into providers/zte; the old command is a compatibility wrapper"
+  },
+  {
+   "from": "product/superconsole/radio/engine/cmd/sc-radio-mc7510/main.go",
+   "to": "product/superconsole/radio/engine/providers/zte/main.go",
+   "packet": "B-RAD-04",
+   "commit_subject": "Select radio providers at runtime and separate operator tooling (B-RAD-04)",
+   "reason": "ZTE adapter moved from package main into providers/zte; the old command is a compatibility wrapper"
+  },
+  {
+   "from": "product/superconsole/radio/engine/cmd/sc-radio-mc7510/main_test.go",
+   "to": "product/superconsole/radio/engine/providers/zte/main_test.go",
+   "packet": "B-RAD-04",
+   "commit_subject": "Select radio providers at runtime and separate operator tooling (B-RAD-04)",
+   "reason": "ZTE adapter moved from package main into providers/zte; the old command is a compatibility wrapper"
+  },
+  {
+   "from": "product/superconsole/radio/engine/cmd/sc-radio-mc7510/release_test.go",
+   "to": "product/superconsole/radio/engine/providers/zte/release_test.go",
+   "packet": "B-RAD-04",
+   "commit_subject": "Select radio providers at runtime and separate operator tooling (B-RAD-04)",
+   "reason": "ZTE adapter moved from package main into providers/zte; the old command is a compatibility wrapper"
+  },
+  {
+   "from": "product/superconsole/radio/engine/cmd/sc-radio-mc7510/scenario_test.go",
+   "to": "product/superconsole/radio/engine/providers/zte/scenario_test.go",
+   "packet": "B-RAD-04",
+   "commit_subject": "Select radio providers at runtime and separate operator tooling (B-RAD-04)",
+   "reason": "ZTE adapter moved from package main into providers/zte; the old command is a compatibility wrapper"
+  },
+  {
+   "from": "product/superconsole/radio/engine/cmd/sc-radio-mc7510/simmodem.go",
+   "to": "product/superconsole/radio/engine/providers/zte/simmodem.go",
+   "packet": "B-RAD-04",
+   "commit_subject": "Select radio providers at runtime and separate operator tooling (B-RAD-04)",
+   "reason": "ZTE adapter moved from package main into providers/zte; the old command is a compatibility wrapper"
+  },
+  {
+   "from": "product/superconsole/radio/engine/cmd/superconsole-radio/main.go",
+   "to": "product/superconsole/radio/engine/providers/t750/console.go",
+   "packet": "B-RAD-04",
+   "commit_subject": "Select radio providers at runtime and separate operator tooling (B-RAD-04)",
+   "reason": "T750 console moved from package main into providers/t750; the old command is a compatibility wrapper"
+  },
+  {
+   "from": "devices/mc7510/heritage/lib/mc7510bootstrap/qualification.go",
+   "to": null,
+   "adr": "ADR-0027",
+   "reason": "on-boot acceptance run replaced by signed admission and boot health (2417260c); retired under the 66-safeguard standard"
+  },
+  {
+   "from": "devices/mc7510/heritage/lib/mc7510bootstrap/qualification_test.go",
+   "to": null,
+   "adr": "ADR-0027",
+   "reason": "on-boot acceptance run replaced by signed admission and boot health (2417260c); retired under the 66-safeguard standard"
+  },
+  {
+   "from": "product/superconsole/radio/engine/providers/t830/channels.go",
+   "to": "product/superconsole/radio/engine/mipc/channels.go",
+   "reason": "The shared MIPC channel reader returns the common carrier topology."
+  },
+  {
+   "from": "product/superconsole/radio/FIRST-READ.md",
+   "to": null,
+   "adr": "ADR-0029",
+   "reason": "Retire the unreferenced first-read experiment after native APK integration."
+  },
+  {
+   "to": "product/superconsole/backends/t750/src/band-packet.h",
+   "reason": "The packaged T750 backend owns this source.",
+   "from": "product/superconsole/radio/band-packet.h"
+  },
+  {
+   "to": "product/superconsole/backends/t750/src/cellular-ia.c",
+   "reason": "The packaged T750 backend owns this source.",
+   "from": "product/superconsole/radio/cellular-ia.c"
+  },
+  {
+   "to": "product/superconsole/backends/t750/src/cellular-roaming.c",
+   "reason": "The packaged T750 backend owns this source.",
+   "from": "product/superconsole/radio/cellular-roaming.c"
+  },
+  {
+   "to": "product/superconsole/backends/t750/src/cellular-sdk.c",
+   "reason": "The packaged T750 backend owns this source.",
+   "from": "product/superconsole/radio/cellular-sdk.c"
+  },
+  {
+   "from": "product/superconsole/radio/first-read.lua",
+   "to": null,
+   "adr": "ADR-0029",
+   "reason": "Retire the unreferenced first-read experiment after native APK integration."
+  },
+  {
+   "to": "product/superconsole/backends/t750/src/provider-epoch.h",
+   "reason": "The packaged T750 backend owns this source.",
+   "from": "product/superconsole/radio/provider-epoch.h"
+  },
+  {
+   "from": "product/superconsole/radio/radio-acceptance.lua",
+   "to": null,
+   "adr": "ADR-0029",
+   "reason": "Retire the unreferenced first-read experiment after native APK integration."
+  },
+  {
+   "to": "product/superconsole/backends/t750/src/radio-config.c",
+   "reason": "The packaged T750 backend owns this source.",
+   "from": "product/superconsole/radio/radio-config.c"
+  },
+  {
+   "from": "product/superconsole/radio/radio-first-read-run.c",
+   "to": null,
+   "adr": "ADR-0029",
+   "reason": "Retire the unreferenced first-read experiment after native APK integration."
+  },
+  {
+   "to": "product/superconsole/backends/t750/src/radio-profile.h",
+   "reason": "The packaged T750 backend owns this source.",
+   "from": "product/superconsole/radio/radio-profile.h"
+  },
+  {
+   "from": "product/superconsole/radio/radio-reader.lua",
+   "to": null,
+   "adr": "ADR-0029",
+   "reason": "Retire the unreferenced first-read experiment after native APK integration."
+  },
+  {
+   "to": "product/superconsole/backends/t750/src/radio-snapshot.c",
+   "reason": "The packaged T750 backend owns this source.",
+   "from": "product/superconsole/radio/radio-snapshot.c"
+  },
+  {
+   "from": "product/superconsole/radio/rollback-first-read.lua",
+   "to": null,
+   "adr": "ADR-0029",
+   "reason": "Retire the unreferenced first-read experiment after native APK integration."
+  },
+  {
+   "to": "product/superconsole/backends/t750/src/sms-backlog.h",
+   "reason": "The packaged T750 backend owns this source.",
+   "from": "product/superconsole/radio/sms-backlog.h"
+  },
+  {
+   "to": "product/superconsole/backends/t750/src/sms-read-gate.h",
+   "reason": "The packaged T750 backend owns this source.",
+   "from": "product/superconsole/radio/sms-read-gate.h"
+  },
+  {
+   "to": "product/superconsole/backends/t750/src/sms-read.c",
+   "reason": "The packaged T750 backend owns this source.",
+   "from": "product/superconsole/radio/sms-read.c"
+  },
+  {
+   "to": "product/superconsole/backends/t750/src/sms-receive.c",
+   "reason": "The packaged T750 backend owns this source.",
+   "from": "product/superconsole/radio/sms-receive.c"
+  },
+  {
+   "to": "product/superconsole/backends/t750/src/sms-write.c",
+   "reason": "The packaged T750 backend owns this source.",
+   "from": "product/superconsole/radio/sms-write.c"
+  },
+  {
+   "from": "product/superconsole/radio/engine/drivers/mc7510/modem/cell-lock-native.c",
+   "to": "product/superconsole/radio/engine/mipc/helpers/cell-lock-native.c",
+   "reason": "Shared by native T830 and retained ZTE providers."
+  },
+  {
+   "from": "product/superconsole/radio/engine/drivers/mc7510/modem/network-scan-native.c",
+   "to": "product/superconsole/radio/engine/mipc/helpers/network-scan-native.c",
+   "reason": "Shared by native T830 and retained ZTE providers."
+  },
+  {
+   "from": "product/superconsole/radio/engine/mc7510/control/control.go",
+   "to": "product/superconsole/radio/engine/control/control.go",
+   "reason": "Shared by native T830 and retained ZTE providers."
+  },
+  {
+   "from": "product/superconsole/radio/engine/mc7510/control/control_test.go",
+   "to": "product/superconsole/radio/engine/control/control_test.go",
+   "reason": "Shared by native T830 and retained ZTE providers."
+  },
+  {
+   "from": "product/superconsole/radio/engine/mc7510/control/journal.go",
+   "to": "product/superconsole/radio/engine/control/journal.go",
+   "reason": "Shared by native T830 and retained ZTE providers."
+  },
+  {
+   "from": "product/superconsole/radio/engine/mc7510/control/lock_intent_test.go",
+   "to": "product/superconsole/radio/engine/control/lock_intent_test.go",
+   "reason": "Shared by native T830 and retained ZTE providers."
+  },
+  {
+   "from": "product/superconsole/radio/engine/mc7510/control/session_lease.go",
+   "to": "product/superconsole/radio/engine/control/session_lease.go",
+   "reason": "Shared by native T830 and retained ZTE providers."
+  },
+  {
+   "from": "product/superconsole/radio/engine/mc7510/control/session_lease_test.go",
+   "to": "product/superconsole/radio/engine/control/session_lease_test.go",
+   "reason": "Shared by native T830 and retained ZTE providers."
+  },
+  {
+   "from": "product/superconsole/radio/engine/mc7510/control/sim/sim.go",
+   "to": "product/superconsole/radio/engine/mc7510/sim/sim.go",
+   "reason": "ZTE simulator stays with the retained modem adapter."
+  },
+  {
+   "from": "product/superconsole/radio/engine/mc7510/control/sim/zte.go",
+   "to": "product/superconsole/radio/engine/mc7510/sim/zte.go",
+   "reason": "ZTE simulator stays with the retained modem adapter."
+  },
+  {
+   "from": "product/superconsole/radio/engine/mc7510/scan/decode.go",
+   "to": "product/superconsole/radio/engine/mipc/scan/decode.go",
+   "reason": "Shared by native T830 and retained ZTE providers."
+  },
+  {
+   "from": "product/superconsole/radio/engine/mc7510/scan/scan.go",
+   "to": "product/superconsole/radio/engine/mipc/scan/scan.go",
+   "reason": "Shared by native T830 and retained ZTE providers."
+  },
+  {
+   "from": "product/superconsole/radio/engine/mc7510/scan/scan_test.go",
+   "to": "product/superconsole/radio/engine/mipc/scan/scan_test.go",
+   "reason": "Shared by native T830 and retained ZTE providers."
+  }
+ ]
+}

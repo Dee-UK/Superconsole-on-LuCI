@@ -1,0 +1,87 @@
+{
+  "scope": "Private ER701 slot B test, no hardware result or production qualification",
+  "jobs": {
+    "er701-board-stage-20261220t204229z-a434": {
+      "archive_manifest_sha256": "e900f684005fb46ae8a0bf992490cc1c4edf0ce3485cd31a62e320d9b9c90699",
+      "commit": "7e2bd0e36d769fc5c24d7573604520a4ee3aaab9"
+    },
+    "openwrt-25.12.6-sign-replay-er701-20261220t204231z-c168": {
+      "archive_manifest_sha256": "7d15e245b0d392c430509ec36912af35ed8a42fbc5cdf0250d7fcb1439e0088f",
+      "commit": "7e2bd0e36d769fc5c24d7573604520a4ee3aaab9"
+    },
+    "openwrt-25.12.6-sign-replay-er701-heritage-20261220t204234z-3505": {
+      "archive_manifest_sha256": "3082cd5015103eda785d13c00ffb63a4c379c84d36cfbdba0e5ef39f0f18c44d",
+      "commit": "7e2bd0e36d769fc5c24d7573604520a4ee3aaab9"
+    },
+    "openwrt-25.12.6-distribution-er701-20261220t204508z-cd66": {
+      "archive_manifest_sha256": "1e7297905da59db2b950b1c918fd24c7199e61add4b495563818b38646633f36",
+      "commit": "9d7ac0e00a088e14156a4001011f7178f44d4bbc"
+    },
+    "openwrt-25.12.6-trial-er701-20261220t205643z-1e99": {
+      "archive_manifest_sha256": "9f79b1bc5baa9d7b7fe80c7ba10f4f5d57066c1d142a8d54908e5db561c1d14b",
+      "commit": "9b30e450c3143fc29351870e32c442b253757ee6"
+    },
+    "openwrt-25.12.6-sign-er701-trial-20261220t205726z-8289": {
+      "archive_manifest_sha256": "d032fbc66dc681b9949292118eff234f4f95726e460ab3bff426803790c61d14",
+      "commit": "12e4de4f46d740bb146d2013768fad6243c6c917"
+    }
+  },
+  "source": "eebf7731aaeda984631ed06980bff0dee8ffaee0",
+  "kernel": "6.18.44-sc-mt6990.6",
+  "cohort": "er701-6.18.44-sc-integrated.2",
+  "packages": 160,
+  "modules": 33,
+  "heritage_files": 30,
+  "lk_checks": {
+    "unsigned_prefix_identical": true,
+    "signed_contents_identical": true,
+    "only_signature_differs": true,
+    "signatures_randomised": true,
+    "cert1_is_stock": true,
+    "fits_boot_b": true
+  },
+  "signature": "LK boot_b only. Verify the entire kit against the digest on issue 5.",
+  "boot_b-signed.img": "4e87e11c9e793e933394200d00b24e07f9b9b7bdfe3e98f93063f53b4bbd157f",
+  "boot_b-unsigned": "2c339b9aa031e9726cab6f97afb4c581af25efd4ec7212e2ca136e5c62049d92",
+  "rootfs_b.img": "535d371bcd610e8168dc71353fe49ff4f1c10a23ca15acaf42efcd896311fcff",
+  "squashfs": "fbae72ca83b36ef74dd7f568adcd5e98060383856a6e1ffd2c549b1c0dfdc28c",
+  "hardware_qualified": false,
+  "schema": 1,
+  "date": "2026-12-20",
+  "session": "Principal / codex/er701-slot-b-trial",
+  "hardware_owner": "nsmith1979",
+  "historical": "er701-image-integrated2-20261218.json records the original boot length and unsigned digest prefix. Both match. The complete historical unsigned digest was not in that record.",
+  "distribution": "OpenWrt 25.12.6",
+  "distribution_findings": [],
+  "trial_findings": [],
+  "installed": {
+    "luci-app-superconsole": "0.6.3-r22",
+    "luci-app-superconsole-heritage": "0.3.2-r17",
+    "modem-runtime-t830": "0.1.0-r26",
+    "superconsole-cellular-netifd": "1.2.0-r13",
+    "superconsole-core": "0.2.0-r26",
+    "superconsole-device-er701": "1.0.0-r4",
+    "superconsole-mipc-scan": "0.2.0-r50",
+    "superconsole-radiod": "0.2.0-r50",
+    "superconsole-t830-helpers": "0.1.0-r2"
+  },
+  "overlay_offset": 9043968,
+  "release_admission": false,
+  "deployment_authorised": false,
+  "observed": [
+    "Board stage a434 preserved the integrated.2 kernel. Ten board tests, 18 handoff checks and 34 T830 checks in Linux passed.",
+    "Controller refused stale toolchain in d145. cd66 matched the full tools identity and passed APK, exact-module and capability checks.",
+    "Trial 1e99 matched Heritage source and dependencies, checked the diagnostic runner and four native workers, and verified both regulatory files against the cohort keys. Both negative controls passed.",
+    "Stock and Heritage LK replays and two candidate signatures passed. Private NAS and GitHub readback matched."
+  ],
+  "limits": [
+    "Module packaging only. Release assembly refused because the native DSA selection requires v3 runtime admission. The hardware trial reproduces a pinned unsigned boot and does not change that decision.",
+    "Private T830 root, firmware cache and unit inputs stay with nsmith1979. Preserve stock A and back up B before testing. No device operation or cold boot observed on this pair."
+  ],
+  "kit": {
+    "asset": 912533104,
+    "name": "er701-common-eebf7731-cd66-slot-b.tar",
+    "sha256": "9e5be0e5ff1879c24c5dd73de80b3db17c32ab6c9a25495be2d185687187343b",
+    "handoff": "https://github.com/Dee-UK/superconsole/issues/5#issuecomment-7894439983"
+  }
+}

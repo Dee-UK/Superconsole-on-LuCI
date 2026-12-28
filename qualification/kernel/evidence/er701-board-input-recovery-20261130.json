@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "work-packet": "B-KRN-20 / B-PPE-04",
+  "historical-reference": {
+    "repository": "Dee-UK/luci-superconsole",
+    "commit": "20c4bdb4f22115f0cd785604a4ee187ddf510885",
+    "paths": [
+      "scripts/verify-er701-signed-boot.py",
+      "scripts/prepare-er701-board.py",
+      "scripts/compare-er701-kernel-platform.py",
+      "device/er701-wifi/assemble.py"
+    ],
+    "stock-boot-sha256": "db80a63359b9292c79f58b87f3b3acb2137b5d008c993df7bf0e25c51a57d127",
+    "stock-DT-sha256": "7263eef8c798833c2083dab1a06f7c78b8ef059b845af7f8f6f44d6ebe7541b2",
+    "historical-raw-paths": [
+      "work/er701-soak-20261108/candidate/er701-openwrt.dtb",
+      "work/er701-b-diag-trial-20261106/backups/boot_b.bin",
+      "ER701/firmware/ER701-decrypted.bin.parts/boot_a.bin"
+    ]
+  },
+  "observed-recovery": {
+    "ignored-local-work-er701-files": 824,
+    "DT-or-boot-candidates-in-those-files": 0,
+    "named-ER701-return-ZIP": {
+      "bytes": 22137,
+      "members": 6,
+      "board-or-boot-payload": false
+    },
+    "original-Codex-files-inspected-by-name": 11435,
+    "matching-board-input-recovered": false,
+    "already-recovered-Git-MT6990-DTs-reexamined": [
+      {
+        "source-git-blob": "1a524431c6c4712834562e10e16c9c95aa623f2b",
+        "bytes": 125420,
+        "fdt-total": 125420,
+        "sha256": "fdab289122cee0e61288330b1b464c2e7fe41e7785e84fab6261b32c133e8b53",
+        "exact-historical-match": false,
+        "root-compatible": [
+          "mediatek,evb6990_cpe_mt7990_emmc",
+          "mediatek,mt6990",
+          ""
+        ]
+      },
+      {
+        "source-git-blob": "1c6c5330bd3e71643339fde6a1750d9367279a8a",
+        "bytes": 127100,
+        "fdt-total": 127100,
+        "sha256": "293e155fbcd9b6b5c18064170158ca102b92fde84d1ee4f05ec409303335eb3c",
+        "exact-historical-match": false,
+        "root-compatible": [
+          "mediatek,evb6990_wifi_only",
+          "mediatek,mt6990",
+          ""
+        ]
+      },
+      {
+        "source-git-blob": "76c0d2823aa84918dccab3a33d00665e6cdbaec8",
+        "bytes": 124628,
+        "fdt-total": 124628,
+        "sha256": "b2adfde13fd73321e1bdcf5c277ff5efd4fab7b3d6fabe2823611860cf13d567",
+        "exact-historical-match": false,
+        "root-compatible": [
+          "mediatek,evb6990_cpe_emmc",
+          "mediatek,mt6990",
+          ""
+        ]
+      },
+      {
+        "source-git-blob": "90af912f6dd7a573c49c793578d55698300ac69b",
+        "bytes": 107407,
+        "fdt-total": 107407,
+        "sha256": "15c59743695a5d31ca47aded504a170a1a5aea0ba431e8424db4a94ae0e358ad",
+        "exact-historical-match": false,
+        "root-compatible": [
+          "mediatek,fpga6990_64_emmc",
+          "mediatek,mt6990",
+          ""
+        ]
+      },
+      {
+        "source-git-blob": "97dc7cbb95bd31ec82873d9813d1bf7f3440bd71",
+        "bytes": 127994,
+        "fdt-total": 127994,
+        "sha256": "41fb9a4f4e6b05e07dd190d1cda219ad13a7bf3200d30de59985e777ffb530d6",
+        "exact-historical-match": false,
+        "root-compatible": [
+          "mediatek,evb6990_cpe",
+          "mediatek,mt6990",
+          ""
+        ]
+      },
+      {
+        "source-git-blob": "9a75aa8c4144a5643a3a5bfe0027b594148d6585",
+        "bytes": 128916,
+        "fdt-total": 128916,
+        "sha256": "dfc7cff840788dd722fb0d9cba761ea84482e2f84663664c79e9e69bab15f570",
+        "exact-historical-match": false,
+        "root-compatible": [
+          "mediatek,evb6990_mifi",
+          "mediatek,mt6990",
+          ""
+        ]
+      },
+      {
+        "source-git-blob": "cdd2554eaced111d2b3a5a63824b67ab6a0a264a",
+        "bytes": 109582,
+        "fdt-total": 109582,
+        "sha256": "20ee2c43336cc308a381aa19ba672611cb29f8e866cc69f7612b87ffca652adf",
+        "exact-historical-match": false,
+        "root-compatible": [
+          "mediatek,fpga6990_64",
+          "mediatek,mt6990",
+          ""
+        ]
+      },
+      {
+        "source-git-blob": "eefff3a42eba1f6f9c0b8a321deb1192de5cab3f",
+        "bytes": 130885,
+        "fdt-total": 130885,
+        "sha256": "496b9df3a584da90c4c3dc3fc2297ea2ac2ce5502406b828e7538bce5225245e",
+        "exact-historical-match": false,
+        "root-compatible": [
+          "mediatek,evb6990_mifi_emmc_mt6639",
+          "mediatek,mt6990",
+          ""
+        ]
+      },
+      {
+        "source-git-blob": "f55a6ea735d178a3daf1f78f69b72f98c5556e93",
+        "bytes": 127688,
+        "fdt-total": 127688,
+        "sha256": "d2387bc96d4287db973fd50250653cb26b4cd90c045e2f89181e310b2a56023a",
+        "exact-historical-match": false,
+        "root-compatible": [
+          "mediatek,evb6990_cpe_mt7990",
+          "mediatek,mt6990",
+          ""
+        ]
+      }
+    ],
+    "larger-Git-embedded-MT6990-DTs": [
+      {
+        "source-git-blob": "a2059fd748b578f551e6640c21d8d447279a3d01",
+        "view": "raw",
+        "offset": 6385728,
+        "bytes": 127156,
+        "sha256": "751e8f76580cb89c9f1b0d85c16e1efbc31d639c6078f4dae8afeae1f4ddefae",
+        "exact-historical-target-match": false,
+        "compatible": [
+          "mediatek,evb6990_cpe_mt7990_emmc",
+          "mediatek,mt6990",
+          ""
+        ]
+      },
+      {
+        "source-git-blob": "b467e108cbd5248159af77399cc472040a8b2652",
+        "view": "raw",
+        "offset": 98982256,
+        "bytes": 127156,
+        "sha256": "751e8f76580cb89c9f1b0d85c16e1efbc31d639c6078f4dae8afeae1f4ddefae",
+        "exact-historical-target-match": false,
+        "compatible": [
+          "mediatek,evb6990_cpe_mt7990_emmc",
+          "mediatek,mt6990",
+          ""
+        ]
+      },
+      {
+        "source-git-blob": "ee163d46114229258fd6cd9d757ffeb9c74844d4",
+        "view": "raw",
+        "offset": 6385728,
+        "bytes": 127156,
+        "sha256": "751e8f76580cb89c9f1b0d85c16e1efbc31d639c6078f4dae8afeae1f4ddefae",
+        "exact-historical-target-match": false,
+        "compatible": [
+          "mediatek,evb6990_cpe_mt7990_emmc",
+          "mediatek,mt6990",
+          ""
+        ]
+      }
+    ],
+    "orphan-boot-objects-parent-provenance-found": false,
+    "NAS-additional-Master-roots": "Read-only depth4 inventory found only previously known Kernel-Archive/ER701 and SuperConsole/releases/er701; not an exhaustive NAS search"
+  },
+  "inference": "Matching input remains unrecovered; generic compatibles and orphan boot blobs cannot establish ER701 wiring or identity. No board binding is fabricated from these candidates.",
+  "reused-software-input": "platform/kernel/mt6990/integrated-1.lock.json",
+  "next-meaningful-input": "Recover an actual preserved ER701 boot/DT/layout/calibration set, or a read-only current capture under an available authorized hardware session; valid reconstruction need not match historical hashes.",
+  "new-compiler-job-started": false,
+  "device-contacted": false,
+  "frozen-cohorts-changed": false,
+  "firmware-admitted": false
+}

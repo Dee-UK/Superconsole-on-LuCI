@@ -1,0 +1,261 @@
+{
+ "schema": 1,
+ "date": "2026-12-10",
+ "scope": "Temporary product pages, not hardware deployment acceptance",
+ "observed": {
+  "retained_capture_replay": [
+   {
+    "file": "batch2-selector-sweep.private.log",
+    "scope": "performance",
+    "input_reports": 4,
+    "parsed": [
+     "grants",
+     "lte_rate",
+     "nr_rate",
+     "rlc"
+    ],
+    "unexpected_unavailable": []
+   },
+   {
+    "file": "batch2-selector-sweep.private.log",
+    "scope": "health",
+    "input_reports": 9,
+    "parsed": [
+     "lte_bler",
+     "lte_handover",
+     "lte_rach",
+     "lte_rrc",
+     "nr_bler",
+     "nr_handover",
+     "nr_rach",
+     "nr_rrc",
+     "scg"
+    ],
+    "unexpected_unavailable": []
+   },
+   {
+    "file": "batch3-paired-layers.private.log",
+    "scope": "performance",
+    "input_reports": 1,
+    "parsed": [
+     "lte_rate"
+    ],
+    "unexpected_unavailable": []
+   },
+   {
+    "file": "batch4-timed-throughput.private.log",
+    "scope": "performance",
+    "input_reports": 2,
+    "parsed": [
+     "lte_rate",
+     "rlc"
+    ],
+    "unexpected_unavailable": []
+   },
+   {
+    "file": "batch5-nsa-sweep.private.log",
+    "scope": "performance",
+    "input_reports": 4,
+    "parsed": [
+     "grants",
+     "lte_rate",
+     "nr_rate",
+     "rlc"
+    ],
+    "unexpected_unavailable": []
+   },
+   {
+    "file": "batch5-nsa-sweep.private.log",
+    "scope": "health",
+    "input_reports": 6,
+    "parsed": [
+     "lte_bler",
+     "nr_bler",
+     "nr_handover",
+     "nr_rach",
+     "nr_rrc",
+     "scg"
+    ],
+    "unexpected_unavailable": []
+   },
+   {
+    "file": "batch6-nsa-paired.private.log",
+    "scope": "performance",
+    "input_reports": 2,
+    "parsed": [
+     "nr_rate",
+     "rlc"
+    ],
+    "unexpected_unavailable": []
+   },
+   {
+    "file": "batch7-nsa-paired-rx.private.log",
+    "scope": "performance",
+    "input_reports": 1,
+    "parsed": [
+     "rlc"
+    ],
+    "unexpected_unavailable": []
+   },
+   {
+    "file": "batch7-nsa-paired-rx.private.log",
+    "scope": "health",
+    "input_reports": 4,
+    "parsed": [
+     "lte_bler",
+     "nr_bler",
+     "nr_rach",
+     "scg"
+    ],
+    "unexpected_unavailable": []
+   },
+   {
+    "file": "batch9-controlled-transfer.private.log",
+    "scope": "performance",
+    "input_reports": 1,
+    "parsed": [
+     "rlc"
+    ],
+    "unexpected_unavailable": []
+   },
+   {
+    "file": "batch-a-selectors-1-12.private.log",
+    "scope": "performance",
+    "input_reports": 2,
+    "parsed": [
+     "lte_rate",
+     "nr_rate"
+    ],
+    "unexpected_unavailable": []
+   },
+   {
+    "file": "batch-a-selectors-1-12.private.log",
+    "scope": "health",
+    "input_reports": 1,
+    "parsed": [
+     "nr_bler"
+    ],
+    "unexpected_unavailable": []
+   },
+   {
+    "file": "batch-b-paired.private.log",
+    "scope": "performance",
+    "input_reports": 2,
+    "parsed": [
+     "grants",
+     "lte_rate"
+    ],
+    "unexpected_unavailable": []
+   },
+   {
+    "file": "batch-b-paired.private.log",
+    "scope": "health",
+    "input_reports": 1,
+    "parsed": [
+     "lte_bler"
+    ],
+    "unexpected_unavailable": []
+   },
+   {
+    "file": "batch-c-selectors-13-23.private.log",
+    "scope": "performance",
+    "input_reports": 1,
+    "parsed": [
+     "rlc"
+    ],
+    "unexpected_unavailable": []
+   },
+   {
+    "file": "batch-c-selectors-13-23.private.log",
+    "scope": "health",
+    "input_reports": 7,
+    "parsed": [
+     "lte_handover",
+     "lte_rach",
+     "lte_rrc",
+     "nr_handover",
+     "nr_rach",
+     "nr_rrc",
+     "scg"
+    ],
+    "unexpected_unavailable": []
+   },
+   {
+    "file": "batch-d-controlled-transfer.private.log",
+    "scope": "performance",
+    "input_reports": 1,
+    "parsed": [
+     "rlc"
+    ],
+    "unexpected_unavailable": []
+   }
+  ],
+  "schema_validation": "all replay outputs passed radio-exploration schema1",
+  "focused_go": [
+   "mtkphy",
+   "providers/t750",
+   "providers/t830",
+   "providers/zte",
+   "mc7510/modem",
+   "service"
+  ],
+  "ui": "292 existing checks and exploration precision/reset/configuration/boot/render cases passed",
+  "lua": "shared decoder transport and fixed observation collector syntax passed"
+ },
+ "historical_acceptance": "Raw input hashes and firmware attribution in docs/design/MEDIATEK-EDMFAPP.md; original captures remain private outside Git",
+ "unverified": [
+  "new on-device page publication",
+  "BLER percentage and averaging window",
+  "theoretical configuration peak",
+  "passive detailed event delivery",
+  "T830 new worker hardware qualification"
+ ],
+ "native_packages": [
+  {
+   "job": "superconsole-radiod-package-20261210t203700z-36af",
+   "status": "succeeded",
+   "source_commit": "9c8278a3f6edfdb802e88c6290415a595fe63f45",
+   "manifest_sha256": "df3d552eea371f1d7eca2d6b26387e34d0983c1ed7dcbe4b82662c4e673e0400",
+   "independent_NAS_readback": true,
+   "apks": {
+    "apks/superconsole-mipc-scan-0.2.0-r36.apk": "e4d77d4c3e1148b707de5caea3331046231b6900d8224553d45c43116e29437f",
+    "apks/superconsole-radiod-0.2.0-r36.apk": "df070193cab4b5e924285d87030c4cef444efdd291fe82b80d31405a2078db30"
+   }
+  },
+  {
+   "job": "superconsole-radiod-ui-core-apks-20261210t203851z-4207",
+   "status": "succeeded",
+   "source_commit": "250ec07abdf241f5c2a78749f54ad79f24137fd1",
+   "manifest_sha256": "32ba0cc7d4a30faf0e06971584b06ec1d732a8c299561fa2a23c487a7e38022f",
+   "independent_NAS_readback": true,
+   "apks": {
+    "apks/luci-app-superconsole-0.6.3-r9.apk": "253e058be50b9b6a1c4f1f90c517ca83c6ae0847b5ff286c8f81a9920869800d",
+    "apks/superconsole-core-0.2.0-r20.apk": "47e01770c583f658c9609db15afec83ad2170f4bb9322e7da752ba6b4f0d1331"
+   }
+  },
+  {
+   "job": "superconsole-radiod-t750-y5-apk-20261210t204231z-b9d4",
+   "status": "succeeded",
+   "source_commit": "7079a512221d5827584c36a8c4ec413f6f9bd1a8",
+   "manifest_sha256": "0835fbb24aae9826e85d621f0e109410869145f2719bb4e2ea54ad7f779921ee",
+   "independent_NAS_readback": true,
+   "apks": {
+    "apks/superconsole-t750-backend-y5-1.0.0-r12.apk": "70d888bb3186462b49bee26bd4efdb1c6305de47c73337ce9129d0ed740ae050"
+   }
+  }
+ ],
+ "source_equivalence": {
+  "radio_engine": "unchanged between retained source v1 and current v3",
+  "UI_and_core": "unchanged between retained source v2 and current v3",
+  "T750_backend": "v3 completes recorded provenance for the same Lua sources; corrected backend was rebuilt",
+  "comparison": "git diff 4f4b5f32 d6488b19 on engine, backends, core and feed definitions; later v3 change is PROVENANCE.json only"
+ },
+ "failed_build": {
+  "job": "superconsole-radiod-t750-y5-apk-20261210t203720z-879b",
+  "reason": "recorded hash omitted required Lua transport update",
+  "resolution": "completed provenance and rebuilt the backend only",
+  "compact_evidence_NAS": "evidence/cellular-exploration-20261210",
+  "reproducible_workspace_reclaimed": true,
+  "complete_workspace_backup": false
+ }
+}

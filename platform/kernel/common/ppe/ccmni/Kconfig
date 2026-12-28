@@ -1,0 +1,13 @@
+
+config MTK_PPE_MDMA
+	bool "Native MediaTek cellular forward-path metadata"
+	depends on MTK_NET_CCMNI && MTK_TINYSYS_MEDMCU_SUPPORT
+	depends on NF_FLOW_TABLE
+	depends on !HW_NAT && !NETFILTER_XT_TARGET_FLOWOFFLOAD
+	default n
+	help
+	  Describe validated CCMNI modem channels as terminal native forward
+	  paths. This preserves the standard net_device_ops layout and enables
+	  no autonomous binding, hardware provider, ring or register access.
+	  An independently qualified native PPE host adapter is still required
+	  for hardware acceleration. Leave disabled with legacy HNAT providers.

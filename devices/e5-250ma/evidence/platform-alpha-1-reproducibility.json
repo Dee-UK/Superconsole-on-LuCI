@@ -1,0 +1,56 @@
+{
+ "accepted": [
+  "etc/apk/keys/public-key.pem: per-build package-signing key",
+  "lib/apk/db/installed: signature-dependent fields only (apk-mbedtls, base-files, luci-app-package-manager, luci-base)",
+  "lib/apk/db/scripts.tar.gz: script names carry package identities; contents identical",
+  "artifact rootfs.squashfs: differs only through the accepted signing-key differences",
+  "artifact rootfs_a.ubi: differs only through the accepted signing-key differences"
+ ],
+ "artifacts": {
+  "boot_a-unsigned.img": {
+   "a": "95b6a6c8d48c406de564886690d059175f4f6451d32354b9dcbe19a6cce5ba52",
+   "b": "95b6a6c8d48c406de564886690d059175f4f6451d32354b9dcbe19a6cce5ba52",
+   "identical": true
+  },
+  "rootfs.squashfs": {
+   "a": "7d659b0bf8be8d02e45ae3a9e5cebdc314c150fd82e1b2efa49eabae794f66c8",
+   "b": "f68b1239d52746a1b6db94d65168f5f0af8ec4402defca34df566d8d6bed09d7",
+   "identical": false
+  },
+  "rootfs_a.ubi": {
+   "a": "528974396e66ad79391f5f3440f8527cda4b0d1b98572954404861c4b51fe4c0",
+   "b": "b742a8f89e86860cc8fe1dca41a5c0a16872a3b3c90fca6ff58c253cd02ec96d",
+   "identical": false
+  }
+ },
+ "bit_identical": false,
+ "builds": {
+  "a": "openwrt-25.12.6-distribution-e5-dev-20261127t222228z-fc82 (development, toolchain stage reused)",
+  "b": "openwrt-25.12.6-distribution-e5-20261127t222230z-c91c (clean release; the candidate)",
+  "source": "superconsole-distribution-d3a88fb4d670"
+ },
+ "files": {
+  "changed_packages": [
+   "apk-mbedtls",
+   "base-files",
+   "luci-app-package-manager",
+   "luci-base"
+  ],
+  "compared": 1565,
+  "content_identity": {
+   "a": "65745f62c64acdff2974007533a08c67a6dc58c3fc05734ff1641dd77bda0e5e",
+   "b": "65745f62c64acdff2974007533a08c67a6dc58c3fc05734ff1641dd77bda0e5e"
+  },
+  "differ": [
+   "etc/apk/keys/public-key.pem",
+   "lib/apk/db/installed",
+   "lib/apk/db/scripts.tar.gz"
+  ],
+  "key_packages": [
+   "base-files"
+  ]
+ },
+ "findings": [],
+ "reproducible": true,
+ "schema": 1
+}

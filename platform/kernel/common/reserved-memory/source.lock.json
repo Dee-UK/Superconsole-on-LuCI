@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "contract-version": 1,
+  "origin": "e5-kernel94-inputs; identical SSPM source in MT6890 composed source",
+  "files": {
+    "sspm_reservedmem.c": {
+      "before": "72b387e4b02a94cd2f0a45ca5e45e23c2f1b9730d8f87ada89f5f8571e8b3fdd",
+      "after": "7772494726778b3ffe39ce862ab41e72be0c3a3fc5befbf3b641016693677fc0"
+    },
+    "sspm_helper.c": {
+      "before": "9731bebaef8abf92a320d1d4fe12f4d8b4947e709d9528bb092c27803a7414f0",
+      "after": "19f181745fdd4b0bbff3f91ae64bba27313d793980fc301cf8045c14df1f7272"
+    }
+  }
+}

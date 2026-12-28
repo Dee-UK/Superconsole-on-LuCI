@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: CA Whitelist through the common page on the T830",
+ "recorded": "2026-12-09",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "source": "5a00723f (provider, adapter, mtkca OP-OTA), installed with product-sim-install",
+ "classification": {
+  "observed": [
+   "product-scan-ca-probe 13:31: active profile 11, SBP_CONFIG_CA_COMB_BY_SBPID 0, ECASW 1, empty ECACOMB list; 50 stock OP-OTA packages with the v4 magic",
+   "local check on nsmith1979's private island copy (not committed): the stock SBPID 11 package validates with mtkca.ValidatePackage as a one-byte clear whitelist; a package built on its header validates"
+  ],
+  "reported_by_nsmith1979": [
+   "14:03, screenshot of the CA Whitelist page after install: active profile 11 (Three UK), feature 909 off, CA switch on, running 0, installed package 0, CLEAR",
+   "14:12: after building and installing a package and restarting into slot B (twice), the page read APPLIED; the latest-job panel still read 'Installed, restart needed' (fixed in d575690d)"
+  ],
+  "not_claimed": [
+   "the combinations nsmith1979 installed or any throughput effect",
+   "restore of the stock package through the page (clear package install) on the router",
+   "the packages built in the SDK"
+  ]
+ }
+}

@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/misc/superconsole,gpio-phase-stepper.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: Four-phase GPIO stepper with an external power driver
+
+maintainers:
+  - SuperConsole contributors <kernel@superconsole.invalid>
+
+description: |
+  Four logic signals feed an external winding power stage; GPIOs must never
+  drive motor windings directly. The descriptor order follows the electrical
+  half-step sequence A, AB, B, BC, C, CD, D, DA. Neither absolute position nor
+  end stops are inferred. Limits bound one request, not cumulative mechanical
+  travel; board qualification must establish a safe operating procedure.
+
+properties:
+  compatible:
+    const: superconsole,gpio-phase-stepper
+  phase-gpios:
+    minItems: 4
+    maxItems: 4
+    description: Winding control inputs A, B, C, D in sequence order.
+  max-steps:
+    $ref: /schemas/types.yaml#/definitions/uint32
+    minimum: 1
+    maximum: 65536
+    description: Maximum relative half-steps in one request.
+  min-step-interval-us:
+    $ref: /schemas/types.yaml#/definitions/uint32
+    minimum: 1
+    maximum: 1000000
+    description: Shortest phase dwell, no greater than max-step-interval-us.
+  max-step-interval-us:
+    $ref: /schemas/types.yaml#/definitions/uint32
+    minimum: 1
+    maximum: 1000000
+    description: Longest phase dwell in one request.
+  max-motion-duration-ms:
+    $ref: /schemas/types.yaml#/definitions/uint32
+    minimum: 1
+    maximum: 300000
+    description: Wall-clock motion deadline as well as nominal dwell budget.
+
+required:
+  - compatible
+  - phase-gpios
+  - max-steps
+  - min-step-interval-us
+  - max-step-interval-us
+  - max-motion-duration-ms
+additionalProperties: false
+
+examples:
+  - |
+    #include <dt-bindings/gpio/gpio.h>
+    stepper {
+        compatible = "superconsole,gpio-phase-stepper";
+        phase-gpios = <&gpio 0 GPIO_ACTIVE_HIGH>, <&gpio 1 GPIO_ACTIVE_HIGH>,
+                      <&gpio 2 GPIO_ACTIVE_HIGH>, <&gpio 3 GPIO_ACTIVE_HIGH>;
+        max-steps = <64>;
+        min-step-interval-us = <4000>;
+        max-step-interval-us = <10000>;
+        max-motion-duration-ms = <1000>;
+    };

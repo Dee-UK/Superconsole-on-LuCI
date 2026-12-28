@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "work-packet": "B-HW-E5-01 / B-HW-E5-12 common native cooling",
+  "evidence-class": "observed-native-object-API-and-host/native-memory-model",
+  "observed-date": "2026-11-29",
+  "job": "e5-250ma-cooling-failsafe-compile-20261129t181845z-6cfb",
+  "source-commit": "c156671658f018b0ceb1a421942837074d91c736",
+  "clean-source-worktree": true,
+  "native-api-result": {
+    "version": 1,
+    "scope": "Optional native cooling core/PWM-fan API compilation only",
+    "objects": {
+      "enabled-thermal_core.o": "b1251a180f61510c714e8db69bcac13155b6cff7fe4da6a33fe5a1c982899358",
+      "enabled-thermal_helpers.o": "ec8c089a1b9ce4616fd1242074ee30049f7730f31e76ce2b122723491127d6be",
+      "enabled-gov_step_wise.o": "61b53c8430324ef6b927fbf504d2af1715a2cc50fe46481d23cab3bfa7087e73",
+      "enabled-gov_power_allocator.o": "5ff6041d0bdfffa6e3a9619fa2e89c9e41fa00c3aa6d7f31a54cf681e41588b7",
+      "enabled-pwm-fan.o": "d2f60c294973dd9cee9b6e7059a46d271803d629fb9f70adbd3394d5840bc200",
+      "disabled-thermal_core.o": "9048063be89d0ab07896099b8baae50456343d7c30306dbe9f552ff24acc1edf",
+      "disabled-thermal_helpers.o": "75758e107cdef92c9f608705c01a185b63bb1d3235ec16d8264c26c00b2fd5b0",
+      "disabled-gov_step_wise.o": "61b53c8430324ef6b927fbf504d2af1715a2cc50fe46481d23cab3bfa7087e73",
+      "disabled-gov_power_allocator.o": "5ff6041d0bdfffa6e3a9619fa2e89c9e41fa00c3aa6d7f31a54cf681e41588b7",
+      "disabled-pwm-fan.o": "fa002a745165910a18e1ae7d11d92577a6114a21a2c4421a92e16896c275f7bd"
+    },
+    "compiler-warnings": 0,
+    "selected-and-unselected-modes-compiled": true,
+    "normal-governor-sources-changed": false,
+    "full-kernel-linked": false,
+    "board-curve-or-DT-changed": false,
+    "cohort-activated": false,
+    "hardware-qualified": false
+  },
+  "native-model-result": {
+    "version": 1,
+    "scope": "Actual optional thermal fault-floor/validity helper, ordinary-memory/lock oracle",
+    "cases-per-variant": 1369,
+    "passing-variants": [
+      "enabled-negative-errors",
+      "enabled-positive-errors",
+      "disabled"
+    ],
+    "unsafe-controls-rejected": 7,
+    "sanitizers": false,
+    "source-sha256": {
+      "floor.h": "f11a87a2dc23e6897620984209f4ce3a32e2539e13cfa9d12865654cea1f8baf",
+      "sensor-validity.inc": "2b1e189505ed0176ccdf571220738349ad350822f2e47d89406b4c9308a35610",
+      "model.c": "0d18d9d764278a7e2d8aedc159c1b3b066d286a691acaed022dba643b9bebba5"
+    },
+    "real-Linux-locking-or-cooling-device-qualified": false,
+    "temperature-curve-or-minimum-duty-qualified": false,
+    "profile-or-cohort-selected": false,
+    "hardware-accessed": false
+  },
+  "host-model-ASan-UBSan": true,
+  "host-native-owned-runtime-source-identical": true,
+  "independent-NAS-verification": {
+    "job": "e5-250ma-cooling-failsafe-compile-20261129t181845z-6cfb",
+    "manifest-sha256": "4b3839d4438ca2b377cbdd805e1732eda58df9fe046c3777705705bdc13c1494",
+    "all-native-artifacts-and-manifest-independently-NAS-read-back-and-hashed": true,
+    "archive-SHA256SUMS-independently-compared": true,
+    "artifact-sums": {
+      "BUILD-STATUS.txt": "7740cc54b04dfcebbc5f24ba3ba4d756cff378b87b71cdfe4c18e8f70a95db7f",
+      "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+      "cooling-failsafe-source.json": "7fce54a1e84f18a6f5b7aba44e893635ed9eb37eda5c7dc929f9b8cf6b9c6168",
+      "cooling-fault-floor-model.json": "fdb391ede603097a58a3f1975a3c79cc9e9b589b263de8b0ff2fff222a5e327d",
+      "disabled-configure.log": "884b4bac50076346670389ceb2fbf4f2446bfb6adbdd7c09b67eccf0ffc08821",
+      "disabled-gov_power_allocator.log": "191df3a5adf031e4afe8dad9adfef31496bdc1a7f3b23667125c6ad0ed78adba",
+      "disabled-gov_power_allocator.o": "5ff6041d0bdfffa6e3a9619fa2e89c9e41fa00c3aa6d7f31a54cf681e41588b7",
+      "disabled-gov_step_wise.log": "191df3a5adf031e4afe8dad9adfef31496bdc1a7f3b23667125c6ad0ed78adba",
+      "disabled-gov_step_wise.o": "61b53c8430324ef6b927fbf504d2af1715a2cc50fe46481d23cab3bfa7087e73",
+      "disabled-prepare.log": "e30bf4dfe0b7501f94feac653513844278b79e8e71cdf6537bab1b02153180e4",
+      "disabled-pwm-fan.log": "a1fbe9f5808877bca5f22f865ce7abe1094676d55b49796c7ef59ec98c798f28",
+      "disabled-pwm-fan.o": "fa002a745165910a18e1ae7d11d92577a6114a21a2c4421a92e16896c275f7bd",
+      "disabled-thermal_core.log": "2298cd412dab312936a22f18d01a26f407c661f766714306ddec76bbf135e210",
+      "disabled-thermal_core.o": "9048063be89d0ab07896099b8baae50456343d7c30306dbe9f552ff24acc1edf",
+      "disabled-thermal_helpers.log": "9644ea0c450d1058c28ed99fcbf851cac0b8fac3b2d9bd4940206df65fecce3c",
+      "disabled-thermal_helpers.o": "75758e107cdef92c9f608705c01a185b63bb1d3235ec16d8264c26c00b2fd5b0",
+      "disabled.config": "ae38840d6e0a39ae9305823cc9c8f265d094414dc0e67e20e62858720e778ada",
+      "enabled-configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+      "enabled-gov_power_allocator.log": "5bc81a92363b1d60752652ca2c510cb854f172288f6b6549f33abe8951e04a17",
+      "enabled-gov_power_allocator.o": "5ff6041d0bdfffa6e3a9619fa2e89c9e41fa00c3aa6d7f31a54cf681e41588b7",
+      "enabled-gov_step_wise.log": "95cfb7229f96c1177d8599cb1db0da0b079e18bdc774da7822ac1e8977c070f7",
+      "enabled-gov_step_wise.o": "61b53c8430324ef6b927fbf504d2af1715a2cc50fe46481d23cab3bfa7087e73",
+      "enabled-prepare.log": "c04834ad5f776498ed6c9a2016b0331b1513255776f2382adfde19cd8a5276d7",
+      "enabled-pwm-fan.log": "a1fbe9f5808877bca5f22f865ce7abe1094676d55b49796c7ef59ec98c798f28",
+      "enabled-pwm-fan.o": "d2f60c294973dd9cee9b6e7059a46d271803d629fb9f70adbd3394d5840bc200",
+      "enabled-thermal_core.log": "2298cd412dab312936a22f18d01a26f407c661f766714306ddec76bbf135e210",
+      "enabled-thermal_core.o": "b1251a180f61510c714e8db69bcac13155b6cff7fe4da6a33fe5a1c982899358",
+      "enabled-thermal_helpers.log": "9644ea0c450d1058c28ed99fcbf851cac0b8fac3b2d9bd4940206df65fecce3c",
+      "enabled-thermal_helpers.o": "ec8c089a1b9ce4616fd1242074ee30049f7730f31e76ce2b122723491127d6be",
+      "enabled.config": "16d147f67dc2ec9ea35c9a3f2dd0cbd54786754f939ad8ecaa20861b098421d0",
+      "model.log": "6a40bcd11c6ac38179072ee637653c6c5173108b8bcc9665a4352fcf040055cc",
+      "native-cooling-failsafe-api.json": "138cab92112ca7a108d3af4dba6a283b2913a967f3559a960a4771222903aadc"
+    }
+  },
+  "initial-attempt": {
+    "job": "e5-250ma-cooling-failsafe-compile-20261129t181656z-e245",
+    "status": "failed configuration admission; HWMON=m constrained fan to module, intended built-in proof refused",
+    "private-evidence-CAS": {
+      "id": "kernel-cooling-failsafe-e245-failed-evidence-v1",
+      "sha256": "1decea2fdf74643a49aea59d3b8ece38e8b50557ae2c2d53efa0dcc9d0bf3b36",
+      "independently-NAS-read-back-and-hashed": true
+    },
+    "failed-workspace-protected": true,
+    "success-only-release-archive-policy-preserved": true
+  },
+  "successful-workspace": "Normally reclaimed by existing controller after verified archival; committed source capsule and all outputs retained",
+  "full-kernel-cohort-or-hardware-qualified": false
+}

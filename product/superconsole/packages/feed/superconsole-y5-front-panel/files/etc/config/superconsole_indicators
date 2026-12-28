@@ -1,0 +1,51 @@
+# Native two-digit display and discrete status lamps. The 5g-red channel
+# is the faint amber warning lamp. The additional red channel stays off.
+config policy 'main'
+	option version '2'
+	option enabled '1'
+	option interval '5'
+	option max_age '45'
+	option thresholds '-94 -105 -111'
+	option display '1'
+	option ready_interface 'lan'
+
+config indicator 'starting'
+	option role 'starting'
+	option label 'System red'
+	list sysfs 'sys-red'
+
+config indicator 'ready'
+	option role 'ready'
+	option label 'System blue'
+	list sysfs 'sys-blue'
+
+config indicator 'lte_single'
+	option role 'lte_single'
+	option label '4G amber'
+	list sysfs '4g-yellow'
+
+config indicator 'lte_multi'
+	option role 'lte_multi'
+	option label '4G green'
+	list sysfs '4g-green'
+
+config indicator 'nr_nsa'
+	option role 'nr_nsa'
+	option label '4G and 5G blue'
+	list sysfs '4g-blue'
+	list sysfs '5g-blue'
+
+config indicator 'nr_sa'
+	option role 'nr_sa'
+	option label '5G green'
+	list sysfs '5g-green'
+
+config indicator 'no_nr'
+	option role 'no_nr'
+	option label '5G amber'
+	list sysfs '5g-red'
+
+config indicator 'unused'
+	option role 'unused'
+	option label 'Unused warning channel'
+	list sysfs 'red'

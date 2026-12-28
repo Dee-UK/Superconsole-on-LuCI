@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "cases": [
+    "module release 6.12.112",
+    "module release 6.18.44-sc-mt6990.5",
+    "crypto-crc32c 6.12.112",
+    "crypto-crc32c 6.18.44",
+    "lib-crc32c 6.12.112",
+    "lib-crc32c 6.18.44",
+    "lib-crc-ccitt 6.12.112",
+    "lib-crc-ccitt 6.18.44",
+    "lib-crc-itu-t 6.12.112",
+    "lib-crc-itu-t 6.18.44",
+    "lib-crc7 6.12.112",
+    "lib-crc7 6.18.44",
+    "lib-crc8 6.12.112",
+    "lib-crc8 6.18.44",
+    "lib-crc16 6.12.112",
+    "lib-crc16 6.18.44",
+    "default header source unchanged",
+    "declared header source",
+    "missing header hash refused",
+    "actual prebuilt stage receives full cohort release"
+  ],
+  "kernel_compilation": false,
+  "device_access": false,
+  "preimages": {
+    "source_input": "openwrt-25.12.6-tree",
+    "sha256": "511c6dff91412e04cd165bee41877332fe3030d23c7e8dcb08552b564a55099a",
+    "files": {
+      "include/kernel.mk": "ea731990b05a42cf46addd1022da804b0e437068db9ff2c29250e3378c467b64",
+      "package/kernel/linux/modules/crypto.mk": "be3a744d1acc14b3ee0eb0f6202744e667604eff4351207a830b0c8d2fab54d0",
+      "package/kernel/linux/modules/lib.mk": "5e9b3a2aefa023dabcf80151eed09da56a1c7051e6e3fa0f5fc22547b41195cf",
+      "toolchain/kernel-headers/Makefile": "b5d9aa6f2fb25bbf2ce944097c4db9dfc69f7d6a80c381346b6ef0903200dc33"
+    },
+    "independently_read_from_NAS": true
+  },
+  "reference_branch_commit": "d4e0036d",
+  "source_scope": "common OpenWrt packaging only; optional target declarations, no board/cohort selection",
+  "patch_sha256": {
+    "patches/kernel/001-cohort-module-release.patch": "fa4fcc18f44b5472de72f86118f06061d15969d0301f8b3fb98b2f43edc19c65",
+    "patches/kernel/002-cohort-crc-module-paths.patch": "372112db086e54fe1d325ad8c1513f5a40a9b8e9e73e4c10844fe14623ab70b7",
+    "patches/toolchain/001-kernel-headers-upstream-series.patch": "11404758ecea7e1348a863f76b9383993a47238a7e199b6e9409d4ca802d0742"
+  },
+  "existing_cohort_admission_cases": 13
+}

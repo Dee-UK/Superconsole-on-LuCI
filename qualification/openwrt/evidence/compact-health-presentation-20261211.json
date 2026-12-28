@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "date": "2026-12-11",
+ "scope": "Small common Health & Events presentation refinement",
+ "source_commit": "9211ad2f",
+ "integration_PR": 73,
+ "UI_package": "0.6.3-r13",
+ "observed_software": {
+  "six_card_layout": true,
+  "historical_and_recent_interpretation_share_common_model": true,
+  "historical_accumulation_period_unknown_note": true,
+  "current_connection_state_separate": true,
+  "no_duplicate_assessment_grid": true,
+  "inactive_and_idle_checks_do_not_veto_available_recent_evidence": true,
+  "focused_tests": "passed: historical thresholds, exact counters, fresh/stale/reset/partial data, six-card count, opt-in and tab-specific interval gating, no reads after navigation",
+  "existing_UI_checks": 289,
+  "auto_refresh": "opt-in, existing LuCI poll; visible selected Performance15s/Health75s; no overlapping reads",
+  "concurrent_refresh_callbacks": "two callbacks coalesced to one observation read in existing headless runtime"
+ },
+ "native_builds": [
+  {
+   "job": "luci-app-superconsole-package-20261211t002126z-2d5e",
+   "manifest_sha256": "95687c67b2066a0e3d6ffcdc79040da40b135daecd56ebe03d529875637827e0",
+   "independent_NAS_readback": true
+  },
+  {
+   "job": "superconsole-apk-publication-sign-20261211t002327z-efc7",
+   "manifest_sha256": "a7d6119cf3dcc1a5b4642be48a1643a9def0017969a4d0ff2debe8fea0a159bc",
+   "independent_NAS_readback": true
+  }
+ ],
+ "Y5_observed": {
+  "live": {
+   "capabilities": {
+    "ok": true,
+    "platform": "MediaTek T750"
+   },
+   "sim": {
+    "ok": true,
+    "status": "READY",
+    "iccid_masked": true,
+    "imsi_masked": true
+   },
+   "connection": {
+    "ok": true,
+    "active_apn_reported": true,
+    "network_apn_reported": false,
+    "saved_apn_reported": false,
+    "authentication_reported": true,
+    "configured_protocol": null
+   },
+   "radio": {
+    "ok": true
+   },
+   "performance": {
+    "ok": true,
+    "reports": 4,
+    "unavailable": []
+   },
+   "health": {
+    "ok": true,
+    "reports": 9,
+    "unavailable": []
+   },
+   "wan": {
+    "up": true,
+    "device": "ccmni1",
+    "probe": "2/2"
+   },
+   "modem_ready": true,
+   "kernel_and_boot_unchanged": true,
+   "installed_shared_assets_match": true
+  },
+  "render": {
+   "actual_live_RPC_rendered": true,
+   "health_cards": 6,
+   "historical_labels_present": 3,
+   "unknown_period_note": true,
+   "no_duplicate_health_grid": true,
+   "actual_values_and_details_preserved": true,
+   "automatic_refresh_default_off": true,
+   "optional_visible_tab_refresh_software_tested": true,
+   "no_browser_visual_claim": true
+  },
+  "same_radio_and_worker_files_before_after": true,
+  "only_UI_APK_changed": true,
+  "no_service_restarts": true,
+  "reservation_released": true,
+  "temporary_staging_removed": true,
+  "issue_receipt": "https://github.com/Dee-UK/superconsole/issues/3#issuecomment-7605289805"
+ },
+ "MC7510_session": {
+  "release": "sc25-0.9.0-24-6f62c0d51d49",
+  "known_good": true,
+  "previous_and_automatic_rollback": "r23; production manifest matched",
+  "receipt": "https://github.com/Dee-UK/superconsole/issues/4#issuecomment-7605305292",
+  "six_cards_live_historical_LTE_access_success": "99.69%",
+  "exact_counters_retained": true,
+  "current_connection_separate": true,
+  "health_reports": 9,
+  "performance_reports": 4,
+  "recent_interval_seconds": 77,
+  "changed_configuration_omitted_recent_rating": true,
+  "stable_recent_pair": "replay, not additional live read",
+  "WAN": "2/2 before and twice after",
+  "kernel_boot_root_radio_unchanged": true,
+  "reservation_released": true,
+  "signed_archive_sha256": "1dcf9c6f47c34eb78fe0373b37e197a6ad06b085629afffcfd94bf7891580fd4",
+  "principal_independent_signature_and_NAS_readback": true
+ },
+ "limits": [
+  "Historical labels interpret ratios, not a known observation duration or current connectivity",
+  "Raw link-loss totals are neutral historically; qualified recent losses use their measured interval",
+  "Initial heuristic thresholds are not formal industry standards",
+  "No kernel, root, radio binary, provisioning, WED or frozen-cohort change"
+ ]
+}

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packet": "B-KRN-20",
+  "job": "er701-rtl8189es-native-stack-20261128t052426z-e855",
+  "job-status": "succeeded",
+  "source": {
+    "branch": "codex/rtl8189es-native-stack",
+    "commit": "8f803fc858b31c1549fc22cecfade5b32358777f",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+    },
+    "tree": "4c8c654a4f20a9990a26054676a7ed902e0d97ab"
+  },
+  "archive-manifest-sha256": "0a947cebcc2e55b62ab85304ed8e23c15bb3d8db883a11eedccf7c1316cf1731",
+  "all-native-artifacts-independently-nas-retrieved-and-hash-verified": 19,
+  "actual-postcompiler-source-files": 547,
+  "actual-postcompiler-source-inventory-sha256": "18c3343b9162dcb835a76c5819a4eb68b6fb6824d952a8feb93ee27423d203a3",
+  "complete-provider-modules": 111,
+  "matching-crc-imports": 4659,
+  "rtl-module": {
+    "path": "extra/8189es.ko",
+    "name": "8189es",
+    "sha256": "c877084d81c19c92536bf794be8ac0263a2b836146534c0ae52612ef76a28df1",
+    "versioned_imports": 195,
+    "vermagic": "6.18.44-sc-mt6990.1 SMP mod_unload modversions aarch64",
+    "depends": [
+      "cfg80211"
+    ],
+    "firmware": [],
+    "import_owners": [
+      "net/wireless/cfg80211",
+      "vmlinux"
+    ]
+  },
+  "full-native-module-report-independently-recomputed": true,
+  "compiler-warning-count": 0,
+  "accepted-config-symvers-base-modules-unchanged": true,
+  "host-asan-ubsan-and-native-model-source-facts-agree": true,
+  "native-models-explicit-no-sanitizer-mode": true,
+  "owned-channel-boundary-and-mutation-test": true,
+  "original-source-tests-canonicalize-exactly": true,
+  "raw-evidence": {
+    "cas": "rtl8189es-native-stack-raw-qualification-v1",
+    "sha256": "2f044480baaabfc4a174cb6845aa12e7f59fd021f3037af2381cb4803a90fa89",
+    "independent-nas-retrieval-and-hash-verified": true
+  },
+  "build-seconds": 66.4,
+  "peak-guest-workspace-gb": 176.99,
+  "legacy-regulatory-source-review": {
+    "path": "os_dep/linux/wifi_regd.c",
+    "sha256": "40a92d0b474a0376bc05ce29ae97f71729bb6c8ca6b84c3a0b270cd9ee32388a",
+    "observed": "rtw_regd_apply_flags replaces channel flags, including clearing to zero for active private-plan entries, after the native notifier. Native policy preservation requires correction before firmware admission."
+  },
+  "next-required-before-firmware": [
+    "Complete declarative in-kernel driver/Kconfig and feature/cohort selection",
+    "Correct inherited regulatory flag replacement to preserve native cfg80211 policy, and review explicit production diagnostic selections",
+    "Matching native SDIO board/calibration provider and boot/storage/identity qualification"
+  ],
+  "firmware-assembly-admitted": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "status": "software-qualified",
+  "integration-target": "module-packaging",
+  "cohort-id": "y5-6.12.112-sc-memory.1",
+  "manifest": "platform/kernel/mt6890/cohorts/y5-memory-1.json",
+  "manifest-sha256": "d6fdcd6222d8474340f94949b398c6a2ae04527a02cdc8fd7688e91614379041",
+  "cas": {
+    "id": "y5-6.12.112-sc-memory.1",
+    "sha256": "438465ea67784eac357a9bb34406c89b41f688b41f903c7cc5f312e5ebc4613e",
+    "bytes": 13813760,
+    "format": "tar",
+    "private": true,
+    "release-directory": "cohort"
+  },
+  "contract-version": 2,
+  "compiler-source-commit": "d43ce2bb099890a999ca8a2b127f9e7ea365b982",
+  "compiler-jobs": [
+    "y5-210mu-memory-kernel-20261128t104601z-ba54",
+    "y5-210mu-memory-kernel-20261128t110242z-b1f3"
+  ],
+  "kernel-release": "6.12.112",
+  "kernel-image-sha256": "2fcfa6ee6ee8022e65927fbacb5a0d26df435f5ad8a7c71676871ce67d395d66",
+  "module-cohort-sha256": "bbe262933e734bc6229d042a3ee41afe5860178210dad932184d19615da708e5",
+  "features-sha256": "37378b50515795bac51e4d8bd82b995d99743d0ffec1ee5fac7fa5da8e11811d",
+  "debug": {
+    "id": "y5-memory1-native-debug-v1",
+    "sha256": "1a7829d28b5f42390953cc717e610a9c07a3697ea39da67df31c22edf5b5c545",
+    "bytes": 43141120,
+    "format": "tar",
+    "private": true,
+    "full-ELF-member": "vmlinux",
+    "complete-source-inventory-member": "source-inventory.json",
+    "actual-source-postimages": "Five preserved SSPM/MCUPM/ATF C/Kconfig files",
+    "independently-NAS-verified": true
+  },
+  "firmware-assembly-admitted": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

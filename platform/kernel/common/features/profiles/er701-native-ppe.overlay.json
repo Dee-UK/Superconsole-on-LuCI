@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "base-profile-sha256": "6d95018aef8dbfc654fb23b9e9c3e8fa0f02ccbd6ddf8f61d0c6b73f65f40e58",
+  "features": {
+    "native-ppe": {
+      "selection": "selected",
+      "alpha-required": false,
+      "reason": "Independent common MT6990 initial IPv4 TCP Ethernet/cellular native PPE compiler candidate; one IP session, native nftables flowtable, no legacy HNAT/XT/WED; no hardware or firmware admission"
+    }
+  }
+}

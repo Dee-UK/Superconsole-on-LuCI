@@ -1,0 +1,10 @@
+{
+  "current": "WL_AND_5G",
+  "supported": [
+    { "id": "WL_AND_5G", "label": "Automatic (5G/LTE/3G)" },
+    { "id": "4G_AND_5G", "label": "5G/LTE" },
+    { "id": "Only_5G", "label": "5G SA only" },
+    { "id": "WCDMA_AND_LTE", "label": "LTE/3G" },
+    { "id": "Only_LTE", "label": "LTE only" }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "record": "ER701 root handoff and boot framing evidence",
+  "date": "2026-12-05",
+  "session": "nsmith1979 / ER701 - nsmith1979/er701-bringup (Claude session)",
+  "observed-read-only-router": {
+    "time": "05:41",
+    "cmdline-keys": "console=ttyS0,115200n1 rdinit=/init bootslot=b er701.openwrt=1 er701.diag_usb=1 er701.recovery=1 er701.mmc=b fstools_overlay_fstype=ext4",
+    "root-arg-from-lk": "none",
+    "rom": "squashfs on rootfs_b (mmcblk1p39)",
+    "overlay": "ext4 on /dev/loop0",
+    "rootfs-magic": {"rootfs_a": "hsqs", "rootfs_b": "hsqs"},
+    "heritage-boot_b-header": {"kernel-bytes": 13807919, "kernel-addr": "0x80000000", "ramdisk-bytes": 0, "second-bytes": 0, "page": 2048, "dtb-bytes": 129176}
+  },
+  "observed-offline-private-captures": {
+    "time": "05:46/05:48",
+    "stock-boot_a-header": {"kernel-bytes": 6382230, "kernel-addr": "0x80080000", "ramdisk-bytes": 0, "second-bytes": 0, "dtb-bytes": 127248, "dtb-addr": "0x81f00000"},
+    "dtb-section-format": "MediaTek single-entry DT table v0 (d7b7ab1e, 32/32/1/32, page 2048, entry offset 64) in stock and heritage",
+    "kernel-section": "gzip in stock and heritage",
+    "packer-reproduction": {"tool": "distribution/openwrt/targets/common/android_bootimg_v2.py reproduce", "reproduced": true, "bytes": 6514688, "sha256": "5969cd259a2514e635fc8c7cb06376125bdf8954f9e6bdf3329abb7860e53bcb"}
+  },
+  "private-data-published": "none (no serials, MACs, UUIDs or payload bytes)",
+  "hardware": "no change"
+}

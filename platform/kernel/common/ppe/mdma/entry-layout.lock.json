@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "scope": "Source compiler layout facts; not hardware table/profile/DMA qualification",
+  "private-reference": {
+    "cas-id": "mt6990-hnat-reference-source-v1",
+    "cas-sha256": "42bf89f44c195d5b8ef598b75b31c4e5497e924c6f7771bf831f103a877d79f2",
+    "file": "hw_nat/foe_fdb.h",
+    "sha256": "4c9101287082cd52f9b7a8b6f4bb8b17c2cfeb951d85dc9092e3668b0f0b3ce8",
+    "declarations-sha256": "97773b156f56d854b73a918707eb4ffb7157b741c89c58c3cd0538533e223ad4",
+    "provenance": "Same exact accepted Y5 source chain as tx-format.lock.json / IMP-0013; no vendor declaration copied to Git"
+  },
+  "entry-size": 96,
+  "entry-alignment": 4,
+  "supported-packet-types": {
+    "ipv4-napt": {
+      "value": 0,
+      "ib2-offset": 16,
+      "minfo-offset": 64,
+      "winfo-offset": 66
+    },
+    "ipv6-five-tuple": {
+      "value": 5,
+      "ib2-offset": 56,
+      "minfo-offset": 80,
+      "winfo-offset": 82
+    }
+  },
+  "formats": {
+    "v1-extended": {
+      "packet-type-shift": 25,
+      "packet-type-width": 3
+    },
+    "v2": {
+      "packet-type-shift": 23,
+      "packet-type-width": 5
+    }
+  },
+  "common-state-field": {
+    "shift": 28,
+    "width": 2,
+    "rejected-values": [
+      2,
+      3
+    ]
+  },
+  "owned-header-sha256": "ba2d953a7bbe34c2cd217e571a6f1310d8ec2f9706f0f6ff8f1b6bb0df935f9e",
+  "native-compiler-qualified": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

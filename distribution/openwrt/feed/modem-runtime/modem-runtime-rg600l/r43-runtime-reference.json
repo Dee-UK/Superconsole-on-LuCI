@@ -1,0 +1,450 @@
+{
+  "schema": 1,
+  "scope": "Recovered r43 RG600L ELF dependency inventory for selected modem entry points",
+  "receipt_sha256": "91f406828f24131ed57b099a62b34c402c6ad3fad8473d9bbcc786b0c6ce59f7",
+  "historical_mounts": {
+    "nvcfg": "/mnt/vendor/nvcfg",
+    "nvdata": "/mnt/vendor/nvdata",
+    "protect1": "/mnt/vendor/protect_f",
+    "protect2": "/mnt/vendor/protect_s",
+    "mcf1": "/mnt/vendor/mdota",
+    "mcf2": "/mnt/vendor/mdota2",
+    "user_data": "/data"
+  },
+  "filesystem": "ext4",
+  "entry_points": [
+    "usr/bin/ql_datacall",
+    "usr/bin/atci_service",
+    "usr/bin/atcid",
+    "usr/bin/ccci_mdinit",
+    "usr/bin/ccci_fsd",
+    "usr/bin/nvram_daemon",
+    "usr/bin/ql_ril_service",
+    "usr/bin/ql_netd",
+    "usr/bin/mipc_submonitor",
+    "usr/bin/mipc_wan_cli",
+    "usr/lib/libqlril.so",
+    "usr/lib/libmipc_msg.so"
+  ],
+  "native_sonames_to_verify": [
+    "libc.so",
+    "libgcc_s.so.1",
+    "libjson-c.so.5"
+  ],
+  "unresolved_historical_sonames": [],
+  "aliases": {
+    "usr/lib/libasound.so.2": "usr/lib/libasound.so.2.0.0",
+    "usr/lib/libcurl.so.4": "usr/lib/libcurl.so.4.8.0",
+    "usr/lib/libmbedcrypto.so.7": "usr/lib/libmbedcrypto.so.2.28.7",
+    "usr/lib/libmbedtls.so.14": "usr/lib/libmbedtls.so.2.28.7",
+    "usr/lib/libmbedx509.so.1": "usr/lib/libmbedx509.so.2.28.7",
+    "usr/lib/libnghttp2.so.14": "usr/lib/libnghttp2.so.14.25.0"
+  },
+  "files": {
+    "lib/libubox.so.20230523": {
+      "sha256": "f43af8b30bc8a27ba232eb7e70da6bccc6173c806592b1f4a2880818c7afc1db",
+      "bytes": 67480,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ]
+    },
+    "lib/libubus.so.20230605": {
+      "sha256": "92667545e249af76347e8852ec7bd6475d4c7b343e720eeb2deee24c612716e8",
+      "bytes": 67568,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libubox.so.20230523"
+      ]
+    },
+    "lib/libuci.so": {
+      "sha256": "6915256fb934f196ace5aa1031f00b831cc7c3d331e11d9c64e6174f52e08a04",
+      "bytes": 67496,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libubox.so.20230523"
+      ]
+    },
+    "usr/bin/atci_service": {
+      "sha256": "8b5a3360c8e61532347979406d5a03aa83329d4b4a2db531b0fea71d5807fe95",
+      "bytes": 69712,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libmipc_msg.so"
+      ]
+    },
+    "usr/bin/atcid": {
+      "sha256": "c2b526f5a5b7e1240d13033067adb17f8bbe4641544cf50ad2bd239d36749435",
+      "bytes": 139064,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libmipc_msg.so",
+        "libquectel_atcmd.so",
+        "libuci.so"
+      ]
+    },
+    "usr/bin/ccci_fsd": {
+      "sha256": "6f4ebbc1bad1573e623d170b4a661f1bb64675099540c801279bb718796fe966",
+      "bytes": 147224,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libfile_op.so",
+        "libgcc_s.so.1",
+        "libnvram.so",
+        "libubox.so.20230523"
+      ]
+    },
+    "usr/bin/ccci_mdinit": {
+      "sha256": "c2eef8fd0adf8894a0e89ca2a9966cf99b03dca573ba474180db647763a15890",
+      "bytes": 68080,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libccci.so",
+        "libgcc_s.so.1",
+        "libubox.so.20230523",
+        "libuci.so"
+      ]
+    },
+    "usr/bin/mipc_submonitor": {
+      "sha256": "051c0a78940582c1035171b47d248a2293410b33e0a54697f69b5eff96f9c14a",
+      "bytes": 68880,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libasound.so.2",
+        "libc.so",
+        "libdtmf_detect.so",
+        "libgcc_s.so.1",
+        "libmipc_msg.so",
+        "libmtk_audio_mixer_ctrl.so",
+        "libql_at.so",
+        "libql_qlog.so",
+        "libubox.so.20230523",
+        "libubus.so.20230605"
+      ]
+    },
+    "usr/bin/mipc_wan_cli": {
+      "sha256": "a2dd4246b08a52d91a0a68cc41fc10c58cc9bd76a5192a37b5edee0ce74c3fa2",
+      "bytes": 68840,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libasound.so.2",
+        "libc.so",
+        "libdtmf_detect.so",
+        "libgcc_s.so.1",
+        "libjson-c.so.5",
+        "libmipc_msg.so",
+        "libql_at.so",
+        "libubox.so.20230523",
+        "libubus.so.20230605",
+        "libuci.so"
+      ]
+    },
+    "usr/bin/nvram_daemon": {
+      "sha256": "77f2bacb65d443be1a39b0f7d1176a8e265fa708ba7c0c1f482ef1d091c6750d",
+      "bytes": 67920,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libfile_op.so",
+        "libgcc_s.so.1",
+        "libnvram.so",
+        "libubox.so.20230523"
+      ]
+    },
+    "usr/bin/ql_datacall": {
+      "sha256": "7c1459c6024b3644f1be074a43593d5edd82c18b73b262742807c59c5e1cec44",
+      "bytes": 67704,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libjson-c.so.5",
+        "libmipc_msg.so",
+        "libql_qlog.so",
+        "libqlnet.so",
+        "libqlril.so",
+        "libubox.so.20230523",
+        "libubus.so.20230605",
+        "libuci.so"
+      ]
+    },
+    "usr/bin/ql_netd": {
+      "sha256": "b4c5514ffa1a28593dbd09ff9c467cd2454229739ccb2bad2ec87c32e269825b",
+      "bytes": 133504,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libjson-c.so.5",
+        "libmipc_msg.so",
+        "libql_qlog.so",
+        "libubox.so.20230523",
+        "libubus.so.20230605",
+        "libuci.so"
+      ]
+    },
+    "usr/bin/ql_ril_service": {
+      "sha256": "f6047ee37fb4e5aa3dbd5aad278fc015756b59e232c04c659cf949da575b2799",
+      "bytes": 267200,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libmipc_msg.so",
+        "libubox.so.20230523",
+        "libubus.so.20230605",
+        "libuci.so"
+      ]
+    },
+    "usr/lib/libasound.so.2.0.0": {
+      "sha256": "3501f376de20e37d99bd3dc2210580c63c0dfece9b45ddd260da56b537f9bdd7",
+      "bytes": 919920,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ]
+    },
+    "usr/lib/libaudio-ctrl-service-interface.so": {
+      "sha256": "e144821cfa400b844f5d08d8bd432a296031c9234873f2dac3e84e2739940dca",
+      "bytes": 67544,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ]
+    },
+    "usr/lib/libccci.so": {
+      "sha256": "e73e88f5046720be5d20c4e6a1ad3c87ac7bb2f37e02248ada21f6715a81ae74",
+      "bytes": 67408,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ]
+    },
+    "usr/lib/libcurl.so.4.8.0": {
+      "sha256": "d983d5138616ef87134b8e36b32e4b7226626a2c076e11363e23dad8f510dfa2",
+      "bytes": 470256,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libmbedcrypto.so.7",
+        "libmbedtls.so.14",
+        "libmbedx509.so.1",
+        "libnghttp2.so.14"
+      ]
+    },
+    "usr/lib/libdtmf_detect.so": {
+      "sha256": "3848fee7e4578c265beedf95b7984ed067ea4bdc2dfc58315d5a305f85a57f24",
+      "bytes": 68056,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ]
+    },
+    "usr/lib/libfile_op.so": {
+      "sha256": "834807ef90abb696e068956d435e84d671bd99538ca76ea038716018a904378a",
+      "bytes": 133568,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libnvram.so"
+      ]
+    },
+    "usr/lib/libgnsshal.so": {
+      "sha256": "13200efcda7d94b03d36d975122c1e5295c591a0075b35d9315b67ab21066132",
+      "bytes": 135560,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ]
+    },
+    "usr/lib/libmbedcrypto.so.2.28.7": {
+      "sha256": "cba34e4afa73a7dd2036c6812a6082825dfbba3cfce0314f8cfbb941c1549095",
+      "bytes": 395112,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ]
+    },
+    "usr/lib/libmbedtls.so.2.28.7": {
+      "sha256": "97c6bf4335878a26d1eee24388f2154810e3c9f18118b660ec6f2473dffa1362",
+      "bytes": 133032,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libmbedcrypto.so.7",
+        "libmbedx509.so.1"
+      ]
+    },
+    "usr/lib/libmbedx509.so.2.28.7": {
+      "sha256": "3001d3a5439b39577ded47a8ffa18b74fd2c9234d9857167535f4bd37aca0f74",
+      "bytes": 67408,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libmbedcrypto.so.7"
+      ]
+    },
+    "usr/lib/libmipc_msg.so": {
+      "sha256": "e170b51a34f097606dd7c2d9adbfb5aaf66f82c2e82b757580f06be3f02d1392",
+      "bytes": 68568,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ]
+    },
+    "usr/lib/libmtk_audio_mixer_ctrl.so": {
+      "sha256": "c1313461b304d742f2cb5567fd2dd77be23d7daa24155f57b713ac889e258003",
+      "bytes": 67536,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ]
+    },
+    "usr/lib/libnghttp2.so.14.25.0": {
+      "sha256": "813cbd37500d1286fff295aed79aece781a2acfe3fe684ef131b6e61c632bf4a",
+      "bytes": 198552,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ]
+    },
+    "usr/lib/libnvram.so": {
+      "sha256": "9e9005d516220d728b153e49eea918cb3aec9d6048c450f53d5d7c6daa9733cd",
+      "bytes": 168688,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ]
+    },
+    "usr/lib/libql_at.so": {
+      "sha256": "afdca680cb76bb8b953da81a08b5c4cdf0ff847dcb0f6bcaae1723dc25f09c71",
+      "bytes": 67328,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libql_mipc.so",
+        "libql_qlog.so"
+      ]
+    },
+    "usr/lib/libql_comtools.so": {
+      "sha256": "d574fa729a33ce29e7b7115358698d4d7f11e04554660fc3af25f25eb946ce00",
+      "bytes": 67328,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ]
+    },
+    "usr/lib/libql_mipc.so": {
+      "sha256": "99597b05266dc7cb27b0b9dfca8b81f3ec468156b71e2d6ba8c66a7b4fa6776b",
+      "bytes": 67408,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libmipc_msg.so",
+        "libql_qlog.so",
+        "libubox.so.20230523",
+        "libubus.so.20230605"
+      ]
+    },
+    "usr/lib/libql_qlog.so": {
+      "sha256": "a4d5c3a5fdfc4ca28e4bcec8178beb1fe7961719d5cd4635465b782229a36d0a",
+      "bytes": 67336,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libuci.so"
+      ]
+    },
+    "usr/lib/libqlnet.so": {
+      "sha256": "20f5402721fe794bbe37c8474a00792c50cc6efd308a53819aeb175fce499a8f",
+      "bytes": 133056,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libmipc_msg.so",
+        "libql_qlog.so",
+        "libubox.so.20230523",
+        "libubus.so.20230605",
+        "libuci.so"
+      ]
+    },
+    "usr/lib/libqlril.so": {
+      "sha256": "273c33c7d869f401be48b5cf386588f7ffa1586cfe2cd8fae7281f30fed89ef9",
+      "bytes": 202400,
+      "apk": "superconsole-y5-platform=1.0.0-r43",
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libmipc_msg.so",
+        "libubox.so.20230523",
+        "libubus.so.20230605",
+        "libuci.so"
+      ]
+    },
+    "usr/lib/libqlslic.so": {
+      "sha256": "caf8806c67453e1bbdf5a94501c10ecd2eb57046d7306b0d50a77c76220b0eb7",
+      "bytes": 219960,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libasound.so.2",
+        "libaudio-ctrl-service-interface.so",
+        "libc.so",
+        "libgcc_s.so.1",
+        "libjson-c.so.5",
+        "libmtk_audio_mixer_ctrl.so",
+        "libql_qlog.so"
+      ]
+    },
+    "usr/lib/libquectel_atcmd.so": {
+      "sha256": "1270da5357b7c574b11c27f6b2f604ff81e2998e6b263b51cbcfb95c4326f3f3",
+      "bytes": 202536,
+      "apk": "superconsole-y5-compat-runtime=1.0.0-r2",
+      "needed": [
+        "libc.so",
+        "libcurl.so.4",
+        "libfile_op.so",
+        "libgcc_s.so.1",
+        "libgnsshal.so",
+        "libjson-c.so.5",
+        "libmipc_msg.so",
+        "libnvram.so",
+        "libql_comtools.so",
+        "libql_qlog.so",
+        "libqlslic.so",
+        "libuci.so"
+      ]
+    }
+  },
+  "native_abi_verified": false,
+  "hardware_qualified": false
+}

@@ -1,0 +1,123 @@
+{
+  "version": 3,
+  "contract": "native-med-host-owner-v1",
+  "scope": "Exact native MED driver, CCMNI authentication and DPMAIF consumer source preparation; no selected provider or product cohort",
+  "native": {
+    "mt6890": {
+      "read-only": {
+        "drivers/misc/mediatek/ccmni/ccmni.h": "d8c70adc44eb500008894e4b0ac4b5be815ecfc05c0d8eeb70b462dfd9c771c7",
+        "drivers/misc/mediatek/medmcu/rv33/medmcu_helper.h": "27e192a15ee474e3cf45f97e4e945a6a83acfaed6e455a3561a43770fbb4cc18",
+        "drivers/misc/mediatek/medmcu/rv33/medmcu_common.h": "f056aa410e5583f151d9b3cebba7d3bb648a449bf68594f11851688af3efd787",
+        "drivers/misc/mediatek/medmcu/rv33/medmcu_reservedmem_define.h": "fd1f642ed9ce9b7204e993408be3c7bcc7d7c9dba9d9a6d0e270e8c9e8a0577e"
+      },
+      "variants": [
+        {
+          "id": "ppe-med-owner-mt6890",
+          "scope": "Composed common kernel source",
+          "files": {
+            "drivers/misc/mediatek/medmcu/rv33/medmcu_helper.c": {
+              "before": "c7251ce7b6fe2d7b391a1f8e1f0a230dd05b1bb4dc129b35d932996836c5d580",
+              "after": "983d05136e6a0e6dc41f9019a4c0344ecfb61242bf99dbb203c7c9b5e9f68ab6"
+            },
+            "drivers/misc/mediatek/ccmni/ccmni.c": {
+              "before": "304f714cddf130de910a5ac5108ba02ce181e8bf1de34b953355b260f3c5c3c6",
+              "after": "d189ecfd8ce32361a370adbda95f90b2acf4d524655d95bbc40883e7090a1ede"
+            },
+            "drivers/misc/mediatek/eccci/hif/ccci_hif_dpmaif.c": {
+              "before": "d8f2cec50351ad9fbfa05f5b314f5d0c99eace2b0095079dc9f4a91de4505d35",
+              "after": "21f0e4d29ab8f9687246bc35d5a335ca055d7c1076a48fad4758478fd26643e6"
+            },
+            "drivers/misc/mediatek/medmcu/Kconfig": {
+              "before": "00db3c1d6302d570aef1996c14efa7ebb5ab377d009981fb5400eb15597b65d9",
+              "after": "73044ede133bef15b48bdb089b4e5d478fb7e9222f6c5c9fe1041e25c7067f7b"
+            }
+          }
+        },
+        {
+          "id": "ppe-med-owner-mt6890-cellular",
+          "scope": "Composed common kernel with retained KR-10 cellular fallback",
+          "files": {
+            "drivers/misc/mediatek/medmcu/rv33/medmcu_helper.c": {
+              "before": "c7251ce7b6fe2d7b391a1f8e1f0a230dd05b1bb4dc129b35d932996836c5d580",
+              "after": "983d05136e6a0e6dc41f9019a4c0344ecfb61242bf99dbb203c7c9b5e9f68ab6"
+            },
+            "drivers/misc/mediatek/ccmni/ccmni.c": {
+              "before": "304f714cddf130de910a5ac5108ba02ce181e8bf1de34b953355b260f3c5c3c6",
+              "after": "d189ecfd8ce32361a370adbda95f90b2acf4d524655d95bbc40883e7090a1ede"
+            },
+            "drivers/misc/mediatek/eccci/hif/ccci_hif_dpmaif.c": {
+              "before": "111ea093d41f759936c6c4bc8949517eefe8a736bbabfafc185c63a80161e058",
+              "after": "8eeda515775761f9fb519c133624b97fd225c62b7ee9b8a5339d72adb733b0a1"
+            },
+            "drivers/misc/mediatek/medmcu/Kconfig": {
+              "before": "00db3c1d6302d570aef1996c14efa7ebb5ab377d009981fb5400eb15597b65d9",
+              "after": "73044ede133bef15b48bdb089b4e5d478fb7e9222f6c5c9fe1041e25c7067f7b"
+            }
+          }
+        },
+        {
+          "id": "ppe-med-owner-mt6890-reference",
+          "scope": "Original-reference API gate only",
+          "files": {
+            "drivers/misc/mediatek/medmcu/rv33/medmcu_helper.c": {
+              "before": "8c61f4d56992cd614f9a94e88dc29ad92692ccba6cdc165effe25b1acc06d639",
+              "after": "13d059a07f7e13256601e5cedf0b4d31f7f81c0349476f681d1a16ce69308188"
+            },
+            "drivers/misc/mediatek/ccmni/ccmni.c": {
+              "before": "32cd3000d73d12d45c34e22fd70ae8c4a616e72bc3b1230d156f9de3ea6bed20",
+              "after": "963a1d68413dc65551bf9d5615e3390aeb7f1ed7b816c883933bd98a1c1b0081"
+            },
+            "drivers/misc/mediatek/eccci/hif/ccci_hif_dpmaif.c": {
+              "before": "c30d80010a35550a3775788f5aeb86fa94f5c13753630f5087a719706584c0ae",
+              "after": "21f0e4d29ab8f9687246bc35d5a335ca055d7c1076a48fad4758478fd26643e6"
+            },
+            "drivers/misc/mediatek/medmcu/Kconfig": {
+              "before": "d6ce844521ad95b2e650c107e4ac304543b9d0fee49bd70254180255e4b94f8c",
+              "after": "a9a3200de833a46458d1c4172481fe6fbc34498e9b6ca07772770444a122db7c"
+            }
+          }
+        }
+      ]
+    },
+    "mt6990": {
+      "read-only": {
+        "drivers/misc/mediatek/ccmni/ccmni.h": "4d3995f5b12d4a497b501b3a4d07e49218f3bb067032e7af69358fffc4101fc8",
+        "drivers/misc/mediatek/medmcu/rv33/medmcu_helper.h": "afee6006b0ed9275296e378d9c4b444e1e620f65e11bb482910f4e2d2905aaea",
+        "drivers/misc/mediatek/medmcu/rv33/medmcu_common.h": "042e3b8858b48e371061fbd188bbe8542f16aa9bde845d31bd04a119175d1ff0",
+        "drivers/misc/mediatek/medmcu/rv33/medmcu_reservedmem_define.h": "fd1f642ed9ce9b7204e993408be3c7bcc7d7c9dba9d9a6d0e270e8c9e8a0577e"
+      },
+      "variants": [
+        {
+          "id": "ppe-med-owner-mt6990",
+          "scope": "Composed common kernel source",
+          "files": {
+            "drivers/misc/mediatek/medmcu/rv33/medmcu_helper.c": {
+              "before": "c7937c999e60257a5472ee410721b7bf6a956388967c9e5c51d659bee3a3c5e3",
+              "after": "acb8c9b11d00fdbb942002f08b95c4a24705ac86c409a0263bedecf3e77021b7"
+            },
+            "drivers/misc/mediatek/ccmni/ccmni.c": {
+              "before": "1a2654a6d62611a433771ef945421ebf4c429573af515b9c48edec734fc2e594",
+              "after": "1eac721e95267379841dfa3e45ca7404f7508b5e9bfa3d2006ad06e547251fcd"
+            },
+            "drivers/misc/mediatek/eccci/hif/ccci_hif_dpmaif.c": {
+              "before": "e091f35eceee6ef1ab31c5d4f955ede39836f6f6a8a8853cbb818d4ba591e0c3",
+              "after": "89f1ac747a1612bba94c933fe9e5f8fef9e964e8525f0543f419b351307658f1"
+            },
+            "drivers/misc/mediatek/medmcu/Kconfig": {
+              "before": "d6ce844521ad95b2e650c107e4ac304543b9d0fee49bd70254180255e4b94f8c",
+              "after": "a9a3200de833a46458d1c4172481fe6fbc34498e9b6ca07772770444a122db7c"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "owned": {
+    "mdma/mtk_ppe_med.h": "b26e625a7a302432aa37b8c9ed3252ffb7a8d9e8a03604f42407f0d88bcae5d2",
+    "mdma/native-med-owner.inc": "ce10778dd558a3451ac88737e6ab4d89329e49668536d2a0220907cf8738d508",
+    "mdma/Kconfig.native-med": "078d141dffeca996996342005de4e5336a5c146bb164449b2813853888bc6ae3",
+    "ccmni/native-endpoint-owner.inc": "c0cca11a83093de393fe135c2cb141510df1c459bc0b47c238686421cd8628e6"
+  },
+  "hardware-qualified": false,
+  "active-provider": false
+}

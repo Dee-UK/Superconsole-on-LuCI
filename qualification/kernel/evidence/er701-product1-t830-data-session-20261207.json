@@ -1,0 +1,46 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: the T830 registers, attaches, activates a 3UK IPv4 data session and carries traffic for the router and the LAN on the local product kernel and image",
+ "recorded": "2026-12-07",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "authority": "nsmith1979 (device owner, SIM owner) ran each trip himself on slot B after the steps were described to him.",
+ "classification": {
+  "observed": "product-modem-connect outputs of 7 Dec (16:52, 17:20), slot B, image of er701-product1-wifi-20261207.json, runtime of er701-product1-t830-first-start-20261207.json; product-modem-connect 17:30 (packet test and LAN sharing)",
+  "not_claimed": [
+   "no throughput, soak or roaming test",
+   "LAN sharing is a RAM-only diagnostic (nft rules inserted into fw4, dnsmasq resolvers), not product configuration",
+   "trial runtime with heritage MIPC tools, not the product supervisor or radiod provider",
+   "single SIM/profile (3UK, 3internet); SIM slot selection not yet examined"
+  ]
+ },
+ "observed": {
+  "radio": "software radio off after modem start; heritage er701-modem-session radio-on turned it on (software_on true, hardware_on true)",
+  "registration": "query diagnostic: registration 1, packet_attach 1, registration_rat 8192; network default bearer APN three.co.uk, PDP 1, auth 2",
+  "connect_3internet": "activation_confirmed true; profile_validation apn/pdp/ipv4/interface all match; session cid 1, interface_id 1, pdp_type 1 (IPv4), apn 3internet.mnc020.mcc234.gprs, one IPv4 address, two IPv4 DNS servers, IPv4 gateway, mtu4 1380",
+  "connect_three.co.uk": "also activated (cid 0, interface_id 2), with and without empty CHAP",
+  "cleanup": "a warm reboot of slot B ended the sessions and returned the router to slot A",
+  "data_path": "session cid 1 / interface_id 1 -> ccmni1 (matches nsmith1979's heritage experience: ccmni1 and ccmni2 per slot/session); /32 address, mtu 1380, default route via ccmni1",
+  "ping": "a public anycast resolver address via ccmni1: 4 transmitted, 4 received, 0% loss, rtt min/avg/max 29.2/35.0/38.4 ms",
+  "dns": "openwrt.org resolved through the operator resolver and through the router's dnsmasq",
+  "lan": "masquerade + forward accept in fw4 for br-lan -> ccmni1; the router stayed on slot B and nsmith1979's laptop (on the LAN) reached the internet through it"
+ },
+ "interfaces_learned_offline": {
+  "source": "strings and disassembly of the heritage er701-modem-session in nsmith1979's private heritage image (read-only, local); no source text reproduced",
+  "rules": [
+   "--generation: 40-99 characters of [0-9a-f:-]",
+   "--cid: one digit 0-7, accepted only for query and disconnect",
+   "--library: absolute path",
+   "connect reads stdin: APN line [a-zA-Z0-9.-_] up to 100, optionally 'auth=chap-empty', or 'profile-v2' followed by pdp, roaming, auth, user, password lines",
+   "argument refusal exits 2 without output"
+  ],
+  "router_shell": "busybox ash gives background commands /dev/null as stdin; no timeout, losetup, od or stat in the image"
+ },
+ "privacy": "operator-assigned addresses, DNS servers, gateway, cell identity and SIM identifiers are not reproduced",
+ "next": [
+  "product supervisor (procd) replacing the trial steps: start island, radio-on, connect, configure ccmni via netifd/firewall wan zone",
+  "modem-runtime-t830 private package (island + per-unit state handling)",
+  "radiod T830 provider (measurements, SIM, sessions) from the heritage MIPC services",
+  "SIM slot selection (nsmith1979's two heritage profiles: 3UK and Vodafone)",
+  "losetup in the image; read md1img_b through a read-only loop instead of the 80 MiB copy"
+ ]
+}

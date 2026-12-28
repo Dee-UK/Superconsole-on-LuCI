@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "work-packet": "B-KRN-20",
+  "original-job": "er701-kernel-20261126t132314z-86ae",
+  "source-commit": "6415809ab2ccacf22e5583065226fc13ba2d7519",
+  "source-input": "er701-kernel3-inputs",
+  "source-sha256": "5ef88a75789cf9b2da8bddefa70b53d01ebc6c8774b8027d295561084a4f5674",
+  "archive-manifest-sha256": "0027d6fe6b22d244ec42598b19cfb5a7dcd7072a5ab139946619c4b864d42e64",
+  "kernel-release": "6.18.44-er701-openwrt3",
+  "kernel-config-sha256": "7dc203381674814c246f3775e03b897b40cea094865df28b9e901ec12ed2aff5",
+  "symvers-sha256": "1b57562ab61aa3201637f53e5a98239454250502404e3cd0d5871ffb4eb34ce4",
+  "kernel-image-sha256": "98a31fd7a910191c6ace35b220ba8df1c2c3de89454139e11ce3b50e2df7fe6e",
+  "vmlinux-sha256": "e9b33a7970dd33fc8b5fbc9b57d37e5a4208ca192ce19c17f218f1cacfa8e0f7",
+  "module-count": 110,
+  "module-verification": "MODVERSIONS disabled; exact-build origin and export/dependency closure, no CRC claim",
+  "firmware-bootable": false,
+  "deployment-authorised": false
+}

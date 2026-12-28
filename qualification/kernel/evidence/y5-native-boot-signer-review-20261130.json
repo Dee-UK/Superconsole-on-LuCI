@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "scope": "Read-only use of existing native OpenWrt boot signer against preserved Y5 and E5 boot captures; no private key selected or read",
+  "existing-tool": "distribution/openwrt/targets/mt6890/sign-lk-boot.py",
+  "existing-tool-sha256": "68b7b8f2f3a7668062aa486ae544169b4301f8d5d31be6b373fd64dcdd04392a",
+  "observed-containers": {
+    "Y5-preserved-boot": {
+      "sha256": "e7bcda0ae78ec784da1f57e6e597148dc150ee2e3193eeb6a37335c294c0fbb2",
+      "bytes": 33554432,
+      "version": 2,
+      "page": 2048,
+      "native-existing-boot-signer-parse": true,
+      "unsigned-bytes": 7632896,
+      "cert1-sha256": "14dae02e31a4b3a44cb1cd03b1116304aab6395445591c335df0e1fe7dbfe6f8",
+      "cert2-header-sha256": "dad9d7cf74d7f3806de9a3f0e86883e28fed2de7eb19ae0df61cb1374f1b37de",
+      "reference-cert2-covers-image-exactly-once": false
+    },
+    "E5-persistent94": {
+      "sha256": "4d1b3cb0a8dfe2f3cce9ff423d4bd2cf1bfdb536a943bacf19e7f9bcb7f7bddb",
+      "bytes": 33554432,
+      "version": 2,
+      "page": 2048,
+      "native-existing-boot-signer-parse": true,
+      "unsigned-bytes": 10186752,
+      "cert1-sha256": "b8690a29b5dda0831aeee838f389552a3d239a1e89d5ea163e80b74ca30c887e",
+      "cert2-header-sha256": "dad9d7cf74d7f3806de9a3f0e86883e28fed2de7eb19ae0df61cb1374f1b37de",
+      "reference-cert2-covers-image-exactly-once": true
+    }
+  },
+  "Y5-header-hash-occurrences": 0,
+  "Y5-body-hash-occurrences": 0,
+  "existing-native-signer-refuses-before-key-access": "reference cert2 does not hash the reference image exactly once each",
+  "interpretation": "The preserved Y5 reference is structurally parseable but is not compatible with the existing signer verified two-hash replacement path. This does not establish whether installed LK enforces authentication, or which earlier transformation produced the mismatch. Do not reuse E5 certificates, weaken the signer or copy an old Y5 trailer.",
+  "follow-up": "Recover matching preserved signed stock reference and installed boot policy; reuse existing native signer only when its actual reference hash/key checks pass, otherwise implement the evidenced format without altering security policy.",
+  "raw-evidence-location": "/Users/dee_uk/SuperConsole/scratch/y5-live-board-recovery/boot_a.private.img; /Users/dee_uk/SuperConsole/scratch/e5-kr08-trial-evidence/persistent94-boot-a.private.img",
+  "hardware-accessed": false,
+  "firmware-generated": false,
+  "private-key-accessed": false,
+  "frozen-cohorts-changed": false
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packet": "B-KRN-20",
+  "evidence-class": "Observed native compiler outputs and independent complete source/provider/image verification; original job failed at capability metadata publication",
+  "compiler-job": "er701-rtl8189es-kernel-20261128t085510z-4ce5",
+  "original-job-status": "failed",
+  "compiler-source": {
+    "branch": "codex/rtl8189es-regulatory",
+    "commit": "7c2c3a0df891c529e7b9608586b16270645c3080",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+    },
+    "tree": "1df1a0d93fc9cda82f2ce25576bf4b3ccc826fd1"
+  },
+  "source-chain": {
+    "upstream-plus-BSP": "a2772fd3970a8574ab9a8f417a2870821ca73f6b868e223bc0ddd56551fbbc41",
+    "RTL-integrated": "ee7424ee265f4da94124e57467969fdd0cc3003a3756a299b760a03a0af8c5e1",
+    "complete-native-EEPROM-prepared": "9f7e6ca8405ccbdab7018fc05031588e5a40748c10c65427dfb0e8a6d765d376",
+    "entries": 92291,
+    "independently-reconstructed-from-pinned-upstream-BSP-driver-and-EEPROM-inventories": true,
+    "extra-source-changes": false
+  },
+  "compiler-files-independently-verified": 28,
+  "regulatory-source-certificates-independently-verified": 2,
+  "ARM64-Image-and-full-ELF-identities-verified": true,
+  "provider-closure-independently-recomputed": {
+    "modules": 111,
+    "matching-CRC-imports": 4655
+  },
+  "compiler-warning-count": 0,
+  "corrected-feature-resolution-observed": true,
+  "native-PPE-remains-unselected": true,
+  "collection-input-lock": "platform/kernel/common/wireless/rtl8189es/compiler-context.lock.json",
+  "collection-does-not-recompile": true,
+  "clean-independent-native-compiler-comparison-pending": true,
+  "firmware-assembly-admitted": false,
+  "hardware-qualified": false,
+  "frozen-E5-cohorts-changed": false
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "description": "Kconfig diagnostics from the pinned v25.12.6 feeds that are accepted because they involve only packages the distribution never selects. Each entry is the exact set of symbols in one recursive-dependency cycle. Adding an entry needs evidence; remove it when the pinned feeds change.",
+  "recursive_dependency_cycles": [
+    {
+      "symbols": ["PACKAGE_luci-app-weechat", "PACKAGE_weechat-full", "PACKAGE_weechat-minimal"],
+      "evidence": "openwrt-25.12.6-config-check-20261127t104839z-7a97 (Codex) and openwrt-25.12.6-target-check-e5-20261127t111231z-1163; packages feed 093d5516 / luci 75a306df",
+      "selected_by_distribution": false
+    }
+  ]
+}

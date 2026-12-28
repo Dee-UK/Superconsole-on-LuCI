@@ -1,0 +1,4 @@
+#!/bin/sh
+# Heritage radio engine entry point used by radio_control.lua (cell_state, scan_saved,
+# wl_state, wl_packages, ...): the mediatek-t750 provider in superconsole-radiod serves them.
+exec /usr/sbin/superconsole-radiod "$@"

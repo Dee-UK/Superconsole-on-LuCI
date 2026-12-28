@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Runtime image v2: native DSA topology and physical identity",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "kernel-cohort-id",
+    "consumer-contracts",
+    "rootfs-artifact-sha256",
+    "source-commit",
+    "scbuild-job",
+    "architecture",
+    "files",
+    "checks"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "kernel-cohort-id": {
+      "type": "string"
+    },
+    "consumer-contracts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hardware-identity",
+        "wireless-calibration",
+        "wireless-firmware",
+        "ethernet-switch"
+      ],
+      "properties": {
+        "hardware-identity": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "wireless-calibration": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "wireless-firmware": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "ethernet-switch": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "rootfs-artifact-sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source-commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "scbuild-job": {
+      "type": "string",
+      "minLength": 1
+    },
+    "architecture": {
+      "const": "aarch64"
+    },
+    "files": {
+      "type": "object",
+      "required": [
+        "calibration-handler",
+        "calibration-profile",
+        "identity-handler",
+        "identity-profile",
+        "network-handler",
+        "network-profile"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "calibration-handler": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "calibration-profile": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "identity-handler": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "identity-profile": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "network-profile": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "network-handler": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calibration-chip-and-factory-mac",
+        "calibration-exact-size",
+        "calibration-missing-invalid-refused",
+        "calibration-precal-policy",
+        "factory-read-only",
+        "identity-collisions-observable",
+        "identity-existing-uci-preserved",
+        "identity-stable-physical-roles",
+        "kernel-notes-consumer-checked",
+        "native-fstools-contract-checked",
+        "switch-dsa-native-topology",
+        "switch-dsa-physical-identity",
+        "virtual-cellular-unchanged"
+      ],
+      "properties": {
+        "calibration-chip-and-factory-mac": {
+          "const": true
+        },
+        "calibration-exact-size": {
+          "const": true
+        },
+        "calibration-missing-invalid-refused": {
+          "const": true
+        },
+        "calibration-precal-policy": {
+          "const": true
+        },
+        "factory-read-only": {
+          "const": true
+        },
+        "identity-collisions-observable": {
+          "const": true
+        },
+        "identity-existing-uci-preserved": {
+          "const": true
+        },
+        "identity-stable-physical-roles": {
+          "const": true
+        },
+        "kernel-notes-consumer-checked": {
+          "const": true
+        },
+        "native-fstools-contract-checked": {
+          "const": true
+        },
+        "switch-dsa-native-topology": {
+          "const": true
+        },
+        "switch-dsa-physical-identity": {
+          "const": true
+        },
+        "virtual-cellular-unchanged": {
+          "const": true
+        }
+      }
+    }
+  }
+}

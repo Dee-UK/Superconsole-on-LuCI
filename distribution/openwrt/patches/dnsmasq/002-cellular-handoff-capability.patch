@@ -1,0 +1,37 @@
+--- a/package/network/services/dnsmasq/Makefile
++++ b/package/network/services/dnsmasq/Makefile
+@@ -10,7 +10,7 @@
+ PKG_NAME:=dnsmasq
+ PKG_UPSTREAM_VERSION:=2.93
+ PKG_VERSION:=$(subst test,~~test,$(subst rc,~rc,$(PKG_UPSTREAM_VERSION)))
+-PKG_RELEASE:=1
++PKG_RELEASE:=3
+ 
+ PKG_SOURCE:=$(PKG_NAME)-$(PKG_UPSTREAM_VERSION).tar.xz
+ PKG_SOURCE_URL:=https://thekelleys.org.uk/dnsmasq/
+@@ -51,6 +51,7 @@
+ define Package/dnsmasq
+ $(call Package/dnsmasq/Default)
+   VARIANT:=nodhcpv6
++  PROVIDES:=superconsole-dnsmasq-handoff-v1
+   DEFAULT_VARIANT:=1
+ endef
+ 
+@@ -59,7 +60,7 @@
+   TITLE += (with DHCPv6 support)
+   DEPENDS+=@IPV6
+   VARIANT:=dhcpv6
+-  PROVIDES:=dnsmasq
++  PROVIDES:=dnsmasq superconsole-dnsmasq-handoff-v1
+ endef
+ 
+ define Package/dnsmasq-full
+@@ -70,7 +71,7 @@
+ 	+PACKAGE_dnsmasq_full_conntrack:libnetfilter-conntrack \
+ 	+PACKAGE_dnsmasq_full_nftset:nftables-json
+   VARIANT:=full
+-  PROVIDES:=dnsmasq
++  PROVIDES:=dnsmasq $(if $(CONFIG_PACKAGE_dnsmasq_full_dhcp),superconsole-dnsmasq-handoff-v1)
+ endef
+ 
+ define Package/dnsmasq/description

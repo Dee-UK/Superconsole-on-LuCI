@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "base-profile-sha256": "f2e4439215114a46c50b188c4faa27d6ef96e040fd6d91842a1d4af244882493",
+  "features": {
+    "numeric-display": {
+      "selection": "selected",
+      "reason": "Independent common native-kernel software candidate; declarative TM1646 GPIO/segment binding, physical controller/output qualification pending"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Explicit fixed-driver linked OF match proof v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kernel-elf-sha256",
+    "native-table-sha256",
+    "version",
+    "table",
+    "native-compatible-entries",
+    "checked-nodes",
+    "native-relative-relocations-applied",
+    "match-data-policy",
+    "compiled-compatible-match-proven",
+    "runtime-binding-proven",
+    "hardware-qualified"
+  ],
+  "properties": {
+    "kernel-elf-sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "native-table-sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "dtb-sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "version": {
+      "const": 2
+    },
+    "table": {
+      "type": "string",
+      "minLength": 1
+    },
+    "native-compatible-entries": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "checked-nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "node",
+          "matched-compatible"
+        ],
+        "properties": {
+          "node": {
+            "type": "string"
+          },
+          "matched-compatible": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "native-relative-relocations-applied": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "match-data-policy": {
+      "const": "not-used-by-fixed-driver"
+    },
+    "compiled-compatible-match-proven": {
+      "const": true
+    },
+    "runtime-binding-proven": {
+      "const": false
+    },
+    "hardware-qualified": {
+      "const": false
+    }
+  }
+}

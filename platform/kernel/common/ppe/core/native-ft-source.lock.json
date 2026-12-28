@@ -1,0 +1,39 @@
+{
+  "version": 5,
+  "contract": "native-ft-frontend-v3",
+  "scope": "Common direct native FT frontend; Ethernet host hook and complete trial integration remain required",
+  "native": {
+    "mt6890": {
+      "include/net/flow_offload.h": "0c0718246c1440d52886fb27289266a52fe83c734b882470cddc41d62eda352a",
+      "net/core/flow_offload.c": "1eed59639a8c53624a5d86509e496aa0855a2615a1c35116d7f7c252711454b4",
+      "net/netfilter/nft_flow_offload.c": "4c7483a3476cc2ddf6a4f92cb2826b5d254ceab57e34818b0a95dc4d528b84b7",
+      "net/netfilter/nf_tables_api.c": "452d1bff362515372243e5272306537fd3cb355bcf2a617b2ead28fb7af3a2ea"
+    },
+    "mt6990": {
+      "include/net/flow_offload.h": "4d58526f329e0f3c694792c6db7536a5cfb1bfec572d3ce2dfa75a106e19312e",
+      "net/core/flow_offload.c": "1eed59639a8c53624a5d86509e496aa0855a2615a1c35116d7f7c252711454b4",
+      "net/netfilter/nft_flow_offload.c": "91fcdaebb3ace1c89fb19732dbcbce6a17ecf9170b2be56d6378b799bde5a071",
+      "net/netfilter/nf_tables_api.c": "80cf3e6b93f3de5cb2ebfdc6172ad8efee72442e5b65ca17d2485c5044987324"
+    }
+  },
+  "prepared-context": {
+    "drivers/net/mediatek-ppe/mtk_ppe_native_flow.h": "993a39ff6f6f8973a7cca969e0e8f346a06eaca79e1b4822ff462f34ceee0aa2"
+  },
+  "owned": {
+    "mtk_ppe_native_ft.c": "19d41a39d50638b50e317a80798cb72f2978edc546a2b23a2f391dc3b2bc830c",
+    "mtk_ppe_native_ft.h": "dd9fb5eabcde5122876de46ba4a1420901f878439630a031c698b2686d1d6ab8"
+  },
+  "host-authentication": "Actual host-owned Ethernet netdev, not name or user metadata",
+  "grant-renewal": "A fresh native block (complete rebind, or an atomic nftables replacement that binds before releasing) renews authority and stops the superseded block's flows; a revoked or superseded binding cannot reactivate entries",
+  "active-provider": false,
+  "hardware-qualified": false,
+  "prepared-native": {
+    "mt6890": {
+      "net/netfilter/nft_flow_offload.c": "a0f5cc1ccdd0be0887b9f571a8d74502abfa7774a26b646c95d4516a28740b05"
+    },
+    "mt6990": {
+      "net/netfilter/nf_flow_table_path.c": "f6692cc397610e40b09e967c88e49f5fbd0d52c765a51fa47569a4fa1aa6bc49"
+    }
+  },
+  "prepared-native-origin": "Exact after hashes from ccmni/source.lock.json; oracle inputs remain original native source, compiler inputs must contain the declared MDMA path transformation"
+}

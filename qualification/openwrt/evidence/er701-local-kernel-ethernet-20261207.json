@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: DIAGNOSTIC local kernel passes Ethernet traffic after the board DT describes the MT6990 PCS and SerDes; laptop gets DHCP and reaches the web UI",
+ "recorded": "2026-12-07",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "supersedes_open_item": "er701-local-kernel-boot-20261207.json: 'MT6990 Ethernet data path ... link up but no RX'",
+ "authority": "dee_uk, issue #5, 7 Dec 01:25 (local build of mt6990-native-ppe-source-v1, diagnostic on this branch only; signing custody unchanged). Slot B attempts run by nsmith1979.",
+ "classification": {
+  "observed": "nsmith1979's unit, trial vm-trial-localnet5 on slot B (warm-reset attempt); laptop DHCP lease and web UI seen by nsmith1979; product-look over 192.168.1.1; trial logger read back from slot A",
+  "inference": "the earlier 'link up, no traffic' state was the generic LynxI PCS path (no SerDes/PLL setup) because the stock DT node is not compatible mediatek,mt6990-sgmiisys",
+  "not_claimed": [
+   "no release image",
+   "no hardware qualification",
+   "the local kernel is not the cohort",
+   "no throughput or soak result"
+  ]
+ },
+ "trial": {
+  "kernel": "local GCC 14.3.0 build 6.18.44-sc-mt6990.5 (unchanged from er701-local-kernel-boot-20261207.json)",
+  "rootfs": "localnet3 (local modules, trial-only logger v3 with one register dump)",
+  "board_dt": "localfull DT + netsys simple-bus/cells + the two node changes below; no MAC added"
+ },
+ "cause": {
+  "driver_fact": "mtk_sgmii_init passes the node referenced by mediatek,sgmiisys to mtk_pcs_lynxi_create; pcs-mtk-lynxi takes its MT6990 force-2.5G path (PCS mode 0x31120009, reserved 0x24 = 0x001000fa, SerDes phy_reset/set_mode) only when that node is compatible \"mediatek,mt6990-sgmiisys\", and gets the SerDes from its phys property (phy-mtk-mt6990-sgmii: reg, #phy-cells, mediatek,sgmii-pll, mediatek,spm, mediatek,sgmii-id). The kernel's own mt6990.dtsi uses that compatible.",
+  "board_fact": "stock DT node /sgmiisys@11304000 is \"mediatek,colgin-sgmiisys_0\" and /sgmiiphy@11E50000 \"mediatek,colgin-sgmiisys_phy_0\"; no driver in the local kernel binds either",
+  "before": "PCS +0x20 = 0x31120008 (BASE-X generic), BMSR link bit clear, SGMII PLL enable not held, SerDes lane 0 unprogrammed; eth0 RX 0",
+  "stock_slot_a_reference": "PCS +0x00 = 0x00040140, +0x20 = 0x31120009, +0x24 = 0x001000fa; PLL +0x08 = 0x800000ff; SerDes lane 0 +0x30 = 0x00000c00, +0x70 = 0x0201c101, +0xec = 0x04921800, +0xf4 = 0x80201f01, +0xf8 = 0x009c329c (the driver's Gen2 table writes exactly these)"
+ },
+ "board_dt_change": [
+  "/sgmiisys@11304000: compatible = \"mediatek,mt6990-sgmiisys\", \"syscon\"; phys = <&/sgmiiphy@11E50000>",
+  "/sgmiiphy@11E50000: compatible = \"mediatek,mt6990-sgmii-phy\"; reg = <0 0x11e50000 0 0x10000> (Gen2 table writes up to +0x90d0); #phy-cells = <0>; mediatek,sgmii-pll = <&/sgmiipll@10014000>; mediatek,spm = <&/sleep@12001000> (SGMII TOP0 PWR_CON +0xe8c, PWR_STATUS +0xf38/+0xf3c); mediatek,sgmii-id = <0>; status = \"okay\"; no power-domains (driver cycles TOP0 through the SPM itself)"
+ ],
+ "observed_after": [
+  "'phy phy-11e50000.sgmiiphy.0: applying MT6990 SGMII Gen2 SerDes settings'; 'Gen2 configured: 070=0201c101 3028=00008a01 3080=00000030 3040=30000000'",
+  "'mtk_soc_eth 15100000.ethernet eth0: Link is Up - 2.5Gbps/Full'",
+  "PCS +0x00 = 0x00040140 (link), +0x20 = 0x31120009, +0x24 = 0x001000fa; PLL +0x08 = 0x800000ff, +0x30 = 0x86000001: match stock slot A",
+  "dnsmasq DHCPACK on br-lan to the laptop (192.168.1.190); web UI reached by nsmith1979",
+  "eth0 at uptime ~1371 s: RX 33821 packets, 0 errors, 47 dropped; TX 26667 packets, 4 dropped",
+  "slot B uptime >= 1371 s with no self-reset; nsmith1979 ended the run by power-cycling the router (earlier no-traffic trials reset by themselves after ~5.5 to 9 min, so that reset is now suspected to follow the broken Ethernet state; not proven)"
+ ],
+ "still_open": [
+  "fold bootargs, hardware-voter, netsys simple-bus/cells and the two SGMII nodes into er701-board-intent.json and regenerate the contract",
+  "overlay falls back to tmpfs (jffs2 on /dev/loop0 refused: 'Attempt to mount non-MTD device')",
+  "RTL8189ES Wi-Fi module not built in the local kernel (cohort module CRC mismatch)",
+  "PCIe link down on all three controllers",
+  "cohort rebuild (root initramfs, GCC 15.2.0) so the shared cohort carries these results"
+ ],
+ "privacy": "MACs, IPv6 addresses, hostnames, partition UUIDs and identifiers are not reproduced; proprietary kernel source not quoted beyond register values and compatible names"
+}

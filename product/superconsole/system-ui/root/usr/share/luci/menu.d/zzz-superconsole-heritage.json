@@ -1,0 +1,88 @@
+{
+	"admin/status/network": {
+		"title": "Network",
+		"order": 2,
+		"action": {
+			"type": "firstchild",
+			"recurse": true
+		}
+	},
+	"admin/status/network/dns": {
+		"title": "DNS/DHCP",
+		"order": 20,
+		"action": {
+			"type": "view",
+			"path": "status/superconsole-network-dns-v0_3_42_2"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-superconsole-status-network-read"
+			]
+		}
+	},
+	"admin/status/network/interfaces": {
+		"title": "Interfaces",
+		"order": 10,
+		"action": {
+			"type": "view",
+			"path": "status/superconsole-network-interfaces-v0_3_42_2"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-superconsole-status-network-read"
+			]
+		}
+	},
+	"admin/status/overview": {
+		"action": {
+			"path": "admin_status/superconsole-overview",
+			"type": "template"
+		},
+		"depends": {
+			"acl": [
+				"luci-mod-status-index"
+			]
+		},
+		"order": 1,
+		"title": "Overview"
+	},
+	"admin/system/admin/terminal": {
+		"title": "Terminal",
+		"order": 50,
+		"action": {
+			"type": "view",
+			"path": "system/superconsole-terminal-v0_3_42_2"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-superconsole-terminal"
+			]
+		}
+	},
+	"admin/system/display": {
+		"title": "Signal Display",
+		"order": 61,
+		"action": {
+			"type": "view",
+			"path": "system/superconsole-display"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-superconsole-display"
+			],
+			"uci": {
+				"superconsole_display": {
+					"main": "display"
+				}
+			}
+		}
+	},
+	"admin/system/leds": {
+		"depends": {
+			"acl": [
+				"luci-mod-system-config"
+			],
+			"fs": []
+		}
+	}
+}

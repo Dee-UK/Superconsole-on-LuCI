@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "work-packet": "B-PLAT-02 / KR-11 native NAND write transport",
+  "evidence-class": "observed-source-model-and-native-object-API-qualification",
+  "observed-date": "2026-11-29",
+  "job": "e5-250ma-nandx-transport-compile-20261129t214601z-dd25",
+  "source-commit": "6b2e46c96525d82f4e3d8689c98aa9747f18c1bf",
+  "native-result": {
+    "version": 1,
+    "scope": "Native built-in object/API compilation, no complete kernel or DT activation",
+    "warnings": {
+      "unselected-core": 0,
+      "selected-core": 0,
+      "unselected-driver": 9,
+      "selected-driver": 9
+    },
+    "new-or-increased-diagnostics": 0,
+    "internal-API-imports-resolved": true,
+    "real-native-NVMEM-provider-import-observed": true,
+    "feature-unselected-has-no-scope": true,
+    "native-source-model": {
+      "version": 1,
+      "actual-scope-backend-transaction-cases": 17012,
+      "unsafe-controls-rejected": 5,
+      "actual-high-level-and-engine-guard-fragments-exercised": true,
+      "source-sha256": {
+        "scope.h": "f51bce7a331bd27ecdf7951fd80f0c82cc3d5b97b677bccda14273da37bbd3de",
+        "scope.inc": "d99886dec02b4e61e50803e757b687e9f4c126a24ab9e0cf74560717b8f4b5d5",
+        "backend.inc": "1d9c102428e3dcdef68b21c4802ffdcbf13394300154d2b4195c6b72272ecd2f",
+        "transport-model.c": "e0568442f55a6ae9491c75ad758ccf59ce86122a5b4322ce73da8298a5408584"
+      },
+      "sanitizers": false,
+      "PM-BBT-NAND-and-physical-erased-checks": "modeled boundaries; read preflight separately qualified",
+      "native-NAND-transport-source-implemented": true,
+      "physical-media-qualified": false,
+      "hardware-accessed": false
+    },
+    "provider-lifetime-model": {
+      "version": 1,
+      "actual-frontend-lifetime-cases": 36,
+      "unsafe-controls-rejected": 2,
+      "sanitizers": false,
+      "source-sha256": {
+        "native-nvmem.c": "73695811b9a449f53c9be5b9dda5725a6f313dfa478b22648a18e36d6b68ad75",
+        "native-nvmem.h": "5c7a3ca583ee39d0c86d25dd5efafa0513d825db2032b153f727893a868a29b1",
+        "lifetime-model.c": "8fd4017fd31a62ec3868abef895f10a7f649803fc19a56364fbf361eca35c494"
+      },
+      "concurrent-host-request-stop-exercised": true,
+      "retained-consumers-tested": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "native-device-NVMEM-references-and-backing-IO": "modeled; not whole Linux runtime qualification",
+      "hardware-accessed": false
+    },
+    "ordinary-MTD-flags-unchanged": true,
+    "rootfs-A-arm-not-reused": true,
+    "full-kernel-link-qualified": false,
+    "hardware-accessed": false,
+    "frozen-cohorts-changed": false
+  },
+  "host-sanitizer-transport": {
+    "version": 1,
+    "actual-scope-backend-transaction-cases": 17012,
+    "unsafe-controls-rejected": 5,
+    "actual-high-level-and-engine-guard-fragments-exercised": true,
+    "source-sha256": {
+      "scope.h": "f51bce7a331bd27ecdf7951fd80f0c82cc3d5b97b677bccda14273da37bbd3de",
+      "scope.inc": "d99886dec02b4e61e50803e757b687e9f4c126a24ab9e0cf74560717b8f4b5d5",
+      "backend.inc": "1d9c102428e3dcdef68b21c4802ffdcbf13394300154d2b4195c6b72272ecd2f",
+      "transport-model.c": "e0568442f55a6ae9491c75ad758ccf59ce86122a5b4322ce73da8298a5408584"
+    },
+    "sanitizers": true,
+    "PM-BBT-NAND-and-physical-erased-checks": "modeled boundaries; read preflight separately qualified",
+    "native-NAND-transport-source-implemented": true,
+    "physical-media-qualified": false,
+    "hardware-accessed": false
+  },
+  "host-sanitizer-provider-lifetime": {
+    "version": 1,
+    "actual-frontend-lifetime-cases": 36,
+    "unsafe-controls-rejected": 2,
+    "sanitizers": true,
+    "source-sha256": {
+      "native-nvmem.c": "73695811b9a449f53c9be5b9dda5725a6f313dfa478b22648a18e36d6b68ad75",
+      "native-nvmem.h": "5c7a3ca583ee39d0c86d25dd5efafa0513d825db2032b153f727893a868a29b1",
+      "lifetime-model.c": "8fd4017fd31a62ec3868abef895f10a7f649803fc19a56364fbf361eca35c494"
+    },
+    "concurrent-host-request-stop-exercised": true,
+    "retained-consumers-tested": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "native-device-NVMEM-references-and-backing-IO": "modeled; not whole Linux runtime qualification",
+    "hardware-accessed": false
+  },
+  "independent-NAS-verification": {
+    "job": "e5-250ma-nandx-transport-compile-20261129t214601z-dd25",
+    "manifest-sha256": "2ccdc32ebe2d24a4a36959b924382c2f1a074bd6e860730e7c53e59cd9e9b4eb",
+    "all-native-artifacts-and-manifest-independently-NAS-read-back-and-hashed": true,
+    "archive-SHA256SUMS-independently-compared": true,
+    "artifact-sums": {
+      "BUILD-STATUS.txt": "55226aec04a7da0729c955197b8cd503122ee1c515bbd32f96016d056f1f03be",
+      "baseline-core.log": "61d01cee17f33c48e7a8aeb348dc1abc362b5c089b87a07b7324d5a835da426a",
+      "baseline-core.o": "e9950f28468c74c8097137b8e1da846fd1b4810b113a33d4055ad38ee48e312f",
+      "baseline-driver.log": "4b70ba108135e4d93ef3cf83a2ae7937cb7300e364366d62160592eb8408041e",
+      "baseline-driver.o": "35635799eb5a7250aff554dc36b2daf20e30a2dbb644a2530b9b6abdce64d75e",
+      "configure-baseline.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+      "configure-selected.log": "da2bde1794373a0e472666175d9fc0976af975e21c04349b1edbf7e6a343a9fd",
+      "configure-unselected.log": "da2bde1794373a0e472666175d9fc0976af975e21c04349b1edbf7e6a343a9fd",
+      "control.log": "8fa74080ceab44f602b05df25778010e65183985e1fad8d687dd4aee9cf09a55",
+      "control.o": "d727be04738136dffc8342e2edbc022255e690e776938ab8f33601bb2bb1997a",
+      "kernel.config": "1e9e4143308b24d4d787c0347df0968f920fcc527c634af6f49508fd80eadef2",
+      "lifetime.log": "f20cdb6f5d4814702ab8eeb16c22e1de80d024eaf4fa24d8d310babfaf8a3f51",
+      "lk-ab0.log": "2be70dae0d454ecfebfbcf4a3322abffda1c3ae6f7cba2de6c195c1b6eb7be97",
+      "lk-ab0.o": "42f5f1dd43f25f7ee9e3637d98442ecb7ea9b7ea2065b158730b815ad192807e",
+      "model.log": "44162d11e9bc97f89be476693831b985b757e6900c57d1e19396835c5d954fb8",
+      "nandx-transport-api.o": "c7f921aa0204a4db934525349bc22c340516f662a07648544b8bcf0e859943d3",
+      "native-imports.txt": "cb7e2d78b45a0f55636146fb63162d84a64ba75d31520b6d71ad2cada51fb5f5",
+      "native-nvmem.log": "0f72e9d09a6d29d95fb708653f3a04b050e95ee1765b29f9927b1476babf9e09",
+      "native-nvmem.o": "728e2cf235fbc806c2460587fa608ee9e69e12e59d8f8fcd4e52ebf35b1dcaf0",
+      "native-transport.json": "7df1b62abc8de9184a29ab12b967ba71f6094f360890a02366c62d12629e50f8",
+      "prepare-baseline.log": "2702c2142144e5ce5fab6a2488f776ae18ee1696365f74f3451b8ebd258b2d69",
+      "prepare-selected.log": "e30bf4dfe0b7501f94feac653513844278b79e8e71cdf6537bab1b02153180e4",
+      "provider-lifetime.json": "ffd4150ad8f4a02a44cf1d7ce9904ff71cd368cc8ea649eb23f4eb6e20771d3d",
+      "selected-core.log": "61d01cee17f33c48e7a8aeb348dc1abc362b5c089b87a07b7324d5a835da426a",
+      "selected-core.o": "1935ab89751ff95718b294b699a4c8d9a5c98254a20f8f681c33068ab7b1b6c7",
+      "selected-driver.log": "ff7160c7c98a148fa1c6ffb2c6bc033b0e4242fe8ebc3f7d623255d233ddc6db",
+      "selected-driver.o": "920c2e394dff1109dcaa8274830f9501fff36b22b196b6a1a0d6a0ed1fcb2253",
+      "selected-symbols.txt": "fe96ee8e70148336c342ed41cdd8930298943b40e43b1e2ae683eaf082ec88ee",
+      "transaction.log": "ea0af45cae22af13403bcaea4b77c75d5118b2192d5a5e74a1c5b29f7bb65096",
+      "transaction.o": "f3a8710f5357eb60307e9c24a046f57109472e8474d67a8634a0708d1a1991be",
+      "transport-model.json": "3cf2028fd99eeb7a1d238ea45f6203ef17c71163b464891c7ef0aaee0f3415a1",
+      "transport-source.json": "653931252348dbc7b91a33247b9cec8726c265a677ffc3635fb9ca33bb633057",
+      "transport-source.json.pm.json": "f7d61e926e4166b20044172fe689cbb596ef96c8329b0b6eda943a15521aba41",
+      "transport-source.json.read.json": "6cdce11b25c41c6151105e8c4853c00742f4d33400c44404ce9e8072a323e75a",
+      "unselected-core.log": "61d01cee17f33c48e7a8aeb348dc1abc362b5c089b87a07b7324d5a835da426a",
+      "unselected-core.o": "7aa40c596fadc8e6476693a7124250d3b64f6346a3afddcd01144d9626c41bd5",
+      "unselected-driver.log": "ff7160c7c98a148fa1c6ffb2c6bc033b0e4242fe8ebc3f7d623255d233ddc6db",
+      "unselected-driver.o": "29fa32c804a66d7762df31813f604012ec7148ef92973e58359d238dce02e7f6",
+      "unselected-symbols.txt": "9d01b4b0c010040617a7beae4dac6907a91fc0f70a65a8cba9d0aac94b3eceee"
+    }
+  },
+  "successful-workspace-automatically-reclaimed": true,
+  "binding-and-device-resources": "Native selected/unselected driver compiles; DT parsing, PMT lookup and Linux devres runtime remain hardware/integration boundaries, not modeled qualification.",
+  "unverified": [
+    "Full kernel link and selected board DT",
+    "Actual ECC/FDM/bad-block behavior",
+    "Installed bootloader read repair and interruption recovery",
+    "Hardware writes and userspace boot-success lifecycle"
+  ],
+  "frozen-cohorts-changed": false,
+  "WED-resumed": false,
+  "device-contacted": false
+}

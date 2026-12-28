@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-29",
+  "scope": "Release two successful reproducible duplicate workspaces only; no active jobs, failed jobs, source worktrees, release archives, CAS objects or frozen cohorts affected",
+  "jobs": [
+    "e5-250ma-cellular-fallback-20261129t123612z-5a85",
+    "er701-integrated-kernel-20261129t120812z-961b"
+  ],
+  "originals-kept": [
+    "e5-250ma-cellular-fallback-20261129t121736z-5046",
+    "er701-integrated-kernel-20261129t114832z-5b81"
+  ],
+  "e5-postcompiler-states": [
+    {
+      "version": 1,
+      "job": "e5-250ma-cellular-fallback-20261129t121736z-5046",
+      "source-entries": 88005,
+      "source-inventory-sha256": "3caafce16e01b280a29bb46429c2b7eab38db487fd2ad7e19585370d2284020b",
+      "vmlinux-sha256": "2c75e864affd13fb873d004e3e42b6924f3b8ac53a5826e91cc1d4724e32552a",
+      "vmlinux-bytes": 30214064,
+      "ELF64-AArch64": true
+    },
+    {
+      "version": 1,
+      "job": "e5-250ma-cellular-fallback-20261129t123612z-5a85",
+      "source-entries": 88005,
+      "source-inventory-sha256": "3caafce16e01b280a29bb46429c2b7eab38db487fd2ad7e19585370d2284020b",
+      "vmlinux-sha256": "2c75e864affd13fb873d004e3e42b6924f3b8ac53a5826e91cc1d4724e32552a",
+      "vmlinux-bytes": 30214064,
+      "ELF64-AArch64": true
+    }
+  ],
+  "e5-debug-cas": {
+    "id": "e5-cellular1-native-debug-v1",
+    "sha256": "f77ee3e71acb95d71443b84d8cac8cd9acdfa16eb8c49a4239ea3d9b919faaa5",
+    "bytes": 45137920,
+    "independent-NAS-readback-and-content-verified": true
+  },
+  "mt6990-postcompiler-states": [
+    {
+      "version": 1,
+      "job": "er701-integrated-kernel-20261129t114832z-5b81",
+      "source-entries": 92313,
+      "source-inventory-sha256": "2ed84f32c10479a8ccec5a9c0bed904d7736f1233142642468d687f86df1365c",
+      "vmlinux-sha256": "c9ab884d81b692b4d801b210e4e0a028c762dac3d912e954eb22b51cdb76d98f",
+      "vmlinux-bytes": 94006360,
+      "ELF64-AArch64": true
+    },
+    {
+      "version": 1,
+      "job": "er701-integrated-kernel-20261129t120812z-961b",
+      "source-entries": 92313,
+      "source-inventory-sha256": "2ed84f32c10479a8ccec5a9c0bed904d7736f1233142642468d687f86df1365c",
+      "vmlinux-sha256": "c9ab884d81b692b4d801b210e4e0a028c762dac3d912e954eb22b51cdb76d98f",
+      "vmlinux-bytes": 94006360,
+      "ELF64-AArch64": true
+    }
+  ],
+  "mt6990-preservation-evidence": "qualification/kernel/evidence/mt6990-integrated-publication-20261129.json",
+  "no-unique-manual-state-known": true,
+  "release-artifacts-independently-NAS-verified": true,
+  "controller-cleanup-observed": true,
+  "all-preexisting-cohort-manifests-unchanged-since-5669802": 34,
+  "controller-reclamation": {
+    "e5-250ma-cellular-fallback-20261129t123612z-5a85": {
+      "at": 1795958909.340508,
+      "bytes": 4017229824,
+      "release_manifest_sha256": "093594e40826ba390869fe0a84310e6b7ad31f44e2d1d662161e5b3f5c90c577",
+      "why": "scbuild clean"
+    },
+    "er701-integrated-kernel-20261129t120812z-961b": {
+      "at": 1795958927.771171,
+      "bytes": 2821898240,
+      "release_manifest_sha256": "f7fb24f47f6f5442397c9d3dc2b16ce611917a26f66e4d6066568b4f758686a4",
+      "why": "scbuild clean"
+    }
+  },
+  "total-reclaimed-bytes": 6839128064,
+  "VM-free-after-observed": "21GiB, df -h /build; original workspaces and all failed jobs retained"
+}

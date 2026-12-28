@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "scope": "Actual unchanged stock lookup and guarded reply update on synthetic objects; no allocator or Linux execution",
+  "stock-provider-sha256": "45c67f85136aae9f68f8f3129178f4c199f20b90cdd2befdd7be464babbe5f05",
+  "retained-kernel-sha256": "7887dc8ee7d423085672f55d349c0b698462b4224be31620e5d0b819e1fa50f7",
+  "witness": {
+    "file-offset": 1088,
+    "text-offset": 1000,
+    "alter-reply-file-offset": 4256,
+    "conntrack-extension-byte-offset": 184,
+    "extension-offset-array-byte-offset": 16,
+    "leaf-sha256": "e002e748dd8f7481c9af4dc655d0eada46d1254103bfd47e25c085f254867dda"
+  },
+  "compiler-artifact": "firewall-retained-nft_ct.reference.o",
+  "compiler-artifact-sha256": "e6fd1900cd148588ab3b5aa754f1a190dfb5af35beca3e3250a116e639b743b2",
+  "source-manifest-sha256": "12605d2358bfdcf15e142fed4a83174da7358c15504b0ac34c0633a2593fc275",
+  "source-build-id": "mc7510-nft-fib-device-compile-20261129t145139z-6600",
+  "compiler-types": {
+    "nf_conn": {
+      "byte-size": 256,
+      "direct-members": {
+        "ct_general": 0,
+        "lock": 4,
+        "timeout": 8,
+        "zone": 12,
+        "tuplehash": 16,
+        "status": 128,
+        "cpu": 136,
+        "ct_net": 144,
+        "nat_bysource": 152,
+        "__nfct_init_offset": 168,
+        "master": 168,
+        "mark": 176,
+        "ext": 184,
+        "proto": 192
+      },
+      "unresolved-or-bit-members": []
+    },
+    "nf_ct_ext": {
+      "byte-size": 24,
+      "direct-members": {
+        "rcu": 0,
+        "offset": 16,
+        "len": 21,
+        "data": 22
+      },
+      "unresolved-or-bit-members": []
+    },
+    "nf_conntrack_tuple_hash": {
+      "byte-size": 56,
+      "direct-members": {
+        "hnnode": 0,
+        "tuple": 16
+      },
+      "unresolved-or-bit-members": []
+    },
+    "nf_conntrack_tuple": {
+      "byte-size": 40,
+      "direct-members": {
+        "src": 0,
+        "dst": 20
+      },
+      "unresolved-or-bit-members": []
+    }
+  },
+  "cases": 2570,
+  "lookup-inputs-and-guards-preserved": true,
+  "unconfirmed-reply-tuple-cases": 325,
+  "confirmed-reply-warning-before-mutation-observed": true,
+  "fixture-stops-at-warning-not-Linux-resumption-or-native-write-refusal": true,
+  "reply-scope": "Non-NULL opaque master and NULL extensions only; helper-assignment/allocation branch not entered or qualified",
+  "NULL-missing-zero-offset-and-u8-ID-truncation-exercised": true,
+  "arbitrary-offset-bytes-are-decoder-tests-not-valid-extension-allocation-proof": true,
+  "fixture-ELF-sha256": "7d36013bed4413ea483a19e3720a18f7fca5b9b7f50c08ce91f3b6dcbaaae748",
+  "guest-log-sha256": "166c72b05992ce91090011cb751e389b763184e6bc0ad3f7ef3e8bdd2b99f4fd",
+  "source-sha256": {
+    "check-extension.py": "6262fa68bef54e868f58c338a528317b88ec2ed7564f27eb44a4d032965e1f2e",
+    "extension-fixture.c": "d0b273628766fc64ba4768c661a8d7165c1e3107459bb7cc4d7515918af141c2"
+  },
+  "Linux-booted": false,
+  "stock-module-loaded": false,
+  "target-module-built": false,
+  "concurrent-or-final-extension-lifetime-qualified": false,
+  "whole-conntrack-status-net-or-NAT-qualified": false,
+  "hardware-accessed": false,
+  "full-fw4-qualified": false,
+  "frozen-E5-cohorts-changed": false,
+  "WED-resumed": false,
+  "observed-date": "2026-11-29",
+  "work-packet": "B-PLAT-03 / SC-KERNEL retained stock compatibility",
+  "private-evidence-CAS": {
+    "id": "mc7510-ct-reply-evidence-v2",
+    "sha256": "bcd30604660c4d7d1ef4c817ed818e9a8cef8ddf8b225acbf0fd1a34e8d91fc9",
+    "bytes": 317440,
+    "independently-NAS-read-back-and-hashed": true
+  },
+  "native-warning-table-inspection": {
+    "provider": "nf_conntrack.ko",
+    "bug-table-record-offset": 24,
+    "text-relocation-addend": "0x106c",
+    "native-PREL32-relocation": 261,
+    "source-line": 1758,
+    "flags": "0x901",
+    "WARNING-bit-set": true,
+    "interpretation": "Warning before reply copy; not native refusal. Fixture stops at this boundary and does not model Linux warning resumption."
+  },
+  "superseded-private-wording": {
+    "id": "mc7510-ct-reply-evidence-v1",
+    "sha256": "63210492d2174bae467af1e8afb65b7b9df4b619cae439fd8d9cdbc7ff0e44ae",
+    "issue": "Earlier marker/wording called the trap a refusal. The instruction is a Linux warning; raw prior capture preserved, semantics superseded here."
+  },
+  "native-build-capacity-used": false
+}

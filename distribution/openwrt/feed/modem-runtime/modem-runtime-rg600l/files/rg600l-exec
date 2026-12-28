@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+runtime=/usr/lib/modem-runtime/rg600l
+client=$1
+shift
+case "$client" in
+    atcid)
+        attempts=0
+        until [ -S /dev/atci-service ]; do
+            [ "$attempts" -lt 10 ] || exit 1
+            attempts=$((attempts + 1))
+            sleep 1
+        done
+        ;;
+    ql_datacall)
+        # Pad APN/user/password to libqlnet's fixed field lengths.
+        export LD_PRELOAD=/usr/lib/superconsole/libql-param-adapter.so
+        ;;
+    nvram_daemon|ccci_fsd|ccci_mdinit|ql_ril_service|ql_netd|atci_service|mipc_wan_cli) ;;
+    *) exit 64 ;;
+esac
+# CCCI checks the task name of ccci_mdinit. Executing the interpreter
+# explicitly would give the task the interpreter's name instead.
+export LD_LIBRARY_PATH="$runtime/lib:$runtime/usr/lib:/lib:/usr/lib"
+export PATH="$runtime/usr/bin:$PATH"
+exec "$runtime/usr/bin/$client" "$@"

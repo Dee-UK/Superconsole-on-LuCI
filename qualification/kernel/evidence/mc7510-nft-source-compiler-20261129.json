@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "job": "mc7510-nft-source-compile-20261129t120507z-01ed",
+  "source": {
+    "branch": "codex/mc7510-official-source",
+    "commit": "9da3eaccfffa9b030760f2bad50abc15829f7440",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-mc7510-official-source"
+    },
+    "tree": "163a7203c2a2fc750e94c1c0547c8193ff9a0ea1"
+  },
+  "observed": {
+    "independently-NAS-verified-artifacts": 11,
+    "artifact-sums": {
+      "BUILD-STATUS.txt": "6f4b7a7ace4ca6049182f50780ddb997ceecbde1fb2f4fe929b81f0bce8ae1b9",
+      "core-compile.log": "16c3da436b0c79a68658d88929d8d21d3541fb99038bba2767b1076ebcb65b1a",
+      "legacy-nft-source-compiler.json": "01abaa8e574611b1a63fee9cc1a3a21fc54a23fbe4ce54d2a5226b24fbf5814a",
+      "namespace-source.json": "ca014d30c3e297a3a67e0b4470eefbd6a7fe7e3c1a8480870f5858ba54a86896",
+      "namespace-test-policy.json": "bf8f1629124940e9efc81aa7b097280290139603bc0d1a763e6b39da6435e026",
+      "namespace-tests.txt": "d30a7376acf8ef7e1079e4114e304a8a87f6572192c2a0c99b100b4978e757b4",
+      "native-reference.config": "62d425242200043f24c6b58c90e34076f5e7af57c76bd28c88e597b9d11e0e46",
+      "nf_tables.reference.o": "0c3bf39b22abb00d0bff773449318b1224158382c5f5c37c62f6c81bf15bba6e",
+      "prepare.log": "0821738a3b76c5024e14728e4c9e25b10277c482bfcf115946382634c2d8254e",
+      "source-parser-test-policy.json": "f114063e4cf00dd63b5875948aa72154729f6c994b5cd1e96442080b3962c60b",
+      "source-parser-tests.txt": "413660144171c2ab8c6f83ca862d437ce58f6a1d89faa17bcd623e80463e1295"
+    },
+    "archive-manifest-sha256": "578d6420274efe58bf2c9ed91222cfa2331fff4cd0a972377cc3c6bd260d885c",
+    "compiler-environment": "alpine-3.24-gcc15",
+    "actual-core-compiler-warning-lines": 0,
+    "namespace-migrated-accesses": 113,
+    "source-lock-sha256": "42f0e5a812e5f56da79f75370adb3984e12e63a945da053033bd413bba61cc93",
+    "core-object-sha256": "0c3bf39b22abb00d0bff773449318b1224158382c5f5c37c62f6c81bf15bba6e",
+    "native-exports": 47,
+    "external-symbols": 125,
+    "kernel-provider-symbols": 116,
+    "stock-nfnetlink-provider-symbols": 8,
+    "unprovided-module-envelope-symbols": [
+      "__this_module"
+    ],
+    "unclosed-API-names": [],
+    "native-reference-config-sha256": "62d425242200043f24c6b58c90e34076f5e7af57c76bd28c88e597b9d11e0e46",
+    "explicit-profile-compiler-cases": {
+      "stock": {
+        "compiled": true,
+        "private-state-bytes": 88,
+        "pernet-descriptor-bytes": 64,
+        "pernet-init-exit-id-size-offsets": [
+          16,
+          32,
+          48,
+          56
+        ],
+        "native-reference-net-gen-offset": 3048,
+        "compiled-generic-pointer-load-offset": 3072,
+        "object-sha256": "c2d95cffefea88510f2e4490c41fb1cdf829b7120cef03248f6ba69929706d63"
+      },
+      "native": {
+        "compiled": true,
+        "private-state-bytes": 88,
+        "pernet-descriptor-bytes": 64,
+        "pernet-init-exit-id-size-offsets": [
+          16,
+          32,
+          48,
+          56
+        ],
+        "native-reference-net-gen-offset": 3048,
+        "compiled-generic-pointer-load-offset": 3048,
+        "object-sha256": "bf4632aa3ac7af0bb74746d6c0cf10cc853fb0410958f8a425d24541b1d14d67"
+      },
+      "neither": {
+        "compiled": false,
+        "expected-refusal": "Namespace ABI profile must be selected explicitly"
+      },
+      "both": {
+        "compiled": false,
+        "expected-refusal": "Select exactly one namespace ABI profile"
+      }
+    },
+    "source-regression-tests": 5,
+    "upstream-export-grouping-scripts": {
+      "scripts/module-common.lds": "b0842afec1a7948546fe6d0dac813b5b9e045a2f3b326a1df946f7045ab1a77f",
+      "arch/arm64/kernel/module.lds": "baacbbe95765e393c89a38bf6cd480cc8a9fb2bb1364da059290c7f73cc9b319"
+    }
+  },
+  "historical-acceptance": "The separate exact adapted core ef9d7607 had bounded target acceptance. This new upstream source-object reconstruction is not that module and inherits no target load/rules/NAT admission.",
+  "inference": "The native reference carries private nft state and an explicit retained net.gen read instead of assuming the upstream struct layout. It does not establish complete vendor headers or packet ABI.",
+  "unverified": [
+    "Later historical backport/set/concat/private namespace/device/owner stages; new private size 88 differs from later historical 104-byte state",
+    "Remaining packet/device/trace and IPv6 FIB/ECMP ABI semantics",
+    "Exact target module envelopes and loader closure",
+    "Actual fw4 generated-rule coverage and vendor-flow coexistence"
+  ],
+  "kernel-Image-built": false,
+  "module-envelope-produced": false,
+  "module-loaded": false,
+  "full-fw4-qualified": false,
+  "new-module-admission": false,
+  "hardware-accessed": false,
+  "deployment-authorised": false,
+  "retained-workspace": true
+}

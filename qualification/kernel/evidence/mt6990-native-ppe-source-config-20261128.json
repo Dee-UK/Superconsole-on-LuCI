@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packet": "B-PPE-04",
+  "scope": "Observed repeated common native MT6990 source/configuration preparation and explicit derived-policy review; no full kernel link yet",
+  "source": {
+    "branch": "codex/rtl8189es-regulatory",
+    "commit": "5c5461d632d1debedb4d418e8f89cf314754479e",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+    },
+    "tree": "07d1c98a0c1afe9bd912124a78b5c5a17f8c6f5d"
+  },
+  "jobs": [
+    "er701-ppe-source-config-20261128t114010z-4454",
+    "er701-ppe-source-config-20261128t114029z-57a9"
+  ],
+  "native-archive-manifests": [
+    "b49aed9033742983fc3015b48f56574dc1c01a6615b55d02993bec84b1f749cd",
+    "c82859c9d23bd0b10ed5d0dfa7e4be02f3a15c3a14c3dbb44b8edfe99cdae19b"
+  ],
+  "all-16-artifacts-including-complete-source-reproduced": true,
+  "both-native-archives-independently-NAS-retrieved-and-hashed": true,
+  "prepared-source-cas": {
+    "description": "Exact repeated common MT6990 native PPE prepared source, before mandatory shared mt76 EEPROM stage; source and Kconfig inspection only",
+    "format": "tar.zst",
+    "id": "mt6990-native-ppe-source-v1",
+    "kind": "source",
+    "nas_path": "",
+    "notes": "",
+    "origin": "Successful repeated source jobs 4454 and 57a9 at 5c5461d; whole prepared inventory 3c2074df, 91766 entries",
+    "private": true,
+    "sha256": "78cc9ed94f7d1e83bd562e783c625e4ec8bb040410638cb63a047af507466d6d",
+    "size": 195652175
+  },
+  "prepared-source-proof": {
+    "version": 1,
+    "source-inventory-sha256": "3c2074dfdb075bca6ad33fc5006ec97f454955a690a4606ccee8b8b7d8a1e4bb",
+    "entries": 91766,
+    "kernel-source-input": "mt6990-common-source-v1",
+    "all-preparations-strict-pre-postimages": true,
+    "next-mandatory-source-stage": "The existing common mt76 EEPROM preparation still applies once before full compilation",
+    "full-kernel-compiled": false,
+    "hardware-qualified": false
+  },
+  "inspection": {
+    "version": 1,
+    "scope": "Source/configuration inspection only; derived changes require explicit review before any full kernel admission",
+    "soc": "mt6990",
+    "changes": {
+      "CONFIG_ASM_MODVERSIONS": {
+        "before": "n",
+        "after": "y",
+        "classification": "derived-review-required"
+      },
+      "CONFIG_BASIC_MODVERSIONS": {
+        "before": "n",
+        "after": "y",
+        "classification": "derived-review-required"
+      },
+      "CONFIG_GENKSYMS": {
+        "before": "n",
+        "after": "y",
+        "classification": "derived-review-required"
+      },
+      "CONFIG_HW_NAT": {
+        "before": "y",
+        "after": "n",
+        "classification": "explicit"
+      },
+      "CONFIG_INITRAMFS_SOURCE": {
+        "before": "\"/er701/build-wifi-20261108-v1/rootfs.cpio\"",
+        "after": "\"/work/product-bootstrap.cpio\"",
+        "classification": "explicit"
+      },
+      "CONFIG_LOCALVERSION": {
+        "before": "\"-er701-openwrt3\"",
+        "after": "\"-sc-mt6990.4\"",
+        "classification": "explicit"
+      },
+      "CONFIG_MODULE_STRIPPED": {
+        "before": "y",
+        "after": "n",
+        "classification": "explicit"
+      },
+      "CONFIG_MODVERSIONS": {
+        "before": "n",
+        "after": "y",
+        "classification": "explicit"
+      },
+      "CONFIG_MTK_PPE_MDMA": {
+        "before": "n",
+        "after": "y",
+        "classification": "explicit"
+      },
+      "CONFIG_MTK_PPE_NATIVE_ETH": {
+        "before": "n",
+        "after": "y",
+        "classification": "explicit"
+      },
+      "CONFIG_MTK_PPE_NATIVE_MED": {
+        "before": "n",
+        "after": "y",
+        "classification": "explicit"
+      },
+      "CONFIG_MTK_PPE_RESOURCE_CORE": {
+        "before": "n",
+        "after": "y",
+        "classification": "explicit"
+      },
+      "CONFIG_NETFILTER_NETLINK": {
+        "before": "m",
+        "after": "y",
+        "classification": "derived-review-required"
+      },
+      "CONFIG_NET_MEDIATEK_SOC_WED": {
+        "before": "y",
+        "after": "n",
+        "classification": "explicit"
+      },
+      "CONFIG_NFT_FLOW_OFFLOAD": {
+        "before": "m",
+        "after": "y",
+        "classification": "explicit"
+      },
+      "CONFIG_NF_CONNTRACK": {
+        "before": "m",
+        "after": "y",
+        "classification": "explicit"
+      },
+      "CONFIG_NF_DEFRAG_IPV4": {
+        "before": "m",
+        "after": "y",
+        "classification": "derived-review-required"
+      },
+      "CONFIG_NF_DEFRAG_IPV6": {
+        "before": "m",
+        "after": "y",
+        "classification": "derived-review-required"
+      },
+      "CONFIG_NF_FLOW_TABLE": {
+        "before": "m",
+        "after": "y",
+        "classification": "explicit"
+      },
+      "CONFIG_NF_NAT": {
+        "before": "m",
+        "after": "y",
+        "classification": "explicit"
+      },
+      "CONFIG_NF_TABLES": {
+        "before": "m",
+        "after": "y",
+        "classification": "explicit"
+      }
+    },
+    "all-explicit-requests-met": true,
+    "full-kernel-compiled": false,
+    "firmware-assembly-admitted": false,
+    "hardware-qualified": false
+  },
+  "derived-settings-review": {
+    "version": 1,
+    "scope": "Explicit review of real MT6990 native PPE effective Kconfig transition; no runtime qualification",
+    "source-jobs": [
+      "er701-ppe-source-config-20261128t114010z-4454",
+      "er701-ppe-source-config-20261128t114029z-57a9"
+    ],
+    "inspection-sha256": "c3d5b91bb24d4abd10014a357a4b21fbd235e8cc372e643eeb27ddff46ffd6e4",
+    "input-config-sha256": "7dc203381674814c246f3775e03b897b40cea094865df28b9e901ec12ed2aff5",
+    "changes": {
+      "CONFIG_ASM_MODVERSIONS": {
+        "before": "n",
+        "after": "y",
+        "classification": "derived-review-required"
+      },
+      "CONFIG_BASIC_MODVERSIONS": {
+        "before": "n",
+        "after": "y",
+        "classification": "derived-review-required"
+      },
+      "CONFIG_GENKSYMS": {
+        "before": "n",
+        "after": "y",
+        "classification": "derived-review-required"
+      },
+      "CONFIG_HW_NAT": {
+        "before": "y",
+        "after": "n",
+        "classification": "explicit"
+      },
+      "CONFIG_INITRAMFS_SOURCE": {
+        "before": "\"/er701/build-wifi-20261108-v1/rootfs.cpio\"",
+        "after": "\"/work/product-bootstrap.cpio\"",
+        "classification": "explicit"
+      },
+      "CONFIG_LOCALVERSION": {
+        "before": "\"-er701-openwrt3\"",
+        "after": "\"-sc-mt6990.4\"",
+        "classification": "explicit"
+      },
+      "CONFIG_MODULE_STRIPPED": {
+        "before": "y",
+        "after": "n",
+        "classification": "explicit"
+      },
+      "CONFIG_MODVERSIONS": {
+        "before": "n",
+        "after": "y",
+        "classification": "explicit"
+      },
+      "CONFIG_MTK_PPE_MDMA": {
+        "before": "n",
+        "after": "y",
+        "classification": "explicit"
+      },
+      "CONFIG_MTK_PPE_NATIVE_ETH": {
+        "before": "n",
+        "after": "y",
+        "classification": "explicit"
+      },
+      "CONFIG_MTK_PPE_NATIVE_MED": {
+        "before": "n",
+        "after": "y",
+        "classification": "explicit"
+      },
+      "CONFIG_MTK_PPE_RESOURCE_CORE": {
+        "before": "n",
+        "after": "y",
+        "classification": "explicit"
+      },
+      "CONFIG_NETFILTER_NETLINK": {
+        "before": "m",
+        "after": "y",
+        "classification": "derived-review-required"
+      },
+      "CONFIG_NET_MEDIATEK_SOC_WED": {
+        "before": "y",
+        "after": "n",
+        "classification": "explicit"
+      },
+      "CONFIG_NFT_FLOW_OFFLOAD": {
+        "before": "m",
+        "after": "y",
+        "classification": "explicit"
+      },
+      "CONFIG_NF_CONNTRACK": {
+        "before": "m",
+        "after": "y",
+        "classification": "explicit"
+      },
+      "CONFIG_NF_DEFRAG_IPV4": {
+        "before": "m",
+        "after": "y",
+        "classification": "derived-review-required"
+      },
+      "CONFIG_NF_DEFRAG_IPV6": {
+        "before": "m",
+        "after": "y",
+        "classification": "derived-review-required"
+      },
+      "CONFIG_NF_FLOW_TABLE": {
+        "before": "m",
+        "after": "y",
+        "classification": "explicit"
+      },
+      "CONFIG_NF_NAT": {
+        "before": "m",
+        "after": "y",
+        "classification": "explicit"
+      },
+      "CONFIG_NF_TABLES": {
+        "before": "m",
+        "after": "y",
+        "classification": "explicit"
+      }
+    },
+    "derived-review": {
+      "module-versioning": "ASM/BASIC_MODVERSIONS and GENKSYMS follow the existing common CRC policy",
+      "NETFILTER_NETLINK": "NF_TABLES is now built in, so its native netlink transport must also be built in",
+      "NF_DEFRAG_IPV4-and-NF_DEFRAG_IPV6": "Built-in conntrack dependencies; IPv6 software handling does not enable native IPv6 hardware offload"
+    },
+    "legacy-HNAT-WED-explicitly-disabled": true,
+    "full-kernel-link-qualified": false,
+    "hardware-qualified": false
+  },
+  "source-seal": {
+    "schema": 1,
+    "soc": "mt6990",
+    "source-cas": {
+      "id": "mt6990-native-ppe-source-v1",
+      "sha256": "78cc9ed94f7d1e83bd562e783c625e4ec8bb040410638cb63a047af507466d6d",
+      "bytes": 195652175,
+      "format": "tar.zst",
+      "private": true
+    },
+    "source-inventory-sha256": "3c2074dfdb075bca6ad33fc5006ec97f454955a690a4606ccee8b8b7d8a1e4bb",
+    "source-entries": 91766,
+    "compiler-inventory-sha256": "23f1844edca04f6a1f3e26a139e1597409b9ef861d99011f25e84382d69f02c9",
+    "composition": "Common MT6990 source plus six exact shared native-PPE preparations; only the three pinned common mt76 EEPROM transformations remain before compilation",
+    "source-config-jobs": [
+      "er701-ppe-source-config-20261128t114010z-4454",
+      "er701-ppe-source-config-20261128t114029z-57a9"
+    ],
+    "full-kernel-link-qualified": false,
+    "hardware-qualified": false
+  },
+  "whole-source-oracle": "Prepared archive metadata/content independently streamed and rehashed to its complete inventory; the three exact common EEPROM postimages yield the compiler seal. No undeclared stage accepted.",
+  "admitted-future-compiler-inputs": true,
+  "full-kernel-link-qualified": false,
+  "frozen-E5-and-RTL-cohorts-changed": false,
+  "hardware-qualified": false
+}

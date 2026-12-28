@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "cohort-id": "e5-6.12.112-sc-combined.1",
+  "source-cohort": "e5-6.12.112-sc-combined-native.1",
+  "original-job": "e5-250ma-combined-kernel-20261130t025950z-ac8e",
+  "reproduction-job": "e5-250ma-combined-kernel-20261130t031302z-97be",
+  "native-artifacts-byte-identical": 74,
+  "independent-ELF-bootstrap-firmware-source-derivations-identical": true,
+  "module-count": 58,
+  "CRC-imports": 3247,
+  "compiler-warnings": {
+    "schema": 1,
+    "profile": "e5-250ma-swconfig",
+    "observed-warning-count": 442,
+    "observed-signature-count": 432,
+    "new-or-increased": [],
+    "removed-or-decreased": [
+      {
+        "path": "drivers/misc/mediatek/eccci/fsm/ccci_fsm_ioctl.c",
+        "message": "suggest braces around empty body in an 'else' statement [-Wempty-body]",
+        "source-origin": "pinned MT6890 BSP overlay",
+        "classification": "inherited diagnostic; remediation tracked separately",
+        "warning-option": "-Wempty-body",
+        "source-review": "CCCI_IOC_DL_TRAFFIC_CONTROL currently no-op, returns success and does not propagate copy fault. Not a supported queue-control capability; B-KRN-02 UAPI gap.",
+        "count": 1
+      }
+    ],
+    "passed": true,
+    "scope": "compiler diagnostics only; inherited warnings are not correctness acceptance"
+  },
+  "software-assembly-admitted": true,
+  "automatic-boot-success-consumer-selected": false,
+  "physical-NAND-and-recovery-qualified": false,
+  "source-archive": "Both native release manifests independently NAS read back and hashed; payload packaging follows existing common packer",
+  "kernel-identity": {
+    "version": 1,
+    "kernel-image-sha256": "fe1ca02f00d3da3c2b152cae1b86900c520c3ba4f11b4d2c8cd3668b59d04c6f",
+    "vmlinux-sha256": "e6041de71162d7449d845e1ad7ac4ba933a5494d83ac8190982ba30c39770f4d",
+    "gnu-build-id": "6184f85663e2087949dec201a01dfaf752a788d3",
+    "notes-sha256": "740a399b0b84a4b2a75b90c2ea5d8d360a026c0fbe5857b9a283cdea74ddf0a3",
+    "notes-bytes": 84,
+    "runtime-interface": "/sys/kernel/notes",
+    "runtime-check": "sha256sum of the complete notes file",
+    "bootstrap-sha256": "71a6bb554d94a80b577aca3eba2039495ab84a9b0080624b0c521f8682355e04",
+    "embedded-bootstrap-sha256": "e913ca93391e0e8a810d19a9b774644b060aff7f42a81d58d378dc3bb3d76395",
+    "bootstrap-compression": "zstd",
+    "bootstrap-exactly-carried-by-image": true,
+    "hardware-qualified": false,
+    "deployment-authorised": false
+  },
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "frozen-existing-E5-cohorts-changed": false,
+  "WED-resumed": false,
+  "release-publication": {
+    "version": 1,
+    "observed-date": "2026-11-30",
+    "cohort-id": "e5-6.12.112-sc-combined.1",
+    "all-native-artifacts-byte-identical": 74,
+    "all-release-artifacts-byte-identical": 88,
+    "canonical-tar-byte-identical": true,
+    "sha256": "c7e6f0d8619b1aa15b336e8a0c5b4b0a5bfcdc2f87c33e394b48149cf70022f2",
+    "bytes": 22241280,
+    "reproduction-scope": "Independent exact-input native build and native source/ELF/bootstrap/firmware derivation. Frozen declarative release metadata deliberately reused unchanged for canonical repackaging; no claim of independently authored metadata.",
+    "producer-admission": "PASS firmware-assembly kernel-input platform-alpha",
+    "OpenWrt-consumer-admission": {
+      "release_dir": "/Users/dee_uk/SuperConsole/scratch/e5-combined-consumer-20261130",
+      "kernel_release": "6.12.112",
+      "image_sha256": "fe1ca02f00d3da3c2b152cae1b86900c520c3ba4f11b4d2c8cd3668b59d04c6f",
+      "config_sha256": "b5240ac9d911bc86deb13ffabf36b334df7d6eefc28400c88de1cca33c522d2c",
+      "symvers_sha256": "93d5ef941a758c2df8c1f6319726c7453f42c67c66a39c710420fa75d6e1ceb6",
+      "module_count": 58,
+      "module_names": [
+        "act_connmark",
+        "act_gact",
+        "act_skbedit",
+        "af_alg",
+        "algif_aead",
+        "algif_hash",
+        "algif_rng",
+        "algif_skcipher",
+        "aquantia",
+        "bluetooth",
+        "cfg80211",
+        "cls_basic",
+        "cls_matchall",
+        "cls_route",
+        "crc_ccitt",
+        "gpio_button_hotplug",
+        "hci_uart",
+        "hid",
+        "hidp",
+        "ip6_gre",
+        "ip6_tunnel",
+        "ip_gre",
+        "lcd",
+        "mac80211",
+        "mdio_i2c",
+        "mt7530",
+        "mt7530_mdio",
+        "mt76",
+        "mt76_connac_lib",
+        "mt7915e",
+        "mtk_ge",
+        "mtk_phy_lib",
+        "nbd",
+        "pcie_mediatek_colgin",
+        "pcs_mtk_lynxi",
+        "ppp_async",
+        "pppoe",
+        "sch_hfsc",
+        "sch_tbf",
+        "sfp",
+        "sha1_ce",
+        "sha256_arm64",
+        "sha2_ce",
+        "sha512_arm64",
+        "snd_compress",
+        "snd_mixer_oss",
+        "snd_pcm_oss",
+        "snd_seq",
+        "snd_seq_dummy",
+        "snd_seq_midi",
+        "snd_seq_midi_event",
+        "snd_seq_oss",
+        "snd_seq_virmidi",
+        "snd_virmidi",
+        "tag_mtk",
+        "tcp_htcp",
+        "tcp_westwood",
+        "tunnel6"
+      ],
+      "embedded_initramfs": true,
+      "dtbs": [
+        "kernel-runtime-calibration.dtb"
+      ],
+      "features": {
+        "base": {
+          "DEVTMPFS": "y",
+          "INET": "y",
+          "IPV6": "y",
+          "MODULES": "y",
+          "MODVERSIONS": "y",
+          "OVERLAY_FS": "y",
+          "PACKET": "y",
+          "SECCOMP": "y",
+          "SQUASHFS": "y",
+          "TMPFS": "y",
+          "UNIX": "y"
+        },
+        "router": {
+          "BRIDGE": "y",
+          "IP_ADVANCED_ROUTER": "y",
+          "IP_MULTIPLE_TABLES": "y",
+          "NFT_CT": "y",
+          "NFT_FIB_INET": "y",
+          "NFT_FLOW_OFFLOAD": "y",
+          "NFT_MASQ": "y",
+          "NFT_NAT": "y",
+          "NFT_REDIR": "y",
+          "NFT_REJECT_INET": "y",
+          "NF_CONNTRACK": "y",
+          "NF_FLOW_TABLE": "y",
+          "NF_NAT": "y",
+          "NF_TABLES": "y",
+          "VLAN_8021Q": "y"
+        },
+        "storage-nand-ubi": {
+          "MTD": "y",
+          "MTD_UBI": "y",
+          "MTD_UBI_BLOCK": "y",
+          "UBIFS_FS": "y"
+        },
+        "wifi-mt76": {
+          "CFG80211": "m",
+          "MAC80211": "m",
+          "MT7915E": "m"
+        },
+        "pppoe": {
+          "PPP": "y",
+          "PPPOE": "m"
+        }
+      },
+      "findings": []
+    },
+    "hardware-qualified": false,
+    "deployment-authorised": false
+  },
+  "canonical-private-NAS-readback": {
+    "version": 1,
+    "observed-date": "2026-11-30",
+    "id": "e5-6.12.112-sc-combined.1",
+    "sha256": "c7e6f0d8619b1aa15b336e8a0c5b4b0a5bfcdc2f87c33e394b48149cf70022f2",
+    "bytes": 22241280,
+    "independent-NAS-readback": true,
+    "all-artifacts-verified": 88,
+    "hardware-accessed": false
+  },
+  "source-integration": {
+    "version": 1,
+    "observed-date": "2026-11-30",
+    "scope": "New combined E5 source interoperability; reuses existing software gates, no hardware access",
+    "work-packets": [
+      "B-PPE-02",
+      "B-PPE-05",
+      "B-KRN-08",
+      "KR-11",
+      "B-HW-E5-01"
+    ],
+    "observed": {
+      "actual-host-adapter-scenarios-per-layout": 3226,
+      "host-layouts": [
+        "mt6890",
+        "mt6990"
+      ],
+      "actual-flow-engine-scenarios": 604,
+      "actual-manager-scenarios": 44,
+      "IPv4-native-layout-cases-per-format": 90256,
+      "formats": [
+        "MT6890 extended V1",
+        "MT6990 V2"
+      ],
+      "ASan-UBSan": true,
+      "mutation-controls-rejected": true,
+      "new-DT-fan-maps-resolve": 10,
+      "inherited-DT-properties-reservations-preserved": true,
+      "unchanged-assembly-runtime-contract": "assemblyv3/reportv2, existing thirteen checks"
+    },
+    "source-files": {
+      "platform/kernel/common/ppe/core/mtk_ppe_native_flow.c": "e5d99db23288e47165929fe487fc48a4df6fdb0834e15e2a556f02aad15cc9a6",
+      "platform/kernel/common/ppe/core/mtk_ppe_ipv4.h": "b9fba362aa1f3fad1f0fad1826019b375a08214c02e51ca924a266fe98d6b12f",
+      "platform/kernel/common/ppe/host/native-ethernet-adapter.inc": "854fa62e2af8630b730f8ccd39bebd8d1eb7b380b1617426e95f4eeea126cfc4",
+      "platform/kernel/common/ppe/host/mtk_ppe_native_eth.c": "13a712d625e7210e561776b63d61cde6552bf84bab7c1d5617b95fba9e5f015d"
+    },
+    "native-compilation": {
+      "original-job": "e5-250ma-combined-kernel-20261130t025950z-ac8e",
+      "clean-source": "0345fd14679b90e2c284aa0606dc00e2737c9a71",
+      "succeeded": true,
+      "native-artifacts": 74,
+      "modules": 58,
+      "CRC-imports": 3247,
+      "inherited-warnings": 442,
+      "new-increased-warnings": 0,
+      "all-cellular-1-module-names-retained": 52,
+      "additional-DSA-modules": [
+        "mt7530",
+        "mt7530_mdio",
+        "mtk_ge",
+        "mtk_phy_lib",
+        "pcs_mtk_lynxi",
+        "tag_mtk"
+      ],
+      "cellular-config-deltas": 22,
+      "config-delta-scope": "Only declared DSA/native PPE/protected boot-success/thermal selectors; no other config changes",
+      "independent-NAS-native-readback": true,
+      "independent-ELF-bootstrap-prepared-source-firmware-derivation": true
+    },
+    "hardware-qualified": false,
+    "deployment-authorised": false,
+    "frozen-cohorts-changed": false,
+    "WED-resumed": false
+  },
+  "cellular-config-deltas": {
+    "CONFIG_EDMA_RX": {
+      "before": "y",
+      "after": "n"
+    },
+    "CONFIG_HW_NAT": {
+      "before": "y",
+      "after": "n"
+    },
+    "CONFIG_MEDIATEK_GE_PHY": {
+      "before": "n",
+      "after": "m"
+    },
+    "CONFIG_MT753X_GSW": {
+      "before": "y",
+      "after": "n"
+    },
+    "CONFIG_MTK_ETHERNET_DSA": {
+      "before": "n",
+      "after": "y"
+    },
+    "CONFIG_MTK_NET_PHYLIB": {
+      "before": "n",
+      "after": "m"
+    },
+    "CONFIG_MTK_PPE_MDMA": {
+      "before": "n",
+      "after": "y"
+    },
+    "CONFIG_MTK_PPE_NATIVE_ETH": {
+      "before": "n",
+      "after": "y"
+    },
+    "CONFIG_MTK_PPE_NATIVE_MED": {
+      "before": "n",
+      "after": "y"
+    },
+    "CONFIG_MTK_PPE_RESOURCE_CORE": {
+      "before": "n",
+      "after": "y"
+    },
+    "CONFIG_MTK_TINYSYS_MEDMCU_RV33_SUPPORT": {
+      "before": "n",
+      "after": "y"
+    },
+    "CONFIG_NET_DEVLINK": {
+      "before": "n",
+      "after": "y"
+    },
+    "CONFIG_NET_DSA": {
+      "before": "n",
+      "after": "y"
+    },
+    "CONFIG_NET_DSA_MT7530": {
+      "before": "n",
+      "after": "m"
+    },
+    "CONFIG_NET_DSA_MT7530_MDIO": {
+      "before": "n",
+      "after": "m"
+    },
+    "CONFIG_NET_DSA_TAG_MTK": {
+      "before": "n",
+      "after": "m"
+    },
+    "CONFIG_NET_SWITCHDEV": {
+      "before": "n",
+      "after": "y"
+    },
+    "CONFIG_PCS_MTK_LYNXI": {
+      "before": "n",
+      "after": "m"
+    },
+    "CONFIG_SC_LK_AB0_BOOT_CONTROL": {
+      "before": "n",
+      "after": "y"
+    },
+    "CONFIG_SC_LK_AB0_NANDX": {
+      "before": "n",
+      "after": "y"
+    },
+    "CONFIG_SC_THERMAL_CDEV_FAILSAFE": {
+      "before": "n",
+      "after": "y"
+    },
+    "CONFIG_SWCONFIG": {
+      "before": "y",
+      "after": "n"
+    }
+  },
+  "OpenWrt-hardware-feature-admission": {
+    "findings": [],
+    "source-fix-commit": "39ef95062b31b044bcfeef27925db83790cde8f9",
+    "complete-mixed-state-supported": true,
+    "partial-and-conflicting-switching-refused": true,
+    "existing-checks-used": true
+  },
+  "frozen-verifier-reused": "0e3c5f97b8f519658544021509d107e98ba35fa1",
+  "hardware-trial-procedure": "qualification/kernel/E5-COMBINED-DEVELOPMENT.md",
+  "actual-OpenWrt-lock-admission": true,
+  "existing-frozen-records-byte-unchanged": 48
+}

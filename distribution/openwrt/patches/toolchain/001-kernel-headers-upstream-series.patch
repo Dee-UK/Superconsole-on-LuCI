@@ -1,0 +1,30 @@
+SuperConsole: toolchain kernel headers from a declared upstream release.
+
+A prebuilt-kernel target whose cohort release carries a LOCALVERSION (mt6990:
+6.18.44-sc-mt6990.5) has no upstream tarball of that name. Its kernel details
+file may name the upstream release the toolchain's UAPI headers come from
+(SC_TOOLCHAIN_HEADERS_VERSION, SC_TOOLCHAIN_HEADERS_HASH); targets that do not
+are unchanged.
+
+--- a/toolchain/kernel-headers/Makefile
++++ b/toolchain/kernel-headers/Makefile
+@@ -14,6 +14,19 @@
+ 
+ include $(INCLUDE_DIR)/kernel.mk
+ 
++ifneq ($(SC_TOOLCHAIN_HEADERS_VERSION),)
++  ifeq ($(strip $(SC_TOOLCHAIN_HEADERS_HASH)),)
++    $(error SC_TOOLCHAIN_HEADERS_VERSION requires SC_TOOLCHAIN_HEADERS_HASH)
++  endif
++  # Upstream UAPI headers only: an older header release is ABI-compatible with a
++  # newer running kernel. The target's own kernel is not built from this tarball.
++  LINUX_VERSION:=$(SC_TOOLCHAIN_HEADERS_VERSION)
++  LINUX_SOURCE:=linux-$(LINUX_VERSION).tar.xz
++  LINUX_SITE:=@KERNEL/linux/kernel/v$(word 1,$(subst ., ,$(LINUX_VERSION))).x
++  LINUX_KERNEL_HASH:=$(SC_TOOLCHAIN_HEADERS_HASH)
++  LINUX_DIR:=$(KERNEL_BUILD_DIR)/linux-$(LINUX_VERSION)
++endif
++
+ PKG_NAME:=linux
+ PKG_VERSION:=$(LINUX_VERSION)
+ PKG_SOURCE:=$(LINUX_SOURCE)

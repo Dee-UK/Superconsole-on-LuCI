@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "scope": "Three exact successful compiler duplicates only; official unpin/clean after this record is pushed",
+  "jobs": [
+    {
+      "duplicate": "er701-rtl8189es-kernel-20261128t104907z-975d",
+      "protected-primary": "er701-rtl8189es-kernel-20261128t103049z-eb37",
+      "native-archive-manifest-sha256": "8ea877e16a138638876b8e934bb355d5ac4a8b77938a8b4fc944bc5eb5e6aabc",
+      "full-debug-cas": {
+        "id": "rtl8189es-integrated-compiler-context-v1",
+        "sha256": "bdd2a76d293b53156bb3862ca15ae73e9bec4baff2ad5ab408eb11852fcee331",
+        "bytes": 112414720
+      },
+      "release-preconditions-observed": [
+        "Both jobs succeeded and original remains pinned",
+        "Every native archive artifact independently retrieved and hashed",
+        "Same pinned compiler inputs and complete source/ELF/payload identities",
+        "Published canonical cohort independently regenerated and NAS verified",
+        "Complete ELF and actual source context independently NAS verified"
+      ],
+      "permitted-after-push": "scbuild pin --unpin; scbuild clean --job --yes for this duplicate only"
+    },
+    {
+      "duplicate": "e5-250ma-memory-kernel-20261128t110231z-c230",
+      "protected-primary": "e5-250ma-memory-kernel-20261128t104553z-9354",
+      "native-archive-manifest-sha256": "b84b7e54e05ee89e30fae4be5a42ffd91a288814a77a4d7ae5891f0839f38ed4",
+      "full-debug-cas": {
+        "id": "e5-memory1-native-debug-v1",
+        "sha256": "efc0d2a9976e39919563406453d5ee6afbbbf1a99419007fe20a1d9462974c23",
+        "bytes": 45189120
+      },
+      "release-preconditions-observed": [
+        "Both jobs succeeded and original remains pinned",
+        "Every native archive artifact independently retrieved and hashed",
+        "Same pinned compiler inputs and complete source/ELF/payload identities",
+        "Published canonical cohort independently regenerated and NAS verified",
+        "Complete ELF and actual source context independently NAS verified"
+      ],
+      "permitted-after-push": "scbuild pin --unpin; scbuild clean --job --yes for this duplicate only"
+    },
+    {
+      "duplicate": "y5-210mu-memory-kernel-20261128t110242z-b1f3",
+      "protected-primary": "y5-210mu-memory-kernel-20261128t104601z-ba54",
+      "native-archive-manifest-sha256": "f1a4e359b1ddf95b8e1e73d9ca30f6923732da15e01fb553ba8921236afaf6f6",
+      "full-debug-cas": {
+        "id": "y5-memory1-native-debug-v1",
+        "sha256": "1a7829d28b5f42390953cc717e610a9c07a3697ea39da67df31c22edf5b5c545",
+        "bytes": 43141120
+      },
+      "release-preconditions-observed": [
+        "Both jobs succeeded and original remains pinned",
+        "Every native archive artifact independently retrieved and hashed",
+        "Same pinned compiler inputs and complete source/ELF/payload identities",
+        "Published canonical cohort independently regenerated and NAS verified",
+        "Complete ELF and actual source context independently NAS verified"
+      ],
+      "permitted-after-push": "scbuild pin --unpin; scbuild clean --job --yes for this duplicate only"
+    }
+  ]
+}

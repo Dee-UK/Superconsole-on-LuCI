@@ -1,0 +1,27 @@
+--- a/package/network/config/firewall4/Makefile
++++ b/package/network/config/firewall4/Makefile
+@@ -5,7 +5,7 @@
+ include $(TOPDIR)/rules.mk
+ 
+ PKG_NAME:=firewall4
+-PKG_RELEASE:=2
++PKG_RELEASE:=3
+ 
+ PKG_SOURCE_PROTO:=git
+ PKG_SOURCE_URL=$(PROJECT_GIT)/project/firewall4.git
+--- /dev/null
++++ b/package/network/config/firewall4/patches/001-dynamic-l3-offload-devices.patch
+@@ -0,0 +1,13 @@
++--- a/root/usr/share/ucode/fw4.uc
+++++ b/root/usr/share/ucode/fw4.uc
++@@ -620,7 +620,9 @@
++ 				let net = {
++ 					up: ifc.up,
++ 					device: ifc.l3_device ?? ifc.device,
++-					physdev: ifc.device,
+++					// no-device protocols publish only their active L3 device.
+++					// Keep an explicit underlying device when one is supplied.
+++					physdev: ifc.device ?? ifc.l3_device,
++ 					zone: ifc.data?.zone
++ 				};
++ 

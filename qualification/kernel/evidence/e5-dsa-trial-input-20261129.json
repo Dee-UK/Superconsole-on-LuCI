@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "cohort-id": "e5-6.12.112-sc-dsa-trial.1",
+  "binary-source": "e5-6.12.112-sc-dsa.5",
+  "native-artifacts-retained": 50,
+  "compiler-artifacts-reproduced": 49,
+  "published-artifacts": 60,
+  "native-runtime-checks-required": 13,
+  "native-consumer-file-roles-required": 6,
+  "firmware-kernel-input-admitted": true,
+  "runtime-image-admitted": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

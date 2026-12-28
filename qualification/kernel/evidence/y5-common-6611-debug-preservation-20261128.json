@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "job": "y5-210mu-common-variant-20261127t171542z-6611",
+  "entries": 106530,
+  "all-archive-members-verified": true,
+  "guest-state-unchanged-after-cache": true,
+  "scope": "Exact engineering source/debug state, not a product/firmware input",
+  "files": {
+    "y5-common-6611-engineering.json": {
+      "sha256": "ae0cf3c80f43a95c7d786d19a266d3b577e14c2879c2e3ad24c8aedeed6e55b7",
+      "bytes": 18269057
+    },
+    "y5-common-6611-engineering.tar.zst": {
+      "sha256": "f33e91c341b03d2f0cb2ae157331cdd124ab47b799c7074f94842e067694f580",
+      "bytes": 312947447
+    }
+  },
+  "observed-date": "2026-11-28",
+  "independent-NAS-retrieval-and-sha256-verification": true,
+  "cache-cas-id": "y5-common-6611-engineering-state-v1",
+  "inventory-cas-id": "y5-common-6611-engineering-inventory-v1",
+  "preserved-paths": [
+    "work/source/linux",
+    "work/output",
+    "work/product-bootstrap.cpio"
+  ],
+  "omitted-generated-link": "output/source -> /work/source/linux",
+  "remaining-workspace-coverage": "Other job inputs and all release artifacts remain pinned in independently verified NAS CAS/releases.",
+  "accepted-or-frozen-cohorts-changed": false,
+  "failed-or-active-workspaces-affected": false,
+  "release-condition": "Official successful-workspace unpin only after this exact NAS preservation record is committed and pushed; controller release re-verification remains mandatory."
+}

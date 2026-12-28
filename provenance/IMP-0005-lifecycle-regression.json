@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "import": "IMP-0005",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "9bf82cd0833300342f9e3eaae27d86da01082897",
+  "byte_identical": false,
+  "purpose": "Execute owned shared USB/PMIC lifecycle regression models on preserved source; no hardware",
+  "files": [
+    {
+      "source_path": "device/y5-kernel612/test-usb-pmic-lifetime.py",
+      "source_blob": "0ddc45f7958203404e1e96e373d547dd5c453677",
+      "dest_path": "platform/kernel/mt6890/tests/lifecycle/test-usb-pmic-lifetime.py",
+      "sha256": "790a2c623d9448011a575e0668233cc1616764d3b31ae6056a2bdbb08a1ffef3",
+      "mode": "100644"
+    },
+    {
+      "source_path": "device/y5-kernel612/test-usb-hangup.py",
+      "source_blob": "3c4a5ecf716f0343c3ff1ee28010e7387020d818",
+      "dest_path": "platform/kernel/mt6890/tests/lifecycle/test-usb-hangup.py",
+      "sha256": "c5197268a16e281a6983f0bbac9f2a296a7533465762dee38f63c6f64b12a32d",
+      "mode": "100644"
+    },
+    {
+      "source_path": "device/y5-kernel612/usb-lifetime-boundary.c",
+      "source_blob": "763cc737d442b5ca8f0a1ba46cba3d3ddc7fa573",
+      "dest_path": "platform/kernel/mt6890/tests/lifecycle/usb-lifetime-boundary.c",
+      "sha256": "f8eacd75790f1429b7e2334bcb5f1b537705c7edaaf6fea18262124ce0ec8c57",
+      "mode": "100644"
+    },
+    {
+      "source_path": "device/y5-kernel612/pmic-registration-boundary.c",
+      "source_blob": "2398640c1a585928322b73b440b3aa829354c236",
+      "dest_path": "platform/kernel/mt6890/tests/lifecycle/pmic-registration-boundary.c",
+      "sha256": "f68490105463cde93c59ed34a0bb14e1de229e712e4e26d69fa03b273d6689a0",
+      "mode": "100644"
+    },
+    {
+      "source_path": "device/y5-kernel612/usb-hangup-scenarios.c",
+      "source_blob": "c7c249f77fd7e4cb1316841dda1e7d4c94e85773",
+      "dest_path": "platform/kernel/mt6890/tests/lifecycle/usb-hangup-scenarios.c",
+      "sha256": "688ceb2aba5612c1dd698388846a2fe00c65c1b571d4d2351ecadfc9285f9eab",
+      "mode": "100644"
+    },
+    {
+      "source_path": "device/y5-kernel612/usb-console-hangup.patch",
+      "source_blob": "bbcf714696fe553e2a9c9c9ce33652021536d268",
+      "dest_path": "platform/kernel/mt6890/tests/lifecycle/usb-console-hangup.patch",
+      "sha256": "bf7ecfb9176e7ab6f4f042312d1d3d15a61307179bd33babd48406711d5ebcab",
+      "mode": "100644"
+    },
+    {
+      "source_path": "device/y5-kernel612/usb-tty-lifetime.patch",
+      "source_blob": "12ac3fb0b2cb244a945483f9f31f002dc1a3f3fc",
+      "dest_path": "platform/kernel/mt6890/tests/lifecycle/usb-tty-lifetime.patch",
+      "sha256": "6f7fd9ae2e26a2de2408d75016ede969413695fd74916559185f2cbe2ad5da32",
+      "mode": "100644"
+    }
+  ],
+  "adaptations": [
+    "usb-lifetime-boundary.c: evaluate tty_warn arguments via stderr so optimizing GCC retains the real TTY bookkeeping read; original imported hashes remain recorded."
+  ]
+}

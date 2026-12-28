@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "source-cas": "mt6890-lk-handoff-reference-v1",
+  "source-cas-sha256": "7860dbd2e65f4a8946e1028da0613bcf6bcde267262122a31bdcd104bbe3ad5a",
+  "source-sdk-cas": "fg370-sdk-and-drivers",
+  "source-sdk-sha256": "2ab6dd60f1ac415c0b855d52182e4ecb77ef94431efe444bab307a794792e530",
+  "selected-member-prefix": "FG370 SDK and drivers/fg370-2305-opensdk/mtk/package/boot/lk/",
+  "files": {
+    "lib/kcmdline/kcmdline.c": "7679478e15d5bf8e5a88ebc43c9c96d446128a5032ae96edfe97ee66571c9aa6",
+    "target/evb6890v1_64_cpe_emmc/include/boot_part.h": "84a88038d1dc0df6c03e5c7c59041db87cc94d2a8a5b10aa4500501fbcf97aab",
+    "platform/mediatek/common/bootctrl/2/bootctrl_api.c": "bfc97ba1740ae9d48620ac332f8495650395db7f1a5bff47de5067fc87907935",
+    "platform/mediatek/common/bootctrl/3/bootctrl.c": "04d6b002d04de1d824ffaa423d682cfa01ee947e8c89c649c894fc9d9f194b5a",
+    "platform/mediatek/mt6890/sboot/rootfs_sig_vfy.c": "88bfa6c9867ec00121e7f7618630b659b31622825742759bf420145263d2061b",
+    "platform/mediatek/mt6890/sboot/rules.mk": "260cbab133132f2754f455ce71327a852697eebbe2be229d5e1f55a789722b51",
+    "project/evb6890v1_64_cpe_emmc.mk": "59d6d5f4fcb7e41c574bb0c605d56d65ad4fef436ea2ab9d2ddd3422de266d0c",
+    "platform/mediatek/mt6890/rules.mk": "019aeb408c79a931e68853b0d50b657a3ca29e78d4bd9376a0c039743e77ada1",
+    "app/gem_boot/io_task.c": "065b5495d9e3e1317e329862592d3e290857841344e22c1243cc19eb23421b3e",
+    "app/gem_boot/vboot/load_vfy_boot.c": "82cd7f84d0fdc7be28671da58c80dbd82d163054ba8802e4222df1f3b7df89b7"
+  },
+  "observed-stock-inventory-sha256": "665b0906dcb16d578ec0c2eaca1aa37773622049909f45bce09c0d309076d0b0",
+  "observed-installed-dt-sha256": "4303168e5e3fe975ef2ff5cff7330baa48273e092a55301c2b5fe4d20eba1f2a",
+  "observed-running-dt-sha256": "690ee49abb0854553328eb71a081c670e0d2da7a56c42d2b6fd7153bd84528cc",
+  "matching-live-lk-binary-proven": false,
+  "firmware-admitted": false
+}

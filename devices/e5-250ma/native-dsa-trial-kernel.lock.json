@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "status": "frozen",
+  "integration-target": "platform-alpha",
+  "cohort-id": "e5-6.12.112-sc-dsa-trial.1",
+  "manifest": "platform/kernel/mt6890/cohorts/e5-dsa-trial-1.json",
+  "manifest-sha256": "01c26ed306b73538e3b85277aeb32e4f9f5d5d4097a6db6a6de1243a8a34a013",
+  "cas": {
+    "id": "e5-6.12.112-sc-dsa-trial.1",
+    "sha256": "cde200bcd27e3dad04ed95de96768faeebf32690b42543824c590a3dfa8bf213",
+    "bytes": 22097920,
+    "format": "tar",
+    "private": true,
+    "release-directory": "cohort"
+  },
+  "contract-version": 3,
+  "assembly-version": 3,
+  "hardware-identity-version": 2,
+  "runtime-image-version": 2,
+  "admission-stage": "kernel-input",
+  "qualification-target": "platform-alpha",
+  "verifier-source-commit": "532613df570885c9535fde6eaea11656ac786749",
+  "verifier-tools-cas": {
+    "id": "kernel-dsa-trial-verifier-v1",
+    "sha256": "7aba51005d949906c0247e4006fc2691f7f54e4877fc3985d970466e4b4addaf"
+  },
+  "binary-source-cohort": "e5-6.12.112-sc-dsa.5",
+  "compiler-source-commit": "337408c5b69fd02b2199e3369173e8a3e624f27d",
+  "original-scbuild-job": "e5-250ma-sspm-dsa-20261128t011026z-7a29",
+  "reproduction-scbuild-job": "e5-250ma-sspm-dsa-20261128t012814z-54fe",
+  "kernel-release": "6.12.112",
+  "kernel-image-sha256": "db8735eef0332d804cb0b2927a8887408639d6bbaa41adc223e7906b831768fd",
+  "module-cohort-sha256": "f1acc37554ac180723d96064859f841fe5f049503f38f650488b6a55a1ff8957",
+  "device-tree-artifacts": [
+    "kernel-runtime-calibration.dtb",
+    "kernel-runtime-calibration.dtimg"
+  ],
+  "runtime-kernel-notes-sha256": "efcdc8608fc7baf060697e5cf2de70dae6185b174c702340139d4b32e64edbbe",
+  "consumer-contracts": {
+    "hardware-identity": "1363a54c238a559c40adf37f9e00e53d3c49fb72d58567e27cf182c100377f61",
+    "wireless-calibration": "fd6708b081ecd9a75b8256592436d511cb83614bf52f3739e762f178de272def",
+    "wireless-firmware": "2984d8d08f2ba5a5076b40c1e4f820c762c61f0c2d03313774f1e6909374052e",
+    "ethernet-switch": "cc847380945140a058cbf8fed68ec7c667b8db0c7318a7c3bd2d83612db3f494"
+  },
+  "required-runtime-checks": [
+    "calibration-chip-and-factory-mac",
+    "calibration-exact-size",
+    "calibration-missing-invalid-refused",
+    "calibration-precal-policy",
+    "factory-read-only",
+    "identity-collisions-observable",
+    "identity-existing-uci-preserved",
+    "identity-stable-physical-roles",
+    "kernel-notes-consumer-checked",
+    "native-fstools-contract-checked",
+    "switch-dsa-native-topology",
+    "switch-dsa-physical-identity",
+    "virtual-cellular-unchanged"
+  ],
+  "runtime-consumer-file-roles-required": 6,
+  "runtime-image-admission-required": true,
+  "change-policy": "Independent native DSA trial only. Frozen Alpha.2, PPE and DSA.5 remain unchanged. Requires explicit SC-OWRT selection, standard DSA/netifd topology, physical/conduit identity v2 and runtime image v2 admission. No native PPE combination. Hardware changes and deployment require explicit owner approval.",
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

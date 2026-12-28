@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/auxdisplay/titanmec,tm1646.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+title: Titan Micro TM1646 GPIO serial segment display
+maintainers:
+  - SuperConsole kernel maintainers <kernel@superconsole.invalid>
+description: |
+  Write-only DIN/SCLK transport, with canonical a..g segment bits mapped to
+  controller RAM bits by board wiring. This is not an I2C bus. GPIO descriptors
+  are exclusive, distinct and active high. Linux line-display handles messages,
+  scrolling and glyph maps; LED class handles global brightness (0 off, 1..8).
+properties:
+  compatible:
+    const: titanmec,tm1646
+  data-gpios:
+    maxItems: 1
+  clock-gpios:
+    maxItems: 1
+  titanmec,segment-mapping:
+    $ref: /schemas/types.yaml#/definitions/uint8-array
+    description: |
+      Controller RAM bit for each a,b,c,d,e,f,g segment, in character order.
+      Bit n names byte n/8 at address C0+(n/8), bit n%8. Length is seven times
+      the number of characters (1..20). Entries must be distinct.
+    minItems: 7
+    maxItems: 140
+    uniqueItems: true
+    items:
+      minimum: 0
+      maximum: 143
+  default-brightness-level:
+    $ref: /schemas/types.yaml#/definitions/uint32
+    minimum: 0
+    maximum: 8
+    default: 5
+required:
+  - compatible
+  - data-gpios
+  - clock-gpios
+  - titanmec,segment-mapping
+additionalProperties: false
+examples:
+  - |
+    #include <dt-bindings/gpio/gpio.h>
+    display {
+        compatible = "titanmec,tm1646";
+        data-gpios = <&gpio 0 GPIO_ACTIVE_HIGH>;
+        clock-gpios = <&gpio 1 GPIO_ACTIVE_HIGH>;
+        titanmec,segment-mapping = /bits/ 8 <0 1 2 3 4 5 6>;
+        default-brightness-level = <5>;
+    };

@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "prepared": "2026-12-01",
+  "work-packets": [
+    "B-KRN-20",
+    "B-PPE-04",
+    "B-RAD-02",
+    "B-NET-01"
+  ],
+  "recipient": {
+    "owner": "nsmith1979",
+    "branch": "nsmith1979/er701-bringup",
+    "purpose": "Private ER701 device integration and read-only qualification preparation"
+  },
+  "repository": {
+    "origin": "https://github.com/Dee-UK/superconsole.git",
+    "engineering-base-commit": "ded1dc64364d802e522be1ee96528cbed38fc149",
+    "exact-compiler-source-commit": "f3a05fd152def82a9ff0ab6a7d3fbbedc1ca8a00"
+  },
+  "controller": {
+    "profile": "devices/er701/er701.toml",
+    "build-kind": "integrated-kernel",
+    "worker": "alpine-3.24-gcc15",
+    "recipe": "build-platform/recipes/mt6990-integrated-kernel.sh",
+    "architecture": "aarch64",
+    "resources": {
+      "retain_workspace": true,
+      "disk_gb": 8,
+      "mem_mb": 2000,
+      "max_jobs": 3
+    },
+    "authority": "Existing scbuild controller/scheduler; no new controller, VM or executor established by this manifest",
+    "submission": "scripts/scbuild build er701 integrated-kernel --source-worktree <clean-registered-worktree>"
+  },
+  "cohort": {
+    "id": "er701-6.18.44-sc-integrated.1",
+    "kernel-release": "6.18.44-sc-mt6990.5",
+    "module-count": 103,
+    "crc-imports": 4107,
+    "status": "software-qualified; module-packaging only",
+    "firmware-assembly-admitted": false,
+    "hardware-qualified": false,
+    "deployment-authorised": false
+  },
+  "required-kernel-build-inputs": [
+    {
+      "id": "mt6990-integrated-source-v1",
+      "sha256": "e4b610a7b4b39502675a89e1c4a88b003c2280d6f286ce6a0dc926b906345312",
+      "bytes": 197645024,
+      "format": "tar.zst",
+      "asset-name": "e4b610a7b4b39502675a89e1c4a88b003c2280d6f286ce6a0dc926b906345312",
+      "use": "Required integrated-kernel input at source",
+      "classification": "reusable project source/configuration/tools; private",
+      "exchange": "private project access for nsmith1979; no public redistribution or expansion of vendor licence rights"
+    },
+    {
+      "id": "er701-kernel3-original-config-v1",
+      "sha256": "7dc203381674814c246f3775e03b897b40cea094865df28b9e901ec12ed2aff5",
+      "bytes": 165351,
+      "format": "none",
+      "asset-name": "7dc203381674814c246f3775e03b897b40cea094865df28b9e901ec12ed2aff5",
+      "use": "Required integrated-kernel input at config",
+      "classification": "reusable project source/configuration/tools; private",
+      "exchange": "private project access for nsmith1979; no public redistribution or expansion of vendor licence rights"
+    },
+    {
+      "id": "kernel-mt6990-integrated-kernel-tools-v2",
+      "sha256": "77899829aac623d8d6087fe4525b4e596feaebf0b68df6fbdb2a9979aae95275",
+      "bytes": 6287360,
+      "format": "tar",
+      "asset-name": "77899829aac623d8d6087fe4525b4e596feaebf0b68df6fbdb2a9979aae95275",
+      "use": "Required integrated-kernel input at recipe",
+      "classification": "reusable project source/configuration/tools; private",
+      "exchange": "private project access for nsmith1979; no public redistribution or expansion of vendor licence rights"
+    },
+    {
+      "id": "env-alpine-3.24-gcc15-rootfs",
+      "sha256": "f1f92776c7de568b40c1429026ab314a49cee5a0735e08ed39cbc3edaad40c7a",
+      "bytes": 124435047,
+      "format": "tar.zst",
+      "asset-name": "f1f92776c7de568b40c1429026ab314a49cee5a0735e08ed39cbc3edaad40c7a",
+      "use": "Exact native ARM64 compiler worker; GCC 15.2.0-r5/binutils 2.45.1-r1",
+      "classification": "reusable upstream toolchain environment",
+      "exchange": "private project access for nsmith1979; no public redistribution or expansion of vendor licence rights"
+    }
+  ],
+  "qualified-reference": {
+    "id": "er701-6.18.44-sc-integrated.1",
+    "sha256": "bf1e0fe08a94bef245051ded29b7b2d63ba709f9aeedf5ff59c3d281bca676ba",
+    "bytes": 19261440,
+    "format": "tar",
+    "asset-name": "bf1e0fe08a94bef245051ded29b7b2d63ba709f9aeedf5ff59c3d281bca676ba",
+    "use": "Qualified frozen reference, matching kernel/modules/feature and bootstrap manifests; reuse rather than rebuild when unchanged",
+    "classification": "reusable private software release; not a device dump",
+    "exchange": "private project access for nsmith1979; no public redistribution or expansion of vendor licence rights"
+  },
+  "optional-worker-reproduction-inputs": [
+    {
+      "id": "alpine-3.24-gcc15-apkset",
+      "sha256": "4dad0c401beb07a66870d054e9b8fedf1c9f193efff040f465ffc7b2d4361315",
+      "bytes": 128860160,
+      "format": "tar",
+      "asset-name": "4dad0c401beb07a66870d054e9b8fedf1c9f193efff040f465ffc7b2d4361315",
+      "use": "Optional offline regeneration of the existing compiler worker; not needed with its exact rootfs",
+      "classification": "reusable upstream packages",
+      "exchange": "private project access for nsmith1979; no public redistribution or expansion of vendor licence rights"
+    }
+  ],
+  "common-openwrt-packaging-inputs": [
+    {
+      "id": "openwrt-25.12.6-tree",
+      "sha256": "511c6dff91412e04cd165bee41877332fe3030d23c7e8dcb08552b564a55099a",
+      "bytes": 40691390,
+      "format": "tar.zst",
+      "asset-name": "511c6dff91412e04cd165bee41877332fe3030d23c7e8dcb08552b564a55099a",
+      "use": "Common OpenWrt 25.12.6 source and five pinned feeds",
+      "classification": "reusable upstream source/SDK/environment",
+      "exchange": "private project access for nsmith1979; no public redistribution or expansion of vendor licence rights"
+    },
+    {
+      "id": "openwrt-25.12.6-dl-v4",
+      "sha256": "ed801e8f825e2c61dcad3bf914d8ca3c1443526e20d060b8f5ea41541480e081",
+      "bytes": 2719264392,
+      "format": "tar.zst",
+      "asset-name": "ed801e8f825e2c61dcad3bf914d8ca3c1443526e20d060b8f5ea41541480e081",
+      "use": "Existing common download cache; ER701 closure not yet established",
+      "classification": "reusable upstream source/SDK/environment",
+      "exchange": "private project access for nsmith1979; no public redistribution or expansion of vendor licence rights"
+    },
+    {
+      "id": "openwrt-25.12.6-sdk",
+      "sha256": "40d283b89a2acaa8f72b183b416e15dfe66df00637fd2b3136c40bd147cd5408",
+      "bytes": 122758716,
+      "format": "tar.zst",
+      "asset-name": "40d283b89a2acaa8f72b183b416e15dfe66df00637fd2b3136c40bd147cd5408",
+      "use": "Common aarch64_generic APK SDK; never supplies ER701 kernel modules",
+      "classification": "reusable upstream source/SDK/environment",
+      "exchange": "private project access for nsmith1979; no public redistribution or expansion of vendor licence rights"
+    },
+    {
+      "id": "env-debian-13-openwrt-rootfs",
+      "sha256": "7146669b41b93d3afbfc521c2e1cc341fa172a411c424eb7095a41d6e37f0c3d",
+      "bytes": 312688424,
+      "format": "tar.zst",
+      "asset-name": "7146669b41b93d3afbfc521c2e1cc341fa172a411c424eb7095a41d6e37f0c3d",
+      "use": "Existing ARM64 OpenWrt/package worker; reuse without creating another environment",
+      "classification": "reusable upstream source/SDK/environment",
+      "exchange": "private project access for nsmith1979; no public redistribution or expansion of vendor licence rights"
+    }
+  ],
+  "repository-definition-sha256": {
+    "devices/er701/er701.toml": "ba48f005e439dcee36fe16ee9f2c5fe185d4fb3af076f9dd3d1da7eec5ca1274",
+    "build-platform/recipes/mt6990-integrated-kernel.sh": "9eec2985f82464624a05d89a85e9c1a22709212496d57742eefcbb45cf891ef6",
+    "build-platform/environments/alpine-3.24-gcc15/environment.toml": "2e5e8ea51efdd7f91432285012694673169a77e1d4497d75f85b2823fa9adc91",
+    "platform/kernel/mt6990/integrated-source.lock.json": "11ef69684f489a9c265430bd5719c3037ee25e79ee5af46484b3d233d94093a1",
+    "platform/kernel/mt6990/integrated-1.lock.json": "abc9f232d66ef34f31b632843959849a9f367590489ae78cf9326dc53a447ea5",
+    "platform/kernel/mt6990/cohorts/er701-integrated-1.json": "acb55894a87c0b9ffc9e870cdc2aaadb5a924503ce8a1c78cca7dc09049ecb94",
+    "distribution/openwrt/source-lock.json": "295ecdf328f7196a2cf77aed9afb8b0c621770b712e1196bf64eab931a736f0d",
+    "distribution/openwrt/feeds-lock.json": "2dddeb41d3e5e837d77f9a27736f0b4cf90b31d5ed918ec13f76e4f4981efb8b",
+    "platform/kernel/common/wireless/rtl8189es/calibration/contract-v1.json": "a64ce3715b2e7dfa52c51f3da5ed7803bf0399287c67e3ac55640636b1b61dea"
+  },
+  "source-preparation": {
+    "reuse": "mt6990-integrated-source-v1 is the complete sealed source, including declared BSP/RTL/PPE/MMC transformations; compiler job does not need upstream/reference/driver archives separately",
+    "provenance": [
+      "platform/kernel/mt6990/source.lock.json",
+      "platform/kernel/mt6990/bsp-overlay.lock.json",
+      "platform/kernel/mt6990/composition-plan.json",
+      "platform/kernel/mt6990/integrated-source.lock.json"
+    ],
+    "residual-bsp-deltas": 1092,
+    "licensing": "Private project use of these exact inputs is delegated; GPL/third-party and vendor-derived provenance remain applicable. No complete vendor SDK or unrelated archive is included."
+  },
+  "firmware-inputs": {
+    "rtl8189es-microcode": "Embedded in this exact driver source/module; no separate external microcode CAS needed",
+    "rtl8189es-calibration": {
+      "per-unit": true,
+      "bytes": 128,
+      "dt-property": "realtek,calibration-firmware",
+      "contract": "platform/kernel/common/wireless/rtl8189es/calibration/contract-v1.json",
+      "exchange-default": "Excluded; derive from nsmith1979 own unit read-only records, supply to native firmware loader in RAM before probe"
+    },
+    "regulatory": "Native signed wireless-regdb and trusted certificates required through common OpenWrt packaging; final ER701 selection and country/RF qualification pending",
+    "base-modem-med": {
+      "status": "Required matching firmware, reserved-memory and loader contract not yet pinned for nsmith1979 unit",
+      "authorised-cas-artifact": null,
+      "action": "Identify version/hashes from authorised read-only stock evidence; do not substitute E5 or MC7510 firmware"
+    }
+  },
+  "packaging-contract": {
+    "baseline": "distribution/openwrt/source-lock.json",
+    "feeds": "distribution/openwrt/feeds-lock.json",
+    "architecture": "aarch64_generic",
+    "product-source": "Common Git feed at engineering-base-commit, with subsequent shared changes reviewed by PR; no E5 application fork",
+    "reuse-packages": [
+      "superconsole-core",
+      "superconsole-radiod",
+      "luci-app-superconsole",
+      "superconsole-cellular-netifd"
+    ],
+    "conditions": [
+      "Single-owner radiod with capability-driven T830 translation/readback; no assumption that T750 SDK encodings apply",
+      "Only exact integrated.1 modules, Module.symvers and cohort-bound native kmod APKs; no SDK kernel-module substitution",
+      "Native netifd/firewall4/nftables, cfg80211/nl80211 and native calibration/autoload ordering",
+      "Actual ER701 board DT, boot framing/root/storage/recovery and firmware/identity contract needed before assembly",
+      "No ER701 firmware profile or rootfs artifact is currently admitted; existing E5 image/toolchain selection is not an ER701 image",
+      "Package/repository signatures and artifact hashes retain normal checks; no signing keys in exchange"
+    ]
+  },
+  "excluded-from-exchange": [
+    "Other-unit factory partitions, calibration/MAC/IMEI/SIM data and raw captures",
+    "Signing keys, credentials, host keys, private device backups and raw engineering evidence",
+    "Complete FG360/FG370 or other restricted vendor SDKs and stock firmware bundles",
+    "E5/Y5/MC7510 frozen images and parked WED engineering state",
+    "Legacy source/debug archives not required by the sealed integrated-kernel input closure"
+  ],
+  "communication": {
+    "programme": "https://github.com/Dee-UK/superconsole/issues/1",
+    "device": "https://github.com/Dee-UK/superconsole/issues/5",
+    "shared-changes": "Pull requests reviewed/integrated by principal; no payloads in issue comments"
+  },
+  "exchange-status": "Manifest prepared; no artifact uploaded, access granted or new build performed",
+  "verification": {
+    "observed": "CAS IDs/hash/size agree with current authoritative catalogue and frozen compiler/cohort locks; repository definition hashes computed locally",
+    "historical-acceptance": "Two integrated.1 compiler jobs and independent NAS archive verification are recorded in frozen cohort",
+    "unverified": "Remote nsmith1979 executor compatibility, final firmware inputs/board handoff, calibration/RF and hardware behaviour"
+  },
+  "restricted-common-product-dependency": {
+    "contract": "product/superconsole/radio/PRIVATE-INPUTS.lock.json",
+    "contract-sha256": "93771d08c324b9f2ce9e5680ab3f3ca3f4f8fa4cb20dad370860f50daa5b5e53",
+    "existing-cas": {
+      "id": "radio-engine-heritage-private-v1",
+      "sha256": "52b9887b129f1cbcf26b888179c19f40036903818bd592920c518e023b587a8a",
+      "bytes": 2273280,
+      "format": "tar"
+    },
+    "required-by-existing-profile": "product/superconsole/packages/superconsole-radiod/superconsole-radiod.toml: build.package",
+    "classification": "Mixed private vendor-interop helper binaries, bootstrap binaries and recorded raw test fixtures",
+    "included-in-proposed-exchange": false,
+    "reason": "The containing archive is not an authorised generic ER701 input export; raw unit/vendor fixtures remain private. Principal must select any necessary permitted helper subset under existing provenance/licence controls before an ER701 product package closure is admitted.",
+    "t830-runtime": "No exact ER701 modem runtime/SDK package has yet been admitted. Use nsmith1979 unit version/ABI evidence; do not substitute E5 modem runtime."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "import": "IMP-0032",
+  "source_repository": "https://git.openwrt.org/openwrt/openwrt.git",
+  "source_commit": "64900e756efa667774214f9c6b17c113222e01f7",
+  "byte_identical": false,
+  "purpose": "B-HW-E5-04 reusable native LED transport; GPL-2.0-only attribution retained; no vendor daemon or device policy imported",
+  "source-CAS": "openwrt-25.12.6-tree",
+  "source-CAS-sha256": "511c6dff91412e04cd165bee41877332fe3030d23c7e8dcb08552b564a55099a",
+  "files": [
+    {
+      "source_path": "package/kernel/leds-ws2812b/src/leds-ws2812b.c",
+      "source_blob": "3f266649136b2b400e883ac116f77d1a7e7289d6",
+      "source_sha256": "eb1fc32fdb51238d3252283220cb3eec980df7f1975fc446fddb1fb769557702",
+      "mode": "100644",
+      "dest_path": "platform/kernel/common/leds/spi-rgb-chain/leds-spi-rgb-chain.c",
+      "sha256": "f7843a7708d2be2e751c7593e5daaac6c467480a12d6dc248a83b6eb52c109e2",
+      "transformation": "Reuse native per-pixel multicolor SPI design; prevalidate all children, preserve references, initialise callback state before registration, serialize complete frames, and gate/remove safely. Add a transport-compatible four-bit variant without guessing the fitted chip."
+    },
+    {
+      "source_path": "package/kernel/leds-ws2812b/src/leds-ws2812b.c",
+      "source_blob": "3f266649136b2b400e883ac116f77d1a7e7289d6",
+      "source_sha256": "eb1fc32fdb51238d3252283220cb3eec980df7f1975fc446fddb1fb769557702",
+      "mode": "100644",
+      "dest_path": "platform/kernel/common/leds/spi-rgb-chain/encoding.h",
+      "sha256": "34cd35ef5f921f9edb8bcb00afeae5065e04d99404c6d172107b5d61c6229076",
+      "transformation": "Retain the exact three-bit lookup encoder; add the evidenced four-bit 0x8/0xc MSB-first transport."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "observed-date": "2026-11-27",
+  "operation": "Offline comparison of preserved stock/current/direct read-only captures; no new device action",
+  "interface-review": "KR-07 in SC-OWRT records; same common kernel work packets",
+  "private-evidence-cas": "e5-factory-identity-readonly-20261127-v1",
+  "reference-dtb-sha256": "d825f5e7d551123f69943531dd8dc1915ad00c55f7c476e53dacaf5620e7185e",
+  "factory-record": {
+    "path-relative-to-nvcfg-root": "factory_conf",
+    "size": 1184,
+    "sha256": "1a75f243cf0933a013b7e00e545ce69e6edecdf002cc0f8487d02f47e1519ad5",
+    "stock-current-identical": true,
+    "direct-path-header-verified": true,
+    "mount-read-only-verified": true,
+    "unit-values-disclosed": false
+  },
+  "radios": [
+    {
+      "factory-file": "e2p-2g",
+      "file-size": 131072,
+      "file-sha256": "6948196c7c70656673143e88200be9a05306885b28cf2ffbb549b32894f920b3",
+      "stock-current-direct-identical": true,
+      "consumer-node": "/pcie@11288000/pcie@0,0/wifi@0,0",
+      "dt-property": "mediatek,eeprom-data",
+      "calibration-offset": 0,
+      "calibration-size": 3584,
+      "calibration-sha256": "c3f3908bc3dfdeeed8d4b668e82d58cdeeee6d23939f0f74e5c3fc737faada7e",
+      "prefix-identical-to-reference-dt": true
+    },
+    {
+      "factory-file": "e2p-5g",
+      "file-size": 131072,
+      "file-sha256": "fed1c87e71226f2a1837e3bbccba5cf7c47336ab4b3ca45d9ddc62346ba6951c",
+      "stock-current-direct-identical": true,
+      "consumer-node": "/pcie@11280000/pcie@0,0/wifi@0,0",
+      "dt-property": "mediatek,eeprom-data",
+      "calibration-offset": 0,
+      "calibration-size": 3584,
+      "calibration-sha256": "347bbd62a9b15dd50a7d332b373423e7df38b5c877cf98d5412974dd02117084",
+      "prefix-identical-to-reference-dt": true
+    }
+  ],
+  "physical-ethernet": {
+    "stock-mac0-mac1-found": false,
+    "current-mac0-mac1-found": false,
+    "address-offset-allocation-inferred": false,
+    "reference": "qualification/kernel/evidence/e5-factory-identity-20261127.json"
+  },
+  "interpretation": [
+    "The factory files contain each complete 3584-byte radio calibration prefix matching its exact PCI node, not merely the MAC bytes",
+    "Factory partition is YAFFS2; file offsets cannot be substituted with guessed raw MTD/NVMEM offsets",
+    "Current private cohort DT embeds unit calibration; generic firmware must load per-unit calibration without cloning it",
+    "Runtime firmware/caldata extraction, failure handling and fresh-image preservation remain software qualification requirements"
+  ],
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

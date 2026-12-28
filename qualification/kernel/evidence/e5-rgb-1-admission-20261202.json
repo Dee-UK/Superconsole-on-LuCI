@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "observed-date": "2026-12-02",
+  "candidate": "E5 native RGB.1 development trial",
+  "kernel-cohort": "e5-6.12.112-sc-rgb.1",
+  "kernel-lock": "devices/e5-250ma/rgb-1-kernel.lock.json",
+  "kernel-lock-sha256": "9680265fb1ee4e781e9042a4efc2df0cbcacd5bbe2d055f864da1e7a1ef1d16a",
+  "distribution-job": "openwrt-25.12.6-distribution-e5-dev-20261202t142758z-4ec4",
+  "distribution-source-commit": "773c163c7c78dac7161041572b12663ac86d0527",
+  "distribution-source-pin": "superconsole-distribution-773c163c7c78",
+  "distribution-archive": {
+    "artifacts": {
+      "BUILD-STATUS.txt": "feab7ec7a028a027b4bbe564bf393b678dc037e370f97f912c8d66116af21208",
+      "SHA256SUMS.unsigned": "243a775165d21cb03c0fc3ab2cd1c158a35daa872d3ac4ef7c394288d3c4e4c6",
+      "assembly-provenance.json": "502be665915d0be7e9a39cdb663645e2aa94885ab84669ee353bbea4f579ddb5",
+      "build.log.gz": "ea03a5d62e71c766a4d90aa7cb5b0ace7abef9d3810857b81a34b13ee23567f8",
+      "capability-closure.json": "0052251814dce1aa52fed94ed29c18031159daf639ed1dfe04b0a80d3cfa1ada",
+      "config.buildinfo": "fb977b6f569f013c23b7cf630f461be6e9a3595a98573c372ba484c1fc63aee0",
+      "defconfig-diagnostics.json": "7d800f0036d1a4b8ac7b928951a3944bfff0bcac7030eb0bb9cade197182f6bd",
+      "defconfig.log": "3a4532e674fa2a9b8385cc8d621f04e3f4654e2bd4fc3b63bda9b848727c4870",
+      "feeds-install.log": "a4d5c958071ef3dd49cfbab8b9f90c939dc60da92ed173bd4f98aadcefc2961e",
+      "feeds-update.log": "ab74954d34d850aeac1eb78ddd4a4f177e0a30139f1526a1f508404221865872",
+      "feeds.buildinfo": "4f37b97588fb89b26e7841bdf91587431d3cb0970b0039dc0a9f3969fdb48bc8",
+      "firmware-assembly-verify.txt": "402ccb58edd41832f8963398023eb391fc8bf605039c31228bc43e4e5bbbd349",
+      "firmware-assembly.txt": "185c89cfff2ff9db8749fc302f4e71538057aa57b01a8d78e19771dcdb2301af",
+      "firmware-image-admission.json": "38dd8cd102a81d0edee2a63843578673a504911a70fee4d35f52d6047496bf83",
+      "hardware-capabilities.json": "09e0603d014a37fe9d81134de0b73e74ee92a58654bccf9d39318fce463d8a50",
+      "image-manifest.json": "72c0f80378de0f5e30b9539e97b30418738580104255b921d58ca72b7f67e301",
+      "kernel-cohort-admission.json": "d7961d6aa16d86bef5a21900f0f8b283746776da73ad107ed2aa4e3aa346fb74",
+      "kernel-cohort-verify.json": "402ccb58edd41832f8963398023eb391fc8bf605039c31228bc43e4e5bbbd349",
+      "locks.json": "066cb7bddde94213c6be41b7d96bbe4fe47def66d14dd5f05276f66435a9ddb9",
+      "openwrt-imagebuilder-mt6890-generic.Linux-aarch64.tar.zst": "c3b90057b7529d91e001c8d7ce9d57f43d323b6a2684be29667e4b8af35e1d8a",
+      "openwrt-mt6890-generic-greenpacket_e5-250ma-squashfs-boot_a-unsigned.img": "f021a3839675564eb50ef03e2693ed056c8b623815812f9a48ad245b4f665101",
+      "openwrt-mt6890-generic-greenpacket_e5-250ma-squashfs-rootfs.squashfs": "9dbd05da90573df029401c9fb698bf306608fc6de5623a0d3608351234aa51a2",
+      "openwrt-mt6890-generic-greenpacket_e5-250ma-squashfs-rootfs_a.ubi": "f618151e14dc4df15a171a8f101bf4c2a2c6f436181231786e535782bcda15bb",
+      "openwrt-mt6890-generic-greenpacket_e5-250ma.manifest": "c74772528d7cafbb83dd25345158ec5844f3676e742db2099493f6d71b02b42a",
+      "openwrt.config": "08da08a6b026c724d773d322758f70fb5113aa9a6dd39f84424be0a029a40cd1",
+      "openwrt.diffconfig": "fb977b6f569f013c23b7cf630f461be6e9a3595a98573c372ba484c1fc63aee0",
+      "packages.tar.zst": "509c716db8a762f68993e0b8cdf8b2044fd297bef40804144c9ef065a11e1cb1",
+      "profiles.json": "51fab2c4d6eea5b7bdfb869fb6cb4c87cfac558229957f202fdd91b688a2a310",
+      "refused-kmods.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "required-selections.txt": "f472a0b06e871f8807c7d0f3b0922c42b55518352b86cfae60b157efba88cba4",
+      "rootfs-device-nodes.txt": "301acd64e669a27fa4da32825e411e798adf775ae7c190f1889e24108603a0a9",
+      "rootfs-listing.txt": "341d7ae1d385560ff73ce9a96b91602827f93b46ab7685de8738162dcfabf7e2",
+      "rootfs-nonroot-owners.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runtime-image-admission.json": "bf16e07ce270897cd4c34f14c723440cf7583cbd515bd53f0a4641fd8a251f3e",
+      "runtime-image-evidence/kernel-identity-fixtures.json": "a100793ed5acf0f1ed5430633d92bf92de1bf7dfacb52739813ea90c0f46258a",
+      "runtime-image-evidence/kernel-identity-fixtures.log": "47bf5f045d69b1e7b5700aa0ee1e2c01efe1dc2e40094e74bd6a5dfd55bb04c4",
+      "runtime-image-evidence/runtime-checks-evidence.json": "b6a42a94c66cc7bbc0a277a99eebedf2f87dd1094d8cbde73f46636046fe972f",
+      "runtime-image-evidence/unit-identity-fixtures.json": "be6905edd329c1789f86abf27b80f6bf3019c4d5bd34b437264c15aae06e6eb0",
+      "runtime-image-evidence/unit-identity-fixtures.log": "5e80d64bffe29048be863d588a93cf69d053875348d9b9d1e185eaa38d8aaf83",
+      "runtime-image-report.json": "0b229ba37be7a6080b4bd151ef98a71112246898cd0e7739a8f7bd42698e7585",
+      "sha256sums": "a9b72abf45656c3506efd1aa40fe38b616a725d5a8d35ee3804fad0a8d83669e",
+      "toolchain-identity.txt": "de1b1ea78b9cdac7d807a199a6dd649a5a747498aa85124adf1941fd7c986a7f",
+      "toolchain-stage.txt": "fb129a1339d40a2975db02b4c4359c0fc0ec7e92cdf47a9c5c51d0e0f74971b5",
+      "toolchain.log.gz": "4993f18df76319700e7df9edac9df8a310d7533d49a8c5d634c9b99b16221904",
+      "version.buildinfo": "47cc6a2e45cd952f6b4d5edaf3ba2259a038a8f7f834b37edcdac78f97078c9c"
+    },
+    "build_id": "openwrt-25.12.6-distribution-e5-dev-20261202t142758z-4ec4",
+    "bytes": 104036044,
+    "manifest_sha256": "cb281c107ad874eb8ed5664928c15f72c898bd462f7522e6cb4a1e1fe852826a",
+    "nas_host": "sc-archive",
+    "nas_path": "/srv/superconsole/releases/openwrt-25.12.6/openwrt-25.12.6-distribution-e5-dev-20261202t142758z-4ec4",
+    "schema": 1,
+    "target": "openwrt-25.12.6",
+    "transfer_mb_s": 41.0,
+    "transfer_seconds": 2.5,
+    "verified_at": 1796222368.141144,
+    "verified_by": "NAS sha256sum -c of every artifact plus manifest digest"
+  },
+  "image-manifest-sha256": "72c0f80378de0f5e30b9539e97b30418738580104255b921d58ca72b7f67e301",
+  "signing-job": "openwrt-25.12.6-sign-e5-c5-20261202t144104z-6ee7",
+  "signing-archive": {
+    "artifacts": {
+      "BUILD-STATUS.txt": "43a655eb4f2fca660defb487499922ff6221eb383058a10c999fcda911389631",
+      "SHA256SUMS.boot": "e05bb047d5a390c041a5a1c0ca6aa4cae4ff8f2c0d55ac8a8d3518d00b761de6",
+      "boot_a-signed.img": "51552c97a56a54e6f3004a1b038038f1b971e5766f9dacd312603e3ea0087a8d",
+      "boot_a-unsigned.img": "f021a3839675564eb50ef03e2693ed056c8b623815812f9a48ad245b4f665101",
+      "replay.json": "c8f71f99f8154a76b57f649812eff0b0488f0ec5b05b7ffe1975de1e27c43755",
+      "sign.json": "56b0cb930c1c86674f10dd27260b8812f4918eec4f319a7152b7ffbd7c27267d",
+      "signing-reproducibility.json": "bd1ddb5fb48ab38217af2edff8bda56ceaf1f97b5593772c2c9e1fc2ef03f410"
+    },
+    "build_id": "openwrt-25.12.6-sign-e5-c5-20261202t144104z-6ee7",
+    "bytes": 20687427,
+    "manifest_sha256": "fb7246c6ae2bcbb0d0af6d4023e53e78e2a57772e079e6eff6d06ce7a102d111",
+    "nas_host": "sc-archive",
+    "nas_path": "/srv/superconsole/releases/openwrt-25.12.6/openwrt-25.12.6-sign-e5-c5-20261202t144104z-6ee7",
+    "schema": 1,
+    "target": "openwrt-25.12.6",
+    "transfer_mb_s": 11.6,
+    "transfer_seconds": 1.8,
+    "verified_at": 1796222470.1281931,
+    "verified_by": "NAS sha256sum -c of every artifact plus manifest digest"
+  },
+  "signing-record-sha256": "56b0cb930c1c86674f10dd27260b8812f4918eec4f319a7152b7ffbd7c27267d",
+  "artifacts": {
+    "boot-unsigned": {
+      "CAS": "e5-rgb-1-boot-unsigned",
+      "sha256": "f021a3839675564eb50ef03e2693ed056c8b623815812f9a48ad245b4f665101",
+      "bytes": 10315776
+    },
+    "boot-signed": {
+      "CAS": "e5-rgb-1-boot-signed",
+      "sha256": "51552c97a56a54e6f3004a1b038038f1b971e5766f9dacd312603e3ea0087a8d",
+      "bytes": 10319481
+    },
+    "boot-partition": {
+      "sha256": "7ce1622dff26dd8b2b0d4d85725698431973b5c01d1b3d2040b7f15bbc4350b3",
+      "bytes": 33554432,
+      "padding": "0xff"
+    },
+    "rootfs-ubi": {
+      "CAS": "e5-rgb-1-rootfs-ubi",
+      "sha256": "f618151e14dc4df15a171a8f101bf4c2a2c6f436181231786e535782bcda15bb",
+      "bytes": 12320768
+    },
+    "static-rootfs": {
+      "sha256": "900e2ff8ea03f0442b00490f424563db178fa096bb97237e03e157f97c5ba737",
+      "bytes": 11292672
+    },
+    "squashfs": {
+      "sha256": "9dbd05da90573df029401c9fb698bf306608fc6de5623a0d3608351234aa51a2",
+      "bytes": 11288728
+    }
+  },
+  "runtime-image": {
+    "deployment-authorised": false,
+    "hardware-qualified": false,
+    "kernel-cohort-id": "e5-6.12.112-sc-rgb.1",
+    "native-runtime-checks": 13,
+    "rootfs-artifact-sha256": "9dbd05da90573df029401c9fb698bf306608fc6de5623a0d3608351234aa51a2",
+    "stage": "runtime-image"
+  },
+  "capability-closure": {
+    "findings": 0,
+    "packages": 165,
+    "selected-modules": 16,
+    "firmware-files": 5
+  },
+  "signing-checks": {
+    "unsigned_prefix_identical": true,
+    "signed_contents_identical": true,
+    "only_signature_differs": true,
+    "signatures_randomised": true,
+    "cert1_is_stock": true,
+    "fits_boot_a": true
+  },
+  "signed-contents-sha256": "fd52fb4f60b3b01e7b0bbe38d10364948c4eb838a55a85bd2cbe07039449a0e7",
+  "independent-NAS-readback": {
+    "distribution-artifacts": 45,
+    "signing-artifacts": 7,
+    "all-artifacts-and-manifests-verified": true
+  },
+  "toolchain-reuse": "Existing qualified tools/toolchain stage; identity77b0babec87d512f checked by the normal distribution recipe",
+  "reproducibility": "One clean RGB kernel compile and one development firmware assembly using pinned source/inputs; no second full build claimed. Stock signer replay and invariant content pass; RSA-PSS signature randomness retained.",
+  "scope": "Native SPI0CS0 four-bit RGB transport and27declared multicolour pixels added; combined.6 cellular/SSPM/protectedboot-success/cooling/DSA/PPE preserved. Native PPE remains disabled; no WED, Wi-Fi TX, modem-policy writes or boot-success ACK in this RGB trial.",
+  "common-product-versions": {
+    "luci-app-superconsole": "0.6.3-r2",
+    "luci-app-superconsole-heritage": "0.3.2-r1",
+    "superconsole-keyring": "0.1.0-r1",
+    "superconsole-t750-backend-e5": "1.0.0-r9"
+  },
+  "owner-authorisation": "Owner2Dec2026: continue native RGB through a matching E5 kernel cohort and perform a hardware trial. Includes controlled installation/reboot and low-duty LED trial using existing safeguards.",
+  "deployment-authorised": true,
+  "hardware-qualified": false,
+  "device-modified": false,
+  "frozen-reference-records-changed": false,
+  "boot-success-armed": false,
+  "PPE-hardware-offload-default": false,
+  "WED-selected": false
+}

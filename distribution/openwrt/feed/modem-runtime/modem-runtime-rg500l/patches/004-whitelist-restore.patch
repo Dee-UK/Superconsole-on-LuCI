@@ -1,0 +1,8 @@
+--- a/usr/libexec/e5-radio/run
++++ b/usr/libexec/e5-radio/run
+@@ -105,4 +105,5 @@
+ done
+ /bin/sh /usr/libexec/e5-radio/nv enable-ram-overlay >>"$RT/log/nv.log" 2>&1
++/usr/libexec/modem-runtime/whitelist restore >>"$RT/log/nv.log" 2>&1
+ [ -f /mnt/vendor/nvram/raw ] && [ -f /mnt/vendor/nvram/proinfo_raw ]
+ state "nv ready (read-only lowers, RAM uppers)"

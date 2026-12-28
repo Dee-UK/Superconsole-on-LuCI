@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "base-sha256": "11e07914ae685423a1d3ba6b538bbaa44bcd94f7078a75024e2cd8b32851e921",
+  "scope": "Observed exact diagnostic ceilings of accepted SSPM cohorts; no baseline increase",
+  "profiles": {
+    "e5-250ma-swconfig": {
+      "observed-job": "e5-250ma-sspm-alpha-20261128t002653z-1743",
+      "log-sha256": "e3e9363fb1dac3cd0b43160232e0f88db3356368525e5e2480b5b53cc500753e",
+      "archive-manifest-sha256": "a9862e747bdb45f95cb429415f4605e7f3d69e315656e7c2da4e885e034f8d56",
+      "observed-warning-count": 442,
+      "removed-counts": {
+        "c9cc779112a1296d0266bf827849ed39da54b5c45539c7ee99b4ad8f41b57f70": 1
+      }
+    },
+    "y5-210mu": {
+      "observed-job": "y5-210mu-sspm-native-20261128t035811z-4de8",
+      "log-sha256": "2816ec93cc72a73c797f0e8d88ea085e530240f50afa4a66a3b5d3697d59a433",
+      "archive-manifest-sha256": "72edd28f075479e55e8ff1a88dc58a3709759ab9c3fbc1c9d109a328fc2e6405",
+      "observed-warning-count": 414,
+      "removed-counts": {
+        "c9cc779112a1296d0266bf827849ed39da54b5c45539c7ee99b4ad8f41b57f70": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SuperConsole · Radio Assessment · Local preview</title>
+<style>
+:root{--primary-color-high:#006d60;--text-color-low:#4c6577;--border-color-medium:#d8e3ea;color:#12354b;background:#f1f5f7;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h2,h3,p{margin:0}header{background:#102e43;color:#fff;border-top:4px solid #38c6ab}
+main,footer,.top{width:min(1190px,94%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:18px 0;gap:10px}
+.top strong{font-size:19px;letter-spacing:-.4px}.top small{color:#acf0e1;margin-left:14px;text-transform:uppercase;letter-spacing:1px;font-weight:650}
+a{color:#02675b;font-weight:650;text-underline-offset:3px}.top a{color:#b5f0e7;font-size:14px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 12px}button,a.cbi-button{line-height:1.4;font-family:inherit;font-size:14px;display:inline-block;cursor:pointer;border-radius:7px;background:white;color:#133950;border:1px solid #bcced8;padding:9px 14px;font-weight:620}
+button[aria-pressed="true"],button:hover:enabled{background:#006d60;color:white;border-color:#006d60}button:disabled{opacity:.45;cursor:auto}
+:focus-visible{outline:3px solid #dc8d21;outline-offset:3px}input{accent-color:#006d60}
+#note{color:#375568;margin:0 0 25px;max-width:950px}h2{font-size:clamp(25px,3.5vw,36px);letter-spacing:-.03em}h3{font-size:19px}#app{min-height:350px}
+.cbi-section{background:white;border:1px solid var(--border-color-medium);border-radius:12px;padding:20px 22px;margin:15px 0}
+.cbi-section-descr,details p{font-size:14px;color:var(--text-color-low);margin:6px 0}.sc-radio-heading{gap:10px}
+.sc-radio-summary,.sc-table-wrap{margin-bottom:16px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--border-color-medium);vertical-align:top;min-width:80px}th{background:#f0f5f7;font-size:13px;white-space:nowrap}td:first-child,td:nth-child(5){font-weight:680}td small{color:#476478;font-size:12px}td:nth-child(6){min-width:150px}summary{cursor:pointer;color:#006d60;font-weight:600}details{margin-top:1rem}
+footer{font-size:13px;color:var(--text-color-low);padding:6px 0 32px}footer p{margin:9px 0}[hidden]{display:none!important}
+@media(max-width:680px){.cbi-section{padding:15px}nav button{flex:1 1 150px}.top small{margin:2px 0;display:block}td{min-width:99px}.sc-radio-heading strong{font-size:14px}table{font-size:13px}}
+/* Radio widgets only. LuCI owns navigation, base typography, controls and panels. */
+.sc-radio-native { --radio-accent:var(--primary-color-high,Highlight); --radio-muted:var(--text-color-low,GrayText); --radio-border:var(--border-color-medium,ButtonBorder); --radio-fair:#f0a020; }
+/* Footstrap's warning colour is a dark gold-brown; signal "Fair" bars use a true amber in both themes. */
+.sc-radio-native .cbi-page-actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+.sc-radio-native .sc-radio-panel { min-width:0; }
+.sc-radio-native .sc-radio-hero { display:flex; align-items:center; flex-wrap:wrap; gap:1.5rem; padding:1rem 0; }
+.sc-radio-native .sc-radio-generation { color:var(--radio-accent); font-size:4rem; font-weight:700; line-height:1; letter-spacing:-.05em; }
+.sc-radio-native .sc-radio-operator-stack { display:flex; flex-direction:column; align-items:center; gap:.3rem; max-width:9rem; }
+.sc-radio-native .sc-radio-mvno { font-size:.8rem; line-height:1.2; text-align:center; overflow-wrap:anywhere; }
+.sc-radio-native .sc-radio-operator { display:flex; align-items:center; justify-content:center; width:3rem; height:3rem; padding:.2rem; box-sizing:border-box; border-radius:.5rem; color:#fff; font-size:1.5rem; font-weight:700; line-height:1; }
+.sc-radio-native .sc-radio-operator sub { font-size:.55em; vertical-align:-.25em; line-height:0; }
+.sc-radio-native .sc-radio-operator.is-ee { background:#fff; padding:0; }
+.sc-radio-native .sc-radio-operator.is-o2 { background:#0019a5; }
+.sc-radio-native .sc-radio-operator.is-three { background:#fff; border:1px solid var(--radio-border); padding:.3rem; }
+.sc-radio-native .sc-radio-operator img { display:block; width:100%; height:100%; object-fit:contain; }
+.sc-radio-native .sc-radio-band small.sc-radio-band-state { display:flex; align-items:center; justify-content:center; gap:.25rem; }
+.sc-radio-native .sc-radio-traffic-icon { flex:none; width:.85rem; height:.85rem; fill:none; stroke:currentColor; stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round; }
+.sc-radio-native .sc-radio-traffic-icon.is-pause { stroke-width:2.6; stroke-linecap:butt; }
+.sc-radio-native .sc-radio-mast { margin:0 auto; color:inherit; text-decoration:none; }
+.sc-radio-native .sc-radio-mast:hover { border-color:var(--radio-accent); }
+.sc-radio-native .sc-radio-mast + .sc-radio-bandstrip { margin-left:0; }
+.sc-radio-native .sc-radio-operator.is-vodafone { background:#fff; padding:0; }
+.sc-radio-native .sc-radio-operator.is-other { background:transparent; border:1px solid var(--radio-border); color:inherit; font-size:1.1rem; letter-spacing:0; }
+.sc-radio-native .sc-radio-hero-copy h3 { margin:0 0 .6rem; font-size:1.6rem; }
+.sc-radio-native .sc-radio-badge { display:inline-block; padding:.3rem .7rem; border:1px solid var(--radio-border); border-radius:2rem; font-size:.8rem; }
+.sc-radio-native .is-active { color:var(--radio-accent); border-color:var(--radio-accent); background:color-mix(in srgb,var(--radio-accent) 8%,transparent); }
+.sc-radio-native .sc-radio-bandstrip { margin-left:auto; display:flex; flex-wrap:wrap; gap:.7rem; }
+.sc-radio-native .sc-radio-band { min-width:5rem; padding:.6rem .8rem; border:1px solid var(--radio-border); border-radius:.5rem; text-align:center; }
+.sc-radio-native .sc-radio-band strong { font-size:1.3rem; display:block; }.sc-radio-native .sc-radio-band small { display:block; font-size:.7rem; margin-top:.15rem; }
+.sc-radio-native .sc-radio-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1.2rem; border-top:1px solid var(--radio-border); padding-top:1rem; margin-top:.5rem; }
+.sc-radio-native .sc-radio-band.is-activated { border-color:var(--radio-accent); }
+.sc-radio-native .sc-radio-ca-totals { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; margin-bottom:.7rem; }
+@media(max-width:520px) {
+    .sc-radio-native .sc-radio-ca-totals { grid-template-columns:1fr; }
+    .sc-radio-native .sc-radio-ca-totals .sc-radio-kv { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; }
+    .sc-radio-native .sc-radio-carrier-head .sc-radio-carrier-state { grid-column:1/-1; flex-direction:row; flex-wrap:wrap; }
+}
+.sc-radio-native .sc-radio-kv { min-width:0; }.sc-radio-native .sc-radio-kv small { display:block; color:var(--radio-muted); font-size:.75rem; }.sc-radio-native .sc-radio-kv strong { display:block; margin-top:.3rem; font-size:1rem; font-variant-numeric:tabular-nums; }
+.sc-radio-native .sc-radio-signal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin:1rem 0; }.sc-radio-native .sc-radio-signal-grid > .cbi-section { margin:0; }
+.sc-radio-native .sc-radio-reading { display:flex; align-items:baseline; gap:.4rem; font-size:2.5rem; font-weight:650; line-height:1.3; font-variant-numeric:tabular-nums; }.sc-radio-native .sc-radio-reading small { font-size:.9rem; font-weight:400; color:var(--radio-muted); }
+.sc-radio-native .sc-radio-meter { height:.45rem; background:color-mix(in srgb,currentColor 10%,transparent); border-radius:1rem; overflow:hidden; margin:.6rem 0; }
+.sc-radio-native .sc-radio-meter > span { display:block; height:100%; border-radius:inherit; background:var(--radio-accent); }
+.sc-radio-native .sc-radio-meter.tone-good > span { background:var(--success-color-high,var(--radio-accent)); }.sc-radio-native .sc-radio-meter.tone-fair > span { background:var(--radio-fair); }.sc-radio-native .sc-radio-meter.tone-weak > span { background:var(--error-color-high,var(--radio-accent)); }
+.sc-radio-native .sc-radio-signal-caption { display:flex; justify-content:space-between; font-size:.8rem; }.sc-radio-native .sc-radio-signal-caption > span { color:var(--radio-muted); }
+.sc-radio-native .sc-radio-history-controls { display:flex; gap:.5rem; margin-bottom:1rem; }.sc-radio-native .sc-radio-history-empty { min-height:150px; display:grid; place-content:center; text-align:center; color:var(--radio-muted); }
+.sc-radio-native svg { width:100%; height:170px; display:block; }.sc-radio-native .sc-radio-chart-grid { stroke:var(--radio-border); fill:none; stroke-width:1; }.sc-radio-native .sc-radio-chart-line { stroke:var(--radio-accent); fill:none; stroke-width:2.5; }
+.sc-radio-native .sc-radio-history-scale { display:flex; justify-content:space-between; color:var(--radio-muted); font-size:.75rem; }
+.sc-radio-native .sc-radio-lower-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:1rem; align-items:stretch; }.sc-radio-native .sc-radio-lower-grid > .cbi-section { margin:0; }
+.sc-radio-native .sc-radio-ca-actions { display:flex; justify-content:flex-end; margin-bottom:.6rem; }.sc-radio-native .sc-radio-ca-row { display:grid; grid-template-columns:3.2rem minmax(0,1fr) 4.2rem 5rem; align-items:center; gap:.8rem; padding:1rem 0; border-bottom:1px solid var(--radio-border); }.sc-radio-native .sc-radio-ca-row:last-child { border:0; }
+.sc-radio-native .sc-radio-ca-band { text-align:center; padding:.6rem .3rem; border:1px solid var(--radio-border); border-radius:.5rem; font-weight:650; }.sc-radio-native .sc-radio-ca-row small { display:block; color:var(--radio-muted); font-size:.75rem; margin-top:.2rem; }.sc-radio-native .sc-radio-ca-signal { text-align:right; font-variant-numeric:tabular-nums; }
+.sc-radio-native .sc-radio-carrier-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); align-items:start; gap:1rem; }.sc-radio-native .sc-radio-carrier-grid > .cbi-section { margin:0; }
+.sc-radio-native .sc-radio-carrier-head { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1rem; }.sc-radio-native .sc-radio-carrier-band { color:var(--radio-accent); font-weight:700; font-size:2.8rem; }
+.sc-radio-native .sc-radio-carrier-state { display:flex; flex-direction:column; align-items:flex-end; gap:.3rem; min-width:0; text-align:center; overflow-wrap:anywhere; }.sc-radio-native .sc-radio-carrier-phy { text-align:center; }.sc-radio-native .sc-radio-carrier-phy > small { display:block; color:var(--radio-muted); font-size:.65rem; }.sc-radio-native .sc-radio-carrier-phy .sc-radio-rates { justify-content:center; }.sc-radio-native .sc-radio-rates { display:flex; gap:1.2rem; margin-top:.3rem; }.sc-radio-native .sc-radio-rates .sc-radio-kv small { font-size:.65rem; }.sc-radio-native .sc-radio-rates .sc-radio-kv strong { margin-top:0; }
+.sc-radio-native .sc-radio-carrier-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; margin:1rem 0; }
+.sc-radio-native .sc-radio-link-table { width:100%; }.sc-radio-native .sc-radio-link-table th,.sc-radio-native .sc-radio-link-table td { padding:.5rem; font-size:.8rem; }.sc-radio-native .sc-radio-link-table td { text-align:center; }
+.sc-radio-native .sc-radio-paths { width:100%; }.sc-radio-native .sc-radio-paths th,.sc-radio-native .sc-radio-paths td { padding:.45rem .3rem; font-size:.75rem; white-space:nowrap; }.sc-radio-native .sc-radio-paths td strong { font-weight:500; }.sc-radio-native .sc-radio-paths .sc-radio-meter { height:.2rem; margin:.3rem 0 0; }
+.sc-radio-native .sc-table-wrap { overflow-x:auto; }.sc-radio-native .sc-control-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem; margin:1rem 0; }.sc-radio-native .sc-button { text-decoration:none; }
+.sc-radio-native .sc-control-label { display:block; margin:.8rem 0; }.sc-radio-native .sc-control-label > select { margin-left:.8rem; }.sc-radio-native .sc-note { font-size:.8rem; color:var(--radio-muted); margin-top:.8rem; }
+.sc-radio-native .sc-message { padding:1rem; border:1px solid var(--radio-border); border-radius:.4rem; margin:1rem 0; }
+.sc-radio-native .sc-band-groups { display:grid; gap:.7rem; margin:1rem 0; }.sc-radio-native .sc-band-picker { display:grid; grid-template-columns:2.5rem minmax(0,1fr) auto; gap:.8rem; align-items:start; padding:.8rem; border:1px solid var(--radio-border); border-radius:.5rem; }
+.sc-radio-native .sc-band-checks { display:flex; flex-wrap:wrap; gap:.5rem; }.sc-radio-native .sc-band-checks > label { display:inline-flex; align-items:center; gap:.4rem; width:auto; margin:0; padding:.35rem .5rem; border:1px solid var(--radio-border); border-radius:.4rem; white-space:nowrap; }.sc-radio-native .sc-band-checks input { width:auto; margin:0; }
+.sc-radio-native .sc-lock-modes { display:flex; gap:.5rem; margin-bottom:1rem; }.sc-radio-native .sc-cell-lock-table { table-layout:fixed; }.sc-radio-native .sc-lock-rat-col { width:70px; }.sc-radio-native .sc-lock-band-col { width:90px; }.sc-radio-native .sc-lock-pci-col { width:100px; }.sc-radio-native .sc-lock-remove-col { width:40px; }
+.sc-radio-native .sc-cell-lock-table td,.sc-radio-native .sc-cell-lock-table th { padding:.5rem .3rem; }.sc-radio-native .sc-cell-lock-table input,.sc-radio-native .sc-cell-lock-table select { min-width:0; width:100%; box-sizing:border-box; }.sc-radio-native .sc-lock-remove .sc-button { padding:.3rem .6rem; }
+.sc-radio-native .sc-scan-selection { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem; padding:1rem 0; }.sc-radio-native .sc-scan-selection > span { margin-right:auto; }
+.sc-radio-native .sc-scan-plmn { border:1px solid var(--radio-border); border-radius:.5rem; margin:1rem 0; overflow:hidden; }.sc-radio-native .sc-scan-plmn > summary { padding:.8rem; cursor:pointer; background:color-mix(in srgb,var(--radio-accent) 7%,transparent); }.sc-radio-native .sc-scan-plmn > summary span { color:var(--radio-muted); font-size:.8rem; margin-left:1rem; }
+.sc-radio-native .sc-scan-rat > h3 { display:flex; align-items:center; gap:.8rem; padding:.7rem .8rem; margin:0; font-size:1rem; }.sc-radio-native .sc-scan-rat > h3 small { color:var(--radio-muted); font-size:.75rem; font-weight:400; }.sc-radio-native .sc-scan-table td,.sc-radio-native .sc-scan-table th { padding:.6rem; font-size:.85rem; white-space:nowrap; }.sc-radio-native .sc-scan-table input[type=checkbox] { width:auto; min-width:0; }
+.sc-radio-native .sc-combo-editor { width:100%; box-sizing:border-box; padding:.8rem; min-height:9rem; font-family:monospace; }.sc-radio-native .sc-control-result { max-height:220px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; padding:.8rem; }
+@media(max-width:600px) { .sc-radio-native .sc-radio-generation { font-size:3rem; }.sc-radio-native .sc-radio-bandstrip { margin-left:0; }.sc-radio-native .sc-band-picker { grid-template-columns:2rem minmax(0,1fr); }.sc-radio-native .sc-band-picker > .sc-button { grid-column:2; justify-self:start; }.sc-radio-native .sc-lock-band-col { width:65px; }.sc-radio-native .sc-lock-pci-col { width:75px; }.sc-radio-native .sc-scan-plmn > summary span { display:block; margin:.3rem 0 0 1rem; } }
+
+.sc-radio-native .sc-band-checks > label.is-selected,.sc-radio-native .sc-radio-band.is-active { border-color:var(--radio-accent); background:color-mix(in srgb,var(--radio-accent) 8%,transparent); }
+@media(max-width:600px) { .sc-radio-native .sc-radio-operator { min-width:3rem; height:3rem; font-size:1.7rem; }.sc-radio-native .sc-radio-operator.is-vodafone,.sc-radio-native .sc-radio-operator.is-other { font-size:.9rem; }.sc-radio-native .sc-radio-ca-row { grid-template-columns:2.8rem minmax(0,1fr) 3.4rem 3.8rem; gap:.5rem; } }
+.sc-radio-native .sc-lock-state { white-space:nowrap; }
+.sc-radio-native .sc-at-input { display:flex; gap:.6rem; margin:.8rem 0; }.sc-radio-native .sc-at-input input { flex:1; min-width:0; font-family:monospace; }
+.sc-radio-native .sc-at-log,.sc-radio-native .sc-event-log { max-height:24rem; overflow:auto; white-space:pre-wrap; font-size:.8rem; }
+.sc-radio-native .sc-at-slider { position:relative; display:flex; align-items:center; gap:.5rem; margin-bottom:.6rem; }
+.sc-radio-native .sc-at-slider input { position:absolute; left:0; top:50%; transform:translateY(-50%); z-index:1; cursor:pointer; opacity:0; width:2.5rem; height:1.4rem; margin:0; }
+.sc-radio-native .sc-at-switch-track { width:2.5rem; height:1.4rem; border-radius:1rem; background:GrayText; position:relative; display:inline-block; flex:none; }
+.sc-radio-native .sc-at-switch-track::after { content:''; position:absolute; left:.2rem; top:.2rem; width:1rem; height:1rem; border-radius:50%; background:#fff; transition:transform .15s; }
+.sc-radio-native .sc-at-slider input:checked + .sc-at-switch-track { background:var(--radio-accent); }
+.sc-radio-native .sc-at-slider input:checked + .sc-at-switch-track::after { transform:translateX(1.1rem); }
+.sc-radio-native .sc-at-slider input:focus-visible + .sc-at-switch-track { outline:2px solid var(--radio-accent); outline-offset:3px; }
+.sc-radio-native .sc-at-slider input:disabled + .sc-at-switch-track { opacity:.45; }
+.sc-radio-native .sc-lock-add { display:flex; flex-wrap:wrap; align-items:flex-end; gap:.7rem; margin-top:1rem; }.sc-radio-native .sc-lock-add label { display:flex; flex-direction:column; gap:.25rem; font-size:.8rem; }.sc-radio-native .sc-lock-add input { width:7rem; }
+.sc-radio-native .sc-scan-table { table-layout:fixed; width:100%; min-width:44rem; font-variant-numeric:tabular-nums; }.sc-radio-native .sc-scan-table th { text-transform:uppercase; font-size:.7rem; letter-spacing:.03em; color:var(--radio-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }.sc-radio-native .sc-scan-table th:nth-child(1) { width:2.2rem; }.sc-radio-native .sc-scan-table th:nth-child(2) { width:8%; }.sc-radio-native .sc-scan-table th:nth-child(3) { width:11%; }.sc-radio-native .sc-scan-table th:nth-child(4) { width:8%; }.sc-radio-native .sc-scan-table th:nth-child(5) { width:21%; }.sc-radio-native .sc-scan-table th:nth-child(6) { width:8%; }.sc-radio-native .sc-scan-table th:nth-child(7),.sc-radio-native .sc-scan-table th:nth-child(8),.sc-radio-native .sc-scan-table th:nth-child(9) { width:13%; }
+.sc-radio-native .sc-lock-add + .sc-control-actions { margin-top:.8rem; }
+
+.sc-radio-native .sc-mode-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2rem; }
+.sc-radio-native .sc-mode-grid select { display:block; margin:.6rem 0 0; width:100%; max-width:100%; }
+.sc-radio-native .sc-antenna-selected { font-weight:600; }
+.sc-radio-native .sc-antenna-details { font-size:.8rem; margin-top:.5rem; }
+@media(max-width:700px) { .sc-radio-native .sc-mode-grid { grid-template-columns:1fr; } }
+
+.sc-radio-native .sc-antenna-meta { display:flex; align-items:baseline; gap:.7rem; flex-wrap:wrap; font-size:.8rem; }.sc-radio-native .sc-antenna-meta .sc-antenna-details { margin:0; font-size:inherit; }.sc-radio-native .sc-antenna-sample { color:var(--radio-muted); }
+
+.sc-radio-native .sc-radio-history-plot{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:.3rem}.sc-radio-native .sc-radio-history-axis{position:relative;height:170px;font-size:.75rem;color:var(--radio-muted);font-variant-numeric:tabular-nums}.sc-radio-native .sc-radio-history-axis span{position:absolute;right:0;transform:translateY(-50%);white-space:nowrap}.sc-radio-native .sc-radio-ping-status{font-size:.8rem;color:var(--radio-muted);margin:.3rem 0}
+
+/* Health reuses the shared signal palette; every assessment also has a text label. */
+.sc-radio-native .sc-radio-assessment{font-weight:600;border-color:currentColor}
+.sc-radio-native .sc-radio-assessment.tone-good{color:var(--success-color-high,#187c39)}
+.sc-radio-native .sc-radio-assessment.tone-fair{color:var(--warn-color-high,#8a5700)}
+.sc-radio-native .sc-radio-assessment.tone-weak{color:var(--error-color-high,#b91c32)}
+.sc-radio-native .sc-radio-assessment.tone-neutral{color:var(--radio-muted,GrayText)}
+
+/* Health: values, accents and icons carry the status; text remains concise. */
+.sc-radio-native .sc-health-card{--health-colour:#667085;border-left:5px solid var(--health-colour);background:linear-gradient(100deg,color-mix(in srgb,var(--health-colour) 7%,transparent),transparent 70%),var(--background-color-high,#fff);padding:1.1rem 1.25rem}
+.sc-radio-native .sc-health-card.tone-good,.sc-radio-native .sc-health-connection.tone-good{--health-colour:#17803d}
+.sc-radio-native .sc-health-card.tone-fair{--health-colour:#a36300}
+.sc-radio-native .sc-health-card.tone-weak,.sc-radio-native .sc-health-connection.tone-weak{--health-colour:#bd2440}
+.sc-radio-native .sc-health-title{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.8rem}
+.sc-radio-native .sc-health-card .sc-health-title h3{min-height:0;margin:0;font-size:1rem}
+.sc-radio-native .sc-health-icon{width:2rem;height:2rem;display:inline-block;flex:none;color:var(--health-colour,#667085);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sc-radio-native .sc-health-value{display:block;font-size:2.75rem;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;margin-bottom:.4rem}
+.sc-radio-native .sc-health-value.tone-good,.sc-radio-native .sc-health-status.tone-good{color:#17803d}
+.sc-radio-native .sc-health-value.tone-fair,.sc-radio-native .sc-health-status.tone-fair{color:#a36300}
+.sc-radio-native .sc-health-value.tone-weak,.sc-radio-native .sc-health-status.tone-weak{color:#bd2440}
+.sc-radio-native .sc-health-value.tone-neutral,.sc-radio-native .sc-health-status.tone-neutral{color:#667085}
+.sc-radio-native .sc-health-status{font-weight:650}
+.sc-radio-native .sc-health-card .sc-health-meta{font-size:.82rem;margin:.5rem 0 0;color:#667085}
+.sc-radio-native .sc-health-card .sc-health-recent{margin:.5rem 0 0;font-size:.85rem}
+.sc-radio-native .sc-health-connection{--health-colour:#667085;display:flex;align-items:center;gap:.5rem;margin:1rem 0;color:var(--health-colour)}
+.sc-radio-native .sc-health-connection .sc-health-icon{width:1.3rem;height:1.3rem}
+.sc-radio-native .sc-health-connection span{font-size:.9rem;color:#667085}
+.sc-radio-native .sc-health-heading{margin:1rem 0 .7rem;font-size:1rem}
+
+/* Carrier aggregation */
+.sc-radio-native .sc-ca-pair { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)); }
+.sc-radio-native .sc-ca-pair > section { margin:0; min-width:0; }
+.sc-radio-native .sc-ca-current { max-height:13rem; overflow:auto; padding:.7rem; font: .95rem/1.55 ui-monospace,monospace; }
+.sc-radio-native .sc-ca-switch { display:flex; gap:.3rem; margin:.5rem 0 .85rem; flex-wrap:wrap; }
+.sc-radio-native .sc-ca-switch button { background:transparent; border:0; border-bottom:3px solid transparent; font:inherit; color:inherit; cursor:pointer; padding:.6rem .85rem; }
+.sc-radio-native .sc-ca-switch button[aria-pressed=true] { border-color:#1689ae; background:rgba(20,148,180,.10); font-weight:600; }
+.sc-radio-native .sc-ca-tabs { border-bottom:1px solid rgba(128,128,128,.3); }
+.sc-radio-native .sc-ca-saved,.sc-radio-native .sc-ca-apply { display:flex; flex-wrap:wrap; gap:.65rem; justify-content:space-between; align-items:center; padding:.65rem 0; border-top:1px solid rgba(128,128,128,.28); overflow-wrap:anywhere; }
+.sc-radio-native .sc-ca-apply .sc-button:not(:disabled) { background:#086981; color:#fff; }
+.sc-radio-native .sc-ca-apply p,.sc-radio-native .sc-ca-saved p { margin:0; }
+
+/* The MAC panel spans both technologies. The dials share the same scales. */
+.sc-radio-native .sc-radio-heading,
+.sc-radio-native .sc-mac-header { display:flex; align-items:center; justify-content:space-between; gap:.5rem 1rem; flex-wrap:wrap; }
+.sc-radio-native .sc-radio-heading { margin-bottom:1rem; }
+.sc-radio-native .sc-radio-heading h2,
+.sc-radio-native .sc-mac-header h3,
+.sc-radio-native .sc-mac-half h4 { margin:0; }
+.sc-radio-native .sc-mac-header { margin-bottom:.8rem; }
+.sc-radio-native .sc-mac-time { color:inherit; opacity:.8; font-variant-numeric:tabular-nums; }
+.sc-radio-native .sc-mac-grid,
+.sc-radio-native .sc-mac-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.sc-radio-native .sc-mac { container-type:inline-size; }
+.sc-radio-native .sc-mac-half { text-align:center; min-width:0; }
+.sc-radio-native .sc-mac-half + .sc-mac-half { border-inline-start:1px solid var(--radio-border); }
+.sc-radio-native .sc-mac-half h4 { font-size:1.05rem; font-weight:700; margin-bottom:.35rem; }
+.sc-radio-native .sc-mac-dial { --dial:var(--radio-accent); min-width:0; font-variant-numeric:tabular-nums; }
+.sc-radio-native .sc-mac-dial.is-ul { --dial:#088879; }
+@supports (color:light-dark(black,white)) {
+    .sc-radio-native .sc-mac-dial.is-ul { --dial:light-dark(#087d72,#42d9bd); }
+}
+.sc-radio-native .sc-mac-dial svg { display:block; width:100%; max-width:15rem; height:auto; margin:0 auto; overflow:visible; }
+.sc-radio-native .sc-mac-dial text { font-weight:500; font-family:inherit; font-size:13px; fill:currentColor; }
+.sc-radio-native .sc-mac-track,.sc-radio-native .sc-mac-fill { fill:none; stroke-width:10; stroke-linecap:round; }
+.sc-radio-native .sc-mac-track { stroke:currentColor; opacity:.13; }
+.sc-radio-native .sc-mac-fill { stroke:var(--dial); stroke-linecap:butt; }
+.sc-radio-native .sc-mac-major,.sc-radio-native .sc-mac-minor { stroke:currentColor; stroke-width:1.6; opacity:.65; }
+.sc-radio-native .sc-mac-minor { opacity:.28; }
+.sc-radio-native .sc-mac-pointer { fill:var(--dial); }
+.sc-radio-native .sc-mac-reading { display:flex; align-items:baseline; justify-content:center; flex-wrap:wrap; column-gap:.3rem; line-height:1.2; margin:.2rem 0; }
+.sc-radio-native .sc-mac-reading strong { font-size:clamp(1.1rem,2.4cqi,1.6rem); letter-spacing:-.025em; }
+.sc-radio-native .sc-mac-reading small { color:inherit; opacity:.8; font-size:.8rem; }
+.sc-radio-native .sc-mac-direction { font-weight:600; font-size:.85rem; }
+.sc-radio-native .sc-mac-direction span { color:var(--dial); font-weight:700; margin-inline-end:.25rem; }
+@media (prefers-reduced-motion:no-preference) {
+    .sc-radio-native .sc-mac-pointer { transition:transform .32s ease-out; }
+    .sc-radio-native .sc-mac-fill { transition:stroke-dashoffset .32s ease-out; }
+}
+@media (max-width:820px) {
+    .sc-radio-native .sc-mac-grid { grid-template-columns:minmax(0,1fr); gap:1rem; }
+    .sc-radio-native .sc-mac-half + .sc-mac-half { border-inline-start:0; border-top:1px solid var(--radio-border); padding-top:.8rem; }
+}
+@container (max-width:680px) {
+    .sc-radio-native .sc-mac-grid { grid-template-columns:minmax(0,1fr); gap:1rem; }
+    .sc-radio-native .sc-mac-half + .sc-mac-half { border-inline-start:0; border-top:1px solid var(--radio-border); padding-top:.8rem; }
+}
+@container (max-width:370px) {
+    .sc-radio-native .sc-mac-dial text { font-size:17px; }
+    .sc-radio-native .sc-mac-dial text:nth-of-type(even) { display:none; }
+}
+
+</style>
+</head>
+<body>
+<header><div class="top"><div><strong>SuperConsole</strong><small>Offline page preview</small></div><a href="radio-assessment.html">Extended research replay</a></div></header>
+<main>
+<nav aria-label="Choose saved example"><button type="button">MC7510 · NR addition</button><button type="button">MC7510 · request history</button><button type="button">Y5 · quiet period</button></nav>
+<p id="note"></p>
+<div id="app"></div>
+<noscript>This local preview uses JavaScript to render the SuperConsole page.</noscript>
+</main>
+<footer>
+<p>This preview runs the new LuCI page with a local theme and a simulated read-only connection. Pause history and move the slider to inspect an event. Resume live returns to the final saved sample. Carrier Detail is available only in the product.</p>
+<a href="indication-review.html">Indication review</a>
+</footer>
+<script>
+'use strict';
+const feeds=[{"listening": false, "signalling": true, "now_ms": 180000, "signals": [], "rates": [], "events": [{"kind": "request", "id": 4, "channel": 641376, "band": 78, "threshold": -116, "ttt_ms": 256, "at_ms": 179561, "tick_ms": 1}, {"kind": "request", "id": 5, "channel": 423610, "band": 1, "threshold": -117, "ttt_ms": 256, "at_ms": 179561, "tick_ms": 1}, {"kind": "request", "id": 6, "channel": 424130, "band": 1, "threshold": -117, "ttt_ms": 256, "at_ms": 179561, "tick_ms": 1}, {"kind": "observed", "channel": 641376, "rsrp": -108, "rsrq": -11.5, "pci": 284, "at_ms": 179886, "tick_ms": 326}, {"kind": "reported", "id": 4, "channel": 641376, "band": 78, "threshold": -116, "ttt_ms": 256, "pci": 284, "report_code": 49, "at_ms": 179956, "tick_ms": 396}, {"kind": "withdraw", "id": 4, "channel": 641376, "band": 78, "threshold": -116, "ttt_ms": 256, "end_reason": "reconfiguration", "at_ms": 180000, "tick_ms": 440}, {"kind": "withdraw", "id": 5, "channel": 423610, "band": 1, "threshold": -117, "ttt_ms": 256, "end_reason": "reconfiguration", "at_ms": 180000, "tick_ms": 440}, {"kind": "withdraw", "id": 6, "channel": 424130, "band": 1, "threshold": -117, "ttt_ms": 256, "end_reason": "reconfiguration", "at_ms": 180000, "tick_ms": 440}, {"kind": "configured", "channel": 641376, "pci": 284, "at_ms": 180000, "tick_ms": 440}, {"kind": "configured", "channel": 628032, "pci": 584, "at_ms": 180000, "tick_ms": 440}]}, {"listening": true, "signalling": true, "now_ms": 180000, "signals": [], "rates": [{"rat": "LTE", "direction": "ul", "bps": 246024, "at_ms": 179112}, {"rat": "LTE", "direction": "dl", "bps": 194960, "at_ms": 179112}, {"rat": "NR", "direction": "ul", "bps": 0, "at_ms": 179112}, {"rat": "NR", "direction": "dl", "bps": 0, "at_ms": 179112}], "events": [{"kind": "request", "id": 11, "channel": 640548, "band": 78, "threshold": -155, "ttt_ms": 512, "at_ms": 165065, "tick_ms": 1}, {"kind": "withdraw", "id": 11, "channel": 640548, "band": 78, "threshold": -155, "ttt_ms": 512, "at_ms": 168920, "tick_ms": 3870}, {"kind": "request", "id": 11, "channel": 640548, "band": 78, "threshold": -155, "ttt_ms": 512, "at_ms": 169166, "tick_ms": 4104}, {"kind": "withdraw", "id": 11, "channel": 640548, "band": 78, "threshold": -155, "ttt_ms": 512, "at_ms": 175166, "tick_ms": 10086}, {"kind": "request", "id": 8, "channel": 640548, "band": 78, "threshold": -114, "ttt_ms": 512, "at_ms": 179066, "tick_ms": 14004}]}, {"listening": true, "signalling": true, "now_ms": 180000, "signals": [], "rates": [{"rat": "LTE", "direction": "ul", "bps": 3344, "at_ms": 179628}, {"rat": "LTE", "direction": "dl", "bps": 440, "at_ms": 179628}, {"rat": "NR", "direction": "ul", "bps": 0, "at_ms": 179628}, {"rat": "NR", "direction": "dl", "bps": 0, "at_ms": 179628}], "events": []}];
+const notes=[
+'Go decoder replay of the MC7510 recording. One n78 PCI was reported and two were configured. The preview uses relative modem times for playback. No MAC samples were supplied for this replay.',
+'Archived MC7510 observation cache. These instructions named frequencies. A PCI stays blank until the receiver identifies a cell.',
+'Archived Y5 observation cache. The receiver was listening, with no NR event in this window. This alone says nothing about NR availability.'
+];
+const E=(tag,attrs,children)=>{
+ const node=document.createElement(tag);
+ for(const [key,value] of Object.entries(attrs||{})){
+  if(typeof value==='function')node.addEventListener(key,value);
+  else node.setAttribute(key,String(value));
+ }
+ for(const child of children||[])node.appendChild(child&&child.nodeType?child:document.createTextNode(String(child)));
+ return node;
+};
+function h(tag,attrs){
+    var a={},children=[];Object.keys(attrs||{}).forEach(function(k){var v=attrs[k];if(v!=null&&v!==false)a[k.slice(0,2)==='on'?k.slice(2):k]=v;});
+    var classes=a.class||'';
+    if((tag==='button'||tag==='a')&&classes.indexOf('sc-button')!==-1)classes+=' cbi-button';
+    if(tag==='table')classes+=' table cbi-section-table';
+    if(['tr','th','td'].includes(tag))classes+=' '+({tr:'tr',th:'th',td:'td'})[tag];
+    if(classes)a.class=classes.trim();
+    function append(c){if(Array.isArray(c))c.forEach(append);else if(c!=null&&c!==false)children.push(c);}
+    Array.prototype.slice.call(arguments,2).forEach(append);return E(tag,a,children);
+}
+function panel(title,subtitle,body){return h('section',{class:'cbi-section sc-radio-panel'},h('h3',{},title),subtitle?h('p',{class:'cbi-section-descr'},subtitle):null,body);}
+function message(text,tone){return h('div',{class:'alert-message '+(tone==='error'?'warning':'notice')},text);}
+function capabilities(reply) {
+    var doc = reply && reply.ok === true && reply.value && typeof reply.value === 'object' ? reply.value : null;
+    return doc && doc.contract === 3 && doc.features && typeof doc.features === 'object' ? doc : null;
+}
+
+function feature(caps, name) {
+    var f = caps && caps.features[name];
+    return f && typeof f.state === 'string' ? f : { state: caps ? 'unsupported' : 'temporarily_unavailable',
+        reason: caps ? null : 'capabilities unavailable' };
+}
+
+
+let selected=0;
+const L={url:()=>'#app'};
+const baseclass={extend:o=>o}, view=baseclass;
+const native={h,panel,message,loadStyle:async()=>''};
+const model={capabilities,feature},poll={add(){}};
+const rpc={declare:d=>{
+ if(d.method==='get_capabilities')return async()=>({ok:true,version:3,value:{contract:3,features:{carriers:{state:'supported'}}}});
+ if(d.method==='get_observations')return async()=>({ok:true,version:3,value:feeds[selected]});
+ throw Error('Unexpected method');
+}};
+const radio=(function(){
+'use strict';
+'require baseclass';
+
+function validCell(c) {
+    return c && (c.rat === 'LTE' || c.rat === 'NR') &&
+        Number.isInteger(c.pci) && c.pci >= 0 && c.pci <= (c.rat === 'LTE' ? 503 : 1007) &&
+        Number.isInteger(c.channel) && c.channel >= 0 && c.channel <= (c.rat === 'LTE' ? 262143 : 3279165);
+}
+function age(s, now, limit) {
+    return s && Number.isSafeInteger(s.at_ms) && s.at_ms > 0 &&
+        s.at_ms <= now && now - s.at_ms <= limit;
+}
+// Radio-wide samples have no cell identity. Never feed them to the
+// carrier model, or turn a missing metric into a prior reading.
+function radioSample(feed,rat,elapsed){
+    if(!feed||!feed.listening||!Array.isArray(feed.signals)||!['LTE','NR'].includes(rat)||
+       !Number.isSafeInteger(feed.now_ms)||!Number.isFinite(elapsed)||elapsed<0)return null;
+    var latest=null;
+    feed.signals.forEach(function(s){
+        if(!age(s,feed.now_ms+elapsed,7000)||s.at_ms>feed.now_ms||s.rat!==rat||
+           s.pci!=null||s.channel!=null||!Number.isFinite(s.rsrp)||s.rsrp< -156||s.rsrp> -30)return;
+        if(!latest||latest.at_ms<s.at_ms)latest=s;
+    });
+    if(!latest)return null;
+    function level(n,lo,hi){return Number.isFinite(n)&&n>=lo&&n<=hi?n:null;}
+    return {rat:rat,at_ms:latest.at_ms,rsrp:latest.rsrp,
+        rsrq:level(latest.rsrq,-43,20),sinr:level(latest.sinr,-40,70)};
+}
+// Keep what the network requested separate from what the modem saw or
+// reported. Multiple PCIs may be measured on one frequency. A withdrawal
+// ends an instruction, never a rejection or proof that the signal vanished.
+function assessment(feed, elapsed) {
+    if (!feed || !Number.isSafeInteger(feed.now_ms) || !Array.isArray(feed.events) ||
+        !Number.isFinite(elapsed) || elapsed < 0 || elapsed > 120000) return [];
+    var now = feed.now_ms + elapsed, channels = new Map();
+    var list = feed.events.slice(-120).filter(function(e) {
+        return age(e, now, 120000);
+    }).sort(function(a,b){return a.at_ms - b.at_ms;});
+    list.forEach(function(e) {
+        if (e.kind === 'reset') { channels.clear(); return; }
+        if (!validCell({rat:'NR', channel:e.channel, pci:0})) return;
+        var group = channels.get(e.channel);
+        if (!group) group = { cells:new Map(), channel:e.channel };
+        if (e.kind === 'request') {
+            if (!Number.isInteger(e.id) || e.id < 1 || e.id > 32) return;
+            if (group.id != null || group.withdrawn) group.cells.clear();
+            group.id = e.id;
+            group.requested = e.at_ms;
+            group.withdrawn = false;
+            group.end = null;
+            group.threshold = Number.isFinite(e.threshold) && e.threshold >= -156 && e.threshold <= -30 ? e.threshold : null;
+            group.ttt = Number.isInteger(e.ttt_ms) && e.ttt_ms >= 0 && e.ttt_ms <= 5120 ? e.ttt_ms : null;
+        } else if (e.kind === 'withdraw') {
+            if (!group.id || group.id !== e.id) return;
+            group.withdrawn = true;
+            group.end = e.end_reason === 'rrc_release' ? 'LTE RRC connection released' :
+                e.end_reason === 'replaced' ? 'Measurement rule replaced' :
+                e.end_reason === 'reconfiguration' ? 'Network reconfigured measurements' : 'Request ended';
+        } else if (['observed','reported','configured','serving'].indexOf(e.kind) !== -1) {
+            if (!validCell({rat:'NR',channel:e.channel,pci:e.pci})) return;
+            if (e.kind === 'reported') {
+                if (!e.id || (group.id && group.id !== e.id) || group.withdrawn) return;
+                // A report may outlive the request in the bounded history.
+                if (!group.id) { group.id = e.id; group.threshold = e.threshold; group.ttt = e.ttt_ms; }
+            }
+            var cell = group.cells.get(e.pci) || {pci:e.pci};
+            cell[e.kind] = e.at_ms;
+            cell.last = e.at_ms;
+            if (e.kind === 'reported') {
+                cell.code = e.report_code;
+                cell.reportTick = e.tick_ms;
+                cell.delay = null;
+            }
+            if (e.kind === 'configured' && Number.isSafeInteger(e.tick_ms) &&
+                Number.isSafeInteger(cell.reportTick) && e.tick_ms >= cell.reportTick &&
+                e.tick_ms - cell.reportTick <= 120000 && cell.delay == null)
+                cell.delay = e.tick_ms - cell.reportTick;
+            if (e.kind === 'observed' && Number.isFinite(e.rsrp) && e.rsrp >= -156 && e.rsrp <= -30)
+                cell.rsrp = e.rsrp;
+            group.cells.set(e.pci,cell);
+        } else return;
+        if (Number.isInteger(e.band) && e.band > 0 && e.band <= 1024) group.band = e.band;
+        group.last = e.at_ms;
+        channels.set(e.channel,group);
+    });
+    var rows = [];
+    channels.forEach(function(g) {
+        var cells = g.cells.size ? Array.from(g.cells.values()) : [{}];
+        cells.forEach(function(c) {
+            var state = c.serving ? 'Serving observed' : c.configured ? 'Configured' :
+                c.reported ? 'Reported' : c.observed ? 'Measured' : g.end || 'Measurement requested';
+            var gap = Number.isFinite(g.threshold) && Number.isFinite(c.rsrp) &&
+                c.observed >= g.requested ? Math.round((c.rsrp - g.threshold) * 100) / 100 : null;
+            rows.push({ channel:g.channel, band:g.band, pci:c.pci, state:state,
+                threshold:g.threshold, ttt:g.ttt, rsrp:c.rsrp, gap:gap,
+                reported:!!c.reported, delay:c.delay, code:c.code, end:g.end, age:Math.floor((now-(c.last||g.last))/1000) });
+        });
+    });
+    return rows.sort(function(a,b){return a.age-b.age || a.channel-b.channel;}).slice(0,24);
+}
+return baseclass.extend({fresh:age, radioSample:radioSample, assessment:assessment});
+
+})();
+const assessment=(function(){
+'use strict';
+'require baseclass';
+'require superconsole.radio-events as radio';
+
+// Interpret only the public, bounded observation cache. Never join different
+// requests just because they reused an NR frequency or measurement ID.
+function integer(n, lo, hi) {
+    return Number.isSafeInteger(n) && n >= lo && n <= hi;
+}
+
+function valid(e, now) {
+    if (!radio.fresh(e, now, 120000) || !integer(e.channel, 1, 3279165)) return false;
+    if (['request','withdraw','reported'].includes(e.kind) && !integer(e.id, 1, 32)) return false;
+    if (['observed','reported','configured','serving'].includes(e.kind)) {
+        if (!integer(e.pci, 0, 1007)) return false;
+    } else if (!['request','withdraw'].includes(e.kind)) return false;
+    if (e.kind === 'observed' && e.rsrp == null) return false;
+    return (e.threshold == null || (Number.isFinite(e.threshold) && e.threshold >= -156 && e.threshold <= -30)) &&
+        (e.ttt_ms == null || integer(e.ttt_ms, 0, 5120)) &&
+        (e.report_code == null || integer(e.report_code, 0, 127)) &&
+        (e.tick_ms == null || integer(e.tick_ms, 1, 281474976710655)) &&
+        (e.band == null || integer(e.band, 1, 1024)) &&
+        (e.rsrp == null || (Number.isFinite(e.rsrp) && e.rsrp >= -156 && e.rsrp <= -30)) &&
+        (e.rsrq == null || (Number.isFinite(e.rsrq) && e.rsrq >= -43 && e.rsrq <= 20));
+}
+
+function snapshot(reply, elapsed) {
+    var v = reply && reply.ok === true && reply.version === 3 && reply.value;
+    if (!v || !Number.isSafeInteger(v.now_ms) || v.now_ms < 1 ||
+        typeof v.signalling !== 'boolean' || typeof v.listening !== 'boolean' ||
+        !Array.isArray(v.signals) || v.signals.length > 16 || !Array.isArray(v.rates) || v.rates.length > 4 ||
+        !Array.isArray(v.events) || v.events.length > 120 || !integer(elapsed, 0, 120000)) return null;
+    var now = v.now_ms + elapsed;
+    var list = v.events.filter(function(e) {
+        return valid(e, v.now_ms) && radio.fresh(e, now, 120000);
+    }).sort(function(a,b) { return a.at_ms - b.at_ms; });
+    // A modem clock restart ends the old time domain, including its replay.
+    var tick = 0, start = 0;
+    list.forEach(function(e,i) {
+        if (e.tick_ms == null) return;
+        if (e.tick_ms < tick) start = i;
+        tick = e.tick_ms;
+    });
+    if (start) list = list.slice(start);
+    var rates = {};
+    if (v.listening) v.rates.forEach(function(r) {
+        if (radio.fresh(r, now, 3500) && r.at_ms <= v.now_ms && r.rat === 'NR' &&
+            ['dl','ul'].includes(r.direction) && integer(r.bps, 0, 4294967295)) rates[r.direction] = r.bps;
+    });
+    return { now:now, signalling:v.signalling, listening:v.listening, events:list, rates:rates };
+}
+
+function sameMoment(a,b) {
+    return a && b && a.tick_ms != null && b.tick_ms === a.tick_ms;
+}
+
+// Keep closed windows available for replay. The decoder can emit withdrawals
+// followed by assignments in the very same reconfiguration.
+function history(list, now) {
+    var groups = [], active = new Map(), loose = new Map();
+    function create(e, id) {
+        var g = {channel:e.channel, id:id, cells:new Map(), last:e.at_ms};
+        groups.push(g);
+        return g;
+    }
+    function end(g, e) {
+        g.end = e;
+        g.last = e.at_ms;
+        active.delete(g.id);
+        loose.delete(g.channel);
+    }
+    list.forEach(function(e) {
+        var g = active.get(e.id);
+        if (e.kind === 'request') {
+            if (g) end(g, {kind:'withdraw', id:g.id, channel:g.channel, at_ms:e.at_ms, end_reason:'replaced'});
+            loose.delete(e.channel);
+            g = create(e,e.id);
+            g.request = e;
+            active.set(e.id,g);
+            return;
+        }
+        if (e.kind === 'withdraw') {
+            if (g && g.channel !== e.channel) return;
+            end(g || create(e,e.id), e);
+            return;
+        }
+        if (e.kind === 'reported') {
+            if (g && g.channel !== e.channel) return;
+            if (!g) {
+                // A request can expire before its report. Do not reopen an ended ID.
+                if (groups.some(function(x) { return x.id === e.id && x.end; })) return;
+                g = create(e,e.id);
+                active.set(e.id,g);
+            }
+        } else {
+            var candidates = Array.from(active.values()).filter(function(x) { return x.channel === e.channel; });
+            if (e.kind === 'configured') {
+                var matches = groups.filter(function(x) {
+                    return x.channel === e.channel && x.end && x.end.end_reason === 'reconfiguration' &&
+                        sameMoment(x.end,e) && x.cells.has(e.pci) &&
+                        x.cells.get(e.pci).some(function(v) { return v.kind === 'reported'; });
+                });
+                if (matches.length === 1) candidates = matches;
+            }
+            // Ambiguous frequency matches stay independent of any B1 rule.
+            g = candidates.length === 1 ? candidates[0] : loose.get(e.channel);
+            if (!g) {
+                g = create(e,null);
+                loose.set(e.channel,g);
+            }
+        }
+        if (!g.cells.has(e.pci)) g.cells.set(e.pci,[]);
+        g.cells.get(e.pci).push(e);
+        g.last = e.at_ms;
+    });
+    var rows = [];
+    groups.reverse().sort(function(a,b) { return b.last - a.last; }).forEach(function(g) {
+        if (!g.cells.size) g.cells.set(null,[]);
+        g.cells.forEach(function(cell) {
+            var input = g.request ? [g.request].concat(cell) : cell.slice();
+            if (g.end) input.push(g.end);
+            var row = radio.assessment({now_ms:now,events:input},0)[0];
+            if (!row && !cell.length && g.end) {
+                row = {channel:g.channel,state:'Request ended',age:Math.floor((now-g.last)/1000)};
+            }
+            if (!row) return;
+            row.id = g.id;
+            row.at = Math.max.apply(null,input.map(function(e) { return e.at_ms; }));
+            var measured = cell.filter(function(e) { return e.kind === 'observed'; }).pop();
+            if (measured) row.rsrq = measured.rsrq;
+            if (g.end && !row.end) row.end = 'Request ended';
+            rows.push(row);
+        });
+    });
+    return rows;
+}
+
+return baseclass.extend({snapshot:snapshot, history:history});
+
+})();
+const page=(function(){
+'use strict';
+'require view';
+'require rpc';
+'require poll';
+'require superconsole.native-radio as native';
+'require superconsole.model as model';
+'require superconsole.assessment as assessment';
+
+var h = native.h;
+var getCapabilities = rpc.declare({object:'superconsole.system', method:'get_capabilities'});
+var getObservations = rpc.declare({object:'superconsole.radio', method:'get_observations', nobatch:true, timeout:5000});
+
+function read() {
+    var start = Date.now();
+    return getObservations().then(function(reply) {
+        return assessment.snapshot(reply, Date.now()-start);
+    }).catch(function() { return null; });
+}
+
+function rate(bps) {
+    if (bps == null) return '—';
+    if (bps === 0) return '0 bit/s';
+    if (bps < 1000) return bps+' bit/s';
+    return bps < 1000000 ? (bps/1000).toFixed(1)+' kbit/s' : (bps/1000000).toFixed(2)+' Mbit/s';
+}
+
+function formatEvent(e, firstTick) {
+    var kinds = {request:'Requested', observed:'Measured', reported:'Reported', configured:'Configured',
+        serving:'Serving observed', withdraw:'Request ended'};
+    var parts = [kinds[e.kind], 'NR '+e.channel];
+    if (e.id != null) parts.push('ID '+e.id);
+    if (e.pci != null) parts.push('PCI '+e.pci);
+    if (e.kind === 'observed' && e.rsrp != null) parts.push(e.rsrp+' dBm');
+    if (e.kind === 'reported' && e.report_code != null) parts.push('RSRP code '+e.report_code);
+    if (e.tick_ms != null && firstTick != null && e.tick_ms >= firstTick)
+        parts.push('+'+(e.tick_ms-firstTick)+' ms');
+    return parts.join(' · ');
+}
+
+var columns = ['NR channel','PCI','B1 reporting rule','Measurement','Margin','Evidence','Age'];
+function channelRow(r, ages) {
+    var age = h('td',{'data-title':'Age'});
+    ages.push({node:age,at:r.at});
+    var index = 0;
+    function two(a,b) { return h('td',{'data-title':columns[index++]},h('div',{},a),b ? h('small',{},b) : null); }
+    var rule = r.threshold != null ? 'Above '+r.threshold+' dBm' : '—';
+    var identity = r.id != null ? 'ID '+r.id : '';
+    if (r.ttt != null) identity += (identity ? ' · ' : '')+r.ttt+' ms';
+    var evidence = [];
+    if (r.code != null) evidence.push('RSRP code '+r.code);
+    if (r.delay != null) evidence.push(r.delay+' ms after report');
+    else if (r.reported && r.state !== 'Reported') evidence.push('Reported');
+    if (r.end && r.end !== r.state) evidence.push(r.end);
+    var gap = r.gap == null ? '—' : (r.gap > 0 ? '+' : '')+r.gap+' dB';
+    return h('tr',{},
+        two(String(r.channel),r.band ? 'n'+r.band : ''),
+        two(r.pci == null ? '—' : String(r.pci)),
+        two(rule,identity),
+        two(r.rsrp == null ? '—' : r.rsrp+' dBm',r.rsrq == null ? '' : 'RSRQ '+r.rsrq+' dB'),
+        two(gap),two(r.state,evidence.join(' · ')),age);
+}
+
+function button(text,fn) {
+    return h('button',{type:'button',class:'sc-button',onclick:fn},text);
+}
+
+return view.extend({
+    load:function() {
+        var data = getCapabilities().catch(function() { return null; }).then(function(reply) {
+            var feature = model.feature(model.capabilities(reply),'carriers');
+            if (feature.state !== 'supported') return {state:feature.state};
+            return read().then(function(feed) { return {state:'supported',feed:feed}; });
+        });
+        return Promise.all([native.loadStyle(),data]);
+    },
+    render:function(data) {
+        var state = data[1].state, feed = data[1].feed;
+        var root = h('div',{class:'sc-radio-native'},h('style',{},data[0]),
+            h('div',{class:'sc-radio-heading'},h('h2',{},'Radio Assessment'),
+                h('a',{class:'sc-button',href:L.url('admin/superconsole/carriers')},'Carrier Detail')));
+        if (state !== 'supported') {
+            root.appendChild(native.message(state === 'unsupported' ? 'This system does not offer carrier information.' :
+                'Carrier information is temporarily unavailable. Reload to retry.'));
+            return root;
+        }
+
+        var position = null, pending = false, nextRead = 0, misses = 0, epoch = 0;
+        var status = h('p',{role:'status',class:'cbi-section-descr'});
+        var latest = h('strong',{}), counter = h('small',{}), summary = h('div',{class:'sc-radio-summary'});
+        var previous = button('Previous',function() { step(position-1); });
+        var next = button('Next',function() { step(position+1); });
+        var hold = button('Pause history',function() {
+            if (position == null) step(feed.events.length-1);
+            else {
+                position = null;
+                epoch++;
+                feed = null;
+                nextRead = 0;
+                draw();
+                tick();
+            }
+        });
+        var slider = h('input',{type:'range',min:0,step:1,style:'flex:1;min-width:7rem',
+            'aria-label':'Recorded event',oninput:function() { step(Number(slider.value)); }});
+        var controls = h('div',{},h('div',{class:'sc-control-actions'},previous,slider,next,counter));
+        var body = h('tbody',{});
+        var table = h('div',{class:'sc-table-wrap',tabindex:0,'aria-label':'NR channels and measurements'},
+            h('table',{},h('thead',{},h('tr',{},columns.map(function(s) { return h('th',{},s); }))),body));
+        var empty = h('p',{class:'cbi-section-descr'});
+        var timeline = h('div',{},h('div',{class:'sc-radio-heading'},latest,hold),controls);
+        root.appendChild(native.panel('NR activity','Up to two minutes of cached observations.',
+            h('div',{},status,summary,timeline)));
+        root.appendChild(native.panel('Channel history',
+            'Each request keeps its measurement ID. A second request on the same frequency starts a new row.',
+            h('div',{},empty,table,h('details',{},h('summary',{},'How to read the evidence'),
+                h('p',{},'Margin compares a measured RSRP with the B1 boundary. One reading cannot establish how long the filtered level stayed above it. An RSRP code is a reported range.'),
+                h('p',{},'Ending a request gives no rejection reason. A configured cell may have no matching report. MAC rates cover NR as a whole. Check Carrier Detail for per-carrier activity.'),
+                h('p',{},'Offsets use the modem clock from the first retained timed event. Age uses the router clock at the selected event or live sample. LTE background searches are unavailable in this feed.')))));
+
+        function step(n) {
+            if (!feed || !feed.events.length) return;
+            if (position == null) epoch++;
+            position = Math.max(0,Math.min(feed.events.length-1,n));
+            draw();
+        }
+
+        var lastEvents, lastRates, ages = [];
+        function draw() {
+            var paused = position != null, list = feed ? feed.events : [];
+            var end = paused ? position : list.length-1;
+            var event = list[end], now = paused ? event.at_ms : feed && feed.now;
+            var message = !feed ? (misses ? 'Observation cache unavailable. Retrying automatically.' : 'Reading the observation cache…') :
+                paused ? 'Paused · snapshot only. Resume to refresh.' :
+                feed.signalling ? 'Listening for NR measurement requests.' :
+                'Signalling history is currently inactive.';
+            if (status.textContent !== message) status.textContent = message;
+            empty.hidden = !!event;
+            empty.textContent = !feed ? 'No current history available.' :
+                feed.signalling ? 'No NR events in the last two minutes.' : 'No recent NR events available.';
+            timeline.hidden = table.hidden = !event;
+            controls.hidden = !paused;
+            var hasRates = !paused && feed && feed.listening;
+            var rateKey = hasRates ? [feed.rates.dl,feed.rates.ul,list.length].join('/') : '';
+            if (rateKey !== lastRates) {
+                lastRates = rateKey;
+                function stat(key,value) { return h('div',{class:'sc-radio-kv'},h('small',{},key),h('strong',{},value)); }
+                summary.style.display = hasRates ? '' : 'none';
+                if (hasRates) summary.replaceChildren(stat('NR MAC downlink',rate(feed.rates.dl)),
+                    stat('NR MAC uplink',rate(feed.rates.ul)),stat('Recorded events',String(list.length)));
+                else summary.replaceChildren();
+            }
+            if (!event) {
+                latest.textContent = '';
+                lastEvents = null;
+                ages = [];
+                body.replaceChildren();
+                return;
+            }
+            var first = list.find(function(e) { return e.tick_ms != null; });
+            latest.textContent = formatEvent(event, first && first.tick_ms);
+            hold.textContent = paused ? 'Resume live' : 'Pause history';
+            slider.max = String(list.length-1);
+            slider.value = String(end);
+            slider.setAttribute('aria-valuetext',latest.textContent);
+            previous.disabled = end === 0;
+            next.disabled = end === list.length-1;
+            counter.textContent = (end+1)+' of '+list.length;
+            // Most snapshots only change the clock and rates. Preserve the table,
+            // scroll position and selected text until the event sequence changes.
+            var sequence = list.slice(0,end+1), key = JSON.stringify(sequence);
+            if (key !== lastEvents) {
+                ages = [];
+                var rows = assessment.history(sequence,now);
+                body.replaceChildren.apply(body,rows.map(function(r) { return channelRow(r,ages); }));
+                lastEvents = key;
+            }
+            ages.forEach(function(cell) {
+                var value = Math.floor((now-cell.at)/1000)+' s';
+                if (cell.node.textContent !== value) cell.node.textContent = value;
+            });
+        }
+
+        function visible() {
+            return root.isConnected && document.visibilityState !== 'hidden' && position == null;
+        }
+        function schedule() {
+            if (!feed) misses++;
+            else misses = 0;
+            nextRead = Date.now() + (misses >= 3 || (feed && !feed.signalling && !feed.events.length && !feed.listening) ? 10000 : 0);
+        }
+        function tick() {
+            if (!visible() || pending || Date.now() < nextRead) return;
+            var token = epoch;
+            pending = true;
+            return read().then(function(value) {
+                if (!visible() || epoch !== token) return;
+                feed = value;
+                schedule();
+                draw();
+            }).finally(function() { pending = false; });
+        }
+        schedule();
+        draw();
+        poll.add(tick,1);
+        return root;
+    },
+    handleSaveApply:null, handleSave:null, handleReset:null
+});
+
+})();
+const buttons=Array.from(document.querySelectorAll('nav button'));
+async function show(i){
+ selected=i;
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ document.getElementById('note').textContent=notes[i];
+ const root=page.render(await page.load());
+ const a=root.querySelector('a');
+ a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.style.cssText='pointer-events:none;opacity:.52';
+ document.getElementById('app').replaceChildren(root);
+}
+buttons.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+show(0);
+</script>
+</body></html>
+

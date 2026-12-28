@@ -1,0 +1,39 @@
+# Composition against the existing kernel manifest. Firmware needs separate cohort admission.
+schema = 1
+distribution = "openwrt-25.12.6"
+target = "mt6990"
+subtarget = "generic"
+openwrt_device = "tplink_er701"
+package_arch = "aarch64_generic"
+features = ["router", "storage-emmc", "management", "superconsole", "boot-fallback", "wifi-intree-rtl8189es", "cellular", "native-ppe"]
+kernel_features = ["base", "router", "pppoe"]
+# 18 Dec 2026: successor cohort integrated.2 (refreshed native PPE + MED owner stages,
+# release 6.18.44-sc-mt6990.6), built locally with the pinned compiler (cohort record).
+kernel_cohort = "er701-6.18.44-sc-integrated.2"
+kernel_cohort_manifest = "platform/kernel/mt6990/cohorts/er701-integrated-2.json"
+qualification_target = "release"
+board_packages = ["superconsole-mipc-scan"]
+device_package = "superconsole-device-er701"
+modem_runtime = "modem-runtime-t830"
+board_overlay = "devices/er701/base-files"
+image_contract = "devices/er701/image.toml"
+
+[capabilities.wifi]
+modules = ["spmi", "spmi_mt6990", "mt6361", "mt6361_regulator", "cfg80211", "8189es"]
+packages = ["kmod-intree-spmi-mt6990", "kmod-intree-mt6361", "kmod-intree-rtl8189es", "unit-identity", "wireless-regdb-signed", "wpad-basic-mbedtls"]
+
+[capabilities.cellular]
+modules = []
+packages = ["modem-runtime-t830", "superconsole-radiod", "superconsole-mipc-scan", "superconsole-cellular-netifd", "superconsole-device-er701"]
+
+[capabilities.recovery]
+modules = []
+packages = ["boot-fallback"]
+
+[capabilities.acceleration]
+modules = []
+packages = ["native-ppe-status", "ethtool"]
+
+[capabilities.ui]
+modules = []
+packages = ["superconsole-core", "luci-app-superconsole", "luci-app-superconsole-system", "luci-theme-superconsole", "luci-ssl"]

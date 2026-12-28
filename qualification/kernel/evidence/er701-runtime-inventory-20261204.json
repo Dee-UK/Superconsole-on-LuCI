@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "observed-date": "2026-12-04",
+ "work-packet": "B-KRN-20 input 4 continuation (Codex issue #5 comment 7416291717)",
+ "session": "nsmith1979 / ER701 \u2014 nsmith1979/er701-bringup (Claude session)",
+ "procedure": {
+  "tool": "devices/er701/tools/read-runtime-inventory.sh v1",
+  "tool-commit": "4daf28b",
+  "run-on": "nsmith1979's unit, heritage slot B, over Ethernet; read-only",
+  "summary-sha256": "4ab9692bc503e1c1f8556e6d3f98130ae99bf37dba1dc196da72bccb45247091",
+  "script-review": "nsmith1979 supplied the heritage script copies and the heritage-built ELF binaries to this session; the Claude session read the scripts and the binaries' strings and ELF headers offline. Nothing was executed on the unit or offline.",
+  "tool-defect": "v1 ELF detection (od-based) matched nothing on the unit's BusyBox, so the unowned-ELF section and the ELF dependency TSV are empty; fixed in v2 (byte compare). Heritage ELFs were parsed from nsmith1979's copies instead; vendor ELFs under /opt are listed with hashes only."
+ },
+ "observed": {
+  "boot-control": {
+   "engine": "/usr/sbin/er701-boot (static Go, superconsole/er701-boot/engine), sha256 595ada20\u2026; subcommands anchor, policy-worker, normal-restart, worker <nonce>; reads /etc/er701-boot-control/device.json (slots boot_a/boot_b/lk_a/lk_b, misc_template, normal_reboot, recovery, tries, accepted)",
+   "startup": "S18 er701-boot-anchor runs 'er701-boot anchor' and on failure logs 'A fallback could not be verified; refusing boot controls'; S99/K05 er701-boot-policy runs 'er701-boot policy-worker' under procd",
+   "shutdown": "er701-boot-policy shutdown() only: up to 3 attempts of 'er701-boot normal-restart'; comment: only actual system shutdown selects a new B attempt; stop/restart never modify boot metadata; on failure logs 'Normal B restart not admitted; recovery selection retained'",
+   "planned-reboot": "er701-boot-reboot (disabled init script) runs 'er701-boot worker <32-hex nonce>'; engine references /usr/libexec/er701-trial-reboot",
+   "engine-messages": [
+    "B is not accepted; A retained",
+    "A fallback is not successful",
+    "unqualified running slot",
+    "unqualified startup selection",
+    "a boot selection is already committed",
+    "committed metadata changed; no reboot",
+    "selection verified but boot clock failed; do not reboot",
+    "B timer admission failed",
+    "no pending boot plan",
+    "invalid boot journal",
+    "stale metadata; no write",
+    "partition extent refused",
+    "block descriptor refused",
+    "package maintenance is active",
+    "cellular operation is running",
+    "scan recovery is pending"
+   ],
+   "wifi-gate": "er701-start-native-wifi waits up to 180 s for both md1:4 and sha256(<disk>p1, the misc partition) == /lib/firmware/er701/recovery-misc.sha256 before loading Wi-Fi providers; Wi-Fi is up, so the current misc (5552d1c6\u2026, BCAB block at 0x800) is the heritage 'recovery' selection",
+   "rc.d-regular-files": "S07er701-normal-update runs '/etc/er701-normal-operation/update early'; S99er701-normal-verify runs '/etc/er701-normal-operation/update watch' (not yet collected)"
+  },
+  "usb": {
+   "recovery": "er701-usb-recovery (enabled only when uci er701_recovery.main.enabled=1) adds a configfs ECM function ecm.er701_recovery to gadget er701-openwrt on UDC 11201000.usb next to the existing ACM console; static 192.168.87.1/30, one DHCP lease, firewall input REJECT except DHCP and key-only dropbear on port 2222, no forwarding",
+   "admission": "er701-usb-hardware refuses ECM unless /sys/firmware/devicetree/base/usb@11201000/mediatek,original-qmu-gpd exists; comment: the old automatic/extended layout is known to fail physical USB reception",
+   "early-console": "er701-early-usb creates gadget 1d6b:0104 with acm.usb0 (and ecm.usb0 in composite mode) on 11201000.usb",
+   "boot-report": "rc.local runs er701-boot-report, which writes /tmp/er701-boot-report (includes full dmesg) and copies it to /dev/ttyGS0; observed a 'cat /tmp/er701-boot-report' process still running with USB unplugged"
+  },
+  "modem-runtime": {
+   "owner": "S19 er701-modem starts /usr/libexec/er701-modem-private (static) only for kernel 6.18.44-er701-openwrt3, root id ER701-OW25-DISK-20261107-v1, bootslot=b and /opt/er701-modem-private/root present; comment: never loop resets or launch two owners",
+   "vendor-daemons": "ccci_mdinit, ccci_fsd, ccci_rpcd_com running as root from /opt/er701-modem-private/root/usr/bin, with private libc.so, libgcc_s, libubox, libuci, libccci, libfile_op, libmipc_msg, libnvram; nvram_daemon present (log empty)",
+   "control-paths": "MIPC via /usr/lib/libmipc_msg.so on /dev/ttyCMIPC2 (control/radio/sms readers) and /dev/ttyCMIPC3 (events); helpers er701-modem-observer, er701-modem-session, er701-modem-events; strings show readiness on /sys/kernel/ccci/boot md1:4 and a modem generation id bound to boot_id",
+   "modem-image": "/opt/er701-modem-private/firmware/md1img-b.bin, 83886080 bytes, sha256 e02c1c44\u2026 = md1img_b partition (er701-firmware-slots-20261203.json); provisioned once from a captured B image by er701-modem-provision-firmware, never written to a partition",
+   "modem-state": "per-unit modem NV state (nvdata, nvcfg, protect_f/s, nvram raw and proinfo_raw, mdota/mdota2) imported once into the private root by er701-modem-provision; contents private, names/hashes only in the summary",
+   "wan": "netifd proto helper /usr/libexec/er701-wan drives 'er701-modem-private --session radio-on/radio/connect/query/disconnect' plus an er701-modem-events bridge; OpenWrt keeps addresses, routes, DNS and MTU; interface cellular_diag active",
+   "other-clients": "er701-cellular-control (static Go) runs 'startup' before dial, ca-resume at S18, and a guard/worker job was running during the read",
+   "mode-readback": "/sys/kernel/ccci/boot 'md1:4 | md2:n/a ...'; ccmni0\u201320 present, ccmni1 UP/LOWER_UP"
+  },
+  "elf-linkage": {
+   "heritage-binaries": "er701-boot, er701-modem-private, er701-modem-events, er701-cellular-control, er701-control-read, er701-passthrough, er701-radio-read, er701-sms-read: static aarch64 executables (no interpreter, no NEEDED); er701-diagnostic-run: dynamic, musl, NEEDED libc.musl-aarch64.so.1",
+   "vendor-binaries": "ccci_* and nvram_daemon and the private-root libraries listed with hashes only; NEEDED not yet parsed"
+  },
+  "identities": "all heritage and vendor modem processes run as root; dnsmasq as user dnsmasq"
+ },
+ "inference": [
+  "The heritage A/B design keeps misc in a 'recovery' template between planned boots and only selects a B attempt from a clean procd shutdown; an unplanned reset (panic, watchdog, power loss) is meant to fall back to stock A. Which slot LK actually picks from the current BCAB bytes, and how a crash returned to B earlier, is not established.",
+  "The ECM recovery path runs on the same mtu3 UDC (11201000.usb) as the RX-length-error storm in the received pstore; the heritage gate on mediatek,original-qmu-gpd is relevant to the common mtu3 review.",
+  "The heritage modem runtime is a single static owner launching MediaTek ccci daemons from a private root and talking MIPC on ttyCMIPC2/3; T830 SuperConsole integration needs the vendor daemons/libraries, the per-unit NV state and md1img_b, and one owner (consistent with single radiod ownership).",
+  "Wi-Fi start is coupled to modem readiness and to the misc recovery hash only by heritage policy; neither is a hardware dependency."
+ ],
+ "unverified": [
+  "LK slot choice for the current misc bytes and failed-boot fallback",
+  "/etc/er701-boot-control/device.json, /etc/er701-normal-operation/update, /usr/libexec/er701-trial-reboot and /lib/firmware/er701/recovery-misc.sha256 contents (added to tool v2)",
+  "Vendor ELF NEEDED/ABI",
+  "Download-agent recovery route"
+ ],
+ "not-done": "no script or binary executed, no modem command, no partition or sysfs write, no slot change or reboot"
+}

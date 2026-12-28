@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "observed-date": "2026-11-27",
+  "deliveries": [
+    {
+      "cohort": "e5-6.12.112-sc-cooling.1",
+      "manifest": "platform/kernel/mt6890/cohorts/e5-cooling-1.json",
+      "cas-sha256": "0e27ccec2e6e4daf0631fdab0626d98487454d1bc005420abcd6f644543af9e3",
+      "job": "e5-250ma-common-variant-20261127t182156z-df29",
+      "archive-manifest-sha256": "97dc6a2ed8f1c707d7b6e0c20ad937a1f6a4a0bd0e68ddae0f2e316bf854e90b",
+      "artifact-count": 44,
+      "module-count": 52,
+      "matching-crc-imports": 3094,
+      "compiler-warning-count": 442,
+      "new-or-increased-warnings": [],
+      "producer-and-native-consumer-findings": [],
+      "independent-nas-and-retrieval-verification": true
+    },
+    {
+      "cohort": "e5-6.12.112-sc-dsa.3",
+      "manifest": "platform/kernel/mt6890/cohorts/e5-dsa-3.json",
+      "cas-sha256": "68e8b6386bd2df306f1821383733ba6b22219035d6d61fe2843f6be0e7cd5b14",
+      "job": "e5-250ma-dsa-e5-20261127t182209z-7153",
+      "archive-manifest-sha256": "671ff8318d246aa7d19a4e2062b1a95794fe51ffa3143b286beb566934c55b01",
+      "artifact-count": 45,
+      "module-count": 58,
+      "matching-crc-imports": 3239,
+      "compiler-warning-count": 442,
+      "new-or-increased-warnings": [],
+      "producer-and-native-consumer-findings": [],
+      "independent-nas-and-retrieval-verification": true
+    }
+  ],
+  "source-gates": {
+    "job": "e5-250ma-software-checks-20261127t182206z-b404",
+    "archive-manifest-sha256": "1da7c5e106445d32b7a121815ab465e4d3d1cedb1c228440b4bfb840c9a0f626",
+    "artifact-count": 34,
+    "independent-nas-and-retrieval-verification": true,
+    "native-fan-startup-boundaries": "Actual native code: MAX_PWM, regulator/PWM ordering, 189 repeated updates, cleanup and four injected errors; ASan/UBSan"
+  },
+  "scope": "Kernel/module and DT software qualification, not electrical/physical fan safety or hardware qualification",
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

@@ -1,0 +1,19 @@
+# Optional source packet only; not included by any current family composition.
+config SC_LK_AB0_BOOT_CONTROL
+	bool "Scoped LK AB0 boot-success NVMEM provider"
+	depends on NVMEM=y
+	default n
+	help
+	  One-byte booted-slot acknowledgement over a separately qualified scoped
+	  backend. Does not unlock MTD partitions or provide a raw record writer.
+	  No device profile currently selects this source packet.
+
+config SC_LK_AB0_NANDX
+	bool "LK AB0 NANDX protected record transport"
+	depends on SC_LK_AB0_BOOT_CONTROL=y && OF && MTD=y
+	depends on MTD_NANDX_V2=y && !NAND_BBM
+	default n
+	help
+	  Private task/operation-scoped NANDX backend for a declared boot-control
+	  partition. Retains read-only MTD flags, bad-block/ECC/OOB checks and the
+	  existing safe program/erase engines. No raw userspace arm is provided.

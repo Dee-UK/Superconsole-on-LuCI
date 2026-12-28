@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packet": "B-KRN-01",
+  "evidence-class": "Observed offline inspection of already preserved owner-authorised boot capture; no new hardware access",
+  "input-cas": {
+    "id": "y5-board-recovery-20261127",
+    "sha256": "a9e8a6e28fba90d9538b4ed32ee0d0729433f8e8c76c91fc4d554920093b9039"
+  },
+  "boot-partition-sha256": "e7bcda0ae78ec784da1f57e6e597148dc150ee2e3193eeb6a37335c294c0fbb2",
+  "boot-partition-bytes": 33554432,
+  "unsigned-prefix-reproduced-exactly": true,
+  "unsigned-prefix-bytes": 7632896,
+  "unsigned-prefix-sha256": "c20893a9f1f57636dc6ce3caa1c1b9ae5b465d753380818f8dc8c3c6649aac50",
+  "existing-common-packer": {
+    "source": "distribution/openwrt/targets/common/android_bootimg_v2.py",
+    "sha256": "51ac1b3c3cdf9a4269a85b37907e946db738901172938f6315345ec2daf2c762"
+  },
+  "header": {
+    "version": 2,
+    "bytes": 1660,
+    "page": 2048,
+    "os-version": 131072,
+    "base": 1073741824,
+    "offsets": {
+      "kernel": 524288,
+      "ramdisk": 16777216,
+      "second": 15728640,
+      "tags": 49283072,
+      "dtb": 32505856
+    },
+    "cmdline-sha256": "fd3dc3d98ccf56f5617d8d70f28cfb115bd9632e0b9116c73f4c7198042a845d",
+    "ramdisk-bytes": 0,
+    "second-bytes": 0
+  },
+  "kernel": {
+    "release": "6.12.112",
+    "build-number": 8,
+    "compressed-bytes": 7518192,
+    "compressed-sha256": "819ddaa388bd6b9909a7350d4a19c94dd2d7d18e5e352f8001d0680aaae7b5a5",
+    "Image-bytes": 20774920,
+    "Image-sha256": "b5303d26a23cf27fdee9c4aae3dc80bf1e760153f701f432c3cdb60864356c7e",
+    "ARM64-header-image-size": 22413312,
+    "embedded-config-bytes": 173513,
+    "embedded-config-sha256": "39a4121afc9ecf17d290bf8a11b23e1231ddbbdf0348b634555ae8f6c3d29238",
+    "known-reference-config-exact": true
+  },
+  "dt": {
+    "format": "MediaTek single-entry table v0",
+    "table-sha256": "bef39a173e746a8efb41d6220f84fba0d32c67d83cf5a151783f28142cd13817",
+    "table-bytes": 110596,
+    "raw-dtb-sha256": "4303168e5e3fe975ef2ff5cff7330baa48273e092a55301c2b5fe4d20eba1f2a",
+    "raw-dtb-bytes": 110532,
+    "generic-wrapper-reproduces-table-exactly": true,
+    "exact-two-historical-targets-recovered": false
+  },
+  "trailer": {
+    "scope": "Preserved existing certificate trailer; not trusted for replacement signing",
+    "signature-verified": false
+  },
+  "exact-build8-source-recovered": false,
+  "new-cohort-firmware-admission": false,
+  "hardware-accessed": false,
+  "deployment-authorised": false,
+  "recovered-inputs-independently-NAS-retrieved-and-verified": [
+    {
+      "id": "y5-installed-build8-config-v1",
+      "sha256": "39a4121afc9ecf17d290bf8a11b23e1231ddbbdf0348b634555ae8f6c3d29238",
+      "bytes": 173513
+    },
+    {
+      "id": "y5-installed-build8-image-v1",
+      "sha256": "b5303d26a23cf27fdee9c4aae3dc80bf1e760153f701f432c3cdb60864356c7e",
+      "bytes": 20774920
+    }
+  ]
+}

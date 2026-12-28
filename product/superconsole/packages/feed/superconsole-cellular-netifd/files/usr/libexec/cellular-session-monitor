@@ -1,0 +1,27 @@
+#!/bin/sh
+# Native netifd protocol worker, not a modem manager. It only observes radiod and
+# asks netifd to retry the configured interface when the activation is lost.
+INCLUDE_ONLY=1
+. /lib/functions.sh
+. /lib/netifd/netifd-proto.sh
+. /usr/share/libubox/jshn.sh
+. /lib/netifd/proto/cellular.sh
+interface=$1
+id=$2
+failures=0
+while :; do
+ sleep 5
+ [ "$(cat "$STATE/$interface" 2>/dev/null)" = "$id" ] || exit 0
+ if cellular_status "$id"; then
+  json_get_var state state
+  [ "$state" = connected ] && { failures=0; continue; }
+ else
+  failures=$((failures+1))
+  [ "$failures" -lt 3 ] && ! cellular_lifecycle_lost && continue
+ fi
+ logger -t cellular "$interface session lost; withdrawing addressing for native netifd retry"
+ proto_init_update '*' 0
+ proto_send_update "$interface"
+ proto_setup_failed "$interface"
+ exit 1
+done

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "work-packet": "B-PLAT-02 / SC-KERNEL KR-11",
+  "observed-date": "2026-11-29",
+  "job": "e5-250ma-boot-control-checks-20261129t141104z-9f43",
+  "source-commit": "6e495785b242d5062abf24aa9aec9b74c40ce357",
+  "clean-source-worktree": true,
+  "all-four-native-artifacts-and-archive-independently-NAS-verified": true,
+  "archive-manifest-sha256": "914d4be78762e8d1deaf8c53406960d9c34130d235d97bb50af683f55ab2a0a1",
+  "artifact-sums": {
+    "BUILD-STATUS.txt": "a4a193ebe70a12727ffe0da46198a6fcbd19113d3e18c71edaedc358b87c1ecf",
+    "boot-control-planner.json": "78e3a147cfe6475bb33f756665c35500f198c8f9b74d6fcf47fe42ad1b3f2047",
+    "boot-control-tests.txt": "d50453cf33df2d3cf98bf795ff506f237f18e73c00672672f7a9481a8d11f351",
+    "compiler.txt": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc"
+  },
+  "native-result": {
+    "version": 1,
+    "work-packet": "B-PLAT-02 / SC-KERNEL KR-11",
+    "source-sha256": {
+      "lk-ab0.c": "74c0ce2336a135ade4c1aa7cfb6ddb939f89341dea0caa4eef1ef11c67007b1b",
+      "lk-ab0.h": "79672c95248c634508c5f6efefe17df8c853d32314bf5bbf8d3e4579f288f104",
+      "plan-model.c": "71070723196651f6311c0b0d93ac51988b4ff9e3b19f7b64e09b0e86fb9cebc3"
+    },
+    "actual-planner-cases": 9416,
+    "unsafe-controls-rejected": 6,
+    "sanitizers": true,
+    "scope": "Read-only record planning and ordinary-memory erase/program-prefix invariant",
+    "other-slot-and-opaque-record-bytes-preserved": true,
+    "one-known-valid-record-survives-every-modeled-erase-prefix": true,
+    "NAND-ECC-OOB-or-actual-power-loss-qualified": false,
+    "native-write-transport-implemented": false,
+    "hardware-accessed": false,
+    "frozen-cohort-changed": false,
+    "deployment-authorised": false
+  },
+  "host-native-result-identical": true,
+  "native-write-transport-implemented": false,
+  "kernel-profile-enabled": false,
+  "hardware-accessed": false
+}

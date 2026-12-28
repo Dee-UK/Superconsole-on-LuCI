@@ -1,0 +1,59 @@
+{
+ "schema": 1,
+ "record": "ER701 trial boot_b/rootfs_b assembly (offline)",
+ "recorded": "2026-12-06",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "classification": "observed (nsmith1979's local build VM, read in this session)",
+ "departure": {
+  "what": "boot_b/rootfs_b assembled outside cohort firmware-assembly admission. integrated.1 is module-packaging scope (contract 2, no device-tree artifacts, boot incomplete), so verify-artifacts.py --firmware-assembly refuses it by design.",
+  "why": "First boot trial of the product rootfs on slot B, owner instruction to continue at will (6 Dec 2026). The inputs and steps are exactly the declared ones: the board-stage recipe DT path and devices/er701/image.toml.",
+  "scope": "nsmith1979's unit only, unsigned trial; not a release, not a candidate, not distributed",
+  "removal": "Replaced by a board-stage / firmware-assembly cohort and the in-build image recipe (image/Makefile SC_FW path)"
+ },
+ "inputs": {
+  "job": "er701-amd64-zrewezqc",
+  "source_commit": "a3b6d38e1e393d4bd9511d41359ec3f9c82d4987",
+  "Image.gz": "287d12179581a3425216856ec88f877b085f16d3e05383c9f92ac437fa3d7592",
+  "rootfs.squashfs": "9dead083f51838196ab25880cbc05cd61f5b1c7c0ae3c32e7d2810f01e9d7a46",
+  "stock_dt": "7263eef8c798833c2083dab1a06f7c78b8ef059b845af7f8f6f44d6ebe7541b2 (private; stays on nsmith1979's PC and VM)",
+  "board_contract": "devices/er701/board/er701-board.contract.json",
+  "dtc": "Debian device-tree-compiler, DTC 1.7.2 (VM host)"
+ },
+ "steps": [
+  "prepare-board-dt.py (stock DT + board contract)",
+  "dt-table.py (single-entry DT table v0)",
+  "android_bootimg_v2.py pack with devices/er701/image.toml [boot.header]",
+  "padjffs2 64 (job host tool)"
+ ],
+ "outputs": {
+  "kernel-native-board.dtimg": {
+   "bytes": 127936,
+   "sha256": "22f4520fdea2154e152c3a067c0f24b19dabd585448ee58b903c4c7d2e647a72"
+  },
+  "boot_b-unsigned.img": {
+   "bytes": 7606272,
+   "sha256": "e005e69944b19d4f0b4563a41050a4d5fee216fcfbd7730240d9fd1f60f480f3"
+  },
+  "rootfs_b.img": {
+   "bytes": 5439492,
+   "sha256": "12e25462df894535d72a48812fcc1fe5920b809963e46831224209f5231b4860"
+  }
+ },
+ "observed_checks": {
+  "kernel section is cohort Image.gz": true,
+  "dtb section is the board DT table": true,
+  "DT table magic d7b7ab1e": true,
+  "ramdisk and second empty": true,
+  "header board/cmdline/page/os_version per image.toml": true,
+  "header base and offsets per image.toml": true,
+  "boot image fits boot_b (33554432)": true,
+  "rootfs_b starts with the squashfs": true,
+  "0xff to next 64 KiB then deadc0de": true,
+  "rootfs_b fits the partition (268435456)": true
+ },
+ "not_claimed": [
+  "not flashed or booted; no hardware result",
+  "boot-fallback ships disarmed in this image",
+  "LK fallback after a failed B boot remains unverified (ER701-STARTUP-RECOVERY.md)"
+ ]
+}

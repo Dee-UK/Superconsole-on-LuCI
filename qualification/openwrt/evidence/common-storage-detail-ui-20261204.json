@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "scope": "Common read-only Device & Firmware filesystem detail; Resources retains its capacity summary",
+  "native-detail-contract": {
+    "schema": 1,
+    "source": "proc-mountinfo+luci-getMountPoints",
+    "identity": "native backing filesystem major:minor, resolving overlay upperdirs and bind aliases",
+    "capacity-comparison-used-as-identity": false,
+    "new-modem-command-or-service": false
+  },
+  "software-regression": {
+    "common-overview-checks": 67,
+    "all-four-capability-fixtures": true,
+    "actual-Lua-parser": "passed synthetic overlay/tmpfs/bind alias, independent equal-sized filesystems, readonly, absent stats and malformed input tests"
+  },
+  "read-only-E5-native-replay": {
+    "pinned-SSH-host-and-running-notes-checked": true,
+    "transport": "Ethernet; no USB or UART",
+    "mountinfo-sha256": "87dab63b7b7b2c6830ecda705daa01a8b84f1264d58c72b745919b7e30c86718",
+    "capacity-reply-sha256": "761cd4846ee1cf69205a34e59d9b3407af42489562c3f63d98c9005fa791f684",
+    "accepted-unique-filesystems": 5,
+    "RAM-volume-aliases-in-one-row": 8,
+    "root-overlay-aliases-in-one-row": 2,
+    "device-live-state-changed": false
+  },
+  "native-build": {
+    "job": "superconsole-radiod-heritage-apk-20261204t103702z-d01b",
+    "manifest-sha256": "01da1625b1ccc969f549e7515d5dc3d4a68ad18ad6a6e8321c01dd3040bd0b28",
+    "independent-artifacts": 6,
+    "APK": "luci-app-superconsole-heritage-0.3.2-r3",
+    "input-APK-sha256": "815c154665f3a54d69a235babeed91e47d5d62cdc042e64fca725aac78c478ff",
+    "all-seven-changed-runtime-file-hashes-match-tested-source": true
+  },
+  "programme-publication": {
+    "job": "superconsole-apk-publication-heritage-20261204t104509z-8bf2",
+    "manifest-sha256": "9b6628f8112eeb02a62c2bb5d5360c4eabbffdbaba8a33adc33222d4e36474fa",
+    "independent-artifacts": 15,
+    "signed-APK-sha256": "4970abf1ecc4d1a6fccd9ef66774829472278731b932a580e46f2dbdaa61bd96",
+    "identity": "persistent superconsole-development-v1",
+    "native-signatures-and-index": true,
+    "payload-and-metadata-preserved": true,
+    "empty-trust-and-tamper-refused": true
+  },
+  "device-installation": {
+    "approval": "Owner approved UI-only E5 update in this session",
+    "strict-native-signature": "passed on E5 using installed trust",
+    "solver": "single package0.3.2-r2\u2192r3; no dependency changes",
+    "installed": true,
+    "package-intent-world": "byte-identical before/after; no persistent version pin introduced",
+    "boot-id-and-running-kernel-notes": "unchanged",
+    "native-live-Overview-contract": 1,
+    "unique-backing-filesystems": 5,
+    "RAM-aliases-in-one-row": 8,
+    "install-log-sha256": "060c16d5c9ab61992b686338cd8d840de3a8ebdc76dc4121d83ab23292b1af1f",
+    "overview-response-sha256": "6d17fbedd650588743428e42f7ee1b872349eba509234e371c81e6a2754d4867",
+    "no-explicit-radio-restart-reboot-kernel-or-motor-operation": true,
+    "browser-rendering": "Common Node DOM tests pass; owner page refresh remains to observe browser cache/display"
+  },
+  "Y5-RX-work": "Uninterrupted; complete canonical native kernel delivered separately in issue3 comment7409068845",
+  "frozen-cohorts-and-WED": "unchanged"
+}

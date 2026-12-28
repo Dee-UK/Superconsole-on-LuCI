@@ -1,0 +1,23 @@
+{
+ "error": null,
+ "observed_at": 1796002422,
+ "ok": true,
+ "provider": "mediatek-t750",
+ "value": {
+  "combos": [
+   "1A-3A"
+  ],
+  "error": "",
+  "size": {
+   "combos": 1,
+   "fits": true,
+   "free_bytes": 2010,
+   "limit_bytes": 2016,
+   "pct_used": 0.3,
+   "tight": false,
+   "used_bytes": 6
+  },
+  "warnings": []
+ },
+ "version": 3
+}

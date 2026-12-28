@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: T830 downlink stops permanently after about 5,749 received packets while uplink continues (DPMAIF/MED receive buffers apparently not returned)",
+ "recorded": "2026-12-07",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "classification": {
+  "observed": "product-modem-watch and product-modem-status outputs of two slot-B trips (17:43 and 17:56), local 6.18.44-sc-mt6990.5 kernel",
+  "inference": "a fixed receive-buffer pool in the DPMAIF/MED downlink path is consumed and not refilled; to be confirmed in the kernel source",
+  "not_claimed": ["root cause not yet located in source", "no fix yet"]
+ },
+ "observed": {
+  "pattern": "20-s samples: ping, HTTP fetch and DNS all ok for 3.5 min of browsing; a speed test then received 4.2 MiB in one interval; the next sample failed; afterwards ccmni1 rx +0 KiB in every sample while tx kept growing",
+  "same_limit_twice": "kernel ccmni1 rx packet count stopped at 5748/5743 and ER701_RX_COUNTS msg at 5749 in both trips",
+  "kernel_counters_at_stall": "MT6990 DL q0 pit rd/wr/rel 598/598/598; bat rd/wr/rel 0/0/0; dispatch_err 0; rx_drop 0; tx queues idle and advancing",
+  "unaffected": "modem state md1:4, session still reported by the modem (observer), vendor daemons running (setsid), fw4 trial rules present, conntrack 224/65536, flow offloading not configured"
+ },
+ "next": ["inspect the DPMAIF/MED downlink buffer refill path in the local native-PPE tree (private, local only)", "compare with the heritage er701-openwrt3 kernel behaviour if needed", "fix in the kernel layer on this branch, rebuild, retest with the 5-minute watch and a speed test"]
+}

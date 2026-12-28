@@ -1,0 +1,8 @@
+{
+  "slots": [
+    { "id": "lte", "label": "4G LTE", "rat": "LTE", "needs_band": false, "needs_scs": false, "readable": true, "writable": true, "state": "none", "requested": null },
+    { "id": "nr_nsa", "label": "5G NSA", "rat": "NR", "needs_band": true, "needs_scs": false, "readable": true, "writable": true, "state": "serving_differs",
+      "requested": { "band": "N78", "channel": 640000, "pci": 200 } },
+    { "id": "nr_sa", "label": "5G SA", "rat": "NR", "needs_band": false, "needs_scs": true, "readable": false, "writable": true, "state": "unverifiable", "requested": null }
+  ]
+}

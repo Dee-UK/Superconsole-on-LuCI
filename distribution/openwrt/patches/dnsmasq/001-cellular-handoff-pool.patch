@@ -1,0 +1,43 @@
+--- a/package/network/services/dnsmasq/files/dnsmasq.init
++++ b/package/network/services/dnsmasq/files/dnsmasq.init
+@@ -598,8 +598,16 @@
+ 
+ 	nettag="${networkid:+set:${networkid},}"
+ 
+-	# make sure the DHCP range is not empty
+-	if [ "$dhcpv4" != "disabled" ]; then
++	# A declared cellular uplink can substitute the native handoff pool.
++	if [ "$dhcpv4" != "disabled" ] &&
++	   command -v sc_handoff_dhcp_add >/dev/null &&
++	   sc_handoff_dhcp_add "$cfg" "$net" "$networkid"; then
++		:
++	elif [ "$dhcpv4" != "disabled" ]; then
++		if command -v sc_handoff_routed_lease >/dev/null &&
++		   sc_handoff_routed_lease "$cfg"; then
++			leasetime=2m
++		fi
+ 		unset START
+ 		unset END
+ 		unset NETMASK
+@@ -1313,6 +1321,13 @@
+ 	network_get_device ifname "$interface" || ignore=0
+ 
+ 	[ -n "$interface" ] && [ $ignore -eq 0 ] && procd_add_interface_trigger "interface.*" "$interface" /etc/init.d/dnsmasq reload
++
++	local uplink
++	config_get uplink "$1" sc_cellular_uplink
++	case "$uplink" in
++		''|*[!a-zA-Z0-9_]*) ;;
++		*) procd_add_raw_trigger "superconsole.handoff" 1000 /etc/init.d/dnsmasq reload ;;
++	esac
+ }
+ 
+ service_triggers()
+@@ -1336,6 +1351,7 @@
+ 	local first_instance=""
+ 
+ 	. /lib/functions/network.sh
++	[ ! -r /lib/functions/sc-handoff-dhcp.sh ] || . /lib/functions/sc-handoff-dhcp.sh
+ 
+ 	config_cb() {
+ 		local type="$1"

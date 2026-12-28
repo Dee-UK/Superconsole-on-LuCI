@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "candidate": "E5 Platform Alpha candidate5.2",
+  "kernel-cohort": "e5-6.12.112-sc-combined.3",
+  "kernel-lock": "devices/e5-250ma/combined-3-kernel.lock.json",
+  "kernel-lock-sha256": "95b98b1021fb857919a4e2c2d118c52256df1d305880d319f1f9309d460fb6ba",
+  "distribution-job": "openwrt-25.12.6-distribution-e5-dev-20261130t182300z-84da",
+  "distribution-source-commit": "33b84ad86d1f86fda0780623ce58868566882540",
+  "distribution-source-pin": "superconsole-distribution-33b84ad86d1f",
+  "distribution-archive": {
+    "artifacts": {
+      "BUILD-STATUS.txt": "feab7ec7a028a027b4bbe564bf393b678dc037e370f97f912c8d66116af21208",
+      "SHA256SUMS.unsigned": "50f39de2a749b10edecacf70de12665b97718bd59c843eeed21bbbf89db0fe19",
+      "assembly-provenance.json": "271186552f2bd03b03c99ca8e5ad11e9c8970f2a31f04f6a875ccd345cc958bd",
+      "build.log.gz": "fd9e4261b8b2575b030af6bef32ee1ad2e33d68f4241ffe2954eb53a80b298bb",
+      "capability-closure.json": "3f7f771b09f5edbe2de493597d88d146d93f0bf6f43c3693eb90b375d5b0477b",
+      "config.buildinfo": "d770b3c1d8ebdfddffb0f81bdbbbe804a284e0a24f3f49647ed50adbb4ce285d",
+      "defconfig-diagnostics.json": "7d800f0036d1a4b8ac7b928951a3944bfff0bcac7030eb0bb9cade197182f6bd",
+      "defconfig.log": "fc5584b70a066c5b50d443e20880579b1ef1fa75daad0838de41eff8c6cbf97e",
+      "feeds-install.log": "b554f1515d80b441907a77929b9f96c8e03c43022836a5a9c4ca63ad33af7e8b",
+      "feeds-update.log": "35994cf4fdb0da36d625b6f3d72a52bcf60bb610e65474006c5616f388dba5f6",
+      "feeds.buildinfo": "4a1a85a2a07c5a68c497e74315403d3b15440a330ef6b495372956ecd2873674",
+      "firmware-assembly-verify.txt": "8a21bc6f05529faa3031788701c4aef2b80e78c69742183731f5ae5ab732e621",
+      "firmware-assembly.txt": "fc6814f03ac35440ee4ae72cc065867bf6a30eb6e63067a7e4dff3f5c8062124",
+      "firmware-image-admission.json": "fc0a0162ac12f736c2ad2a9ffab163ab24dc71b375119fa4656d30d9e9084bce",
+      "hardware-capabilities.json": "8fec48c9fbfaecfc7d1f87257128f1e10912d0125481953efd74ebab19bff7cc",
+      "image-manifest.json": "a9e159e65a5897dd52d34d5cf0ec0426277018cc9358112555432d1bc3f0d428",
+      "kernel-cohort-admission.json": "e8fd0f1833750806e7532fa5cd312d6fcaae31682828ead3e378dac4d80a9066",
+      "kernel-cohort-verify.json": "8a21bc6f05529faa3031788701c4aef2b80e78c69742183731f5ae5ab732e621",
+      "locks.json": "066cb7bddde94213c6be41b7d96bbe4fe47def66d14dd5f05276f66435a9ddb9",
+      "openwrt-imagebuilder-mt6890-generic.Linux-aarch64.tar.zst": "7f5001ddf3d2c8d6907832800a87f4e13277c5bfa4ae598dc6c1adf373973970",
+      "openwrt-mt6890-generic-greenpacket_e5-250ma-squashfs-boot_a-unsigned.img": "b9bf0270aeb6b7e60087ab09cd8bb21f5892dc5590c774bd6f326863228a5248",
+      "openwrt-mt6890-generic-greenpacket_e5-250ma-squashfs-rootfs.squashfs": "a26268635f2500b973a8341bd25c1cbe9ebfe278a83bdcae90d87ded4b615432",
+      "openwrt-mt6890-generic-greenpacket_e5-250ma-squashfs-rootfs_a.ubi": "cc6b9eb3b943147159d327fe1edbf92c8bad881325beb44449684d67afd5498f",
+      "openwrt-mt6890-generic-greenpacket_e5-250ma.manifest": "ebe870323b6a443e47235194607ea6cb6b6524accbe0e01c7c2926760fbb41bf",
+      "openwrt.config": "6f60ac7f4c35438a28e89488219b02c0eda8130aa7bf8a1b580bfb56d7086f20",
+      "openwrt.diffconfig": "d770b3c1d8ebdfddffb0f81bdbbbe804a284e0a24f3f49647ed50adbb4ce285d",
+      "packages.tar.zst": "2aa46b557d2912ea1fb89230b5287bcea045e4ecd1736b295ec5dd3e4f87428a",
+      "profiles.json": "70135fa1cb9974bbf96a6733a7764e8a072c2c74c563c00fe8465809b585ca2f",
+      "refused-kmods.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "required-selections.txt": "53de5ed2dbab98fc265d19bcfdd476b82ac72a0a46f3ca108edd53c528df525b",
+      "rootfs-device-nodes.txt": "301acd64e669a27fa4da32825e411e798adf775ae7c190f1889e24108603a0a9",
+      "rootfs-listing.txt": "80fb1d54754e37a70cd911180ff8325f47f3c9927f3868eb2ded9dabffbe0ef6",
+      "rootfs-nonroot-owners.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runtime-image-admission.json": "06adfd197988350bbfc8ca1d3047b7792fc4f7064282ac3f13a49efaeb74bdd3",
+      "runtime-image-evidence/kernel-identity-fixtures.json": "a100793ed5acf0f1ed5430633d92bf92de1bf7dfacb52739813ea90c0f46258a",
+      "runtime-image-evidence/kernel-identity-fixtures.log": "47bf5f045d69b1e7b5700aa0ee1e2c01efe1dc2e40094e74bd6a5dfd55bb04c4",
+      "runtime-image-evidence/runtime-checks-evidence.json": "b6a42a94c66cc7bbc0a277a99eebedf2f87dd1094d8cbde73f46636046fe972f",
+      "runtime-image-evidence/unit-identity-fixtures.json": "be6905edd329c1789f86abf27b80f6bf3019c4d5bd34b437264c15aae06e6eb0",
+      "runtime-image-evidence/unit-identity-fixtures.log": "5e80d64bffe29048be863d588a93cf69d053875348d9b9d1e185eaa38d8aaf83",
+      "runtime-image-report.json": "4a7419ccd6d642a81ebfc579c4f3db497b51fef571b386c6632cb1bf16ad93d8",
+      "sha256sums": "1b697c5af42c19f103c2a2dcc574a4ebd76693d66f01ca6319849c8fbd04ce27",
+      "toolchain-identity.txt": "de1b1ea78b9cdac7d807a199a6dd649a5a747498aa85124adf1941fd7c986a7f",
+      "toolchain-stage.txt": "fb129a1339d40a2975db02b4c4359c0fc0ec7e92cdf47a9c5c51d0e0f74971b5",
+      "toolchain.log.gz": "5fd52dfb7a47d2af1d555ef31fcccf993af18d3d61cf42ea42a9d53a14b2692d",
+      "version.buildinfo": "47cc6a2e45cd952f6b4d5edaf3ba2259a038a8f7f834b37edcdac78f97078c9c"
+    },
+    "build_id": "openwrt-25.12.6-distribution-e5-dev-20261130t182300z-84da",
+    "bytes": 103945170,
+    "manifest_sha256": "5535786e000e4cc98257f00eca0f48e70a3f537e877ad972cc89224bb9f72e71",
+    "nas_host": "sc-archive",
+    "nas_path": "/srv/superconsole/releases/openwrt-25.12.6/openwrt-25.12.6-distribution-e5-dev-20261130t182300z-84da",
+    "schema": 1,
+    "target": "openwrt-25.12.6",
+    "transfer_mb_s": 41.6,
+    "transfer_seconds": 2.5,
+    "verified_at": 1796063643.396357,
+    "verified_by": "NAS sha256sum -c of every artifact plus manifest digest"
+  },
+  "image-manifest-sha256": "a9e159e65a5897dd52d34d5cf0ec0426277018cc9358112555432d1bc3f0d428",
+  "signing-job": "openwrt-25.12.6-sign-e5-c5-20261130t183559z-f2a0",
+  "signing-archive": {
+    "artifacts": {
+      "BUILD-STATUS.txt": "43a655eb4f2fca660defb487499922ff6221eb383058a10c999fcda911389631",
+      "SHA256SUMS.boot": "7c482e579d9256e9002e48daf3a30bd93a1e572877c1f24b17d9c529cf05b591",
+      "boot_a-signed.img": "bc2dbf495fb267b322d2fed88f79a71089202581381c53dbd090a786063aed28",
+      "boot_a-unsigned.img": "b9bf0270aeb6b7e60087ab09cd8bb21f5892dc5590c774bd6f326863228a5248",
+      "replay.json": "425d0b78932f3a3e5cf5efc0a757bf5a860592f7dd09f11dd1f6ef8c00c161d4",
+      "sign.json": "fb8ad244749fff12bdab73e8f15f0100c7b49c503fab512e60fc3556c21cd37d",
+      "signing-reproducibility.json": "a8ed1cc944f3da02080658591e1f6530a774794ddc04999cfe00eeaac38fe483"
+    },
+    "build_id": "openwrt-25.12.6-sign-e5-c5-20261130t183559z-f2a0",
+    "bytes": 20666507,
+    "manifest_sha256": "cfaa71687d873200dbc804ab2997644f43571c063af8f4c96cb07af177af57de",
+    "nas_host": "sc-archive",
+    "nas_path": "/srv/superconsole/releases/openwrt-25.12.6/openwrt-25.12.6-sign-e5-c5-20261130t183559z-f2a0",
+    "schema": 1,
+    "target": "openwrt-25.12.6",
+    "transfer_mb_s": 10.9,
+    "transfer_seconds": 1.9,
+    "verified_at": 1796063765.519072,
+    "verified_by": "NAS sha256sum -c of every artifact plus manifest digest"
+  },
+  "signing-record-sha256": "fb8ad244749fff12bdab73e8f15f0100c7b49c503fab512e60fc3556c21cd37d",
+  "artifacts": {
+    "boot-unsigned": {
+      "CAS": "e5-combined-3-c5-boot-unsigned",
+      "sha256": "b9bf0270aeb6b7e60087ab09cd8bb21f5892dc5590c774bd6f326863228a5248",
+      "bytes": 10305536
+    },
+    "boot-signed": {
+      "CAS": "e5-combined-3-c5-boot-signed",
+      "sha256": "bc2dbf495fb267b322d2fed88f79a71089202581381c53dbd090a786063aed28",
+      "bytes": 10309241
+    },
+    "boot-partition": {
+      "sha256": "3a7097e025ede804ce27ae90c3be7896069d6adc6760852142f6e16a22e63991",
+      "bytes": 33554432,
+      "padding": "0xff"
+    },
+    "rootfs-ubi": {
+      "CAS": "e5-combined-3-c5-rootfs-ubi",
+      "sha256": "cc6b9eb3b943147159d327fe1edbf92c8bad881325beb44449684d67afd5498f",
+      "bytes": 12320768
+    },
+    "static-rootfs": {
+      "sha256": "b6d57df1d82123624f88a0465a4dc356a468bcd04218b3c0ec2ae14ed9d571a7",
+      "bytes": 11259904
+    },
+    "squashfs": {
+      "sha256": "a26268635f2500b973a8341bd25c1cbe9ebfe278a83bdcae90d87ded4b615432",
+      "bytes": 11258551
+    }
+  },
+  "runtime-image": {
+    "deployment-authorised": false,
+    "hardware-qualified": false,
+    "kernel-cohort-id": "e5-6.12.112-sc-combined.3",
+    "native-runtime-checks": 13,
+    "rootfs-artifact-sha256": "a26268635f2500b973a8341bd25c1cbe9ebfe278a83bdcae90d87ded4b615432",
+    "stage": "runtime-image"
+  },
+  "capability-closure": {
+    "findings": 0,
+    "packages": 164,
+    "selected-modules": 16,
+    "firmware-files": 5
+  },
+  "signing-checks": {
+    "unsigned_prefix_identical": true,
+    "signed_contents_identical": true,
+    "only_signature_differs": true,
+    "signatures_randomised": true,
+    "cert1_is_stock": true,
+    "fits_boot_a": true
+  },
+  "signed-contents-sha256": "dea91bac63dee7c3d7cbbc64dd26d228dd639404f04db865366e9ec0e8ecf1fe",
+  "toolchain-reuse": "Qualified candidate5 tools/toolchain; full identity check passed; existing distribution-e5-dev native workflow",
+  "reproducibility": "Two clean exact-input kernel builds reproduce76 native/90 canonical artifacts and full tar. One corrective development firmware assembly; no full-clean firmware bit-reproduction claimed. RSA-PSS signatures deliberately randomised.",
+  "corrections": [
+    "Native DSA MAC registration aligns declared eth0 direct/eth1 conduit topology",
+    "Ten standard OF cooling maps reference their intended same-zone trips",
+    "Common native MED host-ring registers include0x28000 bank displacement within existing mapping"
+  ],
+  "KR-13-status": "Retains combined.2 correction, which booted successfully in candidate5.1; this new firmware has not booted",
+  "radio-UI-status": "Owner confirms missing serving-cell/RF data; connectivity and offline source checks do not qualify this path. Live RPC/browser trace pending next approved SIM session. No UI fix claimed.",
+  "frozen-reference-records-changed": false,
+  "device-accessed": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "boot-success-armed": false,
+  "PPE-hardware-offload-default": false,
+  "WED-selected": false,
+  "actual-image-initial-defaults": {
+    "actual-rootfs-squashfs-sha256": "a26268635f2500b973a8341bd25c1cbe9ebfe278a83bdcae90d87ded4b615432",
+    "boot-success-config-sha256": "46e770991cb3b28356abfcf409c6f96971d7ca05c74b2f5dbaa5206d46178af9",
+    "boot-success-initially-armed": false,
+    "firewall-config-sha256": "7ec1d9cd5cf448cf26e1360b9fb23f59f60c40cd40a65da6a7d8a162b61af2c5",
+    "firewall-offload-selectors-present": false,
+    "scope": "Read-only inspection of actual signed-candidate distribution rootfs; native fw4 defaults apply; no hardware contact"
+  }
+}

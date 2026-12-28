@@ -1,0 +1,119 @@
+# Native signing of already-built APKs; private identity never enters source bundles.
+schema = 1
+[component]
+id = "superconsole-apk-publication"
+name = "SuperConsole native APK publication"
+arch = "all"
+[deployment]
+authorised = false
+[build.sign]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apk-sign.sh"
+hostname = "apk-publication"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+ { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+ { id = "superconsole-development-apk-signing-key-v1", dest = "signing", name = "private.pem", unpack = "none" },
+ { id = "superconsole-development-public-v1", dest = "public", name = "superconsole-development.pem", unpack = "none" },
+ { id = "superconsole-boot-retries-f361-sign", dest = "packages", unpack = "tar" },
+]
+[build.sign.resources]
+disk_gb = 2
+mem_mb = 512
+max_jobs = 1
+retain_workspace = false
+
+# Sign the shared indicator service, declarative profile and LuCI controls.
+[build.y5-display]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apk-sign.sh"
+hostname = "apk-publication"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+ { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+ { id = "superconsole-development-apk-signing-key-v1", dest = "signing", name = "private.pem", unpack = "none" },
+ { id = "superconsole-development-public-v1", dest = "public", name = "superconsole-development.pem", unpack = "none" },
+ { id = "superconsole-y5-display-apk-b2e10ddf", dest = "packages", unpack = "tar" },
+]
+[build.y5-display.resources]
+disk_gb = 2
+mem_mb = 512
+max_jobs = 1
+retain_workspace = false
+
+# Explicit one-package publication through the same persistent development signer.
+[build.firewall4]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apk-sign.sh"
+hostname = "apk-publication"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+ { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+ { id = "superconsole-development-apk-signing-key-v1", dest = "signing", name = "private.pem", unpack = "none" },
+ { id = "superconsole-development-public-v1", dest = "public", name = "superconsole-development.pem", unpack = "none" },
+ { id = "superconsole-firewall4-publication-input-v6", dest = "packages", unpack = "tar" },
+]
+[build.firewall4.resources]
+disk_gb = 2
+mem_mb = 512
+max_jobs = 1
+retain_workspace = false
+
+# Publish both variants from the same T750 SDK job.
+[build.t750-backends]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apk-sign.sh"
+hostname = "apk-publication"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+ { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+ { id = "superconsole-development-apk-signing-key-v1", dest = "signing", name = "private.pem", unpack = "none" },
+ { id = "superconsole-development-public-v1", dest = "public", name = "superconsole-development.pem", unpack = "none" },
+ { id = "superconsole-t750-backends-r17-publication-cd59", dest = "packages", unpack = "tar" },
+]
+[build.t750-backends.resources]
+disk_gb = 2
+mem_mb = 512
+max_jobs = 1
+retain_workspace = false
+
+# Common storage detail update: the same persistent native development signer.
+[build.heritage]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apk-sign.sh"
+hostname = "apk-publication"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+ { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+ { id = "superconsole-development-apk-signing-key-v1", dest = "signing", name = "private.pem", unpack = "none" },
+ { id = "superconsole-development-public-v1", dest = "public", name = "superconsole-development.pem", unpack = "none" },
+ { id = "superconsole-native-pages-r15-unsigned-fd8e3cb7", dest = "packages", unpack = "tar" },
+]
+[build.heritage.resources]
+disk_gb = 2
+mem_mb = 512
+max_jobs = 1
+retain_workspace = false
+
+[build.e5-618-modules]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apk-sign.sh"
+hostname = "apk-publication"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+ { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+ { id = "superconsole-development-apk-signing-key-v1", dest = "signing", name = "private.pem", unpack = "none" },
+ { id = "superconsole-development-public-v1", dest = "public", name = "superconsole-development.pem", unpack = "none" },
+ { id = "e5-618-modules-a8c1-v1", dest = "packages", unpack = "tar" },
+]
+[build.e5-618-modules.resources]
+disk_gb = 2
+mem_mb = 512
+max_jobs = 1
+retain_workspace = false

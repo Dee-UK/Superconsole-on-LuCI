@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-29",
+  "jobs": [
+    {
+      "job": "e5-250ma-cooling-failsafe-compile-20261129t181656z-e245",
+      "last-measured-workspace-bytes": 1731874816,
+      "controller-reclaimed": {
+        "at": 1795989377.5561652,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261129T215500Z)"
+      }
+    },
+    {
+      "job": "er701-cooling-failsafe-compile-20261129t182633z-63d0",
+      "last-measured-workspace-bytes": 1784213504,
+      "controller-reclaimed": {
+        "at": 1795989380.590189,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261129T215500Z)"
+      }
+    },
+    {
+      "job": "mc7510-nft-module-assembly-20261129t191018z-ac45",
+      "last-measured-workspace-bytes": 1239080960,
+      "controller-reclaimed": {
+        "at": 1795989383.344476,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261129T215500Z)"
+      }
+    }
+  ],
+  "total-last-measured-bytes": 4755169280,
+  "complete-preservation-receipt": "native-api-failed-workspace-preservation-20261129.json",
+  "Claude-firmware-job2756-observed-running-after-reclamation": true,
+  "other-failed-pinned-active-WED-frozen-state-unchanged": true
+}

@@ -1,0 +1,100 @@
+{
+ "version": 1,
+ "observed-date": "2026-12-03",
+ "work-packet": "B-KRN-20 (input 2 follow-up)",
+ "session": "nsmith1979 / ER701 — nsmith1979/er701-bringup (Claude session)",
+ "procedure": {
+  "tool": "devices/er701/tools/read-sdio-wifi.sh",
+  "tool-commit": "55e899f",
+  "link": "Ethernet management link"
+ },
+ "evidence-basis": "observed by nsmith1979 on his unit at 2026-12-03T17:51:03Z (uptime 4,686 s, heritage slot B, 6.18.44-er701-openwrt3); this record transcribes the reviewed SUMMARY.tsv. The Claude session did not contact the device.",
+ "observed": {
+  "mmc-hosts-this-boot": {
+   "mmc0": "11230000.mmc (eMMC, card type MMC, driver mmcblk)",
+   "mmc1": "11240000.mmc (SDIO card)"
+  },
+  "sdio-function": {
+   "name": "mmc1:0001:1",
+   "function-index": 1,
+   "vendor": "0x024c",
+   "device": "0x8179",
+   "class": "0x07",
+   "revision": "0.0",
+   "modalias": "sdio:c07v024Cd8179",
+   "driver": "rtl8189es",
+   "host-controller": "11240000.mmc",
+   "runtime-pm": "unsupported"
+  },
+  "sdio-card-driver": "none bound at card level (function-level binding only)",
+  "wifi-module": {
+   "name": "8189es",
+   "size": 1572864
+  },
+  "cfg80211-module-size": 376832,
+  "wifi-netdev-with-sdio-parent": "none found: no /sys/class/net entry links to the SDIO function",
+  "firmware-files": "no rtl*/rtw*/8189*/calib* files under /lib/firmware",
+  "regulators": {
+   "vmc": {
+    "state": "enabled",
+    "microvolts": 1800000,
+    "num_users": 1,
+    "consumer": "11240000.mmc vqmmc"
+   },
+   "vusb": {
+    "state": "enabled",
+    "microvolts": 3000000,
+    "num_users": 0
+   },
+   "vio18": {
+    "state": "enabled",
+    "microvolts": 1820000,
+    "num_users": 1
+   },
+   "vaux18": {
+    "state": "enabled",
+    "microvolts": 1820000,
+    "num_users": 1
+   },
+   "vcn15": {
+    "state": "disabled",
+    "microvolts": 1800000,
+    "num_users": 0
+   },
+   "falcon-pmic-en": {
+    "num_users": 1,
+    "state": "(no state attribute)"
+   }
+  },
+  "interrupts": {
+   "11230000.mmc": {
+    "linux-irq": 197,
+    "gic": "SPI 292 level",
+    "count-cpu0": 11199
+   },
+   "11240000.mmc": {
+    "linux-irq": 273,
+    "gic": "SPI 293 level",
+    "count-cpu0": 392
+   }
+  },
+  "dmesg-filtered-lines": 0,
+  "private-manifest-sha256": "c7ea0d6ad8b62fd1fa8d666d5d7a43561eb5247ac1b15a24fb00da301452c8fe"
+ },
+ "inference": [
+  "The RTL8189ES is SDIO function 1 on MSDC1 (11240000.mmc), Realtek vendor 0x024c device 0x8179 class WLAN; the DT needs no function node for enumeration, but any DT-supplied calibration/properties for the integrated driver must target function 1.",
+  "VMC is the active 1.8 V I/O supply for MSDC1, matching the stock DT's vqmmc and only-1_8v; no separate vmmc supply is in use.",
+  "The MMC host index follows probe order and varies per boot (this boot mmc0=eMMC, mmc1=SDIO; the first capture saw the eMMC as mmcblk1), consistent with er701-board-capture-20261203-v3.json.",
+  "The heritage out-of-tree 8189es driver carries its microcode internally (no /lib/firmware files) and its interface has no sysfs parent link to the SDIO function, so userspace cannot discover the Wi-Fi netdev from the SDIO device on this kernel.",
+  "vusb is enabled with no consumers, so something outside the regulator consumer model (bootloader or always-on default) keeps it on.",
+  "The empty filtered dmesg at 78 minutes uptime means the boot-time probe lines had already left the ring buffer (loglevel 8 with continuous beacon logging); the probe log must come from an earlier private dmesg."
+ ],
+ "unverified": [
+  "SDIO probe sequence, GPIO153 timing and driver probe log",
+  "per-unit RTL calibration source (input 3)"
+ ],
+ "device-contacted-by-session": false,
+ "device-state-changed": false,
+ "new-compiler-job-started": false,
+ "firmware-admitted": false
+}

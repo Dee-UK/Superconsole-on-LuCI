@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: DIAGNOSTIC local GCC 14.3.0 kernel boots the full product userspace; Ethernet probes and links but passes no traffic",
+ "recorded": "2026-12-07",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "authority": "dee_uk, issue #5, 7 Dec 01:25: sealed mt6990-native-ppe-source-v1 released for a local build; GCC 14.3.0 result stays diagnostic on this branch, separate from the shared cohort and release qualification; signing custody unchanged",
+ "classification": {
+  "observed": "nsmith1979's unit, warm-reset slot B attempts; slot A pstore and a trial-only logger writing to the last 2 MiB of rootfs_b, read back from slot A",
+  "not_claimed": ["no release image", "no hardware qualification", "the local kernel is not the cohort"]
+ },
+ "local_kernel": {
+  "source": "mt6990-native-ppe-source-v1 (sha256 matches native-ppe-source.lock.json) + repo prepare-mt6990.py (MMC) + prepare-eeprom.py (mt76); RTL8189ES stage omitted (upstream snapshot not in kit, module only)",
+  "config": "cohort er701-6.18.44-sc-integrated.1 kernel.config; olddefconfig changes only compiler-derived (CC/AS/LD version, CC_HAS_COUNTED_BY, CC_HAS_MULTIDIMENSIONAL_NONSTRING) and RTL8189ES m->n",
+  "initramfs": "prepare-root-initramfs.py (dev, dev/console, root) in place of the empty archive",
+  "compiler": "OpenWrt aarch64 musl gcc 14.3.0, binutils 2.44 (cohort: Alpine gcc 15.2.0)",
+  "release": "6.18.44-sc-mt6990.5",
+  "module_crc": "2953 of 9945 vmlinux export CRCs differ from the cohort (compiler-derived config); cohort modules refuse to load, so trials carry the local build's modules (32 replaced; 8189es not built)"
+ },
+ "observed_sequence": [
+  "init=/sc-probe-missing-init probe: mmcblk1 HS400, 'VFS: Mounted root (squashfs filesystem) readonly on device 179:39', devtmpfs mounted: the root-layout initramfs fixes /dev/root",
+  "full product userspace runs: procd, ubusd, logd, rpcd, netifd, dnsmasq, odhcpd, dropbear, uhttpd, hostapd/wpa_supplicant, ntpd; overlay falls back to tmpfs (/tmp/root)",
+  "no Ethernet device until the DT netsys fix below",
+  "with the netsys fix: mtk_soc_eth probes ('MT6990 Gen2 host link: 2500BASE-X only; native PHY rate matching'), ER701 PHY reset, RTL8221B-VB-CG on mdio-bus:01, 'Link is Up - 2.5Gbps/Full', eth0 in br-lan 192.168.1.1/24, dnsmasq DHCP ready",
+  "data path dead: eth0 RX 0 packets; TX 1 packet, 4 dropped; br-lan TX 11, 3 dropped; no DHCP request from the laptop (DHCP client, link flap seen) ever reaches dnsmasq",
+  "PCIe 11280000/11288000/11290000: 'PCIe link down, LTSSM detect.quiet', probe -110",
+  "board resets by itself after ~5.5 to 9 min of userspace (mtk-wdt active, timeout 30 s, procd watchdog running); cause not identified",
+  "a deliberate panic warm-resets and pstore keeps the log; watchdog/hang resets and power cuts do not replace the pstore record"
+ ],
+ "board_dt_changes_found": [
+  "/chosen/bootargs: product arguments (LK passes DT bootargs)",
+  "/syscon@10000000: mediatek,hardware-voter beside hw-voter-regmap (else topckgen clocks fail, scpsys fails, everything defers)",
+  "/netsys@15100000: compatible adds \"simple-bus\", #address-cells = 2, #size-cells = 2 (else ethernet@15100000 is never created; no driver for mediatek,mt6990-netsys)",
+  "mmc@11230000 vmmc-supply: keep /regulator-emmc-vmmc (fixed, always-on)"
+ ],
+ "open_for_sc_kernel_ppe": [
+  "MT6990 Ethernet data path with the RTL8221B on mac@3 (2500base-x): link up but no RX and TX drops; heritage DT/kernel passes traffic on the same port",
+  "PCIe link training (detect.quiet on all three controllers)",
+  "cohort rebuild with prepare-root-initramfs.py (and GCC 15.2.0, so the cohort modules load)",
+  "self-reset after several minutes of userspace"
+ ],
+ "privacy": "MACs, IPv6 addresses, partition UUIDs and identifiers in the logs are not reproduced"
+}

@@ -1,0 +1,74 @@
+# ER701 board image contract — DRAFT for principal review (ADR-0015 decision 5 form,
+# after devices/e5-250ma/image.toml). Board-specific; not part of the common distribution.
+# This contract describes the target pair. See AGENTS.md for nsmith1979’s standing authority.
+# Labels: observed = qualification/kernel/evidence/er701-*-20261203*.json (nsmith1979's unit,
+# Claude session transcribing his output); historical = heritage slot B; inference and
+# unverified are marked inline.
+schema = 1
+device = "er701"
+status = "Slot B hardware trials. Release assembly requires separate admission from the integrated.2 module cohort."
+
+[storage]
+# observed: eMMC user area, 53 labelled partitions, no dtb/dtbo partitions; mmcblkN
+# numbering changes between boots, so every writer and mount addresses PARTNAME labels.
+medium = "emmc"
+addressing = "partition-label"
+evidence = "qualification/kernel/evidence/er701-board-capture-20261203.json"
+
+[boot]
+loader = "MediaTek LK (stock lk_a/lk_b; lk 924-byte slot difference unexplained, ER701-FIRMWARE.md)"
+container = "Android boot image header v2 framing as stock boot_a (observed v2), followed by the LK certificate chain (cert1 copied, cert2 holding the image's two SHA-256 hashes, RSA-PSS), as on E5. Observed 6 Dec 2026: stock boot_a and heritage boot_b both carry it, with identical cert1; two unsigned trial boot_b images were not booted by LK (unit returned to slot A). The earlier note that heritage boot_b boots unsigned was wrong."
+signing = "required: board image key, owner-held (OD-06); existing signer distribution/openwrt/targets/common/sign-lk-boot.py; the reference image LK accepts is stock boot_a or heritage boot_b (private, nsmith1979's unit)"
+partition = "boot_b"                 # product slot for bring-up; stock boot_a/slot A stays untouched
+certificate_reserve = 65536          # conservative unsigned build budget, signer checks actual fit
+partition_bytes = 33554432           # observed boot_a and boot_b
+kernel = "cohort Image.gz, unchanged (stock and heritage kernel sections are gzip, observed)"
+device_tree = "stock DT 7263eef8… transformed only by devices/er701/board/er701-board.contract.json (787b96d5…), framed as a single-entry MediaTek DT table v0 (platform/kernel/common/tools/dt-table.py) in the v2 dtb section, exactly as stock and heritage (observed 5 Dec: both dtb sections start d7b7ab1e, header 32, entry 32, count 1, offset 32, page 2048, entry offset 64)"
+initramfs = "none: the cohort's embedded CPIO is empty (no /init), so the kernel itself mounts root= (see [root]); ramdisk section empty (heritage boot_b ramdisk_size 0, observed)"
+cmdline_policy = "stock header cmdline plus the root handoff arguments of [boot.header]; bootslot (and console) come from LK, which appends no root= on slot B (observed: heritage cmdline keys 5 Dec); the heritage rdinit= and er701.* diagnostic arguments are not carried"
+
+[boot.header]
+# observed: stock boot_a Android v2 header (er701-board-contract-resolve-20261203.json).
+board = "mt6990"
+cmdline = "bootopt=64S332N264N2 root=PARTLABEL=rootfs_b rootfstype=squashfs rootwait ro fstools_overlay_fstype=ext4"   # stock prefix byte for byte (missing commas, single space), then the product root handoff
+os_version = 0x20000
+page = 2048
+addresses = { kernel = 0x80000000, ramdisk = 0x81000000, second = 0x80f00000, tags = 0x81ef0000, dtb = 0x81f00000 }
+# packer form (distribution/openwrt/targets/common/android_bootimg_v2.py): base plus offsets
+base = 0x80000000
+offsets = { kernel = 0x0, ramdisk = 0x1000000, second = 0xf00000, tags = 0x1ef0000, dtb = 0x1f00000 }
+# observed 5 Dec: stock boot_a kernel 6382230 B, ramdisk 0, second 0, dtb 127248 B (table + 127184 B FDT);
+# heritage boot_b kernel 13807919 B at 0x80000000 (offset 0), ramdisk 0, dtb 129176 B.
+# Kernel offset 0 (6 Dec 2026): a Linux >= 5.8 arm64 Image has text_offset 0 and must load at a
+# 2 MiB-aligned address; stock 0x80080000 suits only TP-Link's older kernel. The heritage 6.18
+# boot_b that LK boots uses 0x80000000. The first trial with the stock offset produced no
+# console and no network (qualification/openwrt/evidence/er701-trial-1-20261206.json).
+# The other offsets stay as stock; heritage uses the same DT address.
+
+[root]
+identity = "rtl8189es"
+medium = "emmc-gpt"
+overlay_alignment = 65536
+partition = "rootfs_b"               # observed 268435456 bytes
+partition_bytes = 268435456
+image = "SquashFS padded to 64 KiB with the OpenWrt deadc0de marker (pad-rootfs), so fstools formats a fresh overlay at the new offset instead of reading stale bytes"
+filesystem = "SquashFS root on rootfs_b (observed hsqs on both rootfs slots), mounted by the kernel from root=PARTLABEL=rootfs_b (GPT label; Linux 6.18 early lookup supports PARTLABEL=, observed source)"
+overlay = "OpenWrt fstools rootdisk: a loop device over rootfs_b after the SquashFS (bytes_used rounded to 64 KiB), formatted ext4 by fstools_overlay_fstype=ext4 (observed heritage: /dev/loop0 ext4 on /overlay; fstools finds the root device by stat of / or /rom, observed source); no separate data partition is written"
+addressing = "label only: mmcblk numbering is not stable (eMMC is mmcblk1 on the running heritage firmware)"
+
+[slots]
+scheme = "A/B selected by LK; observed bootslot=b on the running heritage firmware"
+policy = "Default trial uses B and retains stock A. nsmith1979 may target either slot on his unit with a matching boot, root and cmdline and a recoverable backup."
+control = "observed: misc offset 0x800 holds an AOSP-style bootloader_control (magic BCAB, v1, 2 slots, CRC field zero); boot_para is blank; layout/CRC rule unverified (er701-startup-recovery-20261203.json)"
+watchdog = "observed: mtk-wdt active from boot, 30 s, nowayout=1; the product must service it from early boot (procd)"
+preloader = "observed: eMMC boot0/boot1 identical, force_ro=1; never written by a product image"
+recovery = "unverified: LK fallback to slot A after failed boots, and download-agent path"
+
+[preserve]
+# Never written by a product image: per-unit identity, calibration and modem state.
+partitions = ["misc", "expdb", "nvcfg", "nvdata", "protect1", "protect2", "seccfg", "boot_para", "nvram", "proinfo", "oem_para", "oem_nv", "cust_para", "oem_data", "oem_info", "wlan_a", "wlan_b", "lte-config", "tp_data", "user-config", "database"]
+firmware_pairs = ["connsys_gnss", "md1img", "md1dsp", "spmfw", "pi_img", "dpm", "medmcu", "sspm", "mcupm", "lk", "tee", "mcf1", "mcf2"]
+note = "firmware_pairs are base/modem firmware kept as installed; observed identical version strings in both slots except tee (slot A Jul 2026, slot B Aug 2026), er701-firmware-versions-20261203.json"
+
+[upgrade]
+sysupgrade = "refused until a qualified label-addressed eMMC writer and recovery route exist"

@@ -1,0 +1,65 @@
+# Generated and local state never belongs in Git.
+__pycache__/
+*.pyc
+.DS_Store
+/work/
+/out/
+node_modules/
+
+# Binary build products, firmware and packages are published through the
+# release process with hashes, never committed.
+*.apk
+*.ipk
+*.img
+*.bin
+*.ubi
+*.squashfs
+*.cpio
+*.tar
+*.tar.*
+*.tgz
+*.zst
+*.o
+*.ko
+*.a
+*.so
+*.dylib
+
+# Secrets and device evidence.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.private
+*.private.*
+/evidence-private/
+
+# Private binaries restored from the NAS CAS (product/superconsole/radio/PRIVATE-INPUTS.lock.json)
+/product/superconsole/radio/engine/core/testdata/mc7510-p35-direct-lte-partial.bin
+/product/superconsole/radio/engine/drivers/mc7510/bootstrap/dropbear
+/product/superconsole/radio/engine/drivers/mc7510/bootstrap/sftp-server
+/product/superconsole/radio/engine/drivers/mc7510/cell-lock-native.aarch64
+/product/superconsole/radio/engine/drivers/mc7510/network-scan-bound.aarch64
+/product/superconsole/radio/engine/drivers/mc7510/network-scan-native.aarch64
+/product/superconsole/radio/engine/drivers/mc7510/network-scan.so
+/product/superconsole/radio/engine/drivers/y5/bootstrap/dropbear
+/product/superconsole/radio/engine/drivers/y5/bootstrap/dropbearkey
+/product/superconsole/radio/engine/drivers/y5/bootstrap/sftp-server
+/product/superconsole/radio/engine/drivers/y5/cell-list-lock.aarch64
+/product/superconsole/radio/engine/drivers/y5/mipc-neighbours.aarch64
+/product/superconsole/radio/engine/drivers/y5/modem/mipc-neighbours.aarch64
+/product/superconsole/radio/engine/drivers/y5/network-scan-native.aarch64
+/product/superconsole/radio/engine/drivers/y5/network-scan.aarch64
+/product/superconsole/radio/engine/drivers/y5/testdata/scan/failed.bin
+/product/superconsole/radio/engine/drivers/y5/testdata/scan/lte-partial.bin
+/product/superconsole/radio/engine/drivers/y5/testdata/scan/native/native-both-all-20261015T091634Z.bin
+/product/superconsole/radio/engine/drivers/y5/testdata/scan/native/native-both-configured-20261015T091149Z.bin
+/product/superconsole/radio/engine/drivers/y5/testdata/scan/native/native-both-configured-20261015T091427Z.bin
+/product/superconsole/radio/engine/drivers/y5/testdata/scan/native/native-nr-28-20261015T015805Z.bin
+/product/superconsole/radio/engine/drivers/y5/testdata/scan/native/native-nr-28-78-20261015T014815Z.bin
+/product/superconsole/radio/engine/drivers/y5/testdata/scan/native/native-nr-all-20261015T015027Z.bin
+/product/superconsole/radio/engine/drivers/y5/testdata/scan/native/native-nr-configured-20261015T015534Z.bin
+/product/superconsole/radio/engine/drivers/y5/testdata/scan/native/native-nr-configured-20261015T084038Z.bin
+/product/superconsole/radio/engine/drivers/y5/testdata/scan/nr-partial.bin
+/product/superconsole/radio/engine/drivers/mc7510/testdata/

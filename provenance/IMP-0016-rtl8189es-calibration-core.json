@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "import": "IMP-0016",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "6415809ab2ccacf22e5583065226fc13ba2d7519",
+  "byte_identical": false,
+  "purpose": "Recover owned GPL calibration decoder/HAL adapter and synthetic actual-source tests as reusable chip-family mechanisms; no unit data or vendor driver imported",
+  "files": [
+    {
+      "source_path": "device/er701-wifi/er701_factory.h",
+      "source_blob": "ebc865ba8dce835f0478eea6ea5d0b600d2b1996",
+      "source_sha256": "deb89a5c188d95098db5bdc983a84408c02be3f77249b4f4e53909aff2ac392d",
+      "dest_path": "platform/kernel/common/wireless/rtl8189es/calibration/rtl8189es_factory.h",
+      "sha256": "e3b22b00bfbae80327b920372cd0404010ca06ab9e788fd1830ef40cb2500d81",
+      "mode": "100644",
+      "transformation": "Reusable chip-family names; preserve wire-format magic and all factory power/identity semantics. Encoder becomes pure software/test library with explicit redundant-record check; no appliance script. Synthetic MACs constructed from octets."
+    },
+    {
+      "source_path": "device/er701-wifi/er701_factory_adapter.h",
+      "source_blob": "0427f7c1aa2902d9868d969c87edcb06995f0068",
+      "source_sha256": "3fe3c4d38fbc2a826050bc95def7c5622c7d9fc4761d974ce08e459e519b7194",
+      "dest_path": "platform/kernel/common/wireless/rtl8189es/calibration/rtl8189es_factory_adapter.h",
+      "sha256": "10a06e600d2cb3b31059f82f6ae492d6bad9e82d4c21fb9824b549ed8efe50cf",
+      "mode": "100644",
+      "transformation": "Reusable chip-family names; preserve wire-format magic and all factory power/identity semantics. Encoder becomes pure software/test library with explicit redundant-record check; no appliance script. Synthetic MACs constructed from octets."
+    },
+    {
+      "source_path": "device/er701-wifi/factory.py",
+      "source_blob": "83b08db207845b73bf00152f2382924c2e0122b4",
+      "source_sha256": "b6e8c8bb07d1e3c58b212100061c0901a75091151381436bcdca9bb24ee67d02",
+      "dest_path": "platform/kernel/common/wireless/rtl8189es/calibration/profile.py",
+      "sha256": "bcb8881b00b74e4fb411ddd944210ee8cc0c78078034bb0f0f5b552c787dc859",
+      "mode": "100644",
+      "transformation": "Reusable chip-family names; preserve wire-format magic and all factory power/identity semantics. Encoder becomes pure software/test library with explicit redundant-record check; no appliance script. Synthetic MACs constructed from octets. Reject ambiguous duplicate RF fields rather than silently choosing the last value."
+    },
+    {
+      "source_path": "device/er701-wifi/test_factory.py",
+      "source_blob": "700d9723f0ce7eb95e25c771a1697d51a861999b",
+      "source_sha256": "7a6388fdfe92f5ebb64fb3a88758a339de3ba160896a8df79b12b2b93a446e33",
+      "dest_path": "platform/kernel/common/wireless/rtl8189es/calibration/test_profile.py",
+      "sha256": "4f08667823821e6300310d858eb3a1cafd902a279104f8ba141149dac8e9db96",
+      "mode": "100644",
+      "transformation": "Reusable chip-family names; preserve wire-format magic and all factory power/identity semantics. Encoder becomes pure software/test library with explicit redundant-record check; no appliance script. Synthetic MACs constructed from octets."
+    }
+  ]
+}

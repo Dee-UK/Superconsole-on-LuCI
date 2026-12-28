@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "actual-probe-cases": 20,
+  "unsafe-controls-rejected": 3,
+  "prepared-probe-sha256": "dd6a91f82ee59e04961b62037759111cb9b99f1c540acf9f799fe4c1b4008ca3",
+  "PM-enabled-before-PMT": true,
+  "probe-power-reference-held": true,
+  "optional-provider-errors-preserve-partitions": true,
+  "PM-and-MTD-error-unwind-balanced": true,
+  "sanitizers": true,
+  "scope": "Actual prepared probe; PM, NAND, partition registration and provider boundaries modeled",
+  "hardware-accessed": false
+}

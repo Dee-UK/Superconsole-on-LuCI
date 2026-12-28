@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "soc": "mt6890",
+  "scope": "Exact already-compiled native PCIe provider reviewed for new radio packaging dependency; no new driver or hardware qualification",
+  "native-pcie-provider": {
+    "path": "drivers/misc/mediatek/pcie/pcie-mediatek-colgin.c",
+    "sha256": "33edd01d791cc20b237b293914d0993f8a63a8273d6c58d137a3bba6338597cf",
+    "module": "pcie_mediatek_colgin",
+    "firmware-loader-references": [],
+    "module-firmware-tags": [],
+    "local-header": "../../../pci/pci.h"
+  }
+}

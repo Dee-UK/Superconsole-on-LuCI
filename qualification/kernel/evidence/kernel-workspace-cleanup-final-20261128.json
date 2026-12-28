@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "evidence-class": "Observed final owner-selected successful-workspace reclamation after independently verified full engineering preservation",
+  "authorising-record-commit": "e0ed04d57d0961b26f649deeae5048ad57a8e656",
+  "job": "er701-kernel-20261126t132314z-86ae",
+  "reclamation": {
+    "at": 1795859603.806731,
+    "bytes": 2818600960,
+    "release_manifest_sha256": "0027d6fe6b22d244ec42598b19cfb5a7dcd7072a5ab139946619c4b864d42e64",
+    "why": "scbuild clean"
+  },
+  "previous-stage": "qualification/kernel/evidence/kernel-workspace-cleanup-stage3-20261128.json",
+  "selected-workspaces-reclaimed": 10,
+  "cumulative-bytes-reclaimed": 36768342016,
+  "failed-or-active-jobs-reclaimed": false,
+  "frozen-E5-cohorts-changed": false,
+  "current-development-originals-retained": true,
+  "unarchived-historical-staging-jobs-retained": true
+}

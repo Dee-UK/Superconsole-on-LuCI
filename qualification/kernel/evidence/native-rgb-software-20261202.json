@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "packet": "B-HW-E5-04",
+  "observed-date": "2026-12-02",
+  "jobs": [
+    {
+      "job": "e5-250ma-native-rgb-compile-20261202t101920z-2a24",
+      "source": "219f2b1c29ea80637c5c7cd65ae9b8c35b15b284",
+      "manifest-sha256": "34873cfb43d7a71524afbe1a0e469eabb6817c2ac7a2d0072384d4ebe33d7f21",
+      "artifacts": {
+        "BUILD-STATUS.txt": "d93e4422c58ff4b41873d366d30a02ffcb6750273d5c27c50bfb38f48b3489e5",
+        "baseline.config": "3e0734a7021db05ab1c2c42c739fd091741fa61985a00baa47c6e11baf6d3275",
+        "compile.log": "db828ba102d032651c41cabcf1920f5c84c5220e3360339690382c5507a462f9",
+        "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+        "kernel.config": "7cd571be1948007f4067ce6e16361f476e89127855d22d217e4a8d5312a802df",
+        "native-multicolor.o": "bc4c8b607bbbedbf75655e4a75e9ddec398f232d81b55c7c0f5183fcf1128844",
+        "native-proof.json": "50a30fb6b7ac84862d12c55fae8982570e4f1a2c76dd6ab556d73688c538b3b1",
+        "native-rgb.o": "6a099f93ab3406b70096956806bb375e3d385ea83c9ebe152e40bf9b8eb13596",
+        "prepare.log": "bb0f586c77cee37d1686426b1a29ccf6e0907df3063f60723ac59f040150d7d9",
+        "rgb-modinfo.txt": "5905733c890882096673be9b5a1604e9d9483098a37caae1da79e25f06a4e7e3",
+        "rgb-source.json": "d115913cf31df6fd5978a81429fc438906564869542c9bfe3050fd0251ac86d3"
+      },
+      "independent-readback": true
+    },
+    {
+      "job": "er701-native-rgb-compile-20261202t101922z-eda7",
+      "source": "219f2b1c29ea80637c5c7cd65ae9b8c35b15b284",
+      "manifest-sha256": "d9f1ebc3fd1118a94397fb4fb1e1b48667a5e53f06f488b5811a06087ff18604",
+      "artifacts": {
+        "BUILD-STATUS.txt": "d93e4422c58ff4b41873d366d30a02ffcb6750273d5c27c50bfb38f48b3489e5",
+        "baseline.config": "7dc203381674814c246f3775e03b897b40cea094865df28b9e901ec12ed2aff5",
+        "compile.log": "db828ba102d032651c41cabcf1920f5c84c5220e3360339690382c5507a462f9",
+        "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+        "kernel.config": "d417697a5b8e16432059385744af6aa15c566ba356c8aecbc4921b22f2c11e26",
+        "native-multicolor.o": "0e7a285730edefd1150d30fdfa571ac1f609cf045991ef36e0f26d8bd54740a2",
+        "native-proof.json": "16018e79135b6fa0a6a66a65e318c4480cb226f5aa3e79f8700ef5d542cb3a9a",
+        "native-rgb.o": "dbff328b753c86d547b701e1d711f4490b815778a5329c2a134abbefcdba2d95",
+        "prepare.log": "748e0a7527f24f1da7e360bf56259e14b1fd35bab337f2d9cc3765ea9579c2a1",
+        "rgb-modinfo.txt": "5905733c890882096673be9b5a1604e9d9483098a37caae1da79e25f06a4e7e3",
+        "rgb-source.json": "71a58a8009580862cb7b22f3bf0dea0cc23f0dd1a52f5ff6ee69aabe31d175e7"
+      },
+      "independent-readback": true
+    },
+    {
+      "job": "e5-250ma-native-rgb-checks-20261202t101923z-c336",
+      "source": "219f2b1c29ea80637c5c7cd65ae9b8c35b15b284",
+      "manifest-sha256": "ed777031bc7366ba19ee1560e357bcf5f37808419c49fc3850534fef01c271c2",
+      "artifacts": {
+        "BUILD-STATUS.txt": "94c7201ec5629f228e8c07662ea4b569bec6f9210355a3ed2be7d2be14f013f1",
+        "encoding-tests.txt": "f3192f30dc1c4d539c481e39c13182cc95324c43349526babd0cc653b345bb0c"
+      },
+      "independent-readback": true
+    }
+  ],
+  "encoder-sanitizer-cases": 526,
+  "native-api-warning-count": 0,
+  "hardware-qualified": false,
+  "matching-module-cohort-published": false,
+  "frozen-cohorts-changed": false,
+  "WED-selected": false
+}

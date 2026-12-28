@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "device": "y5-210mu",
+  "soc": "mt6890",
+  "features": {
+    "wireless-stack": {
+      "selection": "not-selected",
+      "alpha-required": true
+    },
+    "wireless-mt7915": {
+      "selection": "not-selected",
+      "alpha-required": true
+    },
+    "ubi": {
+      "selection": "not-selected",
+      "alpha-required": true
+    },
+    "emmc": {
+      "selection": "selected",
+      "alpha-required": false
+    },
+    "usb": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "fan-pwm": {
+      "selection": "not-selected",
+      "alpha-required": true
+    },
+    "fan-gpio": {
+      "selection": "not-selected",
+      "alpha-required": false
+    },
+    "recovery": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "native-ppe": {
+      "selection": "not-selected",
+      "reason": "Independent native PPE workstream; not required for the initial product release.",
+      "alpha-required": false
+    },
+    "nand": {
+      "selection": "not-selected",
+      "alpha-required": true
+    },
+    "ethernet-switch": {
+      "selection": "not-selected",
+      "alpha-required": true
+    },
+    "buttons-gpio": {
+      "selection": "selected",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker.",
+      "reason": "Fitted hardware and preserved board evidence; independent common Y5 kernel/cohort qualification still pending."
+    },
+    "leds-gpio": {
+      "selection": "selected",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker.",
+      "reason": "Fitted hardware and preserved board evidence; independent common Y5 kernel/cohort qualification still pending."
+    },
+    "led-strip": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "thermal-cooling": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "hardware-entropy": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "power-reboot": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "rtc": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "temperature-sensors": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "mac-provisioning": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "calibration-nvmem": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "gpio": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "status-indicators": {
+      "selection": "selected",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker.",
+      "reason": "Fitted hardware and preserved board evidence; independent common Y5 kernel/cohort qualification still pending."
+    },
+    "hardware-crypto": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "watchdog-observability": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "board-identity": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "usb-recovery": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "numeric-display": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker.",
+      "reason": "Two-digit TM1646 display fitted. Historical protocol/pin evidence recovered; reusable native driver and schema implemented/software-qualified on both kernels. Fitted controller identity, full DT-schema validation and conflict-free Y5 binding remain pending."
+    },
+    "physical-keys": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "serial-recovery": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "usb-host": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "watchdog": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "pwm": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "power-regulators": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "leds-multicolor": {
+      "selection": "pending",
+      "alpha-required": false,
+      "reason": "Framework/provider selection and board channel grouping await a native binding; no qualification inferred from physical fitment."
+    },
+    "leds-group-multicolor": {
+      "selection": "pending",
+      "alpha-required": false,
+      "reason": "Framework/provider selection and board channel grouping await a native binding; no qualification inferred from physical fitment."
+    },
+    "wireless-mt7996": {
+      "selection": "not-selected",
+      "alpha-required": false,
+      "reason": "No accepted device profile selects this in-tree driver family; software candidate, firmware identity and per-unit calibration qualification are independent."
+    },
+    "wireless-rtl8189es": {
+      "selection": "not-selected",
+      "alpha-required": false,
+      "reason": "Independent selectable SDIO radio candidate; fitted hardware, board binding and complete cohort qualification determine selection."
+    }
+  },
+  "board-contracts": {
+    "front-panel": {
+      "version": 1,
+      "evidence-record": "qualification/kernel/front-panel-evidence.json",
+      "owner-reported-fitment": [
+        "reset button fitted as standard; damaged on this development unit",
+        "two-digit LED display",
+        "power, 4G and 5G status indicators, each with three states"
+      ],
+      "unit-condition-is-not-profile-capability": true,
+      "status-indicators": {
+        "power": {
+          "historical-channels": {
+            "sys-red": "red",
+            "sys-blue": "blue"
+          },
+          "third-owner-reported-state": "not resolved; do not equate three states with three colour channels"
+        },
+        "4g": {
+          "historical-channels": {
+            "4g-blue": "blue",
+            "4g-green": "green",
+            "4g-yellow": "faint amber/orange"
+          }
+        },
+        "5g": {
+          "historical-channels": {
+            "5g-blue": "blue",
+            "5g-green": "green",
+            "5g-red": "faint amber/orange despite channel name"
+          }
+        },
+        "extra-channel": {
+          "red": "historically maps to the 4G amber indication; not an independent fourth indicator"
+        },
+        "native-route": "GPIO LED class initially; group-multicolor only after grouping/polarity validation",
+        "policy-owner": "SC-OWRT/SC-PRODUCT"
+      },
+      "numeric-display": {
+        "feature": "numeric-display",
+        "controller": "TM1646, per preserved stock-driver analysis",
+        "digits": 2,
+        "stock-dt-node": "/y5_tm1646",
+        "stock-compatible": "gpio-tm1646; evidence, not an approved upstream binding",
+        "sda-gpio-offset": 102,
+        "clock-gpio-offset": 104,
+        "native-driver-implemented": true,
+        "binding-requirements": [
+          "GPIO controller phandles/polarity/timing and exclusive ownership",
+          "declarative digit/segment map, brightness and blanking capabilities",
+          "resolve inherited /lcm-vcc-1v8 GPIO102 and /lcm-vcc-2v8 GPIO104 claims with /dsi0@1400e000 in the board DT before display probe",
+          "preserve unrelated DT properties and reserved-memory; no runtime GPIO stealing or LCD unbind helper"
+        ],
+        "alpha-required": false
+      },
+      "reset": {
+        "native-route": "GPIO keys or single OpenWrt gpio-button-hotplug provider; press duration policy in OpenWrt",
+        "unit-physical-damage": "owner reported; no live press test or profile-wide disablement"
+      },
+      "hardware-qualified": false
+    },
+    "modem-memory": {
+      "version": 1,
+      "selection": "MED-v1 LK descriptor fallback plus short resource map",
+      "required-kconfig": [
+        "CONFIG_MTK_MEDMCU_LK_RESERVED=y",
+        "CONFIG_MTK_MEDMCU_V1_SHORT_RESOURCES=y"
+      ],
+      "native-reserved-memory-preferred": true,
+      "descriptor": "16-byte little-endian LK descriptor must exactly match Linux reserved-memory region and declared remap aperture before mapping",
+      "implementation": "common native kernel provider; no userspace memory setup helper",
+      "firmware-and-board-reservations-qualified": false,
+      "source-provenance": "IMP-0009; B-KRN-02"
+    },
+    "firmware-services": {
+      "version": 1,
+      "work-packets": [
+        "B-KRN-02",
+        "B-KRN-03"
+      ],
+      "missing-property": "not selected; never infer from root board identity",
+      "bindings": [
+        {
+          "compatible": "mediatek,mddriver",
+          "property": "mediatek,hw-remap-sync",
+          "enabled": false
+        },
+        {
+          "compatible": "mediatek,mt6890-dvfsrc",
+          "property": "mediatek,linux-owned-policy",
+          "enabled": false
+        },
+        {
+          "compatible": "mediatek,medmcu",
+          "property": "mediatek,short-resource-map",
+          "enabled": true
+        }
+      ],
+      "userspace-requirement": "Consume the matching kernel/DT cohort; no userspace SMC or voltage setup helpers.",
+      "hardware-qualified": false
+    }
+  }
+}

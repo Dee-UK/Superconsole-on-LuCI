@@ -1,0 +1,2807 @@
+{
+ "schema": 1,
+ "import": "IMP-0002",
+ "purpose": "Radio engine and radio helpers merged from the two heritage lineages (B-RAD-01)",
+ "source_repository": "Dee-UK/luci-superconsole (local heritage clone)",
+ "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+ "lineage_refs": {
+  "B (merge base main/Y5)": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+  "BE (merge base Y5/E5)": "fd743f028045432cb6f18844b3d591ad10030c8d",
+  "Y claude/y5-connectivity": "7fc2b929904fb7f9ec72ff6e7252afe4dfd0be75",
+  "E codex/mt6890-e5-reconcile": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+  "M main": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3"
+ },
+ "merge_rule": "common -> base blob; changed only in the Y5/E5 lineage -> E blob (E contains every Y change); changed only on main -> M blob. No path changed in more than one lineage (see docs/audit/data/engine-lineages.json).",
+ "class_counts": {
+  "common": 227,
+  "YE-only": 21,
+  "M-only": 37
+ },
+ "byte_identical": true,
+ "files": [
+  {
+   "source_path": "device/radio/FIRST-READ.md",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "cf002b12835570395522fa93cd3be8094ad79a85",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/FIRST-READ.md",
+   "sha256": "9b2f30f381bc582105238d9cf525f628e5ea11eac1944ffe0ecafafe2484db45",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/band-packet.h",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "c18087b51880fe6ceacb743cfa49ef4851245e51",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/band-packet.h",
+   "sha256": "9ff519eeb95fa5d9b9200835c41ce50921c8c6dd0e859dd803202d5921163ba9",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/cellular-ia.c",
+   "source_ref": "E",
+   "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+   "source_blob": "d5492c4f0e6f3f293271d8790c07ea46ffc94cbe",
+   "class": "YE-only(E-only)",
+   "dest_path": "product/superconsole/radio/cellular-ia.c",
+   "sha256": "4413a6e76d74114cbb16fb7128b2c1083659d84378b3177c17ddeed6a4553f9f",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/cellular-roaming.c",
+   "source_ref": "E",
+   "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+   "source_blob": "e22470f67ed4856ee73a428a5f58041507105f2c",
+   "class": "YE-only(E-only)",
+   "dest_path": "product/superconsole/radio/cellular-roaming.c",
+   "sha256": "39eae36d0fbc665e27a44289b1a20b323e19ffbae42d30e1abcfb766029357bc",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/cellular-sdk.c",
+   "source_ref": "E",
+   "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+   "source_blob": "995e2d67b2c2e4131e16878944c7d85db9e6f0ed",
+   "class": "YE-only(E-only)",
+   "dest_path": "product/superconsole/radio/cellular-sdk.c",
+   "sha256": "b2eacfb5f4ea790d7d81249f6f6026a94bf96b9e06ed8ca371085d16c9f1a8cf",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/contract/examples/bands-mc7510.json",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "fb06accab022941a3f04f2700ebd04977ad12058",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/contract/examples/bands-mc7510.json",
+   "sha256": "252db9b7bda320a24dae08cfdb300d55f87a5a1b4e32b1d167c4edb07dbcea22",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/contract/examples/job-finished.json",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "17b09ddda47c14e63023022a6bf57301419811fa",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/contract/examples/job-finished.json",
+   "sha256": "ced5c83791b9f329c1d986dff97bd2459f527f36d893d865739b0831bfbfc14b",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/contract/examples/locks-mc7510.json",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "3c2be25b566e9aa835e924624e99a635f2b71886",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/contract/examples/locks-mc7510.json",
+   "sha256": "ae5bb8296a41dd48b34fc05e52df80e00ef778a3507e9173db60b6e6f754b76e",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/contract/examples/mode-mc7510.json",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "ce8aa9f625e90f13dab86e8cce0e7cb48bc7e99f",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/contract/examples/mode-mc7510.json",
+   "sha256": "c320ac2ce9557657ed2b48016f12ba8328ae99fd8bae7b24cc8cad7b9621f438",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/contract/examples/plan-bands.json",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "93bae899009661eb63dd973b0cbb132687f6dea6",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/contract/examples/plan-bands.json",
+   "sha256": "a2fbfd19e3696bdc4e87fa207adc1d028fe468c94ab35771425081774a72d244",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/contract/examples/status-lte-ca.json",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "e8f5c6bac34621fb01555871f2fbaa804ec2c821",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/contract/examples/status-lte-ca.json",
+   "sha256": "e046743f2181920a9e8fa597b2bcda95a0eac71c35124e3531bdfcc25d477ab9",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/README.md",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "c03ff99c1b88e23f483984c928002b2e06edf214",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/README.md",
+   "sha256": "b31a397057d8b25e3f2e0e990759ac762a0578c5d1b0676bacab43ad5a2b697b",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/cmd/sc-radio-mc7510/firmware_test.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "4643e613caf4f5b2a8acbf666880b180b4732c63",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/cmd/sc-radio-mc7510/firmware_test.go",
+   "sha256": "3c88f19d09b9252ae1026e7dbf9b47ad5568d37a29f6e14ebc609a3b878e7a2e",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/cmd/sc-radio-mc7510/live.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "93c03047d1ed49cee4f67714b437925c0648e77e",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/cmd/sc-radio-mc7510/live.go",
+   "sha256": "e5c3b955c6e2b3672cbf10ffc785409161f6a4fe9605b831509f66db69f1ec6e",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/cmd/sc-radio-mc7510/main.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "0d725534e4885ad2b7a9156f35598cd986e06866",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/cmd/sc-radio-mc7510/main.go",
+   "sha256": "396854ea402c42a783be53402ed3ce7b4fb566fca2051b20767d89a8c6cef389",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/cmd/sc-radio-mc7510/main_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "05e7b61ffca973fb30bd213ffe8d1486ea1caec3",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/cmd/sc-radio-mc7510/main_test.go",
+   "sha256": "fe5322836d168c5149d47d70c1a8fe71aee84a9360809c463bed8ceb77779d46",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/cmd/sc-radio-mc7510/release_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "8aea3a79622a4f7b8d444d7f4b6de4b45721ded7",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/cmd/sc-radio-mc7510/release_test.go",
+   "sha256": "afc21b95e9ce9ed64d6f27e045e089313e923cacaeec5646754dc3d9557884ea",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/cmd/sc-radio-mc7510/scenario_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "cb595b617b5eee214ae5cc1cea162ad9703b589a",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/cmd/sc-radio-mc7510/scenario_test.go",
+   "sha256": "105b6a11d5c5e4a23a2315159ecb87ac1f87a2336004c9704ac1af2ab24fa3e2",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/cmd/sc-radio-mc7510/simmodem.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "0537283a31e6be37f63c7833c3ff0f64ec755823",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/cmd/sc-radio-mc7510/simmodem.go",
+   "sha256": "81469bdeee0f82286a8717e9e4ab3d281dfe4876540f68d7877f6bc141d7ddc5",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/cmd/superconsole-radio/main.go",
+   "source_ref": "E",
+   "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+   "source_blob": "d9222a2cd89c4b5c1d796149dc031eb69dc54599",
+   "class": "YE-only(Y=E)",
+   "dest_path": "product/superconsole/radio/engine/cmd/superconsole-radio/main.go",
+   "sha256": "e204f22614a585d4e0d3f1ce3f8ab8f94c6680ea1d4a806c22910aadb3ff66c4",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/contract/contract.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "6a4d79586c7e1d99ee9beddfb618a4cd59927435",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/contract/contract.go",
+   "sha256": "89b6feb5cb3984ae96acb7a50f251f0e5b63ea244dcf7352d0251d111702e05f",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/contract/contract_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "734437981cecc2ac43f619872c7ef6a7dcc6c3c9",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/contract/contract_test.go",
+   "sha256": "d54b20b2cbc00c8c2629c5d7aee69d50e4b1d56f5f6c14a5d2964de1a48aa97e",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/at.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "2bdc5562d8c2a4393f7b35ec1e8c823b3d71782f",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/at.go",
+   "sha256": "370f17897385425b7d4e0a126e6765bbc5e80d79e3bff395e041117635464e32",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/at_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "3188bb6dbc6fd9ab4962a6fb020df6ac929c2c78",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/at_test.go",
+   "sha256": "28bd158539da5429ca99238ef2d51b9f96c97a8697c626a7ca93a50df295e654",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/atci.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "cec38569a3086a56c3d639e54f1d2a6adc4b6851",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/atci.go",
+   "sha256": "3dec7ca4849afeea6b9a5fdcc00b053148f0e2a255f3f67431706901be505968",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/atci_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "f45f96885b895855205b281fb70c77dafb5c1e45",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/atci_test.go",
+   "sha256": "a41fb9d681f18905264be01a93fcfee54959166d1a7471a1560b0cbd9d195b52",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/backup.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "25fc569583d0f9f663bf8a583184327c922dce6c",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/backup.go",
+   "sha256": "051faa1d7079dd525c00b940b7e22bb1693d6056477fa385c6607f7550e783a7",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/backup_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "fa5478e647eb71002d3ad6b1167db5060035372b",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/backup_test.go",
+   "sha256": "173061bf19fa3b6bf9753e7e02961553121366cafc1dbd067359dc97184e8f32",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/browser.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "b43a0a6ee0fb128e7d65e887a7b7ed35834443a9",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/browser.go",
+   "sha256": "8c39da6541591c14917cf235fb8d6ed092dfb672cd0f9e1a72e8038b70c457fc",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/browser_metadata_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "621f41acf2206ed9a84b951fcbde9a97d33b5c66",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/browser_metadata_test.go",
+   "sha256": "b55d32d9ba08dd51c1c641c039e2c9fd259921c9a303ef213103ef4fab5a4a12",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/driver.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "5cfc90209af27144ba4313b0ea57fd9d8c111e8b",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/driver.go",
+   "sha256": "80d0df6371ecf060db30e689031e7fec3d2546d4635b13688801ac4f3f61fdc5",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/google_ping.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "f81ffb59b1ff50307b5be9115e099266be408374",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/google_ping.go",
+   "sha256": "0365b2b2139fdc4ba9dc0ced361a3ba01fc22b25e8c5b17ef3f9f95fbd03830c",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/google_ping_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "ed228a9b5138920986e96b9db065d6e0380eb07e",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/google_ping_test.go",
+   "sha256": "905d79882657dec38273b5b1dd785a9f2b27778be7eaa2bf34ed88b993e7517b",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/http.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "ce96eab9dfc8ae09d7ca8cd5fd8f95a876615923",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/http.go",
+   "sha256": "4ca01b86f76f0cb4ddfb5751422ebc5c5342facec009a7f15c340c1da3e69c1a",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/network_scan.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "c65420bbdec493cf78783951e56abf0e20a619cc",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/network_scan.go",
+   "sha256": "21b06c0e389b9b44d86b873786360614d47f88df02f5a60a036c878c391d03ad",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/network_scan_native.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "b3f865dfe9ddf8765ebcc13b0c8f996e90e0f33c",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/network_scan_native.go",
+   "sha256": "1f8b7273a82f55ee5c4ff1ae3b2b32504cafd22bc9a371f9b99279b99ab87af6",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/network_scan_native_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "33ece81bf789a1046c2df38ee2652e02fb54c136",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/network_scan_native_test.go",
+   "sha256": "6f7695df426b0c7da18016c98c23eb67892d1257e390589e9afcaa444641dd26",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/network_scan_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "c22cdfb05b01327495a5e5f3fdf73f46bf91090d",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/network_scan_test.go",
+   "sha256": "196f5301a16af8c59d2941888e000806da8cb9c70d10860676aa63e5556319ee",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/plmn.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "a1772ceefa2a8d32fcf574d997590179f7ef44e1",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/plmn.go",
+   "sha256": "c7a5ccc7c035bae32d55a8a9dde251fe13b00f102969e827b069c514513482b7",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/profiles.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "c7f4a09ea65dcbba7986cd7dfbf6ec614de9d483",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/profiles.go",
+   "sha256": "ba87b2d563460bfee8e77247d2daff650f5d253bc10547cfcaea661437deed67",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/speedtest.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "b14b1831ff2d02b616a3321b2e9c68697ca2236f",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/speedtest.go",
+   "sha256": "12907ccb843ace1d652070199394bbb6bbef984c88cea2f261a100e782df6837",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/speedtest_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "06cf6079e7bd659d2f9871a29698d4eed98c156e",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/speedtest_test.go",
+   "sha256": "443b19e2d50db586d2c50b0bcd976060cbe4495c6ed71de1892fafff6d5fe0f8",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/types.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "69ebee2b10639ddd0fe3e4fd1f26ae984207e6fe",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/types.go",
+   "sha256": "7f597fac389e118f5429a22708050b48e09ad10d718f5c3f3368004806f98905",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/wl_toggle.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "a6fbc4a82312951425e579cfb1e4283fc2826f35",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/wl_toggle.go",
+   "sha256": "da138f1acf9f0f050fe20d9e3cee4e018cffa6619511b09ba65ac2ffcec2c1f0",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/core/wl_toggle_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "aa64903bdc1a589212eabdf0bf0b67318b089d98",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/core/wl_toggle_test.go",
+   "sha256": "5d7e7785c601bd997e7eccd5cd37fd15cccae1b98813484a811061e9298f8ee7",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/LOCAL-PATCHES.md",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "cfd4b674cb5a853fe715ef5bbb14f9c4d4d05861",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/LOCAL-PATCHES.md",
+   "sha256": "5d65a55c49e8bc4cff4d27a0040e584a32f7d1c8908212bb976910c2537ed686",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/SOURCE.txt",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "aea6d92e1f0b7e2fbbb52681b307bcfaadfbb5fd",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/SOURCE.txt",
+   "sha256": "0b8501790a93dc912cf15f22c1cc6c203d6e8e4c1ccc7dbe78979c51dba6a664",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/antenna.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "43ad203aa97b71a7ec5b3f920ef4e7820905c51f",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/antenna.go",
+   "sha256": "e7adc94719c3fcc80267bbd2e5b30cd85142474b7b21a70f9967a455d4cb5b85",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/at.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "ffca61407c9cf8cefcffd95563e1ffcc6c5bed20",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/at.go",
+   "sha256": "31e8f2c592a335906c6d0373a407feb7f1c58d2dba5da71f40573f9c4f173856",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/auth.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "4b8e4d5dd187ddd381230919754936b9b842e534",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/auth.go",
+   "sha256": "1ab132e93e86c830708b9903d688e12fa091f9c9391d8c000064f4d213c4c7f1",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/backup.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "4fdb0ad729bfec5f083f49498e09a814283bb859",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/backup.go",
+   "sha256": "1ad9782da5dd428e75e1bf41266a15ec57128ce0715cf011f25389bd62d378e6",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/bands.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "fd7677ca777dcd8bacf26816a98da5b21217322d",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/bands.go",
+   "sha256": "e89ea0400acea7319283e5bfd97e501a6f1e948be4d373148814d3d8cc810b56",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/bootstrap/LICENSE.dropbear",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "a3edf7dbb7ef452a5d529eed8dbaa6ad954dfff2",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/bootstrap/LICENSE.dropbear",
+   "sha256": "a99ce657d790b761c132ee7e0de18edb437ae6361e536d991c6a12f36e770445",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/bootstrap/LICENSE.openssh",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "aeb3017e76c6ca6a53337dfb4af2f434e1628568",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/bootstrap/LICENSE.openssh",
+   "sha256": "5bb5b160726ef5756e4f32fe95b35249c294962419650f48d05134b486d27ccb",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/cell.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "3af76a1d6aa0e2654e22bf9f8947272d5e456bad",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/cell.go",
+   "sha256": "2960aef79f80d1ba634515613ef4feb8886f20d9f778f016231ea96556cf1539",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/cell_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "529011b59c479f9bec13072f003e125a52e9277d",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/cell_test.go",
+   "sha256": "f912d6804198e494feee18cd5b00f81813a6a576e96fc5bf29c084c0c0e73a37",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/cli.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "47ac6268e2655a2d51d161834b02cca116af120f",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/cli.go",
+   "sha256": "dace0561c5871b180b61c2cdec8accf28bf76e207829cce8f0104c4f2f6d0f6b",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/client.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "81a5175ac9d887a610dbba343d62d6c4ce87a9cc",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/client.go",
+   "sha256": "c984b29216385a0428ca47f813d94692ece9cbb8e8f8ac7eba19a1d66d9aa6ca",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/config.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "c19fb89870b2236e726a0bdf064757c65e959f29",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/config.go",
+   "sha256": "4ad180964f6bf8e979a1350034caa41cc24932fd71f71aa711a8963d4c2e8e77",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/config_session_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "aedb799fef071b6b2a6626eeec6e2b9ea3cbf895",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/config_session_test.go",
+   "sha256": "f25f7630ea3aff4cc08cac047f1f54c6d9d969cbf2cb67673d93ec4abd209b95",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/detail_at.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "ed8758fbc3adc1c32e2f979836307c6679c9b1c8",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/detail_at.go",
+   "sha256": "c4538d275437cd15278a0d320058865caada063241d347e1d3fca012b88c934b",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/detail_at_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "87cbbb9dfd5469af1d505ee101193a4a24310442",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/detail_at_test.go",
+   "sha256": "7cf1577c7677b2ff0c6b08e768715ea800f39231aaaf193f4de018dc1511b7e7",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/developer_auth_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "8ed5cb7b601a00db343108e0e9e73af4f45ab667",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/developer_auth_test.go",
+   "sha256": "4f4b34dc8fb99ce62ddec4118be98bb8a77c54fdb270ea02a010b95e7d47197b",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/driver.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "e925f3f7ea2ce2ce106e466ddaa64e6579734f9f",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/driver.go",
+   "sha256": "bfe1b023b01cc16e7f9508ed68cd1e18253626ff56121c39fd84ef5c297bd2e7",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/fixtures_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "11d81ac54577cbcf170193b2dfe703786e16392e",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/fixtures_test.go",
+   "sha256": "ca67ac88ad7f97376616ee5640de4c756cea189bcb9fbff950ff5262545dbd7a",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/logs.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "fdc69c5a518d6e06a3303cd66f833d1f585ebcd2",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/logs.go",
+   "sha256": "f1b0ff2f1adb27893ce520daeaefe811704458d74d3a757279e58609d1d6e508",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/main_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "558b4ff780fa541a202bc4a719b268fa3c4cb176",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/main_test.go",
+   "sha256": "4c4b2b5ab28c90ecd50423081541100cfd83f0ea32566d1799105027295f9bee",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/mc7510ctl.json",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "e7b96a809068678884911a82af6d0c7ddcf94b5b",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/mc7510ctl.json",
+   "sha256": "36d3f93a493076a73d826555035c5e60a2b7e1b961d0f5e40f0e92ba35173c38",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/mode.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "4080328ca94a48d1a541b53ab0801ff1f8a8144b",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/mode.go",
+   "sha256": "692a6f75c4a09f3d32682adec7697d32e02189ecafae97e8fd2db890f62b502f",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/mode_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "e3d530bacaeda163390cc8dc8e85815a8182fd92",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/mode_test.go",
+   "sha256": "088f3fe67edf57a5b50d4d0d02b2182569bbbdb06c589cf9b81424eb10a7ecda",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/modem/bound.c",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "428359680a420076db36b5a4c259e0d14ed408e5",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/modem/bound.c",
+   "sha256": "26dd1d82612810b518940f87ef77c13059f02f1e932bee6fe03c8e850403fc07",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/modem/build-cell-lock-native.sh",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "c5a272977d8c1cfbc0e93aa9ab37c125428c7d0d",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/modem/build-cell-lock-native.sh",
+   "sha256": "630f13b25814999cc40b68dd8e550b7f561678804c389e3bb319367245bbff1a",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/modem/build-network-scan-native.sh",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "9f3c1f9a10ba3391d358f88cabb134812f271b24",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/modem/build-network-scan-native.sh",
+   "sha256": "582a98f1e83a66c5c8fb3649e1c44969b2bc6d6316c83036c189cbec7be59223",
+   "mode": "100755"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/modem/build-network-scan.sh",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "795997cad9795cf97f4d96e1e906cbc67cffa81f",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/modem/build-network-scan.sh",
+   "sha256": "d15f28aec3bb2d774173aae5535d3a30850c45bd00df2ee684f2ed660874f70c",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/modem/cell-lock-native.c",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "7e80ee8eb4f07e3a3169cc2ba6125adb712202af",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/modem/cell-lock-native.c",
+   "sha256": "030e2a9e495414512044f556074c817e64c4110ce6759e8f6d0d4fede141ac2f",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/modem/cellscan.h",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "0825d8ce483d1cfce33dab052bc48eb621e4f850",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/modem/cellscan.h",
+   "sha256": "358a737580f86ebb67ffaa4f203f5bbbeb2de064f579813ef8135f48a46f9a44",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/modem/cellscan_raw.c",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "d28e598b26c53955923a271ef54145b24e9825e3",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/modem/cellscan_raw.c",
+   "sha256": "9f48e3a276fdf655d63e9336f14db93bbc0656978233a431968a6befd03f088c",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/modem/emergency.sh",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "84ca30fce59fe3bb5da678a0b581e2f12f1e00e0",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/modem/emergency.sh",
+   "sha256": "e3f2dbb67d5175280f8584188137f9b74a348c9f1197bbf933d5ac119614c5f2",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/modem/guardian.sh",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "c2c973a53f76fdcfa66d782e42df12d0d9bd89b5",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/modem/guardian.sh",
+   "sha256": "6e6398939baf6205c3b7489cb6a83b0dad21a56d508d93abf2fb45a3544f66aa",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/modem/interpose.c",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "b3165306e8cb5d16952d0d4d1b3a0b6e9008ec23",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/modem/interpose.c",
+   "sha256": "c15cee8aba164f2ef5cb689dad054e85ca3a7128e079a4764bb82b44f4f1c40f",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/modem/lifecycle.c",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "858c2c08145e53e48b9ff719ade407c131569ec2",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/modem/lifecycle.c",
+   "sha256": "da4acaf5ea39c07d39d4d6bd19e29975fe02433c3f7b95f0a5745abe2b362af0",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/modem/lifecycle.h",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "75408c52be4e3c6ddd385771c3a59da0067e785f",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/modem/lifecycle.h",
+   "sha256": "1b796f1da15286ecfe39b04f8bccfa9f2bd6b0003fbd6ba98c1ebc9c7ebca696",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/modem/network-scan-native.c",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "787672dff87cd9a3d021ceb102d96ac1f49a1a2d",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/modem/network-scan-native.c",
+   "sha256": "a34efc65775a21f0236abe77a0bfe4d5b0019b39ed96a24c914ee768c85a0ff7",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/modem/network-scan-worker.sh",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "ab74800be5bc19edab145b4908ddbb6b18d8e8f8",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/modem/network-scan-worker.sh",
+   "sha256": "379104f5b46927eacb3064a66e2a8ff223e52ace9bf0261a17a6caf92c7f9b28",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/modem/relaunch.sh",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "6713a022909a36d7f3e3b5b5fae707b26f06d0f9",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/modem/relaunch.sh",
+   "sha256": "d97c11b6681508b8fbeca13b157e73068609363dc566fe3f5724c0e134930285",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/modem/restore.sh",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "4f66ba6ebe39c813459f400be17692b842391412",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/modem/restore.sh",
+   "sha256": "0f35e64274684265e8adf352878eb545fd8422ec9819f50a9278b7e4a04f3ce7",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/modem/stream.sh",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "35618b3010f9705dc5a3031fd3a302fbcbe251d1",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/modem/stream.sh",
+   "sha256": "1884e76fc29e67ddcaa286758c691f692b06bc135e822ec1662203564b6d5237",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/network_scan.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "2b46dcd64906c3fee08d058c91126bcf63db49de",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/network_scan.go",
+   "sha256": "a1f6214a51d2acff68dd7fcbff6b333e7e49e6560975c88e39fd147907781764",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/network_scan_audit.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "95058d41f080cd8d4e304686cb509ac659e17e74",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/network_scan_audit.go",
+   "sha256": "62fae0ff6ced15ea37df3a5432a7cdeb660cdbf5edd1ec0c994d5df146167060",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/network_scan_budget_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "afdba4faed9fdfb3880e4f2ce64f34a9e060642c",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/network_scan_budget_test.go",
+   "sha256": "2828785289159de488729a69cbbe4b045185a9cabceabfc0c996b761b0dcf8f4",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/network_scan_compat_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "80779bbfbd1b4859106642cdfd6b674b2c422fc0",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/network_scan_compat_test.go",
+   "sha256": "b561251c26011c8904dfee1263bbda5de9a0ba33227a6e8cdc2d15a43a2df521",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/network_scan_decode.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "7f63089445745642446ef2ba30905731f7c6e0c9",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/network_scan_decode.go",
+   "sha256": "edcc003662ca0fc76a24dd1fca5eff8882301e477938bd134e9da82b557c51b6",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/network_scan_native.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "10b158fd442c023279bab8f64cbdfee6fef1e1db",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/network_scan_native.go",
+   "sha256": "47f95c5413d6fd281c2503f00c9aec2e28c38e814c71a655eb96b5ee1a55e71e",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/network_scan_native_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "a0bdf4f27a901689097e452744bdda2f46b27aff",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/network_scan_native_test.go",
+   "sha256": "bb20f2c9dfe856457549cfdee75bbecb36db4c999171e388c695814def30b46f",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/network_scan_preflight_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "34d0931eaa79e7a1d30cde0a990a2dea4901fbf1",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/network_scan_preflight_test.go",
+   "sha256": "cbc7112d92abeb8d2e74950afa9f9065f1f59a1e2137764fbd6328c2534946e2",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/network_scan_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "fe0f7624461882ef1e0a8a5b88401afc6bd5db9f",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/network_scan_test.go",
+   "sha256": "205d3fb2a2b2416c2ac3293bbd9fef9e2b6513f5fe3f3cf206a37213a3cffea4",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/network_scan_worker.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "fdb04dc99ff6ed39797f627ebe6748a6f874fb01",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/network_scan_worker.go",
+   "sha256": "4eca998c9d9212ad1472326a5d6bb0aa08185434ebb1f59862cd3ceb6af647cc",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/network_scan_worker_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "b854d52a2c12dd63d09093f0cc491eedd735e140",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/network_scan_worker_test.go",
+   "sha256": "2fa2ba8a3868d5776a76a066395eb57cf430ca982deef3b06af4816b5911fc81",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/open_local.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "365461a2a5c5da9c59d1567bfcb269ff124269da",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/open_local.go",
+   "sha256": "8f1f3ca0b0a53d6f9f557443832253e08cb77a566dfaf79f9409fdaebdb0f698",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/owned_status_test.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "b52e47226dee02b900b6594c936bd8ae07e88029",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/owned_status_test.go",
+   "sha256": "44a44afeb6586dc6595096feb07963519167010857b0940760ac5e2c330abd7c",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/phy.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "878c13186795f131ced1a669b98cf254a61d555b",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/phy.go",
+   "sha256": "8381883c16b59fc2889ee780151b1f3cc80edf2e63969e69eeae1f755a404dcb",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/proc_other.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "897d736140f576082ac30b82f0e0ac94448f1cd4",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/proc_other.go",
+   "sha256": "bd675bb0c05f9d96c4350f66a80c9d8116306fd2a33d284bb6ee3fa4f8233b66",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/proc_windows.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "e811f35a62d8aeae30a50783d06af50db6e9af22",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/proc_windows.go",
+   "sha256": "0e852b85409f12d4aedd0244688ea6eaafc07274575173e40ae0623ed9ea3804",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/reconnect_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "5be39b69302ae6f60464312c41dd601e6ccff8d8",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/reconnect_test.go",
+   "sha256": "1e67826508a02b006cf382f3384c366790540eaf3d3131d73e5038c355ecc6f5",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/refresh_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "c2023b54a00f8a779fbd61015aab1f1a35c24b16",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/refresh_test.go",
+   "sha256": "29d048502586331dae55929b44ec20bbaaa085103b04607b86b5f898b2265611",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/sftp_setup.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "26d7041d6aec96e78b6a99e0f4cf93c1a106b510",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/sftp_setup.go",
+   "sha256": "a420e263d6c3b6abdb5c5621d4f89bc396b60237b5e6ca7672a555013361faff",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/sftp_setup_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "c8df1c86adbf786105b2c7fcf9e7944e54228334",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/sftp_setup_test.go",
+   "sha256": "a6a0f187efc0630d93908f1f153d117416a480d1938277a5a15a176bac445f13",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/ssh_path_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "64615f6813ecb8e6728d7a765c7313d5c0e7deea",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/ssh_path_test.go",
+   "sha256": "cdf4860cd7b3f148a45f2483cd94923f72f418d1ccc8e7646e2dcbff4f88dc97",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/ssh_session.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "3462ff3be893e8e08b3ef240786b5016edf8d07e",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/ssh_session.go",
+   "sha256": "e4562f5400dc1335db8a3fb4112f1bc58af534d6de3cba2f0b34bf4c473e1c34",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/ssh_session_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "776cf5d8ec7aef16b6f870daa94dc0c9664143af",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/ssh_session_test.go",
+   "sha256": "ef023ea5c826c3d0c262507cb3a91b97e2e69d53410a016efaf8fd1fd5bb1ced",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/status.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "52a8e056d07e0aade8c9d7360945c365f67c7122",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/status.go",
+   "sha256": "90ebebb1d6bf903cdafc65cca7541da738898334e3a4bd19e8601a96bd770640",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/testdata.lock.json",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "30376ea3d5f037e0a84d09e058ba296d54f43f55",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/testdata.lock.json",
+   "sha256": "47e93ab3da7e843cbbc20f2fe62f6f8d1de64fa61eaf5169eda4346e0a54acc7",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/transport.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "5114d93380dd7cb086d1854408c61f8dfa19facd",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/transport.go",
+   "sha256": "39909dc0da98cbfab3a075c7214b74a012dfa207156af39ec37e46a66d7bb81f",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/transport_device.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "fd2b03de89af2515bc43541985e7e0de4b4a6488",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/transport_device.go",
+   "sha256": "fecc2e656de3a6a84518ea1121694532717eccd778fcf41a76a3ce39b776501c",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/ubus_local.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "1e25307e2bb7643992bcf6705f7dda8ef8e45531",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/ubus_local.go",
+   "sha256": "ff5b67d9d61213b533dcff67bb02a7e71a08ef099f8dd040ba8d1d4c6ca3ca1d",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/usb_setup.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "8887f500c4d19a8a64e4878e457827cee7b31e74",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/usb_setup.go",
+   "sha256": "00a086c06a5f7356d784e84dc9b78ae4852986aac7fd13d0fc76cef5aebe5dac",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/usb_setup_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "2dcd6eb71e277c54aba6f09e3913629a8e875f1e",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/usb_setup_test.go",
+   "sha256": "2507ba9301fb65b72b3cf81d39feb32d503334c4e8e8e7a31b70252400cd584a",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/util.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "e657ddd796cec664fb7fe6348fb253d6825f7446",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/util.go",
+   "sha256": "b54e859e028767bcbb8c2e8c300a16a2efd2983db31e4e8d7bd64344f01824b5",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/wl.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "5d8801cb09de07e502cc4e6d44b72f580d30e47b",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/wl.go",
+   "sha256": "220a71950580143383f5012c5a7272a46f84c05807266b2c88c15c3e8593cae4",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/wl_access.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "85c267054c3f7098ea2ee26ab730b3ca6fab0852",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/wl_access.go",
+   "sha256": "8f292f270f47c0f1e6352705ac12f39962d629338961ac745e1385486630fb28",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/wl_cmd.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "cd93b7f55626074709c55c0a5b5f074eea20afd5",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/wl_cmd.go",
+   "sha256": "8c0a7f51be5d8451b71a36ec19b7ad3eb52379b9becb4d57ed5c23628c07004c",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/wl_integration_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "d9513a9bb1706996e75d7a17503c376556806cf5",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/wl_integration_test.go",
+   "sha256": "fc2c1b3922026c308b7bc365f6f06f52f3cd4b621b3d4e3ad77c10e97e287c08",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/wl_metadata_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "4222ce6756fe1da9697415c5084870cdab2522ee",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/wl_metadata_test.go",
+   "sha256": "da87dbdd97dde4d2a084d3ab4c28ad654257733d7b380c21cf39c151e46b87f4",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/wl_package.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "f9f2a66e32e318211c2594f31562022e551fee4b",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/wl_package.go",
+   "sha256": "11376d71e124c407da5b181509e6e3ec603f3799aaf514ce88856905932a5767",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/wl_routes.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "c94612ef7405debb8e1a3c1ec08e18b861513ca3",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/wl_routes.go",
+   "sha256": "96d568e274911d69be759269523a0cf41c92c6bf0cf0d031db8ca6b134ac964c",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/wl_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "c97b794fdb680a69e5d50e1ecffa7165a0460fd4",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/wl_test.go",
+   "sha256": "c88732d6512264b84f2c3db95a87cf61c4a4780c824be55132b57694f096a789",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/wl_toggle.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "5911bd6244ad9267d079b76ddd7e0016e0ce8d21",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/wl_toggle.go",
+   "sha256": "9196a42c3a34fd9fc90da5b1b65f71ae9d4299dd6a7555c846b679904317829d",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/access.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "d4e9e3b9bd48f213771633761a8a332869cbac34",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/access.go",
+   "sha256": "8f15b4bb621f43f4755f0a085a572b879503919176dcbed3a7af8b143d0ba5c4",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/access_common.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "3adf4160e4d9da49611053fa65856bed52a33cf5",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/access_common.go",
+   "sha256": "b09bdaea3be88746d3b1ad273a347f176a263f66bfe340d341ce71db33969f1c",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/access_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "ce252ad6a08a16baf85e16fecb2100e9dfa5e52d",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/access_test.go",
+   "sha256": "ec5e8636fedefbe11588ff9d8e13523e2474be3a3d342a0756c0470f4680a127",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/at.go",
+   "source_ref": "E",
+   "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+   "source_blob": "a3b99ee6782785935559ff001c44a47d36bde6ff",
+   "class": "YE-only(Y=E)",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/at.go",
+   "sha256": "64cf1bc093a2079042af3a8ccc93ad72da8c272ae5318d4b45ebf531d71e881f",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/at_inherited_lock_test.go",
+   "source_ref": "E",
+   "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+   "source_blob": "eb136791f0e6ecef347eef770b1a8466de633cd3",
+   "class": "YE-only(Y=E)",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/at_inherited_lock_test.go",
+   "sha256": "20a8add640381460b5e741983f0e44db5da7e409944b3e485ddf9cc86e524d53",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/at_lock_test.go",
+   "source_ref": "E",
+   "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+   "source_blob": "1798164491b82cdb4bf1cc73e79d62cb7ce48461",
+   "class": "YE-only(Y=E)",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/at_lock_test.go",
+   "sha256": "497ae95c5c12716108b469f0ee8eba4b1ccb530e75a945ffe8b539b7a1898db6",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/auth.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "49e13f85035ffcb996d3309b33fe92583a8822ba",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/auth.go",
+   "sha256": "eb0807229a893e3ebdd9bf62c6d6221c9df02a972f41bb659200ec7cf30f7be5",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/backup.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "021c18f22c87cdcfb5467a8797a09c0f7dfb0fd4",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/backup.go",
+   "sha256": "60ccf3a47ffe5b133078c320e40dde50bb46afe05b21ee96e1c893e59a49e27b",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/backup_device.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "762abb2ff5be5f567685e14bca606bfb67fb9ffc",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/backup_device.go",
+   "sha256": "c222844cbe7474ce56008d8ca1defb1d6be3cbdb6dcde793a2ba7a2d35a44c1a",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/backup_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "e68f64c6d1b8eb105f8a94e53349eda0a2e6a2c0",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/backup_test.go",
+   "sha256": "a78e4bae4cd732891f77262996709a450dcc9df7b507a0c524ae7698c9a1e953",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/bands.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "a5625ee6c7b6999abe432aee1ad7f8dde2bf5d53",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/bands.go",
+   "sha256": "67633b4766a8ecafac33348fbba80ffd5059f3c4fb0ce91faff8c719a6b49b67",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/bootstrap/LICENSE.dropbear",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "a3edf7dbb7ef452a5d529eed8dbaa6ad954dfff2",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/bootstrap/LICENSE.dropbear",
+   "sha256": "a99ce657d790b761c132ee7e0de18edb437ae6361e536d991c6a12f36e770445",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/bootstrap/LICENSE.openssh",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "aeb3017e76c6ca6a53337dfb4af2f434e1628568",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/bootstrap/LICENSE.openssh",
+   "sha256": "5bb5b160726ef5756e4f32fe95b35249c294962419650f48d05134b486d27ccb",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/bootstrap/rc.local.tmpl",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "cd37c955e8a8680c9fa1bdcbe46f6a2680ebb9f2",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/bootstrap/rc.local.tmpl",
+   "sha256": "236725e97983e8cac5d55ffa88dff80e8f06569b31eee3a536e5c1c7efb2bf9d",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/bootstrap/y5-ssh.init",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "fe11f4e495633cf0d2f7559337b4581231626724",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/bootstrap/y5-ssh.init",
+   "sha256": "b224ae515493929bae106b131a0f82fe71c399d888cd6b7caf63904c2dc7c2b9",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/carriers.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "15a4292bf5fe8a7a3ca015135425ed1cc702e5b0",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/carriers.go",
+   "sha256": "ca4c70f29c63922110fb4abcd7d6584cb805638cc6f2df75ee433a03617f397e",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/cell.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "10f2b5e5e53d93643b620f831a85206065d76376",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/cell.go",
+   "sha256": "6d450c5d8ce3c75ff12ea7747557d882ee80bcd744b72cccc3a2348cc2554d16",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/cell_list_lock.go",
+   "source_ref": "E",
+   "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+   "source_blob": "200aa81013e21f56dcb181f079734947a4eb5e72",
+   "class": "YE-only(E-only)",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/cell_list_lock.go",
+   "sha256": "b7fa66a28e79fa277717a72d97349c44486b7e0f991f82d9a98c1f1d89b58a8f",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/cell_list_lock_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "752be5a187cb824b5f0dfef3faba241921ed903f",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/cell_list_lock_test.go",
+   "sha256": "9d4e12f5b0a6084c966c2f2c02e6ce6fd697a50bc4138b803c98a731d6c24ec5",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/cli.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "f5a566f459a4ba2c7c568b2bb6d19932b82f1cef",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/cli.go",
+   "sha256": "1368d506730ca9a316b389767751ee7318019596adab24c6142029eb2a6658eb",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/cli_device.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "57bc81e072d634938bddb4f47b1a965596452c6f",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/cli_device.go",
+   "sha256": "0783f26b960d6b8ac476e12299794a5f7f8252ff518343a47b0cba84e6499a0e",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/client.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "e1ce781b91b606a89ff9452212ddb7447e49b0b6",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/client.go",
+   "sha256": "a31e8541dd246a037c866a7372a1d1ff30e769f59cdcbcf52800c4505ca2056b",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/config.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "bb662d693df28976b22175edff760cc387d2332d",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/config.go",
+   "sha256": "af348b355d950a246a966c9a31bf80c983523994ea7887c1ffdae20047b3251e",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/device_jobs.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "f7a5a800f1535115be935d5717d63e11b403ae03",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/device_jobs.go",
+   "sha256": "de5f258a401f29f0d70cbc5b715ea6e25be76924ce32176a054244ccb96ff07d",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/device_jobs_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "9251eb71a1de18e76311ec48b38a71f80c849d8f",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/device_jobs_test.go",
+   "sha256": "5259bfaecff8d96ae93c1d3a370425e22f3867d3cdaa09d83f66201977a7bf6c",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/driver.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "c1745381d106a56476cc1f46d295a9daa84a07b7",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/driver.go",
+   "sha256": "4358d15e3a032d7a03a38d71803df2f3d0508df51f94a72e7ce1cdc1cf26a464",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/modem/build-cell-list-lock.sh",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "835c3218801bc69e007f044fb4fba85961181a77",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/modem/build-cell-list-lock.sh",
+   "sha256": "2f45f45893318189d9ea1e0c5d89142cbca3b03adf24ce9ebbbf9f896a2ff67c",
+   "mode": "100755"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/modem/build-network-scan.sh",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "0ab92630b49462251c382b12427c01a4d21da021",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/modem/build-network-scan.sh",
+   "sha256": "45c703362a7243b695e42d94cb2ba3c47d4c8a25d9a699f60b8bd8b0963f9fa7",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/modem/build.sh",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "c5e0759894f30a941058c3d997d2a937be3a047e",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/modem/build.sh",
+   "sha256": "6ad82a2ced682f71822c05f69066f5bfaaa011f3c61cefd6401d360562c5da2d",
+   "mode": "100755"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/modem/cell-list-lock.c",
+   "source_ref": "E",
+   "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+   "source_blob": "759f7de6f705c6df9c87c7adb70dee56488a59f4",
+   "class": "YE-only(E-only)",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/modem/cell-list-lock.c",
+   "sha256": "ff5b5f0364267931558d4d41d32bd8a34bc437964bcf35cb96cdf4bdcf3e3cd2",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/modem/mipc-neighbours.c",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "7681580a4cfd3701bd7dc955564e28e370f9f733",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/modem/mipc-neighbours.c",
+   "sha256": "457ef94a14df421eecbc22f8d15c98483a376ed0181584a910efa9d8bcd5529c",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/modem/mipc-probe.c",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "aee1faa05199dd6637043e470884bc9cc5da77cb",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/modem/mipc-probe.c",
+   "sha256": "e28b7e5f0f8590883b32f29ec875867228276b08973fb70731affad39cfe555e",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/modem/network-scan-native.c",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "97ef0f91ce14664a74cd595b9099f9c60a21b46a",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/modem/network-scan-native.c",
+   "sha256": "f8df81dbf8a8f3956fe5c271948fccf83dde9c6be342d02129e0442e9d020e04",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/modem/network-scan.c",
+   "source_ref": "E",
+   "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+   "source_blob": "7a860e8605b25ec3745841655066fd68f0656535",
+   "class": "YE-only(E-only)",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/modem/network-scan.c",
+   "sha256": "59959266c03b48906a811e75ba65863fff0cce08156637cb88382d4752177b57",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/modem/stub/mipc_stub.c",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "809a0b29a7c38e1feff28fcb83d0fd99e2e692ec",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/modem/stub/mipc_stub.c",
+   "sha256": "cbf3b36de0f716d43c6d5cda78e536f956a39db724ce27dd9e2fb2b8e1c0487b",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/modem/test-network-scan-native.py",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "50e1b0f436ba385089c5ba0bbe573f8bbd1caf7d",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/modem/test-network-scan-native.py",
+   "sha256": "69b3556d0bed7dca23a4144b3dd4e727ed8190d92990e46b83b6d433ac1de3c5",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/modem/test-network-scan.py",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "0081e2e932476eec4b0b9954cc62a0e4be5bf481",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/modem/test-network-scan.py",
+   "sha256": "91a284742120f1c127c831b1485778f98587a172697944d9ef6c2296217e98d0",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/native_radio_device.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "4c6a58e287698ed52c154a905f69e1284683467e",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/native_radio_device.go",
+   "sha256": "c0c7bd11dbf3850a03ac090f92a3fb3cc6fae5b023ad403061f4639ed57f13a5",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/native_radio_device_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "0acadca2b649d012d0ed4072d388581aa3715daa",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/native_radio_device_test.go",
+   "sha256": "060fbfb7e4dab34871bdba826983653a818c2ed1cf8dddec6bdbc0515ed06f74",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/neighbours.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "c08f3f51afdfd5e0aa3078d0da7153ae289d4e6f",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/neighbours.go",
+   "sha256": "68adfa61bb513cd37957d0e9e600955435800368d97c9da4a3e67610bba0e7da",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/network_scan.go",
+   "source_ref": "E",
+   "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+   "source_blob": "30faa678950519378bcb1373f9c3ac1c3d2d4bb7",
+   "class": "YE-only(E-only)",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/network_scan.go",
+   "sha256": "035ef926acb6fd882916d381322164d022ce77cf1351da783c99a4682c302348",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/network_scan_accumulate_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "02e3805e8cdd14500446a274b370ad2e5b23ebc5",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/network_scan_accumulate_test.go",
+   "sha256": "b9c5ea47872820290e0742e7cdb34ff5b4032955d0158642408925931fb587e0",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/network_scan_native.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "337a91070e63471e92f7c358e1a8d9ad05523f07",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/network_scan_native.go",
+   "sha256": "627902d577bafe43b43fffe5237fcb6a7822220fbbafd21a3018d5ddac2e6d7a",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/network_scan_native_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "86051e22cc0fca317c6fbd60681757fc20ad20b3",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/network_scan_native_test.go",
+   "sha256": "ff545bc07c870b98b38b1a23abb4b6c096118c94e04b6b78fcd54cdace45da5d",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/network_scan_survey_test.go",
+   "source_ref": "E",
+   "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+   "source_blob": "d505b74d1db08dd3f11aa32b07684d3ce49b5053",
+   "class": "YE-only(E-only)",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/network_scan_survey_test.go",
+   "sha256": "f2875ce55d4cf0d15dc1f0d87be676b7dbef746ad12843ca6139b0cfb55156fa",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/network_scan_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "2eca5afdded32710caf85785d0376bbc8052ce43",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/network_scan_test.go",
+   "sha256": "b79ebcb62cc4651983d7a69e0a19e3bd6f654388e5c4e9b9a2a3559a20e04514",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/open_local.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "90d97abc630d80f7338a389b5e85b0a0f79392a9",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/open_local.go",
+   "sha256": "0080efaf8d926947a36c68443f496e1addf6c9f591340e036ec8e437cd71df66",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/proc_other.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "ee73ec900d9e9d19055a0048f66bd4714cc2b2c0",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/proc_other.go",
+   "sha256": "821a461aff3b4ca72a8580f209a1bf79208a04b125397dc92e4bcf1fa304649e",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/proc_windows.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "b68779b93a6785a05782507856b452661dd21e41",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/proc_windows.go",
+   "sha256": "7de1c20897a74841296c9b7a6acd5d72dad18e0a44dd0c4600a90d4ea56c3f37",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/reconcile_desktop.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "0956da90248f4761369871237c7a1ce2b2bd0b16",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/reconcile_desktop.go",
+   "sha256": "db98d94387e4b8594129f287ab7d54134176c80559e6fd9e189060288bc8bfec",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/reconcile_device.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "f68a88170d2838ae3993f488ed93df5d118413ab",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/reconcile_device.go",
+   "sha256": "77216d8a53a46c7e25a9e90e1910eb2b6c739d11643ecfe5641be67fd4173f84",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/routes.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "2ca1f064d0a2aea39904a4c9153a5ec8ca4e88a0",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/routes.go",
+   "sha256": "d3c726bc658a143f4b1cf8fbee9ad566d45d923ab2ae04b205f06b58b661739c",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/routes_access.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "9ba48f41498ad96e854324fdd4b3ee20b46b9054",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/routes_access.go",
+   "sha256": "bf8eb2b659eebe2b7745311043c7c88b1eea0921c5056d223cd62aa2568f730e",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/routes_access_device.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "2cf7cf1f44be901a8872e26062345deb49aab3a6",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/routes_access_device.go",
+   "sha256": "0fc23a030ea345fe1b700b4cb51ee433768562808226585578d67c25d81b70f8",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/rxpaths.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "35030553602ed943919ce774b2cff3c64426aed7",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/rxpaths.go",
+   "sha256": "b59ddba30c107619545b2cfec723198d28602850452c7106da4856a2c643e9ea",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/rxpaths_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "cae38b709a76d885fb7e5101bb345d5c449854af",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/rxpaths_test.go",
+   "sha256": "72eff8c66a5997753c080f1253381aafa8752c582e6e1bd29b3c83d5501c5a10",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/sdk_profile_test.go",
+   "source_ref": "E",
+   "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+   "source_blob": "38f4874a5c2fcdb8b36ead20fec45f55c5e71349",
+   "class": "YE-only(E-only)",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/sdk_profile_test.go",
+   "sha256": "d94dca617f4f3171dab26db9684b23986f187b61db5ed291c13be23a6fb2ec2e",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/status.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "93fd4748f41d9c7a20d0912f22891f9bc3496447",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/status.go",
+   "sha256": "935e369f43da00911d108953a263c50903042c10e8887d22c1b081216f6a8c7e",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/status_full.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "a43d4a34815e38f3733d9dfc3eb61277221bcbcf",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/status_full.go",
+   "sha256": "47097b7ef0d1db9f54108a0d200f766a7bab421f05d2bda91b666c91331beaaf",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/testdata/scan/README.md",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "1b7b248e8c10a2261f1ac0ee8e98c6529f69f73f",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/testdata/scan/README.md",
+   "sha256": "ca6159164b13730b1cbc0f0a0ed4a2ea8494faf51579c95739b81d10d917920c",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/transport.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "4e464969204068d40ee474a20a403156ed9f54a0",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/transport.go",
+   "sha256": "4b862ba51d2b8814211de993f9014a31fef5995e8a7958d842f763130674d084",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/transport_device.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "85f17f815f28319beff2cb7c077bc11ff2152b0b",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/transport_device.go",
+   "sha256": "544601ead44375e9ea1a85fad50316b93a40fb009d802019e9ce3ed6ae443853",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/transport_device_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "19a458ebf95c2409acc799f109bb575fc7f5198e",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/transport_device_test.go",
+   "sha256": "a62e9f33d85928d18b5fc22eb41c4e378a8dba325169b8027a7d9d90043635cd",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/util.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "08b7be0efec4ddf3d1bbab16922c201a23ee999a",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/util.go",
+   "sha256": "52951266a20888cf25dc8cf260a9d43585442106653c20781b13c36372b24d79",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/webadmin.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "9011b709db654eace184292f347381d3fd1e1c89",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/webadmin.go",
+   "sha256": "600ecd3c12a99877e6d201330b151a0bc8bae502de713bbfdcede7a5b8305010",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/webadmin_device.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "c87c3f7065013b611a01f5fedb01da9d19385ca4",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/webadmin_device.go",
+   "sha256": "c3c2affbfb6394ad2ebf9ed56169103e12cc8cd84c3d10aed507e0303bccb7fa",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/webadmin_ssh.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "f0c2a2453be3da35782cfc1edae138c2ef9a10b2",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/webadmin_ssh.go",
+   "sha256": "cc38410672080e8e44f59e3716d904ad5c97fd5a91e2b5dc8821addb2e826056",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/webadmin_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "d539d4880885a7f59875f5080a819c099e163c58",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/webadmin_test.go",
+   "sha256": "3ca8af232e8ba3597515332ebea5bc1da9645ea1821a1a44a6db131cbb14310b",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/wl.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "421bafdeb6e880e6e3d5c5e6a671457055684df0",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/wl.go",
+   "sha256": "87132e6282f8920878f705c386239e4c1447ec42948c17131a1abc689066a64a",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/wl_cmd.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "89d00e93c3bce5cafd1d70c6e1fa1399db2fbb76",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/wl_cmd.go",
+   "sha256": "bb7b0d7925d7a2eca9cb2c75ad9a84f57a3e7a98c7e759e12353a21820b1694b",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/wl_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "99a8f28f0f025fcaaa9e24b3baa0cfbc84cf7fd5",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/wl_test.go",
+   "sha256": "035d7e5b6630e09b525b4f16ead29d072a6d3401fc543450495e6db15b85a2bd",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/wl_toggle.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "1acdff716e8c3094528b1878fad291492b6da329",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/wl_toggle.go",
+   "sha256": "27ffe9f2b621c9fb192bf892bd314b72c40db6ba2850cf975bd146c19d70c8b3",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/y5ctl.json",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "f4c26dd3d7afcc4114f7a28d782345315b5dce0d",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/y5ctl.json",
+   "sha256": "6fc52a1301ffa6974cd044a8bbc8ee4069db6836c345da91830503129717424b",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/go.mod",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "d27593890b5e6a37f88ff808831b09788c5e7d2a",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/go.mod",
+   "sha256": "07768358352a7c7ce8ec4dcb2ea8c6731aaf5602f959c86685d09c7e5dceb35b",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/go.sum",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "60047b24f090dfc3a28f99bac836d744d4829551",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/go.sum",
+   "sha256": "f6b5fba884d01c91f7fea02cd446adc92b860481046182d61c8dad7d459bb0db",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/celllist/celllist.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "638f98cb8913d635948444919757426be0b72af9",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/mc7510/celllist/celllist.go",
+   "sha256": "587b5a8e8275f8ebc00a47c66971cdc53e69964f829727c6bc5df77d500b4a63",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/celllist/celllist_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "129ef7695aa62ce790a72bd96e0e11c52f14ab12",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/mc7510/celllist/celllist_test.go",
+   "sha256": "3698d11a06f550a1b646ce42d39aa3c9e0ed007e43185aa4e03eb652693b2401",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/cellular/cellular.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "554cd65593097aae0300c0e1313989c38dfbe8d8",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/cellular/cellular.go",
+   "sha256": "b1b879f6a939e67430320a8c7a10d3808e6e516f33709b2cb9564b7ceb5dedd9",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/cellular/cellular_test.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "1bce393a38ea56bc9d3d4832ac31f6c6189280fb",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/cellular/cellular_test.go",
+   "sha256": "da1ecbb6d2ef5b50d1ba41a34f21d4b9dc840ce5285043b4fbc6954465053297",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/cellular/store.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "e9bc6ca6e3604992b20213603d4ef3e81b1b4dfb",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/cellular/store.go",
+   "sha256": "fd0c054fe4dbb6f9f1bbb92da83c2088f904a7d9f4b6d054a29bf86cf8ac9954",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/control/control.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "4ef2ba3db9fca55d281c70844d710454f40c262c",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/control/control.go",
+   "sha256": "0735294881a9f615b0ac0c6addb5922f86a262dcc2a1b3c9a62903051868b49b",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/control/control_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "3e43c60c50984e7549a0698ef343efbc4525977b",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/mc7510/control/control_test.go",
+   "sha256": "ce7d9f4d4c4c50090056411238b99e011e8b50360f70ddb13358e293c7f76e48",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/control/journal.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "7e244363ffb1063e56c8b1094c393af1224df146",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/mc7510/control/journal.go",
+   "sha256": "3f1d49b3adca9917867a9763ebabfea266fb78c2dd6183ea11908a966f8cdf1f",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/control/sim/sim.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "0f1a82987b05e8163d418dfc1524fc37b1be1575",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/mc7510/control/sim/sim.go",
+   "sha256": "66da9a4d24090aceb23b7abe1bc3111ca0786f7895e7fcb3b439b2ae944d2051",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/control/sim/zte.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "9f32c1a6c24eecd6bb6540e26ddf9681f412dc66",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/control/sim/zte.go",
+   "sha256": "34f0b50aec5b2ed28ef0ba8956e5cf57902fd36dd114c60f30fb2f589dddbe97",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/modem/modem.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "ef4c98acccb969c6d5cf66e53d9524d282cfa5b9",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/modem/modem.go",
+   "sha256": "6a9a79e93914c06da664b3c1c8249ef2458b50244e68e8fa92e873ffa3413240",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/modem/modem_test.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "e59da91c05dc20faf727f5a233bb6687fb5ed039",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/modem/modem_test.go",
+   "sha256": "8ace6aed3a2664d19765b20e52a843230ebd3ab6c9d3094edc88647e1c2af385",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/modem/result_regression_test.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "0f66c5f40cddf0f938956d7567a143e27854027c",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/modem/result_regression_test.go",
+   "sha256": "34a8bbbadd5dd9ede1202237817f18ca0aeefabe12fd6c9237b825c890001a41",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/modem/uci_guest_test.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "de74006fa49311285a6dae5437cd2be1efb0d6fa",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/modem/uci_guest_test.go",
+   "sha256": "26f93d57d57d16bba72aaf864107c3f0a071aa3bcf581f9dc5604acf66428502",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/modem/uci_legacy.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "c5a9156244f9edf68d57800c9d93b30ca7ee5937",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/modem/uci_legacy.go",
+   "sha256": "52251630da25193dda869ef1bd5259bd9db55c6bbab09db3ac7e2d21619df54e",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/modem/uci_native.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "e08c5182f8ff4f37bb5cdc5ebdf2baf3a9a5ec87",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/modem/uci_native.go",
+   "sha256": "3a826b50486c5fb947a18fc9a0bae2a394e57a58470ada800eeb94dde0271f76",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/modem/uci_native_test.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "54a628dd530012b04c5bd3d55c9d8c592a3d35dd",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/modem/uci_native_test.go",
+   "sha256": "967cff9427601d5dacdf58450fe2a9ef71e17641c7a8dbebfebe642bad6a674f",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/read/controls.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "c39d749fc90e2982adb19bcb990c35fcf49cad66",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/read/controls.go",
+   "sha256": "f569762794e9363ba6b0730c878450eaa0e7a85547d8b53a5210755d0acc8141",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/read/controls_test.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "f4c6da1e6af20fe180bca3ee8200357353f0574f",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/read/controls_test.go",
+   "sha256": "3bfacd8215374bc567c18d185bbe82955363aace535c0a88bc9049bfd18862c9",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/read/reference_regression_test.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "986420a1bc0d85c2d4cc5c211ebb9da792e76020",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/read/reference_regression_test.go",
+   "sha256": "60ae7d131d26fb50050d3cab447ed535082cca442052721e824c109623de680d",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/read/status.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "a05e7bdb64f0cca1f5a855d5cf16ed22f5c70a25",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/read/status.go",
+   "sha256": "35fbde8ef7ee99d04dcd2f07389c600b26ff950c24b8a67d2c5bdda1313d8f4e",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/read/status_test.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "afd7e3d6da6a9db526feef1b2256f68270c1eb0d",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/read/status_test.go",
+   "sha256": "525d25eb9340972a39fd31c20773deb03df242e4b7badd4b8461c206fba0cf46",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/scan/decode.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "5d7054f4745d6489f3edb260a1a3389be53493fa",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/mc7510/scan/decode.go",
+   "sha256": "515dd640a3491201b598a08bfb64e8880546d678f8ffa86e5562ad723cc8c521",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/scan/scan.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "17ed7d87458e2f99d047dc9f16911ad77f84cf85",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/scan/scan.go",
+   "sha256": "c0715155dd602cf6dcca2175bb4984028350a9ac717ac994b47fbd936d1348a8",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/scan/scan_test.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "52efa9712ed3905a42f6a22ed4f9190229875e0c",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/scan/scan_test.go",
+   "sha256": "aba710cbc9557884843948a7fa769661c106ddd6186be08b574726f359a7b9f8",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/whitelist/activation.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "fc0495cc25a990529d593ede401929b404e88448",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/whitelist/activation.go",
+   "sha256": "b7e537dd90b40bc888db4d81f6bc8863c995a226e43cb86b1e8e8608d8b24eed",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/whitelist/activation_test.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "9442361c75801e8017bd19e1693231883403a458",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/whitelist/activation_test.go",
+   "sha256": "92f253f367469b8f1f62bdac02879c42f12549c9f24e4e741b6e9340c21bf6a9",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/whitelist/package.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "12ead960cd67717b8b1119f84a965928a46304af",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/whitelist/package.go",
+   "sha256": "48170e40e011183db4e1aec5b6c54b8e430ca5fdd122b92134b0bfa187bf4c33",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/whitelist/preserve.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "05b8bf2bf2c22f3149bf8edb97773146cf7a8a3e",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/whitelist/preserve.go",
+   "sha256": "b085102cdcd485c075bf2052c733c6081d6a34ce5f7af87435f3bcadb006f108",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/whitelist/preserve_test.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "669736de5c85332613be13a6e8b86c8acdd24b99",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/whitelist/preserve_test.go",
+   "sha256": "c5674de629e65a97e825b7d022903f0b24c55feb8f5d69d6035609421d1a3ef7",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/whitelist/whitelist.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "6ac0b5ba3685c806eaac9339718d7863ff685269",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/whitelist/whitelist.go",
+   "sha256": "d39310dbbfbe7b504d04df79d16227cdcbc87e2016d7b8912e83051b6f813722",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/whitelist/whitelist_test.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "85231b4caaaf0391e1cf5c5a796d00433e591ae1",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/whitelist/whitelist_test.go",
+   "sha256": "67b8a18d43fdef1a9c6b97fc363a0c59cf4554f7556de693acf965af21670137",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/write/plan.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "f8d4b3046c1d65153d7c78b58b2b80040da7d3e7",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/write/plan.go",
+   "sha256": "8147853892ae7246320d0ef806f5d8b5bd342f78cef018b825cc857b001377cb",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mc7510/write/write.go",
+   "source_ref": "M",
+   "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+   "source_blob": "27dfc711027781f90337cbc62fe39ef9d175f3df",
+   "class": "M-only",
+   "dest_path": "product/superconsole/radio/engine/mc7510/write/write.go",
+   "sha256": "b70153a262af5b2b2109e611e77f1b0c1047f2dacdc642031d9bc024d2188e8c",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mtkca/ca.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "4f90808dd36d2945d570fbdd64040d2869b09e7b",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/mtkca/ca.go",
+   "sha256": "a97c13e3e81ed6da4527c2694ec24db9b870f542cb0747d28cdeca3f22e82e16",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mtkca/ca_test.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "c28329ed8e8507c27e889287ecb617b6c243ad92",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/mtkca/ca_test.go",
+   "sha256": "4b4176871e4857e4b820b56b5668187c90c86df7ebd575a64ea13571b6f1bd73",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mtkphy/bandmask.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "2582aa3b53a97adfa0f7271006ef75a6b1de93d3",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/mtkphy/bandmask.go",
+   "sha256": "76c76fda85ccfba39963f88a68fce6e343b9296f88911c848a8d1ac85d37bbfc",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mtkphy/bands.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "2b7963d39ab1635c131ccdcd6803da42f4a4c625",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/mtkphy/bands.go",
+   "sha256": "b2641f829d99d033407d1d01380c184e7414944cca3849fe396f6bd153222b1c",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mtkphy/carriers.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "d8594958d6f9b760f9d3b32effcc1a7e843cb1ac",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/mtkphy/carriers.go",
+   "sha256": "554e0435abe68effdb78f3d461c0ad0bf610d9462bb8afe5c0800a8fdb0ee7e9",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mtkphy/doc.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "4ad87e8dabe7e6d4633a37461360f7a6c719ec7a",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/mtkphy/doc.go",
+   "sha256": "46595ff5ea4d44ce7e5f4cf089cabc95c17a0b69a4ab95f68efab8a42aa33abc",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mtkphy/measurement.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "acef9957af2a85e2bee1b4e7af4f1e21ba5cd4f2",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/mtkphy/measurement.go",
+   "sha256": "50666d525790d4b34201c4522bc401875b187ab4f333e363afaecdcc7248c4e7",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mtkphy/rxpaths.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "b19192831511e12741c1d4ea14f2351f412be0d3",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/mtkphy/rxpaths.go",
+   "sha256": "8632edd6123bf37d94f45f41b4b763a69deae23648b8753e80278a298cedc2e6",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/engine/mtkphy/whitelist.go",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "b29a2016bcf8ee1e649e7e895d9d25fb8f6e2bd0",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/engine/mtkphy/whitelist.go",
+   "sha256": "48041cd5bc4c06ae4b096d6e4ba345dda2b21ee1ec1fdaaef4c2d9a66ebc02b8",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/first-read.lua",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "7d21ed7ba30e0e1e46eb5ddab2cfe7b0b33acfdd",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/first-read.lua",
+   "sha256": "dcfc8a8c0abf5137c902fb1a6d7af7e8b4b75580f9796356a9f98dee7241635a",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/provider-epoch.h",
+   "source_ref": "E",
+   "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+   "source_blob": "74ec64f4882f72e8de2bdadacf76613db6b1d853",
+   "class": "YE-only(Y=E)",
+   "dest_path": "product/superconsole/radio/provider-epoch.h",
+   "sha256": "545b5a85778337da7423e595e268af22734a073b673ee6d9fa8e59189597dd6a",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/radio-acceptance.lua",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "87b97bf23426f60f1edace9bf479f5e1d927bed3",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/radio-acceptance.lua",
+   "sha256": "cc560ac4509276c6170ff79d899b21fd9ed49f1cce59420e7ca7c9f1cf7b8952",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/radio-config.c",
+   "source_ref": "E",
+   "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+   "source_blob": "11ea1cd83df74330598af9dec0607b36d1b061ee",
+   "class": "YE-only(E-only)",
+   "dest_path": "product/superconsole/radio/radio-config.c",
+   "sha256": "a5e55dc05427ed0f5190d7abc06b6cf41eb0baeb56f02b6a826a3e356cfd6b10",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/radio-first-read-run.c",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "f5915ebaa49699f47324854c549b323c769505fd",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/radio-first-read-run.c",
+   "sha256": "c39fda22bb2b4717dfae9717bc459dfedee4d6d0f08945def9ecdede08d00476",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/radio-profile.h",
+   "source_ref": "E",
+   "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+   "source_blob": "7d41f402c96f54605590b56dc13bc026384f75cb",
+   "class": "YE-only(E-only)",
+   "dest_path": "product/superconsole/radio/radio-profile.h",
+   "sha256": "d54d63a219fe9311b66a719d3e9d0eb35b8a6d34a916793442cf3039944c70cc",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/radio-reader.lua",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "8c6a94c9c548d870607b685007724b10e5e202d1",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/radio-reader.lua",
+   "sha256": "535f3626774e69a5db7b874294c0b21acb29f79e35329ddd14c8e98e2a5afb43",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/radio-snapshot.c",
+   "source_ref": "E",
+   "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+   "source_blob": "079fa7c7f95d28ba1c212bfff56e62c3c9a7a2b2",
+   "class": "YE-only(E-only)",
+   "dest_path": "product/superconsole/radio/radio-snapshot.c",
+   "sha256": "861229da7cd63f6c1912a27c28010ea92f6444560f7aa55cdb24065c152f9d5c",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/rollback-first-read.lua",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "2fc621de8a220de84b225f7cf28733003604c29e",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/rollback-first-read.lua",
+   "sha256": "b1bd94e1a5af32ee1bc9c1106ebe0f1a49307c31a64860691b1dce6843d409f3",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/sms-backlog.h",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "bc6d1dc656a39a315540913c5303e6434d96aac9",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/sms-backlog.h",
+   "sha256": "757aa2699d0d727901a9e3a004e881a51304cc49460c5bab2383f36a3015884a",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/sms-read-gate.h",
+   "source_ref": "E",
+   "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+   "source_blob": "cb87cabd96625ae8611a51d180c267afe2501bed",
+   "class": "YE-only(E-only)",
+   "dest_path": "product/superconsole/radio/sms-read-gate.h",
+   "sha256": "a6394affa1d63ba1f075bc43896cae94f3cd0f80039a2228ec1017d3fd577a4f",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/sms-read.c",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "f6cd6f8b959b7b45d20387d4820d658552cef46a",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/sms-read.c",
+   "sha256": "3b7512519a2b0bea120a3ba805c397c5462cf95b063e3b7677bf40c3b4cea5b5",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/sms-receive.c",
+   "source_ref": "E",
+   "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+   "source_blob": "1946b72ed61cb37f19bf47a4417fad3e0199cefe",
+   "class": "YE-only(Y=E)",
+   "dest_path": "product/superconsole/radio/sms-receive.c",
+   "sha256": "203ba58ffd1552ad28b4d62538c2f9372ab2a36e3ef84371f949f95af803bda5",
+   "mode": "100644"
+  },
+  {
+   "source_path": "device/radio/sms-write.c",
+   "source_ref": "B",
+   "source_commit": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+   "source_blob": "92ffcb92c214b705fdb2ff2ceb8557f81eab1bba",
+   "class": "common",
+   "dest_path": "product/superconsole/radio/sms-write.c",
+   "sha256": "6852641b6145844585dc0ca77f33bb7fbeae0a443c68af68d335974ec3e570be",
+   "mode": "100644"
+  }
+ ],
+ "excluded_private": [
+  {
+   "source_path": "device/radio/engine/core/testdata/mc7510-p35-direct-lte-partial.bin",
+   "source_blob": "91a8f3ee7e4966a9c5d069c554eb61cbb82c87e9",
+   "dest_path": "product/superconsole/radio/engine/core/testdata/mc7510-p35-direct-lte-partial.bin",
+   "sha256": "6af43d1b697ac92b50900a345c8e6395dd7430411c57d368a481c95bef5c541e",
+   "size": 2776
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/bootstrap/dropbear",
+   "source_blob": "a3b9c25f173915fa2a7f49675a4b71d5ade240c5",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/bootstrap/dropbear",
+   "sha256": "6dc9fe73441f7db4fcb8b64ff231a9e1eca20d620b246a9bca78999cc9be0585",
+   "size": 174728
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/bootstrap/sftp-server",
+   "source_blob": "bbcd3b913bc78ae391658d8ea2bc6222d50df1d8",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/bootstrap/sftp-server",
+   "sha256": "d861bc4435584a89a3910096bf3278b153f2189ec2e865dcc9ba985006a4e2df",
+   "size": 441440
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/cell-lock-native.aarch64",
+   "source_blob": "bd48e170e7ce58db8273694a4ea40dd33792da98",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/cell-lock-native.aarch64",
+   "sha256": "1f6b3fc46fa8c076e87b768be0ed34c9608a6e9573fc91d65f86c23bf08f8422",
+   "size": 29544
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/network-scan-bound.aarch64",
+   "source_blob": "1e987e3f52fa434115cfce077754d67ee3645ab8",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/network-scan-bound.aarch64",
+   "sha256": "ffa45dc874468f2d0c2c5a16cadf37ac43df9ce58e33409d65a5c388234aa93f",
+   "size": 70424
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/network-scan-native.aarch64",
+   "source_blob": "c19059b5d4207e1f05cda562b3d54f5b6710986f",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/network-scan-native.aarch64",
+   "sha256": "812fe3a8b9cb242f390d659facbeec5a576ccd9a0135886d39445cda758ae9d0",
+   "size": 33768
+  },
+  {
+   "source_path": "device/radio/engine/drivers/mc7510/network-scan.so",
+   "source_blob": "6a4ac046ba129979bbba624abed0bf6d4f44bed1",
+   "dest_path": "product/superconsole/radio/engine/drivers/mc7510/network-scan.so",
+   "sha256": "06e7566c3522b4ba3d0cd61295e2db337384bc31c1cfe24e01a9750ad4866545",
+   "size": 72368
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/bootstrap/dropbear",
+   "source_blob": "e1b40ef42926ba7e0aa155d36045a7b0151814cf",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/bootstrap/dropbear",
+   "sha256": "694069d4fdf8bf7ed8b11e601024be1252d0ed7b47654f64f45c58539f606483",
+   "size": 523848
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/bootstrap/dropbearkey",
+   "source_blob": "27557ac749138795841965b7a9444f5bcdb1268d",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/bootstrap/dropbearkey",
+   "sha256": "73cdb3079fe2a2c853e5dd1daf2d67586063e439b4a2f99fb69b84ee3af414e3",
+   "size": 394168
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/bootstrap/sftp-server",
+   "source_blob": "bbcd3b913bc78ae391658d8ea2bc6222d50df1d8",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/bootstrap/sftp-server",
+   "sha256": "d861bc4435584a89a3910096bf3278b153f2189ec2e865dcc9ba985006a4e2df",
+   "size": 441440
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/cell-list-lock.aarch64",
+   "source_blob": "65f3dd8fa80aac83fb4abe2c027f99456451fb18",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/cell-list-lock.aarch64",
+   "sha256": "e05fb1cdf4eefa890752d07bb8a79732fa9d7611e2c4f2d9f556dedda9db8126",
+   "size": 6480
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/mipc-neighbours.aarch64",
+   "source_blob": "0a23fe00b7b49d9792d6d460062784a28611e1fa",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/mipc-neighbours.aarch64",
+   "sha256": "f377c8a3e100283af1ab21c847d78dbada20ad72f10020c8910087f1bebd2440",
+   "size": 5296
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/modem/mipc-neighbours.aarch64",
+   "source_blob": "0a23fe00b7b49d9792d6d460062784a28611e1fa",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/modem/mipc-neighbours.aarch64",
+   "sha256": "f377c8a3e100283af1ab21c847d78dbada20ad72f10020c8910087f1bebd2440",
+   "size": 5296
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/network-scan-native.aarch64",
+   "source_blob": "cba75744e0deb13a00f36d30b82ae712b115ab28",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/network-scan-native.aarch64",
+   "sha256": "917142c6521bac8f15f501a8e2625aa1e029ee3c30a6dd726237e990506f9506",
+   "size": 7064
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/network-scan.aarch64",
+   "source_blob": "d291052519344ca8fc0eca5da1a49fd18ba22fed",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/network-scan.aarch64",
+   "sha256": "06be1e935bb363af9f46007ccc36bd07bf565a4738e45c02de57fab92a37f350",
+   "size": 6736
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/testdata/scan/failed.bin",
+   "source_blob": "82a8f82c78db29490d4f7e1fdbcd3e2cbcd80a50",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/testdata/scan/failed.bin",
+   "sha256": "df371b15ee00a0262eeb3ed9f1d756411b989823840942fa3e587eb002c69ac5",
+   "size": 4552
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/testdata/scan/lte-partial.bin",
+   "source_blob": "a3981f0191a0fce86f6f98365b0d8c471d1e0d18",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/testdata/scan/lte-partial.bin",
+   "sha256": "1e0921b284a9b6310babcbc7de6fdcce8f1c96d947eaa7a162e044a4542914df",
+   "size": 4552
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/testdata/scan/native/native-both-all-20261015T091634Z.bin",
+   "source_blob": "eeac582b79d9ae14bfccdefa2bbd4f1399d0206c",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/testdata/scan/native/native-both-all-20261015T091634Z.bin",
+   "sha256": "29908660e7cc4301038e7c9c1532182074fd2a48815e7d21d5bc2cf1ace558d4",
+   "size": 2672
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/testdata/scan/native/native-both-configured-20261015T091149Z.bin",
+   "source_blob": "7c93d24418e0a8fc94c1c8426ebde3fde439520b",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/testdata/scan/native/native-both-configured-20261015T091149Z.bin",
+   "sha256": "548fe8cd9766449f9df69610481ccd7eccb2bd476228338a3213d84db80a63cf",
+   "size": 2896
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/testdata/scan/native/native-both-configured-20261015T091427Z.bin",
+   "source_blob": "5f3f4ae28e2a686609cd92a777a96ffde754ea1f",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/testdata/scan/native/native-both-configured-20261015T091427Z.bin",
+   "sha256": "49ba8db9b29d617319432139a78a7b4e3ad06a1d3b574c07946abd27689d0966",
+   "size": 3088
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/testdata/scan/native/native-nr-28-20261015T015805Z.bin",
+   "source_blob": "302df79ed6f918cf67eff3cc72af3d4606777358",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/testdata/scan/native/native-nr-28-20261015T015805Z.bin",
+   "sha256": "381a7873ecfeaabfe81b0887865fa36736af0ed7ddc2df97aab9b1af502071d3",
+   "size": 184
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/testdata/scan/native/native-nr-28-78-20261015T014815Z.bin",
+   "source_blob": "97b5d4c749a6a8afba43859589b333ea25c1f3ab",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/testdata/scan/native/native-nr-28-78-20261015T014815Z.bin",
+   "sha256": "c126b06d917ec7dc830c8472a34cf934c585dcfae985062fb626703062a08c51",
+   "size": 184
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/testdata/scan/native/native-nr-all-20261015T015027Z.bin",
+   "source_blob": "514438ecdb7d556445ed74fb61c024d0c0e35f54",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/testdata/scan/native/native-nr-all-20261015T015027Z.bin",
+   "sha256": "8dab6ced00abee2ab4fefc6e3689203c726e5ee5dd619ffac092296fd6fbcb4a",
+   "size": 24
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/testdata/scan/native/native-nr-configured-20261015T015534Z.bin",
+   "source_blob": "514438ecdb7d556445ed74fb61c024d0c0e35f54",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/testdata/scan/native/native-nr-configured-20261015T015534Z.bin",
+   "sha256": "8dab6ced00abee2ab4fefc6e3689203c726e5ee5dd619ffac092296fd6fbcb4a",
+   "size": 24
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/testdata/scan/native/native-nr-configured-20261015T084038Z.bin",
+   "source_blob": "0be0e91cacac0ee5b6db7e8b4a57565a2a5d2e4d",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/testdata/scan/native/native-nr-configured-20261015T084038Z.bin",
+   "sha256": "7033e437f711d385bcf205bc627bf33efce89722a76a8c9fefc1e4ed93b143f5",
+   "size": 184
+  },
+  {
+   "source_path": "device/radio/engine/drivers/y5/testdata/scan/nr-partial.bin",
+   "source_blob": "b478d12c05dd14b37b47970241b3956ed189d17f",
+   "dest_path": "product/superconsole/radio/engine/drivers/y5/testdata/scan/nr-partial.bin",
+   "sha256": "5f6ad47c67d8cc3810864daa2f11d8c1b050168b41556def0c28de36dc3d3ccb",
+   "size": 4552
+  }
+ ],
+ "private_cas": {
+  "catalogue_id": "radio-engine-heritage-private-v1",
+  "sha256": "52b9887b129f1cbcf26b888179c19f40036903818bd592920c518e023b587a8a",
+  "restore": "python3 -I tools/restore-private-inputs.py radio-engine"
+ },
+ "notes": [
+  "Binaries (prebuilt vendor-linked helpers, bootstrap dropbear/sftp-server, Y5 scan captures) are not in Git; restore them from the CAS before building.",
+  "One Go test hard-codes a cell identity taken from a live capture; acceptable in this private repository, to be replaced by synthetic data when the T750 provider is refactored.",
+  "MC7510 driver captures listed in drivers/mc7510/testdata.lock.json were not found on the host or NAS (IN-19); those tests fail by design until restored."
+ ]
+}

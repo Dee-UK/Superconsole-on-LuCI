@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "job": "er701-kernel-20261126t132314z-86ae",
+  "entries": 110295,
+  "all-archive-members-verified": true,
+  "guest-state-unchanged-after-cache": true,
+  "scope": "Exact engineering source/debug state, not a product/firmware input",
+  "files": {
+    "er701-kernel3-86ae-engineering.json": {
+      "sha256": "f412260661f5f1a9531a353fa50ee8bf8778e47eec4daa52c97698a1843f5d90",
+      "bytes": 18967267
+    },
+    "er701-kernel3-86ae-engineering.tar.zst": {
+      "sha256": "053ea68cc1db2ecf306ed929dc04026843bb7604c8b60672ffcfee73f594b971",
+      "bytes": 459389106
+    }
+  },
+  "observed-date": "2026-11-28",
+  "independent-NAS-retrieval-and-sha256-verification": true,
+  "cache-cas-id": "er701-kernel3-86ae-engineering-state-v1",
+  "inventory-cas-id": "er701-kernel3-86ae-engineering-inventory-v1",
+  "preserved-paths": [
+    "work/source/linux",
+    "work/output"
+  ],
+  "omitted-generated-link": "output/source -> /work/source/linux",
+  "remaining-workspace-coverage": "Legacy bootstrap and original input files remain immutable in er701-kernel3-inputs; all original compiled cohort artifacts remain independently NAS preserved.",
+  "accepted-or-frozen-cohorts-changed": false,
+  "failed-or-active-workspaces-affected": false,
+  "release-condition": "Official successful-workspace unpin only after this exact NAS preservation record is committed and pushed; controller release re-verification remains mandatory."
+}

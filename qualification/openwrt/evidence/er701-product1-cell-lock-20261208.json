@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "record": "er701-product1-cell-lock-20261208",
+  "device": "ER701 (nsmith1979's unit), slot B product image",
+  "branch": "nsmith1979/er701-bringup",
+  "commits": ["90ef5ca2", "1a274bdd"],
+  "radiod_sha256_prefix": "de86c9eefad97cb5",
+  "status": "observed",
+  "observed": {
+    "date": "2026-12-08T08:06Z",
+    "path": "ubus superconsole.radio plan_config + set_locks (kind cells) -> provider mediatek-t830 control engine (journaled job) -> radio-control set-cell-lock (platform package) -> readback -> reconnect check",
+    "lock": {
+      "request": "4G LTE slot, serving primary cell (EARFCN 223, band 1)",
+      "job_result": "verified (read back and matched)",
+      "modem_after": "lock enabled, LTE, channel and PCI as requested",
+      "locks_read": "slot lte state reported with the requested channel and PCI",
+      "internet_while_locked": true
+    },
+    "unlock": {
+      "job_result": "verified",
+      "modem_after": "no lock; mode and LTE bands unchanged",
+      "internet_after": true
+    },
+    "cells_change_type": "left enabled after both changes completed"
+  },
+  "defects_found_and_fixed": [
+    "reconnect check required operstate up; ccmni reports unknown, so a successful lock was restored as 'connection did not return' (now: an up, running ccmni interface with a non-link-local IPv4 address)"
+  ],
+  "not_qualified": [
+    "5G (NR SA) cell lock",
+    "locking to a cell other than the serving one",
+    "multi-cell lists",
+    "lock persistence across modem or router restart",
+    "APK packaging (bring-up overlay install)"
+  ]
+}

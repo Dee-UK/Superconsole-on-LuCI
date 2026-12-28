@@ -1,0 +1,22 @@
+{
+ "error": null,
+ "observed_at": 1796002350,
+ "ok": true,
+ "provider": "mediatek-t750",
+ "value": {
+  "job": {
+   "created_at": 1796002350,
+   "detail": {
+    "message": null,
+    "recovery": null,
+    "result": null
+   },
+   "finished_at": null,
+   "id": "1796002350-12044",
+   "kind": "radio.cell_lock",
+   "outcome": null,
+   "state": "running"
+  }
+ },
+ "version": 3
+}

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SuperConsole · Radio assessment replay</title>
+<style>
+:root{--ink:#132e42;--slate:#476073;--teal:#006858;--accent:#097d6c;--blue:#205ba4;--line:#dce4e8;--soft:#f2f6f8;--paper:#fff;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,.wrap,footer{width:min(1320px,94%);margin:auto}header{background:#102f43;color:white}
+nav,.flex,.controls,.timeline-top,.group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav,.flex,.timeline-top{justify-content:space-between}nav{padding:16px 0;border-bottom:1px solid #365263}
+a{color:var(--teal);font-weight:640;text-underline-offset:3px}header a{color:#b6ede1}nav b{font-size:16px;letter-spacing:-.02em}.badge,.label{font-size:11px;font-weight:720;text-transform:uppercase;letter-spacing:.105em}.badge{color:#b3f3e4;border:1px solid #48787d;padding:4px 9px;border-radius:5px}.label{color:var(--teal)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.2vw,44px);letter-spacing:-.04em;line-height:1.12;margin:20px 0 6px}
+h2{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em;line-height:1.22;margin:6px 0}h3{font-size:17px;letter-spacing:-.015em}p{color:var(--slate)}header p{color:#cee2ed}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid #c6d4da;border-radius:7px;background:white;padding:8px 13px;font-weight:600;font-size:14px}
+button:hover:enabled{background:#e4f4f1;border-color:#73bdb0}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #ea9814;outline-offset:3px}
+#cases{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+#cases button{text-align:left;padding:13px 17px;background:#1d4057;border:1px solid #47637a;border-bottom:0;color:#fff;border-radius:9px 9px 0 0}
+#cases button span{display:block;font-size:12px;font-weight:540;margin-bottom:3px;color:#c0d7e5}
+#cases button:hover{background:#315770}
+#cases button[aria-pressed=true]{background:var(--soft);color:var(--ink);box-shadow:inset 0 4px 0 #26bb9e;border-color:transparent}
+#cases button[aria-pressed=true] span{color:var(--teal)}
+.lead{padding:22px 0 18px}.lead p{max-width:880px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;min-width:0;overflow:hidden}
+.cardTop{padding:15px 18px;border-bottom:1px solid var(--line)}.cardTop p,.info p{font-size:13px;margin-top:4px}
+.console{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,2fr);gap:16px;align-items:start}
+.clock{color:var(--teal);font:700 19px/1.3 var(--mono)}
+.controls{display:grid;grid-template-columns:auto 1fr auto;gap:9px;margin:12px 0 8px}
+input{min-width:0;width:100%;accent-color:var(--teal);cursor:pointer}
+.controls button{padding:8px 11px;min-width:42px}.count{font-size:12px;color:var(--slate);font-weight:600}.links{display:flex;justify-content:space-between;align-items:center}
+.links button{border:0;background:transparent;padding:4px 0;font-size:13px;text-decoration:underline;text-underline-offset:3px;color:var(--teal)}
+#feed{overflow:auto;max-height:475px;scrollbar-width:thin;overscroll-behavior:contain}
+#feed button{display:grid;width:100%;grid-template-columns:63px minmax(0,1fr);text-align:left;gap:12px;padding:13px 16px;background:white;border:0;border-radius:0;border-bottom:1px solid #e8eef0;font-weight:570;font-size:13px}
+#feed button:focus-visible{outline-offset:-3px}
+#feed button[aria-current=step]{background:#ddf3ee;box-shadow:inset 4px 0 var(--accent);color:#014f44}
+#feed button:hover{background:#e8f2f7}#feed time{font:600 12px/1.5 var(--mono);text-align:right}.future{color:#657785}
+.current{background:#e3f4ef;border:1px solid #b9ded6;border-radius:12px;padding:16px 18px;margin-bottom:13px}
+.current p{font-size:14px;margin-top:5px;color:#284e51}.current code{color:var(--teal);font-weight:700}
+.muted,small{color:var(--slate);font-size:12px;font-weight:470}small{display:block;margin-top:3px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}td,th{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid #e3eaed;overflow-wrap:anywhere}
+td:first-child,th:first-child{padding-left:18px}th{color:var(--slate);font-size:12px;background:#f8fafb}th:nth-child(1){width:20%}th:nth-child(2){width:20%}th:nth-child(3){width:15%}th:nth-child(4){width:15%}th:last-child{width:30%}
+tr:last-child td{border:0}td b{font-size:14px}tr.changed{background:#f2fbf8}
+.pill{display:inline-block;border-radius:5px;background:#eaf1f6;color:#294d66;padding:3px 7px;font-size:12px;font-weight:680}
+.Measured,.Reported,.Neighbour{color:#154c93;background:#e4efff}.Withdrawn{color:#694816;background:#fff0d5}
+.Serving,.Configured,.Scheduled{color:#005648;background:#d7f4e9}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.info article{padding:17px 18px}#notes h3{font-size:15px}
+details{margin-top:16px;padding:16px 18px}summary{color:var(--teal);font-weight:660;cursor:pointer}details p{font-size:14px;margin-top:10px}footer{padding:16px 0 30px;font-size:13px;color:var(--slate)}
+@media(max-width:1040px){.console{grid-template-columns:minmax(270px,1fr) minmax(0,2.3fr)}td,th{padding:10px 6px}td:first-child,th:first-child{padding-left:10px}#feed button{grid-template-columns:54px 1fr;padding:12px 8px;gap:9px}}
+@media(max-width:860px){.console{grid-template-columns:1fr}.info{grid-template-columns:1fr;gap:9px}#feed{max-height:130px}#cases button{padding:11px 9px;font-size:13px}#cases button span{font-size:11px}.lead{padding:14px 0}.cardTop{padding:12px 14px}#feed button{grid-template-columns:68px 1fr}.controls{margin:5px 0}#cases{gap:5px}}
+@media(max-width:580px){nav{font-size:13px}nav b{font-size:14px}.badge{font-size:10px}h1{margin-top:14px}header p{font-size:13px}thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;border-bottom:1px solid var(--line);padding:13px}td,td:first-child{display:block;padding:0;border:none}td:before{content:attr(data-name);color:var(--slate);font-size:11px;display:block;margin-bottom:3px}td:nth-child(4){grid-column:1}td:last-child{grid-column:2/4}#cases button{font-size:12px;padding:10px 6px;overflow-wrap:anywhere}#cases button span{font-size:10px}#cases{margin-top:15px}.lead p{font-size:14px}.timeline-top{gap:4px}.current h3{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><div class="group"><b>SuperConsole</b><span class="badge">Offline replay</span></div><a href="indication-review.html">209 indications</a></nav>
+<h1>Radio assessment</h1>
+<p>Follow a measurement request from the first frequency list to a report, assignment or withdrawal.</p>
+<div id="cases" role="group" aria-label="Saved radio sessions"></div>
+</div></header>
+<main>
+<section class="lead"><div id="anchor" class="label"></div><h2 id="title"></h2><p id="description"></p></section>
+<div class="console">
+<section class="card">
+<div class="cardTop">
+<div class="timeline-top"><h3>Modem clock</h3><span id="clock" class="clock"></span></div>
+<div class="controls">
+<button id="prev" aria-label="Previous event">←</button>
+<input type="range" min="0" value="0" step="1" id="step" aria-label="Step through events">
+<button id="next" aria-label="Next event">→</button>
+</div>
+<div class="links"><button id="first">First event</button><span id="index" class="count"></span><button id="last">Last event</button></div>
+</div>
+<div id="feed" role="group" aria-label="Select an event"></div>
+</section>
+<div>
+<section class="current" aria-live="polite"><div class="flex"><h3 id="action"></h3><code id="source"></code></div><p id="detail"></p></section>
+<section class="card"><div class="cardTop"><div class="flex"><h3>Channel history</h3><span class="count" id="counts"></span></div><p id="caption"></p></div>
+<table><thead><tr><th>Band / channel</th><th>Rule / ID</th><th>PCI</th><th>RSRP</th><th>Last evidence</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+</div>
+</div>
+<section id="notes" class="info" aria-label="Full session findings"></section>
+<details class="card"><summary>How to read this replay</summary>
+<p>Use the arrows to move one recorded event at a time. The slider follows event order. Times are elapsed milliseconds on the selected modem clock. Channel history shows evidence available by the selected event. The three notes below the table summarise the complete recording.</p>
+<p>NR B1 is a reporting condition. LTE A5 compares two thresholds and can support mobility. A frequency request can precede identification of a particular PCI. A withdrawal closes the mapping. No rejection or failed detection is inferred from silence.</p>
+<p>RSRP is the last retained measurement on this row, in dBm. A report code represents a range. The column stays empty if the source gave no exact value. “Serving” requires separate serving evidence. “Scheduled” needs a carrier-specific assignment record. Aggregate traffic is shown only in the event log.</p>
+<p>All sessions use saved records. The Y5 RRC extract omits the cell identities inside the configuration and its snapshots use a separate clock. The MC7510 upload comparison is a partial trace. These ICD records are separate from the MIPC directory. Live delivery and resource costs remain unqualified.</p>
+</details>
+<noscript>Enable local JavaScript to step through this offline replay.</noscript>
+</main>
+<footer class="flex"><span>Private research · 26 December 2026 · No network activity</span><a href="README.md">Reproduction notes</a></footer>
+<script>
+const cases=[{"label":"NR addition & LTE search","device":"MC7510 · T830 · P35","anchor":"B20 · 6175 / 273","title":"One NR cell reported, two configured","description":"The same modem clock links the B1 report, NR configuration and LTE A5 measurements. All times are relative to the first NR request.","events":[{"t":0,"source":"7102","title":"Three NR frequencies requested","detail":"n78 and two n1 frequencies. The n78 entry rule was above −116 dBm for 256 ms."},{"t":110,"source":"7102","title":"Five LTE frequencies requested","detail":"A5 compares serving and neighbour levels. The time to trigger was 480 ms."},{"t":325,"source":"7109","title":"PCI 284 measured on n78","detail":"−108 dBm RSRP, −11.5 dB RSRQ and +8 dB SINR. The ordinary list and best B1 agree on PCI, RSRP and RSRQ. Best beam index 0."},{"t":395,"source":"7102","title":"PCI 284 reported","detail":"The uplink report identifies one NR cell, 70 ms after the measurement record."},{"t":439,"source":"7102","title":"Two n78 cells configured","detail":"641376 / 284 and 628032 / 584. The B1 mappings end here. No separate B1 report for PCI 584 was observed."},{"t":483,"source":"9014","title":"Both carriers confirmed by the PHY","detail":"Two 100 MHz downlink carriers. The second is physical index 1 and RRC SCell index 8."},{"t":503,"source":"9006 / 9082","title":"NR random access recorded","detail":"Secondary group change. The access metrics report 3 ms to the response and 12 ms average delay to success."},{"t":518,"source":"9001","title":"PCI 284 seen as serving","detail":"First serving measurement on 641376. Per-carrier traffic is still unknown."},{"t":544,"source":"9001","title":"PCI 584 seen as serving","detail":"First serving measurement on 628032. Per-carrier traffic is still unknown."},{"t":957,"source":"7002","title":"B7 · PCI 414 measured","detail":"EARFCN 2850 · -91 dBm. RX0 -91 and RX1 -91 dBm. Match to the open A5 frequency only."},{"t":1118,"source":"7002","title":"B1 · PCI 443 measured","detail":"EARFCN 76 · -87 dBm. RX0 -88 and RX1 -87 dBm. Match to the open A5 frequency only."},{"t":1165,"source":"9080","title":"First non-zero NR MAC sample","detail":"5.804 Mbit/s downlink for the secondary group, including 0.202 Mbit/s padding. This is a sampling time. It cannot identify the first byte or the carrier split."},{"t":1278,"source":"7002","title":"B3 · PCI 405 measured","detail":"EARFCN 1363 · -84 dBm. RX0 -86 and RX1 -84 dBm. Match to the open A5 frequency only."},{"t":1378,"source":"7002","title":"B7 · PCI 414 measured","detail":"EARFCN 2850 · -91 dBm. RX0 -91 and RX1 -91 dBm. Match to the open A5 frequency only."},{"t":1499,"source":"9007","title":"379 downlink assignments on NR primary","detail":"This sample identifies the primary carrier. There is no corresponding secondary-carrier sample."},{"t":1518,"source":"7002","title":"B1 · PCI 443 measured","detail":"EARFCN 76 · -87 dBm. RX0 -88 and RX1 -87 dBm. Match to the open A5 frequency only."},{"t":1585,"source":"7102","title":"All five A5 mappings removed","detail":"Three requested frequencies had matching physical measurements. No linked A5 report appeared before removal. CA intent remains unknown."}],"rows":[{"ch":641376,"band":"n78","rule":"B1","mid":4,"ttt":256,"threshold":-116,"serving":null,"history":[{"t":0,"state":"Requested","note":"Awaiting evidence","pci":null,"power":null},{"t":325,"state":"Measured","note":"Best B1 · +8 dB margin","pci":284,"power":-108.0},{"t":395,"state":"Reported","note":"Measurement ID 4 · code 49","pci":284,"power":-108.0},{"t":439,"state":"Configured","note":"Reported cell assigned","pci":284,"power":-108.0},{"t":518,"state":"Serving","note":"Serving measurement","pci":284,"power":-108.0},{"t":1499,"state":"Scheduled","note":"379 DL assignments","pci":284,"power":-108.0}]},{"ch":423610,"band":"n1","rule":"B1","mid":5,"ttt":256,"threshold":-117,"serving":null,"history":[{"t":0,"state":"Requested","note":"Awaiting evidence","pci":null,"power":null},{"t":439,"state":"Withdrawn","note":"No linked report observed","pci":null,"power":null}]},{"ch":424130,"band":"n1","rule":"B1","mid":6,"ttt":256,"threshold":-117,"serving":null,"history":[{"t":0,"state":"Requested","note":"Awaiting evidence","pci":null,"power":null},{"t":439,"state":"Withdrawn","note":"No linked report observed","pci":null,"power":null}]},{"ch":99,"band":"B1","rule":"A5","mid":7,"ttt":480,"threshold":null,"serving":null,"history":[{"t":110,"state":"Requested","note":"Awaiting evidence","pci":null,"power":null},{"t":1585,"state":"Withdrawn","note":"No matching reading","pci":null,"power":null}]},{"ch":76,"band":"B1","rule":"A5","mid":8,"ttt":480,"threshold":null,"serving":null,"history":[{"t":110,"state":"Requested","note":"Awaiting evidence","pci":null,"power":null},{"t":1118,"state":"Measured","note":"RX0 -88 · RX1 -87 dBm","pci":443,"power":-87},{"t":1518,"state":"Measured","note":"RX0 -88 · RX1 -87 dBm","pci":443,"power":-87},{"t":1585,"state":"Withdrawn","note":"Measured · no report","pci":443,"power":-87}]},{"ch":1392,"band":"B3","rule":"A5","mid":9,"ttt":480,"threshold":null,"serving":null,"history":[{"t":110,"state":"Requested","note":"Awaiting evidence","pci":null,"power":null},{"t":1585,"state":"Withdrawn","note":"No matching reading","pci":null,"power":null}]},{"ch":1363,"band":"B3","rule":"A5","mid":10,"ttt":480,"threshold":null,"serving":null,"history":[{"t":110,"state":"Requested","note":"Awaiting evidence","pci":null,"power":null},{"t":1278,"state":"Measured","note":"RX0 -86 · RX1 -84 dBm","pci":405,"power":-84},{"t":1585,"state":"Withdrawn","note":"Measured · no report","pci":405,"power":-84}]},{"ch":2850,"band":"B7","rule":"A5","mid":11,"ttt":480,"threshold":null,"serving":null,"history":[{"t":110,"state":"Requested","note":"Awaiting evidence","pci":null,"power":null},{"t":957,"state":"Measured","note":"RX0 -91 · RX1 -91 dBm","pci":414,"power":-91},{"t":1378,"state":"Measured","note":"RX0 -91 · RX1 -91 dBm","pci":414,"power":-91},{"t":1585,"state":"Withdrawn","note":"Measured · no report","pci":414,"power":-91}]},{"ch":628032,"band":"n78","rule":"NR","mid":null,"ttt":null,"threshold":null,"serving":null,"history":[{"t":439,"state":"Configured","note":"No matching B1 report","pci":584,"power":null},{"t":544,"state":"Serving","note":"Serving measurement","pci":584,"power":null}]}],"notes":[["NR margin","The reading was 8 dB above the B1 boundary. A single sample cannot prove that the filtered level held for 256 ms."],["Carrier use","The next four PDSCH summaries also covered the NR primary only. PCI 584 was serving, but its data contribution is unresolved."],["Timing","The selected NR configuration, access and serving records corroborate RRC. Some RRC extensions did not re-encode identically."]]},{"label":"NR retry & report","device":"Y5 · T750 · P44","anchor":"B20 · 6175 / 273","title":"The same frequency returns under a new ID","description":"The network replaces n78 and n1 with n28, then requests n78 and n1 again. Only the second n78 request leads to an observed NR report.","events":[{"t":0,"source":"7102","title":"First n78 window opens","detail":"ID 11 requests 641376. IDs 12 and 13 cover the two n1 frequencies."},{"t":3281,"source":"7102","title":"n28 replaces n78 and n1","detail":"IDs 11 to 13 are removed. ID 14 inherits the existing −117 dBm rule on 154570."},{"t":6514,"source":"7102","title":"n28 instruction withdrawn","detail":"No NR measurement report was retained for these four IDs."},{"t":13524,"source":"7102","title":"Second n78 window opens","detail":"The same three channels now use IDs 15 to 17. Earlier measurements stay with their original window."},{"t":13898,"source":"7102","title":"PCI 284 reported after 374 ms","detail":"ID 15 links to 641376. The uplink reports an RSRP bin. There is no exact pre-report level from that sample."},{"t":13956,"source":"7102","title":"NR group configuration after 432 ms","detail":"58 ms elapsed since the report. The retained RRC extract identifies the group change. A separate serving snapshot supplies the cell identity."},{"t":13977,"source":"7102","title":"Reconfiguration complete","detail":"The modem acknowledged the change 21 ms later. Separate host readings are summarised below."}],"rows":[{"ch":641376,"band":"n78","rule":"B1","mid":11,"ttt":256,"threshold":-116,"serving":null,"history":[{"t":0,"state":"Requested","note":"Awaiting evidence","pci":null,"power":null},{"t":3281,"state":"Withdrawn","note":"No linked NR report","pci":null,"power":null}]},{"ch":423610,"band":"n1","rule":"B1","mid":12,"ttt":256,"threshold":-117,"serving":null,"history":[{"t":0,"state":"Requested","note":"Awaiting evidence","pci":null,"power":null},{"t":3281,"state":"Withdrawn","note":"No linked NR report","pci":null,"power":null}]},{"ch":424130,"band":"n1","rule":"B1","mid":13,"ttt":256,"threshold":-117,"serving":null,"history":[{"t":0,"state":"Requested","note":"Awaiting evidence","pci":null,"power":null},{"t":3281,"state":"Withdrawn","note":"No linked NR report","pci":null,"power":null}]},{"ch":154570,"band":"n28","rule":"B1","mid":14,"ttt":256,"threshold":-117,"serving":null,"history":[{"t":3281,"state":"Requested","note":"Awaiting evidence","pci":null,"power":null},{"t":6514,"state":"Withdrawn","note":"No linked NR report","pci":null,"power":null}]},{"ch":641376,"band":"n78","rule":"B1","mid":15,"ttt":256,"threshold":-116,"serving":null,"history":[{"t":13524,"state":"Requested","note":"Awaiting evidence","pci":null,"power":null},{"t":13898,"state":"Reported","note":"Code 41 · −116 to \u003c−115 dBm","pci":284,"power":null},{"t":13956,"state":"Reported","note":"NR group configured · cell in later snapshot","pci":284,"power":null}]},{"ch":423610,"band":"n1","rule":"B1","mid":16,"ttt":256,"threshold":-117,"serving":null,"history":[{"t":13524,"state":"Requested","note":"Awaiting evidence","pci":null,"power":null},{"t":13956,"state":"Withdrawn","note":"No linked NR report","pci":null,"power":null}]},{"ch":424130,"band":"n1","rule":"B1","mid":17,"ttt":256,"threshold":-117,"serving":null,"history":[{"t":13524,"state":"Requested","note":"Awaiting evidence","pci":null,"power":null},{"t":13956,"state":"Withdrawn","note":"No linked NR report","pci":null,"power":null}]}],"notes":[["First window","A separate getter peaked at −117.5 dBm, 1.5 dB below the −116 dBm rule. This is a host-clock comparison, not a reason for withdrawal."],["Second window","The getter missed the successful transient. Later snapshots show PCI 284 serving 31 times, with NR downlink grants in five samples."],["Service quality","The transfer stalled and the modem subsequently reset. NR attachment alone does not establish a healthy WAN. No host sample has been assigned a modem timestamp."]]},{"label":"Four-carrier comparison","device":"MC7510 · T830 · P35","anchor":"B7 · 2850 / 414","title":"Five neighbours, no new frequency","description":"A separate upload trace shows why the full serving set matters. Compare the neighbour lists against all four carriers, including secondary cells.","events":[{"t":0,"source":"7101","title":"Four serving identities observed","detail":"B7 is primary. B32, B3 and B1 are secondary. The B1 serving row is missing from the nearby 7001 subset, so this comparison uses 7101."},{"t":45,"source":"7002","title":"Five different neighbour PCIs","detail":"Four lie outside the primary EARFCN. All five share a serving frequency. The level shown is the maximum of the records in this batch."}],"rows":[{"ch":2850,"band":"B7","rule":"Serving","mid":null,"ttt":null,"threshold":null,"serving":414,"history":[{"t":0,"state":"Serving","note":"Primary","pci":414,"power":null}]},{"ch":10220,"band":"B32","rule":"Serving","mid":null,"ttt":null,"threshold":null,"serving":408,"history":[{"t":0,"state":"Serving","note":"Secondary 1","pci":408,"power":null}]},{"ch":1363,"band":"B3","rule":"Serving","mid":null,"ttt":null,"threshold":null,"serving":405,"history":[{"t":0,"state":"Serving","note":"Secondary 2","pci":405,"power":null}]},{"ch":76,"band":"B1","rule":"Serving","mid":null,"ttt":null,"threshold":null,"serving":443,"history":[{"t":0,"state":"Serving","note":"Secondary 3","pci":443,"power":null}]},{"ch":2850,"band":"B7","rule":"Neighbour","mid":null,"ttt":null,"threshold":null,"serving":414,"history":[{"t":45,"state":"Neighbour","note":"Same channel as PCI 414","pci":416,"power":-91}]},{"ch":10220,"band":"B32","rule":"Neighbour","mid":null,"ttt":null,"threshold":null,"serving":408,"history":[{"t":45,"state":"Neighbour","note":"Same channel as PCI 408","pci":409,"power":-107}]},{"ch":1363,"band":"B3","rule":"Neighbour","mid":null,"ttt":null,"threshold":null,"serving":405,"history":[{"t":45,"state":"Neighbour","note":"Same channel as PCI 405","pci":231,"power":-95}]},{"ch":1363,"band":"B3","rule":"Neighbour","mid":null,"ttt":null,"threshold":null,"serving":405,"history":[{"t":45,"state":"Neighbour","note":"Same channel as PCI 405","pci":406,"power":-102}]},{"ch":76,"band":"B1","rule":"Neighbour","mid":null,"ttt":null,"threshold":null,"serving":443,"history":[{"t":45,"state":"Neighbour","note":"Same channel as PCI 443","pci":441,"power":-99}]}],"notes":[["Avoid false positives","Filtering out only the primary would still leave four neighbours. Matching the full serving set leaves zero new channels."],["Timing","Three neighbour batches contained the same five identities. Only the batch after the serving inventory is shown. The retained trace is partial."],["Interpretation","A different PCI on a serving frequency can be relevant to mobility. This sample contains no matched new aggregation instruction."]]}];
+const el=id=>document.getElementById(id);
+const label=(id,value)=>{el(id).textContent=value;};
+const fmt=n=>String(n).replace('-','−');
+const when=t=>'+'+t.toLocaleString('en-GB')+' ms';
+const make=(parent,tag,txt,css='')=>{
+ const node=document.createElement(tag);
+ node.textContent=txt;
+ if(css) node.className=css;
+ parent.appendChild(node);
+ return node;
+};
+let current,position;
+function render(i){
+ const c=cases[current],e=c.events[i];
+ position=i;
+ label('clock',when(e.t)); label('index',(i+1)+' of '+c.events.length);
+ el('step').value=String(i); el('step').setAttribute('aria-valuetext',when(e.t)+' · '+e.title);
+ el('prev').disabled=el('first').disabled=i===0;
+ el('next').disabled=el('last').disabled=i===c.events.length-1;
+ for(const [k,b] of [...el('feed').children].entries()){
+  b.setAttribute('aria-current',k===i?'step':'false');
+  b.className=k>i?'future':'';
+ }
+ const b=el('feed').children[i],f=el('feed');
+ const y=b.getBoundingClientRect().top-f.getBoundingClientRect().top;
+ if(y<0 || y+b.offsetHeight>f.clientHeight) f.scrollTop+=y-(f.clientHeight-b.offsetHeight)/2;
+ label('source','ICD '+e.source); label('action',e.title); label('detail',e.detail);
+ const body=el('rows'); body.replaceChildren();
+ let count=0,readingCount=0;
+ for(const r of c.rows){
+  const history=r.history.filter(h=>h.t<=e.t);
+  if(!history.length)continue;
+  const h=history[history.length-1];
+  const lastReading=history.filter(x=>x.state==='Measured'||x.state==='Neighbour').pop();
+  const tr=make(body,'tr','',h.t===e.t?'changed':'');
+  const cell=(name,value,extra,style='')=>{
+   const td=make(tr,'td','');
+   td.setAttribute('data-name',name);
+   make(td,style?'span':'b',value,style);
+   if(extra)make(td,'small',extra);
+  };
+  cell('Band / channel',r.band,r.ch);
+  const rule=r.mid===null?r.rule:r.rule+' · '+r.mid;
+  const limit=r.threshold===null?'':fmt(r.threshold)+' dBm';
+  cell('Rule / ID',rule,r.ttt===null?(r.rule==='NR'?'Group':''):(limit?limit+' · ':'')+r.ttt+' ms');
+  cell('PCI',h.pci??'—',null);
+  cell('RSRP',h.power===null?'—':fmt(h.power),lastReading?when(lastReading.t):'');
+  cell('Last evidence',h.state,h.note,'pill '+h.state);
+  count++; if(lastReading)readingCount++;
+ }
+ label('counts',count+' rows · '+readingCount+' measured');
+}
+function show(k,step){
+ const c=cases[k];
+ current=k;
+ for(const [idx,b] of [...el('cases').children].entries()) b.setAttribute('aria-pressed',String(idx===k));
+ label('title',c.title); label('description',c.description);
+ label('anchor',c.device+'   /   LTE primary '+c.anchor);
+ label('caption',k===2?'Serving identities and neighbours on the same channels.':'One row per mapping or additional assignment. Levels are in dBm.');
+ el('step').max=String(c.events.length-1);
+ el('feed').replaceChildren();
+ c.events.forEach((e,i)=>{
+  const b=make(el('feed'),'button','');
+  make(b,'time',when(e.t)); make(b,'span',e.title);
+  b.onclick=()=>render(i);
+ });
+ el('notes').replaceChildren();
+ for(const [title,content] of c.notes){
+  const a=make(el('notes'),'article','','card');
+  make(a,'h3',title);make(a,'p',content);
+ }
+ render(step??c.events.length-1);
+}
+cases.forEach((c,k)=>{
+ const b=make(el('cases'),'button','');
+ make(b,'span',c.device); b.appendChild(document.createTextNode(c.label));
+ b.onclick=()=>show(k);
+});
+el('step').oninput=()=>render(Number(el('step').value));
+el('first').onclick=()=>render(0);
+el('last').onclick=()=>render(cases[current].events.length-1);
+el('prev').onclick=()=>render(Math.max(0,position-1));
+el('next').onclick=()=>render(Math.min(cases[current].events.length-1,position+1));
+show(0);
+</script>
+</body>
+</html>
+

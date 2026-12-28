@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "observed-date": "2026-12-01",
+  "candidate": "E5 Platform Alpha candidate5.3",
+  "cohort": "e5-6.12.112-sc-combined.4",
+  "source-admission": "qualification/kernel/evidence/e5-candidate-5-3-admission-20261130.json",
+  "owner-authorised": true,
+  "scope": "Guarded installation, native per-unit identity with timed rollback, supervised three-mode IPv4 TCP NAT, controlled direct-port comparison and one persistence reboot",
+  "private-evidence-location": "/Users/dee_uk/SuperConsole/scratch/e5-trial-c5-3-20261201T002219Z",
+  "raw-evidence-upload-authorised": false,
+  "installation": {
+    "guarded-stock-control": true,
+    "current52-rootfs-complete-backup-bytes": 67108864,
+    "overlay-and-misc-backed-up": true,
+    "installer-check-only-and-full-readback-pass": true,
+    "stock-B-preserved": true,
+    "boot-partition-sha256": "09f5a9122d8519eef27c442702ab965036cfb0248c13d83b8a075fe3f741cf33",
+    "rootfs-ubi-sha256": "2363d1b84d77125c4daa0098df019fcdee959f57eaefa198d412941d164ed51a"
+  },
+  "boot": {
+    "SSPM-initialised": true,
+    "PMT-partitions": 50,
+    "persistent-rootfs-and-UBIFS-overlay": true,
+    "runtime-notes-sha256": "51cb7d2bc45cd928c964be0280b6d33d57fd8fb9c66c2b8a93b9f4c1739f0acd",
+    "boot-success": "eligible, disarmed; provider not opened",
+    "fan-owner-confirmed": true,
+    "native-PWM": 77,
+    "native-thermal-bindings": 10,
+    "wireless-transmission-enabled": false
+  },
+  "configuration": {
+    "native-sysupgrade-config-only-restore": true,
+    "old-executable-or-module-overlays-restored": false,
+    "native-identity-apply-rollback-seconds": 180,
+    "native-identity-confirmed": true,
+    "unit-values-published": false,
+    "factory-and-calibration-unchanged": true,
+    "virtual-CCMNI-addresses-unchanged": 21,
+    "persistence-reboot-pass": true,
+    "four-retry-records-consistent": true,
+    "retry-count-after-persistence": 2,
+    "final-firewall": "original settings restored exactly; offload disabled",
+    "current-LAN-socket": "direct-MAC eth0; owner moved cable for control; DSA lan1 remains bridged but external link down"
+  },
+  "modes": [
+    {
+      "mode": "software",
+      "payload-integrity": "PASS",
+      "same-TCP-connection": true,
+      "bursts": 19,
+      "payload-bytes-each-direction": 253952,
+      "response-bytes": 268643,
+      "echo-elapsed-seconds": 9.073
+    },
+    {
+      "mode": "software-flow",
+      "payload-integrity": "PASS",
+      "same-TCP-connection": true,
+      "bursts": 19,
+      "payload-bytes-each-direction": 253952,
+      "response-bytes": 268643,
+      "echo-elapsed-seconds": 9.201
+    },
+    {
+      "mode": "hardware",
+      "payload-integrity": "PASS",
+      "same-TCP-connection": true,
+      "bursts": 24,
+      "payload-bytes-each-direction": 294912,
+      "response-bytes": 313468,
+      "echo-elapsed-seconds": 10.75
+    },
+    {
+      "mode": "fallback",
+      "payload-integrity": "PASS",
+      "same-TCP-connection": true,
+      "bursts": 20,
+      "payload-bytes-each-direction": 262144,
+      "response-bytes": 277608,
+      "echo-elapsed-seconds": 9.2
+    },
+    {
+      "mode": "hardware-quiet",
+      "payload-integrity": "PASS",
+      "same-TCP-connection": true,
+      "bursts": 35,
+      "payload-bytes-each-direction": 385024,
+      "response-bytes": 412083,
+      "echo-elapsed-seconds": 14.212
+    },
+    {
+      "mode": "direct-software",
+      "payload-integrity": "PASS",
+      "same-TCP-connection": true,
+      "bursts": 45,
+      "payload-bytes-each-direction": 466944,
+      "response-bytes": 501733,
+      "echo-elapsed-seconds": 17.052
+    },
+    {
+      "mode": "direct-hardware",
+      "payload-integrity": "PASS",
+      "same-TCP-connection": true,
+      "bursts": 4,
+      "payload-bytes-each-direction": 131072,
+      "response-bytes": 134168,
+      "echo-elapsed-seconds": 4.227
+    }
+  ],
+  "hardware-counters": {
+    "DSA": {
+      "packets-up": 0,
+      "bytes-up": 0,
+      "packets-down": 112,
+      "bytes-down": 79540,
+      "last-poll-up-jiffies": 4295005824,
+      "last-poll-down-jiffies": 4295005824
+    },
+    "direct-MAC": {
+      "packets-up": 0,
+      "bytes-up": 0,
+      "packets-down": 107,
+      "bytes-down": 79000,
+      "last-poll-up-jiffies": 4294985480,
+      "last-poll-down-jiffies": 4294985480
+    }
+  },
+  "same-connection-fallback": {
+    "DSA": true,
+    "direct-MAC": true,
+    "native-grants-withdrawn": true,
+    "DMA-safe-restored": true,
+    "hardware-faults": 0,
+    "MED-timeouts-or-bad-indices": 0
+  },
+  "hardware-acceptance": "PARTIAL: return hardware activity and safe fallback observed; upload hardware forwarding remains unqualified; not bidirectional acceleration acceptance",
+  "measurement-limitations": [
+    "64KiB/s application pacing; public TLS echo endpoint, not a throughput or production benchmark",
+    "Hardware MIB polling is lazy; an8-second application-quiet interval exceeded10% of the observed30-second native flow timeout",
+    "Fixed observed cellular session within each comparison; persistence reboot starts a new session. An owner-issued lock/radio-refresh request is recorded between the DSA and direct-port controls; no engineer-forced session replacement."
+  ],
+  "operator-note": "First hardware pre-traffic assertion incorrectly expected enabled1 before any flow; enabled0 is normal until activation. Shell nevertheless ran the already-authorised bounded client; raw records retained. Subsequent invocations use checked sequential processes. No admission result or hardware forwarding claim inferred from that assertion.",
+  "owner-UI-confirmation": [
+    "Live cellular Status and Carrier Detail data",
+    "Network Scan",
+    "Data storage accurately reports no separately mounted volume"
+  ],
+  "outstanding": [
+    "Native Ethernet upload routing: own-MAC-only selector excludes other unicast; source correction committed separately; hardware confirmation pending",
+    "User reports multi-cell LTE lock ineffective: native job ACK is incorrectly labelled verified; no effective lock readback established",
+    "APK update returns3 unavailable generated target/private-feed URLs; valid upstream feeds populate available packages",
+    "Inherited scpsys warning and other documented BSP/peripheral gaps remain; no PPE Oops observed; native module builtin metadata packaging warnings require follow-up"
+  ],
+  "evidence-digests": {
+    "install.private.log": "59a2d969c99609c89bcf7a17361576e282dce1c5d3cc20d808380857cf92f995",
+    "candidate-first-check.private.log": "352e17abb8a47528b250bf0fb56f933fee61aed8a88f35c0da9350ce547e99e7",
+    "post-persistence-full-check.private.log": "0c925635ff1445e7515a1d598c1bee0c8624f1563cade2dbfdca933e64e7a843",
+    "identity-transaction.private.json": "a0081cdfe5cf8f3ae829309cd3c67d16723c0f223f3ef77304bd6b96c50f4943",
+    "ppe-hardware-quiet-idle.private.log": "e98ddb53a7a74e3a5f4dc871dee4564f827dba11524d7c4cd9f5e460bafe4575",
+    "same-flow-fallback-live.private.log": "d2365931a7a74a3ba639a21efd344a82447c97ac5a7dd029375d1ca684ad228c",
+    "ppe-direct-hardware-quiet.private.log": "d47cd8473a6eccc48f1222f25ff3279a38d38579e87df01c4fcca934aae6c1ce",
+    "ppe-direct-fallback.private.log": "c335f937824c5bdb646e9c0fdd9b6826b43c8721defb2bdd0208dd5cae4469ee",
+    "final-direct-cleanup.private.log": "fdc4fb376d4de1a7d22779a4fc5805f0559f2df0eb07efae74a8c67ed8270478",
+    "owner-radio-jobs.private.json": "1644696ffd27a437d9ccf03e7977a335e45de7a09ac1ab67cd9035133e66c256",
+    "owner-radio-locks.private.json": "188fbd67b5ac07989aeffcb04cf5020ac9c6a4e0ef29711c0b42a871afd0b14a"
+  }
+}

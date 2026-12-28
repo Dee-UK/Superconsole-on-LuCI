@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: the local 6.18.44-sc-mt6990.5 product kernel provides the CCCI/CCMNI interfaces the T830 runtime needs; the modem is not started",
+ "recorded": "2026-12-07",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "classification": {
+  "observed": "product-modem-look over 192.168.88.1 on slot B (image of er701-product1-wifi-20261207.json), read-only",
+  "not_claimed": ["no modem start", "no data session", "no NV access", "no partition data read"]
+ },
+ "observed": {
+  "platform_drivers_bound": ["ccci_hif_ccif", "ccci_hif_dpmaif", "ccci_md_clk", "driver_modem", "md_ccci_rtc", "ccci_auxadc", "mtk-ccifreq", "mtk-md-cooling-tx-pwr"],
+  "sysfs": "/sys/kernel/ccci present (boot, md_en, mdsys1, md1_postfix, kcfg_setting, lk_md, ...); boot reads 'md1:0' (modem not booted)",
+  "device_nodes": "ccci_fs, ccci_md1_sta, ccci_monitor, ccci_rpc, ccci_ccb_ctrl and the other vendor-runtime ports listed by the heritage owner's references",
+  "netdevs": "ccmni0..ccmni20",
+  "ports_log": "ccci port table registered at boot (ccci_ctrl, ccci_sys, ttyC0, ccci_fs, ccmni0-2, ccci_rpc, ttyC2, ccci_it ...)",
+  "reserved_memory": "ccci_tag_mem, md_mem_usage x6, ap_md_nc_smem, ap_md_c_smem present in the board DT",
+  "partitions_by_label_sectors": {"md1img_a": 163840, "md1img_b": 163840, "md1dsp_a": 20480, "md1dsp_b": 20480, "nvcfg": 20480, "nvdata": 131072, "nvram": 81920, "proinfo": 6144, "protect1": 16384, "protect2": 16384, "spmfw_a": 2048, "spmfw_b": 2048},
+  "boot_log_notes": "ccci util reports missing optional DT parameters (retrieve_num, udc layout, sib, smem dfd/amms/align) and 'md1 get scp-sys-md1-main failed'; whether any matters is decided by the first modem start"
+ },
+ "inference": "md1img_b is 163840 x 512 = 83,886,080 bytes, the size of the heritage private copy, so the product plan to read md1img_b by label (ER701-T830-RUNTIME.md item 4) is consistent",
+ "next": "user-space runtime only: vendor island package, owned supervisor, per-unit modem state on the overlay (nsmith1979, 7 Dec), then a first modem start with nsmith1979's go-ahead"
+}

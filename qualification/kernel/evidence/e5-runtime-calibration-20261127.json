@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "observed-date": "2026-11-27",
+  "deliveries": [
+    {
+      "cohort": "e5-6.12.112-sc-runtime.1",
+      "manifest": "platform/kernel/mt6890/cohorts/e5-runtime-1.json",
+      "cas-sha256": "7ae293abcfb36f2adbba92642731ca9664f0b14b6c53597c02c20c2e836a3b0a",
+      "job": "e5-250ma-common-variant-20261127t184135z-38c6",
+      "source-commit": "8374311000d651939929829da30dad36e8bee6bb",
+      "archive-manifest-sha256": "2f348052c62b84fd2f55586822fbf9d569b35071d43a8551b80d0b4cd5694f6f",
+      "artifact-count": 46,
+      "module-count": 52,
+      "matching-crc-imports": 3102,
+      "compiler-warning-count": 442,
+      "new-or-increased-warnings": [],
+      "independent-nas-and-retrieval-verification": true,
+      "producer-and-native-consumer-findings": [],
+      "actual-dt-source-and-privacy-verification": true,
+      "software-calibration-integration-complete": false
+    },
+    {
+      "cohort": "e5-6.12.112-sc-dsa.4",
+      "manifest": "platform/kernel/mt6890/cohorts/e5-dsa-4.json",
+      "cas-sha256": "c1f0ba611e3c2a57aa3d65ccbaa5f29c339eb298d561ee29f812695637ae001d",
+      "job": "e5-250ma-dsa-e5-20261127t184137z-8f16",
+      "source-commit": "8374311000d651939929829da30dad36e8bee6bb",
+      "archive-manifest-sha256": "3a2e44253e4ac9feb61072d964ed58f2a11dc3d191d2694b43573cd276e49f6d",
+      "artifact-count": 47,
+      "module-count": 58,
+      "matching-crc-imports": 3247,
+      "compiler-warning-count": 442,
+      "new-or-increased-warnings": [],
+      "independent-nas-and-retrieval-verification": true,
+      "producer-and-native-consumer-findings": [],
+      "actual-dt-source-and-privacy-verification": true,
+      "software-calibration-integration-complete": false
+    }
+  ],
+  "full-source-suite": {
+    "job": "e5-250ma-software-checks-20261127t184120z-f2cf",
+    "archive-manifest-sha256": "7018b12c64e3e9abb11f7ebdd605d60e74335d56dd3561ba6f52cea504385f6b",
+    "artifact-count": 36,
+    "independent-nas-and-retrieval-verification": true
+  },
+  "qualification-scope": "Common kernel, exact modules and generic runtime-calibration DT software candidates; native OpenWrt integration still required",
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

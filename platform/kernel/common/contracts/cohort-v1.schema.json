@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SuperConsole kernel artifact contract v1",
+  "type": "object",
+  "required": [
+    "contract-version",
+    "cohort-id",
+    "integration-scope",
+    "build",
+    "profile",
+    "kernel-release",
+    "artifacts",
+    "device-tree",
+    "boot",
+    "storage",
+    "runtime-dependencies",
+    "capabilities",
+    "qualification"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract-version": {
+      "const": 1
+    },
+    "cohort-id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._+-]*$"
+    },
+    "integration-scope": {
+      "enum": [
+        "module-packaging",
+        "firmware-assembly"
+      ]
+    },
+    "build": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "profile": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "kernel-release": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifacts": {
+      "type": "object",
+      "required": [
+        "Image.gz",
+        "kernel.config",
+        "kernel.release",
+        "Module.symvers",
+        "modules.tar.gz",
+        "module-cohort.json",
+        "modules.order",
+        "modules.builtin",
+        "modules.builtin.modinfo"
+      ],
+      "propertyNames": {
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._+-]*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "device-tree": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "boot": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "storage": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "runtime-dependencies": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "capabilities": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "qualification": {
+      "type": "object",
+      "minProperties": 1
+    }
+  },
+  "$comment": "The offline verifier additionally enforces source/archive identities, assembly completeness and artifact/cohort content consistency."
+}

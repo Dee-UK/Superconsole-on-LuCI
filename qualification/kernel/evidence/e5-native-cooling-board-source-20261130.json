@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "input-cohort": "e5-6.12.112-sc-cellular.1",
+  "output-DTB-sha256": "e84bfa461db323eb80706ebd6b6eb92bdd8977a75202e5be4a6b0895525a7e4e",
+  "source-contract-sha256": "38e11a7813f16940bb37e6c41f260f87479f47c8c96e50753ddc804135ec2094",
+  "required-thermal-zones": [
+    "/thermal-zones/soc_dram_ntc",
+    "/thermal-zones/nrpa_ntc",
+    "/thermal-zones/ltepa_ntc",
+    "/thermal-zones/rf_ntc",
+    "/thermal-zones/pmic"
+  ],
+  "critical-trips-preserved": {
+    "/thermal-zones/soc_dram_ntc": [
+      100000
+    ],
+    "/thermal-zones/nrpa_ntc": [
+      105000
+    ],
+    "/thermal-zones/ltepa_ntc": [
+      105000
+    ],
+    "/thermal-zones/rf_ntc": [
+      105000
+    ],
+    "/thermal-zones/pmic": [
+      125000
+    ]
+  },
+  "cooling-levels": [
+    77,
+    153,
+    255
+  ],
+  "active-trips-millicelsius": [
+    55000,
+    65000
+  ],
+  "hysteresis-millicelsius": 5000,
+  "engineering-curve-choice": "Conservative development policy below native critical limits; not a production calibration or copied stock thresholds",
+  "source-evidence": "Recorded candidate4 PWM actuation77/153/255 and short30-percent thermal observation; five available physical sensors in27-Nov inventory",
+  "frozen-cohorts-changed": false,
+  "hardware-accessed": false,
+  "physical-curve-starting-duty-load-and-fault-qualified": false
+}

@@ -1,0 +1,1335 @@
+{
+  "version": 3,
+  "input-sha256": "6b6171a9cf87c4b455299979e3b01584345b915966cd4c00c9865688cd6fcb70",
+  "require": [
+    {
+      "node": "/nfi@11005000",
+      "property": "compatible",
+      "value-hex": "6d6564696174656b2c6d74363838302d6e666300"
+    },
+    {
+      "node": "/nfi@11005000",
+      "property": "reg",
+      "value-hex": "0000000011005000000000000000100000000000110060000000000000001000"
+    },
+    {
+      "node": "/nfi@11005000",
+      "property": "status",
+      "value-hex": "6f6b617900"
+    },
+    {
+      "node": "/fan",
+      "property": "cooling-levels",
+      "value-hex": "000000ff"
+    },
+    {
+      "node": "/thermal-zones/soc_dram_ntc",
+      "property": "thermal-sensors",
+      "value-hex": "0000002e"
+    },
+    {
+      "node": "/thermal-zones/soc_dram_ntc",
+      "property": "polling-delay",
+      "value-hex": "000003e8"
+    },
+    {
+      "node": "/thermal-zones/soc_dram_ntc",
+      "property": "polling-delay-passive",
+      "value-hex": "000003e8"
+    },
+    {
+      "node": "/thermal-zones/nrpa_ntc",
+      "property": "thermal-sensors",
+      "value-hex": "0000002f"
+    },
+    {
+      "node": "/thermal-zones/nrpa_ntc",
+      "property": "polling-delay",
+      "value-hex": "000003e8"
+    },
+    {
+      "node": "/thermal-zones/nrpa_ntc",
+      "property": "polling-delay-passive",
+      "value-hex": "000003e8"
+    },
+    {
+      "node": "/thermal-zones/ltepa_ntc",
+      "property": "thermal-sensors",
+      "value-hex": "00000032"
+    },
+    {
+      "node": "/thermal-zones/ltepa_ntc",
+      "property": "polling-delay",
+      "value-hex": "000003e8"
+    },
+    {
+      "node": "/thermal-zones/ltepa_ntc",
+      "property": "polling-delay-passive",
+      "value-hex": "000003e8"
+    },
+    {
+      "node": "/thermal-zones/rf_ntc",
+      "property": "thermal-sensors",
+      "value-hex": "00000035"
+    },
+    {
+      "node": "/thermal-zones/rf_ntc",
+      "property": "polling-delay",
+      "value-hex": "000003e8"
+    },
+    {
+      "node": "/thermal-zones/rf_ntc",
+      "property": "polling-delay-passive",
+      "value-hex": "000003e8"
+    },
+    {
+      "node": "/thermal-zones/pmic",
+      "property": "thermal-sensors",
+      "value-hex": "00000036"
+    },
+    {
+      "node": "/thermal-zones/pmic",
+      "property": "polling-delay",
+      "value-hex": "000003e8"
+    },
+    {
+      "node": "/thermal-zones/pmic",
+      "property": "polling-delay-passive",
+      "value-hex": "000003e8"
+    },
+    {
+      "node": "/spi0@1100a000",
+      "property": "compatible",
+      "value-hex": "6d6564696174656b2c6d74363736352d73706900"
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0",
+      "property": "compatible",
+      "value-hex": "7175656374656c2c7370692d6d746b2d736c61766500"
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0",
+      "property": "reg",
+      "value-hex": "00000000"
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0",
+      "property": "spi-max-frequency",
+      "value-hex": "016e3600"
+    }
+  ],
+  "delete": [],
+  "set": [
+    {
+      "node": "/fan",
+      "property": "cooling-levels",
+      "value-hex": "0000004d00000099000000ff"
+    },
+    {
+      "node": "/fan",
+      "property": "phandle",
+      "value-hex": "000000cd"
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0",
+      "property": "compatible",
+      "value-hex": "7375706572636f6e736f6c652c7370692d7267622d636861696e2d3462697400"
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0",
+      "property": "spi-max-frequency",
+      "value-hex": "00325aa0"
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0",
+      "property": "spi-cpol",
+      "value-hex": ""
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0",
+      "property": "spi-cpha",
+      "value-hex": ""
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0",
+      "property": "#address-cells",
+      "value-hex": "00000001"
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0",
+      "property": "#size-cells",
+      "value-hex": "00000000"
+    }
+  ],
+  "forbid-embedded-unit-identity": true,
+  "create-nodes": [
+    {
+      "node": "/nfi@11005000/boot-control",
+      "properties": [
+        {
+          "property": "compatible",
+          "value-hex": "6d6564696174656b2c6c6b2d6162302d6e616e647800"
+        },
+        {
+          "property": "mediatek,partition-label",
+          "value-hex": "6d69736300"
+        },
+        {
+          "property": "mediatek,partition-offset",
+          "value-hex": "0000000000700000"
+        },
+        {
+          "property": "mediatek,partition-size",
+          "value-hex": "0000000000100000"
+        },
+        {
+          "property": "mediatek,record-offset",
+          "value-hex": "00000800"
+        },
+        {
+          "property": "mediatek,acknowledge-slots",
+          "value-hex": "00000001"
+        },
+        {
+          "property": "status",
+          "value-hex": "6f6b617900"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/soc_dram_ntc/cooling-maps",
+      "properties": []
+    },
+    {
+      "node": "/thermal-zones/soc_dram_ntc/trips/fan-medium",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000d6d8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000ce"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/soc_dram_ntc/cooling-maps/fan-medium",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000ce"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cd0000000100000001"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/soc_dram_ntc/trips/fan-full",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000fde8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000cf"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/soc_dram_ntc/cooling-maps/fan-full",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000cf"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cd0000000200000002"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/nrpa_ntc/trips/fan-medium",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000d6d8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000d0"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/nrpa_ntc/cooling-maps/fan-medium",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000d0"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cd0000000100000001"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/nrpa_ntc/trips/fan-full",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000fde8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000d1"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/nrpa_ntc/cooling-maps/fan-full",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000d1"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cd0000000200000002"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/ltepa_ntc/trips/fan-medium",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000d6d8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000d2"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/ltepa_ntc/cooling-maps/fan-medium",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000d2"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cd0000000100000001"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/ltepa_ntc/trips/fan-full",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000fde8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000d3"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/ltepa_ntc/cooling-maps/fan-full",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000d3"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cd0000000200000002"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/rf_ntc/cooling-maps",
+      "properties": []
+    },
+    {
+      "node": "/thermal-zones/rf_ntc/trips/fan-medium",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000d6d8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000d4"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/rf_ntc/cooling-maps/fan-medium",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000d4"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cd0000000100000001"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/rf_ntc/trips/fan-full",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000fde8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000d5"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/rf_ntc/cooling-maps/fan-full",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000d5"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cd0000000200000002"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/pmic/cooling-maps",
+      "properties": []
+    },
+    {
+      "node": "/thermal-zones/pmic/trips/fan-medium",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000d6d8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000d6"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/pmic/cooling-maps/fan-medium",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000d6"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cd0000000100000001"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/pmic/trips/fan-full",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000fde8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000d7"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/pmic/cooling-maps/fan-full",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000d7"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cd0000000200000002"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@0",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000000"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000000"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@1",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000001"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000001"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@2",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000002"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000002"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@3",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000003"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000003"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@4",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000004"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000004"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@5",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000005"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000005"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@6",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000006"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000006"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@7",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000007"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000007"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@8",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000008"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000008"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@9",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@a",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "0000000a"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "0000000a"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@b",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "0000000b"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "0000000b"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@c",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "0000000c"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "0000000c"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@d",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "0000000d"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "0000000d"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@e",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "0000000e"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "0000000e"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@f",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "0000000f"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "0000000f"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@10",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000010"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000010"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@11",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000011"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000011"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@12",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000012"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000012"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@13",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000013"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000013"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@14",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000014"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000014"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@15",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000015"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000015"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@16",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000016"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000016"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@17",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000017"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000017"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@18",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000018"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000018"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@19",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "00000019"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "00000019"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    },
+    {
+      "node": "/spi0@1100a000/spidev_user@0/led@1a",
+      "properties": [
+        {
+          "property": "reg",
+          "value-hex": "0000001a"
+        },
+        {
+          "property": "color",
+          "value-hex": "00000009"
+        },
+        {
+          "property": "function",
+          "value-hex": "73746174757300"
+        },
+        {
+          "property": "function-enumerator",
+          "value-hex": "0000001a"
+        },
+        {
+          "property": "color-index",
+          "value-hex": "000000020000000100000003"
+        },
+        {
+          "property": "default-state",
+          "value-hex": "6f666600"
+        }
+      ]
+    }
+  ]
+}

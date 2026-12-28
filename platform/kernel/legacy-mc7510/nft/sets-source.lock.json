@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "namespace-source-lock-sha256": "42f0e5a812e5f56da79f75370adb3984e12e63a945da053033bd413bba61cc93",
+  "inputs": {
+    "include/net/netfilter/nf_tables.h": "defb6b040387a2f61b9a979d1bb3fe83a7ee89bec5ab18be057d92932551ecac",
+    "include/net/netfilter/nf_tables_core.h": "ea9a624b9c77399d35ea266afb70cf3d38efb4f49ed74a1103aace816cab21a9",
+    "include/net/netns/nftables.h": "4900412b167e2f7b503b75f7f843df81c4137c8926c35e8f3a3af1850b1b54a3",
+    "include/uapi/linux/netfilter/nf_tables.h": "e4025e8436429ce5c947c5ada62a8e1596a30bed041729f396c4b8d98cc7a404",
+    "net/netfilter/Makefile": "d887e7a3faa4b5730681d12dc2d1d7319073e4e958277142937c7e9341e223aa",
+    "net/netfilter/nf_tables_api.c": "55db0ad4f76b04d6fb143f9843f6fbc9c053d6b4eafda2bb4f8078990eea81f5",
+    "net/netfilter/nf_tables_set_core.c": "3abffc16761bb1d98db3b0f3d3fcf948ca0fbe727e8f11d801dafbaadf4e0213",
+    "net/netfilter/nft_set_pipapo.c": null,
+    "net/netfilter/nft_set_pipapo.h": null,
+    "net/netfilter/pipapo_fault54.h": null
+  },
+  "stages": [
+    {
+      "patch": "concat-interval54.patch",
+      "patch-sha256": "3ac63e0f9bdd393415c994f71e7022b6a40e7852d9a74bb5c1be89cd9f530a9c",
+      "files": {
+        "include/net/netfilter/nf_tables.h": {
+          "before": "defb6b040387a2f61b9a979d1bb3fe83a7ee89bec5ab18be057d92932551ecac",
+          "after": "76f8fd172bec841c5282fb437f70a87c374358ba1d5fa915f5ef44bedf472589"
+        },
+        "include/net/netfilter/nf_tables_core.h": {
+          "before": "ea9a624b9c77399d35ea266afb70cf3d38efb4f49ed74a1103aace816cab21a9",
+          "after": "301dd9462fa25c1065c3f369199ca491245af8a3cb692b5d27eea59108f69159"
+        },
+        "include/uapi/linux/netfilter/nf_tables.h": {
+          "before": "e4025e8436429ce5c947c5ada62a8e1596a30bed041729f396c4b8d98cc7a404",
+          "after": "4386c889c707269c63d72f3f5a4c19ea346c07ec13d04cf18e2d11377a0e6a42"
+        },
+        "net/netfilter/Makefile": {
+          "before": "d887e7a3faa4b5730681d12dc2d1d7319073e4e958277142937c7e9341e223aa",
+          "after": "3b9abca573b7f9e6ce4b89ee1875d4fe64e1d717dc649da6fb3530bbb1a27d4f"
+        },
+        "net/netfilter/nf_tables_api.c": {
+          "before": "55db0ad4f76b04d6fb143f9843f6fbc9c053d6b4eafda2bb4f8078990eea81f5",
+          "after": "04dae7519ad274f83fe713cdd3c959b8ca4fc46bf64c5c6b5917b5e994c7a71c"
+        },
+        "net/netfilter/nf_tables_set_core.c": {
+          "before": "3abffc16761bb1d98db3b0f3d3fcf948ca0fbe727e8f11d801dafbaadf4e0213",
+          "after": "41e3d52d0ff77587a42e4531fc76e2d532f5d447c2b3b5a21757d0db133d42fb"
+        },
+        "net/netfilter/nft_set_pipapo.c": {
+          "before": null,
+          "after": "e152e4995e67c64864133fb11d3f7ee5e1edd2e16c08f651815c0300765e3faf"
+        },
+        "net/netfilter/nft_set_pipapo.h": {
+          "before": null,
+          "after": "6bfd151bc7f56ac6dd06e78353141949f90b804b8c3edf37dfa87eb6190a24ff"
+        }
+      }
+    },
+    {
+      "patch": "pipapo-lowmem54.patch",
+      "patch-sha256": "d612b8bc88bcbb74656295028d4047162647663f3145ed4ea70e8066b7a88e91",
+      "files": {
+        "include/net/netfilter/nf_tables.h": {
+          "before": "76f8fd172bec841c5282fb437f70a87c374358ba1d5fa915f5ef44bedf472589",
+          "after": "0325c168ef819cb110f2fa447ac18f03a5ab3264f5c05888969d2430b79fc459"
+        },
+        "include/net/netns/nftables.h": {
+          "before": "4900412b167e2f7b503b75f7f843df81c4137c8926c35e8f3a3af1850b1b54a3",
+          "after": "a9e7baf91aa9a2fe8347edbb958476b07130f7d4c05df5982f482169730b64cc"
+        },
+        "net/netfilter/nf_tables_api.c": {
+          "before": "04dae7519ad274f83fe713cdd3c959b8ca4fc46bf64c5c6b5917b5e994c7a71c",
+          "after": "c6924d4dbe6d25cd90c626ba4e916a5aaf699c1ab3b2293849b2292e461b8973"
+        },
+        "net/netfilter/nft_set_pipapo.c": {
+          "before": "e152e4995e67c64864133fb11d3f7ee5e1edd2e16c08f651815c0300765e3faf",
+          "after": "944698259a414eacebfc63909712c727d733cc367187b72e1dbf2f6b89c251f5"
+        },
+        "net/netfilter/pipapo_fault54.h": {
+          "before": null,
+          "after": "4a21bc7de2e3eae1ef2b5f6294e5916269a6a01d8fb9612b2f1e0025396769ae"
+        }
+      }
+    }
+  ],
+  "scope": "Bounded concat/interval membership only; no timeout/map/object/dynamic semantics or full ABI/hardware admission"
+}

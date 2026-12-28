@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "work-packet": "B-KRN-02",
+  "job": "e5-250ma-medmcu-compile-20261127t153155z-512f",
+  "source": {
+    "branch": "codex/b-krn-01-inputs",
+    "commit": "d0bdff98df2635adb0c4d9dd9848e53b1b147c85",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+    },
+    "tree": "3012847e2f2b71661f0b3a7f193d734d54f34b95"
+  },
+  "archive-manifest-sha256": "2f45f4a4c373bb4927e235aaf89fb45604911fcbcf6c581dd7cbd7de5d1c89a0",
+  "independent-scbuild-verify": true,
+  "artifacts": {
+    "BUILD-STATUS.txt": "6a8d73af8bb398f33bbbf7314c67a8ff0ac63974ccd8530f8c71c3664b745f4b",
+    "disabled-compile.log": "edfc1e4d753032ec54a2c10d358ae4dca81d3109ecec540417aea3aa07f38308",
+    "disabled-kconfig.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "disabled.config": "382ef8e2f167dc0110cfc64b03ec5267307a2c91caf2704cb1ed2d8d182acbe5",
+    "enabled-compile.log": "6ce14fa88e20085567f8ee5819f47093878275bb6958a370157585a779a4c218",
+    "enabled-kconfig.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "enabled.config": "dd95bc99eea656aa8a473bd204ae0f8ce4b6e77f5a28431dc6f5d95d7f8f1938",
+    "medmcu-disabled-objects.tar.gz": "4fce5963c1175464a8081a6eca864769dcd4e5f9786e7110ae56c1f4b1293389",
+    "medmcu-enabled-objects.tar.gz": "d161da239d8d3082211041cd3c778857fba70e61b174979c3dbc30e6d455bf86",
+    "medmcu-helper-disabled.o": "8b724c0485ef172244ae3630e2eda1eea2a531dfd2109f8c6c1ed21947123a47",
+    "medmcu-helper-enabled.o": "5dd54ad4fb23a0665ea6e69b0abb04549cbbf0d3dcd3404a88b153cb2e2fceb3",
+    "medmcu-memory.json": "bd410e4b017ea7de40f5b38f7dcb284a055df0160e62ba07d458f0d4286a5f7a"
+  },
+  "observed": {
+    "both-native-feature-selections-compiled": true,
+    "objects": [
+      "medmcu_helper.o",
+      "complete rv33 object/archive tree per selection"
+    ],
+    "kconfig-diagnostics-empty": true,
+    "compiler-warning-count-each": 32,
+    "normalized-warning-signatures-equal": true
+  },
+  "limits": [
+    "Native MED-v1 object compilation only, not a linked Y5 kernel/cohort or hardware qualification",
+    "Firmware reserved memory/LK aperture remain subject to independent Y5 board qualification",
+    "Failed predecessor d1f7 remains protected; its collection failure was not relabelled success"
+  ],
+  "hardware-qualified": false
+}

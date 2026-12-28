@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "work-packet": "B-PLAT-03 / SC-KERNEL",
+  "evidence-class": "observed-native-software-qualification",
+  "observed-date": "2026-11-29",
+  "job": "mc7510-nft-core-lifetime-compile-20261129t200843z-8c54",
+  "source-commit": "92c22a4b8cdff0ae896a9e3fb195c79a896ff77d",
+  "authoritative-release-manifest-sha256": "34dc22285feec4fa2a1c070eef55010f5e9a8f1a12033c63104df62ebc1dddc9",
+  "artifact-count": 13,
+  "all-artifacts-and-manifest-independently-NAS-read-back-and-hashed": true,
+  "module-report": "core-lifetime.json",
+  "module-report-sha256": "eb2820031f725236d93464cb16d94b6b8502978b8238c5175e09b60c8a01681b",
+  "module-names": [
+    "nf_tables",
+    "nf_tables_set"
+  ],
+  "configuration-unchanged-sha256": "e03bc7cf5063828743a9d3751186b39ba4f270390b5eeead91fd143cc5a2d678",
+  "compiler-or-modpost-warnings": 0,
+  "native-build-seconds": 24,
+  "unload-regression": {
+    "native-cases": 12,
+    "host-ASan-UBSan-cases": 12,
+    "original-pending-work-leak-reproduced": true,
+    "actual-exit-body-used": true,
+    "workqueue-and-RCU-boundaries-modeled": true
+  },
+  "corrected-module-helper-cases": 26,
+  "actual-compiled-pernet-mutex-net-layouts-equal-baseline": true,
+  "all-runtime-witness-sections-equal-baseline": true,
+  "full-fixture-ELF-byte-identical": false,
+  "core-imports": {
+    "count": 123,
+    "flush_work-present": true,
+    "cancel_work_sync-absent": true
+  },
+  "private-corrected-evidence-CAS": {
+    "id": "mc7510-corrected-lifetime-evidence-v1",
+    "sha256": "2fc52185185ba4ef0c4e994f7cbe4fcefba5cb884f73fd2cb3e62a8aef9b97b5",
+    "bytes": 17213440,
+    "independently-NAS-read-back-and-hashed": true
+  },
+  "trial-scope": "Core/set dormant development trial only, after read-only preflight and explicit hardware-operation approval",
+  "symbol-CRC-validations": 0,
+  "full-fw4-qualified": false,
+  "hardware-accessed": false,
+  "successful-workspace-automatically-reclaimed": true,
+  "frozen-E5-cohorts-changed": false,
+  "WED-resumed": false
+}

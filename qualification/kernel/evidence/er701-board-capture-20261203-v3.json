@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "observed-date": "2026-12-03",
+ "work-packet": "B-KRN-20 (input 1 of ER701-ENGINEERING-START.md)",
+ "session": "nsmith1979 / ER701 — nsmith1979/er701-bringup (Claude session)",
+ "procedure": {
+  "record": "qualification/kernel/ER701-BOARD-CAPTURE.md",
+  "tool": "devices/er701/tools/read-board-boot-capture.sh",
+  "tool-commit": "c4d34b1",
+  "tool-version": "read-board-boot-capture.sh v3",
+  "link": "Ethernet management link (per d8689ba)"
+ },
+ "evidence-basis": "observed by nsmith1979 on his own unit with capture v3 at 2026-12-03T16:42:07Z, after the unintended panic/reboot recorded in d8689ba; this record transcribes the reviewed SUMMARY.tsv. The Claude session did not contact the device.",
+ "supersedes": null,
+ "companion-of": "qualification/kernel/evidence/er701-board-capture-20261203.json",
+ "observed": {
+  "running-kernel-release": "6.18.44-er701-openwrt3",
+  "running-slot": "b",
+  "cmdline-unchanged-from-first-capture": true,
+  "storage": {
+   "device": "eMMC user area, enumerated as mmcblk0 on this boot (mmcblk1 at 16:09Z)",
+   "partition-labels-and-sizes-identical-to-first-capture": true,
+   "partition-count": 53
+  },
+  "boot_a": {
+   "bytes": 33554432,
+   "sha256": "db80a63359b9292c79f58b87f3b3acb2137b5d008c993df7bf0e25c51a57d127",
+   "exact-match-historical-stock-boot": true,
+   "identical-to-first-capture": true
+  },
+  "boot_b": {
+   "bytes": 33554432,
+   "sha256": "56594198f9c2a4a8f4c8e51d198c10dae7fe5bff5a3400d8cc7c34cf1a21256e",
+   "identical-to-first-capture": true
+  },
+  "runtime-fdt": {
+   "bytes": 157730,
+   "sha256": "a941a5a2b4e9703d4dd37d1e0684a1d02047560bed0475b9360bef10eb9299d0",
+   "first-capture": {
+    "bytes": 157718,
+    "sha256": "a9aafb71e85bac6192a55e046c626aa5ba3e5ef15b1f1fdcc089e979b2161407"
+   },
+   "matches-historical-DT-7263eef8": false
+  },
+  "debugfs": "not read (v3 default)",
+  "private-provider-files": [
+   {
+    "name": "dmesg.txt",
+    "bytes": 127003,
+    "sha256": "69931622cfeb6a090433b5d286e8cc0ea527f8a838281a51b575549d6d9ddc8e"
+   },
+   {
+    "name": "platform-runtime-pm.tsv",
+    "bytes": 9433,
+    "sha256": "c21cac2168a4ed00f56e55bf0aa8efd71a0e81ad69c43a427beba226e5a320e9"
+   },
+   {
+    "name": "reserved-memory-nodes.txt",
+    "bytes": 789,
+    "sha256": "e966b1b70de5f5ca13f73e615ce3c744d87b238021aa2262fee9126fbb7cf3ba"
+   }
+  ],
+  "private-capture-manifest-sha256": "7a581c6803eb5f15f5eee1b0dba9bcc94f1c344da080258ddcb0ea11f7e5945f"
+ },
+ "inference": [
+  "The eMMC block-device number is not stable across boots (mmcblk1 then mmcblk0) on the heritage kernel; board integration must address storage by partition label, never by mmcblkN.",
+  "The runtime FDT changes between boots of the same unchanged boot_b image (157,718 then 157,730 bytes), so it is patched at boot (bootloader/kernel-added nodes or properties such as chosen/bootargs/seeds). A runtime FDT hash is therefore not a stable board identity; compare the DT embedded in the boot image instead.",
+  "boot_a and boot_b are stable across the reboot; the stock boot recovery is reproduced."
+ ],
+ "unverified": [
+  "contents of the boot-time DT differences (private diff pending)",
+  "stock DT extracted from boot_a",
+  "principal receipt of the encrypted private capture"
+ ],
+ "device-contacted-by-session": false,
+ "device-state-changed-by-capture": false,
+ "slot-changed": false,
+ "new-compiler-job-started": false,
+ "frozen-cohorts-changed": false,
+ "firmware-admitted": false
+}

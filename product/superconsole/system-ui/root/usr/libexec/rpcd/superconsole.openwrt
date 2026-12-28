@@ -1,0 +1,101 @@
+#!/usr/bin/lua
+-- Native, sanitized OpenWrt observations. No generic UCI access
+-- is granted to the browser, and configuration ownership is not inferred.
+local json = require "luci.jsonc"
+local function reply(value) io.write(json.stringify(value), "\n") end
+local function fail(code, message)
+    reply({ ok = false, provider = arg[2] == 'get_radio' and 'radio' or arg[2] == 'get_system' and 'openwrt-ubus' or 'openwrt-uci',
+        error = { code = code, message = message } })
+end
+if arg[1] == "list" then io.write('{"get_lan":{},"get_network":{},"get_system":{},"get_radio":{}}\n'); return end
+if arg[1] ~= "call" or (arg[2] ~= "get_lan" and arg[2] ~= "get_network" and arg[2] ~= "get_system" and arg[2] ~= "get_radio") then
+    fail("unsupported_method", "This provider supports fixed native reads only."); return
+end
+local raw = io.read(4097) or ""
+if #raw > 4096 then fail("invalid_request", "Request too large."); return end
+local request = json.parse(raw)
+if type(request) ~= "table" or not raw:match("^%s*{") then
+    fail("invalid_request", "Expected a JSON object."); return
+end
+for key, _ in pairs(request) do
+    if key ~= "ubus_rpc_session" then fail("invalid_request", "This read accepts no parameters."); return end
+end
+if arg[2] == 'get_radio' then
+    local ok, result = pcall(function() return require('superconsole.radio_runtime').read() end)
+    if not ok or type(result) ~= 'table' then
+        reply({ok=false,provider='radio',read_only=true,connection_state='unavailable',error={code='backend_unavailable'}}); return
+    end
+    reply(result); return
+end
+local connected, connection = pcall(function() return require("ubus").connect(nil, 5) end)
+if not connected or not connection then fail("backend_unavailable", "OpenWrt native services are unavailable."); return end
+local malformed = false
+if arg[2] == 'get_system' then
+    local ok, result = pcall(function()
+        return require('superconsole.system').observe(function(object, method, payload)
+            return connection:call(object, method, payload)
+        end, os.time(), function(path, limit)
+            -- The metrics module supplies only fixed proc/sysfs paths and bounds.
+            local file = io.open(path, 'r'); if not file then return nil end
+            local value = file:read(limit); file:close(); return value
+        end)
+    end)
+    connection:close()
+    if not ok then fail('backend_unavailable', 'Native system status is unavailable.'); return end
+    reply(result); return
+end
+if arg[2] == "get_network" then
+    local ok, result = pcall(function()
+        local fs=require 'nixio.fs'
+        local function call(object,method,payload)
+            local value=connection:call(object,method,payload)
+            if type(value)~='table' then error('Native service unavailable') end
+            return value
+        end
+        local function read(path,limit)
+            -- Refuse symlinks and non-regular files in runtime include folders.
+            local stat=fs.lstat(path)
+            if not stat or stat.type~='reg' then return nil end
+            local f=io.open(path,'r');if not f then return nil end
+            local text=f:read(limit);f:close();return text
+        end
+        local function list(path)
+            local entries={};local iterator=fs.dir(path);if not iterator then return nil end
+            for name in iterator do entries[#entries+1]=name end;table.sort(entries);return entries
+        end
+        local result,legacy=require('superconsole.network').observe(call,read,list,os.time())
+        local loaded,observer=pcall(require,'superconsole.handoff_observer_store')
+        if loaded and legacy then
+            result.observer=observer.summary('/var/run/superconsole-observer',legacy)
+        else result.observer={installed=false,status='not-installed',applies_configuration=false} end
+        return result
+    end)
+    connection:close()
+    if not ok then fail('backend_unavailable','Native network observations are unavailable.');return end
+    reply(result);return
+end
+local ok, settings = pcall(function()
+    local network = connection:call("uci", "get", { config = "network", section = "lan" })
+    if type(network) ~= "table" or type(network.values) ~= "table" or network.values[".type"] ~= "interface" then return nil end
+    local networkModel = require 'superconsole.network'
+    local address, mask, invalid = networkModel.lanAddress(network.values)
+    if invalid then malformed=true end
+    local server = networkModel.dhcp(function(...) return connection:call(...) or {} end)
+    local function field(section, option)
+        local value = section[option]
+        if value == nil then return nil end
+        if type(value) ~= "string" or #value > 128 then malformed = true; return nil end
+        return value
+    end
+    return {
+        address = address, netmask = mask,
+        dhcp_ignore = field(server, "ignore"), start_offset = field(server, "start"),
+        pool_limit = field(server, "limit"), lease_time = field(server, "leasetime")
+    }
+end)
+connection:close()
+if not ok then fail("backend_unavailable", "OpenWrt configuration service did not respond successfully."); return end
+if malformed then fail("unsupported_config", "LAN configuration has an unsupported field format."); return end
+if not settings then fail("not_configured", "No standard OpenWrt LAN interface section was found."); return end
+reply({ ok = true, provider = "openwrt-uci", read_only = true,
+    ownership_verified = false, effective_state_verified = false, settings = settings })

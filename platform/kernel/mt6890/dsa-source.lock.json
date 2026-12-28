@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "preparation": "pinned persistent94 MAC plus native identity transformation, including unused-label cleanup; legacy Kconfig preimages unchanged",
+  "inputs": {
+    "drivers/misc/mediatek/ethernet/mtk_eth_soc.c": "bbba7f01715c4542ab50cd9200e24e1038bc51a77812df237d03e136effc85d6",
+    "drivers/misc/mediatek/ethernet/Kconfig": "62d46b309365a4dddd6bda86f3d9200d72e32c4727cb4c1ffb08ef08b53d8232",
+    "drivers/net/phy/mtk/mt753x/Kconfig": "ed390b5328043f06fc81be93641bd3f21b7ba1c968492b74b944c562d016eaa8",
+    "net/dsa/tag_mtk.c": "56396512598d89bc4c1658c148b6cd91014253e127192668a0410a13b654623d",
+    "drivers/net/dsa/mt7530.c": "77fc5a81b178ec8c11a2f9a78ac644bbce4def2115f3c948514443d9c6158f60",
+    "Documentation/devicetree/bindings/net/dsa/mediatek,mt7530.yaml": "1f7fd19246398feeac2e672ca318fd4510f99485b579de780fd61a5701bf409f",
+    "net/netfilter/nf_flow_table_core.c": "5c3b2f15be240c60a1e219cc06bc4f0c3197bab095fb609571461857fef118ec"
+  },
+  "outputs": {
+    "drivers/misc/mediatek/ethernet/mtk_eth_soc.c": "6afc53395d761b2fbdfd6d1db9fa81af6f74a2a7a73cecdde6a6941e91ad31ad",
+    "drivers/misc/mediatek/ethernet/Kconfig": "6b5b05577d9f0314dc5f1c5297b613c8072a3499611a9ad8ddb5a853d27854e2",
+    "drivers/net/phy/mtk/mt753x/Kconfig": "71525b638ab7ade39d8272897c731358f9f04e7a0b0ab046114de5b3c99632c5",
+    "net/dsa/tag_mtk.c": "d1c610b42950e3380417fa1afbc79e647d1bb4154d38b5f8c264be6d83eebe97",
+    "drivers/net/dsa/mt7530.c": "e7653e86fff3d942a38f11d39d85f0b9dc3c0580bc4d92adc52b278c05895a56",
+    "Documentation/devicetree/bindings/net/dsa/mediatek,mt7530.yaml": "83757ee9b55f940ea719a9253af740d7d36da87049e888eee20b41abefbf17a5",
+    "drivers/misc/mediatek/ethernet/mtk-dsa-datapath.inc": "7e4be7a815ee1dc992551a64302fa797f836b979d80e51d298917d0c1a025160",
+    "net/netfilter/nf_flow_table_core.c": "353702c2a2dde7fc866c3aaa2d3c23635aee3f0f8a7a8e60291cb260b92442c4"
+  },
+  "native-tag-input": "Existing composed OpenWrt generic tag_mtk padding patch; retain payload/API with explicit allocation-failure return"
+}

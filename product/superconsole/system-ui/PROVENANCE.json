@@ -1,0 +1,291 @@
+{
+ "schema": 1,
+ "package": "luci-app-superconsole-system",
+ "source": "persistent94 rootfs_a backup (private/e5-250ma/backups/platform-alpha-3-before-20261129T101529Z), root 12cb9510",
+ "changes": [
+  {
+   "file": "usr/libexec/rpcd/superconsole.openwrt",
+   "why": "Reuse native LAN and session selection and avoid attributing missing radio support to a particular vendor."
+  },
+  {
+   "file": "www/luci-static/resources/view/status/superconsole-overview-v0_3_42_2.js",
+   "why": "Group system and ports together. Leave the optional firmware notice to LuCI once per view, outside the readings poll."
+  },
+  {
+   "file": "usr/lib/lua/superconsole/system.lua",
+   "why": "Relay the additive read-only filesystem detail v1 contract from the shared native metrics provider."
+  },
+  {
+   "file": "usr/libexec/superconsole/diagnostic-run",
+   "why": "built from its heritage source (src/, the accepted deadline runner) for this image instead of shipping the installed binary; same program, installed at the same path."
+  },
+  {
+   "file": "usr/lib/lua/superconsole/system_metrics.lua",
+   "why": "Reuse the same native measurement call for Resources and separately versioned mount detail; no SDK or service action. Read known processor zones by index without assuming four cores. Skip unknown sensor classes. Supplement missing mounts with fresh host storage measurements, grouped by filesystem identity."
+  },
+  {
+   "file": "www/luci-static/resources/superconsole/system-metrics.js",
+   "why": "Validate separate mount detail v1, backing identity and measurements including host statfs capacity in Resources. Use the sensor labels supplied by the native reader."
+  },
+  {
+   "file": "www/luci-static/resources/status/superconsole-overview-resources-v0_3_42_2.js",
+   "why": "Resources retains the shared capacity summary; Device & Firmware uses the distinct read-only detail v1 view. Show a measured sensor under its own label when no SoC maximum is reported."
+  },
+  {
+   "file": "www/luci-static/resources/view/status/superconsole-overview-v0_3_42_2.js",
+   "why": "Shared capability-driven System/Storage then Wireless/Ports layout; storage exists independently of optional native includes, with independent polling retained."
+  },
+  {
+   "file": "www/luci-static/resources/superconsole/storage-view.js",
+   "why": "Resources keeps the common capacity summary; Device & Firmware has a distinct filesystem detail presentation."
+  },
+  {
+   "file": "www/luci-static/resources/status/superconsole-overview-storage-v0_3_42_2.js",
+   "why": "Restore Storage & Mounts detail using the shared backing-filesystem component rather than cloning Resources."
+  },
+  {
+   "file": "www/luci-static/resources/superconsole/storage-detail.js",
+   "why": "Owner-requested compact common mount detail: usage at left, metadata at right, narrow panels stack; backing identity and aliases unchanged."
+  },
+  {
+   "file": "usr/share/luci/menu.d/zzzzzzz-ow25-wifi.json",
+   "why": "Use native LuCI filesystem capability dependency: Wi-Fi navigation requires registered IEEE80211 hardware, not merely a granted ACL."
+  },
+  {
+   "file": "www/luci-static/resources/view/status/superconsole-overview-v0_3_42_2.js",
+   "why": "Skip the optional DSL include when the native network capability reports no DSL modem; retain unavailable handling for genuine read failures. Invalidate the native browser menu cache once so an existing session does not keep the old Wi-Fi entry."
+  },
+  {
+   "file": "usr/share/luci/menu.d/zzz-superconsole-heritage.json",
+   "why": "Retire the SSH Keys override and its read-only view. Keep SSH Access at the native tab position before SSH Keys."
+  },
+  {
+   "file": "usr/share/rpcd/acl.d/superconsole-heritage-stock-groups.json",
+   "why": "Describe the system overview grant without changing access. Leave the native SSH ACL unchanged. Rescue and service actions have separate grants."
+  },
+  {
+   "file": "www/luci-static/resources/view/status/superconsole-overview-v0_3_42_2.js",
+   "why": "Refresh cached menus once for sessions that still point at the removed SSH Keys view."
+  },
+  {
+   "file": "usr/share/luci/menu.d/zzz-superconsole-heritage.json",
+   "why": "Use upstream LuCI management, routing, firewall and status pages. Keep the composite overview, handoff status, Terminal and optional hardware functions."
+  },
+  {
+   "file": "usr/share/rpcd/acl.d/superconsole-heritage-stock-groups.json",
+   "why": "Keep the Overview read only. Stock LuCI owns permissions for all standard editors."
+  },
+  {
+   "file": "usr/share/rpcd/acl.d/luci-app-superconsole-display.json",
+   "why": "Limit display settings to the display configuration."
+  },
+  {
+   "file": "www/luci-static/resources/view/system/superconsole-display.js",
+   "why": "Keep the existing brightness and interval controls on a native form only where the display section exists. Leave System settings to LuCI."
+  },
+  {
+   "file": "www/luci-static/resources/view/status/superconsole-overview-v0_3_42_2.js",
+   "why": "Refresh the menu once after removing imported routes and leave routing to the native Status page."
+  },
+  {
+   "file": "www/luci-static/resources/view/status/superconsole-network-dns-v0_3_42_2.js",
+   "why": "Remove the legacy full-page reload on first visit."
+  },
+  {
+   "file": "www/luci-static/resources/view/status/superconsole-network-interfaces-v0_3_42_2.js",
+   "why": "Remove the legacy full-page reload on first visit."
+  },
+  {
+   "file": "usr/lib/lua/superconsole/system.lua",
+   "why": "Use native service names by default. The existing product service list remains available."
+  },
+  {
+   "file": "usr/share/luci/menu.d/zzzzzzz-ow25-wifi.json",
+   "why": "Show the hardware summary under Status on wireless devices. Leave the Wireless editor at its native route."
+  },
+  {
+   "file": "www/luci-static/resources/view/wifi/overview.js",
+   "why": "Link to Network > Wireless and distinguish an enabled network that is down. Use registered radio names and distinguish missing observations from empty lists."
+  },
+  {
+   "file": "usr/lib/lua/superconsole/network.lua",
+   "why": "Use a local for the trimmed line so the retained status parser also runs under Lua 5.5. Share session selection with Overview and handle native CIDR lists and named DHCP sections."
+  },
+  {
+   "file": "www/luci-static/resources/status/superconsole-network-v0_3_42_2.js",
+   "why": "Use the interface name for aliases outside the common cellular interface set."
+  },
+  {
+   "file": "usr/share/luci/menu.d/zzz-superconsole-heritage.json",
+   "why": "Retire LED Status and its read grant. Hide native LED Configuration until control is shared. An empty list of filesystem alternatives leaves the route unsatisfied in LuCI."
+  },
+  {
+   "file": "usr/lib/lua/superconsole/overview.lua",
+   "why": "Select the active session by netifd protocol (ADR-0008). Check the handoff identity and lease across reads. Consult the private bundle only for a live legacy observer token. Match legacy ownership by token and interface across snapshots."
+  },
+  {
+   "file": "usr/libexec/rpcd/superconsole.overview",
+   "why": "Require the dedicated dnsmasq account only when opening the legacy lease store. Keep ownership checks on both stores."
+  },
+  {
+   "file": "www/luci-static/resources/status/superconsole-network-v0_3_42_2.js",
+   "why": "Label cellular interfaces by protocol and show session DNS in either mode. Only passthrough has a public lease."
+  },
+  {
+   "file": "www/luci-static/resources/status/superconsole-overview-wan-v0_3_42_2.js",
+   "why": "Present router mode (session up, no public-IP handoff) instead of reporting the cellular status as unavailable."
+  },
+  {
+   "file": "www/luci-static/resources/status/superconsole-overview-leases-v0_3_42_2.js",
+   "why": "State that the handoff lease does not apply outside IP passthrough."
+  }
+ ],
+ "files": {
+  "usr/lib/lua/superconsole/network.lua": {
+   "sha256": "a4e144919c6764985ee390e66c5f6e32e41869e7c58b4477ea0d2fbdcfc45f2b",
+   "installed_by": "luci-app-superconsole",
+   "area": "Status overview, resources, device & firmware"
+  },
+  "usr/lib/lua/superconsole/overview.lua": {
+   "sha256": "8147f405795382b57260c0df03e0d0b2b1da379ff2dbb6213780f3a8483b92f1",
+   "installed_by": "luci-app-superconsole",
+   "area": "Status overview, resources, device & firmware"
+  },
+  "usr/lib/lua/superconsole/system.lua": {
+   "sha256": "3fedd14b4eb16d1c5a19263c333705d872250a57c5bebac16a8e8e10d4f5b9e5",
+   "installed_by": "luci-app-superconsole",
+   "area": "Status overview, resources, device & firmware"
+  },
+  "usr/lib/lua/superconsole/system_metrics.lua": {
+   "sha256": "1d3a65d3ea9d4c0ccbe7bb96ba32f3c4ea5ba5cfc6314fa15d0be4ce52019ab7",
+   "installed_by": "luci-app-superconsole",
+   "area": "Status overview, resources, device & firmware"
+  },
+  "usr/libexec/rpcd/superconsole.openwrt": {
+   "sha256": "e5073d5a8da57f9759579c14bec1ef9fa21b9c830e09e0b6c8764360c8fdb97d",
+   "installed_by": "luci-app-superconsole",
+   "area": "Status: network, firewall, logs"
+  },
+  "usr/libexec/rpcd/superconsole.overview": {
+   "sha256": "0e1ea9c5ee7562534e5f732b0b2a639e8ff736ab3d1f7ea46f473fc64a70eb8a",
+   "installed_by": "luci-app-superconsole",
+   "area": "Status overview, resources, device & firmware"
+  },
+  "usr/share/luci/menu.d/zzzzzzz-ow25-wifi.json": {
+   "sha256": "8958b54e02578c9e2f98d3127a73640950aaa088860daf429dcd98556a86b73c",
+   "installed_by": "luci-app-ow25-wifi",
+   "area": "Wi-Fi: overview (read-only)"
+  },
+  "usr/share/rpcd/acl.d/luci-app-ow25-wifi.json": {
+   "sha256": "a2a5755e83b1cd22a7973efbea1935cab29e235952b5d9e65cfcb5f0ba5ce556",
+   "installed_by": "luci-app-ow25-wifi",
+   "area": "Wi-Fi: overview (read-only)"
+  },
+  "usr/share/rpcd/acl.d/luci-app-superconsole-status-network.json": {
+   "sha256": "40c68139f1bf50e4fcbb0d42367414eacd4dffa2c5022e54b5e3117acd9e2433",
+   "installed_by": "luci-app-superconsole",
+   "area": "Access control"
+  },
+  "usr/share/rpcd/acl.d/luci-app-superconsole-terminal.json": {
+   "sha256": "9371b81810cc8c63d33febe440533a6d34ba21b4a4eb3588c9962678e2cb84cb",
+   "installed_by": "luci-app-superconsole",
+   "area": "Access control"
+  },
+  "usr/share/ucode/luci/template/admin_status/superconsole-overview.ut": {
+   "sha256": "ba84c3f6da75ef19e0b85d244ab0f24a42dab2878fafd16ed6e84d573d0585fa",
+   "installed_by": "luci-app-superconsole",
+   "area": "Status overview, resources, device & firmware"
+  },
+  "www/luci-static/resources/status/superconsole-network-v0_3_42_2.js": {
+   "sha256": "7240dfebc7f642df3917c3824c17d868eaeae6ca482831b23ffb784934427d9c",
+   "installed_by": "luci-app-superconsole",
+   "area": "Status: network, firewall, logs"
+  },
+  "www/luci-static/resources/status/superconsole-overview-data-v0_3_42_2.js": {
+   "sha256": "71b59d14dda5c62c1e9967112c819e94d42bd25cac4c6df5a34aefe0d0b142e0",
+   "installed_by": "luci-app-superconsole",
+   "area": "Status overview, resources, device & firmware"
+  },
+  "www/luci-static/resources/status/superconsole-overview-leases-v0_3_42_2.js": {
+   "sha256": "a83ac7a385faf65b926d545797ac5db7c4558f0b092d4e505942a79626901269",
+   "installed_by": "luci-app-superconsole",
+   "area": "Status overview, resources, device & firmware"
+  },
+  "www/luci-static/resources/status/superconsole-overview-resources-v0_3_42_2.js": {
+   "sha256": "4d2e4e5c539b7fa20401ae6b414cbc46bbce834eecbe62d34db7278af36e8112",
+   "installed_by": "luci-app-superconsole",
+   "area": "Status overview, resources, device & firmware"
+  },
+  "www/luci-static/resources/status/superconsole-overview-wan-v0_3_42_2.js": {
+   "sha256": "0229a4ab55baa2d708e4dba184f0ddac308b553000e81c83cfa629dd1cc1ff2c",
+   "installed_by": "luci-app-superconsole",
+   "area": "Status overview, resources, device & firmware"
+  },
+  "www/luci-static/resources/superconsole/system-metrics.js": {
+   "sha256": "ad2e07449a1b4b9aaafac931a42e53a34a7901a9303a028c5259ebed070d501c",
+   "installed_by": "luci-app-superconsole",
+   "area": "Status overview, resources, device & firmware"
+  },
+  "www/luci-static/resources/view/status/superconsole-network-dns-v0_3_42_2.js": {
+   "sha256": "1a9434a80dd206e09b61178a26fb35b6a57fca89bc051d3411a92ad89980c292",
+   "installed_by": "luci-app-superconsole",
+   "area": "Status: network, firewall, logs"
+  },
+  "www/luci-static/resources/view/status/superconsole-network-interfaces-v0_3_42_2.js": {
+   "sha256": "ed096df338409b4be7a0ac0fac5bdb7c9bbbb62586b81bf413bf11703c8d8daa",
+   "installed_by": "luci-app-superconsole",
+   "area": "Status: network, firewall, logs"
+  },
+  "www/luci-static/resources/view/status/superconsole-overview-v0_3_42_2.js": {
+   "sha256": "fc68428697bf1f2f9717c388b41e6e4f4409188d3b581c59cfcdb6cd0ae45404",
+   "installed_by": "luci-app-superconsole",
+   "area": "Status overview, resources, device & firmware"
+  },
+  "www/luci-static/resources/view/system/superconsole-terminal-v0_3_42_2.js": {
+   "sha256": "ca77cb3d16ba0b9454a1dcbb18c57c2a95fda77aa11c74fb24d56133efd39c5b",
+   "installed_by": "luci-app-superconsole",
+   "area": "System: settings, administration, startup, tasks, LEDs, reboot"
+  },
+  "www/luci-static/resources/view/wifi/overview.js": {
+   "sha256": "12506fd9a08db073f32702f4e2f0eda6ba2334ac32e102a79cf5969021e43a29",
+   "installed_by": "luci-app-ow25-wifi",
+   "area": "Wi-Fi: overview (read-only)"
+  },
+  "www/luci-static/resources/superconsole/storage-view.js": {
+   "sha256": "18b8cf462c84428fd3760139fbb51bcc37c63c81a68722c8c78e788a2dd3064e",
+   "installed_by": "luci-app-superconsole-heritage (new common product component, 2 December 2026)",
+   "area": "Shared storage presentation across Resources and Device & Firmware"
+  },
+  "www/luci-static/resources/status/superconsole-overview-storage-v0_3_42_2.js": {
+   "sha256": "3ec94a408cf4308b3aa8d416462a0942284833d95fb393d87eb925a90997ef8b",
+   "installed_by": "luci-app-superconsole-heritage (new common product component, 2 December 2026)",
+   "area": "Shared storage presentation across Resources and Device & Firmware"
+  },
+  "usr/lib/lua/superconsole/storage_mounts.lua": {
+   "sha256": "a13723296882109b8b6b9747258a0b9796f076c668c47efb124072dbe429aa09",
+   "installed_by": "luci-app-superconsole-heritage (new common component, 4 December 2026)",
+   "area": "Common filesystem detail v1, native backing identity and alias grouping; Resources remains a summary"
+  },
+  "www/luci-static/resources/superconsole/storage-detail.js": {
+   "sha256": "c96244e9d38e04ec6e68940e0ebdbb362e100eb7ffa003a76f0b0f96964f0bf2",
+   "installed_by": "luci-app-superconsole-heritage (new common component, 4 December 2026)",
+   "area": "Common compact filesystem detail: usage beside metadata, stacked in narrow panels"
+  }
+ },
+ "sources": {
+  "src/cutover-run.c": {
+   "sha256": "857903eb4650734ac299a4ac0f4695b795baf54f5dbc33f0072d539934b92773",
+   "from": "codex/mt6890-e5-reconcile 6879e23a0 device/cutover-run.c",
+   "area": "System: settings, administration, startup, tasks, LEDs, reboot"
+  },
+  "src/diagnostic-run.c": {
+   "sha256": "4b4ccd3aed1fb28153104011154cb7fdf3eb4038e4110826dd4c706485be0163",
+   "from": "codex/mt6890-e5-reconcile 6879e23a0 device/diagnostic-run.c",
+   "area": "System: settings, administration, startup, tasks, LEDs, reboot"
+  }
+ },
+ "derived": {
+  "usr/share/luci/menu.d/zzz-superconsole-heritage.json": "the accepted unit's merged menu (all its menu.d files, in LuCI order) for admin/status, admin/network and admin/system, keeping the entries whose view or template this layer installs (at its PATH=DEST name where it replaced a stock file) and their alias/firstchild parents. Entries left to stock or not yet migrated (Backup & Restore, Upgrade, Software, PBR, Router and Passthrough, Cellular) are not overridden.",
+  "usr/share/rpcd/acl.d/superconsole-heritage-stock-groups.json": "what the accepted unit's replacement luci-mod-network/-status/-status-index/-system ACL files grant beyond the stock 25.12 files of the same name, as additions to the same groups (rpcd merges groups across files), so the stock files stay installed."
+ }
+}

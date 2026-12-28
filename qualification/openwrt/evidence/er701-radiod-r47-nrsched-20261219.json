@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "record": "ER701 N78 scheduling Unknown under load with radiod r46; r47 trial (PR #101)",
+ "date": "2026-12-19",
+ "session": "nsmith1979 / ER701, nsmith1979/er701-bringup (nsmith1979's Claude)",
+ "observed": {
+  "symptom": "Radio Status N78 box Unknown during a speed test (nsmith1979, 06:09-06:13)",
+  "capture": "product-carrier-watch 06:25: status observed_at fresh every ~3.5 s; EDMFAPP 6,4 NR PCC PRB 273/273/273, MCS 27/27/19, TBS 73088/97576/81150 during ~790-970 Mbit/s LAN; N78 state unknown in every read",
+  "cause": "radiod runs provider commands in short-lived child processes (service.ChildRadio); nrsched kept the previous sample in memory only",
+  "fix": "b2830e79 on nsmith1979/t830-nrsched-persist (main 82c8967f): previous NR sample persisted under /var/run; radiod r47; PR #101",
+  "trial": "vm-radiod-build-r47 tests pass (go1.26.9), arm64 binary 56aec5ba866b93a9...; product-radiod-r47-trial with nsmith1979's go-ahead replaced /usr/sbin/superconsole-radiod (r46 5544c3a95942ebb5 kept as /root/superconsole-radiod.r46); WAN stayed up; nsmith1979 06:36: N78 works now",
+  "also": "Boot Slots moved to System -> Boot Slots in r46 (by design, 7241513e); nsmith1979 found it"
+ },
+ "undo": "product-radiod-r47-undo",
+ "hardware-qualified": "for the observed check only",
+ "deployment-authorised": false
+}

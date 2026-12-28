@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "status": "frozen",
+  "integration-target": "platform-alpha",
+  "cohort-id": "e5-6.12.112-sc-combined.1",
+  "manifest": "platform/kernel/mt6890/cohorts/e5-combined-1.json",
+  "manifest-sha256": "be33f9da6e243383ac88a43500984f283bd233126c631e3891177e76c24a433b",
+  "cas": {
+    "id": "e5-6.12.112-sc-combined.1",
+    "sha256": "c7e6f0d8619b1aa15b336e8a0c5b4b0a5bfcdc2f87c33e394b48149cf70022f2",
+    "bytes": 22241280,
+    "format": "tar",
+    "private": true,
+    "release-directory": "cohort"
+  },
+  "contract-version": 3,
+  "admission-stage": "kernel-input",
+  "qualification-target": "platform-alpha",
+  "verifier-source-commit": "0e3c5f97b8f519658544021509d107e98ba35fa1",
+  "binary-source-cohort": "e5-6.12.112-sc-combined-native.1",
+  "compiler-source-commit": "0345fd14679b90e2c284aa0606dc00e2737c9a71",
+  "original-scbuild-job": "e5-250ma-combined-kernel-20261130t025950z-ac8e",
+  "kernel-release": "6.12.112",
+  "kernel-image-sha256": "fe1ca02f00d3da3c2b152cae1b86900c520c3ba4f11b4d2c8cd3668b59d04c6f",
+  "module-cohort-sha256": "72d5d064805941d560cef54b9f9502d5866846e92a3e8f4209dda9f8a522b146",
+  "device-tree-artifacts": [
+    "kernel-runtime-calibration.dtb",
+    "kernel-runtime-calibration.dtimg"
+  ],
+  "runtime-kernel-notes-sha256": "740a399b0b84a4b2a75b90c2ea5d8d360a026c0fbe5857b9a283cdea74ddf0a3",
+  "consumer-contracts": {
+    "hardware-identity": "1363a54c238a559c40adf37f9e00e53d3c49fb72d58567e27cf182c100377f61",
+    "wireless-calibration": "fd6708b081ecd9a75b8256592436d511cb83614bf52f3739e762f178de272def",
+    "wireless-firmware": "2984d8d08f2ba5a5076b40c1e4f820c762c61f0c2d03313774f1e6909374052e",
+    "ethernet-switch": "ba1d1573d66dd5928c4cc1372cd42a2c7f86004990730a5f6d48e45dc214e712"
+  },
+  "runtime-image-admission-required": true,
+  "change-policy": "New combined E5 development input for candidate5. All earlier frozen cohorts remain unchanged. Native DSA and optional runtime nftables PPE, protected boot-success and native automatic cooling are selected; maintained swconfig remains a common alternative. Reuse assemblyv3/runtime-reportv2 and standard fw4/netifd controls. Physical forwarding, cooling curve and NAND acknowledgement/recovery remain unqualified; boot-success automatic execution initially disabled. Hardware deployment/configuration/writes require explicit approval.",
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "reproduction-scbuild-job": "e5-250ma-combined-kernel-20261130t031302z-97be",
+  "assembly-version": 3,
+  "hardware-identity-version": 2,
+  "runtime-image-version": 2,
+  "required-runtime-checks": [
+    "calibration-chip-and-factory-mac",
+    "calibration-exact-size",
+    "calibration-missing-invalid-refused",
+    "calibration-precal-policy",
+    "factory-read-only",
+    "identity-collisions-observable",
+    "identity-existing-uci-preserved",
+    "identity-stable-physical-roles",
+    "kernel-notes-consumer-checked",
+    "native-fstools-contract-checked",
+    "switch-dsa-native-topology",
+    "switch-dsa-physical-identity",
+    "virtual-cellular-unchanged"
+  ],
+  "runtime-consumer-file-roles-required": 6
+}

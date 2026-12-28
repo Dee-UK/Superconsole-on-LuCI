@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "input-sha256": "795c1efeae76d80ce97ff9646830b92c9abece6ca46315fead5c6ddc33fd483f",
+  "require": [
+    {
+      "node": "/antenna-stepper",
+      "property": "compatible",
+      "value-hex": "7375706572636f6e736f6c652c6770696f2d70686173652d7374657070657200"
+    },
+    {
+      "node": "/antenna-stepper",
+      "property": "phase-gpios",
+      "value-hex": "000000020000005100000000000000020000005200000000000000020000000400000000000000020000000500000000"
+    },
+    {
+      "node": "/antenna-stepper",
+      "property": "max-steps",
+      "value-hex": "00000008"
+    },
+    {
+      "node": "/antenna-stepper",
+      "property": "min-step-interval-us",
+      "value-hex": "00000fa0"
+    },
+    {
+      "node": "/antenna-stepper",
+      "property": "max-step-interval-us",
+      "value-hex": "00002710"
+    },
+    {
+      "node": "/antenna-stepper",
+      "property": "max-motion-duration-ms",
+      "value-hex": "000000c8"
+    },
+    {
+      "node": "/antenna-stepper",
+      "property": "status",
+      "value-hex": "6f6b617900"
+    },
+    {
+      "node": "/nfi@11005000/boot-control",
+      "property": "compatible",
+      "value-hex": "6d6564696174656b2c6c6b2d6162302d6e616e647800"
+    },
+    {
+      "node": "/nfi@11005000/boot-control",
+      "property": "mediatek,acknowledge-slots",
+      "value-hex": "00000001"
+    }
+  ],
+  "delete": [],
+  "set": [
+    {
+      "node": "/antenna-stepper",
+      "property": "max-steps",
+      "value-hex": "00010000"
+    },
+    {
+      "node": "/antenna-stepper",
+      "property": "max-motion-duration-ms",
+      "value-hex": "000493e0"
+    },
+    {
+      "node": "/nfi@11005000/boot-control",
+      "property": "mediatek,allow-slot-switch",
+      "value-hex": ""
+    }
+  ],
+  "forbid-embedded-unit-identity": true
+}

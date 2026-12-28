@@ -1,0 +1,37 @@
+{
+ "id": "0123456789abcdef0123456789abcdef",
+ "kind": "radio.cell_lock",
+ "resource": "modem",
+ "executor": "radiod",
+ "requester": "root",
+ "created_at": 100,
+ "deadline": 160,
+ "plan": {
+  "locks": [
+   {
+    "rat": "LTE",
+    "pci": 101,
+    "channel": 1300
+   }
+  ]
+ },
+ "state": "running",
+ "history": [
+  {
+   "state": "queued",
+   "at": 100
+  },
+  {
+   "state": "running",
+   "at": 105
+  },
+  {
+   "state": "interrupted",
+   "at": 110
+  },
+  {
+   "state": "running",
+   "at": 115
+  }
+ ]
+}

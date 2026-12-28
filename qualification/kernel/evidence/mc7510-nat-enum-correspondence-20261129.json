@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "scope": "Unchanged stock NAT helpers, existing extension lookup or confirmed no-allocation paths only",
+  "retained-kernel-sha256": "7887dc8ee7d423085672f55d349c0b698462b4224be31620e5d0b819e1fa50f7",
+  "stock-providers": {
+    "nf_nat.ko": "4cb35fc6c590911b6cbe1b0598ec254f02c37e4ce91867444f566f7b0a667507",
+    "nf_conntrack.ko": "45c67f85136aae9f68f8f3129178f4c199f20b90cdd2befdd7be464babbe5f05"
+  },
+  "source-build-id": "mc7510-nft-fib-device-compile-20261129t145139z-6600",
+  "source-manifest-sha256": "12605d2358bfdcf15e142fed4a83174da7358c15504b0ac34c0633a2593fc275",
+  "compiler-artifact": "firewall-retained-nft_ct.reference.o",
+  "compiler-artifact-sha256": "e6fd1900cd148588ab3b5aa754f1a190dfb5af35beca3e3250a116e639b743b2",
+  "compiler-types": {
+    "nf_conn": {
+      "byte-size": 256,
+      "direct-members": {
+        "ct_general": 0,
+        "lock": 4,
+        "timeout": 8,
+        "zone": 12,
+        "tuplehash": 16,
+        "status": 128,
+        "cpu": 136,
+        "ct_net": 144,
+        "nat_bysource": 152,
+        "__nfct_init_offset": 168,
+        "master": 168,
+        "mark": 176,
+        "ext": 184,
+        "proto": 192
+      },
+      "unresolved-or-bit-members": []
+    },
+    "nf_ct_ext": {
+      "byte-size": 24,
+      "direct-members": {
+        "rcu": 0,
+        "offset": 16,
+        "len": 21,
+        "data": 22
+      },
+      "unresolved-or-bit-members": []
+    }
+  },
+  "compiler-enums": {
+    "nf_ct_ext_id": {
+      "byte-size": 4,
+      "enumerators": {
+        "NF_CT_EXT_HELPER": 0,
+        "NF_CT_EXT_NAT": 1,
+        "NF_CT_EXT_SEQADJ": 2,
+        "NF_CT_EXT_ACCT": 3,
+        "NF_CT_EXT_ECACHE": 4,
+        "NF_CT_EXT_NUM": 5
+      },
+      "unresolved-enumerators": []
+    },
+    "ip_conntrack_status": {
+      "byte-size": 4,
+      "enumerators": {
+        "IPS_EXPECTED_BIT": 0,
+        "IPS_EXPECTED": 1,
+        "IPS_SEEN_REPLY_BIT": 1,
+        "IPS_SEEN_REPLY": 2,
+        "IPS_ASSURED_BIT": 2,
+        "IPS_ASSURED": 4,
+        "IPS_CONFIRMED_BIT": 3,
+        "IPS_CONFIRMED": 8,
+        "IPS_SRC_NAT_BIT": 4,
+        "IPS_SRC_NAT": 16,
+        "IPS_DST_NAT_BIT": 5,
+        "IPS_DST_NAT": 32,
+        "IPS_NAT_MASK": 48,
+        "IPS_SEQ_ADJUST_BIT": 6,
+        "IPS_SEQ_ADJUST": 64,
+        "IPS_SRC_NAT_DONE_BIT": 7,
+        "IPS_SRC_NAT_DONE": 128,
+        "IPS_DST_NAT_DONE_BIT": 8,
+        "IPS_DST_NAT_DONE": 256,
+        "IPS_NAT_DONE_MASK": 384,
+        "IPS_DYING_BIT": 9,
+        "IPS_DYING": 512,
+        "IPS_FIXED_TIMEOUT_BIT": 10,
+        "IPS_FIXED_TIMEOUT": 1024,
+        "IPS_TEMPLATE_BIT": 11,
+        "IPS_TEMPLATE": 2048,
+        "IPS_UNTRACKED_BIT": 12,
+        "IPS_UNTRACKED": 4096,
+        "IPS_HELPER_BIT": 13,
+        "IPS_HELPER": 8192,
+        "IPS_OFFLOAD_BIT": 14,
+        "IPS_OFFLOAD": 16384,
+        "IPS_UNCHANGEABLE_MASK": 19449,
+        "__IPS_MAX_BIT": 15
+      },
+      "unresolved-enumerators": []
+    }
+  },
+  "NAT-extension-ID-and-confirmed-status-match-native-consumers": true,
+  "native-witnesses": {
+    "extension-export-file-offset": 1964,
+    "setup-export-file-offset": 2916,
+    "extension-ID": 1,
+    "status-byte-offset": 128,
+    "confirmed-bit": 3,
+    "thread-canary-byte-offset": 1056,
+    "lookup-leaf-sha256": "e002e748dd8f7481c9af4dc655d0eada46d1254103bfd47e25c085f254867dda",
+    "executed-relocation-free-section-ranges": [
+      [
+        1876,
+        1920
+      ],
+      [
+        1932,
+        1944
+      ],
+      [
+        620,
+        660
+      ],
+      [
+        2828,
+        2896
+      ],
+      [
+        3352,
+        3360
+      ],
+      [
+        2952,
+        2976
+      ],
+      [
+        4620,
+        4652
+      ]
+    ]
+  },
+  "extension-helper-cases": 16962,
+  "confirmed-setup-cases": 132,
+  "synthetic-objects-and-guards-unchanged": true,
+  "range-pointer-not-read-in-confirmed-scope": true,
+  "fixture-ELF-sha256": "af325d9af39933c98c705546a2a2a30b8fea119be5363f79d000015a4fbb6e48",
+  "guest-log-sha256": "b158d51387e784d63aba911864c363bdc0037462c7fee00e36350dbd0b855148",
+  "source-sha256": {
+    "check-nat-guards.py": "fa9e581aa93a92a6723f7b128f4b63ad29769b4ae2da0cf04fe24f71f57a3172",
+    "nat-guard-fixture.c": "f827a429741c46647990241559b89207a75d3e20849cac546a9b23d7c5155ff4"
+  },
+  "extension-allocation-destruction-or-RCU-qualified": false,
+  "unconfirmed-NAT-or-packet-checksum-qualified": false,
+  "whole-conntrack-net-layout-qualified": false,
+  "Linux-booted": false,
+  "stock-module-loaded": false,
+  "new-module-admission": false,
+  "full-fw4-qualified": false,
+  "hardware-accessed": false,
+  "frozen-E5-cohorts-changed": false,
+  "WED-resumed": false,
+  "observed-date": "2026-11-29",
+  "work-packet": "B-PLAT-03 / retained stock compatibility",
+  "evidence-class": "observed-native-helper-and-compiler-enum-correspondence",
+  "native-verified-enum-semantics": [
+    "NF_CT_EXT_NAT=1",
+    "IPS_CONFIRMED_BIT=3",
+    "IPS_CONFIRMED=8"
+  ],
+  "other-enumerators": "Compiler reference only; no whole stock extension-ID catalogue or complete status layout inferred",
+  "CI-guard-test-groups": {
+    "NAT-witness": 5,
+    "enum-reader": 5,
+    "existing-structure-reader": 10
+  },
+  "executed-reproduction-scope": {
+    "version": 1,
+    "unchanged-executed-ELF-PT-LOAD-segments": true,
+    "whole-ELF-byte-identical": false,
+    "difference-scope": "Non-loaded symbol-string table has compiler temporary-object names; no normalization or binary rewrite applied"
+  },
+  "private-evidence-CAS": {
+    "id": "mc7510-offline-abi-continuation-v1",
+    "sha256": "517a1a74502843bcfe7a8d52ef56dc10f5eac556d6999e35f05c937facb145a8",
+    "bytes": 20264960,
+    "independently-NAS-read-back-and-hashed": true
+  },
+  "enum-reader-sha256": "5b657c6ea6f3db2e5ed43d870c860dea3682138bc85c699e5da44121fedc441e"
+}

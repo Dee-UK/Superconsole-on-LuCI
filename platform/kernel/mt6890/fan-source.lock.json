@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "source": "Original E5 stock backup 20261113T152659.022505Z, read only",
+  "whole-nand-sha256": "e231e3a600de2d9e53b3712eff56c25c2246fd891c4baefc6a6d6d138a47e54b",
+  "boot-a-partition-offset": 290455552,
+  "boot-a-partition-bytes": 33554432,
+  "boot-a-partition-sha256": "011325951a437fd40b68d383d43f57256f4a4645c3a14dde74e27ba11d19d5eb",
+  "inputs": {
+    "Image.private.bin": "6ece1e2eecfa407ad3b045cd689b5e3d88bc741861e9085b80fb3743f8610cc8",
+    "stock.dtb.private": "4492bb9bec4e33ba987506020b382fa202478539f3beaa4cbf2d5717733b8118",
+    "fan-init.private": "d4e782210959a40f0b7bb2aeabd4c7304dcb795a2456cad2ba743cb5bc33a035"
+  },
+  "enabled-gpio-settings": [
+    "CONFIG_GPIOLIB=y",
+    "CONFIG_GPIO_GENERIC=y",
+    "CONFIG_GPIO_GENERIC_PLATFORM=y",
+    "CONFIG_GPIO_SYSFS=y"
+  ],
+  "module-inventory-sha256": "a799ad93371743a87018d8d808048b23eeeeee6f8e88fc99064a03b57326edd4",
+  "binding": {
+    "gpio-controller": "/pinctrl@10005000",
+    "line-derived": 9,
+    "active-low": false,
+    "pwm-channel": 3,
+    "period-ns": 1000000,
+    "mapping-status": "Source-derived; physical actuation unqualified"
+  },
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

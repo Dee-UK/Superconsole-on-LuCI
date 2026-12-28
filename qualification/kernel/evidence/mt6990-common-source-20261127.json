@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-27",
+  "work-packet": "B-KRN-20",
+  "scope": "Common pristine-plus-declared-delta source preparation; semantic reconciliation, full compiler and firmware/board qualification remain distinct",
+  "job": "er701-source-prepare-20261127t213530z-559c",
+  "source": {
+    "branch": "codex/post-alpha-publication",
+    "commit": "460d47037dc72ab77d644fa66560c14efd409c41",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+    },
+    "tree": "c06d55e7355501afd3222748582b9a6deb5d5b92"
+  },
+  "recipe-sha256": "6e7067c48f793b740bd15d07d536fffd28259529f41210debd505001c8c9f35d",
+  "worker": "alpine-3.24-gcc15",
+  "worker-definition-sha256": "f1f92776c7de568b40c1429026ab314a49cee5a0735e08ed39cbc3edaad40c7a",
+  "inputs": [
+    {
+      "dest": "inputs",
+      "id": "linux-6.18.44-upstream",
+      "name": "linux.tar.xz",
+      "sha256": "0f72d938f06828e82c90405174fe572287db7bfe089e2fc46572a99a7f240d43",
+      "size": 154583504,
+      "unpack": "none"
+    },
+    {
+      "dest": "inputs",
+      "id": "er701-kernel3-inputs",
+      "name": "reference.tar.gz",
+      "sha256": "5ef88a75789cf9b2da8bddefa70b53d01ebc6c8774b8027d295561084a4f5674",
+      "size": 330060658,
+      "unpack": "none"
+    },
+    {
+      "dest": "recipe",
+      "id": "mt6990-common-source-tools-v1",
+      "sha256": "f4d1f68888e159a1302b0e21ad07cf8d2a4020b8aa9d6a1d9681ee89f124dc4e",
+      "size": 3502080,
+      "unpack": "tar"
+    }
+  ],
+  "archive-manifest-sha256": "ba386b794f2ae476a21914e9c36c4ad3cedcfb346c1bd48090f213eb6b035c74",
+  "artifact-count": 7,
+  "all-retrieved-artifacts-hash-verified": true,
+  "independent-nas-verification": true,
+  "prepared-source-cas": {
+    "id": "mt6990-common-source-v1",
+    "sha256": "ffc28b2cd9f95d972f03e48d2143395cde534637fe5b3f7168dce56c13d7b084",
+    "bytes": 191288970
+  },
+  "source-proof-cas": {
+    "id": "mt6990-common-source-proof-v1",
+    "sha256": "a105522349a8b72fd55efc6ad23c46abff335f9e1bc4b942780922ee96947286"
+  },
+  "receipt": {
+    "generic_inventory_sha256": "2166b3d538cba0527724ba0206887b102cbfef679de16b7c9834769c6c63add6",
+    "composed_inventory_sha256": "a2772fd3970a8574ab9a8f417a2870821ca73f6b868e223bc0ddd56551fbbc41",
+    "source_files": 91744,
+    "overlay_files": 1092,
+    "components": [
+      {
+        "component": "generic-reference-delta",
+        "scope": "unreconciled-reference-delta",
+        "files": 351,
+        "before_inventory_sha256": "2166b3d538cba0527724ba0206887b102cbfef679de16b7c9834769c6c63add6",
+        "after_inventory_sha256": "ad5170d8de3e395e3ef77a308da03570e3349a0c49a5e5efc10837fe71a5de6b"
+      },
+      {
+        "component": "soc-bsp",
+        "scope": "unreconciled-reference-delta",
+        "files": 15,
+        "before_inventory_sha256": "ad5170d8de3e395e3ef77a308da03570e3349a0c49a5e5efc10837fe71a5de6b",
+        "after_inventory_sha256": "65c5b3ea49d0083820cf80ca08f3a0fc46a6871da620fdcb9447763117cf46d8"
+      },
+      {
+        "component": "modem",
+        "scope": "unreconciled-reference-delta",
+        "files": 190,
+        "before_inventory_sha256": "65c5b3ea49d0083820cf80ca08f3a0fc46a6871da620fdcb9447763117cf46d8",
+        "after_inventory_sha256": "234f23bed17587c6db371b5ffd9e01b6fafd00aa20ce15ca0ba2dcf1d8a06bad"
+      },
+      {
+        "component": "power-clock",
+        "scope": "unreconciled-reference-delta",
+        "files": 33,
+        "before_inventory_sha256": "234f23bed17587c6db371b5ffd9e01b6fafd00aa20ce15ca0ba2dcf1d8a06bad",
+        "after_inventory_sha256": "7674c709afab692b419814784a33ba867a1412710d29a7dc32abc38a08711b11"
+      },
+      {
+        "component": "network-switching",
+        "scope": "unreconciled-reference-delta",
+        "files": 337,
+        "before_inventory_sha256": "7674c709afab692b419814784a33ba867a1412710d29a7dc32abc38a08711b11",
+        "after_inventory_sha256": "9c3a6c442c2a3474a60524fc72c9196525418846bc110ec4750a6c78c7e39603"
+      },
+      {
+        "component": "storage",
+        "scope": "unreconciled-reference-delta",
+        "files": 94,
+        "before_inventory_sha256": "9c3a6c442c2a3474a60524fc72c9196525418846bc110ec4750a6c78c7e39603",
+        "after_inventory_sha256": "08f5455e1f91a12052fecd8860243724b255cf5c49ce23dc0d0c020700e3f77c"
+      },
+      {
+        "component": "usb",
+        "scope": "unreconciled-reference-delta",
+        "files": 11,
+        "before_inventory_sha256": "08f5455e1f91a12052fecd8860243724b255cf5c49ce23dc0d0c020700e3f77c",
+        "after_inventory_sha256": "d76cd40e11549715bf0cc1238d84c298fb027201a021d980512b06a4f8a1c300"
+      },
+      {
+        "component": "native-peripherals",
+        "scope": "unreconciled-reference-delta",
+        "files": 12,
+        "before_inventory_sha256": "d76cd40e11549715bf0cc1238d84c298fb027201a021d980512b06a4f8a1c300",
+        "after_inventory_sha256": "b6ef24f423eb17ee2526cbf45eaafd52d30cc2c458179a011bced394f6a0316c"
+      },
+      {
+        "component": "board-bindings",
+        "scope": "unreconciled-reference-delta",
+        "files": 49,
+        "before_inventory_sha256": "b6ef24f423eb17ee2526cbf45eaafd52d30cc2c458179a011bced394f6a0316c",
+        "after_inventory_sha256": "a2772fd3970a8574ab9a8f417a2870821ca73f6b868e223bc0ddd56551fbbc41"
+      }
+    ],
+    "schema": 1,
+    "work_packet": "B-KRN-20",
+    "lock_sha256": "8867cbc5a5efc2e87c0028a989565b48769393da01c42a8328ec38929bf017e9",
+    "composition_plan_sha256": "c3ecd90ee986b15db0bb924c7c265c038d4e9fcd4f17d8bf417d33f3191ea32c",
+    "recipe_sha256": "d62a2311647760231c136a4956a41b594aea21c62bf0090a465ca1e406da52c7",
+    "common_recipe_sha256": "9217ac2a0ac9c71aa48a5658c00e59babe5971fc4e3b0004d050296ff6fd0f02",
+    "upstream": {
+      "id": "linux-6.18.44-upstream",
+      "sha256": "0f72d938f06828e82c90405174fe572287db7bfe089e2fc46572a99a7f240d43",
+      "member-prefix": "linux-6.18.44/",
+      "mode-policy": "Regular files masked to 0755; directories 0755; no set-id or group/other writes",
+      "authenticity": "Matches preserved OpenWrt target/linux/generic/kernel-6.18 hash; no independent signature verification claimed"
+    },
+    "reference": {
+      "id": "er701-kernel3-inputs",
+      "sha256": "5ef88a75789cf9b2da8bddefa70b53d01ebc6c8774b8027d295561084a4f5674",
+      "member-prefix": "linux/",
+      "raw-inventory-sha256": "34bff18b04f0377876b1f4400516300fca91cdf3c3c48bbcc2c9bc1762646daf"
+    },
+    "excluded_reference_entries": 1074,
+    "deleted_pristine_files": 27,
+    "delta_inventory": {
+      "selected-reference-files": 1065,
+      "installed-header-literal-consumers": []
+    },
+    "scope": "Exact source composition with residual deltas explicitly unreconciled; not a kernel/board/firmware qualification",
+    "compiled": false,
+    "hardware_qualified": false,
+    "deployment_authorised": false
+  },
+  "installed-header-scan-limit": "C/header/make/Kbuild text scan, excluding installed UAPI copy; no literal consumer observed there. Full native compiler comparison remains separate.",
+  "observed": [
+    "Complete output identity matches 91744 source file/link entries",
+    "1092 explicit residual deltas cover all stages, including 27 declared reference removals",
+    "1074 generated installed UAPI, patch backup, host metadata and stale build/ABI marker entries excluded by exact lock",
+    "Common composer 6 tests, safe extractor 5 tests (including 8 special/path subcases), MT6890 regression 13 tests pass in existing Linux worker",
+    "Mac full extraction safely rejected a case collision; no guard weakening or alternate environment"
+  ],
+  "full-semantic-reconciliation": false,
+  "firmware-ready": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

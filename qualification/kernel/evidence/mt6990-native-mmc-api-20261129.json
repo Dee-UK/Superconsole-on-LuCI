@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "work-packet": "B-KRN-20",
+  "observed": true,
+  "job": "er701-mmc-native-compile-20261129t102807z-8770",
+  "source": {
+    "branch": "codex/mt6990-mmc-native",
+    "commit": "45061dffb2f301b6d51e56ff1f747de72660e066",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-mt6990-mmc-native"
+    },
+    "tree": "efac7510a4002ad5629d93098a435fe106103be6"
+  },
+  "NAS-artifact-count": 16,
+  "all-artifacts-independently-retrieved-and-hashed": true,
+  "archive": {
+    "artifacts": {
+      "BUILD-STATUS.txt": "2111335c3ccc8e39681a7f5a805a9d032006b8dc90303b57cb21a1a55b809964",
+      "baseline-builtin.log": "1d120ded4c53842ada230e94d674aec346c9ef24af5fbe3d9111a97485d77fa3",
+      "baseline-builtin.o": "61cb6b704658d03320d97a8002e2a851fecbb43a0d885c21eaf869f1f67d95aa",
+      "baseline-module.log": "358076351933a5b976a181d3c4ca4949205e0e175ff7335261f343cdc84ae870",
+      "baseline-module.o": "45deaf8e470f061362c37e6e451512c3a5491079b9ca23e4899f73a7736141a1",
+      "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+      "kernel.config": "2e0bcba759da6f70abd6fef4fc908160acae2b0a297972aadf90650044a385df",
+      "mmc-model.json": "78160377579b38df161ee813716b1c01018ea570a5f6d26cc7c4649c643f07a7",
+      "mmc-model.log": "6f0cd66636a57118fb26dbdc6893663692d451ccfd1184d4b58c707abbd3758b",
+      "mmc-native-qualification.json": "57d00cf0be0d85d68b513464f54705af6cbfb9d6dd5bfe3d08941809e0bea9f7",
+      "mmc-source.json": "6be3cd49b858ca18dbab9f109fd9e306e575004b7c6ccb7eb7528e4d2cf3abd9",
+      "native-builtin.log": "358076351933a5b976a181d3c4ca4949205e0e175ff7335261f343cdc84ae870",
+      "native-builtin.o": "d92ef69c463b7d5f533c33c550c2eeb085d4a6f19ca845880fffca24a461f089",
+      "native-module.log": "358076351933a5b976a181d3c4ca4949205e0e175ff7335261f343cdc84ae870",
+      "native-module.o": "0e525c9833eacbfbbb8c563d7cf33067d1286c9b5c033bd10aaa12aead38ae58",
+      "prepare.log": "4616806ef30e1b0ac4d81a90690278f1e3b23488cbbc93b4eebbdd546ca9d6ce"
+    },
+    "build_id": "er701-mmc-native-compile-20261129t102807z-8770",
+    "bytes": 1512695,
+    "manifest_sha256": "d080f0b5d0bb64c1c6449b068a677a59ecc8224b47c2dbbcf2d4a53137861599",
+    "nas_host": "sc-archive",
+    "nas_path": "/srv/superconsole/releases/er701/er701-mmc-native-compile-20261129t102807z-8770",
+    "schema": 1,
+    "target": "er701",
+    "transfer_mb_s": 0.8,
+    "transfer_seconds": 1.9,
+    "verified_at": 1795948137.225496,
+    "verified_by": "NAS sha256sum -c of every artifact plus manifest digest"
+  },
+  "native-model": {
+    "version": 1,
+    "soc": "mt6990",
+    "source-before": "49b6773d785f0c0a333389410b6f4366bd66fc66b03723057e86182d3be85b6a",
+    "source-after": "8727e5508ad625e9a488ea899d713fe222e7b41963aa112616c0c1a9b5766750",
+    "resource-cases": 1745,
+    "resource-mutations-refused": 4,
+    "native-card-binding-cases": 1024,
+    "card-binding-mutations-refused": 4,
+    "sanitizers": false,
+    "native-preimage-transformed": true,
+    "shared-resource-helper-sha256": "8117ebd8bd384055a433ca8557f29783a9d355f07c8ce7801a19f9e96784c069",
+    "legacy-board-voltage-and-GPIO-policy-removed": true,
+    "complete-DT-schema-qualified": false,
+    "board-binding-migration-required": true,
+    "firmware-admitted": false,
+    "hardware-qualified": false
+  },
+  "native-API": {
+    "version": 1,
+    "compiler-modes": {
+      "builtin": {
+        "baseline-warning-count": 0,
+        "native-warning-count": 0,
+        "new-or-increased": []
+      },
+      "module": {
+        "baseline-warning-count": 0,
+        "native-warning-count": 0,
+        "new-or-increased": []
+      }
+    },
+    "full-kernel-link-qualified": false,
+    "native-DT-binding-proof-required": true,
+    "legacy-board-binding-migration-required": true,
+    "firmware-admitted": false,
+    "hardware-qualified": false
+  },
+  "source-receipt": {
+    "version": 1,
+    "source": "drivers/mmc/host/mtk-sd.c",
+    "before": "49b6773d785f0c0a333389410b6f4366bd66fc66b03723057e86182d3be85b6a",
+    "after": "8727e5508ad625e9a488ea899d713fe222e7b41963aa112616c0c1a9b5766750",
+    "binding": {
+      "source": "Documentation/devicetree/bindings/mmc/mtk-sd.yaml",
+      "before": "2a8753dad64fb9e4a1dbf37446b4c007068604212a9627ca620aed7a9c507e99",
+      "after": "fb90f53a89968367e51531be25c078b7ef66954d9c36014e73ee7799ade89cf0",
+      "complete-DT-schema-validation-claimed": false
+    },
+    "shared-resource-helper-sha256": "8117ebd8bd384055a433ca8557f29783a9d355f07c8ce7801a19f9e96784c069",
+    "native-userspace-startup-required": false,
+    "board-binding-migration-required": true,
+    "legacy-voltage-and-GPIO-policy-removed": true,
+    "default-selected-in-existing-cohorts": false,
+    "firmware-admitted": false,
+    "hardware-qualified": false
+  },
+  "full-kernel-cohort-published": false,
+  "board-binding-migration-qualified": false,
+  "firmware-admitted": false,
+  "hardware-qualified": false,
+  "frozen-cohorts-changed": false
+}

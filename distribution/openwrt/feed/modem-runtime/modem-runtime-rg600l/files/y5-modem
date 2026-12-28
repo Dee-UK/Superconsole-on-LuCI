@@ -1,0 +1,71 @@
+#!/bin/sh /etc/rc.common
+START=59
+STOP=39
+USE_PROCD=1
+
+state=/var/run/y5-modem
+launcher=/usr/libexec/superconsole/rg600l-exec
+
+prepare_storage() {
+    local plan device directory type existing
+    plan=$(/usr/libexec/superconsole/y5-storage-plan) || return 1
+
+    # Preflight every filesystem before mounting any. Preserve unknown partitions.
+    while read -r device directory type; do
+        [ -b "$device" ] || return 1
+        [ "$(blkid -s TYPE -o value "$device")" = "$type" ] || return 1
+        existing=$(awk -v dst="$directory" '$2 == dst {print $1}' /proc/mounts)
+        [ -z "$existing" ] || [ "$existing" = "$device" ] || return 1
+    done <<PLAN
+$plan
+PLAN
+
+    : > "$state/mounted"
+    while read -r device directory type; do
+        grep -qs " $directory " /proc/mounts && continue
+        mkdir -p "$directory" && mount -t "$type" -o nodev,nosuid "$device" "$directory" || {
+            release_storage
+            return 1
+        }
+        printf '%s\n' "$directory" >> "$state/mounted"
+    done <<PLAN
+$plan
+PLAN
+}
+
+release_storage() {
+    [ -f "$state/mounted" ] || return 0
+    awk '{path[NR]=$0} END {for (i=NR;i>0;i--) print path[i]}' "$state/mounted" |
+    while read -r directory; do umount "$directory" || logger -t y5-modem "mount busy: $directory"; done
+    rm -f "$state/mounted"
+}
+
+modem_instance() {
+    local name="$1"
+    procd_open_instance "$name"
+    procd_set_param command "$launcher" "$@"
+    if [ "$name" = ccci_fsd ]; then procd_set_param respawn 20 5 100; fi
+    procd_set_param stderr 1
+    procd_close_instance
+}
+
+start_service() {
+    mkdir -p "$state" || return 1
+    rm -f "$state/ready"
+    if ! prepare_storage; then
+        logger -t y5-modem 'Provisioning storage is unavailable; cellular startup held'
+        return 1
+    fi
+    modem_instance nvram_daemon
+    modem_instance ccci_fsd 0 2 100
+    modem_instance ccci_mdinit 0
+    procd_open_instance readiness
+    procd_set_param command /usr/libexec/superconsole/y5-modem-ready
+    procd_set_param stderr 1
+    procd_close_instance
+}
+
+stop_service() {
+    rm -f "$state/ready"
+    /etc/init.d/y5-modem-radio stop
+}

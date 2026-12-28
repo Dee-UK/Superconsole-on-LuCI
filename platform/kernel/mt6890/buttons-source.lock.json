@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "source": {
+    "upstream": "OpenWrt",
+    "commit": "64900e756efa667774214f9c6b17c113222e01f7",
+    "path": "package/kernel/gpio-button-hotplug/src/gpio-button-hotplug.c",
+    "parent-cas": "openwrt-25.12.6-k1-reference-tree",
+    "parent-sha256": "5f763cd9a48e5c89e0da53005f42951804ed7008213325f4ae5bd8a6432c4f52",
+    "sha256": "ed79ecbe4e62d5a25605c51bf44c3892c385b0b0c072a4c08e2a3c0c0db944e6",
+    "license": "GPL-2.0",
+    "cas": "openwrt-gpio-buttons-25.12.6-source"
+  },
+  "parents": {
+    "drivers/input/keyboard/Kconfig": "e3ff0e667087ca43f97db2e12b1e23da63f2654b2e6ac7afd608bf0989b54667",
+    "drivers/input/keyboard/Makefile": "890a0eb796106500ad856f757593db6d68414e5858ce6334de96dd249b65ab85"
+  },
+  "destination": "drivers/input/keyboard/gpio-button-hotplug.c"
+}

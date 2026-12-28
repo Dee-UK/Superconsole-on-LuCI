@@ -1,0 +1,4 @@
+/cmd/install/payload/*
+!/cmd/install/payload/README.md
+/inputs/
+/dist/

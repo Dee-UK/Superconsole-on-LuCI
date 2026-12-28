@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "scope": "Compiled Y5 storage driver/DT mismatch; immutable cohort supplement",
+  "observed": {
+    "cohort": "y5-6.12.112-sc-memory.1",
+    "also-applies-to": "power.1 and separate LK root board reuse the same Image/config/modules",
+    "kernel-elf-sha256": "c9df32b1d8d0708d65246a5332ee77d8cb54be39e2ae7eaa3dd8bae62625bd0a",
+    "private-debug-cas": "y5-memory1-native-debug-v1",
+    "of-table": "msdc_of_ids",
+    "native-table-sha256": "627d071b9f962b6d36b3a5b68451c888b3878224745c51adb214c5e3a2856395",
+    "native-relative-relocations-resolved": 11,
+    "compiled-native-compatibles": [
+      "mediatek,mt2701-mmc",
+      "mediatek,mt2712-mmc",
+      "mediatek,mt6779-mmc",
+      "mediatek,mt6795-mmc",
+      "mediatek,mt7620-mmc",
+      "mediatek,mt7622-mmc",
+      "mediatek,mt7986-mmc",
+      "mediatek,mt8135-mmc",
+      "mediatek,mt8173-mmc",
+      "mediatek,mt8183-mmc",
+      "mediatek,mt8516-mmc"
+    ],
+    "unmatched-nodes": [
+      {
+        "node": "/mmc@11230000",
+        "status": "no-compiled-native-match",
+        "compatible": "mediatek,mt6880-mmc"
+      },
+      {
+        "node": "/mmc@11240000",
+        "status": "no-compiled-native-match",
+        "compatible": "mediatek,mt6880-mmc"
+      }
+    ],
+    "CONFIG_MMC_MTK": "y"
+  },
+  "historical-acceptance": "Running Y5 6.12.112 is a different retained implementation; source/board normalization is not its hardware acceptance",
+  "inference": "Configuration and matching module ABI alone cannot establish a functioning Y5 root controller",
+  "unverified": [
+    "Complete new native MMC cohort/link",
+    "TOP, VCORE, clocks, root/storage/recovery runtime qualification"
+  ],
+  "firmware-admitted": false,
+  "frozen-cohorts-changed": false,
+  "hardware-accessed": false
+}

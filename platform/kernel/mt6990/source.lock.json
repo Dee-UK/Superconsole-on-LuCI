@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "work-packet": "B-KRN-20",
+  "soc-family": "mt6990",
+  "kernel-version": "6.18.44",
+  "common-source-mechanism": "platform/kernel/common/source/compose.py",
+  "upstream": {
+    "id": "linux-6.18.44-upstream",
+    "sha256": "0f72d938f06828e82c90405174fe572287db7bfe089e2fc46572a99a7f240d43",
+    "member-prefix": "linux-6.18.44/",
+    "mode-policy": "Regular files masked to 0755; directories 0755; no set-id or group/other writes",
+    "authenticity": "Matches preserved OpenWrt target/linux/generic/kernel-6.18 hash; no independent signature verification claimed"
+  },
+  "reference": {
+    "id": "er701-kernel3-inputs",
+    "sha256": "5ef88a75789cf9b2da8bddefa70b53d01ebc6c8774b8027d295561084a4f5674",
+    "member-prefix": "linux/",
+    "raw-inventory-sha256": "34bff18b04f0377876b1f4400516300fca91cdf3c3c48bbcc2c9bc1762646daf"
+  },
+  "upstream-pin-evidence": {
+    "source": "Preserved OpenWrt target/linux/generic/kernel-6.18",
+    "sha256": "51d0bba5dcf7951cd18a619ba28768a3458da592bfe5b385c3114960e8a15bad",
+    "independent-upstream-signature-verification": false
+  },
+  "overlay-lock-sha256": "8867cbc5a5efc2e87c0028a989565b48769393da01c42a8328ec38929bf017e9",
+  "composition-plan-sha256": "c3ecd90ee986b15db0bb924c7c265c038d4e9fcd4f17d8bf417d33f3191ea32c",
+  "residual-delta-count": 1092,
+  "excluded-generated-reference-entries": 1074,
+  "source-files": 91744,
+  "full-semantic-reconciliation": false,
+  "firmware-ready": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

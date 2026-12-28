@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "observed-date": "2026-11-27",
+  "work-packets": [
+    "B-KRN-02",
+    "B-KRN-03",
+    "B-KRN-06",
+    "B-KRN-08",
+    "B-HRD-02"
+  ],
+  "scope": "Native compilation and software/module packaging, not firmware assembly or hardware qualification",
+  "deliveries": [
+    {
+      "cohort": "e5-6.12.112-sc-services.1",
+      "job": "e5-250ma-common-variant-20261127t171541z-8422",
+      "manifest": "platform/kernel/mt6890/cohorts/e5-services-1.json",
+      "cas-sha256": "a777682830932bc29c52de24a39574f5c8b29487edadb72f34678ae9f0833e14",
+      "archive-manifest-sha256": "c249afc7c45003194f180b5a75b07e369d95bf22bd6d20bdb565fa9629a48059",
+      "verified-artifact-count": 42,
+      "module-count": 54,
+      "crc-imports": 3168,
+      "independent-nas-and-retrieval-verification": true,
+      "producer-verification": true,
+      "native-consumer-findings": [],
+      "required-consumer-features": [
+        "base",
+        "router",
+        "pppoe",
+        "storage-nand-ubi",
+        "wifi-mt76"
+      ],
+      "dtb-required": true,
+      "compiler-warnings": {
+        "schema": 1,
+        "profile": "e5-250ma-swconfig",
+        "observed-warning-count": 443,
+        "observed-signature-count": 433,
+        "new-or-increased": [],
+        "removed-or-decreased": [],
+        "passed": true,
+        "scope": "compiler diagnostics only; inherited warnings are not correctness acceptance",
+        "baseline-sha256": "11e07914ae685423a1d3ba6b538bbaa44bcd94f7078a75024e2cd8b32851e921"
+      }
+    },
+    {
+      "cohort": "e5-6.12.112-sc-dsa.2",
+      "job": "e5-250ma-dsa-e5-20261127t171542z-2fe8",
+      "manifest": "platform/kernel/mt6890/cohorts/e5-dsa-2.json",
+      "cas-sha256": "672a336b982c3470176138483293949b4456a2c0bdf8c6c94ee53ef8c6ef2d8a",
+      "archive-manifest-sha256": "c598e3351595ec78bb1b11674b419a9034beba3967dae5b8c80d1c6d848b799c",
+      "verified-artifact-count": 43,
+      "module-count": 60,
+      "crc-imports": 3313,
+      "independent-nas-and-retrieval-verification": true,
+      "producer-verification": true,
+      "native-consumer-findings": [],
+      "required-consumer-features": [
+        "base",
+        "router",
+        "pppoe",
+        "storage-nand-ubi",
+        "wifi-mt76"
+      ],
+      "dtb-required": true,
+      "compiler-warnings": {
+        "schema": 1,
+        "profile": "e5-250ma-dsa",
+        "observed-warning-count": 443,
+        "observed-signature-count": 433,
+        "new-or-increased": [],
+        "removed-or-decreased": [
+          {
+            "path": "drivers/misc/mediatek/eccci/hif/ccci_hif_dpmaif.c",
+            "message": "unused variable 'ppe_result' [-Wunused-variable]",
+            "source-origin": "pinned MT6890 BSP overlay",
+            "classification": "inherited diagnostic; remediation tracked separately",
+            "warning-option": "-Wunused-variable",
+            "count": 1
+          }
+        ],
+        "passed": true,
+        "scope": "compiler diagnostics only; inherited warnings are not correctness acceptance",
+        "baseline-sha256": "11e07914ae685423a1d3ba6b538bbaa44bcd94f7078a75024e2cd8b32851e921"
+      }
+    }
+  ],
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "interpretation": [
+    "Native DT semantic checks compose declared provider service booleans before fan/DSA deltas and preserve unrelated calibration",
+    "Existing DSA datapath transformation receipt identical to DSA.1; exact-source sanitizer gates reused, new DT validated",
+    "Original integration.4 remains unchanged swconfig reference",
+    "Kernel, consumer and warning gates pass; generic provisioning, fan enable/safety, board hardware and full source closure remain separate requirements",
+    "Frozen-source second E5 and DSA builds queued; no bit-identical reproduction yet"
+  ]
+}

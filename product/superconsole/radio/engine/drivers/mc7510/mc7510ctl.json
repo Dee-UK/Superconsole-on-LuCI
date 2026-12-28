@@ -1,0 +1,8 @@
+{
+  "router": "http://192.168.254.1",
+  "verify_tls": false,
+  "timeout": 10,
+  "password_env": "MC7510CTL_PASSWORD",
+  "session_env": "MC7510CTL_SESSION",
+  "session_cache": "~/.cache/mc7510ctl/session.json"
+}

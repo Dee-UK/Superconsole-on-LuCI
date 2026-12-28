@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "observed-date": "2026-12-02",
+  "packet": "B-SIGN-01",
+  "publication": {
+    "schema": 1,
+    "job": "superconsole-apk-publication-sign-20261202t104516z-d3f9",
+    "source": "22681a016dfe625abc4f1aa30b482c3f65b726b9",
+    "manifest-sha256": "2c3c9aa328a2ea753d42c2605678f397b8ff2a5388fe6ed6bc53778ffef0a0ea",
+    "artifacts": {
+      "BUILD-STATUS.txt": "a8963b7e69b1555b86c9809a82f1ca389c555a2811b0d633a2b6c4a485057c8c",
+      "apks/luci-app-superconsole-0.6.3-r1.apk": "030c5cd1c6ecff6edce69c514eeb60d407c8942a9e49d77f50b1fdba258e374e",
+      "apks/luci-app-superconsole-0.6.3-r2.apk": "22ea7c12dc231af73b219ad14aee3459e0c969186e1c46d24a944efeb8409baf",
+      "apks/luci-app-superconsole-heritage-0.3.1-r1.apk": "eb0d6fd0c8b03ecc15b1056b96520bedb8b72b08dba639800cb6cd4d2118a1d3",
+      "apks/luci-app-superconsole-heritage-0.3.2-r1.apk": "559d6a5ed611c4e828e157183a9eb9a54ba00b6001134744f9b2f10e8cc97746",
+      "apks/packages.adb": "b3f86d7e60fae57f5b087267aff5785e1b719254ee12999037c26ba9ad8ab1b8",
+      "apks/superconsole-keyring-0.1.0-r1.apk": "5f53dbf54ea71d0d54060f5bf35ff377a67f65790245160caaee12318b86fc75",
+      "apks/superconsole-t750-backend-e5-1.0.0-r8.apk": "285c38cffac20c53c80692f554a7c0fac33c2978bc1b0eb6c0c392d90d27d153",
+      "apks/superconsole-t750-backend-e5-1.0.0-r9.apk": "7d1df2e0ffbe0704d0145b7cd9527725ffafec87ac46d0c4660adc66e3fdc9c7",
+      "database-init.log": "f0b6599b61597357611803d49e9a12c7f51cb5bd3effa2960ea9cb705dddc4e7",
+      "empty-trust-rejection.log": "605c4d3caaf8dfab2b2404724b6e591db10e7300ec6666de707f1b360425c024",
+      "index-generation.log": "5ed98fefcc545ec64f4ca461eb33591e521b32ea814a2eb7e8f105bf4cd321a8",
+      "index-verification.log": "54c3db03aa717df6b327b41e46f21cc8d31e0dffca296274bef820d07b432426",
+      "keys/superconsole-development.pem": "319e22fc74f35bb089b5f947237ca303f1bad36278e73d76182a12107200a6e4",
+      "metadata/luci-app-superconsole-0.6.3-r1.adbdump.txt": "f0f781a01ce4af12a03d03ae44e9c3ea43d881e210b97e04c914e45b66a8fe41",
+      "metadata/luci-app-superconsole-0.6.3-r2.adbdump.txt": "99ed8051a01871dbeadc5218ee1c4eaf0bacfd5e8296b4680cefd29e4f925095",
+      "metadata/luci-app-superconsole-heritage-0.3.1-r1.adbdump.txt": "000f52ca3f3e559ed6664e5586c949f6fd9761485c16734423a8988a212f8359",
+      "metadata/luci-app-superconsole-heritage-0.3.2-r1.adbdump.txt": "8b3a3602f368392b521fabd6a81a1d72130968d0ae76b365fe47100e0df705d0",
+      "metadata/superconsole-keyring-0.1.0-r1.adbdump.txt": "9ba7d1ff828a95201a489cd63a4494419aa10f9697e767e6588b8e6ca94a8e07",
+      "metadata/superconsole-t750-backend-e5-1.0.0-r8.adbdump.txt": "955df51f35460cba309a344fb32b1b22c8a0b0fc1401f0c97d5eff8ccfdfaadd",
+      "metadata/superconsole-t750-backend-e5-1.0.0-r9.adbdump.txt": "05a22b68706508ee71260acd0012e4a96413740e567b9b8da38d745477c305f1",
+      "signature-verification.log": "501c8349013051c5c92a2f9007b65773f923b0415ce9abdfd722e0431d49632f",
+      "signing.json": "00b94f830e834347df5a35f57b01485e68ac92a68c3dfefa0c8ced606a6ed040",
+      "tamper-rejection.log": "ee43dcf329f2b4bf9d41a7f277a5865fc3dc25d00763dff572f8277e19f639a1"
+    },
+    "independent-readback": true,
+    "native-receipt": {
+      "schema": 1,
+      "identity": "superconsole-development-v1",
+      "purpose": "development only; separate production release identity required",
+      "public-spki-sha256": "9b12f89da32673f3a921bd9669d11c6d8c9ea6d118a8cb0a16205772ac7cd5fa",
+      "public-pem-sha256": "319e22fc74f35bb089b5f947237ca303f1bad36278e73d76182a12107200a6e4",
+      "packages": 7,
+      "package-payloads-and-metadata-unchanged": true,
+      "signatures-verified": true,
+      "signed-index-loaded": true,
+      "empty-trust-rejected": true,
+      "tampered-package-rejected": true,
+      "device-accessed": false,
+      "artifacts": {
+        "apks/luci-app-superconsole-0.6.3-r1.apk": "030c5cd1c6ecff6edce69c514eeb60d407c8942a9e49d77f50b1fdba258e374e",
+        "apks/luci-app-superconsole-0.6.3-r2.apk": "22ea7c12dc231af73b219ad14aee3459e0c969186e1c46d24a944efeb8409baf",
+        "apks/luci-app-superconsole-heritage-0.3.1-r1.apk": "eb0d6fd0c8b03ecc15b1056b96520bedb8b72b08dba639800cb6cd4d2118a1d3",
+        "apks/luci-app-superconsole-heritage-0.3.2-r1.apk": "559d6a5ed611c4e828e157183a9eb9a54ba00b6001134744f9b2f10e8cc97746",
+        "apks/packages.adb": "b3f86d7e60fae57f5b087267aff5785e1b719254ee12999037c26ba9ad8ab1b8",
+        "apks/superconsole-keyring-0.1.0-r1.apk": "5f53dbf54ea71d0d54060f5bf35ff377a67f65790245160caaee12318b86fc75",
+        "apks/superconsole-t750-backend-e5-1.0.0-r8.apk": "285c38cffac20c53c80692f554a7c0fac33c2978bc1b0eb6c0c392d90d27d153",
+        "apks/superconsole-t750-backend-e5-1.0.0-r9.apk": "7d1df2e0ffbe0704d0145b7cd9527725ffafec87ac46d0c4660adc66e3fdc9c7",
+        "database-init.log": "f0b6599b61597357611803d49e9a12c7f51cb5bd3effa2960ea9cb705dddc4e7",
+        "empty-trust-rejection.log": "605c4d3caaf8dfab2b2404724b6e591db10e7300ec6666de707f1b360425c024",
+        "index-generation.log": "5ed98fefcc545ec64f4ca461eb33591e521b32ea814a2eb7e8f105bf4cd321a8",
+        "index-verification.log": "54c3db03aa717df6b327b41e46f21cc8d31e0dffca296274bef820d07b432426",
+        "keys/superconsole-development.pem": "319e22fc74f35bb089b5f947237ca303f1bad36278e73d76182a12107200a6e4",
+        "metadata/luci-app-superconsole-0.6.3-r1.adbdump.txt": "f0f781a01ce4af12a03d03ae44e9c3ea43d881e210b97e04c914e45b66a8fe41",
+        "metadata/luci-app-superconsole-0.6.3-r2.adbdump.txt": "99ed8051a01871dbeadc5218ee1c4eaf0bacfd5e8296b4680cefd29e4f925095",
+        "metadata/luci-app-superconsole-heritage-0.3.1-r1.adbdump.txt": "000f52ca3f3e559ed6664e5586c949f6fd9761485c16734423a8988a212f8359",
+        "metadata/luci-app-superconsole-heritage-0.3.2-r1.adbdump.txt": "8b3a3602f368392b521fabd6a81a1d72130968d0ae76b365fe47100e0df705d0",
+        "metadata/superconsole-keyring-0.1.0-r1.adbdump.txt": "9ba7d1ff828a95201a489cd63a4494419aa10f9697e767e6588b8e6ca94a8e07",
+        "metadata/superconsole-t750-backend-e5-1.0.0-r8.adbdump.txt": "955df51f35460cba309a344fb32b1b22c8a0b0fc1401f0c97d5eff8ccfdfaadd",
+        "metadata/superconsole-t750-backend-e5-1.0.0-r9.adbdump.txt": "05a22b68706508ee71260acd0012e4a96413740e567b9b8da38d745477c305f1",
+        "signature-verification.log": "501c8349013051c5c92a2f9007b65773f923b0415ce9abdfd722e0431d49632f",
+        "tamper-rejection.log": "ee43dcf329f2b4bf9d41a7f277a5865fc3dc25d00763dff572f8277e19f639a1"
+      }
+    }
+  },
+  "live-E5": {
+    "baseline": "Platform Alpha5.5 / combined.6",
+    "public-key-enrolled-over-pinned-authenticated-SSH": true,
+    "pre-enrolment-native-rejection": true,
+    "all-seven-native-signatures-verified": true,
+    "native-simulation-passed": true,
+    "normal-native-APK-transaction-passed": true,
+    "package-count-before": 164,
+    "package-count-after": 165,
+    "packages": {
+      "luci-app-superconsole": "0.6.3-r2",
+      "luci-app-superconsole-heritage": "0.3.2-r1",
+      "superconsole-t750-backend-e5": "1.0.0-r9",
+      "superconsole-keyring": "0.1.0-r1"
+    },
+    "other-package-versions-unchanged": true,
+    "six-protected-config-hashes-unchanged": true,
+    "installed-UI-and-backend-files-exact": 106,
+    "radio-config-capabilities-overview-RPC-ok": true,
+    "mode-control": {
+      "readback": true,
+      "current": "lte-nr-auto",
+      "version": 1,
+      "supported": [
+        {
+          "id": "lte-nr-auto",
+          "label": "4G + 5G Auto"
+        },
+        {
+          "id": "lte-nr-nsa",
+          "label": "4G + 5G NSA"
+        },
+        {
+          "id": "lte-nr-sa",
+          "label": "4G + 5G SA"
+        },
+        {
+          "id": "lte-only",
+          "label": "4G only"
+        },
+        {
+          "id": "nr-sa-only",
+          "label": "5G SA only"
+        }
+      ]
+    },
+    "boot-ID-unchanged": true,
+    "running-kernel-notes-sha256": "4a1631216461525afc44d58b47b1c1c834515d044c7bce46f3ebdc73e8c656d8",
+    "persistent-overlay": "UBIFS",
+    "fan-PWM": 77,
+    "native-APK-and-syslog-retained": true,
+    "firmware-installed": false,
+    "modem-policy-written": false,
+    "boot-success-acknowledged": false,
+    "frozen-cohorts-changed": false,
+    "WED-selected": false
+  },
+  "private-key-custody": {
+    "owner-authorised": true,
+    "NAS-file-mode": "0400",
+    "VM-cache-mode": "0400",
+    "staged-file-mode": "0600",
+    "staged-directory-mode": "0700",
+    "successful-workspace-reclaimed": true,
+    "private-material-published": false
+  },
+  "production-identity-established": false
+}

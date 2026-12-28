@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+umask 077
+. /usr/libexec/y5-install/slots.sh
+identify
+match /sys/kernel/notes 05a90f0d7f307d7936ea7ffea5c6e963a6092a6a3fc7c1aa4270fc82fc4fb5c7
+dir=$(mktemp -d /tmp/y5-start.XXXXXX)
+trap 'rm -rf "$dir"' EXIT
+cd "$dir"
+snapshot
+case "$own:$peer" in
+    0f060000:0e0[0-4]0100) first=1 ;;
+    0f??0100:0e??0100) first=0 ;;
+    *) fail 'Not an installer trial or a confirmed boot' ;;
+esac
+# The shared service assesses health without writing a record.
+if BOOT_SUCCESS_BOARD=/usr/libexec/y5-install/board.conf BOOT_SUCCESS_ARMED=0 /usr/libexec/boot-success/check &&
+    grep -q '^root:\$6\$' /etc/shadow && [ -s /etc/superconsole/radio-capability ]; then
+    patch "$((at+1))" '\000\001'
+    commit_record
+    echo "$active" > /var/run/y5-confirmed
+    logger -t y5-install "Slot $active confirmed"
+elif [ "$first" = 1 ]; then
+    # Raw count 6 is already exhausted. Select the known good peer explicitly.
+    patch "$at" '\016'
+    patch "$next" '\017'
+    commit_record
+    logger -t y5-install "First start failed, restarting on $other"
+    reboot
+fi

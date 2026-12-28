@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "job": "e5-250ma-common-variant-20261127t160528z-b61b",
+  "entries": 106962,
+  "all-archive-members-verified": true,
+  "guest-state-unchanged-after-cache": true,
+  "scope": "Exact engineering source/debug state, not a product/firmware input",
+  "files": {
+    "e5-common-med-v1-engineering.json": {
+      "sha256": "1e08542518efc964f641378acf35701853fecd20c5bfb8d8def1cef8e7e3b8c2",
+      "bytes": 18339237
+    },
+    "e5-common-med-v1-engineering.tar.zst": {
+      "sha256": "cc6263ce23caecec5784c9bff389d5133496edee49d5a4c14a8619f463965e2a",
+      "bytes": 328838356
+    }
+  },
+  "observed-date": "2026-11-27",
+  "independent-nas-sha256-verification": true,
+  "cache-cas-id": "e5-common-med-v1-engineering-state-v1",
+  "inventory-cas-id": "e5-common-med-v1-engineering-inventory-v1",
+  "preserved-paths": [
+    "work/source/linux",
+    "work/output",
+    "work/product-bootstrap.cpio"
+  ],
+  "omitted-generated-link": "output/source -> /work/source/linux",
+  "remaining-workspace-coverage": "Other input directories pinned in job spec CAS; native DT, config/features and certificates covered by immutable release artifacts or reproducible recipes",
+  "release-condition": "Official unpin only after repository integration; independent controller NAS re-verification remains mandatory",
+  "failed-or-active-workspaces-affected": false,
+  "source-commit": "26486c28faa64662342284d70989ac0f4ff0f2be"
+}

@@ -1,0 +1,33 @@
+{
+  "contract-version": 1,
+  "scope": "Source-prepared mandatory calibration binding; no published driver/cohort admission yet",
+  "native-binding": {
+    "device": "Actual SDIO function device selected by the native SDIO ID table",
+    "property": "realtek,calibration-firmware",
+    "type": "string",
+    "required": true,
+    "meaning": "Per-unit calibration filename passed to request_firmware_direct; no default filename or helper fallback",
+    "board-requirement": "Declare on the matching native SDIO function node; preserve independently qualified parent MMC/power/regulator bindings"
+  },
+  "format": {
+    "version": 1,
+    "bytes": 128,
+    "compatibility-magic": "ER701CAL",
+    "physical-macs": 1,
+    "rf-paths-applied": 1,
+    "channels": 14,
+    "power-tables": 7,
+    "thermal-and-crystal-scalars": "decimal six-bit values",
+    "otp-or-partition-writer": false
+  },
+  "userspace-requirements": [
+    "Supply the preserved exact unit calibration/physical identity as native firmware-loader data; never a generic or different-unit profile",
+    "Check redundant factory record agreement and unambiguous stock RF field agreement before producing the profile",
+    "Consume the eventual matching kernel cohort and declared board binding through native OpenWrt mechanisms; no board-specific SuperConsole startup service"
+  ],
+  "missing-or-invalid-data": "Refuse adapter initialization before native interface registration",
+  "native-compiler-qualified": false,
+  "firmware-assembly-admitted": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

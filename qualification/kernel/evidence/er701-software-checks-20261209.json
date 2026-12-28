@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "record": "Branch software checks against pinned references on nsmith1979's local build VM (vm-software-checks)",
+ "recorded": "2026-12-09",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "source": "b8815ff2",
+ "classification": {
+  "observed": [
+   "vm-software-checks 9 Dec 12:40, all checks PASS",
+   "reference for the kernel checks: the sealed MT6990 native-PPE source on the VM (--soc mt6990)",
+   "check_flow_rule: permissive-mask, NAT endian and hw-stats-bit mutations rejected",
+   "check_native_ft: stale grants, superseded-block grants, missing handover flush, missing release revocation, wrong setup type and omitted callback drain mutations rejected",
+   "check_native_flow (engine contract v5): early-refusal count, retired count, unbound-entry engine kill, lost lease lifetime, omitted invalidation and omitted quarantine mutations rejected",
+   "check_native_eth and check_native_eth_owner pass",
+   "check_med_owner --soc mt6990 passes",
+   "core rpc test: 60 checks pass on ucode built from ucode-2026.01.16~85922056.tar.zst out of the OpenWrt tree on the VM (sha256 prefix 8c6f586f90e70482)"
+  ],
+  "historical_failure_resolved": "12:35 run: the UI simulator capability fixture lacked sim.slot (from 57ab1792); fixed in b8815ff2",
+  "not_claimed": [
+   "the scbuild recipe runs (kernel-ppe-flow-rule-checks.sh, superconsole-core-rpc-checks.sh) on the shared controller",
+   "check_native_flow against the mt6890 reference",
+   "any hardware result for engine contract v5"
+  ]
+ }
+}

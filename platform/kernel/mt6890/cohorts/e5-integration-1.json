@@ -1,0 +1,157 @@
+{
+  "contract-version": 1,
+  "cohort-id": "e5-6.12.112-sc-integration.1",
+  "integration-scope": "module-packaging",
+  "build": {
+    "id": "e5-250ma-qualified-e5-20261127t100528z-31e1",
+    "source-commit": "7488136679bcd5e948806e829707867b36bf0102",
+    "profile-sha256": "e1a2478c8fd982a5c05313bc9d5b46cb64992c95041f04c2d81afdd6570778e2",
+    "archive-manifest-sha256": "6e17a399540a62265693bc20ffe57ca6828951496be0d4dd773cec892574d52c",
+    "archive-host": "sc-archive",
+    "archive-path": "/srv/superconsole/releases/e5-250ma/e5-250ma-qualified-e5-20261127t100528z-31e1",
+    "inputs": [
+      {
+        "dest": "reference",
+        "id": "e5-kernel94-inputs",
+        "sha256": "344f0ae78d044307050a6fb4a2964086fbab4670df9f076b35ce447b9d027afb",
+        "size": 331702456,
+        "unpack": "tar.gz"
+      },
+      {
+        "dest": "source",
+        "id": "mt6890-k1-generic-0101",
+        "sha256": "695f6585578facb155b49ca32428e53ec1510fdef54a7597aaf1a4919c88297a",
+        "size": 221862238,
+        "unpack": "tar.zst"
+      },
+      {
+        "dest": "recipe",
+        "id": "mt6890-qualified-tools-v1",
+        "sha256": "0c4b49cf3bbad1954de3ffd3d6d17afa9cf751664a0cbcf2c99faebba51440f4",
+        "size": 3450880,
+        "unpack": "tar"
+      },
+      {
+        "dest": "donor",
+        "id": "fg370-gem6xxx-files-5.15",
+        "sha256": "a57ffa3859a96948a2303948a8686b685f937c4f00a59f6a5e42435efea2ec85",
+        "size": 29931520,
+        "unpack": "tar"
+      },
+      {
+        "dest": "compiler",
+        "id": "e5-gcc15-reproducible-recipe-v2",
+        "name": "e5-kernel.sh",
+        "sha256": "14e6e44b76784d992d0122e8b906797efa598a95c94d07d7247dc1d985461175",
+        "size": 6014,
+        "unpack": "none"
+      }
+    ],
+    "worker": "alpine-3.24-gcc15",
+    "worker-definition-sha256": "f1f92776c7de568b40c1429026ab314a49cee5a0735e08ed39cbc3edaad40c7a"
+  },
+  "profile": {
+    "device": "e5-250ma",
+    "soc": "mt6890",
+    "architecture": "aarch64",
+    "source-composition": "generic K1 plus pinned persistent94 BSP overlay and recorded transformations; reconciliation incomplete"
+  },
+  "kernel-release": "6.12.112",
+  "artifacts": {
+    "BUILD-STATUS.txt": "9848179fdc5133bfaa4055b028782eeb9bf4916e7e56a27ad5eae58ae5446ca3",
+    "Image.gz": "f2df09655738e7b05b7e57860cbfb892a7c9e583b9a99acc1bdab5c136ecc409",
+    "Module.symvers": "8019e04faa58be99af95a2acc6e8519c00a4a3fdded50e0168f0499cf7f18565",
+    "System.map": "689e796c46c4c1d5c7d76adb772200a1f3303be83227edbdc554c0684f645600",
+    "abi-comparison.txt": "6f296a1dc4be4705b2134c9ce29804ca365796354f545446d2b090b0cb5b2695",
+    "bsp-composition.json": "fb006861afcbb5a0f81dd5e9233909b3539d25c8a2efa8b1bc6b9f7c361f4fb2",
+    "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+    "config-migration.diff": "2c17ca10de1ac0f13abbbfa31d493561a97298cc89da81ed679b4a7e35fc7c2f",
+    "kernel-source-compatibility.diff": "1b05a0be5658fd11c735d686f6de70df83b02900c75eec17fe2122ed5106eed3",
+    "kernel.config": "077e8e4abbc65ca4be3a7ba15bf31fa1e820ea18a1d6f4d68f724cf7c2304e73",
+    "kernel.release": "2749ccde17f026de34696677d00a322e7f3046c29ee8a7550d7d8782a3e61783",
+    "linker.txt": "bc46e26517e389bde2a1358f89d6daf0bf073147d763ded7989018b100565157",
+    "memory-reference-delta.json": "1c07d035eda02bfd099fbbfc2d6a0cf5e54bdff6903b18ba56539908e736a77c",
+    "module-cohort.json": "41400ad0f9bfdac8d6e2f985b68d759b289fa1942c586884e488c3581ec66c02",
+    "module-count.txt": "6f3e559bbd93fa2f9b25cbd9b5f348a4b20c902d8e6498de5c28d73df8e2f571",
+    "modules.builtin": "2588f6342fa1aa34993cf85234249a2f5f9aeae03c9c0c6c3fcaa9b4e6184967",
+    "modules.builtin.modinfo": "bc0b34196e30ffcf2692eb75f8ed373c1629679ae2cfd00a1cf2484cbbc7317d",
+    "modules.order": "cfe04c45e30ec15ecc19dbbf7f105c35c0a5ba4b49cebfdad74a2564bb7dc037",
+    "modules.tar.gz": "e6bab1efd9de55ee38e6356c0b8f5cbab98ff0b5985412e09a1d8db1b6740cf2",
+    "reconcile-modem.json": "e14449dffa349e20793cf3f8fba323e03cc0c9d7855d2bf2bd3587564cad1d41",
+    "reconcile-power.json": "53c1af3d109df58d1f106d72b7928e9feca1b3dce54171fb8d11f82ba0aa2862",
+    "repair-clock-debug.json": "ae16834f35c1aa55cc3ba5ee380be5e4e96cb054d49704d3ae22841030ecfc0a",
+    "repair-modem-format.json": "7bfa560ba677f5dd65c6776629c71b99c33369d36e5ba4743da6a3188dd0629e",
+    "repair-yaffs-remount.json": "7404e882124ead29efb9a421b80a6b57e4a9065c85b3cfa67ccef89aa880bc67",
+    "repair-yaffs-wrapper.json": "238239e2d8f6602465fd27ce2634891919f5040ed82f19cbaaa596bb2fe9be0a",
+    "variant-config-check.txt": "f5f0282345ec4ce4e0fcd2042320c7e0e2d6cbf5089bf9a29e6bb920bb71326d"
+  },
+  "device-tree": {
+    "artifacts": [],
+    "status": "not delivered by this build",
+    "reference": "Heritage f59ac8ce6da9d65c808df8f5a02789ebf17f6666 device/e5-kernel612/build-unsigned-boot-candidate.py requires separately derived MediaTek DT image; no DT compatibility inferred"
+  },
+  "boot": {
+    "complete": false,
+    "image": "Image.gz",
+    "embedded-initramfs": "private persistent94 reference bootstrap retained; not standard OpenWrt product root",
+    "command-line-source": "CONFIG_CMDLINE_FROM_BOOTLOADER=y; CONFIG_CMDLINE_FORCE disabled",
+    "fallback-command-line": "console=tty0 console=ttyMT3,921600n1 root=/dev/ram vmalloc=496M slub_max_order=0 slub_debug=O ",
+    "framing": "Historical tooling: Android header v2, 2048-byte pages, separate MediaTek DT image and certificate trailer. Bare Image.gz is not a flashable boot image.",
+    "pending": [
+      "versioned DT payload",
+      "product bootstrap/root handoff",
+      "offline boot framing/signature validation"
+    ]
+  },
+  "storage": {
+    "complete": false,
+    "reference": "platform/kernel/mt6890/STORAGE-RECONCILIATION.md",
+    "policy": "Preserved NANDX/ECC/PMT/UBI; writes require explicit arming and only rootfs_A [0x13600000,0x17600000). Never auto-arm.",
+    "pending": [
+      "immutable product root layout",
+      "writable configuration storage",
+      "recovery and update contract"
+    ]
+  },
+  "runtime-dependencies": {
+    "complete": false,
+    "userspace-interfaces": [
+      "CCCI/CCMNI modem transport and network interfaces require provider integration",
+      "MT753x reference swconfig; do not assume DSA",
+      "MT7915E/mac80211 module cohort requires matching wireless userspace"
+    ],
+    "pending": [
+      "exact modem firmware and reserved-memory contract",
+      "Wi-Fi WM/WA/ROM firmware and per-device calibration inventory",
+      "full userspace UAPI integration checks"
+    ],
+    "firmware-note": "Empty ELF firmware metadata is not proof of no firmware requirement."
+  },
+  "capabilities": {
+    "compiled": [
+      "CCCI/CCMNI/DPMAIF",
+      "NANDX/ECC/PMT/UBI",
+      "Ethernet/MT753x",
+      "MT7915E modular Wi-Fi"
+    ],
+    "runtime-qualified": [],
+    "native-ppe": "independent workstream; not qualified"
+  },
+  "qualification": {
+    "observed": [
+      "compiler success",
+      "52 modules and 3091 versioned imports verified",
+      "NAS archive verified",
+      "repeat image and module archive byte-identical"
+    ],
+    "repeat-build": "e5-250ma-qualified-e5-20261127t101919z-d99d",
+    "limits": [
+      "445 inherited compiler warnings",
+      "historical config diff timestamps differ on repeat",
+      "no hardware qualification",
+      "no external module compatibility beyond recorded cohort",
+      "Y5 requires independent qualification",
+      "not a product firmware release"
+    ]
+  }
+}

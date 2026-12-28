@@ -1,0 +1,3 @@
+#!/bin/sh
+# Board event binding only; common policy owns duration/action selection.
+exec /usr/libexec/superconsole/indicator-button "$BUTTON" "$ACTION" "$SEEN"

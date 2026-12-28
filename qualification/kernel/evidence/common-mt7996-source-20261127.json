@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "scope": "Read-only common in-tree wireless driver source facts; no hardware identity inference",
+  "sources": {
+    "mt6890": {
+      "source-cas": "e5-kernel94-inputs",
+      "source-sha256": "344f0ae78d044307050a6fb4a2964086fbab4670df9f076b35ce447b9d027afb",
+      "files": {
+        "drivers/net/wireless/mediatek/mt76/Kconfig": "88aef453176c6dee855b2c290f0b91c20c3db94d64c6a2efe6422a208a702afe",
+        "drivers/net/wireless/mediatek/mt76/eeprom.c": "1f60ffc50512f7d8ba153499f39c62f0db9786f5b678b8016965b91b9d4cdd5a",
+        "drivers/net/wireless/mediatek/mt76/mt7996/Kconfig": "fc80996a4aee47f8d980010d49fd1458e142e87d92875d7f3076d7345b78236c",
+        "drivers/net/wireless/mediatek/mt76/mt7996/Makefile": "56c4423dba40c79347b644666020962beb28f35ff23cd9ea3668459ffafc3789",
+        "drivers/net/wireless/mediatek/mt76/mt7996/pci.c": "6af0fdbbbb23a87fc83f25e078813ec26e86dc7ad8c24e44f635271975cc5b8f",
+        "drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h": "1a99ce5ac3a3812ff66c79f43d5b49c67c28a308a5ab6c13e795b9c1fbf85468",
+        "drivers/net/wireless/mediatek/mt76/mt7996/eeprom.c": "f0d4171f22e085c18a576835ecade8a06f00b75dcb20108d4dd411f8c780614a",
+        "drivers/net/wireless/mediatek/mt76/mt7996/mcu.c": "94bd1e38b23ef97e944cc39d13265d29a094a442a39b3759ccb2070ac56632d2"
+      },
+      "string-defines": {
+        "MT7996_FIRMWARE_WA": "mediatek/mt7996/mt7996_wa.bin",
+        "MT7996_FIRMWARE_WM": "mediatek/mt7996/mt7996_wm.bin",
+        "MT7996_FIRMWARE_DSP": "mediatek/mt7996/mt7996_dsp.bin",
+        "MT7996_ROM_PATCH": "mediatek/mt7996/mt7996_rom_patch.bin",
+        "MT7992_FIRMWARE_WA": "mediatek/mt7996/mt7992_wa.bin",
+        "MT7992_FIRMWARE_WM": "mediatek/mt7996/mt7992_wm.bin",
+        "MT7992_FIRMWARE_DSP": "mediatek/mt7996/mt7992_dsp.bin",
+        "MT7992_ROM_PATCH": "mediatek/mt7996/mt7992_rom_patch.bin",
+        "MT7996_EEPROM_DEFAULT": "mediatek/mt7996/mt7996_eeprom.bin",
+        "MT7992_EEPROM_DEFAULT": "mediatek/mt7996/mt7992_eeprom.bin"
+      },
+      "facts": {
+        "pci-match-constants": [
+          "0x7990",
+          "0x7992",
+          "0x7991",
+          "0x799a"
+        ],
+        "module-firmware-constants": [
+          "MT7996_FIRMWARE_WA",
+          "MT7996_FIRMWARE_WM",
+          "MT7996_FIRMWARE_DSP",
+          "MT7996_ROM_PATCH",
+          "MT7992_FIRMWARE_WA",
+          "MT7992_FIRMWARE_WM",
+          "MT7992_FIRMWARE_DSP",
+          "MT7992_ROM_PATCH"
+        ],
+        "numeric-defines": {
+          "MT7996_EEPROM_SIZE": "7680"
+        }
+      },
+      "kconfig": {
+        "MT76_CORE": {
+          "select": [
+            "PAGE_POOL"
+          ],
+          "depends-on": []
+        },
+        "MT76_CONNAC_LIB": {
+          "select": [
+            "MT76_CORE"
+          ],
+          "depends-on": []
+        },
+        "MT7996E": {
+          "select": [
+            "MT76_CONNAC_LIB",
+            "WANT_DEV_COREDUMP",
+            "RELAY"
+          ],
+          "depends-on": [
+            "MAC80211",
+            "PCI"
+          ]
+        }
+      },
+      "driver-software-qualified": false,
+      "fitted-radio-qualified": false
+    },
+    "mt6990": {
+      "source-cas": "mt6990-common-source-v1",
+      "source-sha256": "ffc28b2cd9f95d972f03e48d2143395cde534637fe5b3f7168dce56c13d7b084",
+      "files": {
+        "drivers/net/wireless/mediatek/mt76/Kconfig": "88aef453176c6dee855b2c290f0b91c20c3db94d64c6a2efe6422a208a702afe",
+        "drivers/net/wireless/mediatek/mt76/eeprom.c": "1f60ffc50512f7d8ba153499f39c62f0db9786f5b678b8016965b91b9d4cdd5a",
+        "drivers/net/wireless/mediatek/mt76/mt7996/Kconfig": "fc80996a4aee47f8d980010d49fd1458e142e87d92875d7f3076d7345b78236c",
+        "drivers/net/wireless/mediatek/mt76/mt7996/Makefile": "56c4423dba40c79347b644666020962beb28f35ff23cd9ea3668459ffafc3789",
+        "drivers/net/wireless/mediatek/mt76/mt7996/pci.c": "7111cd81eb4131edae87bafab69f27e8ccdcd32815266fe76d5749c7e556de21",
+        "drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h": "0ef856ee900931bab0a9889d2b473330a076540cc0c644b422fb7f270c574087",
+        "drivers/net/wireless/mediatek/mt76/mt7996/eeprom.c": "fb8284203e33d038e7bd9e46f54136fee7783eb71e4cacf5824e737e6ea7abb5",
+        "drivers/net/wireless/mediatek/mt76/mt7996/mcu.c": "e7017f655bf27165c3c9a87ab3a2a3994b6330fb3681dee4327a5b6af644386b"
+      },
+      "string-defines": {
+        "MT7996_FIRMWARE_WA": "mediatek/mt7996/mt7996_wa.bin",
+        "MT7996_FIRMWARE_WM": "mediatek/mt7996/mt7996_wm.bin",
+        "MT7996_FIRMWARE_DSP": "mediatek/mt7996/mt7996_dsp.bin",
+        "MT7996_ROM_PATCH": "mediatek/mt7996/mt7996_rom_patch.bin",
+        "MT7996_FIRMWARE_WA_233": "mediatek/mt7996/mt7996_wa_233.bin",
+        "MT7996_FIRMWARE_WM_233": "mediatek/mt7996/mt7996_wm_233.bin",
+        "MT7996_ROM_PATCH_233": "mediatek/mt7996/mt7996_rom_patch_233.bin",
+        "MT7992_FIRMWARE_WA": "mediatek/mt7996/mt7992_wa.bin",
+        "MT7992_FIRMWARE_WM": "mediatek/mt7996/mt7992_wm.bin",
+        "MT7992_FIRMWARE_DSP": "mediatek/mt7996/mt7992_dsp.bin",
+        "MT7992_ROM_PATCH": "mediatek/mt7996/mt7992_rom_patch.bin",
+        "MT7992_FIRMWARE_WA_23": "mediatek/mt7996/mt7992_wa_23.bin",
+        "MT7992_FIRMWARE_WM_23": "mediatek/mt7996/mt7992_wm_23.bin",
+        "MT7992_FIRMWARE_DSP_23": "mediatek/mt7996/mt7992_dsp_23.bin",
+        "MT7992_ROM_PATCH_23": "mediatek/mt7996/mt7992_rom_patch_23.bin",
+        "MT7990_FIRMWARE_WM": "mediatek/mt7996/mt7990_wm.bin",
+        "MT7990_ROM_PATCH": "mediatek/mt7996/mt7990_rom_patch.bin",
+        "MT7996_EEPROM_DEFAULT": "mediatek/mt7996/mt7996_eeprom.bin",
+        "MT7996_EEPROM_DEFAULT_INT": "mediatek/mt7996/mt7996_eeprom_2i5i6i.bin",
+        "MT7996_EEPROM_DEFAULT_233": "mediatek/mt7996/mt7996_eeprom_233.bin",
+        "MT7996_EEPROM_DEFAULT_233_INT": "mediatek/mt7996/mt7996_eeprom_233_2i5i6i.bin",
+        "MT7992_EEPROM_DEFAULT": "mediatek/mt7996/mt7992_eeprom.bin",
+        "MT7992_EEPROM_DEFAULT_INT": "mediatek/mt7996/mt7992_eeprom_2i5i.bin",
+        "MT7992_EEPROM_DEFAULT_MIX": "mediatek/mt7996/mt7992_eeprom_2i5e.bin",
+        "MT7992_EEPROM_DEFAULT_23": "mediatek/mt7996/mt7992_eeprom_23.bin",
+        "MT7992_EEPROM_DEFAULT_23_INT": "mediatek/mt7996/mt7992_eeprom_23_2i5i.bin",
+        "MT7990_EEPROM_DEFAULT": "mediatek/mt7996/mt7990_eeprom.bin",
+        "MT7990_EEPROM_DEFAULT_INT": "mediatek/mt7996/mt7990_eeprom_2i5i.bin"
+      },
+      "facts": {
+        "pci-match-constants": [
+          "MT7996_DEVICE_ID",
+          "MT7992_DEVICE_ID",
+          "MT7990_DEVICE_ID",
+          "MT7996_DEVICE_ID_2",
+          "MT7992_DEVICE_ID_2",
+          "MT7990_DEVICE_ID_2"
+        ],
+        "module-firmware-constants": [
+          "MT7996_FIRMWARE_WA",
+          "MT7996_FIRMWARE_WM",
+          "MT7996_FIRMWARE_DSP",
+          "MT7996_ROM_PATCH",
+          "MT7992_FIRMWARE_WA",
+          "MT7992_FIRMWARE_WM",
+          "MT7992_FIRMWARE_DSP",
+          "MT7992_ROM_PATCH",
+          "MT7990_FIRMWARE_WM",
+          "MT7990_ROM_PATCH"
+        ],
+        "numeric-defines": {
+          "MT7996_DEVICE_ID": "0x7990",
+          "MT7996_DEVICE_ID_2": "0x7991",
+          "MT7992_DEVICE_ID": "0x7992",
+          "MT7992_DEVICE_ID_2": "0x799a",
+          "MT7990_DEVICE_ID": "0x7993",
+          "MT7990_DEVICE_ID_2": "0x799b",
+          "MT7996_EEPROM_SIZE": "7680"
+        }
+      },
+      "kconfig": {
+        "MT76_CORE": {
+          "select": [
+            "PAGE_POOL"
+          ],
+          "depends-on": []
+        },
+        "MT76_CONNAC_LIB": {
+          "select": [
+            "MT76_CORE"
+          ],
+          "depends-on": []
+        },
+        "MT7996E": {
+          "select": [
+            "MT76_CONNAC_LIB",
+            "WANT_DEV_COREDUMP",
+            "RELAY"
+          ],
+          "depends-on": [
+            "MAC80211",
+            "PCI"
+          ]
+        }
+      },
+      "driver-software-qualified": false,
+      "fitted-radio-qualified": false
+    }
+  }
+}

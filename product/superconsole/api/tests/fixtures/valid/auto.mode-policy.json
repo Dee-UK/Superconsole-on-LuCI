@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "readback": true,
+  "permitted_rats": [
+    "LTE",
+    "NR"
+  ],
+  "nr_policy": "sa-nsa"
+}

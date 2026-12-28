@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "strategy": "lk-exact-root-substitution",
+  "root-seed": "/dev/mmcblk0p32",
+  "filesystem": "squashfs",
+  "required-arguments": [
+    "rootwait",
+    "ro",
+    "rootfstype=squashfs"
+  ],
+  "forbidden-argument-prefixes": [
+    "y5_trial_",
+    "initcall_debug",
+    "page_owner",
+    "slub_debug",
+    "slab_nomerge",
+    "panic_on_taint",
+    "bootslot=",
+    "init="
+  ],
+  "slots": {
+    "a": {
+      "root-device": "/dev/mmcblk0p28",
+      "partitions": {
+        "boot": {
+          "label": "boot_a",
+          "device": "/dev/mmcblk0p26",
+          "bytes": 33554432
+        },
+        "root": {
+          "label": "rootfs_a",
+          "device": "/dev/mmcblk0p28",
+          "bytes": 67108864
+        },
+        "signature": {
+          "label": "rootfs_sig_a",
+          "device": "/dev/mmcblk0p27",
+          "bytes": 524288
+        }
+      }
+    },
+    "b": {
+      "root-device": "/dev/mmcblk0p41",
+      "partitions": {
+        "boot": {
+          "label": "boot_b",
+          "device": "/dev/mmcblk0p39",
+          "bytes": 33554432
+        },
+        "root": {
+          "label": "rootfs_b",
+          "device": "/dev/mmcblk0p41",
+          "bytes": 67108864
+        },
+        "signature": {
+          "label": "rootfs_sig_b",
+          "device": "/dev/mmcblk0p40",
+          "bytes": 524288
+        }
+      }
+    }
+  },
+  "kernel-config": [
+    "CONFIG_MMC",
+    "CONFIG_MMC_BLOCK",
+    "CONFIG_MMC_MTK",
+    "CONFIG_EFI_PARTITION",
+    "CONFIG_SQUASHFS",
+    "CONFIG_SQUASHFS_XZ",
+    "CONFIG_CMDLINE_FROM_BOOTLOADER"
+  ],
+  "native-header": {
+    "sha256": "84a88038d1dc0df6c03e5c7c59041db87cc94d2a8a5b10aa4500501fbcf97aab",
+    "seed-symbol": "EMMC_KCMDLINE_ROOT",
+    "slot-symbols": {
+      "a": "EMMC_KCMDLINE_ROOT_A",
+      "b": "EMMC_KCMDLINE_ROOT_B"
+    }
+  },
+  "qualification": {
+    "firmware-admitted": false,
+    "matching-live-lk-binary-proven": false
+  }
+}

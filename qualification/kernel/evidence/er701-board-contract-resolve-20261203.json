@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "observed-date": "2026-12-03",
+ "work-packet": "B-KRN-20 (board DT proposal, PR #29)",
+ "session": "nsmith1979 / ER701 \u2014 nsmith1979/er701-bringup (Claude session)",
+ "procedure": {
+  "tool": "devices/er701/tools/resolve-board-contract.py",
+  "tool-commit": "30eb16a",
+  "intent": "devices/er701/board/er701-board-intent.json at 30eb16a",
+  "inputs": "nsmith1979's private stock boot_a capture (er701-board-capture-20261203T164207Z): part-boot_a.dtb0.dtb and part-boot_a.img",
+  "run-on": "nsmith1979's workstation, offline; no device access"
+ },
+ "evidence-basis": "observed by nsmith1979; this record transcribes the printed output. The committed contract was rebuilt from his pasted JSON and its LF-normalised SHA-256 equals the resolver's printed hash.",
+ "observed": {
+  "input": {
+   "sha256": "7263eef8c798833c2083dab1a06f7c78b8ef059b845af7f8f6f44d6ebe7541b2",
+   "bytes": 127184,
+   "nodes": 867
+  },
+  "selectors": {
+   "emmc": "/mmc@11230000",
+   "sdio": "/mmc@11240000",
+   "vmc": "/spmi@12804000/mt6361@4/regulator/LDO28 (phandle 0x77)",
+   "pio": "/pinctrl@10004000 (phandle 0x05)"
+  },
+  "msdc-reg": {
+   "/mmc@11230000": "0x11230000+0x1000, 0x11f00000+0x1000",
+   "/mmc@11240000": "0x11240000+0x1000, 0x11d60000+0x1000",
+   "two-entries": true
+  },
+  "stock-values": {
+   "emmc-power-gpio": "<&pio 102 1>",
+   "sdio-power-gpio": "<&pio 153 0>",
+   "sdio-cd-gpios": "<&pio 99 1>",
+   "vmc-range": "1200000-3600000 uV"
+  },
+  "new-phandles": {
+   "/regulator-emmc-vmmc": "0xcc",
+   "/regulator-wifi-vmmc": "0xcd"
+  },
+  "repository-validator": "pass (prepare-board-dt.py expected())",
+  "contract": {
+   "path": "devices/er701/board/er701-board.contract.json",
+   "sha256": "1c61833e46dc68dcb07ea3e3684978860c3c9c4b8594032a662a799a17120687",
+   "version": 3
+  },
+  "boot_a-header": {
+   "board": "mt6990",
+   "cmdline": "bootopt=64S332N264N2 ",
+   "os_version": "0x20000",
+   "page": 2048,
+   "extra-cmdline-bytes": 0,
+   "addresses": {
+    "kernel": "0x80080000",
+    "ramdisk": "0x81000000",
+    "second": "0x80f00000",
+    "tags": "0x81ef0000",
+    "dtb": "0x81f00000"
+   }
+  },
+  "first-run": "an earlier run with the resolver/intent at 12e85de failed only on the pio selector (no node with compatible mediatek,mt6990-pinctrl); no contract was written"
+ },
+ "inference": [
+  "The MSDC TOP resource that integrated.1 requires is already present in stock, so no address needs adding.",
+  "The stock header cmdline has no commas between the bootopt fields (unlike E5's bootopt=64S3,32N2,64N2); reproduce it byte for byte rather than correcting it."
+ ],
+ "unverified": [
+  "The contract has not been applied with dtc or compared after application",
+  "Native Ethernet binding not yet included",
+  "No board, boot or hardware qualification"
+ ],
+ "not-done": "no device access, no build, no flash"
+}

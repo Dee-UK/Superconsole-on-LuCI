@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "runtime": "rg500l",
+  "backend": "qldatacall",
+  "client": "/usr/lib/e5-radio/e5-modem-compat/bin/ql_datacall",
+  "ready_file": "/tmp/e5-radio/ready",
+  "thermal_stop_file": "/tmp/e5-radio/thermal-stopped",
+  "ccci_boot": "/sys/kernel/ccci/boot",
+  "ccci_ready": "md1:4",
+  "lifecycle": {
+    "schema": 1,
+    "driver": "mt6890-ccci-v1",
+    "state_file": "/tmp/e5-radio/lifecycle.json",
+    "pid_dir": "/tmp/e5-radio/pid",
+    "service": "/etc/init.d/e5-radio"
+  },
+  "radio_client": "/usr/bin/mipc_wan_cli"
+}

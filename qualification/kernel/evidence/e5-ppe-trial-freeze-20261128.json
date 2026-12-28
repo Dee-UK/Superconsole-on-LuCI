@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "cohort-id": "e5-6.12.112-sc-ppe-trial.1",
+  "source-cohort": "e5-6.12.112-sc-native-ppe.1",
+  "original-job": "e5-250ma-ppe-trial-20261128t031920z-39a7",
+  "reproduction-job": "e5-250ma-ppe-trial-20261128t032046z-6089",
+  "native-artifacts-byte-identical": 56,
+  "derived-elf-source-evidence-identical": true,
+  "unchanged-alpha-artifacts": [
+    "bootstrap.json",
+    "fan-source-binding.json",
+    "kernel-runtime-calibration.dtb",
+    "kernel-runtime-calibration.dtimg",
+    "regdb-sforshee.der",
+    "regdb-wens.der",
+    "sspm-regression-tests.txt",
+    "sspm-source.json",
+    "wireless-calibration-dt.json",
+    "wireless-calibration-source.json"
+  ],
+  "module-count": 52,
+  "crc-imports": 3102,
+  "compiler-warnings": {
+    "schema": 1,
+    "profile": "e5-250ma-swconfig",
+    "observed-warning-count": 442,
+    "observed-signature-count": 432,
+    "new-or-increased": [],
+    "removed-or-decreased": [
+      {
+        "path": "drivers/misc/mediatek/eccci/fsm/ccci_fsm_ioctl.c",
+        "message": "suggest braces around empty body in an 'else' statement [-Wempty-body]",
+        "source-origin": "pinned MT6890 BSP overlay",
+        "classification": "inherited diagnostic; remediation tracked separately",
+        "warning-option": "-Wempty-body",
+        "source-review": "CCCI_IOC_DL_TRAFFIC_CONTROL currently no-op, returns success and does not propagate copy fault. Not a supported queue-control capability; B-KRN-02 UAPI gap.",
+        "count": 1
+      }
+    ],
+    "passed": true,
+    "scope": "compiler diagnostics only; inherited warnings are not correctness acceptance"
+  },
+  "software-assembly-admitted": true,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

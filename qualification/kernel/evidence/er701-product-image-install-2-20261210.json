@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "record": "ER701 slot B: second composed product image (today's fixes built in) installed, restored and restarted",
+  "recorded": "2026-12-10",
+  "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+  "kernel": "image build er701-amd64-4jpd1ubk from 8166ef59 + 7 empty Y5/MC7510 helper placeholders on a local never-pushed branch (kernel 6.18.44-sc-mt6990.5); diagnostic, not a release input, not release-qualified",
+  "method": "vm-build-image, vm-trial-product1, vm-sign, product-state-save, reboot-slot-a (marks the slot A choice for boot-fallback r3), slot-a-trial-write, reboot-slot-b, product-state-restore, product-restart-test",
+  "classification": {
+    "observed_in_router_output": {
+      "build": "exit 0; 146 packages, 33 modules, 2 firmware files, 0 findings",
+      "trial": "12/12 PASS; 12/12 product files present including /usr/libexec/native-ppe/rearm, /lib/upgrade/keep.d/modem-runtime-t830, /usr/libexec/boot-fallback/slots; product_image true",
+      "sign": "all PASS; signed boot_b 7513765 B sha256 4423ece1...; key copy removed from the VM",
+      "state_save": "settings 51 files and island state saved, laptop copies match; modem ready after 10 s (internet not checked by the step)",
+      "reboot_slot_a": "from slot B, misc spent state, rebooted to slot A",
+      "write": "boot_b and rootfs_b (sha256 19cd9e69...) written and read back, verified",
+      "restore": "island 138.6 MB and settings restored; modem ready after 4 s; wan up on ccmni1 after 12 s; internet up; packages luci-app-superconsole r5, modem-runtime-t830 r21 and the rest from the image; no overlay copies hiding image files",
+      "restart": "plain reboot 13:07:17, slot B answered at 13:08:53 (uptime 58.3 s), status next b, power_loss a; internet not yet up at that moment"
+    },
+    "reported_by_nsmith1979": [
+      "the internet came back on its own after the restart"
+    ],
+    "inference": [
+      "today's overlay fixes (boot-fallback r3, supervisor r21, keep list r20, Reboot page r5) now come from the image"
+    ],
+    "not_claimed": [
+      "a power-cycle boot of this image",
+      "the 24-hour PPE run (starts from 13:07)",
+      "release qualification"
+    ]
+  }
+}

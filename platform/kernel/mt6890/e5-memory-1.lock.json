@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "status": "software-qualified",
+  "integration-target": "module-packaging",
+  "cohort-id": "e5-6.12.112-sc-memory.1",
+  "manifest": "platform/kernel/mt6890/cohorts/e5-memory-1.json",
+  "manifest-sha256": "ba5a301144fe187dd3d61d30d8782f1b632a1cabe30f302b534a7d1b9fa835af",
+  "cas": {
+    "id": "e5-6.12.112-sc-memory.1",
+    "sha256": "a8afba7050a1421fc6314205fcd9b9fd9b5f15f98739eb3baed4037bcfb0ac01",
+    "bytes": 16199680,
+    "format": "tar",
+    "private": true,
+    "release-directory": "cohort"
+  },
+  "contract-version": 2,
+  "compiler-source-commit": "d43ce2bb099890a999ca8a2b127f9e7ea365b982",
+  "compiler-jobs": [
+    "e5-250ma-memory-kernel-20261128t104553z-9354",
+    "e5-250ma-memory-kernel-20261128t110231z-c230"
+  ],
+  "kernel-release": "6.12.112",
+  "kernel-image-sha256": "eaafc94e72f5ea5576fe5fe0477ffd8b2ac7320762639353fe00709384521873",
+  "module-cohort-sha256": "270389ac6598583eaccb77e096f4162bed5cc72101a10245aaac1c3853132254",
+  "features-sha256": "a026040a6cae8e45226f00a65b05bc5674732d1e663087a8823693fe215da0aa",
+  "debug": {
+    "id": "e5-memory1-native-debug-v1",
+    "sha256": "efc0d2a9976e39919563406453d5ee6afbbbf1a99419007fe20a1d9462974c23",
+    "bytes": 45189120,
+    "format": "tar",
+    "private": true,
+    "full-ELF-member": "vmlinux",
+    "complete-source-inventory-member": "source-inventory.json",
+    "actual-source-postimages": "Five preserved SSPM/MCUPM/ATF C/Kconfig files",
+    "independently-NAS-verified": true
+  },
+  "firmware-assembly-admitted": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

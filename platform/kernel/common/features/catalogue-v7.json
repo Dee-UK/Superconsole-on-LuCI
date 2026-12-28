@@ -1,0 +1,2130 @@
+{
+  "schema": 3,
+  "features": {
+    "wireless-stack": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_CFG80211",
+              "module": "cfg80211"
+            },
+            {
+              "symbol": "CONFIG_MAC80211",
+              "module": "mac80211"
+            }
+          ],
+          "firmware": [
+            "regulatory.db",
+            "regulatory.db.p7s"
+          ],
+          "firmware-inventory-complete": true,
+          "runtime-requirements": [
+            "Regulatory database/signature must validate against this kernel regulatory key policy; verify device country/channel/power policy during qualification."
+          ],
+          "source-evidence": {
+            "alpha-qualification-receipt": "feature-firmware-inventory.json",
+            "alpha-source-lock": "platform/kernel/mt6890/alpha-firmware-inventory.lock.json"
+          }
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_CFG80211",
+              "module": "cfg80211"
+            },
+            {
+              "symbol": "CONFIG_MAC80211",
+              "module": "mac80211"
+            }
+          ],
+          "firmware": [
+            "regulatory.db",
+            "regulatory.db.p7s"
+          ],
+          "firmware-inventory-complete": false,
+          "runtime-requirements": [
+            "Regulatory database/signature must validate against this kernel regulatory key policy; verify device country/channel/power policy during qualification."
+          ]
+        }
+      }
+    },
+    "wireless-mt7915": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_MT76_CORE",
+              "module": "mt76"
+            },
+            {
+              "symbol": "CONFIG_MT76_CONNAC_LIB",
+              "module": "mt76_connac_lib"
+            },
+            {
+              "symbol": "CONFIG_MT7915E",
+              "module": "mt7915e"
+            },
+            {
+              "symbol": "CONFIG_PCIE_MEDIATEK_COLGIN",
+              "module": "pcie_mediatek_colgin"
+            }
+          ],
+          "firmware": [
+            "mediatek/mt7915_wa.bin",
+            "mediatek/mt7915_wm.bin",
+            "mediatek/mt7915_rom_patch.bin"
+          ],
+          "firmware-inventory-complete": true,
+          "runtime-requirements": [
+            "Pinned MT7915 WM/WA/ROM payloads and signed regulatory database; actual installed bytes verified by the firmware image consumer. Per-unit calibration is a separate mandatory runtime contract.",
+            "Per-device EEPROM/calibration must match chip ID (0x7915/0x7916), RF chains and fitted board. Never substitute a different device calibration.",
+            "MT7915 EEPROM fallback names: mediatek/mt7915_eeprom.bin or mediatek/mt7915_eeprom_dbdc.bin. A generic fallback is not proof of board calibration.",
+            "Precalibration uses MTD or NVMEM precal when indicated by EEPROM. DT/NVMEM mapping and contents require independent board qualification.",
+            "MT76 core/connac libraries are shared prerequisites; their presence does not select the MT7915 consumer.",
+            "Ship and bind the native PCIe host provider before radio enumeration; a compiled mt7915e module alone cannot enumerate the bus. No SuperConsole bus-startup helper."
+          ],
+          "source-evidence": {
+            "cas": "e5-kernel94-inputs",
+            "sha256": "344f0ae78d044307050a6fb4a2964086fbab4670df9f076b35ce447b9d027afb",
+            "files": {
+              "drivers/net/wireless/mediatek/mt76/mt7915/mt7915.h": "4e98db74ae12d7a0f71478a8a3466b80fcbc570ad04a1a3c3c3fe9e631d4a197",
+              "drivers/net/wireless/mediatek/mt76/mt7915/eeprom.c": "c57b20889f3c8d2c1caa7a1c54fd43fc89d73b2e90a4ab9510eeb72823602014",
+              "drivers/net/wireless/mediatek/mt76/mt7915/mcu.c": "9b7bbc2df785e75b2a691c3a039bdea9832cfd712ad34bfd7192fbe9386437d6",
+              "drivers/net/wireless/mediatek/mt76/mt7915/pci.c": "bcbe74297d2220415632d90d6f1f7722be01f0c1c8eac6cd4ae198b00b73f24b"
+            },
+            "alpha-qualification-receipt": "feature-firmware-inventory.json",
+            "alpha-source-lock": "platform/kernel/mt6890/alpha-firmware-inventory.lock.json"
+          },
+          "selection-symbols": [
+            "CONFIG_MT7915E"
+          ]
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_MT76_CORE",
+              "module": "mt76"
+            },
+            {
+              "symbol": "CONFIG_MT76_CONNAC_LIB",
+              "module": "mt76_connac_lib"
+            },
+            {
+              "symbol": "CONFIG_MT7915E",
+              "module": "mt7915e"
+            }
+          ],
+          "firmware": [
+            "mediatek/mt7915_wa.bin",
+            "mediatek/mt7915_wm.bin",
+            "mediatek/mt7915_rom_patch.bin"
+          ],
+          "firmware-inventory-complete": false,
+          "runtime-requirements": [
+            "Chip identity and matching WM/WA/ROM firmware revision must be verified together; payload hashes are not yet qualified.",
+            "Per-device EEPROM/calibration must match chip ID (0x7915/0x7916), RF chains and fitted board. Never substitute a different device calibration.",
+            "MT7915 EEPROM fallback names: mediatek/mt7915_eeprom.bin or mediatek/mt7915_eeprom_dbdc.bin. A generic fallback is not proof of board calibration.",
+            "Precalibration uses MTD or NVMEM precal when indicated by EEPROM. DT/NVMEM mapping and contents require independent board qualification.",
+            "MT76 core/connac libraries are shared prerequisites; their presence does not select the MT7915 consumer."
+          ],
+          "source-evidence": {
+            "cas": "e5-kernel94-inputs",
+            "sha256": "344f0ae78d044307050a6fb4a2964086fbab4670df9f076b35ce447b9d027afb",
+            "files": {
+              "drivers/net/wireless/mediatek/mt76/mt7915/mt7915.h": "4e98db74ae12d7a0f71478a8a3466b80fcbc570ad04a1a3c3c3fe9e631d4a197",
+              "drivers/net/wireless/mediatek/mt76/mt7915/eeprom.c": "c57b20889f3c8d2c1caa7a1c54fd43fc89d73b2e90a4ab9510eeb72823602014",
+              "drivers/net/wireless/mediatek/mt76/mt7915/mcu.c": "9b7bbc2df785e75b2a691c3a039bdea9832cfd712ad34bfd7192fbe9386437d6",
+              "drivers/net/wireless/mediatek/mt76/mt7915/pci.c": "bcbe74297d2220415632d90d6f1f7722be01f0c1c8eac6cd4ae198b00b73f24b"
+            }
+          },
+          "selection-symbols": [
+            "CONFIG_MT7915E"
+          ]
+        }
+      }
+    },
+    "ubi": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_MTD_UBI",
+              "module": "ubi"
+            },
+            {
+              "symbol": "CONFIG_UBIFS_FS",
+              "module": "ubifs"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "source-evidence": {
+            "alpha-qualification-receipt": "feature-firmware-inventory.json",
+            "alpha-source-lock": "platform/kernel/mt6890/alpha-firmware-inventory.lock.json"
+          }
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_MTD_UBI",
+              "module": "ubi"
+            },
+            {
+              "symbol": "CONFIG_UBIFS_FS",
+              "module": "ubifs"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": false
+        }
+      }
+    },
+    "emmc": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_MMC_BLOCK",
+              "module": "mmc_block"
+            },
+            {
+              "symbol": "CONFIG_MMC_MTK",
+              "module": "mtk_sd"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": false
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_MMC_BLOCK",
+              "module": "mmc_block"
+            },
+            {
+              "symbol": "CONFIG_MMC_MTK",
+              "module": "mtk_sd"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": false
+        }
+      }
+    },
+    "usb": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_USB_MTU3",
+              "module": "mtu3"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "source-evidence": {
+            "alpha-qualification-receipt": "feature-firmware-inventory.json",
+            "alpha-source-lock": "platform/kernel/mt6890/alpha-firmware-inventory.lock.json"
+          }
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_USB_MTU3",
+              "module": "mtu3"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": false
+        }
+      }
+    },
+    "fan-pwm": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_PWM",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_PWM_MEDIATEK",
+              "module": "pwm_mediatek"
+            },
+            {
+              "symbol": "CONFIG_SENSORS_PWM_FAN",
+              "module": "pwm_fan"
+            },
+            {
+              "symbol": "CONFIG_HWMON",
+              "module": "hwmon"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "selection-symbols": [
+            "CONFIG_SENSORS_PWM_FAN"
+          ],
+          "source-evidence": {
+            "firmware-review": "Native pwm-fan and PWM provider have no firmware-file request; board supply/thermal qualification remains separate",
+            "source-sha256": {
+              "drivers/hwmon/pwm-fan.c": "45eb80c9dd8048ef3fadc628e7a452d1cb8d78029f31638e7bd30ed9b67d0f56",
+              "drivers/pwm/pwm-mediatek.c": "fefbdbd05fadad4e0e885543a6af89506d9ca36ae91e70aee347b40ad5cd281a"
+            }
+          }
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_PWM",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_PWM_MEDIATEK",
+              "module": "pwm_mediatek"
+            },
+            {
+              "symbol": "CONFIG_SENSORS_PWM_FAN",
+              "module": "pwm_fan"
+            },
+            {
+              "symbol": "CONFIG_HWMON",
+              "module": "hwmon"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "selection-symbols": [
+            "CONFIG_SENSORS_PWM_FAN"
+          ],
+          "source-evidence": {
+            "firmware-review": "Native pwm-fan and PWM provider have no firmware-file request; board supply/thermal qualification remains separate",
+            "source-sha256": {
+              "drivers/hwmon/pwm-fan.c": "bb4783487bd6404dde9955a87244859b79e19d410ddf865184d2094f59b4fb20",
+              "drivers/pwm/pwm-mediatek.c": "f3bf62ab8cd9fb6670b8a4119e296b57054e5af3226c51c1bee1893423b0f397"
+            }
+          }
+        }
+      }
+    },
+    "fan-gpio": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_SENSORS_GPIO_FAN",
+              "module": "gpio_fan"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": false
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_SENSORS_GPIO_FAN",
+              "module": "gpio_fan"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": false
+        }
+      }
+    },
+    "recovery": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_REBOOT_MODE",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_SERIAL_8250_CONSOLE",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "runtime-requirements": [
+            "Native console/reboot-mode support plus a declared board rollback/boot contract; actual recovery remains an authorized hardware qualification step."
+          ],
+          "userspace-interfaces": [
+            "Standard Linux console and OpenWrt recovery/boot handling; no board-specific SuperConsole recovery daemon."
+          ]
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_REBOOT_MODE",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_SERIAL_8250_CONSOLE",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "runtime-requirements": [
+            "Native console/reboot-mode support plus a declared board rollback/boot contract; actual recovery remains an authorized hardware qualification step."
+          ],
+          "userspace-interfaces": [
+            "Standard Linux console and OpenWrt recovery/boot handling; no board-specific SuperConsole recovery daemon."
+          ]
+        }
+      }
+    },
+    "native-ppe": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_MTK_PPE_NATIVE_ETH",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_MTK_PPE_NATIVE_MED",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_MTK_PPE_MDMA",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_MTK_PPE_RESOURCE_CORE",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_MTK_NET_CCMNI",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_MTK_TINYSYS_MEDMCU_SUPPORT",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_MTK_TINYSYS_MEDMCU_RV33_SUPPORT",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_NF_CONNTRACK",
+              "module": "nf_conntrack"
+            },
+            {
+              "symbol": "CONFIG_NF_NAT",
+              "module": "nf_nat"
+            },
+            {
+              "symbol": "CONFIG_NF_TABLES",
+              "module": "nf_tables"
+            },
+            {
+              "symbol": "CONFIG_NF_FLOW_TABLE",
+              "module": "nf_flow_table"
+            },
+            {
+              "symbol": "CONFIG_NFT_FLOW_OFFLOAD",
+              "module": "nft_flow_offload"
+            }
+          ],
+          "selection-symbols": [
+            "CONFIG_MTK_PPE_NATIVE_ETH"
+          ],
+          "exclusive-config-symbols": [
+            "CONFIG_HW_NAT",
+            "CONFIG_NETFILTER_XT_TARGET_FLOWOFFLOAD",
+            "CONFIG_NET_MEDIATEK_SOC_WED",
+            "CONFIG_MTK_WED_SUPPORT"
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "source-evidence": {
+            "implementation-contract": "platform/kernel/common/ppe/host/NATIVE-ETHERNET.md",
+            "source-lock": "platform/kernel/common/ppe/host/native-eth-source.lock.json",
+            "med-owner-source-lock": "platform/kernel/common/ppe/mdma/med-owner-source.lock.json",
+            "firmware-scope": "Owned native provider loads no additional firmware; matching base SoC modem/MED firmware and reservation contract remain mandatory"
+          },
+          "userspace-interfaces": [
+            "Native nftables hardware flowtable via TC_SETUP_FT; standard OpenWrt firewall4/netifd",
+            "Standard ethtool hardware-TC feature admission and read-only ethtool -S native_ppe_* diagnostics v1"
+          ],
+          "runtime-requirements": [
+            "Initial software trial scope: IPv4 TCP routed Ethernet LAN to one IP-mode cellular WAN session, bidirectional NAT; unsupported flows retain software forwarding",
+            "Use matching kernel/DT/modules and base modem/MED firmware from this exact cohort; MED host-info ABI and firmware reservations must match",
+            "One authenticated MAC0/MAC1 or one MTK-tag DSA user behind that MAC, and one authenticated CCMNI endpoint; single configured switch user, no cascade/LAG or VLAN/tunnel acceleration. A bare DSA conduit is not a flow endpoint",
+            "Legacy HNAT, XT FLOWOFFLOAD and WED must remain unselected; no independent owner or private ring mapping",
+            "Link, address, MTU, feature, modem epoch, suspend or reset changes revoke all grants; complete standard native flowtable unbind/rebind required to rearm",
+            "Cached hardware MIB samples must be fresh and compared with payload/NAT observations; no hardware qualification inferred from config or accepted requests",
+            "IPv6 acceleration, WED and extended protocols remain deferred in B-PPE-02/04/05; software IPv6 remains available",
+            "MED generation is a transport epoch, not every PDP/APN session; keep one fixed session for the first trial. A standard OpenWrt session owner must withdraw the hardware flowtable before any otherwise invisible session replacement and fully unbind/rebind afterwards"
+          ]
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_MTK_PPE_NATIVE_ETH",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_MTK_PPE_NATIVE_MED",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_MTK_PPE_MDMA",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_MTK_PPE_RESOURCE_CORE",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_MTK_NET_CCMNI",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_MTK_TINYSYS_MEDMCU_SUPPORT",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_MTK_TINYSYS_MEDMCU_RV33_SUPPORT",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_NF_CONNTRACK",
+              "module": "nf_conntrack"
+            },
+            {
+              "symbol": "CONFIG_NF_NAT",
+              "module": "nf_nat"
+            },
+            {
+              "symbol": "CONFIG_NF_TABLES",
+              "module": "nf_tables"
+            },
+            {
+              "symbol": "CONFIG_NF_FLOW_TABLE",
+              "module": "nf_flow_table"
+            },
+            {
+              "symbol": "CONFIG_NFT_FLOW_OFFLOAD",
+              "module": "nft_flow_offload"
+            }
+          ],
+          "selection-symbols": [
+            "CONFIG_MTK_PPE_NATIVE_ETH"
+          ],
+          "exclusive-config-symbols": [
+            "CONFIG_HW_NAT",
+            "CONFIG_NETFILTER_XT_TARGET_FLOWOFFLOAD",
+            "CONFIG_NET_MEDIATEK_SOC_WED",
+            "CONFIG_MTK_WED_SUPPORT"
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "source-evidence": {
+            "implementation-contract": "platform/kernel/common/ppe/host/NATIVE-ETHERNET.md",
+            "source-lock": "platform/kernel/common/ppe/host/native-eth-source.lock.json",
+            "med-owner-source-lock": "platform/kernel/common/ppe/mdma/med-owner-source.lock.json",
+            "firmware-scope": "Owned native provider loads no additional firmware; matching base SoC modem/MED firmware and reservation contract remain mandatory"
+          },
+          "userspace-interfaces": [
+            "Native nftables hardware flowtable via TC_SETUP_FT; standard OpenWrt firewall4/netifd",
+            "Standard ethtool hardware-TC feature admission and read-only ethtool -S native_ppe_* diagnostics v1"
+          ],
+          "runtime-requirements": [
+            "Initial software trial scope: IPv4 TCP routed Ethernet LAN to one IP-mode cellular WAN session, bidirectional NAT; unsupported flows retain software forwarding",
+            "Use matching kernel/DT/modules and base modem/MED firmware from this exact cohort; MED host-info ABI and firmware reservations must match",
+            "One authenticated MAC0/MAC1 or one MTK-tag DSA user behind that MAC, and one authenticated CCMNI endpoint; single configured switch user, no cascade/LAG or VLAN/tunnel acceleration. A bare DSA conduit is not a flow endpoint",
+            "Legacy HNAT, XT FLOWOFFLOAD and WED must remain unselected; no independent owner or private ring mapping",
+            "Link, address, MTU, feature, modem epoch, suspend or reset changes revoke all grants; complete standard native flowtable unbind/rebind required to rearm",
+            "Cached hardware MIB samples must be fresh and compared with payload/NAT observations; no hardware qualification inferred from config or accepted requests",
+            "IPv6 acceleration, WED and extended protocols remain deferred in B-PPE-02/04/05; software IPv6 remains available",
+            "MED generation is a transport epoch, not every PDP/APN session; keep one fixed session for the first trial. A standard OpenWrt session owner must withdraw the hardware flowtable before any otherwise invisible session replacement and fully unbind/rebind afterwards"
+          ]
+        }
+      }
+    },
+    "nand": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_MTD_NANDX_V2",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "source-evidence": {
+            "alpha-qualification-receipt": "feature-firmware-inventory.json",
+            "alpha-source-lock": "platform/kernel/mt6890/alpha-firmware-inventory.lock.json"
+          }
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_MTD_NAND_MTK",
+              "module": "mtk_nand"
+            },
+            {
+              "symbol": "CONFIG_MTD_NAND_ECC_MEDIATEK",
+              "module": "mtk_ecc"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": false
+        }
+      }
+    },
+    "ethernet-switch": {
+      "implementations": {
+        "mt6890": {
+          "alternatives": {
+            "swconfig-mt753x": {
+              "components": [
+                {
+                  "symbol": "CONFIG_SWCONFIG",
+                  "module": "swconfig"
+                },
+                {
+                  "symbol": "CONFIG_MT753X_GSW",
+                  "module": null
+                }
+              ],
+              "firmware": [],
+              "firmware-inventory-complete": true,
+              "exclusive-config-symbols": [
+                "CONFIG_NET_DSA_MT7530"
+              ],
+              "userspace-interfaces": [
+                "Selected legacy swconfig switch API; switch tooling/configuration belongs only to profiles selecting this implementation. Existing Linux Ethernet/bridge interfaces remain standard."
+              ],
+              "runtime-requirements": [
+                "Preserve the known working switch/port/VLAN configuration. E5 Platform Alpha may retain this implementation under the owner decision of 27 November 2026; DSA migration is separately qualified."
+              ]
+            },
+            "dsa-mt7530": {
+              "components": [
+                {
+                  "symbol": "CONFIG_NET_DSA",
+                  "module": "dsa_core"
+                },
+                {
+                  "symbol": "CONFIG_NET_DSA_MT7530",
+                  "module": "mt7530"
+                },
+                {
+                  "symbol": "CONFIG_NET_DSA_TAG_MTK",
+                  "module": "tag_mtk"
+                },
+                {
+                  "symbol": "CONFIG_NET_DSA_MT7530_MDIO",
+                  "module": "mt7530_mdio"
+                },
+                {
+                  "symbol": "CONFIG_MTK_ETHERNET_DSA",
+                  "module": null
+                }
+              ],
+              "firmware": [],
+              "firmware-inventory-complete": true,
+              "exclusive-config-symbols": [
+                "CONFIG_MT753X_GSW",
+                "CONFIG_HW_NAT",
+                "CONFIG_EDMA_RX"
+              ],
+              "userspace-interfaces": [
+                "Native Linux DSA ports, bridge VLAN filtering and standard OpenWrt/netifd network device configuration."
+              ],
+              "runtime-requirements": [
+                "Qualify MAC/PCS/PHY/MDIO, CPU-port tagging, link changes and bridge/VLAN behaviour for the fitted switch and board; kernel selection alone does not establish a working board binding.",
+                "Initial native MT6890 DSA adapter preserves tags for Linux tag_mtk and uses software checksum/segmentation/VLAN handling; legacy HNAT, EDMA and hardware tag stripping are excluded pending independent qualification.",
+                "B-KRN-08 stage 1 is software implementation/qualification. E5 hardware trial and migration are stage 2 and are not implied by a compiled feature."
+              ],
+              "source-evidence": {
+                "kernel": "Linux 6.12.112 drivers/net/dsa/{Kconfig,Makefile}",
+                "binding": "External MT7531 requires the separate NET_DSA_MT7530_MDIO bus driver in addition to the common MT7530 switch core; MMIO is the integrated MT7988 path."
+              }
+            }
+          }
+        },
+        "mt6990": {
+          "alternatives": {
+            "dsa-mt7530": {
+              "components": [
+                {
+                  "symbol": "CONFIG_NET_DSA",
+                  "module": "dsa_core"
+                },
+                {
+                  "symbol": "CONFIG_NET_DSA_MT7530",
+                  "module": "mt7530"
+                },
+                {
+                  "symbol": "CONFIG_NET_DSA_TAG_MTK",
+                  "module": "tag_mtk"
+                },
+                {
+                  "symbol": "CONFIG_NET_DSA_MT7530_MDIO",
+                  "module": "mt7530_mdio"
+                }
+              ],
+              "firmware": [],
+              "firmware-inventory-complete": true,
+              "exclusive-config-symbols": [
+                "CONFIG_MT753X_GSW"
+              ],
+              "userspace-interfaces": [
+                "Native Linux DSA ports, bridge VLAN filtering and standard OpenWrt/netifd network device configuration."
+              ],
+              "runtime-requirements": [
+                "Qualify MAC/PCS/PHY/MDIO, CPU-port tagging, link changes and bridge/VLAN behaviour for the fitted switch and board; kernel selection alone does not establish a working board binding."
+              ],
+              "source-evidence": {
+                "config": "Preserved ER701 kernel3 effective config selects NET_DSA_MT7530_MDIO as well as the core; bus driver is independently required for external MDIO switch binding."
+              }
+            }
+          }
+        }
+      },
+      "preferred-implementation": "dsa-mt7530",
+      "implementation-policy": "One common switching capability. Select one controller implementation per board; DSA is preferred strategically. A known working swconfig implementation may be selected without a universal distribution dependency."
+    },
+    "buttons-gpio": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_KEYBOARD_GPIO_HOTPLUG",
+              "module": "gpio_button_hotplug"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "runtime-requirements": [
+            "GPIO ownership and fitted DT nodes require board qualification."
+          ],
+          "exclusive-config-symbols": [
+            "CONFIG_KEYBOARD_GPIO",
+            "CONFIG_KEYBOARD_GPIO_POLLED"
+          ]
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_KEYBOARD_GPIO_HOTPLUG",
+              "module": "gpio_button_hotplug"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "runtime-requirements": [
+            "GPIO ownership and fitted DT nodes require board qualification."
+          ],
+          "exclusive-config-symbols": [
+            "CONFIG_KEYBOARD_GPIO",
+            "CONFIG_KEYBOARD_GPIO_POLLED"
+          ]
+        }
+      }
+    },
+    "leds-gpio": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_LEDS_GPIO",
+              "module": "leds_gpio"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "runtime-requirements": [
+            "GPIO ownership and fitted DT nodes require board qualification."
+          ]
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_LEDS_GPIO",
+              "module": "leds_gpio"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "runtime-requirements": [
+            "GPIO ownership and fitted DT nodes require board qualification."
+          ]
+        }
+      }
+    },
+    "gpio": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_GPIOLIB",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_GPIO_CDEV",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Linux GPIO character-device line names/descriptors; libgpiod; board lines belong in DT, not global GPIO numbers."
+          ],
+          "runtime-requirements": []
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_GPIOLIB",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_GPIO_CDEV",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Linux GPIO character-device line names/descriptors; libgpiod; board lines belong in DT, not global GPIO numbers."
+          ],
+          "runtime-requirements": []
+        }
+      }
+    },
+    "pwm": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_PWM",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_PWM_MEDIATEK",
+              "module": "pwm_mediatek"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Linux PWM provider/consumer framework; consumers bind through DT pwms specifiers."
+          ],
+          "runtime-requirements": []
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_PWM",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_PWM_MEDIATEK",
+              "module": "pwm_mediatek"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Linux PWM provider/consumer framework; consumers bind through DT pwms specifiers."
+          ],
+          "runtime-requirements": []
+        }
+      }
+    },
+    "status-indicators": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_LEDS_CLASS",
+              "module": "led_class"
+            },
+            {
+              "symbol": "CONFIG_LEDS_TRIGGERS",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_LEDS_TRIGGER_NETDEV",
+              "module": "ledtrig_netdev"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "LED class and native triggers; standard OpenWrt system LED UCI configuration and board.d roles."
+          ],
+          "runtime-requirements": []
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_LEDS_CLASS",
+              "module": "led_class"
+            },
+            {
+              "symbol": "CONFIG_LEDS_TRIGGERS",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_LEDS_TRIGGER_NETDEV",
+              "module": "ledtrig_netdev"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "LED class and native triggers; standard OpenWrt system LED UCI configuration and board.d roles."
+          ],
+          "runtime-requirements": []
+        }
+      }
+    },
+    "led-strip": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_SPI",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_LEDS_CLASS",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_LEDS_CLASS_MULTICOLOR",
+              "module": "led-class-multicolor"
+            },
+            {
+              "symbol": "CONFIG_LEDS_SPI_RGB_CHAIN",
+              "module": "leds-spi-rgb-chain"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native LED class brightness/triggers and multicolor multi_index/multi_intensity for each declared pixel; OpenWrt/common product own indication policy."
+          ],
+          "runtime-requirements": [
+            "Serial RGB controller protocol, timing, channel order, chain length, current limits and pin ownership belong in a reusable driver and declarative board binding. No default animation or cellular policy in the kernel.",
+            "Source/API qualification does not establish physical IC, timing, chain length, colour order or current limits. Package matching modules and apply an explicitly selected board binding before an approved low-duty trial; preserve a single SPI owner."
+          ],
+          "selection-symbols": [
+            "CONFIG_LEDS_SPI_RGB_CHAIN"
+          ],
+          "source-evidence": {
+            "owned-common-source": "platform/kernel/common/leds/spi-rgb-chain",
+            "provenance": "provenance/IMP-0032-native-spi-rgb-chain.json",
+            "software-qualification": "qualification/kernel/evidence/native-rgb-software-20261202.json"
+          }
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_SPI",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_LEDS_CLASS",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_LEDS_CLASS_MULTICOLOR",
+              "module": "led-class-multicolor"
+            },
+            {
+              "symbol": "CONFIG_LEDS_SPI_RGB_CHAIN",
+              "module": "leds-spi-rgb-chain"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native LED class brightness/triggers and multicolor multi_index/multi_intensity for each declared pixel; OpenWrt/common product own indication policy."
+          ],
+          "runtime-requirements": [
+            "Serial RGB controller protocol, timing, channel order, chain length, current limits and pin ownership belong in a reusable driver and declarative board binding. No default animation or cellular policy in the kernel.",
+            "Source/API qualification does not establish physical IC, timing, chain length, colour order or current limits. Package matching modules and apply an explicitly selected board binding before an approved low-duty trial; preserve a single SPI owner."
+          ],
+          "selection-symbols": [
+            "CONFIG_LEDS_SPI_RGB_CHAIN"
+          ],
+          "source-evidence": {
+            "owned-common-source": "platform/kernel/common/leds/spi-rgb-chain",
+            "provenance": "provenance/IMP-0032-native-spi-rgb-chain.json",
+            "software-qualification": "qualification/kernel/evidence/native-rgb-software-20261202.json"
+          }
+        }
+      }
+    },
+    "numeric-display": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_AUXDISPLAY",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_LINEDISP",
+              "module": "line-display"
+            },
+            {
+              "symbol": "CONFIG_LEDS_CLASS",
+              "module": "led-class"
+            },
+            {
+              "symbol": "CONFIG_AUXDISPLAY_TM1646",
+              "module": "tm1646-gpio"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native auxdisplay/line-display interface with a controller-specific reusable driver and declarative segment layout; standard userspace text/brightness consumer."
+          ],
+          "runtime-requirements": [
+            "A segment display is not a collection of status LEDs. Preserve exclusive GPIO/bus ownership; keep signal-score meaning, refresh and blanking policy in SC-OWRT/SC-PRODUCT."
+          ],
+          "unresolved": "Native TM1646 source/materializer and declarative binding implemented; both pinned kernel object gates and 827 sanitizer cases pass. Exact board controller, GPIO claims, full DT schema and hardware output require qualification. Other controllers need their own implementation."
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_AUXDISPLAY",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_LINEDISP",
+              "module": "line-display"
+            },
+            {
+              "symbol": "CONFIG_LEDS_CLASS",
+              "module": "led-class"
+            },
+            {
+              "symbol": "CONFIG_AUXDISPLAY_TM1646",
+              "module": "tm1646-gpio"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native auxdisplay/line-display interface with a controller-specific reusable driver and declarative segment layout; standard userspace text/brightness consumer."
+          ],
+          "runtime-requirements": [
+            "A segment display is not a collection of status LEDs. Preserve exclusive GPIO/bus ownership; keep signal-score meaning, refresh and blanking policy in SC-OWRT/SC-PRODUCT."
+          ],
+          "unresolved": "Native TM1646 source/materializer and declarative binding implemented; both pinned kernel object gates and 827 sanitizer cases pass. Exact board controller, GPIO claims, full DT schema and hardware output require qualification. Other controllers need their own implementation."
+        }
+      }
+    },
+    "physical-keys": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_INPUT",
+              "module": "input_core"
+            },
+            {
+              "symbol": "CONFIG_INPUT_EVDEV",
+              "module": "evdev"
+            },
+            {
+              "symbol": "CONFIG_KEYBOARD_MTK_PMIC",
+              "module": "mtk_pmic_keys"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native input events for PMIC keys; standard OpenWrt input/hotplug handling; no vendor key daemon required by the product architecture."
+          ],
+          "runtime-requirements": []
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_INPUT",
+              "module": "input_core"
+            },
+            {
+              "symbol": "CONFIG_INPUT_EVDEV",
+              "module": "evdev"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native input events for PMIC keys; standard OpenWrt input/hotplug handling; no vendor key daemon required by the product architecture."
+          ],
+          "runtime-requirements": []
+        }
+      }
+    },
+    "temperature-sensors": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_THERMAL",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_HWMON",
+              "module": "hwmon"
+            },
+            {
+              "symbol": "CONFIG_MTK_PMIC_THERMAL",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Thermal zones and hwmon sensor names/units; failed reads remain unavailable, never fabricated zero or cold values."
+          ],
+          "runtime-requirements": []
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_THERMAL",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_HWMON",
+              "module": "hwmon"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Thermal zones and hwmon sensor names/units; failed reads remain unavailable, never fabricated zero or cold values."
+          ],
+          "runtime-requirements": []
+        }
+      }
+    },
+    "thermal-cooling": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_THERMAL",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_CPU_THERMAL",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Thermal DT trips/cooling maps and cooling-device framework; no board-specific modem-command control from SuperConsole."
+          ],
+          "runtime-requirements": []
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_THERMAL",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_CPU_THERMAL",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Thermal DT trips/cooling maps and cooling-device framework; no board-specific modem-command control from SuperConsole."
+          ],
+          "runtime-requirements": []
+        }
+      }
+    },
+    "watchdog": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_WATCHDOG",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_MEDIATEK_WATCHDOG",
+              "module": "mtk_wdt"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Linux watchdog framework, owned by standard OpenWrt procd watchdog policy. Inventory must never open /dev/watchdog."
+          ],
+          "runtime-requirements": []
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_WATCHDOG",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_MEDIATEK_WATCHDOG",
+              "module": "mtk_wdt"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Linux watchdog framework, owned by standard OpenWrt procd watchdog policy. Inventory must never open /dev/watchdog."
+          ],
+          "runtime-requirements": []
+        }
+      }
+    },
+    "watchdog-observability": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_WATCHDOG_SYSFS",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Read-only watchdog sysfs diagnostics; absence is a diagnostic gap, not proof of absent hardware."
+          ],
+          "runtime-requirements": []
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_WATCHDOG_SYSFS",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Read-only watchdog sysfs diagnostics; absence is a diagnostic gap, not proof of absent hardware."
+          ],
+          "runtime-requirements": []
+        }
+      }
+    },
+    "power-reboot": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_POWER_RESET",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_REBOOT_MODE",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_SYSCON_REBOOT_MODE",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native kernel restart/poweroff and reboot-mode providers; standard OpenWrt procd/system service."
+          ],
+          "runtime-requirements": [
+            "Provider registration/configuration does not qualify reboot, shutdown, suspend or PMIC sequencing; hardware operations require an authorized trial."
+          ]
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_POWER_RESET",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_REBOOT_MODE",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_SYSCON_REBOOT_MODE",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native kernel restart/poweroff and reboot-mode providers; standard OpenWrt procd/system service."
+          ],
+          "runtime-requirements": [
+            "Provider registration/configuration does not qualify reboot, shutdown, suspend or PMIC sequencing; hardware operations require an authorized trial."
+          ]
+        }
+      }
+    },
+    "usb-host": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_USB_XHCI_HCD",
+              "module": "xhci_hcd"
+            },
+            {
+              "symbol": "CONFIG_USB_XHCI_MTK",
+              "module": "xhci_mtk_hcd"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native USB host/device classes and standard OpenWrt hotplug packages."
+          ],
+          "runtime-requirements": []
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_USB_XHCI_HCD",
+              "module": "xhci_hcd"
+            },
+            {
+              "symbol": "CONFIG_USB_XHCI_MTK",
+              "module": "xhci_mtk_hcd"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native USB host/device classes and standard OpenWrt hotplug packages."
+          ],
+          "runtime-requirements": []
+        }
+      }
+    },
+    "usb-recovery": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_USB_GADGET",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_USB_CONFIGFS",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native USB gadget/configfs functions and role framework; existing gadget availability must be qualified before being relied on for recovery."
+          ],
+          "runtime-requirements": []
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_USB_GADGET",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_USB_CONFIGFS",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native USB gadget/configfs functions and role framework; existing gadget availability must be qualified before being relied on for recovery."
+          ],
+          "runtime-requirements": []
+        }
+      }
+    },
+    "serial-recovery": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_SERIAL_8250",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_SERIAL_8250_CONSOLE",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_SERIAL_8250_MT6577",
+              "module": "8250_mtk"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Standard Linux console and tty; preserve board bootargs. No custom SuperConsole UART service."
+          ],
+          "runtime-requirements": []
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_SERIAL_8250",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_SERIAL_8250_CONSOLE",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Standard Linux console and tty; preserve board bootargs. No custom SuperConsole UART service."
+          ],
+          "runtime-requirements": []
+        }
+      }
+    },
+    "hardware-crypto": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_CRYPTO_DEV_SAFEXCEL",
+              "module": "crypto_safexcel"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Linux Crypto API/XFRM/AF_ALG where selected; application TLS does not automatically use accelerator hardware."
+          ],
+          "runtime-requirements": [
+            "Safexcel registration is observed; hardware crypto known-answer, fallback and stability qualification remain outstanding."
+          ]
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_CRYPTO_DEV_SAFEXCEL",
+              "module": "crypto_safexcel"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Linux Crypto API/XFRM/AF_ALG where selected; application TLS does not automatically use accelerator hardware."
+          ],
+          "runtime-requirements": [
+            "Safexcel registration is observed; hardware crypto known-answer, fallback and stability qualification remain outstanding."
+          ]
+        }
+      }
+    },
+    "board-identity": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_OF",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_NVMEM",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "DT board identity and declared NVMEM cells; privileged platform integration only. Do not expose unit secrets through presentation or common product services."
+          ],
+          "runtime-requirements": []
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_OF",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_NVMEM",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "DT board identity and declared NVMEM cells; privileged platform integration only. Do not expose unit secrets through presentation or common product services."
+          ],
+          "runtime-requirements": []
+        }
+      }
+    },
+    "mac-provisioning": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_OF",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_NVMEM",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native per-MAC DT/NVMEM address binding; standard OpenWrt interface MAC configuration."
+          ],
+          "runtime-requirements": [
+            "Stable physical interface identity requires each board profile to declare proven factory provisioning or explicit per-unit native provisioning; virtual cellular interface addresses are a separate class. Do not infer factory offsets or clone unit addresses."
+          ]
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_OF",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_NVMEM",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native per-MAC DT/NVMEM address binding; standard OpenWrt interface MAC configuration."
+          ],
+          "runtime-requirements": [
+            "Stable physical interface identity requires each board profile to declare proven factory provisioning or explicit per-unit native provisioning; virtual cellular interface addresses are a separate class. Do not infer factory offsets or clone unit addresses."
+          ]
+        }
+      }
+    },
+    "calibration-nvmem": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_NVMEM",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native NVMEM/DT per-unit calibration bindings; firmware and calibration remain owned by SC-KERNEL."
+          ],
+          "runtime-requirements": [
+            "Per-unit data must be preserved/provisioned separately from reusable board bindings; never substitute another unit calibration."
+          ]
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_NVMEM",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native NVMEM/DT per-unit calibration bindings; firmware and calibration remain owned by SC-KERNEL."
+          ],
+          "runtime-requirements": [
+            "Per-unit data must be preserved/provisioned separately from reusable board bindings; never substitute another unit calibration."
+          ]
+        }
+      }
+    },
+    "rtc": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_RTC_CLASS",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native RTC class and standard time synchronization."
+          ],
+          "runtime-requirements": []
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_RTC_CLASS",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native RTC class and standard time synchronization."
+          ],
+          "runtime-requirements": []
+        }
+      }
+    },
+    "hardware-entropy": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_HW_RANDOM",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_HW_RANDOM_MTK",
+              "module": "mtk_rng"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native hw_random/CSPRNG; standard operating-system entropy policy."
+          ],
+          "runtime-requirements": []
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_HW_RANDOM",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_HW_RANDOM_MTK",
+              "module": "mtk_rng"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native hw_random/CSPRNG; standard operating-system entropy policy."
+          ],
+          "runtime-requirements": []
+        }
+      }
+    },
+    "power-regulators": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_REGULATOR",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native regulator consumers and DT supply bindings; read-only diagnostics. Arbitrary rail control does not belong in SuperConsole."
+          ],
+          "runtime-requirements": [
+            "Board rail sequencing and poweroff require explicit hardware qualification."
+          ]
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_REGULATOR",
+              "module": null
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native regulator consumers and DT supply bindings; read-only diagnostics. Arbitrary rail control does not belong in SuperConsole."
+          ],
+          "runtime-requirements": [
+            "Board rail sequencing and poweroff require explicit hardware qualification."
+          ]
+        }
+      }
+    },
+    "leds-multicolor": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_LEDS_CLASS_MULTICOLOR",
+              "module": "led_class_multicolor"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Linux multicolor LED class: brightness, multi_index and multi_intensity; standard OpenWrt consumers where supported."
+          ],
+          "runtime-requirements": [
+            "A multicolor class alone supplies no controller or wiring. Board DT declares channel colours/functions and the selected provider; product status and animation policy remain in SC-OWRT/SC-PRODUCT."
+          ]
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_LEDS_CLASS_MULTICOLOR",
+              "module": "led_class_multicolor"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Linux multicolor LED class: brightness, multi_index and multi_intensity; standard OpenWrt consumers where supported."
+          ],
+          "runtime-requirements": [
+            "A multicolor class alone supplies no controller or wiring. Board DT declares channel colours/functions and the selected provider; product status and animation policy remain in SC-OWRT/SC-PRODUCT."
+          ]
+        }
+      }
+    },
+    "leds-group-multicolor": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_LEDS_CLASS_MULTICOLOR",
+              "module": "led_class_multicolor"
+            },
+            {
+              "symbol": "CONFIG_LEDS_GROUP_MULTICOLOR",
+              "module": "leds_group_multicolor"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native leds-group-multicolor DT grouping of existing LED class channels."
+          ],
+          "runtime-requirements": [
+            "Use only for independently controlled channels whose grouping is established by board evidence. Do not also expose an independent policy writer for the grouped channels. Grouping is not a serial RGB-controller driver."
+          ],
+          "selection-symbols": [
+            "CONFIG_LEDS_GROUP_MULTICOLOR"
+          ]
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_LEDS_CLASS_MULTICOLOR",
+              "module": "led_class_multicolor"
+            },
+            {
+              "symbol": "CONFIG_LEDS_GROUP_MULTICOLOR",
+              "module": "leds_group_multicolor"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Native leds-group-multicolor DT grouping of existing LED class channels."
+          ],
+          "runtime-requirements": [
+            "Use only for independently controlled channels whose grouping is established by board evidence. Do not also expose an independent policy writer for the grouped channels. Grouping is not a serial RGB-controller driver."
+          ],
+          "selection-symbols": [
+            "CONFIG_LEDS_GROUP_MULTICOLOR"
+          ]
+        }
+      }
+    },
+    "wireless-mt7996": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_MT76_CORE",
+              "module": "mt76"
+            },
+            {
+              "symbol": "CONFIG_MT76_CONNAC_LIB",
+              "module": "mt76_connac_lib"
+            },
+            {
+              "symbol": "CONFIG_MT7996E",
+              "module": "mt7996e"
+            }
+          ],
+          "selection-symbols": [
+            "CONFIG_MT7996E"
+          ],
+          "firmware": [
+            "mediatek/mt7996/mt7992_dsp.bin",
+            "mediatek/mt7996/mt7992_rom_patch.bin",
+            "mediatek/mt7996/mt7992_wa.bin",
+            "mediatek/mt7996/mt7992_wm.bin",
+            "mediatek/mt7996/mt7996_dsp.bin",
+            "mediatek/mt7996/mt7996_rom_patch.bin",
+            "mediatek/mt7996/mt7996_wa.bin",
+            "mediatek/mt7996/mt7996_wm.bin"
+          ],
+          "firmware-inventory-complete": false,
+          "runtime-requirements": [
+            "Complete in-kernel cfg80211/mac80211/MT76/driver cohort; never independently reconstruct an OpenWrt wireless stack.",
+            "Source-known program names cover multiple radio/SKU variants. Actual PCI/chip identity, exact firmware version/hash compatibility and RF topology must be qualified before firmware assembly.",
+            "Native per-unit EEPROM/NVMEM or equivalent strict board calibration source is mandatory. Generic/default EEPROM filenames are evidence only, never a substitute for calibrated unit data.",
+            "No fitted ER701 radio is inferred from a generic EVB DT label. In the newer source, MT7996 uses PCI ID 0x7990 whereas the separate MT7990 family uses 0x7993; qualify actual hardware."
+          ],
+          "source-evidence": {
+            "cas": "e5-kernel94-inputs",
+            "sha256": "344f0ae78d044307050a6fb4a2964086fbab4670df9f076b35ce447b9d027afb",
+            "files": {
+              "drivers/net/wireless/mediatek/mt76/Kconfig": "88aef453176c6dee855b2c290f0b91c20c3db94d64c6a2efe6422a208a702afe",
+              "drivers/net/wireless/mediatek/mt76/eeprom.c": "1f60ffc50512f7d8ba153499f39c62f0db9786f5b678b8016965b91b9d4cdd5a",
+              "drivers/net/wireless/mediatek/mt76/mt7996/Kconfig": "fc80996a4aee47f8d980010d49fd1458e142e87d92875d7f3076d7345b78236c",
+              "drivers/net/wireless/mediatek/mt76/mt7996/Makefile": "56c4423dba40c79347b644666020962beb28f35ff23cd9ea3668459ffafc3789",
+              "drivers/net/wireless/mediatek/mt76/mt7996/pci.c": "6af0fdbbbb23a87fc83f25e078813ec26e86dc7ad8c24e44f635271975cc5b8f",
+              "drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h": "1a99ce5ac3a3812ff66c79f43d5b49c67c28a308a5ab6c13e795b9c1fbf85468",
+              "drivers/net/wireless/mediatek/mt76/mt7996/eeprom.c": "f0d4171f22e085c18a576835ecade8a06f00b75dcb20108d4dd411f8c780614a",
+              "drivers/net/wireless/mediatek/mt76/mt7996/mcu.c": "94bd1e38b23ef97e944cc39d13265d29a094a442a39b3759ccb2070ac56632d2"
+            },
+            "default-eeprom-filenames-not-release-calibration": [
+              "mediatek/mt7996/mt7992_eeprom.bin",
+              "mediatek/mt7996/mt7996_eeprom.bin"
+            ],
+            "software-and-board-qualification": "qualification/kernel/evidence/common-mt7996-source-20261127.json"
+          },
+          "userspace-interfaces": [
+            "Standard mac80211/nl80211 and native OpenWrt wifi/netifd/wpad; exact cohort modules and firmware loader/NVMEM requirements."
+          ]
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_MT76_CORE",
+              "module": "mt76"
+            },
+            {
+              "symbol": "CONFIG_MT76_CONNAC_LIB",
+              "module": "mt76_connac_lib"
+            },
+            {
+              "symbol": "CONFIG_MT7996E",
+              "module": "mt7996e"
+            }
+          ],
+          "selection-symbols": [
+            "CONFIG_MT7996E"
+          ],
+          "firmware": [
+            "mediatek/mt7996/mt7990_rom_patch.bin",
+            "mediatek/mt7996/mt7990_wm.bin",
+            "mediatek/mt7996/mt7992_dsp.bin",
+            "mediatek/mt7996/mt7992_dsp_23.bin",
+            "mediatek/mt7996/mt7992_rom_patch.bin",
+            "mediatek/mt7996/mt7992_rom_patch_23.bin",
+            "mediatek/mt7996/mt7992_wa.bin",
+            "mediatek/mt7996/mt7992_wa_23.bin",
+            "mediatek/mt7996/mt7992_wm.bin",
+            "mediatek/mt7996/mt7992_wm_23.bin",
+            "mediatek/mt7996/mt7996_dsp.bin",
+            "mediatek/mt7996/mt7996_rom_patch.bin",
+            "mediatek/mt7996/mt7996_rom_patch_233.bin",
+            "mediatek/mt7996/mt7996_wa.bin",
+            "mediatek/mt7996/mt7996_wa_233.bin",
+            "mediatek/mt7996/mt7996_wm.bin",
+            "mediatek/mt7996/mt7996_wm_233.bin"
+          ],
+          "firmware-inventory-complete": false,
+          "runtime-requirements": [
+            "Complete in-kernel cfg80211/mac80211/MT76/driver cohort; never independently reconstruct an OpenWrt wireless stack.",
+            "Source-known program names cover multiple radio/SKU variants. Actual PCI/chip identity, exact firmware version/hash compatibility and RF topology must be qualified before firmware assembly.",
+            "Native per-unit EEPROM/NVMEM or equivalent strict board calibration source is mandatory. Generic/default EEPROM filenames are evidence only, never a substitute for calibrated unit data.",
+            "No fitted ER701 radio is inferred from a generic EVB DT label. In the newer source, MT7996 uses PCI ID 0x7990 whereas the separate MT7990 family uses 0x7993; qualify actual hardware."
+          ],
+          "source-evidence": {
+            "cas": "mt6990-common-source-v1",
+            "sha256": "ffc28b2cd9f95d972f03e48d2143395cde534637fe5b3f7168dce56c13d7b084",
+            "files": {
+              "drivers/net/wireless/mediatek/mt76/Kconfig": "88aef453176c6dee855b2c290f0b91c20c3db94d64c6a2efe6422a208a702afe",
+              "drivers/net/wireless/mediatek/mt76/eeprom.c": "1f60ffc50512f7d8ba153499f39c62f0db9786f5b678b8016965b91b9d4cdd5a",
+              "drivers/net/wireless/mediatek/mt76/mt7996/Kconfig": "fc80996a4aee47f8d980010d49fd1458e142e87d92875d7f3076d7345b78236c",
+              "drivers/net/wireless/mediatek/mt76/mt7996/Makefile": "56c4423dba40c79347b644666020962beb28f35ff23cd9ea3668459ffafc3789",
+              "drivers/net/wireless/mediatek/mt76/mt7996/pci.c": "7111cd81eb4131edae87bafab69f27e8ccdcd32815266fe76d5749c7e556de21",
+              "drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h": "0ef856ee900931bab0a9889d2b473330a076540cc0c644b422fb7f270c574087",
+              "drivers/net/wireless/mediatek/mt76/mt7996/eeprom.c": "fb8284203e33d038e7bd9e46f54136fee7783eb71e4cacf5824e737e6ea7abb5",
+              "drivers/net/wireless/mediatek/mt76/mt7996/mcu.c": "e7017f655bf27165c3c9a87ab3a2a3994b6330fb3681dee4327a5b6af644386b"
+            },
+            "default-eeprom-filenames-not-release-calibration": [
+              "mediatek/mt7996/mt7990_eeprom.bin",
+              "mediatek/mt7996/mt7990_eeprom_2i5i.bin",
+              "mediatek/mt7996/mt7992_eeprom.bin",
+              "mediatek/mt7996/mt7992_eeprom_23.bin",
+              "mediatek/mt7996/mt7992_eeprom_23_2i5i.bin",
+              "mediatek/mt7996/mt7992_eeprom_2i5e.bin",
+              "mediatek/mt7996/mt7992_eeprom_2i5i.bin",
+              "mediatek/mt7996/mt7996_eeprom.bin",
+              "mediatek/mt7996/mt7996_eeprom_233.bin",
+              "mediatek/mt7996/mt7996_eeprom_233_2i5i6i.bin",
+              "mediatek/mt7996/mt7996_eeprom_2i5i6i.bin"
+            ],
+            "software-and-board-qualification": "qualification/kernel/evidence/common-mt7996-source-20261127.json"
+          },
+          "userspace-interfaces": [
+            "Standard mac80211/nl80211 and native OpenWrt wifi/netifd/wpad; exact cohort modules and firmware loader/NVMEM requirements."
+          ]
+        }
+      }
+    },
+    "wireless-rtl8189es": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_RTL8189ES",
+              "module": "8189es"
+            },
+            {
+              "symbol": "CONFIG_CFG80211",
+              "module": "cfg80211"
+            },
+            {
+              "symbol": "CONFIG_MMC",
+              "module": "mmc_core"
+            },
+            {
+              "symbol": "CONFIG_FW_LOADER",
+              "module": "firmware_class"
+            }
+          ],
+          "selection-symbols": [
+            "CONFIG_RTL8189ES"
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": false,
+          "userspace-interfaces": [
+            "Native cfg80211/nl80211; standard OpenWrt wireless configuration and supplicant/AP service"
+          ],
+          "runtime-requirements": [
+            "Actual SDIO function must declare realtek,calibration-firmware; its validated per-unit 128-byte RAM profile must exist before module probe via native board-caldata/autoload ordering.",
+            "Radio microcode is embedded in this exact driver source; no independently versioned external microcode may be substituted.",
+            "Native regulatory database/signature, country/channel/power qualification, parent MMC power/clock/reset and SDIO child binding remain required.",
+            "No default calibration, another unit profile, partition/OTP writer or board-specific SuperConsole startup service."
+          ],
+          "source-evidence": {
+            "driver-source-inventory-sha256": "9295c9ff4d28d4db99096e0d87bc115717a24bea1ff09f782e1cb2c656603618",
+            "calibration-contract": "platform/kernel/common/wireless/rtl8189es/calibration/contract-v1.json",
+            "calibration-contract-sha256": "a64ce3715b2e7dfa52c51f3da5ed7803bf0399287c67e3ac55640636b1b61dea",
+            "source-lock": "platform/kernel/common/wireless/rtl8189es/product.source.lock.json"
+          },
+          "unresolved": "Complete matching kernel cohort, actual board binding, per-unit input and RF/hardware qualification remain required; no firmware assembly admission inferred from compilation."
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_RTL8189ES",
+              "module": "8189es"
+            },
+            {
+              "symbol": "CONFIG_CFG80211",
+              "module": "cfg80211"
+            },
+            {
+              "symbol": "CONFIG_MMC",
+              "module": "mmc_core"
+            },
+            {
+              "symbol": "CONFIG_FW_LOADER",
+              "module": "firmware_class"
+            }
+          ],
+          "selection-symbols": [
+            "CONFIG_RTL8189ES"
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": false,
+          "userspace-interfaces": [
+            "Native cfg80211/nl80211; standard OpenWrt wireless configuration and supplicant/AP service"
+          ],
+          "runtime-requirements": [
+            "Actual SDIO function must declare realtek,calibration-firmware; its validated per-unit 128-byte RAM profile must exist before module probe via native board-caldata/autoload ordering.",
+            "Radio microcode is embedded in this exact driver source; no independently versioned external microcode may be substituted.",
+            "Native regulatory database/signature, country/channel/power qualification, parent MMC power/clock/reset and SDIO child binding remain required.",
+            "No default calibration, another unit profile, partition/OTP writer or board-specific SuperConsole startup service."
+          ],
+          "source-evidence": {
+            "driver-source-inventory-sha256": "9295c9ff4d28d4db99096e0d87bc115717a24bea1ff09f782e1cb2c656603618",
+            "calibration-contract": "platform/kernel/common/wireless/rtl8189es/calibration/contract-v1.json",
+            "calibration-contract-sha256": "a64ce3715b2e7dfa52c51f3da5ed7803bf0399287c67e3ac55640636b1b61dea",
+            "source-lock": "platform/kernel/common/wireless/rtl8189es/product.source.lock.json"
+          },
+          "unresolved": "Complete matching kernel cohort, actual board binding, per-unit input and RF/hardware qualification remain required; no firmware assembly admission inferred from compilation."
+        }
+      }
+    },
+    "power-domain-retention": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_PM_GENERIC_DOMAINS",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_MTK_SCPSYS",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_MTK_GENPD_CONSUMER",
+              "module": null
+            }
+          ],
+          "selection-symbols": [
+            "CONFIG_MTK_GENPD_CONSUMER"
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [],
+          "runtime-requirements": [
+            "Enable only explicitly declared DT consumers; preserve native functional device power-domain ownership. No global genpd ignore/force-success bypass.",
+            "Holds a native runtime-PM reference while bound. System sleep/context retention is a separate unqualified capability; no userspace power startup script."
+          ],
+          "source-evidence": {
+            "owned-common-source": "platform/kernel/common/power/consumer/native-source.lock.json",
+            "scope": "One common native lifecycle; per-device domain topology selected declaratively"
+          }
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_PM_GENERIC_DOMAINS",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_MTK_SCPSYS",
+              "module": null
+            },
+            {
+              "symbol": "CONFIG_MTK_GENPD_CONSUMER",
+              "module": null
+            }
+          ],
+          "selection-symbols": [
+            "CONFIG_MTK_GENPD_CONSUMER"
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [],
+          "runtime-requirements": [
+            "Enable only explicitly declared DT consumers; preserve native functional device power-domain ownership. No global genpd ignore/force-success bypass.",
+            "Holds a native runtime-PM reference while bound. System sleep/context retention is a separate unqualified capability; no userspace power startup script."
+          ],
+          "source-evidence": {
+            "owned-common-source": "platform/kernel/common/power/consumer/native-source.lock.json",
+            "scope": "One common native lifecycle; per-device domain topology selected declaratively"
+          }
+        }
+      }
+    },
+    "boot-success": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_NVMEM"
+            },
+            {
+              "symbol": "CONFIG_NVMEM_SYSFS"
+            },
+            {
+              "symbol": "CONFIG_SC_LK_AB0_BOOT_CONTROL"
+            },
+            {
+              "symbol": "CONFIG_SC_LK_AB0_NANDX"
+            }
+          ],
+          "selection-symbols": [
+            "CONFIG_SC_LK_AB0_NANDX"
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "userspace-interfaces": [
+            "Logical root-only native NVMEM provider boot-success, size1 byte, contractv1"
+          ],
+          "runtime-requirements": [
+            "Read0: already acknowledged and replicas consistent; read1: acknowledgement/repair pending. Errors are not success.",
+            "Only one binary zero at offset0, initial-user-namespace CAP_SYS_BOOT; kernel derives bootslot from the command line. No caller-supplied slot, record or physical address.",
+            "Native OpenWrt success policy/service must check boot milestones before acknowledgement and retain backups/recovery. No general MTD unlock, rootfs-A arm or board-specific partition script.",
+            "Matching board DT declares exact read-only PMT partition identity/extent and permitted slots. Physical ECC/OOB, installed bootloader and interrupted writes require an approved trial."
+          ],
+          "source-evidence": {
+            "contract": "docs/adr/ADR-0021-native-boot-success-interface.md",
+            "transport": "platform/kernel/common/boot-control/nandx/TRANSPORT.md"
+          }
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_NVMEM"
+            },
+            {
+              "symbol": "CONFIG_SC_LK_AB0_BOOT_CONTROL"
+            }
+          ],
+          "selection-symbols": [
+            "CONFIG_SC_LK_AB0_BOOT_CONTROL"
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "unresolved": "Shared frontend/transaction API compiles against Linux6.18; no MT6990 board/media binding or transport is qualified. Do not select for ER701 until its boot lifecycle is established."
+        }
+      }
+    },
+    "thermal-sensor-failsafe": {
+      "implementations": {
+        "mt6890": {
+          "components": [
+            {
+              "symbol": "CONFIG_SC_THERMAL_CDEV_FAILSAFE"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "runtime-requirements": [
+            "Native PWM-fan maximum demand until every standard-DT cooling-map binding exists and all bound sensors are valid; normal Linux governor and critical trips retained.",
+            "Kernel request success does not prove electrical fan motion; physical thermal, sensor fault and recovery qualification remains required."
+          ]
+        },
+        "mt6990": {
+          "components": [
+            {
+              "symbol": "CONFIG_SC_THERMAL_CDEV_FAILSAFE"
+            }
+          ],
+          "firmware": [],
+          "firmware-inventory-complete": true,
+          "runtime-requirements": [
+            "Native PWM-fan maximum demand until every standard-DT cooling-map binding exists and all bound sensors are valid; normal Linux governor and critical trips retained.",
+            "Kernel request success does not prove electrical fan motion; physical thermal, sensor fault and recovery qualification remains required."
+          ]
+        }
+      }
+    }
+  }
+}

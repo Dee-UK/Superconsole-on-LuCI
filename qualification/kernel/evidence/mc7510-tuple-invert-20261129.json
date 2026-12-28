@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "scope": "Actual unchanged stock tuple helper on synthetic IPv4/TCP tuples only",
+  "retained-kernel-sha256": "7887dc8ee7d423085672f55d349c0b698462b4224be31620e5d0b819e1fa50f7",
+  "stock-provider-sha256": "45c67f85136aae9f68f8f3129178f4c199f20b90cdd2befdd7be464babbe5f05",
+  "source-build-id": "mc7510-nft-fib-device-compile-20261129t145139z-6600",
+  "source-manifest-sha256": "12605d2358bfdcf15e142fed4a83174da7358c15504b0ac34c0633a2593fc275",
+  "compiler-artifact": "firewall-retained-packet-layout.o",
+  "compiler-artifact-sha256": "693944c63ca7ac6ab1a68047a0d128a4f42b295f73d125f2bfe6670a8ba45142",
+  "native-witness": {
+    "file-offset": 636,
+    "text-offset": 548,
+    "executed-relocation-free-ranges": [
+      [
+        548,
+        676
+      ],
+      [
+        712,
+        720
+      ]
+    ],
+    "bytes-cleared": 40,
+    "fields": {
+      "tuple.size": 40,
+      "tuple.src_port": 16,
+      "tuple.l3num": 18,
+      "tuple.dst": 20,
+      "tuple.dst_port": 36,
+      "tuple.protocol": 38,
+      "tuple.direction": 39
+    }
+  },
+  "compiler-fields": {
+    "tuple.size": 40,
+    "tuple.src_port": 16,
+    "tuple.l3num": 18,
+    "tuple.dst": 20,
+    "tuple.dst_port": 36,
+    "tuple.protocol": 38,
+    "tuple.direction": 39
+  },
+  "cases": 2048,
+  "original-and-guards-unchanged": true,
+  "complete-destination-clearing-and-inverted-address-port-direction-checked": true,
+  "source-sha256": {
+    "check-tuple.py": "87f05c51321c37eda48980bde3114a0ec81a79ba175ffe30918096507f608b60",
+    "tuple-fixture.c": "9f0f3b3633b43640c971acd66d10d892ca9dd5e5cf7e597dc1930c4e263ee7b6"
+  },
+  "fixture-ELF-sha256": "a08940b1b7c9f7099c82150b37198a1052260d9ec762a406f57ff567b1d9a678",
+  "guest-log-sha256": "13b3d41b5e3a45108bcd6a83fb0509fad529de5c37cfb8547410ea4d99fccb6c",
+  "IPv6-ICMP-or-unknown-protocol-qualified": false,
+  "packet-parsing-checksum-NAT-activation-or-lifetime-qualified": false,
+  "Linux-booted": false,
+  "stock-module-loaded": false,
+  "new-module-admission": false,
+  "full-fw4-qualified": false,
+  "hardware-accessed": false,
+  "frozen-E5-cohorts-changed": false,
+  "WED-resumed": false,
+  "observed-date": "2026-11-29",
+  "work-packet": "B-PLAT-03 stock-kernel NAT ABI continuation",
+  "evidence-class": "observed-offline-native-instructions-and-typed-compiler-probe",
+  "historical-acceptance": "Stock providers and complete source6600 compiler probe reused without rebuilding; existing extension/NAT guards retain their recorded scope",
+  "inference": "Selected compiler tuple fields agree with native IPv4 TCP inversion; full tuple consumers and NAT lifecycle are not inferred compatible",
+  "private-CAS": {
+    "id": "mc7510-tuple-invert-evidence-v1",
+    "sha256": "8c54c2ce1f56941dfbc71cd18ba33ac3ed610248deffb473a1bfbd62a2d0c964",
+    "bytes": 389120,
+    "independent-NAS-readback": true
+  },
+  "CI-guard-groups": 2
+}

@@ -1,0 +1,58 @@
+#!/bin/sh
+# Native PPE status adapter for capability acceleration. Read-only.
+#
+#   status capabilities -> {"features":{"acceleration":{"state":"supported"}}} when a network
+#                          device reports the native PPE engine (native_ppe_present 1),
+#                          otherwise explicitly temporarily unavailable
+#   status status       -> one JSON document: the engine state, flows, traffic and faults
+#                          from that device's ethtool statistics, and the firewall4 offload
+#                          settings. {"error":...} when no engine is reported.
+#
+# State: fault (engine dead or quarantined), active (enabled), standby (ready but not
+# enabled: no flowtable bound yet, e.g. before a firewall reload), stopped (not ready).
+# Field meanings: platform/kernel/common/ppe/host/NATIVE-ETHERNET.md.
+
+ETHTOOL=${NATIVE_PPE_ETHTOOL:-ethtool}
+NET=${NATIVE_PPE_SYSNET:-/sys/class/net}
+
+stats() { "$ETHTOOL" -S "$1" 2>/dev/null | awk '$1 ~ /^native_ppe_[a-z_]+:$/ { sub(":", "", $1); sub("native_ppe_", "", $1); print $1 "=" $2 }'; }
+
+engine() {
+	for d in "$NET"/*; do
+		n=${d##*/}
+		[ "$n" = lo ] && continue
+		s=$(stats "$n")
+		printf '%s\n' "$s" | grep -qx 'present=1' && { DEV=$n; S=$s; return 0; }
+	done
+	return 1
+}
+
+v() { printf '%s\n' "$S" | sed -n "s/^$1=\([0-9][0-9]*\)$/\1/p" | head -n1; }
+num() { x=$(v "$1"); printf '%s' "${x:-null}"; }
+flag() { x=$(v "$1"); case "$x" in 1) printf true ;; 0) printf false ;; *) printf null ;; esac; }
+uciflag() { case "$(uci -q get "firewall.@defaults[0].$1")" in 1|true|yes|on) printf true ;; 0|false|no|off|'') printf false ;; *) printf null ;; esac; }
+
+case "$1" in
+capabilities)
+	if engine; then echo '{"features":{"acceleration":{"state":"supported"}}}'; else echo '{"features":{"acceleration":{"state":"temporarily_unavailable","reason":"native_statistics_unavailable"}}}'; fi
+	;;
+status)
+	engine || { echo '{"error":"no hardware offload engine reported"}'; exit 0; }
+ for field in dead quarantined enabled ready; do
+  case "$(v "$field")" in 0|1) ;; *) echo '{"error":"native hardware offload statistics incomplete"}'; exit 0 ;; esac
+ done
+	if [ "$(v dead)" = 1 ] || [ "$(v quarantined)" = 1 ]; then state=fault
+	elif [ "$(v enabled)" = 1 ]; then state=active
+	elif [ "$(v ready)" = 1 ]; then state=standby
+	else state=stopped; fi
+	up=$(v active_up); down=$(v active_down)
+	active=null; [ -n "$up" ] && [ -n "$down" ] && active=$((up + down))
+	printf '{"engine":"native-ppe","device":"%s","state":"%s","ready":%s,"enabled":%s,' "$DEV" "$state" "$(flag ready)" "$(flag enabled)"
+	printf '"configured":{"software":%s,"hardware":%s},' "$(uciflag flow_offloading)" "$(uciflag flow_offloading_hw)"
+	printf '"flows":{"active":%s,"active_up":%s,"active_down":%s,"limit":%s,"accepted":%s,"refused":%s},' "$active" "$(num active_up)" "$(num active_down)" "$(num flow_limit)" "$(num engine_accepted)" "$(num engine_refused)"
+	printf '"traffic":{"bytes_down":%s,"bytes_up":%s,"packets_down":%s,"packets_up":%s},' "$(num bytes_down)" "$(num bytes_up)" "$(num packets_down)" "$(num packets_up)"
+	printf '"faults":{"hardware":%s,"revocations":%s}}\n' "$(num hw_faults)" "$(num revokes)"
+	;;
+*)
+	echo "usage: $0 capabilities|status" >&2; exit 64 ;;
+esac

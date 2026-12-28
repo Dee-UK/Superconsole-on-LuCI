@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "scope": "Release exactly three superseded successful kernel workspaces for Claude firmware capacity; all published cohorts unchanged",
+  "observation": "Claude job openwrt-25.12.6-fetch-20261130t040623z-4170 queued on disk admission; 15.5GB free, 20GB requested plus 5GB reserve. No active compiler observed before preservation.",
+  "preserved": [
+    {
+      "version": 1,
+      "job": "e5-250ma-boot-success-kernel-20261129t220019z-6f4d",
+      "observed-status": "succeeded",
+      "target": "e5-250ma",
+      "source": {
+        "branch": "codex/e5-ppe-dsa-readiness",
+        "commit": "b33e25936d937f6fb5abe41abe62ed70e37b94f2",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+        },
+        "tree": "4a469a6b86192f0644d55fe012ca37fd00be066c"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 205338,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-superseded-retention/20261130T121500Z",
+      "files": {
+        "e5-250ma-boot-success-kernel-20261129t220019z-6f4d-console.log": {
+          "sha256": "a763ec0fa04e4d8f1f907400409f90228e28d78ff7a8f58cfd71ca64dfd0b477",
+          "bytes": 284318
+        },
+        "e5-250ma-boot-success-kernel-20261129t220019z-6f4d-controller.tar.zst": {
+          "sha256": "dabd84c1091c80aecf6782b09a0376d5d5fcc2cc340826709020241fb04a1f28",
+          "bytes": 12208
+        },
+        "e5-250ma-boot-success-kernel-20261129t220019z-6f4d-guest.tar.zst": {
+          "sha256": "b27dfaf3e741324f595a9afe154876f8f6b5afd14b302591af540c7bde7a9f6f",
+          "bytes": 594108307
+        },
+        "e5-250ma-boot-success-kernel-20261129t220019z-6f4d-inventory.json": {
+          "sha256": "dfa3dc0135def24abd534840b27bba859db634010aa8c33a67e538a9db46341c",
+          "bytes": 42199703
+        },
+        "e5-250ma-boot-success-kernel-20261129t220019z-6f4d-SHA256SUMS": {
+          "sha256": "2a8f39f02bd7df24642d757d6f3d56dca232367729162264f0d022ce4d99cd28",
+          "bytes": 528
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Standing owner capacity authority; only named successful superseded boot-success/cellular workspaces; current combined, thermal, Y5 and ER701 originals remain pinned, after complete independent preservation and recorded release; existing controller unpin/clean only"
+    },
+    {
+      "version": 1,
+      "job": "e5-250ma-boot-success-kernel-20261129t222335z-7abb",
+      "observed-status": "succeeded",
+      "target": "e5-250ma",
+      "source": {
+        "branch": "HEAD",
+        "commit": "b33e25936d937f6fb5abe41abe62ed70e37b94f2",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-boot-success-reproduction"
+        },
+        "tree": "4a469a6b86192f0644d55fe012ca37fd00be066c"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 205338,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-superseded-retention/20261130T121500Z",
+      "files": {
+        "e5-250ma-boot-success-kernel-20261129t222335z-7abb-console.log": {
+          "sha256": "ef9dc48397b4aee4401c83ae59908e43c33818b40a01984b20a94d5fd851c143",
+          "bytes": 281274
+        },
+        "e5-250ma-boot-success-kernel-20261129t222335z-7abb-controller.tar.zst": {
+          "sha256": "ccba36d24ac348f6a78ab3b204ace3755f261965bcd4205f3f78c24d795d0a16",
+          "bytes": 12136
+        },
+        "e5-250ma-boot-success-kernel-20261129t222335z-7abb-guest.tar.zst": {
+          "sha256": "fdfbb2406591b9bd610938e3a68d9255e38a4b819e69c2a96b610e88d01eea08",
+          "bytes": 594104266
+        },
+        "e5-250ma-boot-success-kernel-20261129t222335z-7abb-inventory.json": {
+          "sha256": "f752759d0ccbb79f111ed5fe3565740e43b02d1a39d42064f8500bf8ceaea1d3",
+          "bytes": 42199703
+        },
+        "e5-250ma-boot-success-kernel-20261129t222335z-7abb-SHA256SUMS": {
+          "sha256": "73d2c035caf3494d86ab61421abb67fdd448a624023c3fa4627e612ba5352a62",
+          "bytes": 528
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Standing owner capacity authority; only named successful superseded boot-success/cellular workspaces; current combined, thermal, Y5 and ER701 originals remain pinned, after complete independent preservation and recorded release; existing controller unpin/clean only"
+    },
+    {
+      "version": 1,
+      "job": "e5-250ma-cellular-fallback-20261129t121736z-5046",
+      "observed-status": "succeeded",
+      "target": "e5-250ma",
+      "source": {
+        "branch": "codex/e5-ppe-dsa-readiness",
+        "commit": "15eafc777f164be5388125825d4e13aba93b195b",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+        },
+        "tree": "18b85b20fc09faf6e0835bcdb320b5fa3328bf2b"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 204272,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-superseded-retention/20261130T121500Z",
+      "files": {
+        "e5-250ma-cellular-fallback-20261129t121736z-5046-console.log": {
+          "sha256": "d4dbc024ac716988b7f26ab2ae74ac6b43002c6c84aaa9bbb4deac93c72e3406",
+          "bytes": 280732
+        },
+        "e5-250ma-cellular-fallback-20261129t121736z-5046-controller.tar.zst": {
+          "sha256": "c39dccd8e1f4d29a95def4b3dcf7c14abf637bf202781d0be518f58cfc831693",
+          "bytes": 11073
+        },
+        "e5-250ma-cellular-fallback-20261129t121736z-5046-guest.tar.zst": {
+          "sha256": "4e594f55833a556e4e199a9cb46e7abb768be05648cb08fd021d189d04fd26fb",
+          "bytes": 592717563
+        },
+        "e5-250ma-cellular-fallback-20261129t121736z-5046-inventory.json": {
+          "sha256": "6572d31b3a0202b2835a735f8010f5bb280609b6a7f49e6a2153d1eb9a185a46",
+          "bytes": 41953756
+        },
+        "e5-250ma-cellular-fallback-20261129t121736z-5046-SHA256SUMS": {
+          "sha256": "7924cfb6dfecceb547f351ccc5307ddc3119471f16631e0ee0d02e6c5abb9590",
+          "bytes": 520
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Standing owner capacity authority; only named successful superseded boot-success/cellular workspaces; current combined, thermal, Y5 and ER701 originals remain pinned, after complete independent preservation and recorded release; existing controller unpin/clean only"
+    }
+  ],
+  "retained": [
+    "e5-250ma-combined-kernel-20261130t025950z-ac8e",
+    "e5-250ma-native-cooling-kernel-20261130t002646z-4adb",
+    "er701-integrated-kernel-20261129t114832z-5b81"
+  ],
+  "failed-active-and-WED-workspaces-affected": false,
+  "device-accessed": false,
+  "reclamation-observed": true,
+  "observed-reclamation": {
+    "e5-250ma-boot-success-kernel-20261129t220019z-6f4d": {
+      "controller-cleaned-at": 1796041264.687888,
+      "controller-pinned": false,
+      "controller-command": "ordinary scbuild clean e5-250ma --job JOB --yes",
+      "earlier-observed-workspace-bytes": 4024725504
+    },
+    "e5-250ma-boot-success-kernel-20261129t222335z-7abb": {
+      "controller-cleaned-at": 1796041322.359561,
+      "controller-pinned": false,
+      "controller-command": "ordinary scbuild clean e5-250ma --job JOB --yes",
+      "earlier-observed-workspace-bytes": 4024729600
+    },
+    "e5-250ma-cellular-fallback-20261129t121736z-5046": {
+      "controller-cleaned-at": 1796041347.1984608,
+      "controller-pinned": false,
+      "controller-command": "ordinary scbuild clean e5-250ma --job JOB --yes",
+      "earlier-observed-workspace-bytes": 4017238016
+    }
+  },
+  "earlier-observed-workspace-bytes-total": 12066693120,
+  "capacity-after-observation": {
+    "VM-free-GB": 45.2,
+    "Claude-current-job": "openwrt-25.12.6-fetch-20261130t122108z-3603",
+    "observed-status": "running",
+    "earlier-job-4170": "Observed cancelled and cleaned; not cancelled or changed by this Codex task",
+    "attribution": "Three exact kernel cleanups reclaim about12GB; other concurrent capacity changes are not attributed to Codex."
+  }
+}

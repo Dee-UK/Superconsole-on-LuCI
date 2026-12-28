@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resolved native per-unit wireless calibration v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "source",
+    "driver",
+    "property",
+    "factory-partition",
+    "radios",
+    "remove-mac-addresses-from",
+    "software-integration-complete",
+    "required-config",
+    "observed-config",
+    "configuration-requirements-met"
+  ],
+  "properties": {
+    "version": {
+      "const": 1,
+      "type": "integer"
+    },
+    "source": {
+      "const": "linux-firmware-loader"
+    },
+    "driver": {
+      "const": "mt7915"
+    },
+    "property": {
+      "const": "mediatek,eeprom-firmware"
+    },
+    "factory-partition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "filesystem",
+        "read-only"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "filesystem": {
+          "enum": [
+            "yaffs2",
+            "ubifs",
+            "squashfs"
+          ]
+        },
+        "read-only": {
+          "const": true
+        }
+      }
+    },
+    "radios": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "node",
+          "firmware",
+          "factory-file",
+          "offset",
+          "length"
+        ],
+        "properties": {
+          "node": {
+            "type": "string",
+            "pattern": "^/",
+            "maxLength": 1024
+          },
+          "firmware": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "factory-file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294963711
+          },
+          "length": {
+            "const": 3584,
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "remove-mac-addresses-from": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^/"
+      }
+    },
+    "software-integration-complete": {
+      "type": "boolean"
+    },
+    "configuration-requirements-met": {
+      "type": "boolean"
+    },
+    "required-config": {
+      "const": {
+        "CONFIG_FW_LOADER": "y",
+        "CONFIG_FW_LOADER_USER_HELPER": "y",
+        "CONFIG_FW_LOADER_USER_HELPER_FALLBACK": "y"
+      }
+    },
+    "observed-config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "CONFIG_FW_LOADER",
+        "CONFIG_FW_LOADER_USER_HELPER",
+        "CONFIG_FW_LOADER_USER_HELPER_FALLBACK"
+      ],
+      "properties": {
+        "CONFIG_FW_LOADER": {
+          "enum": [
+            "y",
+            "m",
+            "n"
+          ]
+        },
+        "CONFIG_FW_LOADER_USER_HELPER": {
+          "enum": [
+            "y",
+            "m",
+            "n"
+          ]
+        },
+        "CONFIG_FW_LOADER_USER_HELPER_FALLBACK": {
+          "enum": [
+            "y",
+            "m",
+            "n"
+          ]
+        }
+      }
+    }
+  }
+}

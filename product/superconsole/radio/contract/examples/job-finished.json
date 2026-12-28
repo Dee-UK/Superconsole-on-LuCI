@@ -1,0 +1,8 @@
+{
+  "id": "job-1",
+  "kind": "cells",
+  "state": "finished",
+  "done": true,
+  "started_at": 1793400000,
+  "result": { "result": "acknowledged", "detail": "Accepted, but the serving cell did not change.", "recovery": "verified" }
+}

@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "scope": "Independent software-only native routine/producer regression checks; no kernel payload or frozen descriptor changes",
+  "work-packets": [
+    "B-KRN-03\u202607",
+    "B-HRD-01",
+    "B-PPE-02",
+    "B-PPE-05"
+  ],
+  "successful-jobs": [
+    {
+      "job": "e5-250ma-scpsys-checks-20261129t010550z-e899",
+      "status": "succeeded",
+      "exit-code": 0,
+      "source-commit": "7c749eb0f56014596384f5824c08138a8cbc4687",
+      "source-dirty": false,
+      "environment-sha256": "7146669b41b93d3afbfc521c2e1cc341fa172a411c424eb7095a41d6e37f0c3d",
+      "recipe-sha256": "44a9f22742e57b97b260dfeb3b340741e5b870c74894fe9964ef2f91e1fe742a",
+      "inputs": [
+        {
+          "dest": "reference",
+          "id": "e5-kernel94-inputs",
+          "sha256": "344f0ae78d044307050a6fb4a2964086fbab4670df9f076b35ce447b9d027afb",
+          "size": 331702456,
+          "unpack": "tar.gz"
+        },
+        {
+          "dest": "recipe",
+          "id": "kernel-scpsys-test-tools-v1",
+          "sha256": "1133900b9dfc0828b03a34ffa3ca2066ae5753f2957e3ecae26bd48235a554a4",
+          "size": 20480,
+          "unpack": "tar"
+        }
+      ],
+      "artifacts": {
+        "BUILD-STATUS.txt": "436dfeb69b6f9d8cb8aca84a78a08cf3132df4a11d7983862f9434493516c719",
+        "compiler.txt": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc",
+        "scpsys-checks.txt": "5fa82b9c9d27e7353a30841abe59357babaf5fdf923c622f4d2b2a64cb5a3140",
+        "scpsys-result.json": "82295a2f65e7f944c0f96605b6105da752d84586252a1555a00fa78b08c0e95f"
+      },
+      "nas": "sc-archive:/srv/superconsole/releases/e5-250ma/e5-250ma-scpsys-checks-20261129t010550z-e899",
+      "archive-manifest-sha256": "c8e8d53d0dd7cf6de8cfb9c2c108612c09b1dfb192b0d4ef015b40abf8f5eb7d",
+      "independently-retrieved-and-verified": true,
+      "workspace-reclaimed-after-archive": true,
+      "result": {
+        "version": 1,
+        "status": "SCPSYS_NATIVE_ERROR_PATH_PASS",
+        "native-source-sha256": "6a35a07ca8b488d4ea707e9789be3174f4b08f75b70c4f7710b73576ad2c1d09",
+        "cases": 15,
+        "missing-ack-and-false-success-mutations-rejected": true,
+        "sanitizers": true,
+        "boundaries-modeled": [
+          "MMIO",
+          "poll duration",
+          "regulator",
+          "clock",
+          "SRAM",
+          "bus protection"
+        ],
+        "power-sequencing-changed": false,
+        "hardware-qualified": false
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-native-match-checks-20261129t010716z-e54f",
+      "status": "succeeded",
+      "exit-code": 0,
+      "source-commit": "3885cbbf9e503682f08c2ea47f853760575d14e0",
+      "source-dirty": false,
+      "environment-sha256": "7146669b41b93d3afbfc521c2e1cc341fa172a411c424eb7095a41d6e37f0c3d",
+      "recipe-sha256": "c891b458cdf98ff22ec3f28e73903ca83633c2acb603a2cd24035f25bfb70386",
+      "inputs": [
+        {
+          "dest": "reference",
+          "id": "ppe-native-match-reference-v1",
+          "sha256": "548175500ecdecf96890627a566cc98fdb6855cbd73259ea47d85b55a121a6fa",
+          "size": 174080,
+          "unpack": "tar"
+        },
+        {
+          "dest": "recipe",
+          "id": "kernel-ppe-native-match-tools-v2",
+          "sha256": "dd37ad4c46f2f8398ff3af5e1920454ba7da60cb205b3f463df8b12ebf6bbed0",
+          "size": 1464320,
+          "unpack": "tar"
+        }
+      ],
+      "artifacts": {
+        "BUILD-STATUS.txt": "17efc41abcb01f73bbc53e2f2f1a99893abd99e3831643f73eb7bd3f5e0acd25",
+        "compiler.txt": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc",
+        "native-match-checks.txt": "2fce5797e18d9ae5247c7e1b1a3ee0609a7f4764cc0c7de77e71f4c0eb664704",
+        "native-match-result.json": "7f510ae483236cce3d0d53cc6201ffb2824c0e372fab27e372337fad23d5a288"
+      },
+      "nas": "sc-archive:/srv/superconsole/releases/e5-250ma/e5-250ma-ppe-native-match-checks-20261129t010716z-e54f",
+      "archive-manifest-sha256": "f9e9fa519e375db8f5e90c11227f2c97add60e323d525b94b1f15385926ff25d",
+      "independently-retrieved-and-verified": true,
+      "workspace-reclaimed-after-archive": true,
+      "result": {
+        "version": 1,
+        "soc": "mt6890",
+        "scope": "Actual pinned native match/dissector/IPv4 TCP NAT action/redirect construction into the unchanged PPE request parser; explicit netdev lookup/lifetime boundaries, no packets/MMIO/hardware",
+        "cases": 8670,
+        "native-key-enum-and-key-tuple-declarations": true,
+        "actual-native-match-constructor": true,
+        "actual-native-NAT-and-redirect-constructors": true,
+        "native-dissector-offsets-used-by-field-adapters": true,
+        "mutations-rejected": [
+          "ingress-mask",
+          "TCP-key",
+          "dissector-offset",
+          "redirect-index",
+          "VLAN-pop"
+        ],
+        "native-inputs": {
+          "net/netfilter/nf_flow_table_offload.c": "989f070f32cef311be7c39c5ea434175a7f7d53e93e867c733c9ea9955d781c4",
+          "include/net/flow_offload.h": "0c0718246c1440d52886fb27289266a52fe83c734b882470cddc41d62eda352a",
+          "include/net/flow_dissector.h": "d32b0459acf41d630b755c6575f79a678041ab9b34c929a6dd3ae00e0b1ee73e",
+          "include/net/netfilter/nf_flow_table.h": "ca62abb1988bdb43a037dcd34b661729b5e061f6d74cc9554be11666991d94ae"
+        },
+        "owned-parser": {
+          "mtk_ppe_flow_rule.c": "4adca00601bd1c81497b9dfe9f4f87f51cc8fc9351ea01de4562c43c32f32b58",
+          "mtk_ppe_flow_rule.h": "c495dfc0d54bd3d5de295c67041b072f5347d4b9414091cbfe07a078e4f3edf2"
+        },
+        "sanitizers": true,
+        "hardware-qualified": false,
+        "frozen-cohorts-changed": false
+      }
+    },
+    {
+      "job": "er701-ppe-native-match-checks-20261129t010725z-d540",
+      "status": "succeeded",
+      "exit-code": 0,
+      "source-commit": "3885cbbf9e503682f08c2ea47f853760575d14e0",
+      "source-dirty": false,
+      "environment-sha256": "7146669b41b93d3afbfc521c2e1cc341fa172a411c424eb7095a41d6e37f0c3d",
+      "recipe-sha256": "c891b458cdf98ff22ec3f28e73903ca83633c2acb603a2cd24035f25bfb70386",
+      "inputs": [
+        {
+          "dest": "reference",
+          "id": "ppe-native-match-reference-v1",
+          "sha256": "548175500ecdecf96890627a566cc98fdb6855cbd73259ea47d85b55a121a6fa",
+          "size": 174080,
+          "unpack": "tar"
+        },
+        {
+          "dest": "recipe",
+          "id": "kernel-ppe-native-match-tools-v2",
+          "sha256": "dd37ad4c46f2f8398ff3af5e1920454ba7da60cb205b3f463df8b12ebf6bbed0",
+          "size": 1464320,
+          "unpack": "tar"
+        }
+      ],
+      "artifacts": {
+        "BUILD-STATUS.txt": "17efc41abcb01f73bbc53e2f2f1a99893abd99e3831643f73eb7bd3f5e0acd25",
+        "compiler.txt": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc",
+        "native-match-checks.txt": "2fce5797e18d9ae5247c7e1b1a3ee0609a7f4764cc0c7de77e71f4c0eb664704",
+        "native-match-result.json": "02cb4e97bee75ca2b139699a76f1d6ab0c58d3923521b5377a9bbb48dfe6f990"
+      },
+      "nas": "sc-archive:/srv/superconsole/releases/er701/er701-ppe-native-match-checks-20261129t010725z-d540",
+      "archive-manifest-sha256": "8618385825e7035af513567a18260076f61ccac087c8db96ecf338626ff805f6",
+      "independently-retrieved-and-verified": true,
+      "workspace-reclaimed-after-archive": true,
+      "result": {
+        "version": 1,
+        "soc": "mt6990",
+        "scope": "Actual pinned native match/dissector/IPv4 TCP NAT action/redirect construction into the unchanged PPE request parser; explicit netdev lookup/lifetime boundaries, no packets/MMIO/hardware",
+        "cases": 8670,
+        "native-key-enum-and-key-tuple-declarations": true,
+        "actual-native-match-constructor": true,
+        "actual-native-NAT-and-redirect-constructors": true,
+        "native-dissector-offsets-used-by-field-adapters": true,
+        "mutations-rejected": [
+          "ingress-mask",
+          "TCP-key",
+          "dissector-offset",
+          "redirect-index",
+          "VLAN-pop"
+        ],
+        "native-inputs": {
+          "net/netfilter/nf_flow_table_offload.c": "20c33ea7a4cc7fac9c927da28963780ad96c9d0ef5a6b49f4aec24900c9f79f8",
+          "include/net/flow_offload.h": "4d58526f329e0f3c694792c6db7536a5cfb1bfec572d3ce2dfa75a106e19312e",
+          "include/net/flow_dissector.h": "d32b0459acf41d630b755c6575f79a678041ab9b34c929a6dd3ae00e0b1ee73e",
+          "include/net/netfilter/nf_flow_table.h": "8a7b21b8c252437cf761cedff6a7cedd0f7206d1b357f14bb1dca43fdd6d2194"
+        },
+        "owned-parser": {
+          "mtk_ppe_flow_rule.c": "4adca00601bd1c81497b9dfe9f4f87f51cc8fc9351ea01de4562c43c32f32b58",
+          "mtk_ppe_flow_rule.h": "c495dfc0d54bd3d5de295c67041b072f5347d4b9414091cbfe07a078e4f3edf2"
+        },
+        "sanitizers": true,
+        "hardware-qualified": false,
+        "frozen-cohorts-changed": false
+      }
+    }
+  ],
+  "original-failed-harness-jobs": [
+    {
+      "job": "e5-250ma-ppe-native-match-checks-20261129t010531z-68f5",
+      "source-commit": "7c749eb0f56014596384f5824c08138a8cbc4687",
+      "exit-code": 1,
+      "cause": "owned host harness used glibc htons at -O1 in a native switch case requiring a constant expression; corrected host boundary only",
+      "guest-workspace-protected": true,
+      "local-evidence-directory": "/Users/dee_uk/SuperConsole/scratch/native-ppe-match-inputs-20261129/failed-v1-preserved/e5-250ma-ppe-native-match-checks-20261129t010531z-68f5",
+      "local-evidence-sha256": {
+        "controller.log": "4da95b51801fe9c8509f8b22bb4245769eb4b605946eb77174762043275344ab",
+        "job.json": "6d283c59ba3bc1df5f42005a4138573e5485e9ed2ebe77a6082970c86f0e9dcb",
+        "native-match-checks.txt": "1db0899e58d4cf29da2294bbab91f5467688e43ca81e9d9ef7936b00bbfd3060"
+      }
+    },
+    {
+      "job": "er701-ppe-native-match-checks-20261129t010542z-09f0",
+      "source-commit": "7c749eb0f56014596384f5824c08138a8cbc4687",
+      "exit-code": 1,
+      "cause": "owned host harness used glibc htons at -O1 in a native switch case requiring a constant expression; corrected host boundary only",
+      "guest-workspace-protected": true,
+      "local-evidence-directory": "/Users/dee_uk/SuperConsole/scratch/native-ppe-match-inputs-20261129/failed-v1-preserved/er701-ppe-native-match-checks-20261129t010542z-09f0",
+      "local-evidence-sha256": {
+        "controller.log": "620c23f14ec4188b7360bce0d05ba16fb1178fd92afb874821cee83dd3d7f0fb",
+        "job.json": "59a0d9dea2712957ad6e6e476121e65f4c75dda1919fd37871878ec27ee8bdf5",
+        "native-match-checks.txt": "2d6688a90d087c001c22052c723414a833f61fb1adcaccd16062b5aeaa46cde5"
+      }
+    }
+  ],
+  "hardware-qualified": false,
+  "firmware-assembly-or-deployment-admission-changed": false,
+  "frozen-cohorts-changed": false,
+  "new-retention-pins": []
+}

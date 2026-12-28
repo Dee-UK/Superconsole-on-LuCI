@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "job": "e5-250ma-power-consumer-compile-20261129t023239z-b4ab",
+  "source": {
+    "branch": "codex/native-power-consumer",
+    "commit": "7fd766320e2e4011e2244200f2a059c96feb1212",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-native-power-consumer"
+    },
+    "tree": "02a111e816781283458925f0a578c30d901019c3"
+  },
+  "observed": {
+    "artifact-sums": {
+      "BUILD-STATUS.txt": "15c5ce638dc887ac1690f1f0c2bd7a212b5c213309131a420ba2fd5ed81d1659",
+      "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+      "kernel.config": "5b6a0a1189ea15b94eaf21559eb9e8476b62ee8569dc866f9fe76a40dde6edd3",
+      "native-builtin.log": "12d21ed7bc3f067e551d1754dbe3c5841d28efb87d5985d33d68a0d2e0892977",
+      "native-builtin.o": "2bc402359d2547ae9eaa95ea29072ddd44fcdecc02ac7021ce902ab2fae1b049",
+      "native-module.log": "800c2e1ea66e6fe46945518baaabf2c14fdc23d48c37cfc7f34346482cc0511a",
+      "native-module.o": "467e91bfd82799ef10fc93683f1a039ecf6be217ace7a7de3d401f7ec317a03b",
+      "native-power-qualification.json": "4a7b77bd33ea4e0b2697288bcffa3a6b7d1bd00e4264fe226bd35a2c9c706736",
+      "power-consumer-model.json": "0cd661dad9b9c952c194ae58efe518b4e3f6c0be1d2672a7624e2f0d1c748c41",
+      "power-consumer-model.log": "96dd7a3cf2ef42d56db7a0e08847298c44a48f82062b8e68e13cfa3e1d772dae",
+      "power-consumer-source.json": "3747d7302f1a7a72fa92dadaca50f760d337b7a092b401137ce1e5fa5379377c",
+      "prepare.log": "cad373c4d1c68652561586e2d54c988a606818157dd9b4c7a9636ea7ff521fd4"
+    },
+    "independently-nas-verified-artifacts": 12,
+    "native-object-qualification": {
+      "version": 1,
+      "native-object-modes": [
+        "builtin",
+        "module"
+      ],
+      "warnings": 0,
+      "full-kernel-link-qualified": false,
+      "kbuild-selection-changed": false,
+      "cohort-selection-changed": false,
+      "hardware-qualified": false
+    },
+    "model": {
+      "version": 1,
+      "status": "NATIVE_POWER_CONSUMER_PASS",
+      "cases": 241,
+      "native-preimage-transformed": true,
+      "source-before": "8318a41564c70fe96ec089973ef7d991c54cf355c0d4f2c564789836fb099cc3",
+      "source-after": "a6063a44344a793ff16c5686263457b3eb2aa2a12e693ac40e6fbd443d4ae3c6",
+      "sanitizers": false,
+      "mutations-refused": 4,
+      "modeled-boundaries": [
+        "runtime PM API",
+        "device domain attachment",
+        "warning emission"
+      ],
+      "kbuild-selection-changed": false,
+      "hardware-qualified": false
+    }
+  },
+  "failed-diagnostic-job": {
+    "id": "e5-250ma-power-consumer-compile-20261129t022945z-d4ae",
+    "reason": "Unselected donor source lacked an explicit platform_device API include; now corrected, no diagnostic suppression",
+    "workspace-preserved": true
+  },
+  "successful-workspace-reclaimed-after-verified-archive": false,
+  "new-retention-pin-required": false,
+  "kbuild-selection-changed": false,
+  "frozen-cohorts-changed": false,
+  "hardware-qualified": false
+}

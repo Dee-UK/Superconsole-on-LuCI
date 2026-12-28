@@ -1,0 +1,35 @@
+{
+	"superconsole-write": {
+		"description": "SuperConsole state changes through the job registry (design 07 section 2, ADR-0012); executor methods are never granted",
+		"write": {
+			"ubus": {
+				"superconsole.jobs": [
+					"cancel"
+				],
+				"superconsole.radio": [
+					"apply_config",
+					"set_locks",
+					"start_scan",
+					"apply_whitelist"
+				],
+				"superconsole.cellular": [
+					"save_profiles",
+					"activate_profile",
+					"restore_activation",
+					"set_roaming",
+					"set_wan_mode"
+				],
+				"superconsole.messages": [
+					"prepare_message",
+					"submit_message",
+					"set_smsc",
+					"delete_messages"
+				],
+				"superconsole.sim": [
+					"set_slot",
+					"save_slot_profiles"
+				]
+			}
+		}
+	}
+}

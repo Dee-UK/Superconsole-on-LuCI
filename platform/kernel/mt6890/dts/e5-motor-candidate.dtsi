@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Offline input only. NOT part of any selected profile or frozen cohort.
+/ {
+	antenna_stepper: antenna-stepper {
+		compatible = "superconsole,gpio-phase-stepper";
+		// Source-derived stock BLACK, YELLOW, BROWN, BLUE; not global GPIOs.
+		phase-gpios = <&{/pinctrl@10005000} 81 0>,
+			      <&{/pinctrl@10005000} 82 0>,
+			      <&{/pinctrl@10005000} 4 0>,
+			      <&{/pinctrl@10005000} 5 0>;
+		// Provisional small-request limits, NOT a qualified safe travel range.
+		max-steps = <64>;
+		min-step-interval-us = <4000>;
+		max-step-interval-us = <10000>;
+		max-motion-duration-ms = <1000>;
+		status = "disabled";
+	};
+};

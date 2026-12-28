@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "scope": "Actual native source regressions and driver objects only; full corrected E5 cohort compilation in progress",
+  "hardware-accessed": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "register-bank-displacement": 163840,
+  "new-ioremap": false,
+  "fault-and-ownership-safeguards-changed": false,
+  "families": {
+    "mt6890": {
+      "checks": {
+        "job": "e5-250ma-ppe-med-owner-checks-20261130t175152z-a024",
+        "source-commit": "dedc94f55a0eb95032652b0a5eb5c30b164317e2",
+        "manifest-sha256": "d0ccb08b0482c4096cebedddfb46c82a6d47a64861bcaaeadfa3a50772869a59",
+        "independent-NAS-readback": true,
+        "artifacts": {
+          "BUILD-STATUS.txt": "e08a24649667d0372417659b9db80a85d77b3aa5982d79c705660aae55f8cf5f",
+          "native-endpoint-owner-checks.txt": "0a4fa05445be75fa1efbc68e8f22b67319761be584e5c429e14e28f7cee210bb",
+          "native-med-owner-checks.txt": "dc1d61c4f78eee410ecb0e473156da363a2d84a01e0d99b61475afc7cbbe82b5"
+        }
+      },
+      "compile": {
+        "job": "e5-250ma-ppe-med-owner-compile-20261130t175159z-800d",
+        "source-commit": "dedc94f55a0eb95032652b0a5eb5c30b164317e2",
+        "manifest-sha256": "ff874b0c7b2001d8f451e8be9ddb902b619a961e662055d848df2162564df1b0",
+        "independent-NAS-readback": true,
+        "artifacts": {
+          "BUILD-STATUS.txt": "5048d9f4ec4060068fe550651b85f43560aa246e1da24aab4eea2e1ca54f45f9",
+          "baseline.config": "3e0734a7021db05ab1c2c42c739fd091741fa61985a00baa47c6e11baf6d3275",
+          "ccmni-symbols.txt": "eba8ebf70ea7fa922fee8f9da4ab838579be4122ac0274af3d9bd84f75cbbaf0",
+          "compile.log": "7f83cd68f43c09574fd3814f4f5ccc36b20312c60bc7ed24a44ddae9423d5676",
+          "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+          "config.diff": "e84763a6f1afaf94362ea41095173e1423892529803a20d913687b39e59bbd6b",
+          "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+          "dpmaif-relocations.txt": "ab8cd5c5db0211de651675352c72abdb0b73f90eea419c876bd1441b1fb4f3b9",
+          "kernel.config": "c824f6fc86dccf52895489c638592cf865e796a7231a029db6e8d6c714e406bd",
+          "med-owner-proof.json": "b21e2070fa7f5402114ad37638f0962df0333b98cf1ea4854c7547e40762d2da",
+          "med-owner-source.json": "da29deff76da3d4f36773f89f0069fe6a408aa4af23967d4c0f97a02186dba9b",
+          "med-symbols.txt": "39f6af55e23add98df33adf972b5b336d1371d5eeb56139f1f9770a1560a4a9d",
+          "native-ccmni-owner.o": "0b71cb14d2974cff2cba362d3e2d84cb1015bf306b75d7553bd35f0a30bf3b7a",
+          "native-dpmaif-owner.o": "6351415118fe4c59f161b495a7fb7f7ce46ba5941e5f64ce3d5d391c1c7f8eee",
+          "native-med-owner.o": "f3a779a0db6a581f977cfcd847545a6d309cf57329daf6409316d083adf74959",
+          "native-path-source.json": "0e18fbb24b918734a98808acf7ea6c7c63e2cd644fcf22713a62b44604f8895c",
+          "native-proof.json": "c479f4247db8c41aaf2091fa28c0038a310f32dc1bf865b5c5b48a5a381d003a",
+          "native-resources.o": "e0f9fdcaff6bf4ecac290d74385d19ea2e253f4456a06c0041c5bffd7ceff836",
+          "owner-baseline-compile.log": "ea389c53db3736044d866c352aabda1b0effb23e0b3ac94d6e074ea447b40458",
+          "owner-baseline.config": "47f9c171eacf14a308a182e64e7f3c851070d3f5f1a1c0aa8dc5a310f9e24ed0",
+          "owner-config.diff": "5e80e5c1df351af2fa207fd0345e7219d10c60e3d289c82df5277575c77bd518",
+          "owner-configure.log": "da2bde1794373a0e472666175d9fc0976af975e21c04349b1edbf7e6a343a9fd",
+          "owner-native-compile.log": "970be2dd3fedde666939d8c909787184326983b6cb68e139c3295b8314f3ea1e",
+          "owner-prepare.log": "b516571d305ae193d4b77dd683bd833c6e01a2dab88aa0220a2584f9f12b58ab",
+          "path-abi-source.json": "06dca4b4cdc7e296750ceedad62c85bc10177b8e62692dc6ff4ef1e2b9961619",
+          "prepare.log": "bb0f586c77cee37d1686426b1a29ccf6e0907df3063f60723ac59f040150d7d9",
+          "resource-modinfo.txt": "5905733c890882096673be9b5a1604e9d9483098a37caae1da79e25f06a4e7e3",
+          "resource-source.json": "0d3867afcfab745bb83aead1761cf454c24d4d50ecf5687df6f30b5838c175e7",
+          "resource-symbols.txt": "443563bf162546fb117b8748dbdc8c587d5c87a7c6867e732ee561a505d2c7ad"
+        }
+      },
+      "native-object-proof": {
+        "version": 1,
+        "contract": "native-med-host-owner-v1",
+        "native-med-ccmni-dpmaif-objects": true,
+        "baseline-warning-count": 36,
+        "native-warning-count": 35,
+        "new-or-increased-warnings": [],
+        "built-in-med-owner": true,
+        "legacy-hnat-excluded": true,
+        "dpmaif-native-consumer-relocation": true,
+        "legacy-consumer-relocations": false,
+        "active-provider": false,
+        "full-kernel-link-qualified": false,
+        "hardware-qualified": false
+      },
+      "actual-source-cases": 32855,
+      "wrong-register-bank-control-rejected": true
+    },
+    "mt6990": {
+      "checks": {
+        "job": "er701-ppe-med-owner-checks-20261130t175156z-dd51",
+        "source-commit": "dedc94f55a0eb95032652b0a5eb5c30b164317e2",
+        "manifest-sha256": "4773bf245b35d9c1510467cb8ea64c91633de2fac71c35f616e2febfc361ea82",
+        "independent-NAS-readback": true,
+        "artifacts": {
+          "BUILD-STATUS.txt": "e08a24649667d0372417659b9db80a85d77b3aa5982d79c705660aae55f8cf5f",
+          "native-endpoint-owner-checks.txt": "0a4fa05445be75fa1efbc68e8f22b67319761be584e5c429e14e28f7cee210bb",
+          "native-med-owner-checks.txt": "dc1d61c4f78eee410ecb0e473156da363a2d84a01e0d99b61475afc7cbbe82b5"
+        }
+      },
+      "compile": {
+        "job": "er701-ppe-med-owner-compile-20261130t175204z-3dcf",
+        "source-commit": "dedc94f55a0eb95032652b0a5eb5c30b164317e2",
+        "manifest-sha256": "2825ff66984342913d21e99f96901467b734596319d26cb99e7de8ebe77372f1",
+        "independent-NAS-readback": true,
+        "artifacts": {
+          "BUILD-STATUS.txt": "5048d9f4ec4060068fe550651b85f43560aa246e1da24aab4eea2e1ca54f45f9",
+          "baseline.config": "7dc203381674814c246f3775e03b897b40cea094865df28b9e901ec12ed2aff5",
+          "ccmni-symbols.txt": "2724882a74931d6b18ffdf4823d9521cb700245b1b4129d7875e634ff957fac1",
+          "compile.log": "7f83cd68f43c09574fd3814f4f5ccc36b20312c60bc7ed24a44ddae9423d5676",
+          "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+          "config.diff": "b9a06ba3b504b26e70b8f51c59b29587057c876d609071099bced96e5b379399",
+          "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+          "dpmaif-relocations.txt": "aac9a3e8a9a1bafc159e8f20f849cc0b5278b89b43c92ae84036704f518ac90d",
+          "kernel.config": "985ed36849e5874b84456e8a9a5f14bc93c86bfde4e6a3c18dbac2cb06d4935d",
+          "med-owner-proof.json": "e464a61d683c373fef022e4e3e0cff88acd661bfa60f5fcba06535dea4b65438",
+          "med-owner-source.json": "756fbab6bab070ae7ab06b65ad84019a1f122f68ecaf73f138fce5c22195b4e1",
+          "med-symbols.txt": "3a58fc92f32d6b9599e41905eb3a8824927b6013b4e99df4ca122cf415578483",
+          "native-ccmni-owner.o": "c9d064e535519a3262a159a3ab96a8b18f851142598ed0f046b2d4e17cc8690d",
+          "native-dpmaif-owner.o": "13f842bcacdb9cfdf9d2667cc63d462b1c2735e8f227b8ef475a5f11f4104d86",
+          "native-med-owner.o": "faf6ee1743947fcccc8757c6bf173188f86232864a34f389021e86db382578c1",
+          "native-path-source.json": "909220aab4e680c1572b341036b70ff1fed225002309641f659d923b35ff44a2",
+          "native-proof.json": "c479f4247db8c41aaf2091fa28c0038a310f32dc1bf865b5c5b48a5a381d003a",
+          "native-resources.o": "5b05a60f02a43bc66c429730d0a45d429a0c056298d9d7a9de93cd48db3ee628",
+          "owner-baseline-compile.log": "a0e4816ff1a2d996e42e7e0ea76487dadff936dceea51d6b244337fee5483a97",
+          "owner-baseline.config": "ed527c6a15d9032d2e85ec4bc41f7ca62adb5aa0719d3f6cecb4821efe13b759",
+          "owner-config.diff": "887885f39cafd47d557d12a0e82bffd75fd04fd3223a61293bc3c6973f7f48c1",
+          "owner-configure.log": "da2bde1794373a0e472666175d9fc0976af975e21c04349b1edbf7e6a343a9fd",
+          "owner-native-compile.log": "322dfdb847de9037e9c5fc751539b0198a6e00db82b5f495788b8ae19ea1ca8a",
+          "owner-prepare.log": "b516571d305ae193d4b77dd683bd833c6e01a2dab88aa0220a2584f9f12b58ab",
+          "path-abi-source.json": "6a9f4964e28e4142db60bea99a2aece618956487765115b191dd3d72dd8d55e8",
+          "prepare.log": "748e0a7527f24f1da7e360bf56259e14b1fd35bab337f2d9cc3765ea9579c2a1",
+          "resource-modinfo.txt": "5905733c890882096673be9b5a1604e9d9483098a37caae1da79e25f06a4e7e3",
+          "resource-source.json": "14ccbf9fdd964e43a5ce9fc49212a0eb785c54c5db1eab325aea042585e3b1c8",
+          "resource-symbols.txt": "cdcc557371755f4563753eea644078d7ab9dd8c4780e33ef03670276ca12a28f"
+        }
+      },
+      "native-object-proof": {
+        "version": 1,
+        "contract": "native-med-host-owner-v1",
+        "native-med-ccmni-dpmaif-objects": true,
+        "baseline-warning-count": 0,
+        "native-warning-count": 0,
+        "new-or-increased-warnings": [],
+        "built-in-med-owner": true,
+        "legacy-hnat-excluded": true,
+        "dpmaif-native-consumer-relocation": true,
+        "legacy-consumer-relocations": false,
+        "active-provider": false,
+        "full-kernel-link-qualified": false,
+        "hardware-qualified": false
+      },
+      "actual-source-cases": 32855,
+      "wrong-register-bank-control-rejected": true
+    }
+  }
+}

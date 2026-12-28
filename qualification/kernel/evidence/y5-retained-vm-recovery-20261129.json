@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "work-packet": "B-KRN-01 / Y5 recovery",
+  "evidence-class": "observed-read-only-recovery",
+  "observed-date": "2026-11-29",
+  "original-VM-started": false,
+  "original-disk-written": false,
+  "live-device-accessed": false,
+  "copy": {
+    "partition-copy-only": true,
+    "source-data-extents": 9295,
+    "source-data-bytes": 4587933184,
+    "all-extents-independently-read-back-and-hashed": true,
+    "source-stat-unchanged": true,
+    "extent-inventory-sha256": "4d1e61326c8f2026f625f06894d266896caef306a766d978a7b15c6cb9716f9f",
+    "whole-original-disk-sha256-computed": false
+  },
+  "bounded-scan": {
+    "valid-contiguous-FDT-copies": 11,
+    "distinct-FDTs": 1,
+    "only-valid-FDT-bytes": 131,
+    "only-valid-FDT-has-root-compatible": false,
+    "exact-requested-hashes-recovered": false,
+    "historical-612-work-path-references": 72,
+    "all-compressed-fragmented-files-excluded": false
+  },
+  "recovered-files": {
+    "r43-verification-json-sha256": "91f406828f24131ed57b099a62b34c402c6ad3fad8473d9bbcc786b0c6ce59f7",
+    "r43-hardware-acceptance": false,
+    "r43-deployed": false,
+    "E5-misc-helper-sha256": "3ea52b63172611d185360c24d9cf6b98d8229da51dd59013d00690cd5d97b8d9",
+    "E5-helper-equals-existing-IMP-0029-source": true
+  },
+  "private-evidence-CAS": {
+    "id": "y5-retained-vm-recovery-evidence-v1",
+    "sha256": "c0dbb686f5f218909953f63216b6c5de385c99d024c88614cd97627e8b9ecb43",
+    "bytes": 1423360,
+    "independently-NAS-read-back-and-hashed": true,
+    "whole-VM-filesystem-included": false
+  },
+  "local-preservation": "/Users/dee_uk/SuperConsole/scratch/y5-retained-vm-readonly-20261129",
+  "existing-new-board-input": "y5-installed-board-20261127; unchanged",
+  "new-firmware-or-hardware-admission": false
+}

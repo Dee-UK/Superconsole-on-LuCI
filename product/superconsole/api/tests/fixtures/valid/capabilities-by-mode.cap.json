@@ -1,0 +1,47 @@
+{
+ "contract": 3,
+ "provider": "mediatek-t750",
+ "provider_version": "1.4.0",
+ "features": {
+  "status": {
+   "state": "supported"
+  },
+  "cellLock": {
+   "state": "supported",
+   "modes": {
+    "LTE": "supported",
+    "NSA": "supported",
+    "SA": "unsupported"
+   },
+   "readback": true,
+   "max_slots": 1
+  },
+  "scan": {
+   "state": "temporarily_unavailable",
+   "reason": "data_session_active"
+  }
+ },
+ "measurements": {
+  "LTE": {
+   "rsrp": "supported",
+   "rx_paths": "supported",
+   "bandwidth_ul": "supported",
+   "scheduling": "supported",
+   "traffic": "supported",
+   "mimo_negotiated": "supported",
+   "carrier_plmn": "supported",
+   "duplex": "supported"
+  },
+  "NR_NSA": {
+   "rsrp": "temporarily_unavailable",
+   "scheduling": "unsupported",
+   "traffic": "supported"
+  },
+  "NR_SA": {
+   "rsrp": "supported",
+   "rx_paths": "supported",
+   "mimo_configured": "supported",
+   "mimo_negotiated": "supported"
+  }
+ }
+}

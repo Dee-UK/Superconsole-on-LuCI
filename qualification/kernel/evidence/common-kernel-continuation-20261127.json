@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "observed-date": "2026-11-27",
+  "work-packets": [
+    "B-KRN-02",
+    "B-KRN-03",
+    "B-KRN-06",
+    "B-KRN-20"
+  ],
+  "deliveries": [
+    {
+      "job": "e5-250ma-common-variant-20261127t164745z-5b9c",
+      "source-commit": "659caacf11a05e28d6be7b48ef650f8d316971f9",
+      "archive-manifest-sha256": "c16c950aa8a6c9fce5537088020354fe88fa9603ee7fba22bfbbac49cd26a9f2",
+      "artifact-count": 42,
+      "independent-nas-verification": true,
+      "retrieved-artifacts-hash-verified": true,
+      "module-count": 54,
+      "matching-crc-imports": 3168,
+      "consumer-findings": [],
+      "consumer-features": [
+        "base",
+        "router",
+        "pppoe",
+        "storage-nand-ubi",
+        "wifi-mt76"
+      ],
+      "scope": "software/module packaging only; no bootable firmware or hardware promotion"
+    },
+    {
+      "job": "y5-210mu-common-variant-20261127t164746z-b4e2",
+      "source-commit": "659caacf11a05e28d6be7b48ef650f8d316971f9",
+      "archive-manifest-sha256": "28a220201f0bc92003075f283e207f753def5f9af878e3169f91412f3b173105",
+      "artifact-count": 35,
+      "independent-nas-verification": true,
+      "retrieved-artifacts-hash-verified": true,
+      "module-count": 48,
+      "matching-crc-imports": 2217,
+      "consumer-findings": [],
+      "consumer-features": [
+        "base",
+        "router",
+        "pppoe"
+      ],
+      "scope": "software/module packaging only; no bootable firmware or hardware promotion"
+    },
+    {
+      "job": "er701-common-kernel-20261127t165547z-4e45",
+      "source-commit": "2dc464b3731abc7587c2bed0644a2f752160a3ad",
+      "archive-manifest-sha256": "1f63c3d4026346ae43e0954b9b87fdf35d5c605001e1f9952e7ae5ebe9b6a2b3",
+      "artifact-count": 20,
+      "independent-nas-verification": true,
+      "retrieved-artifacts-hash-verified": true,
+      "module-count": 110,
+      "matching-crc-imports": 4464,
+      "consumer-findings": [],
+      "consumer-features": [
+        "base",
+        "router",
+        "pppoe"
+      ],
+      "scope": "software/module packaging only; no bootable firmware or hardware promotion",
+      "cohort": "er701-6.18.44-sc-crc.1",
+      "manifest": "platform/kernel/mt6990/cohorts/er701-crc-1.json",
+      "cas-sha256": "5c44df10ec9afb1c815deb02f8a416e34781142d301d5bcebe42455ad2601c11",
+      "private": true,
+      "config-transition": "Only MODVERSIONS, MODULE_STRIPPED, LOCALVERSION, diagnostic INITRAMFS_SOURCE and native derived ASM/BASIC/GENKSYMS changed. Original kernel3 unchanged."
+    }
+  ],
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "firmware-service-source-gates": {
+    "job": "e5-250ma-software-checks-20261127t171541z-3651",
+    "source-commit": "74a1de54318ec667406790dfab76afaaac7c26e2",
+    "recipe": "superconsole-kernel-tools-v20",
+    "recipe-sha256": "51dab88a039fe30097766c867fd5cad6f1e2f47d66951e0518494427fa09bc9b",
+    "archive-manifest-sha256": "9c1d12370d2d7c3c2122d1e5b5f42af113ceec0de3db89c556c33676b116a37e",
+    "artifact-count": 31,
+    "independent-nas-and-retrieval-verification": true,
+    "observed": [
+      "Full prepare-reference chain passed from pinned pristine BSP",
+      "Actual remap and DVFSRC selections pass enabled/disabled/missing-node boundaries",
+      "Actual MED resource branch passes 36 Kconfig/DT/MED-v1/v2/resource/error cases with ASan/UBSan",
+      "Existing modem memory, PHY, NAND, USB/PMIC lifecycle, timer, thermal, PWM, identity and CRC bootstrap gates pass"
+    ],
+    "dt-composition": "Private E5 fan and DSA candidates built locally with declared provider booleans; all unrelated properties preserved. Full native kernel jobs pending; no deployment.",
+    "failed-predecessors": {
+      "jobs": [
+        "e5-250ma-software-checks-20261127t171309z-14a9",
+        "e5-250ma-common-variant-20261127t171309z-719a",
+        "y5-210mu-common-variant-20261127t171310z-c5ec"
+      ],
+      "reason": "Later repair-modem-format strict preimage still pinned previous remap selection. Corrected exact dependency hash; no source guard relaxed. Workspaces remain protected."
+    }
+  }
+}

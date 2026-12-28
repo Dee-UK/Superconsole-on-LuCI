@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "backend": "qldatacall",
+ "runtime": "rg500l",
+ "ip_families": [
+  "ipv4",
+  "ipv4v6"
+ ],
+ "auth_methods": [
+  "none",
+  "pap",
+  "chap",
+  "pap-chap"
+ ],
+ "apn_from_sim": true,
+ "multiple_contexts": false,
+ "live_status": false,
+ "mtu_reported": false
+}

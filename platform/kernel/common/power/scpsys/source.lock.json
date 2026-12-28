@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "source": "drivers/pmdomain/mediatek/mtk-scpsys.c",
+  "sha256": "6a35a07ca8b488d4ea707e9789be3174f4b08f75b70c4f7710b73576ad2c1d09",
+  "origin": "e5-kernel94-inputs; identical in the compiled E5 Alpha.2/PPE.1/DSA.5/memory.1 and Y5 native.2/memory.1 trees",
+  "scope": "unchanged actual routines with modeled MMIO, polling, clocks, regulator, SRAM and bus boundaries; not electrical qualification"
+}

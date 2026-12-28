@@ -1,0 +1,7 @@
+#!/bin/sh /etc/rc.common
+# Bind the recovery gadget early, before netifd brings up usb0.
+START=13
+
+start() {
+	/usr/libexec/usb-recovery/gadget up
+}

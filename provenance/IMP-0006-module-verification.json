@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "import": "IMP-0006",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "9bf82cd0833300342f9e3eaae27d86da01082897",
+  "byte_identical": false,
+  "purpose": "Refactor read-only ELF64/CRC verifier with malformed-input, identity and dependency closure checks",
+  "files": [
+    {
+      "source_path": "device/y5-kernel-baseline/compare-module-abi.py",
+      "source_blob": "6a98c3410c299d7df23c1ffaf6163639703e8999",
+      "dest_path": "platform/kernel/common/tools/verify-cohort.py",
+      "sha256": "2b4fcf04bc7ee618541e12eba8f818871e0684f26c237b8cbf0908252e1e4a75",
+      "mode": "100644"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+	"superconsole-read": {
+		"description": "SuperConsole read-only access (design 07 section 2)",
+		"read": {
+			"ubus": {
+				"superconsole.system": [
+					"get_capabilities"
+				],
+				"superconsole.radio": [
+					"get_health",
+					"get_status",
+					"get_config",
+					"get_locks",
+					"get_scan",
+					"get_whitelist",
+					"plan_config",
+					"plan_whitelist",
+					"get_exploration"
+				],
+				"superconsole.cellular": [
+					"get_status",
+					"get_profiles",
+					"get_activation",
+					"get_roaming",
+					"get_wan_mode",
+					"get_connection"
+				],
+				"superconsole.jobs": [
+					"get",
+					"list"
+				],
+				"superconsole.sim": [
+					"get_status",
+					"get_slot_profiles"
+				],
+				"superconsole.messages": [
+					"get_status",
+					"list_messages"
+				]
+			}
+		}
+	}
+}

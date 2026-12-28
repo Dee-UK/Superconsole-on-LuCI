@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "status": "frozen",
+  "integration-target": "platform-alpha",
+  "cohort-id": "e5-6.12.112-sc-rgb.1",
+  "manifest": "platform/kernel/mt6890/cohorts/e5-rgb-1.json",
+  "manifest-sha256": "4c8155987c29d1d7b6ebdbe0aed2a10f6171a196bdb0a14bba4cb7e262f30ec2",
+  "cas": {
+    "id": "e5-6.12.112-sc-rgb.1",
+    "sha256": "e9d376f9801546d914ebc5770b5e12f444c7b95302df142b41ad58796f8ed92c",
+    "bytes": 22261760,
+    "format": "tar",
+    "private": true,
+    "release-directory": "cohort"
+  },
+  "contract-version": 3,
+  "admission-stage": "kernel-input",
+  "qualification-target": "platform-alpha",
+  "verifier-source-commit": "3f8235ac8c16700b0f94bd9232c5ecb1b4cf0a15",
+  "binary-source-cohort": "e5-6.12.112-sc-rgb-native.1",
+  "compiler-source-commit": "3f8235ac8c16700b0f94bd9232c5ecb1b4cf0a15",
+  "original-scbuild-job": "e5-250ma-native-rgb-kernel-20261202t140130z-e477",
+  "kernel-release": "6.12.112",
+  "kernel-image-sha256": "4baba8fa18e2c6759337ae2cfb7e18e23ee0a0ccaf84637554dc3088e9fe615c",
+  "module-cohort-sha256": "f43fd7cd1edea2221a5c84d15ee787c1ddd8cf8dbe5a7a1efd09aa890660eced",
+  "device-tree-artifacts": [
+    "kernel-runtime-calibration.dtb",
+    "kernel-runtime-calibration.dtimg"
+  ],
+  "runtime-kernel-notes-sha256": "9ae063316d5942265b081c49cf67e4031598b78eb690e5663866ad12c4873308",
+  "consumer-contracts": {
+    "hardware-identity": "1363a54c238a559c40adf37f9e00e53d3c49fb72d58567e27cf182c100377f61",
+    "wireless-calibration": "fd6708b081ecd9a75b8256592436d511cb83614bf52f3739e762f178de272def",
+    "wireless-firmware": "2984d8d08f2ba5a5076b40c1e4f820c762c61f0c2d03313774f1e6909374052e",
+    "ethernet-switch": "ba1d1573d66dd5928c4cc1372cd42a2c7f86004990730a5f6d48e45dc214e712"
+  },
+  "runtime-image-admission-required": true,
+  "change-policy": "Independent B-HW-E5-04 native built-in multicolor/SPI RGB binding; all58 modules byte-identical and existing exported CRCs/bootstrap/cellular/SSPM/cooling/DSA/PPE/boot-success preserved. New low-duty hardware trial authorised by owner2Dec2026; no hardware result inferred. Frozen earlier cohorts unchanged.",
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "assembly-version": 3,
+  "hardware-identity-version": 2,
+  "runtime-image-version": 2,
+  "required-runtime-checks": [
+    "calibration-chip-and-factory-mac",
+    "calibration-exact-size",
+    "calibration-missing-invalid-refused",
+    "calibration-precal-policy",
+    "factory-read-only",
+    "identity-collisions-observable",
+    "identity-existing-uci-preserved",
+    "identity-stable-physical-roles",
+    "kernel-notes-consumer-checked",
+    "native-fstools-contract-checked",
+    "switch-dsa-native-topology",
+    "switch-dsa-physical-identity",
+    "virtual-cellular-unchanged"
+  ],
+  "runtime-consumer-file-roles-required": 6,
+  "qualification-scope": "Bounded development RGB candidate; one clean native full build, reusable previously passed native API/encoder gates, actual final DT semantic and ABI comparison; no duplicate full compilation."
+}

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "description": "Distribution feature -> SC-KERNEL hardware feature catalogue entries (platform/kernel/common/features/catalogue.json) it needs. Hardware facts come only from SC-KERNEL records; the distribution never rediscovers them. 'alternatives' lists mutually exclusive implementations of one catalogue feature; a profile selects at most one, and it must match the cohort's own component symbols.",
+  "features": {
+    "router": [],
+    "management": [],
+    "storage-nand-ubi": [
+      "nand",
+      "ubi"
+    ],
+    "storage-emmc": [
+      "emmc"
+    ],
+    "wifi-intree-mt7915": [
+      "wireless-stack",
+      "wireless-mt7915"
+    ],
+    "wifi-intree-rtl8189es": ["wireless-rtl8189es"],
+    "cellular": [],
+    "native-ppe": [
+      "native-ppe"
+    ],
+    "cooling-pwm-fan": [
+      "fan-pwm"
+    ],
+    "usb-host": [
+      "usb"
+    ],
+    "buttons-gpio": [
+      "buttons-gpio"
+    ],
+    "switch-dsa": [
+      "ethernet-switch"
+    ],
+    "switch-swconfig": [
+      "ethernet-switch"
+    ],
+    "unit-identity": [
+      "mac-provisioning",
+      "board-identity",
+      "calibration-nvmem"
+    ],
+    "superconsole": [],
+    "kernel-identity": [],
+    "vpn-openvpn": [],
+    "boot-success": [
+      "boot-success"
+    ],
+    "boot-fallback": [],
+    "usb-recovery": [
+      "usb-recovery"
+    ]
+  },
+  "alternatives": {
+    "ethernet-switch": {
+      "switch-dsa": {
+        "preferred": true,
+        "cohort_symbols_any": [
+          "CONFIG_NET_DSA"
+        ]
+      },
+      "switch-swconfig": {
+        "preferred": false,
+        "cohort_symbols_any": [
+          "CONFIG_SWCONFIG",
+          "CONFIG_MT753X_GSW"
+        ]
+      }
+    }
+  }
+}

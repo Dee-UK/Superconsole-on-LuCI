@@ -1,0 +1,167 @@
+#!/bin/sh
+# Boot slot for the next restart: the platform side of SuperConsole's bootSlots capability.
+# Board parameters (/lib/boot-fallback/<board_name>.conf, shared with the anchor):
+#   BF_SELECTOR               optional kernel next_slot attribute instead of eMMC
+#   BF_RECOVERY_BOOT         read-only recovery boot partition for that selector
+#   BF_RECOVERY_SHA256       digest of qualified recovery kernel
+#   BF_PARTITION, BF_OFFSET   the loader control block
+#   BF_RECOVERY               resting selection: the next boot is the recovery slot
+#   BF_PRODUCT_ATTEMPT        one-time selection: the next warm restart boots the product slot
+#   BF_PRODUCT_SPENT          optional: the attempt after the loader used its try (next boot is
+#                             the recovery slot, as from BF_RECOVERY)
+#   BF_PRODUCT_SLOT           cmdline bootslot value of the product slot
+# Only ever writes BF_RECOVERY or BF_PRODUCT_ATTEMPT, starting from one of the declared blocks, never writes outside the block, and
+# reads back after writing. Any other block content is reported as "unknown" and left alone.
+#   slots capabilities        {"features":{"bootSlots":{...}}} or {"features":{}} (board not declared)
+#   slots status              {"current":"a","next":"a","slots":["a","b"],...}
+#   slots next SLOT           select SLOT for the next restart; prints status
+#   slots restart             clean shutdown hook: on the product slot, unless a slot was chosen
+#                             for this restart, select the product attempt so an ordinary
+#                             restart stays on the product slot. Power loss, a watchdog reset or
+#                             a forced reboot skip it and start the recovery slot as before.
+#                             Off when boot_fallback.main.product_restart is '0'.
+# Tests: BOOT_FALLBACK_CONF, BOOT_FALLBACK_PART_DIR (label-named files), BOOT_FALLBACK_CMDLINE,
+# BOOT_FALLBACK_PRODUCT_RESTART, BOOT_FALLBACK_CHOSEN.
+
+fail() { printf '{"error":"%s"}\n' "$1"; exit 1; }
+
+if [ -n "$BOOT_FALLBACK_CONF" ]; then conf=$BOOT_FALLBACK_CONF
+else . /lib/functions.sh; conf=/lib/boot-fallback/$(board_name).conf; fi
+if [ ! -r "$conf" ]; then
+	[ "$1" = capabilities ] && { echo '{"features":{}}'; exit 0; }
+	fail "no boot slot parameters for this board"
+fi
+. "$conf"
+case "$BF_PRODUCT_SLOT" in a) recovery=b;; b) recovery=a;; *) fail "product slot malformed";; esac
+product=$BF_PRODUCT_SLOT
+supported() {
+	printf '{"features":{"bootSlots":{"state":"supported","slots":["a","b"]}}}\n'
+	exit 0
+}
+publish() {
+	printf '{"current":"%s","next":"%s","power_loss":"%s","slots":["a","b"],"recovery":"%s","product":"%s","product_once":%s}\n' \
+		"$current" "$next" "$power_loss" "$recovery" "$product" "$once"
+}
+cmdline=${BOOT_FALLBACK_CMDLINE:-$(cat /proc/cmdline)}
+current=unknown
+found=0
+for word in $cmdline; do
+	case "$word" in bootslot=*)
+		if [ "$found" = 1 ]; then current=unknown; break; fi
+		found=1
+		current=${word#bootslot=};;
+	esac
+done
+case "$current" in a|b) ;; *) current=unknown;; esac
+
+# A persistent kernel selector has no warm-boot attempt or shutdown hook.
+# Only admit a pinned recovery image. Never fall back to
+# the eMMC writer for a missing selector, bad pin or unknown NAND state.
+if [ -n "$BF_SELECTOR" ]; then
+	case "$1" in restart) exit 0;; esac
+	ready() {
+		[ -r "$BF_SELECTOR" ] && [ -w "$BF_SELECTOR" ] || return 1
+		case "$BF_RECOVERY_SHA256" in ''|*[!a-f0-9]*) return 1;; esac
+		[ "${#BF_RECOVERY_SHA256}" = 64 ] && [ -r "$BF_RECOVERY_BOOT" ]
+	}
+	if [ "$1" = capabilities ]; then
+		if ! ready; then
+			echo '{"features":{}}'
+			exit 0
+		fi
+		supported
+	fi
+	ready || fail "stock recovery unavailable"
+	[ "$current" = "$product" ] || fail "unexpected boot slot"
+	next=$(cat "$BF_SELECTOR") || fail "selector unavailable"
+	case "$next" in a|b) ;; *) fail "unknown selection";; esac
+	case "$1" in
+	status) ;;
+	next)
+		case "$2" in a|b) ;; *) fail "invalid slot";; esac
+		if [ "$2" = "$recovery" ]; then
+			actual=$(sha256sum < "$BF_RECOVERY_BOOT") || fail "cannot read recovery image"
+			[ "${actual%% *}" = "$BF_RECOVERY_SHA256" ] || fail "stock recovery image differs"
+		fi
+		if [ "$next" != "$2" ]; then
+			printf '%s\n' "$2" > "$BF_SELECTOR" || fail "selection refused"
+		fi
+		next=$(cat "$BF_SELECTOR") && [ "$next" = "$2" ] || fail "selection readback differs" ;;
+	*) fail "unknown command";;
+	esac
+	power_loss=$next
+	once=false
+	publish
+	exit 0
+fi
+[ -n "$BF_PRODUCT_ATTEMPT" ] || { [ "$1" = capabilities ] && { echo '{"features":{}}'; exit 0; }; fail "no product attempt declared"; }
+for v in "$BF_RECOVERY" "$BF_PRODUCT_ATTEMPT" ${BF_PRODUCT_SPENT:+"$BF_PRODUCT_SPENT"}; do
+	case "$v" in ''|*[!0-9a-f]*) fail "boot slot parameters malformed";; esac
+done
+[ ${#BF_RECOVERY} = ${#BF_PRODUCT_ATTEMPT} ] && [ -z "$BF_PRODUCT_SPENT" -o ${#BF_PRODUCT_SPENT} = ${#BF_RECOVERY} ] || fail "boot slot parameters malformed"
+case "$BF_OFFSET" in ''|*[!0-9]*) fail "offset malformed";; esac
+CHOSEN=${BOOT_FALLBACK_CHOSEN:-/var/run/boot-slots.chosen}
+if [ -n "${BOOT_FALLBACK_PRODUCT_RESTART+x}" ]; then restart_on=$BOOT_FALLBACK_PRODUCT_RESTART
+else restart_on=$(uci -q get boot_fallback.main.product_restart 2>/dev/null); fi
+[ "$restart_on" = 0 ] && restart_on=0 || restart_on=1
+len=$((${#BF_RECOVERY} / 2))
+
+[ "$1" = capabilities ] && supported
+dev=
+if [ -n "$BOOT_FALLBACK_PART_DIR" ]; then
+	[ -f "$BOOT_FALLBACK_PART_DIR/$BF_PARTITION" ] && dev=$BOOT_FALLBACK_PART_DIR/$BF_PARTITION
+else
+	for u in /sys/class/block/*/uevent; do
+		grep -qx "PARTNAME=$BF_PARTITION" "$u" 2>/dev/null || continue
+		d=${u%/uevent}; [ -b "/dev/${d##*/}" ] && dev=/dev/${d##*/}
+	done
+fi
+[ -n "$dev" ] || fail "control partition not found"
+
+block() { dd if="$dev" bs=1 skip="$BF_OFFSET" count="$len" 2>/dev/null | hexdump -v -e '1/1 "%02x"'; }
+status() {
+	now=$(block)
+	if [ "$now" = "$BF_RECOVERY" ] || { [ -n "$BF_PRODUCT_SPENT" ] && [ "$now" = "$BF_PRODUCT_SPENT" ]; }; then next=$recovery
+	elif [ "$now" = "$BF_PRODUCT_ATTEMPT" ]; then next=$product
+	else next=unknown; fi
+	# power_loss: what a reset without a clean shutdown starts. next: what an ordinary restart
+	# starts, which on the product slot is the product slot again unless a slot was chosen.
+	power_loss=$next
+	once=true
+	if [ "$restart_on" = 1 ]; then
+		once=false
+		[ "$current" = "$product" ] && [ "$next" = "$recovery" ] && [ ! -e "$CHOSEN" ] && next=$product
+	fi
+	publish
+}
+
+write() {	# $1 hex block
+	esc=$(echo "$1" | sed 's/../& /g' | while read -r l; do for b in $l; do printf '\\%03o' $((0x$b)); done; done)
+	printf "$esc" | dd of="$dev" bs=1 seek="$BF_OFFSET" count="$len" conv=notrunc 2>/dev/null
+	sync
+	[ "$(block)" = "$1" ] || fail "read-back differs"
+}
+
+case "$1" in
+status) status ;;
+next)
+	case "$2" in a|b) ;; *) fail "slot must be a or b";; esac
+	now=$(block)
+	[ "$now" = "$BF_RECOVERY" ] || [ "$now" = "$BF_PRODUCT_ATTEMPT" ] || { [ -n "$BF_PRODUCT_SPENT" ] && [ "$now" = "$BF_PRODUCT_SPENT" ]; } ||
+		fail "control block is in an unknown state; nothing written"
+	if [ "$2" = "$product" ]; then want=$BF_PRODUCT_ATTEMPT; else want=$BF_RECOVERY; fi
+	[ "$now" = "$want" ] || write "$want"
+	mkdir -p "$(dirname "$CHOSEN")" && : > "$CHOSEN"
+	logger -t boot-slots "next restart: slot $2" 2>/dev/null
+	status ;;
+restart)
+	if [ "$restart_on" = 1 ] && [ "$current" = "$product" ] && [ ! -e "$CHOSEN" ]; then
+		now=$(block)
+		if [ "$now" = "$BF_RECOVERY" ] || { [ -n "$BF_PRODUCT_SPENT" ] && [ "$now" = "$BF_PRODUCT_SPENT" ]; }; then
+			write "$BF_PRODUCT_ATTEMPT"
+			logger -t boot-slots "restart: staying on slot $product" 2>/dev/null
+		fi
+	fi
+	status ;;
+*) fail "usage: slots capabilities|status|next a|b|restart" ;;
+esac

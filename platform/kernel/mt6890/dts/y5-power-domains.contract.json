@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "binding-sha256": "22f6bdaf687f7cae2712f6d7526abc44b8fb1e7fb1d99af7bc3a8a96eec60f84",
+  "provider": {
+    "node": "/power-controller@10006000",
+    "compatible": "mediatek,mt6890-scpsys"
+  },
+  "links": [
+    {
+      "node": "/clkao/bring-up-pd-sgmii_0_phy",
+      "compatible": "mediatek,scpsys-bring-up",
+      "domain-symbol": "MT6890_POWER_DOMAIN_SGMII_0_PHY"
+    },
+    {
+      "node": "/pd-sgmii_0_phy",
+      "compatible": "mediatek,sgmii-bring-up",
+      "domain-symbol": "MT6890_POWER_DOMAIN_SGMII_0_PHY"
+    },
+    {
+      "node": "/clkao/bring-up-pd-sgmii_0_top",
+      "compatible": "mediatek,scpsys-bring-up",
+      "domain-symbol": "MT6890_POWER_DOMAIN_SGMII_0_TOP"
+    },
+    {
+      "node": "/pd-sgmii_0_top",
+      "compatible": "mediatek,sgmii-bring-up",
+      "domain-symbol": "MT6890_POWER_DOMAIN_SGMII_0_TOP"
+    },
+    {
+      "node": "/sgmiisys@10060000",
+      "compatible": "mediatek,colgin-sgmiisys_0",
+      "domain-symbol": "MT6890_POWER_DOMAIN_SGMII_0_TOP"
+    },
+    {
+      "node": "/clkao/bring-up-pd-sgmii_1_phy",
+      "compatible": "mediatek,scpsys-bring-up",
+      "domain-symbol": "MT6890_POWER_DOMAIN_SGMII_1_PHY"
+    },
+    {
+      "node": "/pd-sgmii_1_phy",
+      "compatible": "mediatek,sgmii-bring-up",
+      "domain-symbol": "MT6890_POWER_DOMAIN_SGMII_1_PHY"
+    },
+    {
+      "node": "/clkao/bring-up-pd-sgmii_1_top",
+      "compatible": "mediatek,scpsys-bring-up",
+      "domain-symbol": "MT6890_POWER_DOMAIN_SGMII_1_TOP"
+    },
+    {
+      "node": "/pd-sgmii_1_top",
+      "compatible": "mediatek,sgmii-bring-up",
+      "domain-symbol": "MT6890_POWER_DOMAIN_SGMII_1_TOP"
+    },
+    {
+      "node": "/sgmiisys@10070000",
+      "compatible": "mediatek,colgin-sgmiisys_1",
+      "domain-symbol": "MT6890_POWER_DOMAIN_SGMII_1_TOP"
+    },
+    {
+      "node": "/ethernet@15100000",
+      "compatible": "mediatek,mt6890-eth",
+      "domain-symbol": "MT6890_POWER_DOMAIN_SGMII_1_TOP"
+    },
+    {
+      "node": "/clkao/bring-up-pd-msdc",
+      "compatible": "mediatek,scpsys-bring-up",
+      "domain-symbol": "MT6890_POWER_DOMAIN_MSDC"
+    }
+  ]
+}

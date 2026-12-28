@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "input-sha256": "9492ba5bf64f0200d6b8613f2348772a670c57d4dd072605ec14466abb592f07",
+  "require": [
+    {
+      "node": "/ethernet@15100000/mdio-bus/eth-phy@1",
+      "property": "compatible",
+      "value-hex": "65746865726e65742d7068792d6964303031632e6338343900"
+    },
+    {
+      "node": "/ethernet@15100000/mdio-bus/eth-phy@1",
+      "property": "reg",
+      "value-hex": "00000001"
+    }
+  ],
+  "delete": [],
+  "set": [
+    {
+      "node": "/ethernet@15100000/mdio-bus/eth-phy@1",
+      "property": "compatible",
+      "value-hex": "65746865726e65742d7068792d696565653830322e332d63343500"
+    }
+  ],
+  "forbid-embedded-unit-identity": true
+}

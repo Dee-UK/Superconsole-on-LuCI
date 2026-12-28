@@ -1,0 +1,20 @@
+--- a/package/network/config/firewall4/Makefile
++++ b/package/network/config/firewall4/Makefile
+@@ -5,7 +5,7 @@
+ include $(TOPDIR)/rules.mk
+ 
+ PKG_NAME:=firewall4
+-PKG_RELEASE:=5
++PKG_RELEASE:=7
+ 
+ PKG_SOURCE_PROTO:=git
+ PKG_SOURCE_URL=$(PROJECT_GIT)/project/firewall4.git
+@@ -44,6 +44,8 @@
+ 
+ define Package/firewall4/install
+ 	$(CP) -a $(PKG_BUILD_DIR)/root/* $(1)/
++	$(RM) $(1)/usr/share/ucode/fw4.uc.orig
++	$(RM) $(1)/etc/hotplug.d/iface/20-firewall.orig
+ endef
+ 
+ define Build/Compile

@@ -1,0 +1,31 @@
+{
+  "observed-date": "2026-11-29",
+  "observation": "Host execution of actual common source with synchronous memory backend; not native NAND qualification",
+  "result": {
+    "version": 1,
+    "work-packet": "B-PLAT-02 / SC-KERNEL KR-11",
+    "source-sha256": {
+      "lk-ab0.c": "0104ab1ee07fb589a7e1bab36efb33a97563dbc75fd2bb05eb55e6ae0bbc1e31",
+      "lk-ab0.h": "d4b1dfbf100f6961d9df6907de335614e62e624d033ac5e5d76ee295a396ad3f",
+      "transaction.c": "e034bbe133b87cb4abff695bc6139ee6df549313e96da1a6c3df0195a7e91e21",
+      "transaction.h": "05013a3b520caf60316e026da317e0956ede72af53a92a1c1646348bc1f3d398",
+      "transaction-model.c": "1b448944d3982eb11fe7c64a2e5d6874c6a4ca294d827f50ec3994355838f7a0"
+    },
+    "actual-transaction-cases-per-error-sign": 10390,
+    "error-signs-tested": [
+      -1,
+      1
+    ],
+    "unsafe-controls-rejected": 11,
+    "sanitizers": true,
+    "scope": "Common synchronous transaction executor with ordinary-memory backend and callback failures",
+    "all-replicas-revalidated-before-every-erase": true,
+    "erase-and-full-bank-program-readback-required": true,
+    "first-error-stops-and-scope-revocation-is-attempted": true,
+    "NAND-ECC-OOB-or-actual-power-loss-qualified": false,
+    "native-write-transport-implemented": false,
+    "hardware-accessed": false,
+    "frozen-cohort-changed": false,
+    "deployment-authorised": false
+  }
+}

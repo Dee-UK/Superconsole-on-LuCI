@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "work-packet": "B-PPE-05",
+  "cohort": "y5-6.12.112-sc-product-rx.1",
+  "status": "existing-image-trial11-complete-no-new-kernel-candidate",
+  "operation-approval": "Owner approved exactly one additional existing-image guarded boot; no flashing, package update, provisioning or raw register write",
+  "operator": "Claude, sole Y5 device owner",
+  "observed-by-principal": "Independent strict parser replay of full private A/B descriptor pairs, exact source/ELF review, and stable B receipt identity comparison; no principal Y5 device contact",
+  "device-owner-report": "https://github.com/Dee-UK/superconsole/issues/3#issuecomment-7410971330",
+  "principal-checkpoints": [
+    "https://github.com/Dee-UK/superconsole/issues/3#issuecomment-7410880328",
+    "https://github.com/Dee-UK/superconsole/issues/3#issuecomment-7411014732"
+  ],
+  "capture-identity": {
+    "tar-sha256": "10e5d83bf8166731c7eaa9ba4ecd14335f2fac08ebe18d7660a25e2ae8b7473a",
+    "before-sha256": "13f8fb39b3fedc716a48ac2c91cb8c1cb2db3fad5d573c37b02cbd36ac0d64a6",
+    "after-sha256": "123645fc7ab1e7dd5ea1ae0a1a191ed5a39cefaa0b0f797facd53fd8ab9e166b",
+    "parser-sha256": "6d1b0eb550511ed5f5aaa2e275bc81338825d3983e62db50c8648f34cc3b2134",
+    "observer-c1-sha256": "d90295c514044a65dc721dda0f8316ee12f89d425ba4f5c917db9f3669c994ed"
+  },
+  "changed-entries": {
+    "TX_DESC": 0,
+    "RX_DESC": 0,
+    "HNAT_INFO": 0,
+    "HNAT_INFO_HOST": 0,
+    "PIT_NAT": 0,
+    "PIT": 22,
+    "DRB0": 0,
+    "DRB1": 0
+  },
+  "original-PIT-metadata": {
+    "message-records": 11,
+    "data-with-length-records": 11,
+    "current-session-channel": true,
+    "message-error-and-drop-clear": true,
+    "all-changed-IG-clear": true,
+    "consecutive-records-and-sequences": true,
+    "probe-response-identity-proven": false
+  },
+  "paired-host-observations": {
+    "samples": 5,
+    "uptime-range-s": [
+      197,
+      216
+    ],
+    "cellular-TX-packets": [
+      1,
+      5,
+      7,
+      11,
+      12
+    ],
+    "cellular-RX-packets": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "MDMA-TX-producer-and-completion": "unchanged at initial state",
+    "FDMA-producer": "unchanged at initial state",
+    "native-MED-consume-drop-unavailable-timeout-fault": "zero",
+    "native-MED-ready": true,
+    "native-owner-ready-and-enabled": true,
+    "active-flows-and-bound-slots": 0,
+    "ICMP": "2 sent,0 replies",
+    "DNS": "timed out",
+    "fault-filter": "no matches"
+  },
+  "working-B-controls": {
+    "paired-original-PIT-changed-entries": [
+      186,
+      2924
+    ],
+    "paired-post-MED-PIT_NAT-changed-entries": [
+      182,
+      1062
+    ],
+    "paired-MDMA-TX-changed-entries": [
+      116,
+      1602
+    ],
+    "limits": "Background traffic dominates; pairs not atomic; second control includes5/5 explicit WAN replies"
+  },
+  "source-discrimination": {
+    "handoff": "Exact compiled18-word construction and channel/poll/length/wait agree; firmware consumption not proven",
+    "checked-queue-PIT-credit-and-WDMA-operations": "Equivalent inspected bit semantics; compiler layout differences not missing initialization",
+    "host-info-owner": "Ready/init callback does not program dataplane registers; consume/ack path is downstream of missing output and counters show no call outcome",
+    "last-log-reader": "Source and exact linked callbacks inspected; existing SRAM last-log read is distinct from consuming /dev logger; cached register status cannot prove live MCU execution",
+    "cause-identified": false
+  },
+  "boundary": "Original PIT ingress changes without observed MED output publication; consumption/wakeup versus output admission/backpressure unresolved",
+  "not-established": [
+    "Specific probe replies without payload/transaction identity",
+    "Individual causal FE/PPE register",
+    "All downstream FE/PPE admission/backpressure ruled out",
+    "A packet reached Linux software delivery"
+  ],
+  "next-gate": "Claude sole operator checks existing passive B firmware-log/protection controls; compare saved/effective consumer/output state before a separately authorised A diagnostic or any candidate. No new kernel build.",
+  "guard-and-return": {
+    "capture-cleanup-end-s": 216,
+    "existing-guard-s": 600,
+    "stable-B-receipt-uptime-s": 78,
+    "slot-root-kernel-selector-B-boot-and-immutable-root": "match protected r43 identities",
+    "WAN": "up;3/3 pings",
+    "A-image": "unchanged rx1",
+    "remaining-approved-A-operations": 0
+  },
+  "frozen-cohorts-changed": false,
+  "WED": "parked",
+  "new-backup": false,
+  "source-base": "6b873f9a",
+  "independent-child-review": {
+    "requested-by-owner": true,
+    "scope": "offline MED protection/reset ownership review; no tracked source/Git/controller/device action",
+    "assessment-sha256": "e7038187872a7af9c9ce81df2e5cb619ff13691f356db37c8eb32cdcd312a6b1",
+    "descriptor-protection": "rx1 adds inherited arena protection absent from exact r43 MED initialization; Y5 qualification explicitly open in K2 record",
+    "negative-evidence": [
+      "LK firmware region has same allowed-domain intent and separate physical span",
+      "All five saved trial11 EMI-MPU interrupt snapshots are zero",
+      "No EMI-MPU denial or protection-set failure appears in captured dmesg"
+    ],
+    "not-proven": [
+      "Effective permissions and overlap priority",
+      "Output-DMA master to global protection-domain mapping",
+      "Protection change causes missing output"
+    ],
+    "passive-readback": "Exact linked existing sysfs show uses READ-only SMC operations; complete first eight region blocks fit4KiB under default selector; actual output must contain complete relevant regions; do not write selector or policy",
+    "limitations": "Readback omits enable/lock and overlap-priority state and does not validate firmware error returns"
+  }
+}

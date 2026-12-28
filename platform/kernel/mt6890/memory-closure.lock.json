@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "donor_cas": "fg370-gem6xxx-files-5.15",
+  "donor_sha256": "a57ffa3859a96948a2303948a8686b685f937c4f00a59f6a5e42435efea2ec85",
+  "imports": {
+    "drivers/memory/mediatek/Kconfig": "8b35e8ce602fc7d7debdfc45ac24be8616c4c53991ca67ca28d440f118432d4a",
+    "drivers/memory/mediatek/Makefile": "9d4d4870b1a55d4a11f926ab88e4b71efd0e30837ebb59a3b0b7eb30c32157ca",
+    "drivers/memory/mediatek/emi-dbg.c": "f09900258f982cf1fa4ecbab3f77ed408e4f4c0eda8441c36dcbce4770984e1e",
+    "drivers/memory/mediatek/dramc_bin.c": "aa2fe1bae7529d92837498f22f5302305f7bfe656628edac56e93f18acc18a2d",
+    "drivers/memory/mediatek/emi_mpu.h": "cc072bf49a9f2d74516f095a2bc1c202c514ad7b7b6c22dc1c964aa9ee9f7cb0",
+    "drivers/memory/mediatek/emi-mpu-test.c": "5d50666f61b713e8728766bf9e262287519efcdc9b7b913fd530ee3bfcb82284",
+    "include/soc/mediatek/emi.h": "d051d104dce6ac77e58974e83347b7878f5ac49796440d80a7fe7d71dfa1292e",
+    "include/soc/mediatek/dramc.h": "024b8f5cc171932ab30cfcd8d4d0503e3b6bb13477c99685200671c099bb390b",
+    "include/linux/soc/mediatek/mtk_sip_svc.h": "3e3c4e4459f36980980995ee38fe1c5559f8b00e4bb7796aaba025e850a3a180",
+    "drivers/misc/mediatek/include/mt-plat/aee.h": "c53fa7af19b46c89bf8943a295236338a92bddd14a6ffb54cbe69ed7e4014ae6"
+  },
+  "parents": {
+    "drivers/memory/Makefile": "d96fc361264e7268b26ddf7f8122bbc0db52f098a9b6d9b5b143019a5759168d",
+    "drivers/memory/Kconfig": "65d6ff2e65a22ce3f8bc1029745db5182584eff05d7ec5aae5cec9b461e682e4"
+  },
+  "adaptations": {
+    "drivers/misc/mediatek/include/mt-plat/aee.h": {
+      "reason": "Module consumers may only call AEE when that provider is reachable; otherwise preserve the existing WARN fallback.",
+      "replacements": [
+        [
+          "#if defined(MODULE) || IS_BUILTIN(CONFIG_MTK_AEE_AED)",
+          "#if IS_REACHABLE(CONFIG_MTK_AEE_AED)"
+        ]
+      ],
+      "after_sha256": "23b0969f2238ac81f5a1fed402299da6aa619481adb2d99aa1be072316e8a8ba"
+    },
+    "include/soc/mediatek/emi.h": {
+      "reason": "Share declarations between weak implementations and their strong companion definitions; no runtime behaviour change.",
+      "replacements": [
+        [
+          "#endif /* __EMI_H__ */",
+          "int emiisu_init(void);\n\n#endif /* __EMI_H__ */"
+        ]
+      ],
+      "after_sha256": "f7bff9af6be2cf3e900b399ee85fd8da8b1ff42a6ffe75717a5f0874a1b6677f"
+    },
+    "include/soc/mediatek/dramc.h": {
+      "reason": "Share declarations between weak implementations and their strong companion definitions; no runtime behaviour change.",
+      "replacements": [
+        [
+          "#endif /* __DRAMC_H__ */",
+          "int mtk_dramc_binning_test(void);\n\n#endif /* __DRAMC_H__ */"
+        ]
+      ],
+      "after_sha256": "750b48e7556827690497cbd91364a89cba272d490eb17d97d8036a5c13947bcc"
+    },
+    "drivers/memory/mediatek/dramc_bin.c": {
+      "reason": "Share declarations between weak implementations and their strong companion definitions; no runtime behaviour change.",
+      "replacements": [
+        [
+          "#include <linux/vmalloc.h>",
+          "#include <linux/vmalloc.h>\n#include <soc/mediatek/dramc.h>"
+        ]
+      ],
+      "after_sha256": "8829950ff4bc94651d5e53f24cdc1215a2bb732c98d54cb364c5ddef06d14067"
+    },
+    "drivers/memory/mediatek/emi-mpu.c": {
+      "reason": "Keep the diagnostic string as data with either the AEE reporter or its existing WARN fallback.",
+      "replacements": [
+        [
+          "aee_kernel_exception(\"EMIMPU\", mpu->vio_msg);",
+          "aee_kernel_exception(\"EMIMPU\", \"%s\", mpu->vio_msg);"
+        ]
+      ],
+      "after_sha256": "e0c1aa1e352c41c4fe4fa16ed2b5947e4ec8a1961abf6609603631c1096ab5e5"
+    }
+  }
+}

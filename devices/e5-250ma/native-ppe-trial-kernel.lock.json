@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "status": "frozen",
+  "integration-target": "platform-alpha",
+  "cohort-id": "e5-6.12.112-sc-ppe-trial.1",
+  "manifest": "platform/kernel/mt6890/cohorts/e5-ppe-trial-1.json",
+  "manifest-sha256": "4c0a236a4c0d58b0d2c9cf6584d19efbd60586e8920a8ec37d6cc273805bd5ed",
+  "cas": {
+    "id": "e5-6.12.112-sc-ppe-trial.1",
+    "sha256": "499d951b0232affd72de768983da5ff9b5afbf0e991d8006d99ab054df0d7a36",
+    "bytes": 21934080,
+    "format": "tar",
+    "private": true,
+    "release-directory": "cohort"
+  },
+  "contract-version": 3,
+  "admission-stage": "kernel-input",
+  "qualification-target": "platform-alpha",
+  "verifier-source-commit": "adeaad173e3e5d951a2dbf39fd163821e161e09a",
+  "binary-source-cohort": "e5-6.12.112-sc-native-ppe.1",
+  "compiler-source-commit": "4304f50b86cd1dfa4c538067d7c621a3fadb15ef",
+  "original-scbuild-job": "e5-250ma-ppe-trial-20261128t031920z-39a7",
+  "kernel-release": "6.12.112",
+  "kernel-image-sha256": "6d059370702d7679d7d4428a6bbac45882e2f377a3186e005e0e00bdd644acca",
+  "module-cohort-sha256": "77c71b99abbc3cb478e2614d00a60e66904b5f4839dde174a2e4eb337d982916",
+  "device-tree-artifacts": [
+    "kernel-runtime-calibration.dtb",
+    "kernel-runtime-calibration.dtimg"
+  ],
+  "runtime-kernel-notes-sha256": "eca3cd36df7802151c7fef9bbece55b2dd3ce9e8f1976d5e501f46f1f478a8ee",
+  "consumer-contracts": {
+    "hardware-identity": "102e410495449bf20ca42ffd7147c8a167b73cf617276af285a584f285b378b0",
+    "wireless-calibration": "fd6708b081ecd9a75b8256592436d511cb83614bf52f3739e762f178de272def",
+    "wireless-firmware": "2984d8d08f2ba5a5076b40c1e4f820c762c61f0c2d03313774f1e6909374052e"
+  },
+  "runtime-image-admission-required": true,
+  "change-policy": "Independent native PPE trial only. Frozen first-product Alpha.2 remains unchanged. Explicit SC-OWRT trial selection and new image admission required; one fixed IPv4 TCP cellular session, no legacy HNAT/XT/WED. Live hardware operations still require explicit owner approval.",
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

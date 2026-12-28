@@ -1,0 +1,65 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://superconsole.invalid/api/cellular-session/v1/capabilities.schema.json",
+ "title": "Cellular connection capabilities (v1)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "backend",
+  "ip_families",
+  "auth_methods",
+  "apn_from_sim",
+  "multiple_contexts",
+  "live_status",
+  "mtu_reported"
+ ],
+ "properties": {
+  "schema": {
+   "const": 1
+  },
+  "backend": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9.-]*$"
+  },
+  "runtime": {
+   "type": "string"
+  },
+  "ip_families": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "ipv4",
+     "ipv6",
+     "ipv4v6"
+    ]
+   }
+  },
+  "auth_methods": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "none",
+     "pap",
+     "chap",
+     "pap-chap"
+    ]
+   }
+  },
+  "apn_from_sim": {
+   "type": "boolean"
+  },
+  "multiple_contexts": {
+   "type": "boolean"
+  },
+  "live_status": {
+   "type": "boolean"
+  },
+  "mtu_reported": {
+   "type": "boolean"
+  },
+  "passthrough_ipv4": {
+   "type": "boolean"
+  }
+ }
+}

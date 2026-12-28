@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "work-packets": [
+    "B-KRN-03\u202607",
+    "B-HRD-01"
+  ],
+  "scope": "Observed archive/source comparison and modeled native error paths; no live device operation or new kernel payload",
+  "trial-archive": {
+    "nas": "sc-archive:/srv/superconsole/private/e5-250ma/trials/platform-alpha-2-20261129T004500Z/",
+    "payloads-independently-verified": 7,
+    "uart-sha256": "23ce29f92cc14d688b4a27bb23a6eb5db2ab5644d299aede1999155b3b9e393d",
+    "uart-bytes": 705271,
+    "uart-lines": 11755
+  },
+  "reference": {
+    "label": "preserved read-only running persistent94",
+    "dmesg-sha256": "0c6b2a1f5a896a80cfef95c79ebe9828c66dc1fb5092393ca3d15ea3698c2932",
+    "running-fdt-sha256": "9e3622e5418a23d8c885ad4b94c602f4f7808d93c4ed1cf5d5aefe4854075a2f",
+    "source-cas": "e5-kernel94-inputs"
+  },
+  "owner-confirmation": {
+    "sspm-initialization": "success",
+    "physical-native-fan-operation": "observed by owner",
+    "full-thermal-or-product-qualification": false
+  },
+  "scpsys": {
+    "classification": "inherited fault, not a demonstrated Alpha.2 regression",
+    "reference-line": 2358,
+    "reference-warning-line": 2360,
+    "reference-time": 3.409622,
+    "candidate-lines": [
+      4603,
+      10151
+    ],
+    "candidate-warning-lines": [
+      4605,
+      10154
+    ],
+    "candidate-times": [
+      3.340589,
+      3.340461
+    ],
+    "domain-name": "eth",
+    "domain-index": 4,
+    "mask": "0x00008000",
+    "control-offset": "0x33c",
+    "status-offsets": [
+      "0x16c",
+      "0x170"
+    ],
+    "failure-phase": "power-ack",
+    "errno": -110,
+    "all-dt-consumers-of-domain-4": 0,
+    "provider-static-domain-eager-initialization": true,
+    "basic-clock-enable-returned-success": true,
+    "reset-release-sram-and-bus-unprotect-not-reached": true,
+    "failed-domain-registered-off": true,
+    "late-status-samples": {
+      "before-and-after-start": "0xf37f7fbf",
+      "after-lpm": "0xb34f0f81",
+      "both-status-registers-agree": true,
+      "eth-bit-clear-in-reference-and-candidate": true,
+      "samples-are-after-failure-not-during-poll": true
+    },
+    "electrical-reason-for-absent-ack": "unverified; failure-time control/status and clock/rail state not captured",
+    "no-evidence-for": [
+      "new Alpha.2 binding change",
+      "reset/SRAM/bus-protection-stage failure",
+      "unsupported or fused-off silicon",
+      "justification to bypass power management"
+    ]
+  },
+  "source-equality": {
+    "sha256": {
+      "drivers/pmdomain/mediatek/mtk-scpsys.c": "6a35a07ca8b488d4ea707e9789be3174f4b08f75b70c4f7710b73576ad2c1d09",
+      "drivers/pmdomain/mediatek/scpsys.h": "17967460448759c4096ee8ad5865e60f936b2979daa0c7d72efd8280a8d3e7da",
+      "include/dt-bindings/power/mt6890-power.h": "22f6bdaf687f7cae2712f6d7526abc44b8fb1e7fb1d99af7bc3a8a96eec60f84",
+      "drivers/clk/mediatek/clk-mt6890.c": "c842b8f129f06ff9a07e31ea94f2e4a098cb3f30e600d76503e700dc0b192002"
+    },
+    "observed-equal-compiled-job-trees": [
+      "e5-250ma-sspm-alpha-20261128t002653z-1743",
+      "e5-250ma-ppe-trial-20261128t031920z-39a7",
+      "e5-250ma-sspm-dsa-20261128t011026z-7a29",
+      "e5-250ma-memory-kernel-20261128t104553z-9354",
+      "y5-210mu-sspm-native-20261128t035811z-4de8",
+      "y5-210mu-memory-kernel-20261128t104601z-ba54"
+    ]
+  },
+  "dt": {
+    "alpha2-input-sha256": "db0a05ad84bfd09e657f5665db09add27714ca0ee6f4755d58de091bccaeef9f",
+    "y5-native2-input-sha256": "59bb60e998b254ea20bc8898e57792cf39c26abe70b2a54acca95f8b4ec07c25",
+    "reference-post-lk-versus-alpha2-input-power-provider-clocks-and-mac-properties": "identical",
+    "candidate-post-lk-fdt-captured": false,
+    "eth-basic-clock-ids": [
+      207,
+      208,
+      209,
+      210
+    ],
+    "eth-basic-clock-family": "Synopsys Ethernet muxes",
+    "active-mac": "/ethernet@15100000",
+    "active-mac-domain": 16,
+    "active-mac-domain-name": "SGMII_1_TOP",
+    "active-mac-clock-ids": [
+      202,
+      203,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216
+    ],
+    "legacy-synopsys-mac-available": false,
+    "provider-reset-phandle": "absent in all three DTs; PWR_RST_B is controlled in scpsys after ACK",
+    "bus-protection": {
+      "provider": "infracfg",
+      "set": "0xba4",
+      "clear": "0xba8",
+      "enable": "0xba0",
+      "status": "0xbb0",
+      "mask": "0x00020010"
+    },
+    "y5-bring-up-sgmii1-top-domain-index": 10,
+    "y5-actual-sgmii1-and-mac-domain-index": 16,
+    "y5-mismatch": "inherited; runtime effect unverified, no change made"
+  },
+  "boot-review": {
+    "method": "platform/kernel/common/tools/compare-boot.py plus manual review of unprefixed bootloader/bootstrap messages",
+    "candidate-boots": [
+      {
+        "kernel-records": 3242,
+        "last-kernel-time": 11.026763,
+        "inherited-incidents": 57,
+        "new-or-increased": [
+          {
+            "kind": "bootstrap",
+            "signature": "Kernel UBI bootstrap failed: root-mount",
+            "extra-count": 1
+          },
+          {
+            "kind": "bootstrap",
+            "signature": "mount: mounting /dev/ubiblock0_0 on /newroot failed: Invalid argument",
+            "extra-count": 1
+          },
+          {
+            "kind": "kernel",
+            "signature": "UBI: block: volume size is not a multiple of 512, last 186 bytes are ignored!",
+            "extra-count": 1
+          },
+          {
+            "kind": "kernel",
+            "signature": "ubi0 warning: ubi_eba_init: cannot reserve enough PEBs for bad PEB handling, reserved 8, need 80",
+            "extra-count": 2
+          }
+        ]
+      },
+      {
+        "kernel-records": 3240,
+        "last-kernel-time": 11.086776,
+        "inherited-incidents": 57,
+        "new-or-increased": [
+          {
+            "kind": "bootstrap",
+            "signature": "Kernel UBI bootstrap failed: root-mount",
+            "extra-count": 1
+          },
+          {
+            "kind": "bootstrap",
+            "signature": "mount: mounting /dev/ubiblock0_0 on /newroot failed: Invalid argument",
+            "extra-count": 1
+          },
+          {
+            "kind": "kernel",
+            "signature": "UBI: block: volume size is not a multiple of 512, last 186 bytes are ignored!",
+            "extra-count": 1
+          },
+          {
+            "kind": "kernel",
+            "signature": "ubi0 warning: ubi_eba_init: cannot reserve enough PEBs for bad PEB handling, reserved 8, need 80",
+            "extra-count": 2
+          }
+        ]
+      }
+    ],
+    "new-negative-initcall-or-probe-result": false,
+    "both-inherited-negative-initcalls": {
+      "mtk_cpuhvfs_init": -19,
+      "software_resume_initcall": -2
+    },
+    "all-new-incident-families": [
+      "UBI bad-PEB reserve 8 rather than 80",
+      "ubiblock non-sector-aligned rootfs volume",
+      "bootstrap root-mount EINVAL"
+    ],
+    "later-reference-pcie-module-or-wireless-bringup-qualified": false
+  },
+  "native-model": {
+    "version": 1,
+    "status": "SCPSYS_NATIVE_ERROR_PATH_PASS",
+    "native-source-sha256": "6a35a07ca8b488d4ea707e9789be3174f4b08f75b70c4f7710b73576ad2c1d09",
+    "cases": 15,
+    "missing-ack-and-false-success-mutations-rejected": true,
+    "sanitizers": true,
+    "boundaries-modeled": [
+      "MMIO",
+      "poll duration",
+      "regulator",
+      "clock",
+      "SRAM",
+      "bus protection"
+    ],
+    "power-sequencing-changed": false,
+    "hardware-qualified": false
+  },
+  "decision": {
+    "kernel-correction-justified-by-current-evidence": false,
+    "warning-suppression-or-sequencing-bypass": false,
+    "frozen-cohorts-modified": false,
+    "new-corrective-cohort-published": false,
+    "hardware-deployment-authorized": false,
+    "claude-follow-up": "Use frozen Alpha.2 for rootfs assembly correction; preserve inherited scpsys finding and capture full UART on any separately approved trial. A future PM correction must use separate cohort identity."
+  }
+}

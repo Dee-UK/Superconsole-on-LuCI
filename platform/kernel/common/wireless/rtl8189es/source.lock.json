@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "work-packet": "B-KRN-20",
+  "driver": "RTL8189ES / RTL8188E SDIO",
+  "upstream": {
+    "repository": "https://github.com/jwrdegoede/rtl8189ES_linux",
+    "commit": "81e7b8939cf2b4ba0a80da6786055ba0dc740362",
+    "cas": "rtl8189es-upstream-81e7b893",
+    "archive-sha256": "8221cfd311c1f6ee4bb27f7eaf7cbe773015ce01f23408276a2927ada7cddbe3",
+    "archive-bytes": 2540618,
+    "member-prefix": "rtl8189ES_linux-81e7b8939cf2b4ba0a80da6786055ba0dc740362/"
+  },
+  "upstream-inventory-sha256": "836919246c66ffc5766a900e2797192c22244c570bc41887c076d0278617c435",
+  "ported-inventory-sha256": "d05c1093578fbbb1eccfdb6ddfc15342bd25c9cf46137dba58df08c06613cdeb",
+  "inventory-policy": "Every path, file hash and executable bit; extraction ownership/group write masks excluded, destination modes normalized",
+  "source-files": 544,
+  "port": {
+    "cas": "rtl8189es-linux618-api-port-v1",
+    "sha256": "2fdf0179367a3e9cc33960905760732291bffbb820e108686a50807fab5d0068",
+    "files": {
+      "core/efuse/rtw_efuse.c": {
+        "before": "42130a534d91983b1752b031bb34c1e1df98f2c77a03b8a66a59d08229eae863",
+        "after": "87b3a4c3708d0c474e2807e1dd7ca98c3a3047ebe22a12d27e81104bb93a5de0"
+      },
+      "core/rtw_ap.c": {
+        "before": "1ad54c62fa5d01f0bdc95d5916909880e00f19d3ec2abe96eee7f30ad3baae66",
+        "after": "0712c50f1c4f76670c197e81d1c2a15222dce4b88e75b27bb549ad4756e6c0ba"
+      },
+      "core/rtw_cmd.c": {
+        "before": "a2bc75071aa2985827e8d469ecb5c902bddb86cc6c942308a8c42e64a8b7ef95",
+        "after": "f1df9eeac80cfafa7f12b268d405fe031422c22da8f21dc46799b798f7c30b91"
+      },
+      "core/rtw_mlme_ext.c": {
+        "before": "0c37c93e25376668d4cfb76866513f8f35554ff8c136905f50937bf8edd32c6b",
+        "after": "9e9a7a68f39f7f2fd8fc4a49353eae7320a8d2ce81a45ff6806478742705f8e0"
+      },
+      "core/rtw_mp.c": {
+        "before": "dab008abab2e54047058132f9d67fff9d451ce3e298310eff5e071598d9353fe",
+        "after": "826e1f382ce63956bc374e0d134f75e0ae225a5359fed221df221736c1bfda59"
+      },
+      "core/rtw_recv.c": {
+        "before": "009c60900c008e4af5469d6bee05f1b7ef15e1982817f6649e307504116505b8",
+        "after": "85ef8b6852064ef25f74ed7ca207b8bbcbe7d6b4d079ceadf8d4b15ed6a7841b"
+      },
+      "core/rtw_sta_mgt.c": {
+        "before": "804d841eb32ed64d346f48d871c225f81985d414dbea63b58716bd734636babf",
+        "after": "3300ca54b2f40e89cef022ecce3bd941ce076cae3c9ccf2449a27477261243db"
+      },
+      "core/rtw_xmit.c": {
+        "before": "ef6b8605dc503dbe2223b1d44d90217dd21af7f1854cb8d3270c32cc16b70d7b",
+        "after": "06bc900b4883540cca47de7ea095cf9bbc7eab800aa5fab981b1df30c21f3f16"
+      },
+      "hal/hal_com.c": {
+        "before": "3f47493d895a1f0298e939609c2f1454af32c5d466957977af2f4a9f7c3ebb4e",
+        "after": "c4ce7671620fafb95eed8bab8cd43f8a2543591245578546fa476f471aaf6b49"
+      },
+      "hal/hal_dm.c": {
+        "before": "2883e6ce402d04aa9daf30d671a2199f9fe82114523c142aae829cb3e3aafab0",
+        "after": "2c9cfa64b8a99aa389830e1a1e02efb1f96c1e9be0ebedb3e15d763f6f870e25"
+      },
+      "hal/hal_mp.c": {
+        "before": "c1c9582c542479fa9c5590b838032252ea5a77026bc3fd7e8fed1716421bfaa7",
+        "after": "921e246289ca2cd7052c9cd6dc3ad466b2ea412aaa6eaa8152e2e4daec53cffb"
+      },
+      "hal/phydm/halrf/halphyrf_ce.c": {
+        "before": "2d5ee05f9cc15c19786ee67190ecc04fbf5f504db9ebf92292812487938ca9a3",
+        "after": "6dc6f95dc0861d7b60d2dc43984877819f2c8403e28d4e240f5bbe5805ed28cc"
+      },
+      "hal/phydm/halrf/halrf.c": {
+        "before": "d837bc76ee4632c0feda48246456bcd36cfac145ed29683c5fe58c5a4b91f791",
+        "after": "fbc62c090eed78015c98c512743edd4ebc368932214703100f514da87eff3891"
+      },
+      "hal/phydm/halrf/halrf_debug.c": {
+        "before": "adc084fa60f0cba7741a4fb8d43d2e517663869a01b7bdc97c3b514c85f1f631",
+        "after": "6b0f107adcccaeeccab01624e48c82929acf6d1678b3b7561ccfb962728cf81d"
+      },
+      "hal/phydm/halrf/halrf_kfree.c": {
+        "before": "147802c1945aff8bce7089d1ba1d0ee8f1af2e5cce5d5b0a5873c1070a2a70eb",
+        "after": "bc8c91c9eea9dde45a72e3b1205d32ceac22a80e9751236ee1b40f4fd7c5fae8"
+      },
+      "hal/phydm/halrf/halrf_powertracking_ce.c": {
+        "before": "9e2fef478dfc5d70fff3c8fce526fb5c7c85336436df59353d0eeec65c9578dd",
+        "after": "c5f08eb55023efd9903b3e9e83f306fdcf4d3b82b73cf7af42e129dda9bd4825"
+      },
+      "hal/phydm/halrf/halrf_psd.c": {
+        "before": "5eed9c82cfe9d63a8b66d561b854e32b37227197b10c5ddff309686ce68b110e",
+        "after": "6cd3083e0dfd2ca28988980930d0b94dc2e282140c025a2476aef062025fb123"
+      },
+      "hal/phydm/halrf/rtl8188e/halrf_8188e_ce.c": {
+        "before": "4b7d5db4279738562500a6a876e58dba113aefe657d73e4a93ed6bbf7e5ddb39",
+        "after": "4aa4cb691507bda931a14267914155769032e355030f3fc10cf3f29f426c606e"
+      },
+      "hal/phydm/phydm.c": {
+        "before": "85d3059fe7a7e068bbfd0454290fca62d34aba94538e42322f3a155e361624e0",
+        "after": "1f83e4f979deb7c128ac2e1dbc47d05398ea378b1439fcb5188d0ad2152432ac"
+      },
+      "hal/phydm/phydm_adaptivity.c": {
+        "before": "f4012d8338b9baa930410b18f2d016108643193a23f31742667a8447ed23245e",
+        "after": "ff89817f86ec891b4e0f1855da277b360b3831059d3a35db11c4deccc8a9bb61"
+      },
+      "hal/phydm/phydm_api.c": {
+        "before": "ee2b9289f9985d1e400be998975ec4a9854e5b90eb1c6ff34ba5dcaf7d6343cc",
+        "after": "ad386cc950f9af9cbc21786ecb6e012caeac619e3b7aae53a3089b97a4a4e91e"
+      },
+      "hal/phydm/phydm_api.h": {
+        "before": "f1ca578fc2e17641314b7229d1b0377846b4d061e476c20b6e92d32aec2e3d01",
+        "after": "03bbabe56acc9f0ccaceb9c0c59bc7c0b1200a17ccd2eb75e2c57379c2f58da4"
+      },
+      "hal/phydm/phydm_ccx.c": {
+        "before": "7dc5c9a5f474e89280878a54fdae22ee7e5c659d8d73ea31614da696e528bfdd",
+        "after": "122e5fc4d3188021f659e1106ab225b727534c143b89f1f0ef4f203a46dc5014"
+      },
+      "hal/phydm/phydm_cfotracking.c": {
+        "before": "78b50fa781d58dd54741bd0674749ec7db673dd646c274facb30707395faa20e",
+        "after": "19a7f35821d45927d87f7de18281397cc87c3244e10076cb3c42552a16d3bfd5"
+      },
+      "hal/phydm/phydm_debug.c": {
+        "before": "1698f1b32c206a75c484418e5a1c583163fd2b57261070924664ffd58d31bb3f",
+        "after": "d0d57f3618d234bb131e61c80e00b0e78d03810099b450c62743f83323831024"
+      },
+      "hal/phydm/phydm_dig.c": {
+        "before": "07d01c0af874b35e9686e9c2b2a1165034a060f394b9254e6256325436416026",
+        "after": "c4b85b9f48f103ca6818e064cbe84cf4486eacde84f48747e7ec01834dbe14e5"
+      },
+      "hal/phydm/phydm_phystatus.c": {
+        "before": "082c9328e9ff0911285451ebf90f2b5f7df860a254dc980b5df0b9647a08a3d6",
+        "after": "a7b07fdb01db992d8378232acff19cd2cdd494f1075276d31c20e76a97c54f6b"
+      },
+      "hal/phydm/phydm_psd.c": {
+        "before": "ee237286ebb407bae744d4bdbf74b26822bbfd92d85710e3f6a4fecb22023b00",
+        "after": "e9901c86d54b842f97bda4bb5a5a9c9565cf08bc036e5ecd94a6c01475f273a9"
+      },
+      "hal/phydm/phydm_rainfo.c": {
+        "before": "bf84b45d725becdbeb2a4ea99911c821b6f2069045fe16972fcd66e8cc9eba2c",
+        "after": "9b2c48f106f95e46780e2e3b97fa304a85749ccc545b44489885333b7f0ff1ef"
+      },
+      "hal/phydm/phydm_rainfo.h": {
+        "before": "faef1c80dfc5a5b92d01cc49ede22fb59a49b3405e1fdb516ca7ca2fe57f482a",
+        "after": "223e0965b7cd6d7f120e9b09a599c4a7980c1bf152c55205fb474886c59f4008"
+      },
+      "hal/phydm/txbf/phydm_hal_txbf_api.c": {
+        "before": "84c69179435ed30544928403367bd80f1bc55ad0e7e31c2246923a1426c8854a",
+        "after": "287d8bd7dede8f35549ad86ab8b2dbd50dcc73aac8b06397940f1aa4b606fa20"
+      },
+      "hal/rtl8188e/rtl8188e_cmd.c": {
+        "before": "aeffe17971ac944ef26210389faed0fdb13e0fcb896b68a85dada035d51f52a0",
+        "after": "0244495dfe1d2c3aeba26c3a838c94402b1ff057efb2412a5b0279dc789171e1"
+      },
+      "hal/rtl8188e/rtl8188e_hal_init.c": {
+        "before": "5b2dc7da2f540362aed11017af969be7b2089df5d1159095f82cc96a3d7ed366",
+        "after": "d0619d3af00235f7f36af5733b9e77f0f6a07b0940ebaf2498835d086d1640c6"
+      },
+      "hal/rtl8188e/rtl8188e_phycfg.c": {
+        "before": "bab96cd1383db80bea538324a0a6c4c3b08f7a03c9e323bc7e03913f39f2060a",
+        "after": "2d61931e7955abb76621fe9ff72a3dd1dd5d5af955b497b0ec6e04c8991114f7"
+      },
+      "hal/rtl8188e/sdio/sdio_halinit.c": {
+        "before": "fc1fa1a1adef0eafb61fdb422b9810aad690055043c5f7d934ef6b74bdb46604",
+        "after": "9e4306abb22f72bf1eb96913fbe03a259271bf7516af3572a2322293c0ea8976"
+      },
+      "hal/rtl8188e/sdio/sdio_ops.c": {
+        "before": "3cdc6d896e3e0358d5983f465899834af4e949b927107d3df3a97a408b9a4dbe",
+        "after": "523c0c36e5feb4c9e7b61948fefd6ea1d753a06ccc53018f2227b3fe1f106e1f"
+      },
+      "include/hal_data.h": {
+        "before": "8f742e8187621eba79c99fc84c86e197fc35e38d66014df5486a3191a309c207",
+        "after": "07413313f179b07fcb5d06b94e2f51742cfa9965cf51deaa8ddbc582c564f7a2"
+      },
+      "include/osdep_intf.h": {
+        "before": "318fa1b65426b303c7c5c871847f13797f4d203c37099329f3c5767e495aa3ff",
+        "after": "0e8a0b31a9b00297e1b6c9534b94406750e5b97658a96be1a8858cd6c01774dd"
+      },
+      "include/osdep_service.h": {
+        "before": "90ea9664dd633bad56a7135975f2adbf5a047d839cf55b7b8cff3b1d5f10edeb",
+        "after": "71fecc8463453f1896d573566a9e63002898aa4adfc593a57a0931fed806718a"
+      },
+      "include/rtl8188e_xmit.h": {
+        "before": "08eb3e00cc2ebe8b66c71aa60d518bb37576195f5d48b563da334e0170afed25",
+        "after": "a8ef143d15ce8a80e05530f65b081998a0c1ca2845d7fc9aa72157122d561d05"
+      },
+      "include/rtw_rf.h": {
+        "before": "46d25020044c34a4bc498379d01d76eea72beb9bd524ce94ed1255ca41dbcb65",
+        "after": "ae8eda8652594d3c7d3ee270e6ff511007383711e7dd043f23bfba95b01ceccc"
+      },
+      "os_dep/linux/ioctl_linux.c": {
+        "before": "2666bace435227a6c056e7352430980137bf6650de1333a74553c3dbac82c542",
+        "after": "cc43bcf421c098380bdefc5de0b4b8ef6032a8e3cc607b72a5fe124d547b2343"
+      }
+    }
+  },
+  "historical-evidence": "qualification/kernel/evidence/er701-radio-identification-20261127.json",
+  "qualification-scope": "Only native API source preparation and prospective matching-cohort compiler gate. Calibration/lifecycle/identity/telemetry repairs must be ported before ER701 firmware admission. No historical module reuse."
+}

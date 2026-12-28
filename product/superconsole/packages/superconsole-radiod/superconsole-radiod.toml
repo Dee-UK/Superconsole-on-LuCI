@@ -1,0 +1,186 @@
+# SuperConsole radio engine APK, built with the pinned OpenWrt SDK from package Makefiles
+# (B-PKG-01). Inputs are all catalogue objects; the product source is a git archive of a
+# clean commit (scbuild cas add-git).
+schema = 1
+
+[component]
+id = "superconsole-radiod"
+name = "SC radiod"
+version = "0.2.0"
+arch = "aarch64_generic"
+aliases = ["radiod"]
+
+[deployment]
+authorised = false
+
+[build.package]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apks.sh"
+hostname = "sc-radio-package"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk-common-c9a0", dest = "sdk", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-er701-r47-f588cbd7", dest = "product", unpack = "tar" },
+]
+[build.package.env_vars]
+SC_PACKAGES = "superconsole-radiod superconsole-mipc-scan"
+SC_RADIO_PACKAGE_CHECK = "1"
+SC_RADIO_NATIVE_CHECK = "0"
+SOURCE_DATE_EPOCH = "1792282260"
+GO_BOOTSTRAP_FILE = "go1.22.12.linux-arm64.tar.gz"
+GO_BOOTSTRAP_SHA256 = "fd017e647ec28525e86ae8203236e0653242722a7436929b1f775744e26278e7"
+[build.package.resources]
+# The exact cached SDK/source tuple measured 6.5 GB in f1cb; keep the guest's
+# separate 5 GB scheduler reserve and allow automatic upward measurement updates.
+disk_gb = 7
+mem_mb = 3500
+max_jobs = 6
+
+# Shared application packages, composed exactly as a firmware build. No device
+# profile, kernel replacement, base distribution build or live target operation.
+[build.common-apks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apks.sh"
+hostname = "sc-common-apks"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk-common-c9a0", dest = "sdk", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-distribution-5e08e878f206", dest = "product", unpack = "tar" },
+]
+[build.common-apks.env_vars]
+SC_PACKAGES = "superconsole-radiod superconsole-core superconsole-cellular-netifd luci-app-superconsole superconsole-mipc-scan luci-app-superconsole-system superconsole-t750-backend-e5 superconsole-t750-backend-y5 superconsole-indicators superconsole-y5-front-panel"
+SC_PLATFORM_PACKAGES = "native-ppe-status"
+SC_RADIO_NATIVE_CHECK = "1"
+SC_RADIO_PACKAGE_CHECK = "1"
+SOURCE_DATE_EPOCH = "1792282260"
+GO_BOOTSTRAP_FILE = "go1.22.12.linux-arm64.tar.gz"
+GO_BOOTSTRAP_SHA256 = "fd017e647ec28525e86ae8203236e0653242722a7436929b1f775744e26278e7"
+[build.common-apks.resources]
+# The exact cached SDK/source tuple measured 6.5 GB in f1cb; keep the guest's
+# separate 5 GB scheduler reserve and allow automatic upward measurement updates.
+disk_gb = 7
+mem_mb = 3500
+max_jobs = 6
+
+# Same common SDK recipe and package patch as firmware; no kernel or device input.
+[build.firewall4-apk]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apks.sh"
+hostname = "sc-firewall4-apk"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-fw4-check-source-65819049", dest = "product", unpack = "tar" },
+]
+[build.firewall4-apk.env_vars]
+SC_PACKAGES = "firewall4"
+SOURCE_DATE_EPOCH = "1792282260"
+GO_BOOTSTRAP_FILE = "go1.22.12.linux-arm64.tar.gz"
+GO_BOOTSTRAP_SHA256 = "fd017e647ec28525e86ae8203236e0653242722a7436929b1f775744e26278e7"
+[build.firewall4-apk.resources]
+disk_gb = 8
+mem_mb = 2000
+max_jobs = 4
+
+# Common Device & Firmware detail update using the existing native SDK recipe.
+[build.system-apk]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apks.sh"
+hostname = "sc-system-apk"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk-common-c9a0", dest = "sdk", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-distribution-5e08e878f206", dest = "product", unpack = "tar" },
+]
+[build.system-apk.env_vars]
+SC_PACKAGES = "luci-app-superconsole-system"
+SOURCE_DATE_EPOCH = "1792282260"
+GO_BOOTSTRAP_FILE = "go1.22.12.linux-arm64.tar.gz"
+GO_BOOTSTRAP_SHA256 = "fd017e647ec28525e86ae8203236e0653242722a7436929b1f775744e26278e7"
+[build.system-apk.resources]
+disk_gb = 7
+mem_mb = 1536
+max_jobs = 4
+
+# Owned transport workers only; no vendor runtime package or device image.
+[build.t830-helpers-apk]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apks.sh"
+hostname = "sc-t830-helpers-apk"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk-common-c9a0", dest = "sdk", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-radio-health-source-v1", dest = "product", unpack = "tar" },
+  { id = "t830-mipc-abi-headers-v1", dest = "private-runtime/t830-abi", unpack = "tar" },
+]
+[build.t830-helpers-apk.env_vars]
+SC_PACKAGES = ""
+SC_PLATFORM_PACKAGES = "superconsole-t830-helpers"
+SC_T830_HELPERS_CHECK = "1"
+SOURCE_DATE_EPOCH = "1792282260"
+GO_BOOTSTRAP_FILE = "go1.22.12.linux-arm64.tar.gz"
+GO_BOOTSTRAP_SHA256 = "fd017e647ec28525e86ae8203236e0653242722a7436929b1f775744e26278e7"
+[build.t830-helpers-apk.resources]
+disk_gb = 7
+mem_mb = 1500
+max_jobs = 4
+
+# Application packages only: no kernel, modem runtime, private radio or theme inputs.
+[build.ui-core-apks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apks.sh"
+hostname = "sc-ui-core-apks"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk-common-c9a0", dest = "sdk", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-reconcile-app-8e46d5ab", dest = "product", unpack = "tar" },
+  { id = "superconsole-core-r18-compatibility-apk", dest = "compatibility", name = "core-r18.apk", unpack = "none" },
+]
+[build.ui-core-apks.env_vars]
+SC_PACKAGES = "superconsole-core luci-app-superconsole"
+SC_PRODUCT_PACKAGE_CHECK = "1"
+SOURCE_DATE_EPOCH = "1792282260"
+[build.ui-core-apks.resources]
+disk_gb = 7
+mem_mb = 1536
+max_jobs = 4
+
+
+# Existing RG600L hardware profile; shared T750 sources, application APK only.
+[build.t750-backends]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apks.sh"
+hostname = "sc-t750-backends"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk-common-c9a0", dest = "sdk", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-ppe-radio-source-cdf53603", dest = "product", unpack = "tar" },
+]
+[build.t750-backends.env_vars]
+SC_PACKAGES = "superconsole-t750-backend-e5 superconsole-t750-backend-y5"
+SOURCE_DATE_EPOCH = "1792282260"
+[build.t750-backends.resources]
+disk_gb = 7
+mem_mb = 1536
+max_jobs = 4

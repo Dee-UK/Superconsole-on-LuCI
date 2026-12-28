@@ -1,0 +1,492 @@
+{
+  "contract-version": 2,
+  "cohort-id": "e5-6.12.112-sc-integration.2",
+  "integration-scope": "module-packaging",
+  "build": {
+    "id": "e5-250ma-qualified-e5-20261127t110422z-1f71",
+    "source-commit": "efadb41e2958648c2c45312c8db961b09134cbf9",
+    "profile-sha256": "f7cddae0f75f42b3cc560d2b2c69de34e4e666c012145225fc412055f4f1ff70",
+    "archive-manifest-sha256": "ff6d565c791b46d911b330189fd3d2c02c324a7a308fdd148a77f2a8452c3853",
+    "archive-host": "sc-archive",
+    "archive-path": "/srv/superconsole/releases/e5-250ma/e5-250ma-qualified-e5-20261127t110422z-1f71",
+    "inputs": [
+      {
+        "dest": "reference",
+        "id": "e5-kernel94-inputs",
+        "sha256": "344f0ae78d044307050a6fb4a2964086fbab4670df9f076b35ce447b9d027afb",
+        "size": 331702456,
+        "unpack": "tar.gz"
+      },
+      {
+        "dest": "source",
+        "id": "mt6890-k1-generic-0101",
+        "sha256": "695f6585578facb155b49ca32428e53ec1510fdef54a7597aaf1a4919c88297a",
+        "size": 221862238,
+        "unpack": "tar.zst"
+      },
+      {
+        "dest": "recipe",
+        "id": "mt6890-thermal-tools-v1",
+        "sha256": "f93630bc82694f9d5cdd13f805d93b476480d8a6100a759238f19329219cf89f",
+        "size": 3594240,
+        "unpack": "tar"
+      },
+      {
+        "dest": "donor",
+        "id": "fg370-gem6xxx-files-5.15",
+        "sha256": "a57ffa3859a96948a2303948a8686b685f937c4f00a59f6a5e42435efea2ec85",
+        "size": 29931520,
+        "unpack": "tar"
+      },
+      {
+        "dest": "compiler",
+        "id": "e5-gcc15-reproducible-recipe-v3",
+        "name": "e5-kernel.sh",
+        "sha256": "30938f7f247004b14bd0e7b0fd1e9a860d0654799f3d800c6b005a32cba5f144",
+        "size": 6069,
+        "unpack": "none"
+      }
+    ],
+    "worker": "alpine-3.24-gcc15",
+    "worker-definition-sha256": "f1f92776c7de568b40c1429026ab314a49cee5a0735e08ed39cbc3edaad40c7a"
+  },
+  "profile": {
+    "device": "e5-250ma",
+    "soc": "mt6890",
+    "architecture": "aarch64",
+    "source-composition": "generic K1 plus pinned persistent94 BSP overlay and recorded transformations; reconciliation incomplete"
+  },
+  "kernel-release": "6.12.112",
+  "artifacts": {
+    "BUILD-STATUS.txt": "9848179fdc5133bfaa4055b028782eeb9bf4916e7e56a27ad5eae58ae5446ca3",
+    "Image.gz": "7e31e191470d42f556346c17c222979ad944516ab385f1b65608abff0a8b715f",
+    "Module.symvers": "8019e04faa58be99af95a2acc6e8519c00a4a3fdded50e0168f0499cf7f18565",
+    "System.map": "4af9866b5942f0e12877f4645bef9dd02f46674e8c00b3a2fbfe3a98c552c45b",
+    "abi-comparison.txt": "6f296a1dc4be4705b2134c9ce29804ca365796354f545446d2b090b0cb5b2695",
+    "bsp-composition.json": "fb006861afcbb5a0f81dd5e9233909b3539d25c8a2efa8b1bc6b9f7c361f4fb2",
+    "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+    "config-migration.diff": "1516b9518f53f443eb67b9b323f48edcd532dbb0a0f249180b1643f3e4788b73",
+    "kernel-source-compatibility.diff": "1b05a0be5658fd11c735d686f6de70df83b02900c75eec17fe2122ed5106eed3",
+    "kernel.config": "077e8e4abbc65ca4be3a7ba15bf31fa1e820ea18a1d6f4d68f724cf7c2304e73",
+    "kernel.release": "2749ccde17f026de34696677d00a322e7f3046c29ee8a7550d7d8782a3e61783",
+    "linker.txt": "bc46e26517e389bde2a1358f89d6daf0bf073147d763ded7989018b100565157",
+    "memory-reference-delta.json": "1c07d035eda02bfd099fbbfc2d6a0cf5e54bdff6903b18ba56539908e736a77c",
+    "module-cohort.json": "41400ad0f9bfdac8d6e2f985b68d759b289fa1942c586884e488c3581ec66c02",
+    "module-count.txt": "6f3e559bbd93fa2f9b25cbd9b5f348a4b20c902d8e6498de5c28d73df8e2f571",
+    "modules.builtin": "2588f6342fa1aa34993cf85234249a2f5f9aeae03c9c0c6c3fcaa9b4e6184967",
+    "modules.builtin.modinfo": "bc0b34196e30ffcf2692eb75f8ed373c1629679ae2cfd00a1cf2484cbbc7317d",
+    "modules.order": "cfe04c45e30ec15ecc19dbbf7f105c35c0a5ba4b49cebfdad74a2564bb7dc037",
+    "modules.tar.gz": "e6bab1efd9de55ee38e6356c0b8f5cbab98ff0b5985412e09a1d8db1b6740cf2",
+    "reconcile-modem.json": "e14449dffa349e20793cf3f8fba323e03cc0c9d7855d2bf2bd3587564cad1d41",
+    "reconcile-power.json": "53c1af3d109df58d1f106d72b7928e9feca1b3dce54171fb8d11f82ba0aa2862",
+    "repair-clock-debug.json": "ae16834f35c1aa55cc3ba5ee380be5e4e96cb054d49704d3ae22841030ecfc0a",
+    "repair-modem-format.json": "7bfa560ba677f5dd65c6776629c71b99c33369d36e5ba4743da6a3188dd0629e",
+    "repair-thermal-errors.json": "b97ef65b37a55760b49433665fe2e6b6ba007cc6ee172d9248ae0143df84d840",
+    "repair-yaffs-remount.json": "7404e882124ead29efb9a421b80a6b57e4a9065c85b3cfa67ccef89aa880bc67",
+    "repair-yaffs-wrapper.json": "238239e2d8f6602465fd27ce2634891919f5040ed82f19cbaaa596bb2fe9be0a",
+    "variant-config-check.txt": "f5f0282345ec4ce4e0fcd2042320c7e0e2d6cbf5089bf9a29e6bb920bb71326d"
+  },
+  "device-tree": {
+    "artifacts": [],
+    "status": "not delivered by this build",
+    "reference": "Heritage f59ac8ce6da9d65c808df8f5a02789ebf17f6666 device/e5-kernel612/build-unsigned-boot-candidate.py requires separately derived MediaTek DT image; no DT compatibility inferred",
+    "reference-input": {
+      "schema": 1,
+      "device": "e5-250ma",
+      "cas": "e5-reference-device-tree-v1",
+      "sha256": "a0297477f6128f69149f5d529bf8cfd67b412b63b9bec0bab44de68452585c58",
+      "format": "tar",
+      "private": true,
+      "source_boot_sha256": "4d1b3cb0a8dfe2f3cce9ff423d4bd2cf1bfdb536a943bacf19e7f9bcb7f7bddb",
+      "artifacts": {
+        "e5-reference.dtimg": "a6e9071a5036dac0e059c9589967970afaad4dbd7cdee9e5e2e9692651ef3e1b",
+        "e5-reference.dtb": "d825f5e7d551123f69943531dd8dc1915ad00c55f7c476e53dacaf5620e7185e"
+      },
+      "reference_profile": "usb-ethernet-meter-phy-reset-wifi-cal",
+      "scope": "Preserved persistent94 functional reference; contains per-device calibration; do not distribute as a generic board DT",
+      "new_kernel_runtime_qualified": false,
+      "fan_binding_identified": false,
+      "deployment_authorised": false
+    }
+  },
+  "boot": {
+    "complete": false,
+    "image": "Image.gz",
+    "embedded-initramfs": "private persistent94 reference bootstrap retained; not standard OpenWrt product root",
+    "command-line-source": "CONFIG_CMDLINE_FROM_BOOTLOADER=y; CONFIG_CMDLINE_FORCE disabled",
+    "fallback-command-line": "console=tty0 console=ttyMT3,921600n1 root=/dev/ram vmalloc=496M slub_max_order=0 slub_debug=O ",
+    "framing": "Historical tooling: Android header v2, 2048-byte pages, separate MediaTek DT image and certificate trailer. Bare Image.gz is not a flashable boot image.",
+    "pending": [
+      "versioned DT payload",
+      "product bootstrap/root handoff",
+      "offline boot framing/signature validation"
+    ]
+  },
+  "storage": {
+    "complete": false,
+    "reference": "platform/kernel/mt6890/STORAGE-RECONCILIATION.md",
+    "policy": "Preserved NANDX/ECC/PMT/UBI; writes require explicit arming and only rootfs_A [0x13600000,0x17600000). Never auto-arm.",
+    "pending": [
+      "immutable product root layout",
+      "writable configuration storage",
+      "recovery and update contract"
+    ]
+  },
+  "runtime-dependencies": {
+    "complete": false,
+    "userspace-interfaces": [
+      "CCCI/CCMNI modem transport and network interfaces require provider integration",
+      "MT753x reference swconfig; do not assume DSA",
+      "MT7915E/mac80211 module cohort requires matching wireless userspace"
+    ],
+    "pending": [
+      "exact modem firmware and reserved-memory contract",
+      "Wi-Fi WM/WA/ROM firmware and per-device calibration inventory",
+      "full userspace UAPI integration checks"
+    ],
+    "firmware-note": "Empty ELF firmware metadata is not proof of no firmware requirement."
+  },
+  "capabilities": {
+    "compiled": [
+      "CCCI/CCMNI/DPMAIF",
+      "NANDX/ECC/PMT/UBI",
+      "Ethernet/MT753x",
+      "MT7915E modular Wi-Fi"
+    ],
+    "runtime-qualified": [],
+    "native-ppe": "independent workstream; not qualified"
+  },
+  "qualification": {
+    "observed": [
+      "compiler success",
+      "52 modules and 3091 versioned imports verified",
+      "independent NAS archive verification",
+      "configuration and Module.symvers unchanged from integration.1",
+      "PMIC thermal errno boundary tests pass in scbuild Debian worker"
+    ],
+    "limits": [
+      "443 compiler warnings; signature comparison against integration.1 recorded in handover",
+      "new image hardware qualification not performed",
+      "repeat using staged source composer is still running",
+      "native fan consumer and portable GPIO/DT binding pending",
+      "product bootstrap/storage/firmware contracts remain incomplete",
+      "no external module compatibility beyond recorded cohort",
+      "not a product firmware release"
+    ]
+  },
+  "features": {
+    "schema": 1,
+    "device": "e5-250ma",
+    "soc": "mt6890",
+    "kernel-release": "6.12.112",
+    "features": {
+      "wireless-stack": {
+        "selection": "selected",
+        "state": "modular",
+        "components": [
+          {
+            "symbol": "CONFIG_CFG80211",
+            "state": "modular",
+            "module": "cfg80211"
+          },
+          {
+            "symbol": "CONFIG_MAC80211",
+            "state": "modular",
+            "module": "mac80211"
+          }
+        ],
+        "required-modules": [
+          {
+            "name": "cfg80211",
+            "path": "net/wireless/cfg80211.ko",
+            "sha256": "8c0ebf674af799caeb91e550dd1b7c6f30ae5135cfdbac00a33e3241861f60d9"
+          },
+          {
+            "name": "mac80211",
+            "path": "net/mac80211/mac80211.ko",
+            "sha256": "c14d7485d18ccd128b0e7f312556ade5d72252970ca616f2c9872f0dabf5b03d"
+          }
+        ],
+        "firmware": [
+          "regulatory.db",
+          "regulatory.db.p7s"
+        ],
+        "runtime-requirements": [
+          "Regulatory database/signature must validate against this kernel regulatory key policy; verify device country/channel/power policy during qualification."
+        ],
+        "source-evidence": {},
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": true,
+        "limitations": []
+      },
+      "wireless-mt7915": {
+        "selection": "selected",
+        "state": "modular",
+        "components": [
+          {
+            "symbol": "CONFIG_MT76_CORE",
+            "state": "modular",
+            "module": "mt76"
+          },
+          {
+            "symbol": "CONFIG_MT76_CONNAC_LIB",
+            "state": "modular",
+            "module": "mt76_connac_lib"
+          },
+          {
+            "symbol": "CONFIG_MT7915E",
+            "state": "modular",
+            "module": "mt7915e"
+          }
+        ],
+        "required-modules": [
+          {
+            "name": "cfg80211",
+            "path": "net/wireless/cfg80211.ko",
+            "sha256": "8c0ebf674af799caeb91e550dd1b7c6f30ae5135cfdbac00a33e3241861f60d9"
+          },
+          {
+            "name": "hwmon",
+            "path": "drivers/hwmon/hwmon.ko",
+            "sha256": "c564be1c34f0d7662615e75244563b3091f52773740a6e608b3158ad401b1810"
+          },
+          {
+            "name": "mac80211",
+            "path": "net/mac80211/mac80211.ko",
+            "sha256": "c14d7485d18ccd128b0e7f312556ade5d72252970ca616f2c9872f0dabf5b03d"
+          },
+          {
+            "name": "mt76",
+            "path": "drivers/net/wireless/mediatek/mt76/mt76.ko",
+            "sha256": "4cd63ab72d4605ff4f629f31d1491ed90f43d4e769167b547a56499a8e9f33a3"
+          },
+          {
+            "name": "mt76_connac_lib",
+            "path": "drivers/net/wireless/mediatek/mt76/mt76-connac-lib.ko",
+            "sha256": "54f6c0b4ab0ce7b0ae3958d35dee9e2ff1bcfa52af088eca88ef1611632ee6f2"
+          },
+          {
+            "name": "mt7915e",
+            "path": "drivers/net/wireless/mediatek/mt76/mt7915/mt7915e.ko",
+            "sha256": "1cf7525d1d741aa13be82af3d98fd1e829e13e1203571b66d85155deeb021951"
+          }
+        ],
+        "firmware": [
+          "mediatek/mt7915_wa.bin",
+          "mediatek/mt7915_wm.bin",
+          "mediatek/mt7915_rom_patch.bin"
+        ],
+        "runtime-requirements": [
+          "Chip identity and matching WM/WA/ROM firmware revision must be verified together; payload hashes are not yet qualified.",
+          "Per-device EEPROM/calibration must match chip ID (0x7915/0x7916), RF chains and fitted board. Never substitute a different device calibration.",
+          "MT7915 EEPROM fallback names: mediatek/mt7915_eeprom.bin or mediatek/mt7915_eeprom_dbdc.bin. A generic fallback is not proof of board calibration.",
+          "Precalibration uses MTD or NVMEM precal when indicated by EEPROM. DT/NVMEM mapping and contents require independent board qualification."
+        ],
+        "source-evidence": {
+          "cas": "e5-kernel94-inputs",
+          "sha256": "344f0ae78d044307050a6fb4a2964086fbab4670df9f076b35ce447b9d027afb",
+          "files": {
+            "drivers/net/wireless/mediatek/mt76/mt7915/mt7915.h": "4e98db74ae12d7a0f71478a8a3466b80fcbc570ad04a1a3c3c3fe9e631d4a197",
+            "drivers/net/wireless/mediatek/mt76/mt7915/eeprom.c": "c57b20889f3c8d2c1caa7a1c54fd43fc89d73b2e90a4ab9510eeb72823602014",
+            "drivers/net/wireless/mediatek/mt76/mt7915/mcu.c": "9b7bbc2df785e75b2a691c3a039bdea9832cfd712ad34bfd7192fbe9386437d6",
+            "drivers/net/wireless/mediatek/mt76/mt7915/pci.c": "bcbe74297d2220415632d90d6f1f7722be01f0c1c8eac6cd4ae198b00b73f24b"
+          }
+        },
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": true,
+        "limitations": []
+      },
+      "ubi": {
+        "selection": "selected",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_MTD_UBI",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_UBIFS_FS",
+            "state": "built-in"
+          }
+        ],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": true,
+        "limitations": []
+      },
+      "emmc": {
+        "selection": "not-selected",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_MMC_BLOCK",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_MMC_MTK",
+            "state": "built-in"
+          }
+        ],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "usb": {
+        "selection": "selected",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_USB_MTU3",
+            "state": "built-in"
+          }
+        ],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": true,
+        "limitations": []
+      },
+      "fan-pwm": {
+        "selection": "pending",
+        "state": "partial",
+        "components": [
+          {
+            "symbol": "CONFIG_PWM",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_PWM_MEDIATEK",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_SENSORS_PWM_FAN",
+            "state": "not-selected"
+          }
+        ],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": false,
+        "limitations": [
+          "Stock fan init identifies PWM channel 3, 1ms period and legacy GPIO277 enable. Resolve GPIO controller/line, polarity and DT binding before selecting native pwm-fan."
+        ]
+      },
+      "fan-gpio": {
+        "selection": "pending",
+        "state": "not-selected",
+        "components": [
+          {
+            "symbol": "CONFIG_SENSORS_GPIO_FAN",
+            "state": "not-selected"
+          }
+        ],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": false,
+        "limitations": [
+          "Stock evidence uses PWM plus enable GPIO, rather than a GPIO-only speed controller. Keep unselected pending final board binding."
+        ]
+      },
+      "recovery": {
+        "selection": "selected",
+        "state": "not-selected",
+        "components": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": false,
+        "limitations": [
+          "Kernel contract/implementation qualification pending; no enablement inferred from other symbols"
+        ]
+      },
+      "native-ppe": {
+        "selection": "not-selected",
+        "state": "not-selected",
+        "components": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": true,
+        "limitations": [
+          "Independent native PPE workstream; not required for the initial product release.",
+          "Kernel contract/implementation qualification pending; no enablement inferred from other symbols"
+        ]
+      },
+      "nand": {
+        "selection": "selected",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_MTD_NANDX_V2",
+            "state": "built-in"
+          }
+        ],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": true,
+        "limitations": []
+      },
+      "ethernet-switch": {
+        "selection": "selected",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_MT753X_GSW",
+            "state": "built-in"
+          }
+        ],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": true,
+        "limitations": []
+      }
+    },
+    "board-contracts": {
+      "fan-control": {
+        "status": "reference identified; portable GPIO/DT binding unresolved",
+        "reference-inputs": {
+          "etc/init.d/fan": "d4e782210959a40f0b7bb2aeabd4c7304dcb795a2456cad2ba743cb5bc33a035",
+          "usr/bin/fan": "c9a439fda03406681e0fa1872a6b3865008b3af89ca655114e9302b4960367a8",
+          "usr/lib/opkg/info/fan.control": "b0495819df89c34cb2554c1d571fe16b34c0a42ac42fc46481d933ee8f4529d3"
+        },
+        "observed-reference": {
+          "pwm-channel": 3,
+          "period-ns": 1000000,
+          "legacy-global-enable-gpio": 277
+        },
+        "kernel-integration": "Use reusable pwm-fan/hwmon/thermal cooling interfaces after identifying the GPIO controller/line, enable polarity and board DT binding. A global GPIO number is not a portable GPIO specifier.",
+        "runtime-policy-owner": "SC-OWRT/SC-PRODUCT; consume the supplied kernel interface; stock vendor fan binary is evidence only",
+        "hardware-qualified": false
+      }
+    },
+    "hardware-qualified": false,
+    "catalogue-sha256": "6f21977d66f1b421e089d9969c472e38144e449a3f1812b4f875cd8ab317b96c",
+    "profile-sha256": "b4de9d69fbaea8f29e491cccbbdf3f3eafdc9113a0eedfec1ab3c556a2656537",
+    "config-sha256": "077e8e4abbc65ca4be3a7ba15bf31fa1e820ea18a1d6f4d68f724cf7c2304e73",
+    "module-cohort-sha256": "41400ad0f9bfdac8d6e2f985b68d759b289fa1942c586884e488c3581ec66c02"
+  }
+}

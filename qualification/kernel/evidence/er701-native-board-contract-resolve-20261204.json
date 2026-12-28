@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "work-packet": "B-KRN-20",
+  "date": "2026-12-04",
+  "basis": "Observed offline by principal; authenticated previously received private stock and heritage DTs; no hardware operation",
+  "reviewed-pr": 29,
+  "reviewed-device-head": "eded0b40d9298a95fbc81190396ef911e60d5e87",
+  "stock-dtb-sha256": "7263eef8c798833c2083dab1a06f7c78b8ef059b845af7f8f6f44d6ebe7541b2",
+  "heritage-dtb-sha256": "94fd58c2d0f341f6c4fba041f0c529738c615cbbf9aa0fd7e7e5f1fc61368e74",
+  "contract": "devices/er701/board/er701-board.contract.json",
+  "contract-sha256": "672016d3a706e35704fb7c29e19869c9871cfcd3004a959fcf5d6c806ec8f3c0",
+  "dtc-sha256": "f826ffc72ecf7c44fed8e027e0851d4525df47bc1586f4ce395634aee3de9998",
+  "output-dtb-sha256": "265e0e23bc2d40b721c4712da923f06d4284fd8f52f702aa2e419f64c1008a89",
+  "resolver": "pass; both MAC property allowlists narrowed to status and phy-mode",
+  "negative-control": "Unrestricted MAC property adoption refused by common validator because the private reference contains unit identity; no rejected contract was written",
+  "semantic-check": "Only declared operations; all other nodes, properties and memory reservations preserved",
+  "verified-output": {
+    "native-ethernet-compatible": "mediatek,mt6990-eth",
+    "only-active-mac": "/netsys@15100000/ethernet@15100000/mac@3",
+    "mac-id": 0,
+    "host-mode": "2500base-x",
+    "phy-discovery": "Clause 45 at address 1, retained phandle",
+    "usb-original-qmu-gpd-selected": true,
+    "embedded-unit-identity": false,
+    "phy-reset-opt-in-added": false,
+    "emmc-gpio102-driven": false
+  },
+  "remaining-gates": [
+    "Separate board review of PHY reset requirement and remaining USB resources",
+    "Normal early SPMI/MT6361 module loading and per-unit Wi-Fi RF verification",
+    "Matched T830 runtime, root/container/watchdog and qualified recovery contract",
+    "Physical Ethernet, cellular, wireless and native PPE qualification"
+  ],
+  "firmware-ready": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

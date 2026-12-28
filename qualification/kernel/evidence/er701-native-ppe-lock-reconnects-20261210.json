@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "record": "ER701 slot B, composed product image: native PPE through three cellular reconnects caused by cell lock changes; scan pick to single cell lock",
+  "recorded": "2026-12-10",
+  "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+  "kernel": "image build er701-amd64-q6kegsa4 (kernel 6.18.44-sc-mt6990.5); not release-qualified",
+  "method": "nsmith1979 used Network Scan and the cell lock from the Modes & Locks page (each applied lock restarts the radio); product-ppe-fault-look at 06:00:14 (uptime 1096 s)",
+  "classification": {
+    "observed_in_router_output": {
+      "reconnects": "kernel log: ccmni2 opened at 855.7 s, ccmni1 at 892.5 s, ccmni2 at 1046.7 s, each closing the previous interface; wan up 51 s at the look",
+      "engine": "state active, enabled 1, ready 1, dead 0, quarantined 0, hw_faults 0, revokes 33 (27 at 05:58); 20 active flows (10 up, 10 down); flowtable devices ccmni2 and eth0",
+      "med": "generation 3, consumed 3618, dropped 2, timeouts 0, faulted 0",
+      "refusals": "accepted 598, refused 642: rule 478, table 164, every other reason 0",
+      "internet": "up"
+    },
+    "reported_by_nsmith1979": [
+      "the reconnects came from his Network Scan and cell lock use; the scan pick to single cell lock works (c6ea2e73)"
+    ],
+    "inference": [
+      "each reconnect is an interface event, so firewall4 rebuilt the flowtable on the new ccmni device and the engine followed without the re-arm service"
+    ],
+    "not_claimed": [
+      "the 24-hour run (continues from the 05:42 boot)",
+      "why rule refusals outnumber acceptances"
+    ]
+  }
+}

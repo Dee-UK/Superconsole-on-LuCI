@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: the native PPE engine now binds by itself at boot; cause of the earlier miss was the v2 native FT frontend refusing firewall4's make-before-break flowtable replacement",
+ "recorded": "2026-12-08",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "kernel": "local diagnostic 6.18.44-sc-mt6990.5 built from f55d2787 (native-ft-frontend-v3) by update-native-ppe-diagnostic.py over the sealed mt6990-native-ppe-source-v1; modules byte-identical to the previous slot B kernel (vm-trial-compare same=true, 33 modules); boot_b written from slot A and read back with matching SHA-256 (slot-a-boot-write 17:25)",
+ "live_change": "temporary RAM-only diagnostic service /etc/init.d/zz-ppe-sample (run.ps1 product-ppe-sampler-on, nsmith1979 as device owner); remove with product-ppe-sampler-off",
+ "classification": {
+  "observed": [
+   "previous kernel (abfabb5c, frontend v2), boot sampler 16:29: revokes 11 at 37 s, 12 at 40 s (LAN link up), 17 at 62 s (ccmni1 up, MTU 1500 to 1380, addresses added); firewall4 reloaded for ifup of lan (~37 s) and of wan (~61 s); engine stayed enabled 0 / dma_safe 1 with 0 accepted",
+   "previous kernel, product-ppe-reload-twice 16:35: fw4 reload 1 -> enabled 1, accepted 8; fw4 reload 2 (no other change) -> enabled 0; revokes unchanged at 17; both reloads exit 0",
+   "new kernel (f55d2787), boot sampler 17:26: revokes reach 17 at 63 s as before; at 64.5 s enabled 1, dma_safe 0, accepted 12; accepted rises to 224 by 221 s with 0 refused and revokes still 17; firewall4 reloaded for ifup of wan at the same point in boot",
+   "same boot, no manual reload, speed test 17:41 on the Three SIM (product-ppe-watch): download samples eth0 tx 70-98 Mbit/s and upload samples eth0 rx 23-38 Mbit/s, each with ccmni1 rx/tx 0 and softirq 0%; native PPE down +85 MB/+35 MB and up +18 MB/+15 MB in those samples; end of watch accepted 374, refused 130, hw_faults 0, revokes 17, MED dropped 56, timeouts 0, faulted 0"
+  ],
+  "inference": [
+   "firewall4's atomic table replacement binds the new flowtable block before releasing the old one; the v2 frontend refused the second block and then revoked everything at the old block's release, so every second reload stopped the engine; v3 hands authority to the fresh block and the boot-time reload after the cellular interface comes up now leaves the engine running",
+   "accepted flows at boot without any manual step mean offload no longer needs product-ppe-rebind after a restart",
+   "both directions were forwarded by hardware after a plain restart, matching the earlier manual-rebind result"
+  ],
+  "not_claimed": [
+   "the cause of the 130 refused flow offers (not seen in the 0-refused runs earlier; flows the engine declines stay in software)",
+   "higher-rate throughput on this kernel (Three SIM, ~100/38 Mbit/s observed on eth0)",
+   "the native FT frontend test against the pinned native reference sources (it passed locally only against substitute upstream-equivalent block helpers); the scbuild recipe run is pending",
+   "behaviour across LAN link flaps, SIM switch or cellular reconnect after boot",
+   "release/cohort qualification (diagnostic kernel)"
+  ]
+ }
+}

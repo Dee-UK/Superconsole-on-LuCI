@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "import": "IMP-0026",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "90f2b7efb36dc09915b825044436cfbfb2b066a1",
+  "byte_identical": true,
+  "purpose": "Execute the exact reviewed set lifecycle bodies in a bounded allocation/RCU ownership fixture, checking generated source equality before claiming coverage",
+  "files": [
+    {
+      "source_path": "device/mc7510-nft-compat/pipapo_lifecycle54.c",
+      "source_blob": "2c7e33fcf3c07b2a42585567dad59bc71d2bc630",
+      "source_sha256": "f5a9558603500ea09be2d6489c9115a45b480ae25213a5240109b2caf14d721c",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/set-lifecycle.inc",
+      "sha256": "f5a9558603500ea09be2d6489c9115a45b480ae25213a5240109b2caf14d721c",
+      "mode": "100644"
+    }
+  ]
+}

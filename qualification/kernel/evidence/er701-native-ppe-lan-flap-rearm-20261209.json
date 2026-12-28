@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: native PPE through a LAN link flap, before and after native-ppe-rearm",
+ "recorded": "2026-12-09",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "kernel": "local diagnostic kernel with engine contract v5 (64c781e2); not release-qualified",
+ "method": "product-lan-flap: eth0 (the LAN port, also the PoE power input, so the cable cannot be pulled) set down for 10 s and up again from a detached job; harsher than a cable pull (ndo_stop rather than a carrier change), though the engine reacts to a carrier change the same way (NETDEV_CHANGE revokes, mtk_ppe_native_eth.c)",
+ "classification": {
+  "observed_in_router_output": {
+   "flap_without_rearm": {
+    "source": "product-lan-flap-read 21:42, product-ppe-fault-look 21:44:57",
+    "before": "enabled 1, 6 active flows, revokes 33",
+    "after_15_s": "link up 2.5 Gbit/s, enabled 0, 0 active flows, revokes 37, dead 0, quarantined 0, hw_faults 0",
+    "after_about_3_5_min": "status adapter state standby, enabled false; flowtable still lists ccmni2 and eth0; internet up through software forwarding",
+    "restored_by": "product-ppe-rebind (firewall4 reload): nsmith1979 reported the engine came back"
+   },
+   "flap_with_rearm": {
+    "source": "product-rearm-install 21:51 (staged trial of native-ppe-rearm, rearm sha256 8bf0c3b1e48c8c244cd3d3cde5c1b064ab405e89580648593c8795d3d95ac633 = ead5db58), product-lan-flap 21:52:13, product-rearm-log 21:53",
+    "service_log": "21:52:47 native-ppe-rearm: rearm: engine in standby with every flowtable device up; reloading firewall4 (next gap 60 s)",
+    "result": "state active, enabled true, 8 active flows (4 up, 4 down); internet up; state file worked=1"
+   }
+  },
+  "inference": [
+   "cause: after a revocation only a fresh firewall4 flowtable block renews the engine's authority, and firewall4 reloads only on interface events; a LAN port flap is not one, while a SIM switch is (which is why the SIM switch recovered)",
+   "a real cable unplug or a switch reboot would very likely leave offload off in the same way without the re-arm service"
+  ],
+  "not_claimed": [
+   "a physical carrier loss (not possible on this PoE-powered unit without a power cycle)",
+   "repeated or rapid flaps, or the back-off path, on the router (covered only by tests/test_native_ppe_rearm.py)",
+   "the re-arm package built into an image"
+  ]
+ }
+}

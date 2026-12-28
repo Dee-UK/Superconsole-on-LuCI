@@ -1,0 +1,77 @@
+{
+ "version": 1,
+ "observed-date": "2026-12-03",
+ "work-packet": "B-KRN-20 (input 3, step 2)",
+ "session": "nsmith1979 / ER701 — nsmith1979/er701-bringup (Claude session)",
+ "procedure": {
+  "copy-tool": "devices/er701/tools/copy-factory-records.sh",
+  "check-tool": "devices/er701/tools/compare-wifi-factory.py",
+  "tools-commit": "beacfe3",
+  "private-copy": "er701-factory-copy-20261203T182110Z (held privately by nsmith1979)"
+ },
+ "evidence-basis": "observed by nsmith1979 running the offline checker on his private read-only copy; this record transcribes its printed hashes and yes/no results. No calibration value or MAC address was printed, shared or committed. The Claude session did not contact the device.",
+ "observed": {
+  "wlan_a": {
+   "image-sha256-prefix": "e6e27d49664d",
+   "records": 1,
+   "record-offset": 1271808,
+   "record-sha256-prefix": "a4958dd5f8bc",
+   "scalars-decimal": true,
+   "common-encoder-rules": "pass"
+  },
+  "wlan_b": {
+   "image-sha256-prefix": "0fd148ec2309",
+   "records": 1,
+   "record-offset": 1271808,
+   "record-sha256-prefix": "a4958dd5f8bc",
+   "scalars-decimal": true,
+   "common-encoder-rules": "pass"
+  },
+  "redundant-records-identical": true,
+  "tp_data": {
+   "distinct-colon-MACs": 1,
+   "unicast": true,
+   "present-in-user-config": true
+  },
+  "user-config": {
+   "distinct-colon-MACs": 7,
+   "contains-all-nine-stock-RF-field-names": false,
+   "relevant-key-names": [
+    "xcap",
+    "thermal",
+    "thermal_zone",
+    "wlanMacFilterExt"
+   ]
+  },
+  "rtw_initmac-parameter": "empty (not used for the MAC on heritage)",
+  "heritage-ER701CAL-profiles": {
+   "count": 2,
+   "locations": [
+    "/lib (path private)",
+    "/overlay (path private)"
+   ],
+   "bytes": 128,
+   "sha256-prefix": "837f306ad9e3",
+   "identical": true,
+   "version": 1,
+   "arrays-equal-factory-record": true,
+   "thermal-crystal-equal-factory-record": true,
+   "MAC-equals-tp_data": true
+  }
+ },
+ "contract-requirements": {
+  "1-factory-record-stock-format": "met: wlan_a record, seven arrays plus two decimal scalars, passes the common encoder rules",
+  "2-redundant-copy-agrees": "met: wlan_b record byte-identical",
+  "3-primary-physical-MAC": "met: single unicast MAC in tp_data, consistent with user-config and the heritage profile",
+  "4-stock-live-RF-settings": "not met: no stock driver readout found on the unit; user-config does not carry the nine stock RF fields"
+ },
+ "inference": [
+  "The heritage ER701CAL v1 profile was built from this unit's own factory record and MAC and is equivalent to what the common encoder would produce from them, since arrays, scalars and MAC all match (historical acceptance of private factory calibration, 2026-11-09, is consistent).",
+  "Only the stock-live-RF cross-check (encode_verified's rf input) is missing; obtaining it needs the stock slot A runtime, or a principal decision that the identical redundant records plus the historically accepted heritage profile suffice."
+ ],
+ "correction": "er701-factory-records-locate-20261203.json inferred the heritage build passes the MAC via rtw_initmac; the parameter is empty, and the MAC comes from the profile.",
+ "values-published": false,
+ "device-contacted-by-session": false,
+ "device-state-changed": false,
+ "firmware-admitted": false
+}

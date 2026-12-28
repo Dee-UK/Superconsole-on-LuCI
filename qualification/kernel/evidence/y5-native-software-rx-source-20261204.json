@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "status": "observed-complete-native-kernel-and-canonical-cohort-pass-hardware-pending",
+  "reason": "Current product-bsp.2 has zero PPE0/1 table bases and CPU maps before any eligible native FT grant; baseline software receive initialization must not depend on a first flow",
+  "current-A-capture-sha256": "0d3665d2985d55b745a0d7e8b0017e2d6dc06186febddc478569f9a802e47c23",
+  "observed-current-A": {
+    "ppe0-and-ppe1": {
+      "GLO_CFG": "0x20d",
+      "FLOW_CFG": "0x0e",
+      "TB_CFG": "0x2f000",
+      "TB_BASE": "0",
+      "CPU_PORT": "0",
+      "CPU_PORT1": "0"
+    }
+  },
+  "historical-r43-control": {
+    "capture-sha256": "1fdb571b655fa1a7ee52b764ebb26b996e03d816cfbe026cc983f650b3e47739",
+    "table-bases": "nonzero, dynamic allocation identities are not replay inputs",
+    "CPU_PORT1-both": "0x0e7bb777",
+    "source": "Exact retained hw_nat module publishes tables and CPU maps before data-call activation; legacy owner is a functional reference only"
+  },
+  "inference": "Native lazy PPE start can leave MED-backed CPU delivery unavailable before eligible traffic; physical repair remains unverified",
+  "software-contracts": {
+    "native-host": "v3",
+    "native-flow": "v3",
+    "native-frontend": "v2",
+    "resource": "v3 unchanged",
+    "net_device-ABI": "unchanged",
+    "ethtool-stat-layout": 1,
+    "feature": "CONFIG_MTK_PPE_NATIVE_SOFTWARE_RX, default n; explicit new candidate selection"
+  },
+  "source-admission": {
+    "all-five-old-MAC-transformations-reproduced": true,
+    "new-exact-native-MAC-postimages-derived": true,
+    "complete-core-and-host-materialization": [
+      "MT6890 composed-common-static-direct-phy",
+      "MT6990 composed-common"
+    ],
+    "original-hash-admission-guards-retained": true
+  },
+  "actual-source-models": {
+    "hardware-backend-cases": 128,
+    "adapter-cases-per-layout": 4822,
+    "flow-engine-cases": 624,
+    "frontend-cases": 34,
+    "host-manager-cases": 54,
+    "asan-ubsan": true,
+    "negative-controls": "publication ordering, unsafe free/slot reuse, actual GDMA classes, lease/invalidation/quarantine, grant revocation/drain, host identity/HW-TC/listener ordering",
+    "limits": "Boundary models do not qualify actual Linux scheduling, lockdep, physical firmware or DMA behavior"
+  },
+  "new-native-compiler-jobs": [
+    {
+      "target": "e5-250ma",
+      "job": "e5-250ma-ppe-software-rx-compile-20261204t102044z-70d0",
+      "manifest-sha256": "8a0802544c9fc2bdfddf072c2c2cf439f6d53cf6e48a0d5bfc719e1f49e8ce59",
+      "independently-verified-artifacts": 49,
+      "proof": {
+        "version": 2,
+        "contract": "native-ethernet-host-v3",
+        "native-ethernet-host-and-core-objects": true,
+        "baseline-warning-count": 15,
+        "native-warning-count": 15,
+        "new-or-increased-warnings": [],
+        "built-in-resource-initcall": "4s",
+        "built-in-host-owner": true,
+        "native-ft-entrypoint-relocation": true,
+        "lifecycle-relocations": true,
+        "baseline-software-rx-selected": true,
+        "legacy-hnat-xt-wed-excluded": true,
+        "full-kernel-link-qualified": false,
+        "hardware-qualified": false
+      }
+    },
+    {
+      "target": "er701",
+      "job": "er701-ppe-software-rx-compile-20261204t102046z-7ad4",
+      "manifest-sha256": "d430c3b18d17e9c7c421162681546ded25fe0b0f2302ca1ad173f4feddcb4e2b",
+      "independently-verified-artifacts": 49,
+      "proof": {
+        "version": 2,
+        "contract": "native-ethernet-host-v3",
+        "native-ethernet-host-and-core-objects": true,
+        "baseline-warning-count": 0,
+        "native-warning-count": 0,
+        "new-or-increased-warnings": [],
+        "built-in-resource-initcall": "4s",
+        "built-in-host-owner": true,
+        "native-ft-entrypoint-relocation": true,
+        "lifecycle-relocations": true,
+        "baseline-software-rx-selected": true,
+        "legacy-hnat-xt-wed-excluded": true,
+        "full-kernel-link-qualified": false,
+        "hardware-qualified": false
+      }
+    }
+  ],
+  "matching-full-kernel": {
+    "job": "y5-210mu-product-software-rx-kernel-20261204t102159z-08f2",
+    "status": "passed",
+    "profile-delta-check": "Only explicit software-RX flag and reviewed common source input differ from existing product-bsp-kernel kind",
+    "source-input": "superconsole-distribution-d2f05ac9e666",
+    "source-input-sha256": "e22722221a478b15513cdcbf124de968e0b95e5226dfa2f67509545ded7e59a5",
+    "native-artifacts": 103,
+    "archive-manifest-sha256": "1057bad4270a419485895c011a8a8c5acd8f7478718f6b113b089f88b486c971",
+    "all-independent-NAS-readback": true,
+    "image-sha256": "d051dbe941ed28055fbdadc932800cf29f6c81fad905802a97645cb775857e0a",
+    "runtime-notes-sha256": "86da97d9a1d8bd8b8ac169eaa1bdc5552ab23b46ffb97a32c8a2c65ddb69fb30",
+    "full-ELF-sha256": "d28433baa92cb9c5c1771f7ee23b5b2f475f2404f670287b643db8d3ff4ceda8",
+    "module-count": 50,
+    "matching-CRC-imports": 2267,
+    "all50-module-payloads-and-symvers-byte-identical-to-predecessor": true,
+    "effective-config-delta": [
+      "CONFIG_MTK_PPE_NATIVE_SOFTWARE_RX=y"
+    ],
+    "final-C45-DT-sha256": "7763d9b6d9837046d27d28a0eaafef76690bc57b73f3ee7ad0739a1cc0326869",
+    "final-DT-identical-to-product-bsp2": true,
+    "bootstrap": {
+      "sha256": "077d8af5a17b09109961c2cb1f9d95c8ded90f44eefe84dd68c479b63cd92cb8",
+      "bytes": 512,
+      "members": [
+        "dev",
+        "dev/console",
+        "root"
+      ],
+      "console": "character5:1,0600",
+      "root": "directory0700",
+      "exactly-embedded-in-Image": true
+    },
+    "postcompiler-source-audit": {
+      "preceding-pins": 21,
+      "unchanged": 20,
+      "only-changed-preceding-file": "drivers/misc/mediatek/ethernet/mtk_eth_soc.c",
+      "new-hash": "8a243d3a7e3463d9dc5ece2c01f93378d7040f77dbf25e9cfde68a5c03e46ad7"
+    }
+  },
+  "hardware-qualified": false,
+  "device-accessed": false,
+  "legacy-HNAT-restored": false,
+  "modem-service-or-provisioning-change": false,
+  "frozen-cohorts-and-WED": "unchanged",
+  "completed-disposable-fixture-reclaimed": "79 MiB native firewall namespace root removed after final package verification; no backup created",
+  "canonical-cohort": {
+    "id": "y5-6.12.112-sc-product-rx.1",
+    "sha256": "74b3bc7306f97ed5930bdb33b61c8820d32b31a340d67cc3f266343947f940b4",
+    "bytes": 14909440,
+    "verified-artifacts": 105,
+    "independent-NAS-CAS-stream-readback": true,
+    "common-packager-and-artifact-verifier": "passed on final canonical output including generated SHA256SUMS"
+  },
+  "minimal-debug-CAS": {
+    "id": "y5-product-rx1-native-debug-v1",
+    "sha256": "4b539416a6e325e00b0e810af6486308d17681362cf9235983d89339539e410a",
+    "independent-NAS-CAS-stream-readback": true,
+    "members": [
+      "vmlinux",
+      "product-bootstrap.cpio",
+      "initramfs_inc_data"
+    ],
+    "full-compiler-workspace-backup": false
+  }
+}

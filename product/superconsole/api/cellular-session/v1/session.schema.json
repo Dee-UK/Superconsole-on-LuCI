@@ -1,0 +1,190 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://superconsole.invalid/api/cellular-session/v1/session.schema.json",
+ "title": "Cellular session (v1)",
+ "description": "State of one data session as the owner reports it; netifd applies interface, addresses, routes, DNS and MTU.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "id",
+  "state",
+  "dns",
+  "apn_from_sim",
+  "status_source"
+ ],
+ "properties": {
+  "schema": {
+   "const": 1
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+:[A-Za-z0-9._-]+$"
+  },
+  "state": {
+   "enum": [
+    "connected",
+    "disconnected"
+   ]
+  },
+  "interface": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9_.-]{1,15}$"
+  },
+  "ipv4": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "address",
+    "prefix_length"
+   ],
+   "properties": {
+    "address": {
+     "type": "string",
+     "pattern": "^[0-9]{1,3}(\\.[0-9]{1,3}){3}$"
+    },
+    "prefix_length": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 32
+    },
+    "gateway": {
+     "type": "string"
+    }
+   }
+  },
+  "ipv6": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "slaac"
+   ],
+   "properties": {
+    "address": {
+     "type": "string"
+    },
+    "prefix_length": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 128
+    },
+    "gateway": {
+     "type": "string"
+    },
+    "slaac": {
+     "type": "boolean"
+    }
+   }
+  },
+  "dns": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "mtu": {
+   "type": "integer",
+   "minimum": 576,
+   "maximum": 9000
+  },
+  "apn": {
+   "type": "string"
+  },
+  "apn_from_sim": {
+   "type": "boolean"
+  },
+  "status_source": {
+   "enum": [
+    "live",
+    "cached"
+   ]
+  },
+  "mode": {
+   "enum": [
+    "routed",
+    "passthrough"
+   ]
+  },
+  "handoff": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "gateway",
+    "gateway_prefix_length",
+    "dhcp_prefix_length"
+   ],
+   "properties": {
+    "gateway": {
+     "type": "string",
+     "pattern": "^[0-9]{1,3}(\\.[0-9]{1,3}){3}$"
+    },
+    "gateway_prefix_length": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 32
+    },
+    "dhcp_prefix_length": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 30
+    }
+   }
+  }
+ },
+ "if": {
+  "properties": {
+   "state": {
+    "const": "connected"
+   }
+  }
+ },
+ "then": {
+  "required": [
+   "interface"
+  ]
+ },
+ "allOf": [
+  {
+   "if": {
+    "required": [
+     "mode"
+    ],
+    "properties": {
+     "mode": {
+      "const": "passthrough"
+     },
+     "state": {
+      "const": "connected"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "ipv4",
+     "mtu",
+     "handoff"
+    ]
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "handoff"
+    ]
+   },
+   "then": {
+    "required": [
+     "mode"
+    ],
+    "properties": {
+     "mode": {
+      "const": "passthrough"
+     },
+     "state": {
+      "const": "connected"
+     }
+    }
+   }
+  }
+ ]
+}

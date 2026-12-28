@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "work-packet": "B-KRN-01\u202607 / K5",
+  "status": "observed",
+  "job": "y5-210mu-emmc-kernel-20261129t030937z-7284",
+  "source-commit": "8c34ee6",
+  "native-artifacts": 72,
+  "independent-NAS-retrieval": "/Users/dee_uk/SuperConsole/scratch/y5-emmc-native-qualified-20261129/artifacts",
+  "all-artifact-hashes-verified": true,
+  "native-mmc-match": {
+    "version": 1,
+    "kernel-elf-sha256": "baf8fe02ca76b88480a6cd8f00c8e3582189d581d4433dce29f4af3a5aee6652",
+    "table": "msdc_of_ids",
+    "native-table-sha256": "d56c867dca04b74fd10a7bb9583e4c445e9a445b43e0d6ebd8d8ce06e5af5fe2",
+    "native-compatible-entries": 13,
+    "checked-nodes": [
+      {
+        "node": "/mmc@11230000",
+        "matched-compatible": "mediatek,mt6880-mmc"
+      },
+      {
+        "node": "/mmc@11240000",
+        "matched-compatible": "mediatek,mt6880-mmc"
+      }
+    ],
+    "native-relative-relocations-applied": 13,
+    "compiled-compatible-match-proven": true,
+    "runtime-binding-proven": false,
+    "hardware-qualified": false,
+    "dtb-sha256": "95ed1aa1d904e24cdf0a5db0fc9d984e4f1a043c5cd329dea3feb40a5ca26c7f"
+  },
+  "root-input": {
+    "version": 1,
+    "strategy": "lk-exact-root-substitution",
+    "root-seed-present": true,
+    "early-kernel-storage-requirements-built-in": true,
+    "native-partition-mappings-checked": 6,
+    "slot-root-selectors": {
+      "a": "/dev/mmcblk0p28",
+      "b": "/dev/mmcblk0p41"
+    },
+    "source-derived-input-qualified": true,
+    "matching-live-lk-binary-proven": false,
+    "firmware-admitted": false,
+    "hardware-qualified": false,
+    "deployment-authorised": false,
+    "dtb-sha256": "95ed1aa1d904e24cdf0a5db0fc9d984e4f1a043c5cd329dea3feb40a5ca26c7f",
+    "config-sha256": "e8456e30aef746c6e079e647158e62b0c6ee5d969be2caa5c09f507534982925",
+    "inventory-sha256": "266e34d59b357bd859da552ec8844252cdba49ca8ef0e4f3da71175622616aac",
+    "contract-sha256": "342c317b6a5597d1d8775143fbd2915fbed181ac373670c72272f6a1e50ce6bd",
+    "native-header-sha256": "84a88038d1dc0df6c03e5c7c59041db87cc94d2a8a5b10aa4500501fbcf97aab"
+  },
+  "module-count": 50,
+  "versioned-imports-matching": 2267,
+  "new-kernel-cohort-published": false,
+  "reproduction-qualified": false,
+  "MSDC-runtime-lifetime-selected": false,
+  "firmware-admitted": false,
+  "hardware-qualified": false,
+  "next": "Select explicit common native runtime lifetime consumer for MSDC only, compile and independently reproduce a separate Y5 storage cohort. Preserve all frozen targets."
+}

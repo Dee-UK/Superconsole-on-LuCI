@@ -1,0 +1,47 @@
+{
+ "contract": 3,
+ "features": {
+  "carriers": {
+   "state": "supported"
+  },
+  "cellLock": {
+   "max_slots": 1,
+   "modes": {
+    "LTE": "supported",
+    "NSA": "supported",
+    "SA": "unsupported"
+   },
+   "readback": true,
+   "state": "supported"
+  },
+  "scan": {
+   "reason": "data_session_active",
+   "state": "temporarily_unavailable"
+  },
+  "status": {
+   "state": "supported"
+  }
+ },
+ "measurements": {
+  "LTE": {
+   "duplex": "supported",
+   "rsrp": "supported",
+   "rx_paths": "supported",
+   "scheduling": "supported",
+   "traffic": "supported"
+  },
+  "NR_NSA": {
+   "rsrp": "temporarily_unavailable",
+   "scheduling": "unsupported",
+   "traffic": "supported"
+  },
+  "NR_SA": {
+   "mimo_configured": "supported",
+   "mimo_negotiated": "supported",
+   "rsrp": "supported",
+   "rx_paths": "supported"
+  }
+ },
+ "provider": "simulator",
+ "provider_version": "0.1.0"
+}

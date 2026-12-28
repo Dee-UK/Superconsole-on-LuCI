@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-29",
+  "work-packet": "B-BLD-13 existing controller / kernel capacity",
+  "evidence-class": "observed-controller-only-named-reclamation-after-complete-preservation",
+  "preservation-receipt": "superseded-full-kernel-workspace-preservation-20261129.json",
+  "jobs": [
+    {
+      "job": "er701-composed-kernel-20261127t214102z-8ffd",
+      "last-measured-workspace-bytes": 2794123264,
+      "controller-reclaimed": {
+        "at": 1795991141.763318,
+        "bytes": 2794123264,
+        "release_manifest_sha256": "16eaad1d4d2ca7a58d73fdaab1b4c232354e7ebce9368e4331084f4465399377",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "e5-250ma-sspm-alpha-20261128t002653z-1743",
+      "last-measured-workspace-bytes": 4010315776,
+      "controller-reclaimed": {
+        "at": 1795991147.452389,
+        "bytes": 4010315776,
+        "release_manifest_sha256": "a9862e747bdb45f95cb429415f4605e7f3d69e315656e7c2da4e885e034f8d56",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "e5-250ma-sspm-dsa-20261128t011026z-7a29",
+      "last-measured-workspace-bytes": 4017172480,
+      "controller-reclaimed": {
+        "at": 1795991153.756425,
+        "bytes": 4017172480,
+        "release_manifest_sha256": "8b6b073b53dcf954c5fe773c203cc5391a410a8d7728534ba3ff2c545df1be57",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-trial-20261128t031920z-39a7",
+      "last-measured-workspace-bytes": 4021563392,
+      "controller-reclaimed": {
+        "at": 1795991160.4008331,
+        "bytes": 4021563392,
+        "release_manifest_sha256": "b329cdc2b232162ce554a6fbeaca038cb11f13b2bafb7ab603a17c4aae18da00",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "y5-210mu-sspm-native-20261128t035811z-4de8",
+      "last-measured-workspace-bytes": 3980292096,
+      "controller-reclaimed": {
+        "at": 1795991166.900498,
+        "bytes": 3980292096,
+        "release_manifest_sha256": "72edd28f075479e55e8ff1a88dc58a3709759ab9c3fbc1c9d109a328fc2e6405",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "er701-rtl8189es-kernel-20261128t103049z-eb37",
+      "last-measured-workspace-bytes": 2892881920,
+      "controller-reclaimed": {
+        "at": 1795991171.013582,
+        "bytes": 2892881920,
+        "release_manifest_sha256": "cfa1cd9591bb839cf5cf45ff3385705adebf0095d22114daf3839b8f772f61d2",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "y5-210mu-storage-kernel-20261129t101902z-1863",
+      "last-measured-workspace-bytes": 3990200320,
+      "controller-reclaimed": {
+        "at": 1795991176.884497,
+        "bytes": 3990200320,
+        "release_manifest_sha256": "e84b5de1cdcdbdcbe7cc4d2ecea1694a6072366486e5fe6579b4cfd4ba5c7da2",
+        "why": "scbuild clean"
+      }
+    }
+  ],
+  "total-last-measured-bytes": 25706549248,
+  "full-source-and-unstripped-debug-state-exactly-restorable-from-private-NAS": true,
+  "original-immutable-release-archives-unchanged": true,
+  "latest-E5-cellular-and-MT6990-integrated-originals-retained": true,
+  "new-boot-success-original-and-reproduction-retained": true,
+  "all-other-failed-active-WED-state-unchanged": true
+}

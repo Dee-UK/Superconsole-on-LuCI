@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "status": "observed-native-userspace-regression-pass",
+  "owner": "principal / codex/y5-native-ppe-rx",
+  "scope": "Common firewall4 dynamic L3 device membership; synthetic radiod and links, actual native netifd/ucode/firewall4/nftables in existing scbuild VM namespaces",
+  "baseline": {
+    "netifd-source-commit": "cbb83a18",
+    "netifd-ubus-source-sha256": "3ae2788070d1b0160ffaca536d33bf7514c7c1c546e3067fc975173ab0646205",
+    "firewall4-source-commit": "b6e5157527d361f99ad52eaa6da273cb0f2dfd59",
+    "firewall4-module-sha256": "148ded17db6a8984e97875c8e60ed7e4ab4c475fbd84a31bba6b543190b4e524",
+    "authenticated-root-sha256": "78983dddc78ca8460f8e9b2b8dce9df5fac480d247b1a0725ee05612b98bb00b",
+    "omission-reproduced": true
+  },
+  "correction": {
+    "module-sha256": "65cf9ebecadd0c08820ecd90dacbfd72327f3b49e5181867f2c79b308f82f1f7",
+    "patch": "distribution/openwrt/patches/firewall4/001-dynamic-l3-offload-devices.patch",
+    "rule": "Preserve explicit device; otherwise use active l3_device",
+    "new-standard-package-release": 3,
+    "kernel-or-modem-policy-changed": false
+  },
+  "observed-cases": [
+    "Upstream omission with WAN up and only l3_device published",
+    "Corrected inclusion on the same live WAN",
+    "Removal on ordinary teardown",
+    "Replacement discovers new interface and removes the old name",
+    "Explicit underlying device remains preferred to a distinct L3 device"
+  ],
+  "qualification-log-sha256": "204d857011a2099fb08c2ce391387301e7624a318a343e2f74e8532a4125a103",
+  "native-package": {
+    "job": "superconsole-radiod-firewall4-apk-20261204t092124z-1bc2",
+    "manifest-sha256": "e9befd1b6f9e934758741a907e8c93c9b857aff6c9df7028121d43a002925ba7",
+    "identity": "firewall4-2025.03.17~b6e51575-r3",
+    "sdk-package-sha256": "74d6dcccd19ea85be62fdbae82a581edf69fa59701c6b49cf8a6c1996234b4d6",
+    "independently-streamed-artifacts-verified": 6,
+    "source-input": "superconsole-distribution-a6b369de6fc5",
+    "source-input-sha256": "f3ab472982ee57bb25a0f1bbd8647efcc10d5c2886bb4211c0706e3168912223",
+    "payload-module-matches-native-regression": true,
+    "publication-input-sha256": "a32c60aadb3b155c47d321a0d7551b8922c31e796f4f1c7d6ba52ae9068037dd",
+    "programme-signing": "passed; publication recorded below"
+  },
+  "programme-publication": {
+    "job": "superconsole-apk-publication-firewall4-20261204t092945z-8c77",
+    "manifest-sha256": "9096cb8695e44d95984e66a1a90cd229a148050cbf18d09e7a55dfa210506054",
+    "independently-streamed-artifacts-verified": 15,
+    "identity": "superconsole-development-v1",
+    "signed-apk-sha256": "c470f965743037dc11abc205b0c24cfa1a777bbc4217daa376043d92bf51986c",
+    "signed-index-sha256": "9bdf679d712069dbd40747522d5ab8f1812654a1c4c0da3e129ca2636491ea64",
+    "public-key-pem-sha256": "319e22fc74f35bb089b5f947237ca303f1bad36278e73d76182a12107200a6e4",
+    "native-signature-and-index-verification": true,
+    "independent-target-openwrt-apk-verification": true,
+    "payload-and-metadata-preserved": true,
+    "empty-trust-rejected": true,
+    "tampered-package-rejected": true,
+    "y5-handoff-comment": "https://github.com/Dee-UK/superconsole/issues/3#issuecomment-7407466286"
+  },
+  "live-device-installation": false,
+  "cellular-rx-qualified": false,
+  "hardware-offload-qualified": false,
+  "limitations": [
+    "Namespace test does not model a real modem, physical Ethernet or PPE",
+    "Package build/publication has its own exact artifact identities",
+    "MC7510 must preserve its retained-kernel dependency variant"
+  ]
+}

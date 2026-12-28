@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "packet": "B-HW-E5-06",
+  "observed-date": "2026-12-03",
+  "scope": "Preserved stock files and static disassembly only; no device access",
+  "stock-files": {
+    "lib/modules/5.4.238/stepmotor.ko": "3abd86069a49be0fb4e2085be58436bfac9c1d284df0fb478df8065681827dcb",
+    "usr/lib/libmotor.so": "436b0627d5c4cefce8b7b55fb5b378532dba51731474a268a239b762ae88b21e",
+    "usr/bin/signal_sniffer": "9bd60f4f299e1acd7d2bd77dd4274a834680d4f35d42aa8c5f81167de8261214",
+    "stock-dtb": "4492bb9bec4e33ba987506020b382fa202478539f3beaa4cbf2d5717733b8118"
+  },
+  "historical-allocation-proof": "qualification/kernel/evidence/e5-fan-source-binding-20261127.json",
+  "source-derived-controller": "/pinctrl@10005000",
+  "source-derived-stock-base": 268,
+  "phase-order": ["black", "yellow", "brown", "blue"],
+  "observed-stock-global-gpios": [349, 350, 272, 273],
+  "inferred-controller-relative-lines": [81, 82, 4, 5],
+  "observed-half-step-masks": [1, 3, 2, 6, 4, 12, 8, 9],
+  "observed-intervals-us": [800, 1000, 2000, 3000, 4000],
+  "observed-client-steps-per-requested-degree": 71,
+  "legacy-command": "u32 step count, u8 speed index, u8 direction; six bytes; exclusive open",
+  "legacy-module-load-authorised": false,
+  "native-board-binding-selected": false,
+  "motor-moved": false,
+  "live-hardware-access": false,
+  "unverified": [
+    "Fitted power-stage IC, electrical polarity and native runtime GPIO ownership",
+    "Mechanical direction, gearbox ratio, travel, end stops, home reference and holding requirements",
+    "Actual shaft movement versus commanded electrical steps",
+    "Native timing, PM, cancellation, GPIO error and open/unbind lifetime on a running kernel"
+  ]
+}

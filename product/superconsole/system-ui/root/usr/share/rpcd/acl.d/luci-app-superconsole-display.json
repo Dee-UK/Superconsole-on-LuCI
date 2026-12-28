@@ -1,0 +1,15 @@
+{
+	"luci-app-superconsole-display": {
+		"description": "Configure the optional signal display",
+		"read": {
+			"uci": [
+				"superconsole_display"
+			]
+		},
+		"write": {
+			"uci": [
+				"superconsole_display"
+			]
+		}
+	}
+}

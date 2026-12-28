@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "import": "IMP-0030",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "90f2b7efb36dc09915b825044436cfbfb2b066a1",
+  "byte_identical": false,
+  "purpose": "Offline bounded retained-instruction packet/device witnesses and typed current-header comparison, with existing installed QEMU; no Linux boot or module entry",
+  "files": [
+    {
+      "source_path": "device/mc7510-nft-compat/shared_fields54.c",
+      "source_blob": "c01faf693f5a695634349c286c08cb9bab83f357",
+      "source_sha256": "98645bd47feab6f2d7cc167aeacd2f91199def6565606d537a9f8c464ba9c9b4",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/packet/shared-fields.c",
+      "sha256": "98645bd47feab6f2d7cc167aeacd2f91199def6565606d537a9f8c464ba9c9b4",
+      "mode": "100644",
+      "transformation": "Byte-identical reviewed owned fixture; no target code, replacement headers or module loader."
+    },
+    {
+      "source_path": "device/mc7510-nft-compat/shared_fields_reference54.c",
+      "source_blob": "544cef99a438db4c2ab7cb1f1658ed244827d860",
+      "source_sha256": "cb919818ec1f0ff8d4aecc9fd040a85aa693293689970c04149ab40bbe49e8cd",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/packet/shared-reference.c",
+      "sha256": "cb919818ec1f0ff8d4aecc9fd040a85aa693293689970c04149ab40bbe49e8cd",
+      "mode": "100644",
+      "transformation": "Byte-identical reviewed owned fixture; no target code, replacement headers or module loader."
+    },
+    {
+      "source_path": "device/mc7510-module-abi/loader-start.S",
+      "source_blob": "f0df2b5984d6086d994940b5b7474c5dec4e5338",
+      "source_sha256": "4002b90fd8ca9e1f9b4f17baaec6138e56128d70cb78061167c1ecdeb4f2b30b",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/packet/fixture-start.S",
+      "sha256": "4002b90fd8ca9e1f9b4f17baaec6138e56128d70cb78061167c1ecdeb4f2b30b",
+      "mode": "100644",
+      "transformation": "Byte-identical reviewed owned fixture; no target code, replacement headers or module loader."
+    },
+    {
+      "source_path": "device/mc7510-native-root/qualification/qemu-launch.c",
+      "source_blob": "3e39e9dfe23062f2a87fcaa258be6ce69c6781e2",
+      "source_sha256": "6bcbf0391ba65e10191beba7759cfd05ebc826044a737c438eba1178565ee72a",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/packet/qemu-launch.c",
+      "sha256": "6bcbf0391ba65e10191beba7759cfd05ebc826044a737c438eba1178565ee72a",
+      "mode": "100644",
+      "transformation": "Byte-identical reviewed owned fixture; no target code, replacement headers or module loader."
+    },
+    {
+      "source_path": "device/mc7510-nft-compat/run_shared_fields54.py",
+      "source_blob": "d6637edb4ac744a25348ab4e26f612745636fd89",
+      "source_sha256": "4a8aa7b306eeea6050aa44965ab10d241f99891f56b185bc37ab995a12a128b8",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/packet/stock-witnesses.lock.json",
+      "sha256": "2f42fe42db20fa10fd079f88950d771ddb093dc7553cd09affe376e0b0ed8a59",
+      "mode": "100644",
+      "transformation": "Recover only exact two stock SHA-256 identities and three bounded relocation-free text entry offsets; new compiler/execution wrappers do not inherit earlier header ABI claims."
+    }
+  ]
+}

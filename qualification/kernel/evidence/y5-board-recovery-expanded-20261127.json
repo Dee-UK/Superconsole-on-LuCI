@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-27",
+  "work-packet": "B-KRN-01",
+  "scope": "Expanded read-only heritage raw/embedded FDT recovery; separately captured valid new Y5 input remains current",
+  "original-repository-modified": false,
+  "raw-scan": {
+    "all-object-count": 153659,
+    "blobs-inspected": 4313,
+    "byte-range": [
+      65536,
+      524288
+    ],
+    "valid-fdts": 20
+  },
+  "embedded-scan": {
+    "larger-blobs-inspected": 154,
+    "byte-range": [
+      524289,
+      134217728
+    ],
+    "valid-fdts": 3,
+    "gzip-prefix-limit": 268435456,
+    "gzip-streams-checked": 2
+  },
+  "exact-historical-target-recovered": false,
+  "private-candidate-archive": {
+    "id": "y5-recovered-git-board-candidates-v1",
+    "sha256": "8725076cc140f1a00f737b3fd8f7d92cb62c0be2c2be10bdd424450ffbef77fa",
+    "bytes": 550024,
+    "source-provenance": "Original Git blob and embedded byte-offset/size/hash reports included"
+  },
+  "board-identity-inferred-from-compatible": false,
+  "product-input-admission": false,
+  "new-traceable-input": "y5-installed-board-20261127",
+  "limits": [
+    "Not an exhaustive compressed-container/deleted-block search",
+    "Generic SoC/EVB compatibility is not physical Y5 board identity",
+    "Stock partition/boot archives outside these bounded sets remain independent recovery work"
+  ],
+  "hardware-qualified": false
+}

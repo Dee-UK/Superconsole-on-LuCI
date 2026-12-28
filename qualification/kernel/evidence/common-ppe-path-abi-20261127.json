@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "observed-date": "2026-11-27",
+  "work-packets": [
+    "B-PPE-01",
+    "B-PPE-02"
+  ],
+  "source-lock": "platform/kernel/common/ppe/compat/path-abi.lock.json",
+  "native-proofs": [
+    {
+      "job": "e5-250ma-ppe-path-abi-compile-20261127t184430z-ce18",
+      "source-commit": "ab4d5bcbae94850de2b883a949ed708cecf9dfcb",
+      "archive-manifest-sha256": "4acb6abf792d1b6c783b3e6c43f28cb22c89b6658beaff0e6bb84a1a2b2acbc5",
+      "artifact-count": 9,
+      "independent-nas-and-retrieval-verification": true,
+      "native-facts": {
+        "all-existing-layouts-and-values-identical": true,
+        "dev-offset": 8,
+        "mdma-enum": 6,
+        "mdma-size": 3,
+        "oversized-member-rejected": true,
+        "path-alignment": 8,
+        "path-size": 32,
+        "provider-enabled": false,
+        "union-offset": 16,
+        "version": 1
+      },
+      "native-object-rodata-facts": [
+        32,
+        8,
+        8,
+        16,
+        3,
+        6
+      ],
+      "native-object-executable-text-bytes": 0,
+      "compiler-warning-count": 0
+    },
+    {
+      "job": "er701-ppe-path-abi-compile-20261127t184434z-53d9",
+      "source-commit": "ab4d5bcbae94850de2b883a949ed708cecf9dfcb",
+      "archive-manifest-sha256": "eec0749bac53da7a7fc92e88bc159b76e065c38630c560649ee1ea6ddabe655b",
+      "artifact-count": 9,
+      "independent-nas-and-retrieval-verification": true,
+      "native-facts": {
+        "all-existing-layouts-and-values-identical": true,
+        "dev-offset": 8,
+        "mdma-enum": 6,
+        "mdma-size": 3,
+        "oversized-member-rejected": true,
+        "path-alignment": 8,
+        "path-size": 32,
+        "provider-enabled": false,
+        "union-offset": 16,
+        "version": 1
+      },
+      "native-object-rodata-facts": [
+        32,
+        8,
+        8,
+        16,
+        3,
+        6
+      ],
+      "native-object-executable-text-bytes": 0,
+      "compiler-warning-count": 0
+    }
+  ],
+  "scope": "Optional path metadata shape only; no product cohort selects this ABI yet",
+  "not-established": [
+    "Terminal forward-path walk, modem tuple ownership and host adapter integration",
+    "Complete profile/register/ENTRY_80B/reset contract or enabled provider",
+    "Old module compatibility; full exact cohort rebuild required before use"
+  ],
+  "provider-enabled": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

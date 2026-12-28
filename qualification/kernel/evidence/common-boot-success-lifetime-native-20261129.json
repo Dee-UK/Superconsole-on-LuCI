@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "work-packet": "KR-11 / common native boot-success lifecycle",
+  "evidence-class": "observed-native-object-API-and-modeled-lifetime-qualification",
+  "observed-date": "2026-11-29",
+  "families": [
+    {
+      "soc-family": "mt6890",
+      "job": "e5-250ma-boot-control-compile-20261129t215155z-0998",
+      "source": {
+        "branch": "codex/e5-ppe-dsa-readiness",
+        "commit": "8df63bc72d757c7921b7d897749d9bcbdba6bb5e",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+        },
+        "tree": "6a5032e2856203ec35ea677649c04264984a4270"
+      },
+      "native-result": {
+        "version": 1,
+        "scope": "Native built-in object/API compilation only",
+        "objects": {
+          "lk-ab0.o": "42f5f1dd43f25f7ee9e3637d98442ecb7ea9b7ea2065b158730b815ad192807e",
+          "transaction.o": "f3a8710f5357eb60307e9c24a046f57109472e8474d67a8634a0708d1a1991be",
+          "control.o": "d727be04738136dffc8342e2edbc022255e690e776938ab8f33601bb2bb1997a",
+          "native-nvmem.o": "4fc6fb706c9fd02c613e881a567433e77056ee5c8dcb61e584874520d357765d",
+          "boot-control-api.o": "8a8ede8a73e6f98192010d715b450ba2c3f9a4ac48fb610e184d01ac6228b4f2"
+        },
+        "compiler-warnings": 0,
+        "internal-API-imports-resolved": true,
+        "native-NVMEM-registration-import-observed": true,
+        "native-NVMEM-registration-import": "nvmem_register",
+        "full-kernel-link-qualified": false,
+        "NAND-transport-implemented": false,
+        "cohort-or-DT-activated": false,
+        "ordinary-MTD-protection-changed": false,
+        "hardware-accessed": false
+      },
+      "native-lifetime": {
+        "version": 1,
+        "actual-frontend-lifetime-cases": 36,
+        "unsafe-controls-rejected": 2,
+        "sanitizers": false,
+        "source-sha256": {
+          "native-nvmem.c": "7a1c796d4775cd92e750d710d3ade606c1efd9829aeda1a890c58b946d49e9ed",
+          "native-nvmem.h": "5c7a3ca583ee39d0c86d25dd5efafa0513d825db2032b153f727893a868a29b1",
+          "lifetime-model.c": "8fd4017fd31a62ec3868abef895f10a7f649803fc19a56364fbf361eca35c494"
+        },
+        "concurrent-host-request-stop-exercised": true,
+        "retained-consumers-tested": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "native-device-NVMEM-references-and-backing-IO": "modeled; not whole Linux runtime qualification",
+        "hardware-accessed": false
+      },
+      "request-model": {
+        "version": 1,
+        "work-packet": "B-PLAT-02 / SC-KERNEL KR-11",
+        "source-sha256": {
+          "control.c": "d93a2f1346292f1b3dbe802c56f749be02e97b9ca2785c636e9e6c807f5cf98c",
+          "control.h": "0ed16aeee1f61b610b607b5164a2a7c225ce70fadd179a006e48562f3f475a34",
+          "control-model.c": "bc2b4919c1e74c1b27ed6e0668c91bf9cb4f58ed75183230d408fcf0bf12dd54",
+          "native-nvmem.c": "7a1c796d4775cd92e750d710d3ade606c1efd9829aeda1a890c58b946d49e9ed",
+          "native-nvmem.h": "5c7a3ca583ee39d0c86d25dd5efafa0513d825db2032b153f727893a868a29b1",
+          "Kconfig": "bf252ed5d0d3bcd088c375ed4cd4950a259ab6ff9a51cc646343f399afdc127c",
+          "Makefile": "a119c6bda475b1af598061595fcca75f9562da59485bfef031321e2785975da5"
+        },
+        "request-query-cases-per-error-sign": 1068,
+        "error-signs-tested": [
+          -1,
+          1
+        ],
+        "unsafe-controls-rejected": 6,
+        "sanitizers": false,
+        "one-byte-NVMEM-contract-version": 1,
+        "invalid-requests-touch-no-backend": true,
+        "query-calls-no-write-scope-or-media-writer": true,
+        "native-NVMEM-source-prepared": true,
+        "native-NVMEM-API-compiled": false,
+        "native-NAND-transport-implemented": false,
+        "profile-or-Kbuild-activated": false,
+        "ordinary-MTD-protection-changed": false,
+        "hardware-accessed": false,
+        "frozen-cohort-changed": false,
+        "deployment-authorised": false
+      },
+      "independent-NAS-verification": {
+        "job": "e5-250ma-boot-control-compile-20261129t215155z-0998",
+        "manifest-sha256": "d5f6d1f5b5183f76ba8cf713292abc6ac53caf4c3830008687b89b0d8ae16ba1",
+        "all-native-artifacts-and-manifest-independently-NAS-read-back-and-hashed": true,
+        "archive-SHA256SUMS-independently-compared": true,
+        "artifact-sums": {
+          "BUILD-STATUS.txt": "733b37c7ec3462999d2a24999181efe7d4c87330d9b41e5c51a3f4705c65c9e3",
+          "boot-control-api.o": "8a8ede8a73e6f98192010d715b450ba2c3f9a4ac48fb610e184d01ac6228b4f2",
+          "boot-control-request-model.json": "e547b0a4963f0b67162dbb6d908320bc4539680f1facb7c06b72aae686de388a",
+          "boot-control-source.json": "aa6c26a1bf795f9b2073b4ff5e1c02f972b47c6538b51f871c1e81730e9d7089",
+          "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+          "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+          "control.log": "8fa74080ceab44f602b05df25778010e65183985e1fad8d687dd4aee9cf09a55",
+          "control.o": "d727be04738136dffc8342e2edbc022255e690e776938ab8f33601bb2bb1997a",
+          "kernel.config": "5b6a0a1189ea15b94eaf21559eb9e8476b62ee8569dc866f9fe76a40dde6edd3",
+          "lifetime.log": "f20cdb6f5d4814702ab8eeb16c22e1de80d024eaf4fa24d8d310babfaf8a3f51",
+          "lk-ab0.log": "2be70dae0d454ecfebfbcf4a3322abffda1c3ae6f7cba2de6c195c1b6eb7be97",
+          "lk-ab0.o": "42f5f1dd43f25f7ee9e3637d98442ecb7ea9b7ea2065b158730b815ad192807e",
+          "native-boot-control-api.json": "0bf47645fcbf129d24574f222b4c760d10c50e526a5b09780909258e616ab072",
+          "native-imports.txt": "6750c0b5fd65764878fa6fef592892a693f2bddf6c2a960de4b69b2af3bf2926",
+          "native-nvmem.log": "0f72e9d09a6d29d95fb708653f3a04b050e95ee1765b29f9927b1476babf9e09",
+          "native-nvmem.o": "4fc6fb706c9fd02c613e881a567433e77056ee5c8dcb61e584874520d357765d",
+          "prepare.log": "9384a7c73add0d4145e7a4d4f9730958e207f0ed9aca8c56eaa0287cebf83ae9",
+          "provider-lifetime.json": "1a703a8a9705785f0af6c4665d34daea5ff2e175ee078ac99ab285573d4ef66e",
+          "request-model.log": "8ffbc22652ebcac2a27c5bda4588a4787bd5a24f36561e00d167e840d0304ea5",
+          "transaction.log": "ea0af45cae22af13403bcaea4b77c75d5118b2192d5a5e74a1c5b29f7bb65096",
+          "transaction.o": "f3a8710f5357eb60307e9c24a046f57109472e8474d67a8634a0708d1a1991be"
+        }
+      },
+      "workspace-reclaimed": true
+    },
+    {
+      "soc-family": "mt6990",
+      "job": "er701-boot-control-compile-20261129t215151z-7b6c",
+      "source": {
+        "branch": "codex/e5-ppe-dsa-readiness",
+        "commit": "8df63bc72d757c7921b7d897749d9bcbdba6bb5e",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+        },
+        "tree": "6a5032e2856203ec35ea677649c04264984a4270"
+      },
+      "native-result": {
+        "version": 1,
+        "scope": "Native built-in object/API compilation only",
+        "objects": {
+          "lk-ab0.o": "2505af28a9c6803ef8fa941cd438cab9e6469cfada1fa5c060db185b7448b723",
+          "transaction.o": "438f63e519b4b40a8ec81304afa6f811a9259482bbff732db5ea811cb34ea23d",
+          "control.o": "38fb7316bee5f42663517626100c8ae3532e2b429913b96b60aa6a1fd14e0edb",
+          "native-nvmem.o": "62ee656a3d8c80f2d255b7db219732f5a62658ea859237d54993096c0ed87b66",
+          "boot-control-api.o": "c523abdef1dd163e74d381c9b852f672ff0c8cf96245bc5df3e8d69f7600d9b2"
+        },
+        "compiler-warnings": 0,
+        "internal-API-imports-resolved": true,
+        "native-NVMEM-registration-import-observed": true,
+        "native-NVMEM-registration-import": "nvmem_register",
+        "full-kernel-link-qualified": false,
+        "NAND-transport-implemented": false,
+        "cohort-or-DT-activated": false,
+        "ordinary-MTD-protection-changed": false,
+        "hardware-accessed": false
+      },
+      "native-lifetime": {
+        "version": 1,
+        "actual-frontend-lifetime-cases": 36,
+        "unsafe-controls-rejected": 2,
+        "sanitizers": false,
+        "source-sha256": {
+          "native-nvmem.c": "7a1c796d4775cd92e750d710d3ade606c1efd9829aeda1a890c58b946d49e9ed",
+          "native-nvmem.h": "5c7a3ca583ee39d0c86d25dd5efafa0513d825db2032b153f727893a868a29b1",
+          "lifetime-model.c": "8fd4017fd31a62ec3868abef895f10a7f649803fc19a56364fbf361eca35c494"
+        },
+        "concurrent-host-request-stop-exercised": true,
+        "retained-consumers-tested": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "native-device-NVMEM-references-and-backing-IO": "modeled; not whole Linux runtime qualification",
+        "hardware-accessed": false
+      },
+      "request-model": {
+        "version": 1,
+        "work-packet": "B-PLAT-02 / SC-KERNEL KR-11",
+        "source-sha256": {
+          "control.c": "d93a2f1346292f1b3dbe802c56f749be02e97b9ca2785c636e9e6c807f5cf98c",
+          "control.h": "0ed16aeee1f61b610b607b5164a2a7c225ce70fadd179a006e48562f3f475a34",
+          "control-model.c": "bc2b4919c1e74c1b27ed6e0668c91bf9cb4f58ed75183230d408fcf0bf12dd54",
+          "native-nvmem.c": "7a1c796d4775cd92e750d710d3ade606c1efd9829aeda1a890c58b946d49e9ed",
+          "native-nvmem.h": "5c7a3ca583ee39d0c86d25dd5efafa0513d825db2032b153f727893a868a29b1",
+          "Kconfig": "bf252ed5d0d3bcd088c375ed4cd4950a259ab6ff9a51cc646343f399afdc127c",
+          "Makefile": "a119c6bda475b1af598061595fcca75f9562da59485bfef031321e2785975da5"
+        },
+        "request-query-cases-per-error-sign": 1068,
+        "error-signs-tested": [
+          -1,
+          1
+        ],
+        "unsafe-controls-rejected": 6,
+        "sanitizers": false,
+        "one-byte-NVMEM-contract-version": 1,
+        "invalid-requests-touch-no-backend": true,
+        "query-calls-no-write-scope-or-media-writer": true,
+        "native-NVMEM-source-prepared": true,
+        "native-NVMEM-API-compiled": false,
+        "native-NAND-transport-implemented": false,
+        "profile-or-Kbuild-activated": false,
+        "ordinary-MTD-protection-changed": false,
+        "hardware-accessed": false,
+        "frozen-cohort-changed": false,
+        "deployment-authorised": false
+      },
+      "independent-NAS-verification": {
+        "job": "er701-boot-control-compile-20261129t215151z-7b6c",
+        "manifest-sha256": "ff862bf6584a210f3b44697ea5202b32b4cdfcebcf63dd47cf3b4ab16ca660c2",
+        "all-native-artifacts-and-manifest-independently-NAS-read-back-and-hashed": true,
+        "archive-SHA256SUMS-independently-compared": true,
+        "artifact-sums": {
+          "BUILD-STATUS.txt": "733b37c7ec3462999d2a24999181efe7d4c87330d9b41e5c51a3f4705c65c9e3",
+          "boot-control-api.o": "c523abdef1dd163e74d381c9b852f672ff0c8cf96245bc5df3e8d69f7600d9b2",
+          "boot-control-request-model.json": "e547b0a4963f0b67162dbb6d908320bc4539680f1facb7c06b72aae686de388a",
+          "boot-control-source.json": "aa6c26a1bf795f9b2073b4ff5e1c02f972b47c6538b51f871c1e81730e9d7089",
+          "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+          "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+          "control.log": "8fa74080ceab44f602b05df25778010e65183985e1fad8d687dd4aee9cf09a55",
+          "control.o": "38fb7316bee5f42663517626100c8ae3532e2b429913b96b60aa6a1fd14e0edb",
+          "kernel.config": "c74e43278c2a86215fc0e896aace4591f2b839d6515b3a74d57d242f55716cca",
+          "lifetime.log": "f20cdb6f5d4814702ab8eeb16c22e1de80d024eaf4fa24d8d310babfaf8a3f51",
+          "lk-ab0.log": "2be70dae0d454ecfebfbcf4a3322abffda1c3ae6f7cba2de6c195c1b6eb7be97",
+          "lk-ab0.o": "2505af28a9c6803ef8fa941cd438cab9e6469cfada1fa5c060db185b7448b723",
+          "native-boot-control-api.json": "bff971bca2bd59874348f4515d72fa3310749f956003610cd5ca673bc21022d6",
+          "native-imports.txt": "6750c0b5fd65764878fa6fef592892a693f2bddf6c2a960de4b69b2af3bf2926",
+          "native-nvmem.log": "0f72e9d09a6d29d95fb708653f3a04b050e95ee1765b29f9927b1476babf9e09",
+          "native-nvmem.o": "62ee656a3d8c80f2d255b7db219732f5a62658ea859237d54993096c0ed87b66",
+          "prepare.log": "0cc8cde4892b4823d4b11945c534933beebad846d9c83e575cc9f11b3d231b76",
+          "provider-lifetime.json": "1a703a8a9705785f0af6c4665d34daea5ff2e175ee078ac99ab285573d4ef66e",
+          "request-model.log": "8ffbc22652ebcac2a27c5bda4588a4787bd5a24f36561e00d167e840d0304ea5",
+          "transaction.log": "ea0af45cae22af13403bcaea4b77c75d5118b2192d5a5e74a1c5b29f7bb65096",
+          "transaction.o": "438f63e519b4b40a8ec81304afa6f811a9259482bbff732db5ea811cb34ea23d"
+        }
+      },
+      "workspace-reclaimed": true
+    }
+  ],
+  "host-sanitizer-lifetime": {
+    "version": 1,
+    "actual-frontend-lifetime-cases": 36,
+    "unsafe-controls-rejected": 2,
+    "sanitizers": true,
+    "source-sha256": {
+      "native-nvmem.c": "7a1c796d4775cd92e750d710d3ade606c1efd9829aeda1a890c58b946d49e9ed",
+      "native-nvmem.h": "5c7a3ca583ee39d0c86d25dd5efafa0513d825db2032b153f727893a868a29b1",
+      "lifetime-model.c": "8fd4017fd31a62ec3868abef895f10a7f649803fc19a56364fbf361eca35c494"
+    },
+    "concurrent-host-request-stop-exercised": true,
+    "retained-consumers-tested": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "native-device-NVMEM-references-and-backing-IO": "modeled; not whole Linux runtime qualification",
+    "hardware-accessed": false
+  },
+  "logical-NVMEM-contract-version": 1,
+  "late-consumers-refused-before-backing-access": true,
+  "native-logical-provider-does-not-acquire-WP-GPIO": true,
+  "hardware-accessed": false,
+  "full-kernel-link-qualified": false,
+  "board-or-cohort-selected": false,
+  "frozen-cohorts-changed": false,
+  "WED-resumed": false
+}

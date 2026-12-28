@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "observed-date": "2026-12-03",
+  "scope": "Common source and disposable native netifd fixture, not device qualification",
+  "work-packets": [
+    "B-RAD-04",
+    "B-RAD-09",
+    "B-PLAT-01"
+  ],
+  "native-netifd": {
+    "contributor": "MC7510 session existing retained-root fixture",
+    "record": "https://github.com/Dee-UK/superconsole/issues/4#issuecomment-7381184413",
+    "initial-SIM-ready-restores-WAN-without-ifup": true,
+    "failed-attempt-spacing-seconds": 5.1,
+    "active-loss-withdraws-address-and-default-route": true,
+    "fresh-ready-restores-active-loss-without-restart": true,
+    "administrative-down-cancels-pending-retry": true,
+    "no-activation-after-cancellation-on-ready": true,
+    "PIN-wait-only-passive-reads": true,
+    "stale-ready-refused": true,
+    "fresh-ready-resumes-locked-wait": true,
+    "live-device-contact": false,
+    "retained-root-sha256": "78983dddc78ca8460f8e9b2b8dce9df5fac480d247b1a0725ee05612b98bb00b",
+    "snapshot-sha256": {
+      "cellular.sh": "8778bf7f69e115a080ef47ff5565b359d4ba2fe71c732b88f597c355048f3e06",
+      "cellular-session-monitor": "25d84c7e7ac97fc632a09ca221fb1ae4244b57917d89bc7bf8129ab5e73dceac",
+      "cellular-handoff-monitor": "0567372886b28499570854c7a6df7e709e9dcdc52b19175f29b323827f9b3c9b",
+      "native-netifd-backoff.log": "e8e17f156e33bd00ece537763a217d7864f550fb45595906102fb9ba72647cd5",
+      "run.sh": "71eb407dbce68b0725f9ab4342c1938a3691e2366b99e48f4127a7ddddfd44e4"
+    },
+    "current-source-difference": "cellular.sh additionally treats provider runtime stopping as confirmed loss; only this case alternative changed. Both workers byte-identical; passed retry/cancellation/PIN code unchanged."
+  },
+  "source-checks": {
+    "actual-shell-start-guard-states": 11,
+    "only-native-INVALID-GATED-admitted": true,
+    "focused-Go-cases-pass": true,
+    "API-schema-cases-pass": true,
+    "final-full-release-operator-gates": "pending final current-source push gates; focused cases pass",
+    "native-SDK-and-RPC": "pending",
+    "signed-packages": "pending"
+  },
+  "candidate-versions": {
+    "superconsole-radiod": "0.2.0-r9",
+    "superconsole-core": "0.2.0-r11",
+    "superconsole-cellular-netifd": "1.2.0-r5",
+    "modem-runtime-rg500l": "1.0.0-r4"
+  },
+  "hardware-qualification": {
+    "SIM-insert-remove-and-traffic": "pending",
+    "naturally-GATED-restart": "pending",
+    "assertion-recovery": "pending",
+    "abnormal-states": "only source-proven startable states selected; unqualified mechanisms unavailable"
+  },
+  "original-assertion-trigger": "unestablished; distinct from identified recovery admission and status defects",
+  "frozen-kernel-cohorts-unchanged": true,
+  "WED-parked": true
+}

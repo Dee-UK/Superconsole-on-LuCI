@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "job": "mc7510-nft-reference-20261129t114624z-ba57",
+  "source": {
+    "branch": "codex/mc7510-official-source",
+    "commit": "6d405016c4ff798dfe439ff2191d027c7124a2fe",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-mc7510-official-source"
+    },
+    "tree": "8c5d4f947a7eabb6c1325197790409a33f74fb85"
+  },
+  "observed": {
+    "independently-NAS-verified-artifacts": 6,
+    "artifact-sums": {
+      "BUILD-STATUS.txt": "53650e7fbcad3776275e47d68778cbcd5914af921616e487d733b07f5fd78875",
+      "legacy-nft-reference.json": "53b03f32d2bec8a4780030994903bfc79deeab1c93a6bb5ad96308d14f9046e9",
+      "module-export-test-policy.json": "4fc0157b149758afe21315c58a359ecfc66ca6bcd7830198177478d7f8942443",
+      "module-export-tests.txt": "b369d8859283c291546ea6dff99cf48952cad5b2f6ee697e728b1a6bcf3e1c6c",
+      "nft-reference-test-policy.json": "509f5642ae78a38276f0e559e113812f378f57f251a5f520beba7fd7902c4b91",
+      "nft-reference-tests.txt": "e5cf0ffe970d7d3a2a166ecd59ad34f695c35be9494ad6af53f1fa190bf580c4"
+    },
+    "archive-manifest-sha256": "8b13f174b940320b2485dae9bb4c8d4174e8a07d2740e52815fb267d3644251e",
+    "host-replay-byte-identical": true,
+    "kernel-image-sha256": "7887dc8ee7d423085672f55d349c0b698462b4224be31620e5d0b819e1fa50f7",
+    "embedded-config-sha256": "2059b3d190019d1e586946b654aa3ece26d164aad8b9a0ae2612273ed8b98362",
+    "core-sha256": "ef9d76077f3e30ab5f39738b23de84579ae61d09d72557a9a193be953db87b32",
+    "provider-sha256": "996ac19a546a16c75c66624cbeae1d371e852137efb4c2d295ef19eab15f4121",
+    "core-imports": 124,
+    "stock-kernel-core-imports": 116,
+    "stock-nfnetlink-core-imports": 8,
+    "provider-imports": 27,
+    "provider-exports": 8,
+    "complete-positive-symbol-reference-closure": true,
+    "regression-tests": 10,
+    "localised-defined-provider-symbols-supported": true,
+    "native-export-value-name-relocations-checked": true,
+    "optional-native-namespace-relocation-supported": true,
+    "CRC-validations": 0
+  },
+  "historical-acceptance": {
+    "source": "provenance/IMP-0022-mc7510-nft-reference-facts.json",
+    "scope": "15 November: exact empty-core load/ordinary unload and separate dormant table/regular-chain transactions; no rules, packet hooks, NAT or fw4 activation"
+  },
+  "inference": "Exact symbol dependencies are resolved; this does not qualify additional shared C layouts, packet evaluation, NAT or complete fw4.",
+  "unverified": [
+    "Remaining active-packet/device/trace and IPv6 FIB/ECMP ABI semantics",
+    "Full fw4 generated-rule feature coverage",
+    "Legacy vendor flow invalidation/reinjection and coexistence",
+    "New module loading and physical runtime qualification"
+  ],
+  "kernel-replacement": false,
+  "full-fw4-qualified": false,
+  "new-module-admission": false,
+  "hardware-accessed": false,
+  "deployment-authorised": false,
+  "workspace-reclaimed-after-verified-archive": true,
+  "new-retention-pin-required": false
+}

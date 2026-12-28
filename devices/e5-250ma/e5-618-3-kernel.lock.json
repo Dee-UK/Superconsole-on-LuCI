@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "status": "frozen",
+  "integration-target": "platform-alpha",
+  "cohort-id": "e5-6.18.44-sc-mt6890.3",
+  "manifest": "platform/kernel/mt6890/cohorts/e5-618-3.json",
+  "manifest-sha256": "6293a05603fc59435b2c12032b21ede05b2a6d39c6e5b6870afd42e2cfd52d10",
+  "cas": {
+    "id": "e5-6.18.44-sc-mt6890.3",
+    "sha256": "b726c0fdce46262d5e80263be76948f265a899883c01c6838c4079369eadf0fc",
+    "bytes": 22784000,
+    "format": "tar",
+    "private": true,
+    "release-directory": "cohort"
+  },
+  "contract-version": 3,
+  "admission-stage": "kernel-input",
+  "qualification-target": "platform-alpha",
+  "verifier-source-commit": "22c153695629befabc658bc96824e07ae56707c6",
+  "binary-source-cohort": "e5-250ma-linux618-kernel-20261220t131945z-7b19",
+  "compiler-source-commit": "888003706b2aec7f0283232892782c296d9b5cff",
+  "original-scbuild-job": "e5-250ma-linux618-kernel-20261220t131945z-7b19",
+  "kernel-release": "6.18.44-sc-mt6890.3",
+  "kernel-image-sha256": "4591b65cc5a54650667d261d855f7bde602bdb24ef5f6121cf2d1f060d0b3012",
+  "module-cohort-sha256": "1611ae49b0b9dee5584ba7d10d9f96399ba1f2686e20e3ea796214b0538195df",
+  "device-tree-artifacts": [
+    "kernel-runtime-calibration.dtb",
+    "kernel-runtime-calibration.dtimg"
+  ],
+  "runtime-kernel-notes-sha256": "47f81c5e211ac9bc090f3c96831559fe2e68605a441b95bb8246e28a93f3eb36",
+  "consumer-contracts": {
+    "hardware-identity": "1363a54c238a559c40adf37f9e00e53d3c49fb72d58567e27cf182c100377f61",
+    "wireless-calibration": "fd6708b081ecd9a75b8256592436d511cb83614bf52f3739e762f178de272def",
+    "wireless-firmware": "2984d8d08f2ba5a5076b40c1e4f820c762c61f0c2d03313774f1e6909374052e",
+    "ethernet-switch": "d0b0f0ecb0fe27314874a7bb5ec3d5e13c7601a904ba4d30c2a38aaaaf158a38"
+  },
+  "runtime-image-admission-required": true,
+  "required-runtime-checks": [
+    "calibration-chip-and-factory-mac",
+    "calibration-exact-size",
+    "calibration-missing-invalid-refused",
+    "calibration-precal-policy",
+    "factory-read-only",
+    "identity-collisions-observable",
+    "identity-existing-uci-preserved",
+    "identity-stable-physical-roles",
+    "kernel-notes-consumer-checked",
+    "native-fstools-contract-checked",
+    "switch-dsa-native-topology",
+    "switch-dsa-physical-identity",
+    "virtual-cellular-unchanged"
+  ],
+  "assembly-version": 3,
+  "hardware-identity-version": 2,
+  "runtime-image-version": 2,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

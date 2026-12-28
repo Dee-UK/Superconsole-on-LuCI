@@ -1,0 +1,52 @@
+--- a/applications/luci-app-package-manager/Makefile
++++ b/applications/luci-app-package-manager/Makefile
+@@ -9,0 +10 @@
++PKG_VERSION:=26.361.00001
+--- a/applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js
++++ b/applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js
+@@ -103 +103 @@
+-let currentDisplayMode = 'available'
++let currentDisplayMode = isReadonlyView ? 'installed' : 'available';
+@@ -1140,0 +1141,15 @@
++	const helper = '/usr/libexec/package-manager-call';
++	function list(action) {
++		// Sealed views can expose rpcd's ACL-checked reads without a CGI endpoint.
++		// Keep the streaming path for writable views and lists beyond rpcd's limit.
++		const stream = () => fs.exec_direct(helper, [ action ]);
++		if (!isReadonlyView)
++			return stream();
++
++		return fs.exec(helper, [ action ]).then(result => {
++			if (result.code !== 0 || !result.stdout)
++				return stream();
++			return result.stdout;
++		}, stream);
++	}
++
+@@ -1142,3 +1157,3 @@
+-		callMountPoints(),
+-		fs.exec_direct('/usr/libexec/package-manager-call', [ 'list-available' ]),
+-		fs.exec_direct('/usr/libexec/package-manager-call', [ 'list-installed' ])
++		L.resolveDefault(callMountPoints(), []),
++		list('list-available'),
++		list('list-installed')
+@@ -1188 +1203 @@
+-		return downloadLists();
++		return L.resolveDefault(downloadLists(), null);
+@@ -1191,0 +1207,6 @@
++		if (!listData)
++			return E('div', {}, [
++				E('h2', {}, _('Software')),
++				E('p', { 'role': 'alert' }, _('Unable to read the package lists. Check your access and reload this page.'))
++			]);
++
+@@ -1199 +1220,3 @@
+-			E('div', { 'class': 'cbi-map-descr' }, [
++			E('div', { 'class': 'cbi-map-descr' }, isReadonlyView
++				? _('Read-only access. You can inspect packages here.')
++				: [
+@@ -1285,2 +1308,2 @@
+-				E('li', { 'data-mode': 'available', 'class': 'available cbi-tab', 'click': handleMode }, E('a', { 'href': '#' }, [ _('Available') ])),
+-				E('li', { 'data-mode': 'installed', 'class': 'installed cbi-tab-disabled', 'click': handleMode }, E('a', { 'href': '#' }, [ _('Installed') ])),
++				E('li', { 'data-mode': 'available', 'class': isReadonlyView ? 'available cbi-tab-disabled' : 'available cbi-tab', 'click': handleMode }, E('a', { 'href': '#' }, [ _('Available') ])),
++				E('li', { 'data-mode': 'installed', 'class': isReadonlyView ? 'installed cbi-tab' : 'installed cbi-tab-disabled', 'click': handleMode }, E('a', { 'href': '#' }, [ _('Installed') ])),

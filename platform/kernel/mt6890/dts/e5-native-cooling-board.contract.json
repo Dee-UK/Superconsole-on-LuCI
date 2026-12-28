@@ -1,0 +1,502 @@
+{
+  "version": 3,
+  "input-sha256": "db0a05ad84bfd09e657f5665db09add27714ca0ee6f4755d58de091bccaeef9f",
+  "require": [
+    {
+      "node": "/nfi@11005000",
+      "property": "compatible",
+      "value-hex": "6d6564696174656b2c6d74363838302d6e666300"
+    },
+    {
+      "node": "/nfi@11005000",
+      "property": "reg",
+      "value-hex": "0000000011005000000000000000100000000000110060000000000000001000"
+    },
+    {
+      "node": "/nfi@11005000",
+      "property": "status",
+      "value-hex": "6f6b617900"
+    },
+    {
+      "node": "/fan",
+      "property": "cooling-levels",
+      "value-hex": "000000ff"
+    },
+    {
+      "node": "/thermal-zones/soc_dram_ntc",
+      "property": "thermal-sensors",
+      "value-hex": "0000002e"
+    },
+    {
+      "node": "/thermal-zones/soc_dram_ntc",
+      "property": "polling-delay",
+      "value-hex": "000003e8"
+    },
+    {
+      "node": "/thermal-zones/soc_dram_ntc",
+      "property": "polling-delay-passive",
+      "value-hex": "000003e8"
+    },
+    {
+      "node": "/thermal-zones/nrpa_ntc",
+      "property": "thermal-sensors",
+      "value-hex": "0000002f"
+    },
+    {
+      "node": "/thermal-zones/nrpa_ntc",
+      "property": "polling-delay",
+      "value-hex": "000003e8"
+    },
+    {
+      "node": "/thermal-zones/nrpa_ntc",
+      "property": "polling-delay-passive",
+      "value-hex": "000003e8"
+    },
+    {
+      "node": "/thermal-zones/ltepa_ntc",
+      "property": "thermal-sensors",
+      "value-hex": "00000032"
+    },
+    {
+      "node": "/thermal-zones/ltepa_ntc",
+      "property": "polling-delay",
+      "value-hex": "000003e8"
+    },
+    {
+      "node": "/thermal-zones/ltepa_ntc",
+      "property": "polling-delay-passive",
+      "value-hex": "000003e8"
+    },
+    {
+      "node": "/thermal-zones/rf_ntc",
+      "property": "thermal-sensors",
+      "value-hex": "00000035"
+    },
+    {
+      "node": "/thermal-zones/rf_ntc",
+      "property": "polling-delay",
+      "value-hex": "000003e8"
+    },
+    {
+      "node": "/thermal-zones/rf_ntc",
+      "property": "polling-delay-passive",
+      "value-hex": "000003e8"
+    },
+    {
+      "node": "/thermal-zones/pmic",
+      "property": "thermal-sensors",
+      "value-hex": "00000036"
+    },
+    {
+      "node": "/thermal-zones/pmic",
+      "property": "polling-delay",
+      "value-hex": "000003e8"
+    },
+    {
+      "node": "/thermal-zones/pmic",
+      "property": "polling-delay-passive",
+      "value-hex": "000003e8"
+    }
+  ],
+  "delete": [],
+  "set": [
+    {
+      "node": "/fan",
+      "property": "cooling-levels",
+      "value-hex": "0000004d00000099000000ff"
+    },
+    {
+      "node": "/fan",
+      "property": "phandle",
+      "value-hex": "000000cc"
+    }
+  ],
+  "forbid-embedded-unit-identity": true,
+  "create-nodes": [
+    {
+      "node": "/nfi@11005000/boot-control",
+      "properties": [
+        {
+          "property": "compatible",
+          "value-hex": "6d6564696174656b2c6c6b2d6162302d6e616e647800"
+        },
+        {
+          "property": "mediatek,partition-label",
+          "value-hex": "6d69736300"
+        },
+        {
+          "property": "mediatek,partition-offset",
+          "value-hex": "0000000000700000"
+        },
+        {
+          "property": "mediatek,partition-size",
+          "value-hex": "0000000000100000"
+        },
+        {
+          "property": "mediatek,record-offset",
+          "value-hex": "00000800"
+        },
+        {
+          "property": "mediatek,acknowledge-slots",
+          "value-hex": "00000001"
+        },
+        {
+          "property": "status",
+          "value-hex": "6f6b617900"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/soc_dram_ntc/cooling-maps",
+      "properties": []
+    },
+    {
+      "node": "/thermal-zones/soc_dram_ntc/trips/fan-medium",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000d6d8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000cd"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/soc_dram_ntc/cooling-maps/fan-medium",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000cd"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cc0000000100000001"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/soc_dram_ntc/trips/fan-full",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000fde8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000ce"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/soc_dram_ntc/cooling-maps/fan-full",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000ce"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cc0000000200000002"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/nrpa_ntc/trips/fan-medium",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000d6d8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000cf"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/nrpa_ntc/cooling-maps/fan-medium",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000cf"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cc0000000100000001"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/nrpa_ntc/trips/fan-full",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000fde8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000d0"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/nrpa_ntc/cooling-maps/fan-full",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000d0"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cc0000000200000002"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/ltepa_ntc/trips/fan-medium",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000d6d8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000d1"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/ltepa_ntc/cooling-maps/fan-medium",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000d1"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cc0000000100000001"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/ltepa_ntc/trips/fan-full",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000fde8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000d2"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/ltepa_ntc/cooling-maps/fan-full",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000d2"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cc0000000200000002"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/rf_ntc/cooling-maps",
+      "properties": []
+    },
+    {
+      "node": "/thermal-zones/rf_ntc/trips/fan-medium",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000d6d8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000d3"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/rf_ntc/cooling-maps/fan-medium",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000d3"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cc0000000100000001"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/rf_ntc/trips/fan-full",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000fde8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000d4"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/rf_ntc/cooling-maps/fan-full",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000d4"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cc0000000200000002"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/pmic/cooling-maps",
+      "properties": []
+    },
+    {
+      "node": "/thermal-zones/pmic/trips/fan-medium",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000d6d8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000d5"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/pmic/cooling-maps/fan-medium",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000d5"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cc0000000100000001"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/pmic/trips/fan-full",
+      "properties": [
+        {
+          "property": "temperature",
+          "value-hex": "0000fde8"
+        },
+        {
+          "property": "hysteresis",
+          "value-hex": "00001388"
+        },
+        {
+          "property": "type",
+          "value-hex": "61637469766500"
+        },
+        {
+          "property": "phandle",
+          "value-hex": "000000d6"
+        }
+      ]
+    },
+    {
+      "node": "/thermal-zones/pmic/cooling-maps/fan-full",
+      "properties": [
+        {
+          "property": "trip",
+          "value-hex": "000000d6"
+        },
+        {
+          "property": "cooling-device",
+          "value-hex": "000000cc0000000200000002"
+        }
+      ]
+    }
+  ]
+}

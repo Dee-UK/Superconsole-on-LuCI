@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LK source-derived root handoff input v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "strategy",
+    "root-seed",
+    "filesystem",
+    "required-arguments",
+    "forbidden-argument-prefixes",
+    "slots",
+    "kernel-config",
+    "native-header",
+    "qualification"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "strategy": {
+      "const": "lk-exact-root-substitution"
+    },
+    "root-seed": {
+      "type": "string",
+      "minLength": 1
+    },
+    "filesystem": {
+      "type": "string",
+      "minLength": 1
+    },
+    "required-arguments": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "forbidden-argument-prefixes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "slots": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "a",
+        "b"
+      ],
+      "properties": {
+        "a": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "root-device",
+            "partitions"
+          ],
+          "properties": {
+            "root-device": {
+              "type": "string",
+              "minLength": 1
+            },
+            "partitions": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "boot",
+                "root",
+                "signature"
+              ],
+              "properties": {
+                "boot": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "label",
+                    "device",
+                    "bytes"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "device": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "bytes": {
+                      "type": "integer",
+                      "minimum": 512,
+                      "multipleOf": 512
+                    }
+                  }
+                },
+                "root": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "label",
+                    "device",
+                    "bytes"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "device": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "bytes": {
+                      "type": "integer",
+                      "minimum": 512,
+                      "multipleOf": 512
+                    }
+                  }
+                },
+                "signature": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "label",
+                    "device",
+                    "bytes"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "device": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "bytes": {
+                      "type": "integer",
+                      "minimum": 512,
+                      "multipleOf": 512
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "b": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "root-device",
+            "partitions"
+          ],
+          "properties": {
+            "root-device": {
+              "type": "string",
+              "minLength": 1
+            },
+            "partitions": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "boot",
+                "root",
+                "signature"
+              ],
+              "properties": {
+                "boot": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "label",
+                    "device",
+                    "bytes"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "device": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "bytes": {
+                      "type": "integer",
+                      "minimum": 512,
+                      "multipleOf": 512
+                    }
+                  }
+                },
+                "root": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "label",
+                    "device",
+                    "bytes"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "device": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "bytes": {
+                      "type": "integer",
+                      "minimum": 512,
+                      "multipleOf": 512
+                    }
+                  }
+                },
+                "signature": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "label",
+                    "device",
+                    "bytes"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "device": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "bytes": {
+                      "type": "integer",
+                      "minimum": 512,
+                      "multipleOf": 512
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "kernel-config": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^CONFIG_[A-Z0-9_]+$"
+      }
+    },
+    "native-header": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "seed-symbol",
+        "slot-symbols"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "seed-symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slot-symbols": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "a",
+            "b"
+          ],
+          "properties": {
+            "a": {
+              "type": "string",
+              "minLength": 1
+            },
+            "b": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "qualification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "firmware-admitted",
+        "matching-live-lk-binary-proven"
+      ],
+      "properties": {
+        "firmware-admitted": {
+          "const": false
+        },
+        "matching-live-lk-binary-proven": {
+          "const": false
+        }
+      }
+    }
+  }
+}

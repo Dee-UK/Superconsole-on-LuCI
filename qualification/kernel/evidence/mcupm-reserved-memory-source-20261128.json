@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packet": "B-HRD-01",
+  "evidence-class": "Observed pinned source transformation and actual owned-C/driver boundary sanitizer models; native compiler pending",
+  "source-lock": {
+    "version": 1,
+    "scope": "Common MT6890 native MCUPM v2; explicit opt-in preparation, no frozen E5 cohort changes",
+    "reference-input": "e5-kernel94-inputs",
+    "source": "drivers/misc/mediatek/mcupm/v2/mcupm_driver.c",
+    "before": "34b06df2aa22775e83ba2c1d04930c8b218956a5a66871daa7c26ec764014523",
+    "after": "befeb9d305f08837034cff8efbe92d08550d58b684f3d2822c347d7ade310d9a",
+    "layout-helper-sha256": "9b22b91adca57bbd06a7e4708f7027213d4f7b7857ae4d6665d5eb8f65989496"
+  },
+  "host-model": {
+    "version": 1,
+    "status": "MCUPM_LAYOUT_BOUNDARY_PASS",
+    "layout-helper-sha256": "9b22b91adca57bbd06a7e4708f7027213d4f7b7857ae4d6665d5eb8f65989496",
+    "layout-boundary-cases": 100000,
+    "region-overflow-and-layout-bound-mutations-rejected": true,
+    "actual-driver-callers-tested": true,
+    "actual-module-and-built-in-modes": true,
+    "OF-reference-and-early-virtual-mutations-rejected": true,
+    "source-before-sha256": "34b06df2aa22775e83ba2c1d04930c8b218956a5a66871daa7c26ec764014523",
+    "source-after-sha256": "befeb9d305f08837034cff8efbe92d08550d58b684f3d2822c347d7ade310d9a",
+    "sanitizers": true,
+    "kernel-mapping-and-PM-boundaries-simulated": true,
+    "native-compiler-qualified": false,
+    "hardware-qualified": false
+  },
+  "native-compiler-qualified": false,
+  "full-E5-or-Y5-cohorts-qualified": false,
+  "frozen-E5-cohorts-changed": false,
+  "hardware-qualified": false
+}

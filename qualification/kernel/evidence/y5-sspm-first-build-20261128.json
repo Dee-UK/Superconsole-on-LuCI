@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "scope": "Observed first common-SSPM Y5 corrective software build; reproduction running, no release/hardware admission",
+  "job": "y5-210mu-sspm-native-20261128t035811z-4de8",
+  "source": {
+    "branch": "codex/y5-sspm-repro",
+    "commit": "87d5e5587603c531fb72bd96b285c9b40991476e",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+    },
+    "tree": "7fceb4d81d5262d56dc0bf9fe3ced14b2fa26507"
+  },
+  "inputs": [
+    {
+      "dest": "qualification",
+      "id": "kernel-y5-sspm-tools-v1",
+      "sha256": "19c0e6232f87c4e07f5557dbe7d087ac5645582a706a317fd0acff04685f1e43",
+      "size": 9164800,
+      "unpack": "tar"
+    },
+    {
+      "dest": "buttons",
+      "id": "openwrt-gpio-buttons-25.12.6-source",
+      "sha256": "1c1dd1aa00b94d8683e712de1371acea066e4a4b8cd0bbf02e22f21001ebfd8a",
+      "size": 20480,
+      "unpack": "tar"
+    },
+    {
+      "dest": "reference",
+      "id": "e5-kernel94-inputs",
+      "sha256": "344f0ae78d044307050a6fb4a2964086fbab4670df9f076b35ce447b9d027afb",
+      "size": 331702456,
+      "unpack": "tar.gz"
+    },
+    {
+      "dest": "source",
+      "id": "mt6890-k1-generic-0101",
+      "sha256": "695f6585578facb155b49ca32428e53ec1510fdef54a7597aaf1a4919c88297a",
+      "size": 221862238,
+      "unpack": "tar.zst"
+    },
+    {
+      "dest": "recipe",
+      "id": "kernel-y5-native-tools-v2",
+      "sha256": "9b832e95a822e5a59b85502e6951d24c0f5725241593bdab49fad3d4b64d54d8",
+      "size": 4290560,
+      "unpack": "tar"
+    },
+    {
+      "dest": "donor",
+      "id": "fg370-gem6xxx-files-5.15",
+      "sha256": "a57ffa3859a96948a2303948a8686b685f937c4f00a59f6a5e42435efea2ec85",
+      "size": 29931520,
+      "unpack": "tar"
+    },
+    {
+      "dest": "compiler",
+      "id": "e5-gcc15-feature-recipe-v3",
+      "name": "e5-kernel.sh",
+      "sha256": "99f92dc62e8e03e2e164e26feb51822a9fd85ea91f2b9804e5dc2bf1fb7f8ab0",
+      "size": 6292,
+      "unpack": "none"
+    },
+    {
+      "dest": "board",
+      "id": "y5-installed-board-20261127",
+      "name": "y5-reference.dtb",
+      "sha256": "4303168e5e3fe975ef2ff5cff7330baa48273e092a55301c2b5fe4d20eba1f2a",
+      "size": 110532,
+      "unpack": "none"
+    }
+  ],
+  "archive-manifest-sha256": "72edd28f075479e55e8ff1a88dc58a3709759ab9c3fbc1c9d109a328fc2e6405",
+  "independently-nas-verified-artifacts": 50,
+  "independently-recomputed-modules": 50,
+  "independently-recomputed-crc-imports": 2267,
+  "compiler-warnings": {
+    "schema": 1,
+    "profile": "y5-210mu",
+    "observed-warning-count": 414,
+    "observed-signature-count": 406,
+    "new-or-increased": [],
+    "removed-or-decreased": [
+      {
+        "path": "drivers/misc/mediatek/eccci/fsm/ccci_fsm_ioctl.c",
+        "message": "suggest braces around empty body in an 'else' statement [-Wempty-body]",
+        "source-origin": "pinned MT6890 BSP overlay",
+        "classification": "inherited diagnostic; remediation tracked separately",
+        "warning-option": "-Wempty-body",
+        "source-review": "CCCI_IOC_DL_TRAFFIC_CONTROL currently no-op, returns success and does not propagate copy fault. Not a supported queue-control capability; B-KRN-02 UAPI gap.",
+        "count": 1
+      }
+    ],
+    "passed": true,
+    "scope": "compiler diagnostics only; inherited warnings are not correctness acceptance"
+  },
+  "actual-postcompiler-sspm-source-hashes": {
+    "sspm_reservedmem.c": "7772494726778b3ffe39ce862ab41e72be0c3a3fc5befbf3b641016693677fc0",
+    "sspm_helper.c": "19f181745fdd4b0bbff3f91ae64bba27313d793980fc301cf8045c14df1f7272"
+  },
+  "unstripped-vmlinux-sha256": "525f93c181640207fa9a0a187d21916e9195c3dc18d8f3d92ce6be3fedf41cf3",
+  "raw-test-stdout-canonicalization-independently-checked": true,
+  "predecessor-artifacts-changed": [
+    "BUILD-STATUS.txt",
+    "Image.gz",
+    "System.map",
+    "board-contract-tests.txt"
+  ],
+  "all-other-predecessor-native-artifacts-byte-identical": true,
+  "raw-dt-source-layout-qualified": true,
+  "boot-container-qualified": false,
+  "firmware-assembly-admitted": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "reproduction-job": "y5-210mu-sspm-native-20261128t035852z-607b",
+  "reproduction-status-at-recording": "running"
+}

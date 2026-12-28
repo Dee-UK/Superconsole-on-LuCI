@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-27",
+  "work-packets": [
+    "B-PPE-01",
+    "B-PPE-02",
+    "B-PPE-04",
+    "B-PPE-05"
+  ],
+  "resource-contract-version": 1,
+  "source-lock": "platform/kernel/common/ppe/core/source.lock.json",
+  "scope": "Common provider resource lifetime, independently checked terminal endpoint leases and synchronous teardown; not an active hardware backend",
+  "jobs": [
+    {
+      "job": "e5-250ma-ppe-resources-checks-20261127t212217z-8294",
+      "source": {
+        "branch": "codex/post-alpha-publication",
+        "commit": "cab895d758fafd7dcdb49c5c51e44ca35f62e288",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+        },
+        "tree": "8277d8250b9e13941fd55f0ae3cb284dd1678f1e"
+      },
+      "recipe-sha256": "0084d82090ae6039e409b16618baf8336e8c9249cf513ba408f824fd2a17dce0",
+      "tool-inputs": [
+        {
+          "dest": "recipe",
+          "id": "common-ppe-resource-tools-v3",
+          "sha256": "107db6fe18e639f0e1a56800388d94ba89d7e3ce5f4450135969622ac512e46d",
+          "size": 2734080,
+          "unpack": "tar"
+        }
+      ],
+      "archive-manifest-sha256": "49b3604a0f519bc4532e02675b00161122907153a63db9195664046b8f8621dd",
+      "artifact-count": 2,
+      "all-retrieved-artifacts-hash-verified": true,
+      "independent-nas-verification": true,
+      "sanitizer-result": "PASS: 1096 cases; actual resource manager, callback/host ownership, module/device refs, allocation failures, netdev flush and pthread drain/exclusive quiesce; ASan/UBSan model, no hardware"
+    },
+    {
+      "job": "e5-250ma-ppe-resources-compile-20261127t212218z-e7ad",
+      "source": {
+        "branch": "codex/post-alpha-publication",
+        "commit": "cab895d758fafd7dcdb49c5c51e44ca35f62e288",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+        },
+        "tree": "8277d8250b9e13941fd55f0ae3cb284dd1678f1e"
+      },
+      "recipe-sha256": "a333136304045fdb93417228d63c8ec6650f8506a212ed37064fe2be831eb220",
+      "tool-inputs": [
+        {
+          "dest": "recipe",
+          "id": "common-ppe-resource-tools-v3",
+          "sha256": "107db6fe18e639f0e1a56800388d94ba89d7e3ce5f4450135969622ac512e46d",
+          "size": 2734080,
+          "unpack": "tar"
+        }
+      ],
+      "archive-manifest-sha256": "632169a3c6ad44a080661d696ff9100c87fdbe6251cb8b04012db4223658e4d2",
+      "artifact-count": 15,
+      "all-retrieved-artifacts-hash-verified": true,
+      "independent-nas-verification": true,
+      "native-proof": {
+        "version": 1,
+        "native-resource-object": true,
+        "warning-count": 0,
+        "candidate-resource-config": "m",
+        "legacy-hnat-excluded": true,
+        "provider-registered": false,
+        "mmio-or-dma-operation": false,
+        "full-module-link-qualified": false,
+        "product-cohort-changed": false,
+        "hardware-qualified": false
+      },
+      "object": {
+        "sha256": "d5436cedc7505a972df31194d2be1b45c89b75a8c943f3aa13e5fc0485bb48a4",
+        "bytes": 10608,
+        "elf": "ELF64 little-endian ARM64 ET_REL"
+      }
+    },
+    {
+      "job": "er701-ppe-resources-compile-20261127t212219z-8d82",
+      "source": {
+        "branch": "codex/post-alpha-publication",
+        "commit": "cab895d758fafd7dcdb49c5c51e44ca35f62e288",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+        },
+        "tree": "8277d8250b9e13941fd55f0ae3cb284dd1678f1e"
+      },
+      "recipe-sha256": "4429f7b4d8fa28373b858a3cfbd56a1bc5034b51d0eb231585ce252b79611334",
+      "tool-inputs": [
+        {
+          "dest": "recipe",
+          "id": "common-ppe-resource-tools-v3",
+          "sha256": "107db6fe18e639f0e1a56800388d94ba89d7e3ce5f4450135969622ac512e46d",
+          "size": 2734080,
+          "unpack": "tar"
+        }
+      ],
+      "archive-manifest-sha256": "915d34b1b785e44a0947fde5b77f42406cc5b9bf3b7f3691f42853999eaa061b",
+      "artifact-count": 15,
+      "all-retrieved-artifacts-hash-verified": true,
+      "independent-nas-verification": true,
+      "native-proof": {
+        "version": 1,
+        "native-resource-object": true,
+        "warning-count": 0,
+        "candidate-resource-config": "m",
+        "legacy-hnat-excluded": true,
+        "provider-registered": false,
+        "mmio-or-dma-operation": false,
+        "full-module-link-qualified": false,
+        "product-cohort-changed": false,
+        "hardware-qualified": false
+      },
+      "object": {
+        "sha256": "ae5a893859d9d4218576b3dca0025f2d250fb494b002af56cee65296320ca41c",
+        "bytes": 43328,
+        "elf": "ELF64 little-endian ARM64 ET_REL"
+      }
+    }
+  ],
+  "observed": [
+    "Native common object compiles with zero warnings on both pinned kernels",
+    "1096 ASan/UBSan cases execute the actual manager/path helper, including pthread removal interleavings",
+    "Fresh callback and independent host ownership both required; namespace/index lookup pins exact identity without casting away const",
+    "Netdev removal flush, module/device reference balances, allocation failures and exclusive quiesce tested with primitive models"
+  ],
+  "failed-development-jobs-preserved": [
+    "e5-250ma-ppe-resources-compile-20261127t211530z-c216",
+    "er701-ppe-resources-compile-20261127t211532z-5c9e",
+    "e5-250ma-ppe-resources-compile-20261127t211859z-6a37",
+    "er701-ppe-resources-compile-20261127t211900z-5d6d"
+  ],
+  "failure-review": "Initial integration was under an Ethernet menu intentionally disabled by vendor selection and used an incorrect helper include; next iteration caught const/ref API diagnostics. Common network integration and native namespace reference handling corrected; no warning gate or source guard relaxed.",
+  "unverified": [
+    "Native running-kernel lockdep and module removal",
+    "Qualified profile/reset/entry format and actual host ring ownership",
+    "Common FOE writer/accounting/timeout and nft flow bind integration",
+    "Functional cellular forwarding and hardware acceleration"
+  ],
+  "frozen-alpha-changed": false,
+  "provider-enabled": false,
+  "mmio-or-dma-access": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

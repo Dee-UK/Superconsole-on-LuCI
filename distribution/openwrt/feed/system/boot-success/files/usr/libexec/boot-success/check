@@ -1,0 +1,103 @@
+#!/bin/sh
+# Boot-success check (KR-11; SC-KERNEL logical NVMEM acknowledgement contract v1).
+#
+# Success milestones, declared by the board profile /lib/boot-success/board.conf:
+#   root      / is the overlay and its upper layer is mounted at /overlay (not tmpfs)
+#   identity  the unit identity is provisioned (/var/run/unit-identity.json)
+#   services  each of SERVICES has a running procd instance
+#   watchdog  procd's watchdog is running
+#   cooling   a COOLING_DEVICE_TYPE cooling device is bound to an enabled thermal zone
+# A SIM, a cellular registration, Internet reachability or a LAN client are not milestones:
+# their absence is a normal state of a healthy router.
+#
+# Disarmed (UCI boot_success.main.armed != 1) the outcome is recorded and the provider is
+# never opened. Armed, when every milestone is met: the provider is found by its DT binding
+# and compatible (never an index), must be exactly one byte, is read (0 acknowledged, 1
+# pending, anything else refused) and, if pending, one zero byte is written and read back.
+# The kernel derives the booted slot and performs the protected NAND operation.
+R=${BOOT_SUCCESS_ROOT:-}
+STATUS=${BOOT_SUCCESS_STATUS:-/var/run/boot-success.json}
+BOARD=${BOOT_SUCCESS_BOARD:-/lib/boot-success/board.conf}
+UBUS=${BOOT_SUCCESS_UBUS:-ubus}
+WAIT=${BOOT_SUCCESS_WAIT:-180}
+
+SERVICES= COOLING_DEVICE_TYPE= PROVIDER_NODE= PROVIDER_COMPATIBLE=
+[ -f "$BOARD" ] && . "$BOARD"
+armed=${BOOT_SUCCESS_ARMED:-$(uci -q get boot_success.main.armed)}
+
+log() { logger -t boot-success "$*" 2>/dev/null; echo "boot-success: $*" >&2; }
+
+record() {	# $1 state, $2 detail, $3 missing milestones
+	mkdir -p "$(dirname "$STATUS")"
+	printf '{"schema":1,"state":"%s","armed":%s,"detail":"%s","missing":[%s],"criteria":["root","identity","services","watchdog"%s]}\n' \
+		"$1" "$([ "$armed" = 1 ] && echo true || echo false)" "$2" \
+		"$(for m in $3; do printf '%s"%s"' "${c:+,}" "$m"; c=1; done)" \
+		"$([ -n "$COOLING_DEVICE_TYPE" ] && echo ',"cooling"')" > "$STATUS"
+}
+
+m_root() {
+	awk '$2 == "/" && $3 == "overlay" { r = 1 } $2 == "/overlay" && $3 != "tmpfs" { o = 1 } END { exit !(r && o) }' "$R/proc/mounts"
+}
+m_identity() { grep -q '"state":"provisioned"' "$R/var/run/unit-identity.json" 2>/dev/null; }
+m_services() {
+	local s
+	for s in $SERVICES; do
+		$UBUS call service list "{\"name\":\"$s\"}" 2>/dev/null | jsonfilter -e "@['$s'].instances.*.running" 2>/dev/null | grep -q true || return 1
+	done
+}
+m_watchdog() { $UBUS call system watchdog 2>/dev/null | jsonfilter -e '@.status' 2>/dev/null | grep -qx running; }
+m_cooling() {
+	local z c
+	[ -n "$COOLING_DEVICE_TYPE" ] || return 0
+	for z in "$R"/sys/class/thermal/thermal_zone*; do
+		[ "$(cat "$z/mode" 2>/dev/null)" = enabled ] || continue
+		for c in "$z"/cdev[0-9]*; do
+			[ "$(cat "$c/type" 2>/dev/null)" = "$COOLING_DEVICE_TYPE" ] && return 0
+		done
+	done
+	return 1
+}
+
+missing() {
+	local m out=
+	for m in root identity services watchdog cooling; do m_$m || out="$out $m"; done
+	echo $out
+}
+
+provider() {	# prints the one matching nvmem file
+	local d of found= n=0
+	[ -n "$PROVIDER_NODE" ] && [ -n "$PROVIDER_COMPATIBLE" ] || return 1
+	for d in "$R"/sys/bus/nvmem/devices/*; do
+		[ -e "$d/of_node" ] || continue
+		of=$(cd "$d/of_node" 2>/dev/null && pwd -P) || continue
+		[ "${of#*/sys/firmware/devicetree/base}" = "$PROVIDER_NODE" ] || continue
+		tr '\0' '\n' < "$of/compatible" 2>/dev/null | grep -qx "$PROVIDER_COMPATIBLE" || continue
+		found=$d/nvmem; n=$((n + 1))
+	done
+	[ "$n" = 1 ] || return 1
+	[ "$(wc -c < "$found" | tr -d ' ')" = 1 ] || return 2
+	echo "$found"
+}
+byte() { dd if="$1" bs=1 count=1 2>/dev/null | hexdump -v -e '1/1 "%02x"'; }
+
+deadline=$(( $(cut -d. -f1 "$R/proc/uptime") + WAIT ))
+while :; do
+	gaps=$(missing)
+	[ -z "$gaps" ] && break
+	[ "$(cut -d. -f1 "$R/proc/uptime")" -lt "$deadline" ] || { record not-eligible "milestones not met; boot not acknowledged" "$gaps"; log "not acknowledged: missing $gaps"; exit 1; }
+	sleep 5
+done
+
+[ "$armed" = 1 ] || { record eligible "all milestones met; disarmed, provider not opened" ""; log "milestones met (disarmed)"; exit 0; }
+
+nv=$(provider); rc=$?
+[ $rc = 0 ] || { record error "provider not found uniquely or not one byte (rc $rc)" ""; log "ERROR: provider unavailable"; exit 1; }
+case "$(byte "$nv")" in
+	00) record acknowledged "already acknowledged; nothing written" ""; log "already acknowledged"; exit 0 ;;
+	01) ;;
+	*) record error "provider read failed or unexpected value" ""; log "ERROR: provider read"; exit 1 ;;
+esac
+printf '\000' | dd of="$nv" bs=1 count=1 conv=notrunc 2>/dev/null || { record error "acknowledgement write failed" ""; log "ERROR: write failed"; exit 1; }
+[ "$(byte "$nv")" = 00 ] || { record error "acknowledgement not confirmed by read-back" ""; log "ERROR: read-back"; exit 1; }
+record acknowledged "acknowledged this boot" ""
+log "boot acknowledged"

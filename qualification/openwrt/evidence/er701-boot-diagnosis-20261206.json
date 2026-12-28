@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B boot diagnosis: cohort kernel reaches root mount; blocked by the empty built-in initramfs",
+ "recorded": "2026-12-06",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "classification": {
+  "observed": "kernel console records read from slot A pstore (console-ramoops) after each warm-reset slot B attempt on nsmith1979's unit; trial images built and signed on nsmith1979's local build VM",
+  "inference": "items marked inference below",
+  "not_claimed": [
+   "no product boot; no hardware qualification; deployment not authorised",
+   "trial DT edits are diagnostic, not yet in the board contract"
+  ]
+ },
+ "supersedes_interpretation_in": [
+  "qualification/openwrt/evidence/er701-trial-1-20261206.json (the early hang): the cohort kernel was not hanging before pstore; LK takes the kernel command line from the board DT /chosen/bootargs, which still held the stock arguments"
+ ],
+ "kernel": {"cohort": "er701-6.18.44-sc-integrated.1", "release": "6.18.44-sc-mt6990.5", "image": "unchanged cohort Image.gz in every trial"},
+ "trials": [
+  {"id": "bootargs", "dt_change": "/chosen/bootargs = product arguments (root=PARTLABEL=rootfs_b rootfstype=squashfs rootwait ro ...)",
+   "observed": "kernel runs, console in pstore, Machine model TP-Link ER701; eMMC never probes; mmc, pcie, usb, medmcu, modem all hit 'deferred probe timeout'"},
+  {"id": "emmc / nopmic", "dt_change": "mmc@11230000 vmmc-supply removed, clock-names axi_cg/ahb_cg; then every *-supply into the MT6361/SPMI subtree removed",
+   "observed": "no change: the same deferred-probe timeouts",
+   "correction": "mmc@11230000 vmmc-supply <0xcc> is /regulator-emmc-vmmc, a fixed always-on 3.3 V regulator, not an MT6361 LDO; removing it was unnecessary (found later, see vmmc trial)"},
+  {"id": "voter", "dt_change": "add mediatek,hardware-voter (same phandle as hw-voter-regmap) to /syscon@10000000 (topckgen)",
+   "observed_before": "clk-mt6990 10000000.syscon: error -ENXIO: regmap not found for hardware voter clocks; mtk-scpsys 12001000.power-controller: cannot get clock netsys: -2; probe failed",
+   "observed_after": "clocks and power controller register; medmcu initialises; USB hubs; SDIO Wi-Fi card detected; eMMC then fails only for 'Native MMC card voltage supply required' (its vmmc-supply had been removed by the earlier trial)",
+   "root_cause": "the contract DT names the hardware voter only as hw-voter-regmap; the cohort clk-mt6990 driver looks up mediatek,hardware-voter (the heritage DT carries both)"},
+  {"id": "vmmc", "dt_change": "eMMC vmmc-supply = a fixed always-on 3.3 V regulator (equivalent to the original /regulator-emmc-vmmc)",
+   "observed": "mmc1: new HS400 MMC card; mmcblk1 partitions enumerated; root=PARTLABEL=rootfs_b resolves to 179:39 (rootfs_b); then 'Failed to create /dev/root: -2', 'VFS: Cannot open root device', panic"},
+  {"id": "initrd / initrd2", "change": "Linux default root layout (dev, dev/console, root; prepare-root-initramfs.py) as the boot image ramdisk, at 0x81000000 then above the kernel image at 0x81400000, with /chosen linux,initrd-start/end",
+   "observed": "both images signed and written (readback verified); no new pstore record (byte-identical to the previous attempt); board returned to slot A",
+   "inference": "LK does not start this kernel when the boot image carries a ramdisk, or the kernel dies before ramoops; stock and heritage images have ramdisk_size 0; ramdisk route abandoned"}
+ ],
+ "blocker": {
+  "observed": "the cohort kernel embeds CONFIG_INITRAMFS_SOURCE=/work/product-bootstrap.cpio produced by platform/kernel/common/tools/prepare-empty-initramfs.py (mt6990-integrated-source.sh, mt6990-common-kernel.sh, mt6990-ppe-source-config.sh): a trailer-only archive with no /dev, so prepare_namespace cannot create /dev/root (devtmpfs is mounted on /dev only after the root mount)",
+  "not_patchable_in_place": "the embedded gzip stream is 46 B; the smallest archive providing /dev compresses to 74 B",
+  "fix": "build the MT6990 cohort with platform/kernel/common/tools/prepare-root-initramfs.py (Linux usr/default_cpio_list layout, no /init; already used by mt6890-variant-kernel.sh). Kernel code, config otherwise and Module.symvers are unaffected by the initramfs content (inference). Requires SC-KERNEL (Codex): the local ER701 build consumes the admitted cohort and does not compile the kernel."
+ },
+ "board_contract_changes_needed": [
+  "/chosen/bootargs: product arguments (LK passes the DT bootargs, not the header cmdline)",
+  "/syscon@10000000: mediatek,hardware-voter alongside hw-voter-regmap",
+  "keep mmc@11230000 vmmc-supply = /regulator-emmc-vmmc (fixed, always-on)"
+ ],
+ "fixed_in_this_session": [
+  "081b30e6 sign-lk-boot.py layout counts ramdisk and second sections (unchanged for images without them)"
+ ],
+ "privacy": "partition UUIDs, eMMC identifiers, MACs and serials in the console records are not reproduced here"
+}

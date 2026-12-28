@@ -1,0 +1,83 @@
+{
+ "version": 1,
+ "observed-date": "2026-12-03",
+ "work-packet": "B-KRN-20 (input 1 of ER701-ENGINEERING-START.md)",
+ "session": "nsmith1979 / ER701 — nsmith1979/er701-bringup (Claude session)",
+ "procedure": {
+  "tool": "devices/er701/tools/extract-boot-dtbs.py",
+  "tool-commit": "54908b5",
+  "inputs": "private boot_a/boot_b copies from capture v3 (er701-board-capture-20261203-v3.json)",
+  "run-on": "nsmith1979's private workstation; DTBs kept private"
+ },
+ "evidence-basis": "observed by nsmith1979 running the offline extractor; this record transcribes its printed hashes and root strings. The Claude session did not receive the images or DTBs.",
+ "observed": {
+  "boot_a": {
+   "full-partition": {
+    "bytes": 33554432,
+    "sha256": "db80a63359b9292c79f58b87f3b3acb2137b5d008c993df7bf0e25c51a57d127"
+   },
+   "android-boot-header-version": 2,
+   "header-declared-image": {
+    "bytes": 6514688,
+    "sha256": "5969cd259a2514e635fc8c7cb06376125bdf8954f9e6bdf3329abb7860e53bcb"
+   },
+   "embedded-fdt": {
+    "offset": 6385728,
+    "bytes": 127184,
+    "sha256": "7263eef8c798833c2083dab1a06f7c78b8ef059b845af7f8f6f44d6ebe7541b2",
+    "exact-match-historical-DT": true,
+    "root-model": "MediaTek evb6990_cpe_mt7990_emmc",
+    "root-compatible": [
+     "mediatek,evb6990_cpe_mt7990_emmc",
+     "mediatek,mt6990"
+    ]
+   }
+  },
+  "boot_b": {
+   "full-partition": {
+    "bytes": 33554432,
+    "sha256": "56594198f9c2a4a8f4c8e51d198c10dae7fe5bff5a3400d8cc7c34cf1a21256e"
+   },
+   "android-boot-header-version": 2,
+   "header-declared-image": {
+    "bytes": 13942784,
+    "sha256": "694eda1f008e86ba9d82387fb107b0e46838d441c335929d3e6225b6896a9862"
+   },
+   "embedded-fdt": {
+    "offset": 13811776,
+    "bytes": 129112,
+    "sha256": "94fd58c2d0f341f6c4fba041f0c529738c615cbbf9aa0fd7e7e5f1fc61368e74",
+    "root-model": "TP-Link ER701 offline native diagnostic",
+    "root-compatible": [
+     "tplink,er701-5g-outdoor",
+     "mediatek,mt6990"
+    ]
+   }
+  }
+ },
+ "historical-acceptance": {
+  "source": "qualification/kernel/evidence/er701-board-input-recovery-20261130.json",
+  "stock-boot-sha256": "db80a63359b9292c79f58b87f3b3acb2137b5d008c993df7bf0e25c51a57d127",
+  "historical-DT-sha256": "7263eef8c798833c2083dab1a06f7c78b8ef059b845af7f8f6f44d6ebe7541b2",
+  "previously-recovered-generic-evb6990_cpe_mt7990_emmc-DT": {
+   "bytes": 125420,
+   "sha256": "fdab289122cee0e61288330b1b464c2e7fe41e7785e84fab6261b32c133e8b53",
+   "exact-historical-match": false
+  }
+ },
+ "inference": [
+  "Both historical board inputs are now recovered exactly from this unit: the stock boot image (boot_a) and the historical DT, which is the DT embedded in stock boot_a.",
+  "The ER701 stock DT keeps MediaTek's evb6990_cpe_mt7990_emmc root model/compatible but is not the generic EVB DT recovered earlier (127,184 vs 125,420 bytes, different hash): it is a TP-Link board variant under the EVB name. Root compatible strings therefore cannot identify ER701 stock firmware; the hash can.",
+  "The heritage boot_b DT (129,112 bytes) grows to a ~157.7 kB runtime FDT, so roughly 28.6 kB is added at boot (bootloader/kernel), consistent with the per-boot runtime FDT variation recorded in er701-board-capture-20261203-v3.json."
+ ],
+ "unverified": [
+  "DT node-level board graph (MMC/SDIO/PMIF/SPMI/MT6361, GPIO, pinmux, supplies) — next offline step",
+  "principal receipt of the encrypted private capture"
+ ],
+ "private-artifacts": "stock and heritage DTBs and boot images held privately by nsmith1979; to be returned only through er701-private-evidence-exchange-v1 (encrypted CMS)",
+ "device-contacted-by-session": false,
+ "device-state-changed": false,
+ "new-compiler-job-started": false,
+ "frozen-cohorts-changed": false,
+ "firmware-admitted": false
+}

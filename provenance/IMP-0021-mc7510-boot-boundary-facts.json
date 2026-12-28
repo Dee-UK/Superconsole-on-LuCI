@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "import": "IMP-0021",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "90f2b7efb36dc09915b825044436cfbfb2b066a1",
+  "byte_identical": false,
+  "purpose": "Preserve the established MC7510 boot acceptance boundary without mistaking it for partition write protection or an implemented runtime handover",
+  "files": [
+    {
+      "source_path": "docs/MC7510-KERNEL-BOOT-TRIAL.md",
+      "source_blob": "7684ae3aa67ee47cca83d7953d89ff5427b23f65",
+      "source_sha256": "c69de2a9c6ae6794748dfae0af06bd413a4dfe68ec37aa52f41b640143e1185f",
+      "dest_path": "qualification/kernel/MC7510-BOOT-BOUNDARY.md",
+      "sha256": "fa2cba6657f36e4e58eb9662bafc03af935bf8e78ad1acadfa35d6988e7b1b7c",
+      "mode": "100644",
+      "transformation": "Summarise historical observed write/readback, fallback, parked negative control, bounded boot-policy analysis and partial legacy nft acceptance; distinguish inference and unqualified routes. No raw captures, images, keys or vendor code."
+    },
+    {
+      "source_path": "docs/MC7510-KERNEL-BOOT-AUTH.md",
+      "source_blob": "1abfd60d91f0b849b3127530c9cb8d9912d57f1f",
+      "source_sha256": "efe6cf0bb87df28e53e562c3eb8e69c017ad8a6fb0cefd70d5ffa5c2ac9f99cd",
+      "dest_path": "qualification/kernel/MC7510-BOOT-BOUNDARY.md",
+      "sha256": "fa2cba6657f36e4e58eb9662bafc03af935bf8e78ad1acadfa35d6988e7b1b7c",
+      "mode": "100644",
+      "transformation": "Summarise historical observed write/readback, fallback, parked negative control, bounded boot-policy analysis and partial legacy nft acceptance; distinguish inference and unqualified routes. No raw captures, images, keys or vendor code."
+    },
+    {
+      "source_path": "docs/MC7510-KERNEL-SIGNING-AUTHORITY.md",
+      "source_blob": "8bd7c5c33eab9bb8f713f2a9b082754920a2172e",
+      "source_sha256": "3cdf4e9c5246af68ee5b62e8fbae316e9946f49a4a9cd7bb415accbe666e7194",
+      "dest_path": "qualification/kernel/MC7510-BOOT-BOUNDARY.md",
+      "sha256": "fa2cba6657f36e4e58eb9662bafc03af935bf8e78ad1acadfa35d6988e7b1b7c",
+      "mode": "100644",
+      "transformation": "Summarise historical observed write/readback, fallback, parked negative control, bounded boot-policy analysis and partial legacy nft acceptance; distinguish inference and unqualified routes. No raw captures, images, keys or vendor code."
+    },
+    {
+      "source_path": "docs/MC7510-LK-RUNTIME-ASSESSMENT.md",
+      "source_blob": "1d4217f40ad7970a9f81594e52560fff3fd58fd2",
+      "source_sha256": "bb8d131ce52eca029843963bbe25fd9d53a2ef0873425d636e14bde548ce6b1e",
+      "dest_path": "qualification/kernel/MC7510-BOOT-BOUNDARY.md",
+      "sha256": "fa2cba6657f36e4e58eb9662bafc03af935bf8e78ad1acadfa35d6988e7b1b7c",
+      "mode": "100644",
+      "transformation": "Summarise historical observed write/readback, fallback, parked negative control, bounded boot-policy analysis and partial legacy nft acceptance; distinguish inference and unqualified routes. No raw captures, images, keys or vendor code."
+    },
+    {
+      "source_path": "docs/MC7510-NFT-CORRECTED-CORE-TRIAL.md",
+      "source_blob": "3fdcdcbb78e7b7e723d2acc81c61b9da64339aae",
+      "source_sha256": "f4698b3243ad2069707931047b7514fb2e009abaffcce98fb2f03d376cb49efe",
+      "dest_path": "qualification/kernel/MC7510-BOOT-BOUNDARY.md",
+      "sha256": "fa2cba6657f36e4e58eb9662bafc03af935bf8e78ad1acadfa35d6988e7b1b7c",
+      "mode": "100644",
+      "transformation": "Summarise historical observed write/readback, fallback, parked negative control, bounded boot-policy analysis and partial legacy nft acceptance; distinguish inference and unqualified routes. No raw captures, images, keys or vendor code."
+    },
+    {
+      "source_path": "docs/MC7510-NFT-TABLE-CHAIN-HARDWARE.md",
+      "source_blob": "5d5d4af80138557441834c5b05ebb640b7965779",
+      "source_sha256": "c1cd2e0541862ed5f715573c4666fe31a9d9a3f1b50a9e44ec49dd9bc602d0e2",
+      "dest_path": "qualification/kernel/MC7510-BOOT-BOUNDARY.md",
+      "sha256": "fa2cba6657f36e4e58eb9662bafc03af935bf8e78ad1acadfa35d6988e7b1b7c",
+      "mode": "100644",
+      "transformation": "Summarise historical observed write/readback, fallback, parked negative control, bounded boot-policy analysis and partial legacy nft acceptance; distinguish inference and unqualified routes. No raw captures, images, keys or vendor code."
+    }
+  ]
+}

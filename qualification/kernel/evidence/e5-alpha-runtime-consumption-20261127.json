@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-27",
+  "scope": "Codex kernel-producer review of Claude completed offline firmware/runtime admission; not a separate image rebuild or hardware test",
+  "consumer-job": "openwrt-25.12.6-distribution-e5-20261127t222230z-c91c",
+  "consumer-source": {
+    "branch": "claude/sc-owrt-01",
+    "commit": "3ee9f6f1c025f6d39a56039fa93c6c60865fa790",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/claude-sc-owrt"
+    },
+    "tree": "b3914ab1d5c54f941f8304016e4a111855e740bc"
+  },
+  "consumer-archive-manifest-sha256": "0cc179279c9a5657676b23eb863249e356c67e6656ea44b6ed238aba9e6abb4b",
+  "retrieved-contract-receipt-count": 8,
+  "all-eight-receipt-digests-verified": true,
+  "consumer-native-runtime-checks": 11,
+  "frozen-kernel-cohort": "e5-6.12.112-sc-alpha.1",
+  "frozen-manifest-sha256": "ec4c274286b385ca9993b9ca12f6369bb6bd8d8173415419939c896c6f9ed2c1",
+  "frozen-inputs-unchanged": true,
+  "kernel-image-sha256": "a9e871748acb5b135e6631a65038e95bdbbb1c12b951501a5c91b05c244a734b",
+  "dtimg-sha256": "53a6693f175579872b6182e87ad2d17249aa36cab4ff2ef1a7b3971ccdb502f3",
+  "module-count": 52,
+  "rootfs-sha256": "f68b1239d52746a1b6db94d65168f5f0af8ec4402defca34df566d8d6bed09d7",
+  "unsigned-boot-sha256": "95b6a6c8d48c406de564886690d059175f4f6451d32354b9dcbe19a6cce5ba52",
+  "ubi-sha256": "b742a8f89e86860cc8fe1dca41a5c0a16872a3b3c90fca6ff58c253cd02ec96d",
+  "kernel-consumer-findings": [],
+  "firmware-consumer-findings": [],
+  "admission-stage": "offline runtime-image and unsigned firmware assembly",
+  "separate-gates": [
+    "Signing/publication and reproducibility remain with the firmware owner",
+    "Actual board operation, rollback and hardware qualification remain separate"
+  ],
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

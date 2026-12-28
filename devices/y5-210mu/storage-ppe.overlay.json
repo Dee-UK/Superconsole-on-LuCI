@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "base-profile-sha256": "c59d3d0ef1153a5ae8c27ddcdd904105cf73eeb950d8a8547d404ba7c65072af",
+  "features": {
+    "native-ppe": {
+      "selection": "selected",
+      "reason": "Native both-unicast direct-PHY development successor; physical Y5 qualification pending"
+    }
+  }
+}

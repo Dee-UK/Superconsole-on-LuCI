@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "status": "frozen",
+  "integration-target": "platform-alpha",
+  "cohort-id": "e5-6.12.112-sc-cellular.1",
+  "manifest": "platform/kernel/mt6890/cohorts/e5-cellular-1.json",
+  "manifest-sha256": "f1c27a2130f0feecfac69a506f9ba288d0081a8e777d6cb131373507a8561d4a",
+  "cas": {
+    "id": "e5-6.12.112-sc-cellular.1",
+    "sha256": "c1fcaefedd83ebfa246e1110911edafc184e7fbf8d914b6cc8a977194a435274",
+    "bytes": 21903360,
+    "format": "tar",
+    "private": true,
+    "release-directory": "cohort"
+  },
+  "contract-version": 3,
+  "admission-stage": "kernel-input",
+  "qualification-target": "platform-alpha",
+  "verifier-source-commit": "581fc5f4346c6bed6873c45e6b0ec3fd3e477eb6",
+  "binary-source-cohort": "e5-6.12.112-sc-cellular-native.1",
+  "compiler-source-commit": "15eafc777f164be5388125825d4e13aba93b195b",
+  "original-scbuild-job": "e5-250ma-cellular-fallback-20261129t121736z-5046",
+  "kernel-release": "6.12.112",
+  "kernel-image-sha256": "15972c8566e2eb59b3c36fc8d4b12d673670cd8d571ff2450c26312a73339e25",
+  "module-cohort-sha256": "270389ac6598583eaccb77e096f4162bed5cc72101a10245aaac1c3853132254",
+  "device-tree-artifacts": [
+    "kernel-runtime-calibration.dtb",
+    "kernel-runtime-calibration.dtimg"
+  ],
+  "runtime-kernel-notes-sha256": "c782e1de4e5e0324d8de597a1cd2f2cefa2f675ba0f5f1a506b18232589e5d7c",
+  "consumer-contracts": {
+    "hardware-identity": "102e410495449bf20ca42ffd7147c8a167b73cf617276af285a584f285b378b0",
+    "wireless-calibration": "fd6708b081ecd9a75b8256592436d511cb83614bf52f3739e762f178de272def",
+    "wireless-firmware": "2984d8d08f2ba5a5076b40c1e4f820c762c61f0c2d03313774f1e6909374052e"
+  },
+  "runtime-image-admission-required": true,
+  "change-policy": "Independent immutable cellular software-fallback correction. Alpha.2/PPE/DSA remain unchanged. SC-OWRT must explicitly select this lock and assemble/admit a distinct image; deployment requires owner approval.",
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "reproduction-scbuild-job": "e5-250ma-cellular-fallback-20261129t123612z-5a85"
+}

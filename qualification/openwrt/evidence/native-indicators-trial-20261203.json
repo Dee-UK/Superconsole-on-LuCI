@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "observed-date": "2026-12-03",
+  "work-packets": [
+    "B-PLAT-01",
+    "B-HW-E5-03",
+    "B-HW-E5-04",
+    "B-HW-E5-06"
+  ],
+  "scope": "Owner-authorized signed application update and real front-button trial; no firmware or motor operation",
+  "kernel-cohort": "e5-6.12.112-sc-rgb.1",
+  "kernel-notes-sha256": "9ae063316d5942265b081c49cf67e4031598b78eb690e5663866ad12c4873308",
+  "signed-input-record": "native-indicators-20261202.json",
+  "native-signer-job": "superconsole-apk-publication-sign-20261202t164218z-6131",
+  "packages": {
+    "superconsole-indicators": "0.1.0-r2",
+    "superconsole-device-e5-250ma": "1.0.0-r5",
+    "luci-app-superconsole-heritage": "0.3.2-r2"
+  },
+  "observed": {
+    "published-input-hashes-match": true,
+    "five-native-package-signatures-verified-with-existing-trust": true,
+    "normal-native-scripts-executed": true,
+    "simulation-and-actual-transaction-only-three-packages": true,
+    "package-count-before": 165,
+    "package-count-after": 166,
+    "procd-instance-running-without-observed-restart": true,
+    "native-LED-RPC-responds": true,
+    "all-27-ring-brightnesses-zero": true,
+    "front-red-timer-on-off-ms": [
+      1000,
+      1000
+    ],
+    "owner-confirmed-red-pulse": true,
+    "first-physical-short-press-log": "button:ring_off",
+    "first-press-volatile-ring-enabled": false,
+    "second-physical-short-press-log": "button:ring_on",
+    "final-volatile-ring-enabled": true,
+    "saved-indicator-config-sha256": "efda77e4a5580f8db608a54886188bdfe3a1e134c0d1d9bddd94c1094ecd5df5",
+    "saved-indicator-config-unchanged-by-presses": true,
+    "all-preexisting-configs-buttons-trust-and-feed-files-unchanged": true,
+    "service-manifest-only-appends": "superconsole-indicators",
+    "kernel-and-boot-id-unchanged": true,
+    "fan-PWM-before-after": 77,
+    "direct-Ethernet-and-LAN-bridge-up": true,
+    "post-update-ICMP": {
+      "transmitted": 3,
+      "received": 3,
+      "loss-percent": 0
+    }
+  },
+  "owner-context": {
+    "SIM-absent-during-initial-indicator-trial": true,
+    "owner-subsequently-reports-SIM-inserted": true,
+    "one-radio-service-restart-explicitly-approved": true
+  },
+  "rollback": {
+    "exact-signed-RGB1-packages-preserved": true,
+    "native-live-rollback-simulation-passed": true,
+    "live-rollback-executed": false,
+    "private-config-and-APK-database-backup-validated": true,
+    "private-local-location": "/Users/dee_uk/SuperConsole/scratch/e5-indicator-trial-20261203",
+    "device-transient-staging": "/tmp/sc-indicators-20261203"
+  },
+  "not-qualified": [
+    "Connected LTE/NSA/SA signal colour transitions in this trial",
+    "Automatic ring output under connected telemetry",
+    "Long-hold physical action",
+    "Base reset",
+    "Motor binding, motion or automatic alignment",
+    "Authenticated browser LED-view acceptance"
+  ],
+  "private-evidence-sha256": {
+    "backup.private.tar.gz": "4c8fefd1d72b7b9247543e7dcd730e8b14b5cfe23be9e20b6c3df1d892ace445",
+    "inventory-before.txt": "d7fc11c57882477348e0f815f510dafdf7a0e27a82b517823e96a59ee5457abe",
+    "before.private.txt": "7e5b5e2c0c04fc44b8900f3561672a5da78452fc99e2b11dd5251d347fee1456",
+    "verified-dry-run.txt": "8cb2d1ac8deafb9b117160182323ece757f55df472794064099567dd53576d2e",
+    "installation.txt": "d2c86c8fba82edd71e0a91b8531c6b7d3be40b0601ebb1f4d8ec2917292cb6bd",
+    "after.private.txt": "8dc11e5fa55b22dc5b6b658da542d06df980ba1614361bffd84656e5c61c9b41",
+    "service-check.txt": "76bb45dde215cb62337291d3f73ded456eaf0ef65f6fcb8bd02f97d612c0ae9b",
+    "physical-press-result.txt": "0f8edcfd06ae10b390c6d785d77fa290b27be64b7ec403b1e2053cdfc35c9915",
+    "physical-second-press-result.txt": "b4fc3d18fd9682eb13d3561ad216f654b5dcc2e3a8fe4c95e7ac930985d62649",
+    "rollback-dry-run-and-events.txt": "ddc30cd485f3295b1507716eaa3c17864f296895848b5d549369387be41a6d24",
+    "rollback-reviewed.sh": "b1f457e6f8add18b77881fd6872387a1a5dc4e3911adf279711dbdfd6ff993df",
+    "after-SIM.private.txt": "2e4b4b6b10ac42f5177ee51d88169042969f52aed67383389499bd22e34d6356",
+    "runtime-recovery-review.private.txt": "a4a894717ab09259f706d33be11a7f946950e4cbd42158722b90ab63cfdc663c",
+    "runtime-wrapper.private.txt": "fb40d38cb97c6afe9180b18f61c011d2206eddf13f1905b58ee493c30e52f993",
+    "approved-single-radio-restart.txt": "c442dcc1a854e48f6085672a7e85477f478998123705a1edcb25ebb1a25efd91",
+    "approved-restart-result.private.txt": "9fa7846e2fdbc92879684ebc978c1a3e87c24d4caf10bf92b512b1eb207ac1e7",
+    "sim-lifecycle-review.private.txt": "495a6539f9659bc01612f29c8569f6e763f9fe1a3c85f134c8927aa9b2d27cef"
+  },
+  "motor-moved": false,
+  "modem-restarted": false,
+  "firmware-written": false,
+  "frozen-kernel-cohorts-unchanged": true,
+  "WED-parked": true,
+  "post-SIM-observed": {
+    "radio-service-restarts-attempted": 1,
+    "native-startup-refused": "modem not powered off",
+    "required-modem-start-state": "md1:0",
+    "actual-modem-state": "md1:1",
+    "radio-service-running": false,
+    "radio-status": "sdk_unavailable",
+    "WAN-up": false,
+    "WAN-reported-error": "NO_APN",
+    "no-extra-restart-or-reset": true,
+    "no-hardware-recovery-claimed": true
+  }
+}

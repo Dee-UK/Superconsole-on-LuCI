@@ -1,0 +1,243 @@
+#!/bin/sh
+# T830 modem runtime supervisor (owned; any MT6990 board with a T830).
+# Starts the unit firmware's vendor daemons from the declared runtime root in a chroot,
+# inside a private mount namespace, in the order observed on hardware (7 Dec 2026):
+# nvram_daemon (one-shot), ccci_fsd, ccci_rpcd_com, ccci_mdinit. Publishes READY once
+# the kernel reports the modem booted, then watches the critical daemons. Never
+# respawns blindly: a failed modem start is evidence; procd starts it once per boot or
+# on an explicit restart.
+#
+# Everything it uses is declared in /usr/share/modem-runtime/t830-runtime.conf; there is
+# no fallback location. Factory partitions are never written: the modem image is a
+# private read-only copy of the declared partition (verified against it at every start)
+# and nvram/proinfo are bound to the unit's required private copies. All mounts live in
+# the supervisor's own mount namespace (recorded in $RT/mntns for the adapters), so none
+# reach the host and they vanish with the namespace.
+#
+# The runtime's /dev is an empty tmpfs holding only the basic nodes below, the board's
+# declared character devices (T830_DEV before the daemons start; T830_DEV_READY once the
+# modem is READY) and the /dev/block aliases. The host /dev is never bound whole, so host
+# block devices are not visible. A declared node that is absent is named, never guessed.
+#
+#   supervise run     procd instance: enters a new mount namespace, then starts
+#   supervise stop    stop daemons (procd stop); the namespace ends with its processes
+
+CONF=${T830_CONF:-/usr/share/modem-runtime/t830-runtime.conf}
+RT=${T830_RT:-/var/run/modem-t830}
+LOG=/tmp/modem-t830
+BOOT=/sys/kernel/ccci/boot
+READY_STATE=md1:4
+DAEMONS="ccci_fsd ccci_rpcd_com ccci_mdinit"
+NV_WAIT=30
+BASE_DEV="null zero random urandom"
+T830_DEVSRC=${T830_DEVSRC:-/dev}
+
+say() { logger -t modem-t830 "$*"; echo "$*" > "$RT/state"; }
+
+# declared: loads the declaration and checks the root is the real directory it names.
+declared() {
+	[ -r "$CONF" ] || return 1
+	. "$CONF"
+	[ -n "$T830_ROOT" ] && [ -n "$T830_FIRMWARE_PART" ] && [ -n "$T830_FIRMWARE_CACHE" ] || return 1
+	[ -d "$T830_ROOT" ] && [ ! -L "$T830_ROOT" ] && [ "$(readlink -f "$T830_ROOT")" = "$T830_ROOT" ] || return 1
+	[ -x "$T830_ROOT/usr/bin/ccci_mdinit" ]
+}
+
+pdev() {
+	local u d
+	for u in /sys/class/block/*/uevent; do
+		grep -qx "PARTNAME=$1" "$u" && { d=${u%/uevent}; echo "/dev/${d##*/}"; return 0; }
+	done
+	return 1
+}
+
+# nv_missing: prints the first declared private NV copy that is absent (none: success).
+nv_missing() {
+	local n
+	for n in $T830_NV; do
+		[ -f "$T830_ROOT/mnt/vendor/nvram/${n#*:}" ] || { echo "${n#*:}"; return 0; }
+	done
+	return 1
+}
+
+# firmware_cache MD: the private copy must equal the partition as it is now; a stale or
+# missing copy is replaced from the partition and checked before use.
+firmware_cache() {
+	local MD=$1 FW=$T830_FIRMWARE_CACHE want
+	want=$(sha256sum < "$MD" | cut -d' ' -f1) && [ -n "$want" ] || return 1
+	[ -f "$FW" ] && [ "$(sha256sum < "$FW" | cut -d' ' -f1)" = "$want" ] && return 0
+	say "refreshing the private modem image copy from $T830_FIRMWARE_PART"
+	mkdir -p -m 700 "${FW%/*}"
+	rm -f "$FW.new"
+	dd if="$MD" of="$FW.new" bs=1M 2>/dev/null &&
+	[ "$(sha256sum < "$FW.new" | cut -d' ' -f1)" = "$want" ] &&
+	chmod 400 "$FW.new" && mv -f "$FW.new" "$FW" || { rm -f "$FW.new"; return 1; }
+}
+
+# dev_resolve LIST: prints the host character node names each declared name or pattern
+# (relative to /dev, e.g. ttyCMIPC*) matches; a pattern matching none prints missing:NAME.
+dev_resolve() {
+	local p f hit
+	set -f
+	for p in $1; do
+		set +f; hit=
+		case "$p" in */*|.*) echo "missing:$p"; set -f; continue ;; esac
+		for f in "$T830_DEVSRC"/$p; do
+			[ -c "$f" ] && { echo "${f##*/}"; hit=1; }
+		done
+		[ -n "$hit" ] || echo "missing:$p"
+		set -f
+	done
+	set +f
+}
+
+# dev_bind ROOT LIST: binds each resolved host node at ROOT/dev/NAME. Missing names are
+# collected in DEV_MISSING (status 1); nodes that were found are still bound.
+dev_bind() {
+	local n
+	DEV_MISSING=
+	set -f
+	for n in $(dev_resolve "$2"); do
+		case "$n" in missing:*) DEV_MISSING="$DEV_MISSING ${n#missing:}"; continue ;; esac
+		[ -e "$1/dev/$n" ] && continue
+		: > "$1/dev/$n" && mount --bind "$T830_DEVSRC/$n" "$1/dev/$n" || { set +f; DEV_MISSING="$DEV_MISSING $n(bind)"; return 1; }
+	done
+	set +f
+	[ -z "$DEV_MISSING" ]
+}
+
+# prepare: runs inside the private namespace only.
+prepare() {
+	local R=$T830_ROOT FW=$T830_FIRMWARE_CACHE n
+	PREP_FAULT=
+	[ -n "$T830_DEV" ] || { PREP_FAULT="no declared device view (T830_DEV)"; return 1; }
+	for n in dev proc sys tmp run; do mkdir -p "$R/$n"; done
+	mount -t tmpfs -o mode=755,nosuid modem-t830-dev "$R/dev" && mkdir -p "$R/dev/block" || return 1
+	dev_bind "$R" "$BASE_DEV $T830_DEV" || { PREP_FAULT="declared device node(s) missing:$DEV_MISSING"; return 1; }
+	for n in md1img md1img_b; do
+		: > "$R/dev/block/$n" && mount --bind "$FW" "$R/dev/block/$n" &&
+		mount -o remount,bind,ro "$R/dev/block/$n" || return 1
+	done
+	for n in $T830_NV; do
+		: > "$R/dev/block/${n%%:*}" && mount --bind "$R/mnt/vendor/nvram/${n#*:}" "$R/dev/block/${n%%:*}" || return 1
+	done
+	if [ -n "$T830_WORKERS" ] && [ -d "$T830_WORKERS" ]; then
+		mkdir -p "$R$T830_WORKERS" && mount --bind "$T830_WORKERS" "$R$T830_WORKERS" &&
+		mount -o remount,bind,ro "$R$T830_WORKERS" || return 1
+	fi
+	mount -t proc proc "$R/proc" && mount -t sysfs sysfs "$R/sys" &&
+	mount -t tmpfs -o mode=1777 tmpfs "$R/tmp" && mount -t tmpfs -o mode=755 tmpfs "$R/run" || return 1
+	# A read-only file bind must refuse writes; never start against a writable image.
+	if ( exec 3>>"$R/dev/block/md1img_b" ) 2>/dev/null; then
+		PREP_FAULT="$T830_FIRMWARE_PART bind is writable"; return 1
+	fi
+	ls -lnR "$R/dev" > "$RT/dev.view" 2>/dev/null
+}
+
+start_daemon() {
+	local n=$1; shift
+	LD_LIBRARY_PATH=/usr/lib:/lib chroot "$T830_ROOT" "/usr/bin/$n" "$@" < /dev/null > "$LOG/$n.log" 2>&1 &
+	echo $! > "$RT/$n.pid"
+}
+
+alive() { local p; p=$(cat "$RT/$1.pid" 2>/dev/null); [ -n "$p" ] && kill -0 "$p" 2>/dev/null; }
+
+# nv_prepare: the observed success is a one-shot nvram_daemon that writes tmp/nvram_init
+# (fresh tmpfs, so the marker is from this start) and exits. Still running after the
+# wait, or exited without the marker, is a fault: dependent daemons do not start.
+# Its exit status is recorded; whether a nonzero status occurs is unverified, so it is
+# logged rather than gated until observed.
+nv_prepare() {
+	local p i=0 rc
+	start_daemon nvram_daemon
+	p=$(cat "$RT/nvram_daemon.pid")
+	while [ $i -lt $NV_WAIT ] && kill -0 "$p" 2>/dev/null; do sleep 1; i=$((i+1)); done
+	kill -0 "$p" 2>/dev/null && { say "fault: nvram_daemon still running after ${i}s"; return 1; }
+	wait "$p"; rc=$?
+	echo "$rc" > "$RT/nvram_daemon.exit"
+	[ -e "$T830_ROOT/tmp/nvram_init" ] || { say "fault: nvram_daemon exited ($rc) without tmp/nvram_init"; return 1; }
+	logger -t modem-t830 "nvram_daemon exited $rc after ${i}s with tmp/nvram_init"
+}
+
+stop_all() {
+	local n p
+	rm -f "$RT/ready"
+	for n in ccci_mdinit ccci_rpcd_com ccci_fsd nvram_daemon; do
+		p=$(cat "$RT/$n.pid" 2>/dev/null)
+		[ -n "$p" ] && kill "$p" 2>/dev/null
+	done
+	sleep 2
+	for n in ccci_mdinit ccci_rpcd_com ccci_fsd nvram_daemon; do
+		p=$(cat "$RT/$n.pid" 2>/dev/null)
+		[ -n "$p" ] && kill -9 "$p" 2>/dev/null
+		rm -f "$RT/$n.pid"
+	done
+	rm -f "$RT/mntns" "$RT/supervisor.pid"
+}
+
+# run_ns: the supervisor body, already in its own mount namespace.
+run_ns() {
+	local MD i n
+	mount --make-rprivate / || { say "fault: cannot make the runtime namespace private"; exit 1; }
+	echo $$ > "$RT/supervisor.pid"
+	readlink "/proc/$$/ns/mnt" > "$RT/mntns"
+	trap 'say "stopping"; stop_all; say stopped; exit 0' TERM INT
+	MD=$(pdev "$T830_FIRMWARE_PART")
+	say "preparing"
+	firmware_cache "$MD" || { say "fault: private modem image copy differs from $T830_FIRMWARE_PART"; stop_all; exit 1; }
+	prepare || { say "fault: runtime preparation failed${PREP_FAULT:+: $PREP_FAULT}"; stop_all; exit 1; }
+	say "starting"
+	nv_prepare || { stop_all; exit 1; }
+	start_daemon ccci_fsd 0 0 100; sleep 2
+	start_daemon ccci_rpcd_com 0; sleep 2
+	start_daemon ccci_mdinit 0
+	i=0
+	while [ $i -lt 120 ]; do
+		case "$(cat "$BOOT")" in *"$READY_STATE"*) break ;; esac
+		for n in $DAEMONS; do alive "$n" || { say "fault: $n exited during modem start"; stop_all; exit 1; }; done
+		sleep 2; i=$((i+2))
+	done
+	case "$(cat "$BOOT")" in
+		*"$READY_STATE"*) ;;
+		*) say "fault: modem not ready after ${i}s ($(cat "$BOOT"))"; stop_all; exit 1 ;;
+	esac
+	# Worker transports (T830_DEV_READY) are bound once the modem is up. A missing one is
+	# named in dev.missing and the state; the daemons keep running.
+	rm -f "$RT/dev.missing"; DEV_MISSING=
+	if [ -n "$T830_DEV_READY" ] && ! dev_bind "$T830_ROOT" "$T830_DEV_READY"; then
+		echo "$DEV_MISSING" > "$RT/dev.missing"
+	fi
+	ls -lnR "$T830_ROOT/dev" > "$RT/dev.view" 2>/dev/null
+	: > "$RT/ready"
+	say "ready after ${i}s${DEV_MISSING:+; worker node(s) missing:$DEV_MISSING}"
+	while :; do
+		sleep 5 &
+		wait $!
+		for n in $DAEMONS; do
+			alive "$n" || { say "fault: $n exited"; stop_all; exit 1; }
+		done
+		case "$(cat "$BOOT")" in *"$READY_STATE"*) ;; *) rm -f "$RT/ready"; say "fault: modem left READY ($(cat "$BOOT"))"; stop_all; exit 1 ;; esac
+	done
+}
+
+# run: checks the declared inputs in the host namespace, then re-executes itself in a
+# new mount namespace (util-linux unshare) for the rest of the start.
+run() {
+	local MD f
+	mkdir -p -m 700 "$RT" "$LOG"
+	rm -f "$RT/ready" "$RT/mntns" "$RT/supervisor.pid" "$RT/nvram_daemon.exit" "$RT/dev.view" "$RT/dev.missing"
+	declared || { say "unavailable: no declared T830 runtime root"; exit 0; }
+	[ -e /dev/ccci_md1_sta ] && [ -r "$BOOT" ] || { say "unavailable: no CCCI device"; exit 0; }
+	MD=$(pdev "$T830_FIRMWARE_PART") && [ -b "$MD" ] || { say "unavailable: $T830_FIRMWARE_PART not found"; exit 0; }
+	f=$(nv_missing) && { say "fault: private NV copy $f missing; not starting"; exit 1; }
+	echo "$T830_ROOT" > "$RT/root"
+	exec /usr/bin/unshare --mount -- "$0" run-ns
+}
+
+[ -n "$T830_SUPERVISE_LIB" ] && return 0 2>/dev/null
+case "$1" in
+	run) run ;;
+	run-ns) declared || exit 1; run_ns ;;
+	stop) declared; stop_all; say stopped ;;
+	*) echo "usage: $0 run|stop" >&2; exit 2 ;;
+esac

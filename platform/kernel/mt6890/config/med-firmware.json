@@ -1,0 +1,15 @@
+{
+  "e5-250ma": {
+    "resident": "retained E5 (combined.6, RGB.1, motor.1)",
+    "lk_reserved": false,
+    "bat_fbat_entries": 8192,
+    "initial_write_index": null
+  },
+  "y5-210mu": {
+    "resident": "retained Y5 (rx.2)",
+    "payload_sha256": "18f1f882471d5b095d49ca83ec62029da958910e05ed441a5fc11f203119996e",
+    "lk_reserved": true,
+    "bat_fbat_entries": 16384,
+    "initial_write_index": 14335
+  }
+}

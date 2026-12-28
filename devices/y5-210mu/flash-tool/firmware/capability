@@ -1,0 +1,13 @@
+#!/bin/sh
+# Same Y5 library and capability format as the native T750 provider.
+set -eu
+umask 077
+sdk=273c33c7d869f401be48b5cf386588f7ffa1586cfe2cd8fae7281f30fed89ef9
+[ "$(sha256sum /usr/lib/libqlril.so | cut -d' ' -f1)" = "$sdk" ] || exit 1
+worker=$(sha256sum /usr/libexec/superconsole/radio-snapshot | cut -d' ' -f1)
+[ "${#worker}" = 64 ] || exit 1
+d=/etc/superconsole
+[ ! -L "$d" ] && mkdir -p "$d" && chmod 700 "$d" || exit 1
+tmp=$(mktemp "$d/radio.XXXXXX")
+printf 'SUPERCONSOLE_RADIO_V1\nenabled=1\nlibrary_validated=1\nhardware_accepted=1\nabi=y5-qlril-273c33c7\nlibrary_sha256=%s\nworker_sha256=%s\n' "$sdk" "$worker" > "$tmp"
+mv "$tmp" "$d/radio-capability"

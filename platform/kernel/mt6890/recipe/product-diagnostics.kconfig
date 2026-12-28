@@ -1,0 +1,19 @@
+
+config MTK_BSP_DIAGNOSTICS
+	bool "MT6890 development BSP observations and LPM diagnostics"
+	depends on DEBUG_KERNEL && ARCH_MEDIATEK
+	default n
+	help
+	  Enable development register observations and optional suspend-debug,
+	  trace and logger initialization. Physical frequency measurement also
+	  requires the explicit bench DT opt-in. Native power initialization
+	  does not depend on this option. Leave disabled for product builds.
+
+config MTK_LPM_DEVELOPMENT_DEFER
+	bool "Defer native MT6890 LPM initialization for isolation experiments"
+	depends on DEBUG_KERNEL && MTK_LOW_POWER_MODULE
+	default n
+	help
+	  Reproduce the historical RAM-trial LPM isolation experiment explicitly.
+	  This suppresses functional initialization and emits a warning; it is
+	  not a product workaround or a hardware-qualified configuration.

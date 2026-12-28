@@ -1,0 +1,4 @@
+# armed '0': the milestones are checked and recorded in /var/run/boot-success.json, and the
+# provider is never opened. Arming is a separately approved hardware operation (KR-11).
+config boot_success 'main'
+	option armed '0'

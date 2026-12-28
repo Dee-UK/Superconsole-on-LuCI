@@ -1,0 +1,73 @@
+SuperConsole: select admitted 6.18 CRC module paths; preserve 6.12 packaging.
+
+--- a/package/kernel/linux/modules/crypto.mk
++++ b/package/kernel/linux/modules/crypto.mk
+@@ -155,8 +155,8 @@
+   TITLE:=CRC32c CRC module
+   DEPENDS:=+kmod-crypto-hash
+   KCONFIG:=CONFIG_CRYPTO_CRC32C
+-  FILES:=$(LINUX_DIR)/crypto/crc32c_generic.ko
+-  AUTOLOAD:=$(call AutoLoad,04,crc32c_generic,1)
++  FILES:=$(LINUX_DIR)/crypto/$(if $(filter 6.18%,$(LINUX_VERSION)),crc32c-cryptoapi,crc32c_generic).ko
++  AUTOLOAD:=$(if $(filter 6.18%,$(LINUX_VERSION)),,$(call AutoLoad,04,crc32c_generic,1))
+   $(call AddDepends/crypto)
+ endef
+ 
+--- a/package/kernel/linux/modules/lib.mk
++++ b/package/kernel/linux/modules/lib.mk
+@@ -11,7 +11,7 @@
+   SUBMENU:=$(LIB_MENU)
+   TITLE:=CRC-CCITT support
+   KCONFIG:=CONFIG_CRC_CCITT
+-  FILES:=$(LINUX_DIR)/lib/crc-ccitt.ko
++  FILES:=$(LINUX_DIR)/lib/$(if $(filter 6.18%,$(LINUX_VERSION)),crc/)crc-ccitt.ko
+   AUTOLOAD:=$(call AutoProbe,crc-ccitt)
+ endef
+ 
+@@ -26,7 +26,7 @@
+   SUBMENU:=$(LIB_MENU)
+   TITLE:=CRC ITU-T V.41 support
+   KCONFIG:=CONFIG_CRC_ITU_T
+-  FILES:=$(LINUX_DIR)/lib/crc-itu-t.ko
++  FILES:=$(LINUX_DIR)/lib/$(if $(filter 6.18%,$(LINUX_VERSION)),crc/)crc-itu-t.ko
+   AUTOLOAD:=$(call AutoProbe,crc-itu-t)
+ endef
+ 
+@@ -41,7 +41,7 @@
+   SUBMENU:=$(LIB_MENU)
+   TITLE:=CRC7 support
+   KCONFIG:=CONFIG_CRC7
+-  FILES:=$(LINUX_DIR)/lib/crc7.ko
++  FILES:=$(LINUX_DIR)/lib/$(if $(filter 6.18%,$(LINUX_VERSION)),crc/)crc7.ko
+   AUTOLOAD:=$(call AutoProbe,crc7)
+ endef
+ 
+@@ -56,7 +56,7 @@
+   SUBMENU:=$(LIB_MENU)
+   TITLE:=CRC8 support
+   KCONFIG:=CONFIG_CRC8
+-  FILES:=$(LINUX_DIR)/lib/crc8.ko
++  FILES:=$(LINUX_DIR)/lib/$(if $(filter 6.18%,$(LINUX_VERSION)),crc/)crc8.ko
+   AUTOLOAD:=$(call AutoProbe,crc8)
+ endef
+ 
+@@ -71,7 +71,7 @@
+   SUBMENU:=$(LIB_MENU)
+   TITLE:=CRC16 support
+   KCONFIG:=CONFIG_CRC16
+-  FILES:=$(LINUX_DIR)/lib/crc16.ko
++  FILES:=$(LINUX_DIR)/lib/$(if $(filter 6.18%,$(LINUX_VERSION)),crc/)crc16.ko
+   AUTOLOAD:=$(call AutoLoad,20,crc16,1)
+ endef
+ 
+@@ -87,8 +87,8 @@
+   TITLE:=CRC32 support
+   KCONFIG:=CONFIG_LIBCRC32C
+   DEPENDS:=+kmod-crypto-crc32c
+-  FILES:=$(LINUX_DIR)/lib/libcrc32c.ko
+-  AUTOLOAD:=$(call AutoProbe,libcrc32c)
++  FILES:=$(LINUX_DIR)/$(if $(filter 6.18%,$(LINUX_VERSION)),lib/crc/crc32.ko,lib/libcrc32c.ko)
++  AUTOLOAD:=$(if $(filter 6.18%,$(LINUX_VERSION)),,$(call AutoProbe,libcrc32c))
+ endef
+ 
+ define KernelPackage/lib-crc32c/description

@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "input-sha256": "4303168e5e3fe975ef2ff5cff7330baa48273e092a55301c2b5fe4d20eba1f2a",
+  "require": [
+    {
+      "node": "/y5_tm1646",
+      "property": "compatible",
+      "value-hex": "6770696f2d746d3136343600"
+    },
+    {
+      "node": "/y5_tm1646",
+      "property": "sda-gpios",
+      "value-hex": "000000020000006600000000"
+    },
+    {
+      "node": "/y5_tm1646",
+      "property": "scl-gpios",
+      "value-hex": "000000020000006800000000"
+    },
+    {
+      "node": "/lcm-vcc-1v8",
+      "property": "status",
+      "value-hex": "64697361626c656400"
+    },
+    {
+      "node": "/lcm-vcc-2v8",
+      "property": "status",
+      "value-hex": "64697361626c656400"
+    },
+    {
+      "node": "/dsi0@1400e000",
+      "property": "status",
+      "value-hex": "64697361626c656400"
+    },
+    {
+      "node": "/ethernet@15100000/mac@0",
+      "property": "phy-mode",
+      "value-hex": "32353030626173652d7800"
+    },
+    {
+      "node": "/ethernet@15100000/mac@1",
+      "property": "phy-mode",
+      "value-hex": "32353030626173652d7800"
+    }
+  ],
+  "delete": [
+    {
+      "node": "/ethernet@11021000",
+      "property": "mac-address"
+    },
+    {
+      "node": "/ethernet@15100000/mac@0",
+      "property": "local-mac-address"
+    },
+    {
+      "node": "/ethernet@15100000/mac@1",
+      "property": "local-mac-address"
+    },
+    {
+      "node": "/chosen",
+      "property": "bootargs"
+    },
+    {
+      "node": "/chosen",
+      "property": "bootargs-append"
+    },
+    {
+      "node": "/ethernet@15100000",
+      "property": "superconsole,bench-clock-state"
+    },
+    {
+      "node": "/y5_tm1646",
+      "property": "sda-gpios"
+    },
+    {
+      "node": "/y5_tm1646",
+      "property": "scl-gpios"
+    }
+  ],
+  "set": [
+    {
+      "node": "/y5_tm1646",
+      "property": "compatible",
+      "value-hex": "746974616e6d65632c746d3136343600"
+    },
+    {
+      "node": "/y5_tm1646",
+      "property": "data-gpios",
+      "value-hex": "000000020000006600000000"
+    },
+    {
+      "node": "/y5_tm1646",
+      "property": "clock-gpios",
+      "value-hex": "000000020000006800000000"
+    },
+    {
+      "node": "/y5_tm1646",
+      "property": "titanmec,segment-mapping",
+      "value-hex": "1109120a0b131b08001001180203"
+    },
+    {
+      "node": "/y5_tm1646",
+      "property": "default-brightness-level",
+      "value-hex": "00000005"
+    },
+    {
+      "node": "/ethernet@15100000",
+      "property": "compatible",
+      "value-hex": "6d6564696174656b2c6d74363839302d65746800737973636f6e00"
+    }
+  ],
+  "forbid-embedded-unit-identity": true
+}

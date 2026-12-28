@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "work-packet": "B-KRN-20",
+  "evidence-class": "owner recollection; unverified hardware identification",
+  "owner-recalled-fitment": {
+    "bands-ghz": [
+      2.4
+    ],
+    "spatial-streams": "1x1",
+    "status": "provisional"
+  },
+  "chipset": "unidentified",
+  "source-label-limit": "An EVB DT label containing mt7990 does not identify the fitted product radio or its capabilities",
+  "kernel-selection-policy": "Do not select MT7996 or any other driver in the ER701 product profile until preserved stock PCI/SDIO/USB identity, board wiring, calibration and firmware evidence establishes the actual chip",
+  "independent-software-candidate": "MT7996-family compiler work proves a common selectable kernel feature only; no change to fitted-radio selection or firmware admission",
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

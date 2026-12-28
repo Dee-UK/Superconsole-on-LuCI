@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "version": 1,
+  "scope": "Optional native PPE Ethernet/WED adapters accept nft flowtable setup only; no product cohort selects this patch yet",
+  "sources": {
+    "mt6890": {
+      "drivers/net/ethernet/mediatek/mtk_ppe_offload.c": {
+        "before": "fa34c2e30df87286df7ef2be343924c953443ae6c04d1210e974334a58d60ce9",
+        "after": "a8610b17ce01ed8eeb10868079f8d89f9a8c27af45ea419de658d701975032e7"
+      },
+      "drivers/net/ethernet/mediatek/mtk_wed.c": {
+        "before": "2adda3fa18c05efb42c4f16fcebe4115ef552f15cc6e5e388d85302472ddf6ce",
+        "after": "6779d918ce9b7c4305574a7d7c7a4fb4747eb0a5e387018731703245885de951"
+      },
+      "include/linux/netdevice.h": {
+        "before": "3e7ed30cbe89045591b6dee31b5dc0f6307b997eaeeac985b8d2fd5d02e279e5"
+      },
+      "include/net/flow_offload.h": {
+        "before": "0c0718246c1440d52886fb27289266a52fe83c734b882470cddc41d62eda352a"
+      },
+      "net/netfilter/nf_flow_table_offload.c": {
+        "before": "989f070f32cef311be7c39c5ea434175a7f7d53e93e867c733c9ea9955d781c4"
+      }
+    },
+    "mt6990": {
+      "drivers/net/ethernet/mediatek/mtk_ppe_offload.c": {
+        "before": "35249aa06c5ab286c815370fab65e187df141a0b44773ea4cbe537ed3497fbce",
+        "after": "b73ece0aadf1af69c419681de86165d79689abd5bd2b8cfbacc2d090b2580ca2"
+      },
+      "drivers/net/ethernet/mediatek/mtk_wed.c": {
+        "before": "0f163781c1e0aa8e7d93027ea9b44d7d871bd955a01866fdf8e6c143e088d79b",
+        "after": "3dc7c627c1159c02403fc7356c5b3bcfd03db7be238adda21ad41f11fdf30788"
+      },
+      "include/linux/netdevice.h": {
+        "before": "3158ebd974c2993b3ff81c9a77d27e581c0d17bae184b358fe8d713b624ce88f"
+      },
+      "include/net/flow_offload.h": {
+        "before": "4d58526f329e0f3c694792c6db7536a5cfb1bfec572d3ce2dfa75a106e19312e"
+      },
+      "net/netfilter/nf_flow_table_offload.c": {
+        "before": "20c33ea7a4cc7fac9c927da28963780ad96c9d0ef5a6b49f4aec24900c9f79f8"
+      }
+    }
+  }
+}

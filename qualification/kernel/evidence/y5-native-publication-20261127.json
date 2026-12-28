@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-27",
+  "scope": "Publication-clean integration of unpublished Y5 work; accepted remote history unchanged",
+  "accepted-parent": "79a11a794506418f466ecfcdc850b9d4dbf80e7b",
+  "preserved-review-head": "c3ada4573d992d263e7b2b2e7dc01d635486bc28",
+  "source-history-cas": {
+    "id": "y5-native-review-history-v1",
+    "sha256": "933710a07c01308b840e06e220f507de614c12c8e285385a296b5ac082a4a39a",
+    "bytes": 2279608,
+    "private": true,
+    "git-bundle-verified": true
+  },
+  "reason": "Repository history-wide publication gate rejected one complete synthetic MAC literal in a new test",
+  "correction": "Construct the same synthetic invalid-identity text from octets; same test semantics, no publication exception or gate relaxation",
+  "preservation": "Original local review refs retained; complete verified Git bundle preserves all original compiler/controller job source commits, independent CAS inputs and receipts unchanged",
+  "integration": "Implementation tree is applied to the accepted remote parent without the rejected unpublished blob ancestry; no accepted commit or artifact rewritten"
+}

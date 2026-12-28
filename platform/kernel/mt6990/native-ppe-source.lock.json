@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "soc": "mt6990",
+  "source-cas": {
+    "id": "mt6990-native-ppe-source-v1",
+    "sha256": "78cc9ed94f7d1e83bd562e783c625e4ec8bb040410638cb63a047af507466d6d",
+    "bytes": 195652175,
+    "format": "tar.zst",
+    "private": true
+  },
+  "source-inventory-sha256": "3c2074dfdb075bca6ad33fc5006ec97f454955a690a4606ccee8b8b7d8a1e4bb",
+  "source-entries": 91766,
+  "compiler-inventory-sha256": "23f1844edca04f6a1f3e26a139e1597409b9ef861d99011f25e84382d69f02c9",
+  "composition": "Common MT6990 source plus six exact shared native-PPE preparations; only the three pinned common mt76 EEPROM transformations remain before compilation",
+  "source-config-jobs": [
+    "er701-ppe-source-config-20261128t114010z-4454",
+    "er701-ppe-source-config-20261128t114029z-57a9"
+  ],
+  "full-kernel-link-qualified": false,
+  "hardware-qualified": false
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "cohort-id": "e5-6.12.112-sc-integration.4",
+  "config-sha256": "546aed2ecb0cb8e8109662ac21973f6f530fe0d6f382020ee626b8d1c73cb59d",
+  "database-sha256": "7e236caecd939c8ec98be4870bf30422f28ffef2565a38aaaa2d9ddabd0c2641",
+  "signature-sha256": "50332f0db09b8bcc719235ec4985c27377f2cc2f42abb7b5dcf951866c5a888a",
+  "kernel-certificates-sha256": [
+    "cad3ddc5f274b8213c9956e2611a415252fd3619ca6700dc8ed396ed23acf6b0",
+    "eeb049594eb3a83e50bfb6782e7fdf9e96fbd5c2954a0bbb0931cd55321d0bcf"
+  ],
+  "signature-valid": true,
+  "embedded-signer-certificates-trusted": false,
+  "negative-controls": [
+    "modified-database-rejected",
+    "modified-signature-rejected"
+  ],
+  "openssl-sha256": "7687ff498451e22381f19ad10576f43257cdf9e4de5b9d219cfba5d7c9461526",
+  "scope": "detached signature/content against the exact cohort keys; no hardware operation"
+}

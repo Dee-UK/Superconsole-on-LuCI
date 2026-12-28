@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "cohort-id": "e5-6.12.112-sc-ppe-trial.1",
+  "manifest-sha256": "4c0a236a4c0d58b0d2c9cf6584d19efbd60586e8920a8ec37d6cc273805bd5ed",
+  "lock-sha256": "1a6a44d2941387c0b96077a784d906c3655d97081f1e92a1437d46d0018d248f",
+  "cas-sha256": "499d951b0232affd72de768983da5ff9b5afbf0e991d8006d99ab054df0d7a36",
+  "cas-bytes": 21934080,
+  "independently-retrieved-and-hash-verified": true,
+  "kernel-admission": {
+    "cohort-id": "e5-6.12.112-sc-ppe-trial.1",
+    "artifacts-verified": 67,
+    "integration-scope": "firmware-assembly",
+    "qualification-target": "platform-alpha",
+    "admission-stage": "kernel-input",
+    "runtime-image-admission-required": true
+  },
+  "default-full-release-admission-refused": true,
+  "native-artifacts-byte-identical": 56,
+  "release-artifacts-independently-regenerated-identically": 67,
+  "all-three-descriptors-identical": true,
+  "package-reproduction": {
+    "version": 1,
+    "format": "USTAR",
+    "root": "cohort",
+    "member-order": "root then flat file names sorted lexicographically",
+    "directory-mode": "0755",
+    "file-mode": "0644",
+    "uid": 0,
+    "gid": 0,
+    "mtime": 0,
+    "uname": "",
+    "gname": "",
+    "independently-regenerated-byte-identical": true,
+    "archives": [
+      {
+        "file": "e5-6.12.112-sc-ppe-trial.1.tar",
+        "sha256": "499d951b0232affd72de768983da5ff9b5afbf0e991d8006d99ab054df0d7a36",
+        "bytes": 21934080
+      },
+      {
+        "file": "e5-6.12.112-sc-ppe-trial.1-reproduced.tar",
+        "sha256": "499d951b0232affd72de768983da5ff9b5afbf0e991d8006d99ab054df0d7a36",
+        "bytes": 21934080
+      }
+    ]
+  },
+  "module-count": 52,
+  "versioned-imports": 3102,
+  "distribution-admission": {
+    "config_sha256": "df6c97dd4fc35a68ebda824f68fd7ac78496b8657da2afded55b813b7bba2a23",
+    "dtbs": [
+      "kernel-runtime-calibration.dtb"
+    ],
+    "embedded_initramfs": true,
+    "features": {
+      "base": {
+        "DEVTMPFS": "y",
+        "INET": "y",
+        "IPV6": "y",
+        "MODULES": "y",
+        "MODVERSIONS": "y",
+        "OVERLAY_FS": "y",
+        "PACKET": "y",
+        "SECCOMP": "y",
+        "SQUASHFS": "y",
+        "TMPFS": "y",
+        "UNIX": "y"
+      },
+      "pppoe": {
+        "PPP": "y",
+        "PPPOE": "m"
+      },
+      "router": {
+        "BRIDGE": "y",
+        "IP_ADVANCED_ROUTER": "y",
+        "IP_MULTIPLE_TABLES": "y",
+        "NFT_CT": "y",
+        "NFT_FIB_INET": "y",
+        "NFT_FLOW_OFFLOAD": "y",
+        "NFT_MASQ": "y",
+        "NFT_NAT": "y",
+        "NFT_REDIR": "y",
+        "NFT_REJECT_INET": "y",
+        "NF_CONNTRACK": "y",
+        "NF_FLOW_TABLE": "y",
+        "NF_NAT": "y",
+        "NF_TABLES": "y",
+        "VLAN_8021Q": "y"
+      },
+      "storage-nand-ubi": {
+        "MTD": "y",
+        "MTD_UBI": "y",
+        "MTD_UBI_BLOCK": "y",
+        "UBIFS_FS": "y"
+      },
+      "wifi-mt76": {
+        "CFG80211": "m",
+        "MAC80211": "m",
+        "MT7915E": "m"
+      }
+    },
+    "findings": [],
+    "image_sha256": "6d059370702d7679d7d4428a6bbac45882e2f377a3186e005e0e00bdd644acca",
+    "kernel_release": "6.12.112",
+    "module_count": 52,
+    "module_names": [
+      "act_connmark",
+      "act_gact",
+      "act_skbedit",
+      "af_alg",
+      "algif_aead",
+      "algif_hash",
+      "algif_rng",
+      "algif_skcipher",
+      "aquantia",
+      "bluetooth",
+      "cfg80211",
+      "cls_basic",
+      "cls_matchall",
+      "cls_route",
+      "crc_ccitt",
+      "gpio_button_hotplug",
+      "hci_uart",
+      "hid",
+      "hidp",
+      "ip6_gre",
+      "ip6_tunnel",
+      "ip_gre",
+      "lcd",
+      "mac80211",
+      "mdio_i2c",
+      "mt76",
+      "mt76_connac_lib",
+      "mt7915e",
+      "nbd",
+      "pcie_mediatek_colgin",
+      "ppp_async",
+      "pppoe",
+      "sch_hfsc",
+      "sch_tbf",
+      "sfp",
+      "sha1_ce",
+      "sha256_arm64",
+      "sha2_ce",
+      "sha512_arm64",
+      "snd_compress",
+      "snd_mixer_oss",
+      "snd_pcm_oss",
+      "snd_seq",
+      "snd_seq_dummy",
+      "snd_seq_midi",
+      "snd_seq_midi_event",
+      "snd_seq_oss",
+      "snd_seq_virmidi",
+      "snd_virmidi",
+      "tcp_htcp",
+      "tcp_westwood",
+      "tunnel6"
+    ],
+    "release_dir": "/Users/dee_uk/SuperConsole/scratch/ppe-trial-cas-verified/cohort",
+    "symvers_sha256": "f395df7ecb3d8b001826868440448862b5c919f55c08e2fd33245215d4eb473f"
+  },
+  "native-link-proof": {
+    "version": 1,
+    "native-provider-full-kernel-link": true,
+    "source-variant": "composed-common-swconfig",
+    "host-stat-layout-version": 1,
+    "legacy-hnat-xt-wed-excluded": true,
+    "resource-builtin-initcall": "4s",
+    "linked-initcall-order": {
+      "network": {
+        "address": "0xffffffc081113670",
+        "symbol": "__initcall__kmod_dev__1589_12428_net_dev_init4"
+      },
+      "resources": {
+        "address": "0xffffffc0811136a4",
+        "symbol": "__initcall__kmod_mtk_ppe_resources__683_328_mtk_ppe_resources_init4s"
+      },
+      "ethernet": {
+        "address": "0xffffffc0811139a4",
+        "symbol": "__initcall__kmod_mtk_eth_soc__1045_7096_mtk_driver_init6"
+      }
+    },
+    "hardware-qualified": false,
+    "deployment-authorised": false
+  },
+  "verifier-source-commit": "adeaad173e3e5d951a2dbf39fd163821e161e09a",
+  "original-debug-retained": "e5-250ma-ppe-trial-20261128t031920z-39a7",
+  "reproduction-eligible-for-official-unpin-after-this-record-integrated": "e5-250ma-ppe-trial-20261128t032046z-6089",
+  "failed-workspace-cleanup-authorised": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "complete-unstripped-elf-byte-identical": true,
+  "unstripped-vmlinux-sha256": "b95dfb764ea220e10758e5b476265120fa6571e23db9b0230927039e25321653"
+}

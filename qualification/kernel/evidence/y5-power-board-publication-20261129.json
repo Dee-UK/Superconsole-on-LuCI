@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "cohort-id": "y5-6.12.112-sc-power.1",
+  "artifacts": 76,
+  "manifest-sha256": "70a77a89dcfe10f7702dd91e94b121c137d5902ef5f30856ec702022b4bbbaf9",
+  "cas-sha256": "10263adfaa49561c7f1775ae4268190e05873319604285b471372abc8717a2c2",
+  "cas-bytes": 14049280,
+  "complete-release-manifest-evidence-and-cas-reproduced": true,
+  "firmware-admission-refused": true,
+  "hardware-qualified": false,
+  "independently-nas-retrieved-and-all-artifacts-verified": true,
+  "archive-path": "sc-archive:/srv/superconsole/cas/sha256/10/10263adfaa49561c7f1775ae4268190e05873319604285b471372abc8717a2c2",
+  "native-board-jobs": [
+    {
+      "job": "y5-210mu-power-board-20261129t014103z-3588",
+      "source-commit": "da52169324ffb12e0994d1057850937ed905bf9b",
+      "inputs": [
+        {
+          "dest": "baseline",
+          "id": "y5-6.12.112-sc-memory.1",
+          "sha256": "438465ea67784eac357a9bb34406c89b41f688b41f903c7cc5f312e5ebc4613e",
+          "size": 13813760,
+          "unpack": "tar"
+        },
+        {
+          "dest": "native",
+          "id": "mt6890-native-board-tools-v1",
+          "sha256": "b18646c116dfe6c1c04ba50c1c286dd7bc6ea624c849ec30eb77fa4c139aaadb",
+          "size": 245760,
+          "unpack": "tar"
+        },
+        {
+          "dest": "recipe",
+          "id": "kernel-y5-power-board-tools-v1",
+          "sha256": "1cf219995b13c8ad709823830714f268810153663886ea9a967a129fb1b5ac6f",
+          "size": 1576960,
+          "unpack": "tar"
+        }
+      ],
+      "artifact-count": 13,
+      "archive-manifest-sha256": "08fc7c297bd90c706f814365a1b5dd2870eff7d2a846deb1ab10cfe9647f41bb",
+      "independently-retrieved-and-verified": true,
+      "workspace-reclaimed-after-verified-archive": true
+    },
+    {
+      "job": "y5-210mu-power-board-20261129t014135z-360e",
+      "source-commit": "da52169324ffb12e0994d1057850937ed905bf9b",
+      "inputs": [
+        {
+          "dest": "baseline",
+          "id": "y5-6.12.112-sc-memory.1",
+          "sha256": "438465ea67784eac357a9bb34406c89b41f688b41f903c7cc5f312e5ebc4613e",
+          "size": 13813760,
+          "unpack": "tar"
+        },
+        {
+          "dest": "native",
+          "id": "mt6890-native-board-tools-v1",
+          "sha256": "b18646c116dfe6c1c04ba50c1c286dd7bc6ea624c849ec30eb77fa4c139aaadb",
+          "size": 245760,
+          "unpack": "tar"
+        },
+        {
+          "dest": "recipe",
+          "id": "kernel-y5-power-board-tools-v1",
+          "sha256": "1cf219995b13c8ad709823830714f268810153663886ea9a967a129fb1b5ac6f",
+          "size": 1576960,
+          "unpack": "tar"
+        }
+      ],
+      "artifact-count": 13,
+      "archive-manifest-sha256": "7f2e929e72f162d17e6e1057a72d75f30c27d8050a9eed41175467926fd25c4b",
+      "independently-retrieved-and-verified": true,
+      "workspace-reclaimed-after-verified-archive": true
+    }
+  ],
+  "preserved-failed-jobs": [
+    {
+      "job": "y5-210mu-power-board-20261129t014028z-f2bb",
+      "exit-code": 2,
+      "cause": "outer recipe used flags instead of positional verifier arguments; corrected in da52169 before successful jobs",
+      "guest-workspace-protected": true
+    },
+    {
+      "job": "y5-210mu-power-board-20261129t014037z-28e0",
+      "exit-code": 2,
+      "cause": "outer recipe used flags instead of positional verifier arguments; corrected in da52169 before successful jobs",
+      "guest-workspace-protected": true
+    }
+  ]
+}

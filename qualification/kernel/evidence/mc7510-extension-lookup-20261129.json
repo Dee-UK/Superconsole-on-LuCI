@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "scope": "Actual unchanged stock lookup instructions on synthetic objects; no allocator or Linux execution",
+  "stock-provider-sha256": "45c67f85136aae9f68f8f3129178f4c199f20b90cdd2befdd7be464babbe5f05",
+  "retained-kernel-sha256": "7887dc8ee7d423085672f55d349c0b698462b4224be31620e5d0b819e1fa50f7",
+  "witness": {
+    "file-offset": 1088,
+    "text-offset": 1000,
+    "conntrack-extension-byte-offset": 184,
+    "extension-offset-array-byte-offset": 16,
+    "leaf-sha256": "e002e748dd8f7481c9af4dc655d0eada46d1254103bfd47e25c085f254867dda"
+  },
+  "compiler-artifact": "firewall-retained-nft_ct.reference.o",
+  "compiler-artifact-sha256": "e6fd1900cd148588ab3b5aa754f1a190dfb5af35beca3e3250a116e639b743b2",
+  "source-manifest-sha256": "12605d2358bfdcf15e142fed4a83174da7358c15504b0ac34c0633a2593fc275",
+  "source-build-id": "mc7510-nft-fib-device-compile-20261129t145139z-6600",
+  "compiler-types": {
+    "nf_conn": {
+      "byte-size": 256,
+      "direct-members": {
+        "ct_general": 0,
+        "lock": 4,
+        "timeout": 8,
+        "zone": 12,
+        "tuplehash": 16,
+        "status": 128,
+        "cpu": 136,
+        "ct_net": 144,
+        "nat_bysource": 152,
+        "__nfct_init_offset": 168,
+        "master": 168,
+        "mark": 176,
+        "ext": 184,
+        "proto": 192
+      },
+      "unresolved-or-bit-members": []
+    },
+    "nf_ct_ext": {
+      "byte-size": 24,
+      "direct-members": {
+        "rcu": 0,
+        "offset": 16,
+        "len": 21,
+        "data": 22
+      },
+      "unresolved-or-bit-members": []
+    }
+  },
+  "cases": 2570,
+  "read-only-object-and-guards-preserved": true,
+  "NULL-missing-zero-offset-and-u8-ID-truncation-exercised": true,
+  "arbitrary-offset-bytes-are-decoder-tests-not-valid-extension-allocation-proof": true,
+  "fixture-ELF-sha256": "4856f58b8e803bb71b6793c8f7d9c933949f9846f64dab4260c34f7c7392e5da",
+  "guest-log-sha256": "ae83f2a8cfb9f7e43f1c66458d46efab3c4fadf57bceafdcbd8762167e784199",
+  "source-sha256": {
+    "check-extension.py": "4f812c299aeccc184673502737b8bff4eee0d63d3baeec5d86e56b844eeb630b",
+    "extension-fixture.c": "f59f7838eee2dd4dced87e16539c2a2f89b7bab11055bb7c75c943cf4e1decf9"
+  },
+  "Linux-booted": false,
+  "stock-module-loaded": false,
+  "target-module-built": false,
+  "concurrent-or-final-extension-lifetime-qualified": false,
+  "conntrack-status-net-or-NAT-qualified": false,
+  "hardware-accessed": false,
+  "full-fw4-qualified": false,
+  "frozen-E5-cohorts-changed": false,
+  "WED-resumed": false,
+  "observed-date": "2026-11-29",
+  "work-packet": "B-PLAT-03 / SC-KERNEL retained stock compatibility",
+  "private-evidence-CAS": {
+    "id": "mc7510-extension-lookup-evidence-v1",
+    "sha256": "b1d22553c7a19c9626a2f7be33abd19c8ede514bf8def5aea28a6a8199412b4c",
+    "bytes": 307200,
+    "independently-NAS-read-back-and-hashed": true
+  },
+  "native-build-capacity-used": false
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "soc": "mt6890",
+  "source-build": "e5-250ma-linux618-kernel-20261218t211724z-a8c1, with the NAND driver change of tools/e5_boot_write.py",
+  "features": {
+    "usb": {
+      "source-scopes": [
+        "drivers/usb/mtu3"
+      ],
+      "source-count": 16,
+      "inventory-sha256": "65d0b8443bbb7f540e1775bcab08e2026f8ed7bb7bd0cc3d22a930ed64561321",
+      "firmware-loader-references": []
+    },
+    "nand": {
+      "source-scopes": [
+        "drivers/mtd/nandx"
+      ],
+      "source-count": 48,
+      "inventory-sha256": "a31c6e0dd9c7672a8bc8aae9d561fd8596fa7f86fa5c33fed0ef2fef22850f5e",
+      "firmware-loader-references": []
+    },
+    "ubi": {
+      "source-scopes": [
+        "drivers/mtd/ubi",
+        "fs/ubifs"
+      ],
+      "source-count": 57,
+      "inventory-sha256": "6084015e850d7222ea02ebd692195595e0f83a0f9dc08fcc6c8b95e8b499fc93",
+      "firmware-loader-references": []
+    }
+  },
+  "wireless-source": {
+    "Documentation/devicetree/bindings/net/wireless/mediatek,mt76.yaml": "3cbae225c71cf2dfae89f8cf310fc27cb6af986c677f8e315e2cc18e08fba007",
+    "drivers/net/wireless/mediatek/mt76/eeprom.c": "956bd3865477bf14e3a1e6dadc556c90db90b04cde0e077691edbf4c620a1aae",
+    "drivers/net/wireless/mediatek/mt76/mt7915/eeprom.c": "1f1da9a8965a49cd1bbe5812007ed2f6f63cc1dad4d599e8d343eec9c2fc3d07",
+    "drivers/net/wireless/mediatek/mt76/mt7915/mcu.c": "c16f405c7263de1834772d5556b7c93010f89b254b0431cfc40793c68a77d9f4",
+    "drivers/net/wireless/mediatek/mt76/mt7915/mt7915.h": "a49e768e3c967f3de30b0d8eb09ffef22a958dd435a10a0819779bb2d0478f5c",
+    "drivers/net/wireless/mediatek/mt76/mt7915/pci.c": "ecb656a0684ab01e1cc6bcca109f90a965e78a7e480759316f45bdb3d1f5fbc4"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "luci-app-ow25-wifi": {
+    "description": "Read-only Wi-Fi overview: detected radios, configured radios and their networks",
+    "read": {
+      "file": {
+        "/sys/class/ieee80211": [
+          "list"
+        ]
+      },
+      "ubus": {
+        "iwinfo": [
+          "info",
+          "freqlist"
+        ],
+        "luci-rpc": [
+          "getWirelessDevices"
+        ],
+        "network.wireless": [
+          "status"
+        ]
+      },
+      "uci": [
+        "wireless"
+      ]
+    }
+  }
+}

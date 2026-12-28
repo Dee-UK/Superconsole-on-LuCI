@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "classification": "Observed first complete native E5 PPE software build; independent second build still running, not a frozen release",
+  "job": "e5-250ma-ppe-trial-20261128t031920z-39a7",
+  "source": {
+    "branch": "codex/e5-native-ppe",
+    "commit": "4304f50b86cd1dfa4c538067d7c621a3fadb15ef",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+    },
+    "tree": "3b66367679bf1464aa36d466cb65d24b546bff67"
+  },
+  "inputs": [
+    {
+      "dest": "ppe",
+      "id": "kernel-ppe-trial-tools-v1",
+      "sha256": "282258f9132672ca876582a7740526f06c82d582b30f5beedb0f717d8c1505e6",
+      "size": 8878080,
+      "unpack": "tar"
+    },
+    {
+      "dest": "correction",
+      "id": "kernel-sspm-correction-tools-v1",
+      "sha256": "4bd1d70d135c305ee7d3ba9c2d1e32aea93520dbef733309df487c486ffa8f7e",
+      "size": 40960,
+      "unpack": "tar"
+    },
+    {
+      "dest": "fan-proof",
+      "id": "e5-native-fan-source-proof-v1",
+      "name": "fan-source-binding.json",
+      "sha256": "ea07cd22f1da44a071e17c3690cf75e2ce3c0eab4b0f5a063ce5d4a26176a6fe",
+      "size": 1490,
+      "unpack": "none"
+    },
+    {
+      "dest": "buttons",
+      "id": "openwrt-gpio-buttons-25.12.6-source",
+      "sha256": "1c1dd1aa00b94d8683e712de1371acea066e4a4b8cd0bbf02e22f21001ebfd8a",
+      "size": 20480,
+      "unpack": "tar"
+    },
+    {
+      "dest": "board",
+      "id": "e5-reference-device-tree-v1",
+      "sha256": "a0297477f6128f69149f5d529bf8cfd67b412b63b9bec0bab44de68452585c58",
+      "size": 245760,
+      "unpack": "tar"
+    },
+    {
+      "dest": "reference",
+      "id": "e5-kernel94-inputs",
+      "sha256": "344f0ae78d044307050a6fb4a2964086fbab4670df9f076b35ce447b9d027afb",
+      "size": 331702456,
+      "unpack": "tar.gz"
+    },
+    {
+      "dest": "source",
+      "id": "mt6890-k1-generic-0101",
+      "sha256": "695f6585578facb155b49ca32428e53ec1510fdef54a7597aaf1a4919c88297a",
+      "size": 221862238,
+      "unpack": "tar.zst"
+    },
+    {
+      "dest": "recipe",
+      "id": "superconsole-kernel-tools-v23",
+      "sha256": "cbbe95459cc2a0d99611ef9c92ad6addfa4c5650a72f204b0279ecc7b93aa180",
+      "size": 2375680,
+      "unpack": "tar"
+    },
+    {
+      "dest": "donor",
+      "id": "fg370-gem6xxx-files-5.15",
+      "sha256": "a57ffa3859a96948a2303948a8686b685f937c4f00a59f6a5e42435efea2ec85",
+      "size": 29931520,
+      "unpack": "tar"
+    },
+    {
+      "dest": "compiler",
+      "id": "e5-gcc15-feature-recipe-v3",
+      "name": "e5-kernel.sh",
+      "sha256": "99f92dc62e8e03e2e164e26feb51822a9fd85ea91f2b9804e5dc2bf1fb7f8ab0",
+      "size": 6292,
+      "unpack": "none"
+    }
+  ],
+  "archive-manifest-sha256": "b329cdc2b232162ce554a6fbeaca038cb11f13b2bafb7ab603a17c4aae18da00",
+  "independently-nas-retrieved-artifacts": 56,
+  "independently-recomputed-modules": 52,
+  "independently-recomputed-crc-imports": 3102,
+  "compiler-warnings": {
+    "schema": 1,
+    "profile": "e5-250ma-swconfig",
+    "observed-warning-count": 442,
+    "observed-signature-count": 432,
+    "new-or-increased": [],
+    "removed-or-decreased": [
+      {
+        "path": "drivers/misc/mediatek/eccci/fsm/ccci_fsm_ioctl.c",
+        "message": "suggest braces around empty body in an 'else' statement [-Wempty-body]",
+        "source-origin": "pinned MT6890 BSP overlay",
+        "classification": "inherited diagnostic; remediation tracked separately",
+        "warning-option": "-Wempty-body",
+        "source-review": "CCCI_IOC_DL_TRAFFIC_CONTROL currently no-op, returns success and does not propagate copy fault. Not a supported queue-control capability; B-KRN-02 UAPI gap.",
+        "count": 1
+      }
+    ],
+    "passed": true,
+    "scope": "compiler diagnostics only; inherited warnings are not correctness acceptance"
+  },
+  "native-link-proof": {
+    "version": 1,
+    "native-provider-full-kernel-link": true,
+    "source-variant": "composed-common-swconfig",
+    "host-stat-layout-version": 1,
+    "legacy-hnat-xt-wed-excluded": true,
+    "resource-builtin-initcall": "4s",
+    "linked-initcall-order": {
+      "network": {
+        "address": "0xffffffc081113670",
+        "symbol": "__initcall__kmod_dev__1589_12428_net_dev_init4"
+      },
+      "resources": {
+        "address": "0xffffffc0811136a4",
+        "symbol": "__initcall__kmod_mtk_ppe_resources__683_328_mtk_ppe_resources_init4s"
+      },
+      "ethernet": {
+        "address": "0xffffffc0811139a4",
+        "symbol": "__initcall__kmod_mtk_eth_soc__1045_7096_mtk_driver_init6"
+      }
+    },
+    "hardware-qualified": false,
+    "deployment-authorised": false
+  },
+  "actual-postcompiler-source-hashes": {
+    "drivers/misc/mediatek/ccmni/Kconfig": "38e8c2dd945f13c868e8f668b161e2bf7c1b7c688fcae0f6085de17ae9c6c295",
+    "drivers/misc/mediatek/ccmni/ccmni.c": "d189ecfd8ce32361a370adbda95f90b2acf4d524655d95bbc40883e7090a1ede",
+    "drivers/misc/mediatek/eccci/hif/ccci_hif_dpmaif.c": "21f0e4d29ab8f9687246bc35d5a335ca055d7c1076a48fad4758478fd26643e6",
+    "drivers/misc/mediatek/ethernet/mtk_eth_soc.c": "deb30504f629567279deaaf5143bdbaf7b8fedc71e048f41f9525f5098049bfb",
+    "drivers/misc/mediatek/ethernet/mtk_eth_soc.h": "682a7ed866fb3e1f9e63157ee262564ddad67d3dc83df4f89691d034c6ddd89c",
+    "drivers/misc/mediatek/ethernet/sc_native_ethernet.inc": "502bd7ad9dac0649a3b19a71a645459955fbf57368e6aa456e0bb978cb56200f",
+    "drivers/misc/mediatek/medmcu/Kconfig": "73044ede133bef15b48bdb089b4e5d478fb7e9222f6c5c9fe1041e25c7067f7b",
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_helper.c": "b08a16e48225ea1ffb8d56f833603e9d0cdb1ebe7fc3448a9cb455cf58daad14",
+    "drivers/misc/mediatek/sspm/v2/sspm_helper.c": "19f181745fdd4b0bbff3f91ae64bba27313d793980fc301cf8045c14df1f7272",
+    "drivers/misc/mediatek/sspm/v2/sspm_reservedmem.c": "7772494726778b3ffe39ce862ab41e72be0c3a3fc5befbf3b641016693677fc0",
+    "drivers/net/Kconfig": "77453577a9534f45a22882c7e49d5659e5a9e5c25e23df27dba9f876f99dc320",
+    "drivers/net/Makefile": "e241317c9e5b79717301c08775c9d4d46e5f21c2fc5093629bf5b6a5c7215285",
+    "drivers/net/mediatek-ppe/Kconfig": "e8475f660f74f0fc6d14827b9003501652d7858b353a8d83f2d3f4bfd72358d6",
+    "drivers/net/mediatek-ppe/Makefile": "ead45ef751644baf8febd63098d4cbabac424dd01ec277405bbc9b0ce2e36d44",
+    "drivers/net/mediatek-ppe/mtk_ppe_flow_rule.c": "4adca00601bd1c81497b9dfe9f4f87f51cc8fc9351ea01de4562c43c32f32b58",
+    "drivers/net/mediatek-ppe/mtk_ppe_flow_rule.h": "c495dfc0d54bd3d5de295c67041b072f5347d4b9414091cbfe07a078e4f3edf2",
+    "drivers/net/mediatek-ppe/mtk_ppe_native_eth.c": "b7d6cc90992822e16d1f90573d3a004a1f455cbbb8ab472ae57e6faf3957dac7",
+    "drivers/net/mediatek-ppe/mtk_ppe_native_flow.c": "2955ef13a9b4bfc0b8ecc72e529189dedf90aedec29bdcd2064a1a255558006e",
+    "drivers/net/mediatek-ppe/mtk_ppe_native_flow.h": "861afc6b211361927f4e9a75a2fb6bb1728b9faee05efcbdc792071f60b04431",
+    "drivers/net/mediatek-ppe/mtk_ppe_native_ft.c": "4bdc42c983559b24f9b8f783aefbeb0b9715b2f41abbb84573aa41214644d2eb",
+    "drivers/net/mediatek-ppe/mtk_ppe_native_ft.h": "b9bc0f5a511da202b6a1028d8cff9e1582f7f8e8502aab5d6596b79730da2522",
+    "drivers/net/mediatek-ppe/mtk_ppe_native_hw.c": "9ea50af056a39152a483578e0b0723589190a29ed1e16d58b5e97fa623a4e6b0",
+    "drivers/net/mediatek-ppe/mtk_ppe_native_hw.h": "7d137186ff2a6cd73e2d63b19d9946072a3ba14278c8c133509ecbf5ae9f74d1",
+    "drivers/net/mediatek-ppe/mtk_ppe_resources.c": "2e6451192bb885f2fcab5d5c22da50b7ac66ef2aecc5a44e9df4cfe2d42a87fd",
+    "drivers/net/mediatek-ppe/mtk_ppe_resources.h": "72fa8696b7fca28280ee4423a2b9c06aec3d7504fd6c075d3a65c919712770c0",
+    "include/linux/mtk_ppe_ipv4.h": "f9224980381885cb6510b42eb7e4b66a965dee6fe01d8cf672bf06f8ec152c05",
+    "include/linux/mtk_ppe_mdma_entry.h": "ba2d953a7bbe34c2cd217e571a6f1310d8ec2f9706f0f6ff8f1b6bb0df935f9e",
+    "include/linux/mtk_ppe_mdma_tx.h": "1077ba0996fa940b2cac6732e8add6f496bcdabd69b88dfbf2294c9e38c27870",
+    "include/linux/mtk_ppe_native_eth.h": "c52f3b29f2682962ef175e7b1a499df15f4455f900181ab24bbb05cfb248d2be",
+    "include/linux/mtk_ppe_profile.h": "7619f3caca5dbdeefc823c41023be50dda652684efe8696e77dbaea37444c8c0",
+    "include/linux/netdevice.h": "26f7c6d7292674ed9baf80f34d39b1db87e622279ce9bb52e921425708321b6d",
+    "net/netfilter/nft_flow_offload.c": "a0f5cc1ccdd0be0887b9f571a8d74502abfa7774a26b646c95d4516a28740b05"
+  },
+  "elf-bootstrap-identity-derived-read-only": true,
+  "source-bound-firmware-inventory-complete": true,
+  "feature-configuration-complete": true,
+  "observed-peak-storage-gb": 4.0,
+  "second-build": "e5-250ma-ppe-trial-20261128t032046z-6089",
+  "freeze-pending-independent-reproduction": true,
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "frozen-alpha-cohorts-changed": false
+}

@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "id": "sim:1",
+ "state": "connected",
+ "interface": "wwan0",
+ "ipv4": {
+  "address": "10.64.0.2",
+  "prefix_length": 30,
+  "gateway": "10.64.0.1"
+ },
+ "ipv6": {
+  "slaac": true
+ },
+ "dns": [
+  "10.64.0.1"
+ ],
+ "mtu": 1500,
+ "apn": "sim.example",
+ "apn_from_sim": true,
+ "status_source": "live"
+}

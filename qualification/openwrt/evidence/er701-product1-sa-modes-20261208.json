@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "record": "er701-product1-sa-modes-20261208",
+  "device": "ER701 (nsmith1979's unit), slot B product image, SIM slot 2 active (Vodafone UK, 5G SA provisioned per the owner of the unit), no cell lock",
+  "branch": "nsmith1979/er701-bringup",
+  "commits": ["c0300bfd"],
+  "radiod_sha256_prefix": "f05649c37736976f",
+  "packages": {"superconsole-radiod": 19, "modem-runtime-t830": 9},
+  "status": "observed",
+  "diagnosis_observed": [
+    "AT+ERAT=15,0 answered ERROR with AT+E5GOPT=5 (product-sa-probe, 10:23); ERAT 16 ERROR; ERAT 14 accepted but read back as mode 5 (4G only in use)",
+    "AT+E5GOPT=7 plus radio off/on: C5GREG 0,1 and COPS act 11 (5G SA, n78) about 12 s later with data; ERAT 15 then accepted and held SA with data (product-sa-enable-probe, 10:37)"
+  ],
+  "observed": {
+    "date": "2026-12-08T10:49Z",
+    "path": "ubus superconsole.radio plan_config + apply_config (kind config, data mode) -> control engine job -> radio-control set-mode-sa -> readback (ERAT and E5GOPT) -> reconnect",
+    "before": {"mode": "4G / 5G NSA (ERAT 19, E5GOPT 5)", "in_use": "B1 + n78"},
+    "changes": [
+      {"change": "4G / 5G (SA and NSA)", "job": "verified", "modem_after": "ERAT 19, E5GOPT 7, current RAT NR", "in_use_after": "n78 (5G SA)", "internet": true},
+      {"change": "5G SA only", "job": "verified", "modem_after": "ERAT 15, E5GOPT 7", "in_use_after": "n78 (5G SA)", "internet": true},
+      {"change": "back to 4G / 5G NSA", "job": "verified", "modem_after": "ERAT 19, E5GOPT 5", "in_use_after": "B1 + n78", "internet": true}
+    ]
+  },
+  "inference": "E5GOPT bit 2 enables 5G SA (bit 1 NSA). With SA allowed the modem preferred SA on n78 over EN-DC with LTE carrier aggregation at this location; relative throughput was not measured.",
+  "not_qualified": [
+    "throughput in SA versus NSA",
+    "persistence of E5GOPT and ERAT across modem or router restart",
+    "SA on SIM 1 (Three)",
+    "5G NR cell lock",
+    "APK packaging (bring-up overlay install)"
+  ]
+}

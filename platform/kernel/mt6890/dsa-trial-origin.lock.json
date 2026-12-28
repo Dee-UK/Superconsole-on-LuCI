@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "scope": "Immutable metadata/replay inputs; original native compiler bytes retained",
+  "binary-cohort": "e5-6.12.112-sc-dsa.5",
+  "original-job": "e5-250ma-sspm-dsa-20261128t011026z-7a29",
+  "reproduction-job": "e5-250ma-sspm-dsa-20261128t012814z-54fe",
+  "tracked-inputs": {
+    "platform/kernel/mt6890/cohorts/e5-dsa-5.json": "848fc14c40dc3c760039afb5b167a4f881c5a860c34b4479aee6fb8d1b346493",
+    "platform/kernel/common/features/profiles/e5-platform-alpha-2.json": "e9faebd277c51b1f1a0b96465cd168120fc16b1d271a2f4d61216c1c9b617c68",
+    "platform/kernel/common/features/profiles/e5-250ma.json": "608b6e2d292dc90a51fbafb2d7e1d5915cc44c91cce8472c4a04be84b4548d16",
+    "platform/kernel/common/features/catalogue.json": "d4d383974c22e34ad697339a0b50979fc0922fba25e168170959bc9d90059f1d"
+  },
+  "native-origin": {
+    "id": "e5-dsa5-assembly-origin-v1",
+    "sha256": "b367dcae5074bc0862e65cf3a6190d3b19e048cecab641035d43645ad30da226",
+    "bytes": 39045120,
+    "format": "tar",
+    "private": true,
+    "vmlinux-sha256": "9a76e895b09a4e125a527beafc739e9c57432026ebb08266fc50e95b0b0dafcb",
+    "scope": "Original 7a29 ELF/bootstrap and declared source scopes; no second ELF observation implied"
+  },
+  "replay": "Extract native-origin into fresh private staging and copy verified binary-cohort artifacts to its artifacts/; rerun read-only source/ELF derivation. Never mutate accepted build/archive data."
+}

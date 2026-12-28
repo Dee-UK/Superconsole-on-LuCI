@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "runtime": "modem-runtime-t830",
+  "backend": "t830session",
+  "helper": "/usr/libexec/modem-t830/session",
+  "ready_file": "/var/run/modem-t830/ready",
+  "ccci_boot": "/sys/kernel/ccci/boot",
+  "ccci_ready": "md1:4",
+  "interface_prefix": "ccmni",
+  "passthrough_ipv4": true
+}

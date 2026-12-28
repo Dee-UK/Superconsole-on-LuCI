@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "runtime": "rg600l",
+  "backend": "qldatacall",
+  "client": "/usr/libexec/superconsole/y5-ql-datacall",
+  "radio_client": "/usr/libexec/superconsole/y5-mipc-wan-cli",
+  "ready_file": "/var/run/y5-modem/ready",
+  "ccci_boot": "/sys/kernel/ccci/boot",
+  "ccci_ready": "md1:4",
+  "passthrough_ipv4": true
+}

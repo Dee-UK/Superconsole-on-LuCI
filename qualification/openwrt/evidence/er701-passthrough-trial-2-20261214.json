@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: second IPv4 passthrough trial (bring-up overlay, handler release 9)",
+ "recorded": "2026-12-14",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "authority": "nsmith1979 authorised trial 2 at 11:48 under the 4 Dec ER701 completion delegation, before the L2 fixture result (issue #5 comment 7697764104), and ran every router step himself.",
+ "inputs": {
+  "overlay": "passthrough-files-r9.tar sha256 32f48752b354ab4b...: netifd handlers cellular.sh and scpassthrough.sh at e081c0c0, core/UI/ACLs at 612e4af, t830-session.json with passthrough_ipv4 true",
+  "radiod": "2721dadc1c5349cf (612e4af), as trial 1",
+  "image": "slot B 8166ef59, unchanged",
+  "client": "Windows laptop on a LAN port (DHCP); multi-cell lock off"
+ },
+ "observed": {
+  "install_11_50": "all ten files installed and hash-checked; kernel accepted the bridge rule; core feature passthrough supported; WAN mode router, internet up",
+  "switch_and_check_11_55": "network.wan.proto scpassthrough; wan up, no errors, l3 ccmni2; handoff address public with gateway in the same /24, bound to the client MAC; bridge table and four fw4 handoff rules present; proxy_arp 1 with one gateway alias; dnsmasq gave the client the public address (2 min lease) and the client renewed it; router internet up",
+  "client_reported_by_nsmith1979": "laptop held the public address and could ping 1.1.1.1, but websites did not open; LuCI showed 'Unsupported Protocol Type' for the wan; after a few minutes the laptop lost internet",
+  "undo_12_00": "netifd still reported wan up in scpassthrough; undo set router mode, moved the handoff state aside, deleted the bridge table and restored the ten files; its SSH session then reset (the client still held the passthrough address), so the later reload and checks did not run",
+  "look_12_05": "router mode, wan up on ccmni2 with a public /32, declaration routed only, no handoff state; proxy_arp still 1",
+  "tidy_12_06": "proxy_arp 1 -> 0, one extra br-lan IPv4 and one proto 186 route removed; router internet up"
+ },
+ "findings": [
+  "The release 9 bridge rule loaded and the three trial 1 faults did not recur: no fw4 reload failure, no retry loop, router mode returned without a reboot.",
+  "DNS: the client was given the gateway alias and the management address as DNS servers. Inference, not yet confirmed by an nslookup comparison: the router's dnsmasq (localservice) does not answer the client's public source address. Change: hand the client the carrier DNS servers.",
+  "LuCI had no protocol description for scpassthrough. Change: protocol/scpassthrough.js.",
+  "The trial undo moved the handoff state aside before the handler reversed its LAN changes, leaving proxy ARP and the alias; the undo procedure is corrected.",
+  "Unexplained: the client lost internet a few minutes into passthrough while netifd still reported the wan up. Not yet diagnosed."
+ ],
+ "correction_to_trial_1": "Both trial undo steps queried radiod with the session id wrapped in a JSON object, so 'session status ... not_found' (message 'nosession{\"id\":\"t830:cid1\"}') reflects that malformed request, not a missing session. er701-passthrough-trial-1-20261214.json is not rewritten; its not_found statements and the related inference are withdrawn here. The trial 1 cleanup failure is otherwise unexplained by observation; the recorded disconnect failures (MIPC 1316563) remain.",
+ "not_observed": ["DNS resolution from the client", "the cause of the client's loss of internet", "any L2 fixture run"]
+}

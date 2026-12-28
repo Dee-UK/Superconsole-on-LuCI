@@ -1,0 +1,91 @@
+
+#include <stdint.h>
+#include <stdbool.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <errno.h>
+typedef uint16_t u16;
+typedef uint32_t u32;
+#define BIT(n) (1U<<(n))
+#define GENMASK(h,l) (((1U<<((h)-(l)+1))-1)<<(l))
+#define ARRAY_SIZE(x) (sizeof(x)/sizeof((x)[0]))
+#define MDIO_MMD_PMAPMD 1
+#define MDIO_MMD_AN 7
+#define MDIO_MMD_VEND1 30
+#define MDIO_MMD_VEND2 31
+#define MDIO_DEVID2 3
+#define MDIO_CTRL1 0
+#define MDIO_CTRL1_RESET 0x8000
+#define MDIOBUS_C45 1
+#define MDIO_PKGID1 5
+#define MDIO_PKGID2 6
+#define MII_PHYSID1 2
+#define MII_PHYSID2 3
+#define PHY_POLL -1
+#define SPEED_UNKNOWN -1
+#define DUPLEX_UNKNOWN -1
+#define EPROBE_DEFER 517
+#define CHECK(c) do{if(!(c)){fprintf(stderr,"FAIL %d: %s\n",__LINE__,#c);exit(1);}}while(0)
+struct device_node{int profile,refs;struct device_node*parent,*handle;};
+struct device{struct device_node*of_node;int refs;};
+struct phy_driver{const char*name;};
+struct mii_bus{int probe_capabilities;void*priv;};static struct mii_bus bus;
+struct phy_device{uint32_t phy_id;struct{int addr;struct device dev;struct mii_bus*bus;}mdio;
+ struct phy_driver*drv;int irq,link,speed,duplex,pause,asym_pause;};
+struct mtk_eth{struct device*dev;};
+struct mtk_mac{int id;struct mtk_eth*hw;struct device_node*of_node;};
+static struct device_node macnode={1,0,NULL,NULL},mdionode={0,0,&macnode,NULL},phynode={0,0,&mdionode,NULL};
+static struct device macdev={&macnode,0};static struct mtk_eth eth={&macdev};static struct mtk_mac mac={0,&eth,&macnode};
+static struct phy_driver driver={"Y5 RTL8221 native"};
+static struct phy_device phy={.phy_id=0x001cc849,.mdio={.addr=1,.dev={&phynode,0},.bus=&bus},.drv=&driver,.irq=17};
+static int absent_phy;
+static struct device_node*of_get_parent(struct device_node*n){if(!n||!n->parent)return NULL;n->parent->refs++;return n->parent;}
+static void of_node_put(struct device_node*n){if(n){CHECK(n->refs>0);n->refs--;}}
+static int of_device_is_compatible(struct device_node*n,const char*s){CHECK(!strcmp(s,"superconsole,y5-210mu-eth"));return n&&n->profile;}
+static struct device_node*of_parse_phandle(struct device_node*n,const char*s,int i){CHECK(!strcmp(s,"phy-handle")&&i==0);if(!n->handle)return NULL;n->handle->refs++;return n->handle;}
+static struct phy_device*of_phy_find_device(struct device_node*n){CHECK(n==&phynode);if(absent_phy)return NULL;phy.mdio.dev.refs++;return &phy;}
+static void put_device(struct device*d){CHECK(d->refs>0);d->refs--;}
+struct reg{int dev,address,bank,value;};static struct reg regs[128];static int nr,selector;
+static int ops,writes,fail_at,ready_never,ready_delay,ready_reads,reset_never,reset_pending,handshake_never;
+static int sleeps1,sleeps100,resume_error,copper=1,copper_speed=2500,generic_error;
+static struct reg*regptr(int d,int r){int bank=r==0xa438?selector:0;for(int i=0;i<nr;i++)if(regs[i].dev==d&&regs[i].address==r&&regs[i].bank==bank)return &regs[i];CHECK(nr<128);regs[nr]=(struct reg){d,r,bank,0xffff};return &regs[nr++];}
+static void seed(int d,int r,int v){regptr(d,r)->value=v;}
+static int get(int d,int r){return regptr(d,r)->value;}
+static int phy_read_mmd(struct phy_device*p,int d,int r){
+ CHECK(p==&phy);ops++;if(ops==fail_at)return -EIO;
+ if(d==31&&r==0xa420){ready_reads++;return ready_never||ready_reads<=ready_delay?0:3;}
+ if(d==1&&r==0&&reset_pending){if(!reset_never&&--reset_pending==0)seed(d,r,0);}
+ if(d==31&&r==0xa434)return handshake_never?0:4;
+ return get(d,r);
+}
+static int phy_read(struct phy_device*p,int r){CHECK(p==&phy);ops++;if(ops==fail_at)return -EIO;CHECK(r==2||r==3);return r==2?get(1,5):get(1,6);}
+static int phy_write_mmd(struct phy_device*p,int d,int r,int v){
+ CHECK(p==&phy);ops++;if(ops==fail_at)return -EIO;writes++;
+ if(d==31&&r==0xa436)selector=v;
+ seed(d,r,v);if(d==1&&r==0&&(v&0x8000))reset_pending=2;return 0;
+}
+static int phy_modify_mmd(struct phy_device*p,int d,int r,int mask,int set){int v=phy_read_mmd(p,d,r);if(v<0)return v;int n=(v&~mask)|set;return n==v?0:phy_write_mmd(p,d,r,n);}
+static void msleep(unsigned n){if(n==1)sleeps1++;else if(n==100)sleeps100++;else CHECK(n==20);}
+static int genphy_resume(struct phy_device*p){CHECK(p==&phy);return resume_error;}
+static int rtl822x_read_status(struct phy_device*p){CHECK(p==&phy);if(generic_error)return generic_error;p->link=copper;p->speed=copper_speed;p->duplex=1;p->pause=1;p->asym_pause=0;return 0;}
+static int reports,report_errors;static char last_report[180];
+static void capture_report(int error,struct phy_device*p,const char*fmt,...){
+ CHECK(p==&phy);va_list ap;va_start(ap,fmt);int n=vsnprintf(last_report,sizeof(last_report),fmt,ap);va_end(ap);
+ CHECK(n>0&&(size_t)n<sizeof(last_report));reports++;report_errors+=error;
+}
+#define phydev_info(p,...) capture_report(0,p,__VA_ARGS__)
+#define phydev_err(p,...) capture_report(1,p,__VA_ARGS__)
+/* ACTUAL_CALLBACKS */
+static void refs_balanced(void){CHECK(!macnode.refs&&!mdionode.refs&&!phynode.refs&&!phy.mdio.dev.refs);}
+static void policy_correct(void){
+ selector=0x817d;CHECK(get(31,0xa438)==0xb5a5);selector=0x8011;CHECK(get(31,0xa438)==0x75a5);
+ CHECK(get(31,0xb54c)==0x3c3f&&get(7,16)==0xd21);
+ CHECK(get(7,60)==0xfff9&&get(7,62)==0xfffe);
+ CHECK(get(31,0xa432)==0xffdb&&get(31,0xa4a8)==0xfbff&&get(31,0xc842)==0xfffb);
+ CHECK(get(31,0xd05c)==0xfffe&&get(31,0xa4d2)==0xffef);
+ CHECK(get(30,0x697a)==0xffc2&&get(30,0x75f3)==0xfffe);
+ CHECK(get(30,0x6a04)==0x503&&get(30,0x6f10)==0xd455&&get(30,0x6f11)==0x8020);
+ CHECK(get(31,0xa400)==0x323&&get(7,0)==0x1000);refs_balanced();
+}

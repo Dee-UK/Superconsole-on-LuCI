@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "before": "49b6773d785f0c0a333389410b6f4366bd66fc66b03723057e86182d3be85b6a",
+  "after": "8727e5508ad625e9a488ea899d713fe222e7b41963aa112616c0c1a9b5766750",
+  "resource-helper-sha256": "8117ebd8bd384055a433ca8557f29783a9d355f07c8ce7801a19f9e96784c069",
+  "reference": "platform/kernel/mt6990/bsp-overlay.lock.json: drivers/mmc/host/mtk-sd.c",
+  "scope": "Optional future common-source stage; native regulator/pwrseq DT migration mandatory. No accepted cohort changes.",
+  "binding": {
+    "before": "2a8753dad64fb9e4a1dbf37446b4c007068604212a9627ca620aed7a9c507e99",
+    "after": "fb90f53a89968367e51531be25c078b7ef66954d9c36014e73ee7799ade89cf0",
+    "owned-snippets": {
+      "binding-properties.inc": "a161c3268d8e5ceef9ef2bc77b90a8efd9544f4b0a623bff0f31b95ca3ae3ed8",
+      "mt6990-binding-conditions.inc": "6eb7e3a857f0032343f38ea0edb2d64516c2d1da002e874203e39315bf68a301"
+    }
+  }
+}

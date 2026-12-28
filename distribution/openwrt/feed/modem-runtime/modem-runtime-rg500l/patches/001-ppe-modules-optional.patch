@@ -1,0 +1,54 @@
+--- a/usr/libexec/e5-radio/run
++++ b/usr/libexec/e5-radio/run
+@@ -23,25 +23,39 @@
+ grep -q 'md1:0' /sys/kernel/ccci/boot || { state "refused: modem not powered off ($(cat /sys/kernel/ccci/boot))"; exit 1; }
+ unset LD_LIBRARY_PATH LD_PRELOAD
+ 
+-# Qualified order: MEDMCU firmware ready, then the matching packet modules (the MED downlink
+-# reaches ccmni only with hw_nat/nat46 loaded), then the modem.
++# Qualified order: MEDMCU firmware ready, then the modem. The heritage 5.4 stack also loaded
++# the vendor PPE modules here (nat46, hw_nat: on kernel86 the MED downlink reached ccmni only
++# with them loaded). They are optional packet acceleration, not part of basic cellular
++# startup (owner, 29 Nov 2026): native 6.12 cohorts provide neither module (E5 alpha.2 has
++# only the CONFIG_HW_NAT=y hook glue; native PPE is a separate SC-KERNEL workstream). They
++# are loaded, and the Y5 r40 TX-hook policy applied, only where the running kernel ships
++# them; a shipped module that fails to load still refuses the start.
+ n=0
+ until [ "$(for p in /sys/class/misc/*/scp_A_status; do [ ! -r "$p" ] || cat "$p"; done)" = 'SCP A is ready' ]; do
+ 	n=$((n+1)); [ "$n" -le 60 ] || { state "refused: MEDMCU firmware not ready in 60 s"; exit 1; }
+ 	sleep 1
+ done
+-modprobe nat46 && modprobe hw_nat || { state "refused: nat46/hw_nat failed to load"; exit 1; }
+-state "MEDMCU ready; nat46 and hw_nat loaded"
+-# Y5 r40 forwarding policy: no new Ethernet-TX or modem-TX HNAT bindings (vendor PPE entries
+-# otherwise desynchronise conntrack TCP windows on forwarded streams). RX hooks are kept.
+-# Verified from the driver's own hook table; passthrough must refuse without the marker.
++state "MEDMCU ready"
+ rm -f "$RT/hnat-tx-cleared"
+-if /usr/libexec/e5-radio/hookctl clear 0 2 && /usr/libexec/e5-radio/hookctl clear 1 2 &&
+-   dmesg | grep -E '\] \[0\] ETH_RX is ' | tail -n 1 | grep -q 'ETH_TX is 0000000000000000$' &&
+-   dmesg | grep -E '\] \[1\] MD_RX is ' | tail -n 1 | grep -q 'MD_TX is 0000000000000000$'; then
+-	: >"$RT/hnat-tx-cleared"; state "HNAT ETH_TX and MD_TX hooks cleared (driver table verified)"
++ppe=1
++for m in nat46 hw_nat; do
++	[ -n "$(find "/lib/modules/$(uname -r)" -name "$m.ko" 2>/dev/null)" ] || ppe=
++done
++if [ -n "$ppe" ]; then
++	modprobe nat46 && modprobe hw_nat || { state "refused: nat46/hw_nat failed to load"; exit 1; }
++	state "vendor PPE modules nat46 and hw_nat loaded"
++	# Y5 r40 forwarding policy: no new Ethernet-TX or modem-TX HNAT bindings (vendor PPE entries
++	# otherwise desynchronise conntrack TCP windows on forwarded streams). RX hooks are kept.
++	# Verified from the driver's own hook table; passthrough must refuse without the marker.
++	if /usr/libexec/e5-radio/hookctl clear 0 2 && /usr/libexec/e5-radio/hookctl clear 1 2 &&
++	   dmesg | grep -E '\] \[0\] ETH_RX is ' | tail -n 1 | grep -q 'ETH_TX is 0000000000000000$' &&
++	   dmesg | grep -E '\] \[1\] MD_RX is ' | tail -n 1 | grep -q 'MD_TX is 0000000000000000$'; then
++		: >"$RT/hnat-tx-cleared"; state "HNAT ETH_TX and MD_TX hooks cleared (driver table verified)"
++	else
++		state "WARNING: HNAT TX hooks NOT verified cleared; forwarding/passthrough must not start"
++	fi
+ else
+-	state "WARNING: HNAT TX hooks NOT verified cleared; forwarding/passthrough must not start"
++	state "no vendor PPE modules in this kernel: software forwarding; passthrough unavailable"
+ fi
+ 
+ children=

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "evidence-class": "Observed authoritative controller reclamation after exact source/debug NAS preservation and pushed release records",
+  "authorising-record-commit": "2cc73829c58038f78833c1346e0fee1706ba68d0",
+  "jobs": [
+    {
+      "job": "e5-250ma-dsa-e5-20261127t145706z-b32a",
+      "status": "succeeded",
+      "reclamation": {
+        "at": 1795857699.6471848,
+        "bytes": 4019253248,
+        "release_manifest_sha256": "cca25d2e0f2482b0019c0ce9c00f4bf9beeb6772cb495d4bac6a5e86a546a09b",
+        "why": "before admission"
+      },
+      "archive-manifest-sha256": "cca25d2e0f2482b0019c0ce9c00f4bf9beeb6772cb495d4bac6a5e86a546a09b"
+    },
+    {
+      "job": "e5-250ma-dsa-e5-20261127t153128z-34de",
+      "status": "succeeded",
+      "reclamation": {
+        "at": 1795857724.9538949,
+        "bytes": 4019302400,
+        "release_manifest_sha256": "25e792922d14c3eb2947b97cc1ffa78715997b7578dad58100b8be797d9409f6",
+        "why": "before admission"
+      },
+      "archive-manifest-sha256": "25e792922d14c3eb2947b97cc1ffa78715997b7578dad58100b8be797d9409f6"
+    }
+  ],
+  "bytes-reclaimed-this-stage": 8038555648,
+  "previous-stage": "qualification/kernel/evidence/kernel-workspace-cleanup-20261128.json",
+  "cumulative-bytes-reclaimed": 17949638656,
+  "active-or-failed-jobs-reclaimed": false,
+  "frozen-E5-cohorts-changed": false,
+  "kernel-build-resumed": {
+    "job": "er701-rtl8189es-kernel-20261128t085510z-4ce5",
+    "observed-status": "running",
+    "source-commit": "7c2c3a0df891c529e7b9608586b16270645c3080"
+  }
+}

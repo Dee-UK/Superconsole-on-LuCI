@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packet": "B-KRN-01",
+  "evidence-class": "Observed offline preserved installed/running FDT and GPT-label inventory comparison; no new device access",
+  "input-cas": "y5-board-recovery-20261127",
+  "DT-observations": {
+    "boot_a.private.offset-7520320.private.dtb": {
+      "sha256": "4303168e5e3fe975ef2ff5cff7330baa48273e092a55301c2b5fe4d20eba1f2a",
+      "root-selection-tokens": [
+        "init=/etc/preinit",
+        "root=/dev/mmcblk0p32",
+        "rootwait"
+      ],
+      "chosen-properties": [
+        "bootargs",
+        "bootargs-append"
+      ],
+      "external-initrd-properties-present": false
+    },
+    "running-board.private.dtb": {
+      "sha256": "690ee49abb0854553328eb71a081c670e0d2da7a56c42d2b6fd7153bd84528cc",
+      "root-selection-tokens": [
+        "init=/etc/preinit",
+        "root=/dev/mmcblk0p41",
+        "rootwait"
+      ],
+      "chosen-properties": [
+        "aee,enable",
+        "atag,boot",
+        "atag,chipid",
+        "atag,devinfo",
+        "bootargs",
+        "bootargs-append",
+        "log_store",
+        "mode",
+        "mrdump,cblock",
+        "mrdump,ddr_rsv",
+        "mrdump,lk",
+        "ram_console",
+        "rootfs,hashvallist",
+        "rootfs,postdata",
+        "rootfs,predata",
+        "rootfs,pubk",
+        "rootfs,sigval"
+      ],
+      "external-initrd-properties-present": false
+    }
+  },
+  "observed-GPT-labels": {
+    "mmcblk0p32": "pi_img_b",
+    "mmcblk0p41": "rootfs_b"
+  },
+  "block-inventory-sha256": "665b0906dcb16d578ec0c2eaca1aa37773622049909f45bce09c0d309076d0b0",
+  "inference": "LK or an intervening boot path replaces the installed root block argument with the actual rootfs_b partition. The old DT seed must not be copied as an authoritative block-number policy.",
+  "unverified": [
+    "Exact LK slot/root selection algorithm and whether it requires an initial DT bootargs seed",
+    "Meaning and enforcement of rootfs hash/signature metadata added to chosen",
+    "Complete new OpenWrt rootfs/storage/recovery handoff"
+  ],
+  "current-native-normalization": "Native.2 removes inherited bootargs/diagnostic append; that transformation has not qualified a new firmware boot path",
+  "firmware-assembly-admitted": false,
+  "old-cohorts-modified": false,
+  "hardware-accessed": false
+}

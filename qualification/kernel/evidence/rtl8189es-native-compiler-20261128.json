@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packet": "B-KRN-20",
+  "scope": "Independent exact-source, matching native Kbuild and complete provider-closure qualification; no firmware admission",
+  "source-commit": "37aa2741b72a499a2df34c08ba0ec5638e4e58f3",
+  "jobs": [
+    {
+      "job": "er701-rtl8189es-cached-20261128t045717z-9a4e",
+      "kind": "rtl8189es-cached",
+      "status": "succeeded",
+      "source": {
+        "branch": "codex/rtl8189es-kernel-feature",
+        "commit": "37aa2741b72a499a2df34c08ba0ec5638e4e58f3",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "0c080f3dfa6126e3958dd6cc38906c20f24b54d8"
+      },
+      "archived-and-verified": true,
+      "archive-manifest-sha256": "113afce955f8c97df4675bfb2f49bee124ea3f12c62bb1eca7bc93cd9a5263a0",
+      "all-native-artifacts-independently-nas-retrieved-and-hash-verified": 12,
+      "native-scope-report": {
+        "version": 1,
+        "scope": "Exact native CRC/source/compiler and complete provider-closure gate only; external module is not selected in base kernel features",
+        "kernel-release": "6.18.44-sc-mt6990.1",
+        "complete-provider-modules": 111,
+        "crc-imports": 4654,
+        "source-inventory-unchanged-through-compilation": true,
+        "accepted-native-config-and-symvers-unchanged": true,
+        "calibration-source-hooks": false,
+        "warning-lines": [],
+        "firmware-assembly-admitted": false,
+        "hardware-qualified": false,
+        "deployment-authorised": false
+      },
+      "rtl-module-sha256": "2907fec2c03b70934185367b50c16b18c5fde4b0f9f0225235e147addaba4b28",
+      "rtl-imports": 190,
+      "native-module-provider-count": 111,
+      "matching-crc-imports": 4654,
+      "complete-module-report-independently-recomputed": true,
+      "actual-postcompiler-source-inventory-sha256": "d05c1093578fbbb1eccfdb6ddfc15342bd25c9cf46137dba58df08c06613cdeb",
+      "actual-postcompiler-source-files": 544,
+      "config-symvers-and-base-modules-unchanged": true,
+      "compiler-warnings": 0,
+      "build-seconds": 81.5,
+      "peak-guest-workspace-gb": 174.99
+    },
+    {
+      "job": "er701-rtl8189es-calibration-20261128t045720z-f31b",
+      "kind": "rtl8189es-calibration",
+      "status": "succeeded",
+      "source": {
+        "branch": "codex/rtl8189es-kernel-feature",
+        "commit": "37aa2741b72a499a2df34c08ba0ec5638e4e58f3",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "0c080f3dfa6126e3958dd6cc38906c20f24b54d8"
+      },
+      "archived-and-verified": true,
+      "archive-manifest-sha256": "750a30e985882a97d42e48ffff1e7b32bbe2f091ba8e4aa2cb769b6051e2b500",
+      "all-native-artifacts-independently-nas-retrieved-and-hash-verified": 15,
+      "native-scope-report": {
+        "version": 1,
+        "scope": "Exact native CRC/source/compiler and complete provider-closure gate only; external module is not selected in base kernel features",
+        "kernel-release": "6.18.44-sc-mt6990.1",
+        "complete-provider-modules": 111,
+        "crc-imports": 4657,
+        "source-inventory-unchanged-through-compilation": true,
+        "accepted-native-config-and-symvers-unchanged": true,
+        "calibration-source-hooks": true,
+        "warning-lines": [],
+        "firmware-assembly-admitted": false,
+        "hardware-qualified": false,
+        "deployment-authorised": false
+      },
+      "rtl-module-sha256": "04bae2cda51f2e54dc7bac147b066f5afb643fe372d06b1fd54876c4d773e6a8",
+      "rtl-imports": 193,
+      "native-module-provider-count": 111,
+      "matching-crc-imports": 4657,
+      "complete-module-report-independently-recomputed": true,
+      "actual-postcompiler-source-inventory-sha256": "4e89677a2cc60bc2f8fbd56f88282842a5b97cbb587f306f36cc761a058070ff",
+      "actual-postcompiler-source-files": 546,
+      "config-symvers-and-base-modules-unchanged": true,
+      "compiler-warnings": 0,
+      "build-seconds": 77.3,
+      "peak-guest-workspace-gb": 174.99
+    }
+  ],
+  "cache-and-whole-source-admitted": true,
+  "failed-full-gate-status-unchanged": true,
+  "api-module-byte-identical-to-independent-full-kernel-build": true,
+  "comparison-scope": "API module payload equivalence across independently established same-cohort native contexts; not an identical-input job reproduction claim",
+  "raw-evidence": {
+    "cas": "rtl8189es-native-raw-qualification-v1",
+    "sha256": "bf501577646c61b110396fd0ae4db1717c71419391b9467aa23629aafb01c05e",
+    "independently-nas-retrieved-and-hash-verified": true,
+    "each-raw-receipt-canonicalizes-exactly": true
+  },
+  "new-kernel-feature-selection-published": false,
+  "kernel-cohort-and-image-unchanged": true,
+  "firmware-assembly-admitted": false,
+  "board-binding-qualified": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

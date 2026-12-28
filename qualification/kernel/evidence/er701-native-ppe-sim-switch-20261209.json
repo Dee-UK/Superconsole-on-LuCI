@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: native PPE through a SIM switch (v5 counter kernel, staged product)",
+ "recorded": "2026-12-09",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "kernel": "local diagnostic kernel with engine contract v5 (64c781e2); not release-qualified",
+ "classification": {
+  "reported_by_nsmith1979": [
+   "21:35: PPE tested through a SIM switch and 'fine'"
+  ],
+  "observed_in_router_output": {
+   "source": "product-ppe-fault-look, 21:35:35, read-only",
+   "uptime_s": 818,
+   "sim_switch": "at 620 s the data interface moved from ccmni1 (closed) to ccmni2 (opened, MTU 1384); wan up, uptime 198 s; internet up",
+   "flowtable": "devices ccmni2 and eth0, flags offload: the flowtable followed the new interface",
+   "engine": "present, ready, enabled; dead 0, quarantined 0, hw_faults 0; state active",
+   "flows": "16 active (8 up, 8 down) of 256; engine_accepted 318, revokes 33",
+   "traffic_in_hardware": "bytes up 110315837, down 802726790",
+   "med": "ready, generation 3, consumed 2428, dropped 3, unavailable 0, bad_index 0, timeouts 0, faulted 0; consumed equals the DPMAIF message count and dropped equals its drop count",
+   "refusals": "engine_refused 342 = refused_rule 290 + refused_table 52; unavailable, topology, endpoint, duplicate and full 0; retired 0"
+  },
+  "inference": [
+   "the 33 revokes include the flows of the old interface at the switch; not separated per cause by the counters",
+   "the router restarted about 13.6 minutes before the look (uptime 818 s), so the 24-hour run started at 13:23 ended early; whether the restart was part of the SIM switch is not known here"
+  ],
+  "open": [
+   "why 52 flows were refused at the table stage (hash bucket occupancy is one candidate; not investigated)",
+   "a LAN cable flap and a cellular reconnect without a SIM change",
+   "a 24-hour run (to be restarted on the next image)"
+  ]
+ }
+}

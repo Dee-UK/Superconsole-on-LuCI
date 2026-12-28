@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "scope": "Additional pinned native match/type and neighbour declarations; test evidencev2 covers direct/NEIGH routes. Existing parser/cohort payloads unchanged.",
+  "native": {
+    "mt6890": {
+      "include/net/netfilter/nf_flow_table.h": "ca62abb1988bdb43a037dcd34b661729b5e061f6d74cc9554be11666991d94ae",
+      "include/net/neighbour.h": "61da9a8647fda0f0fc2bcc1e33457e3744698d9200d4a75876862bea6da2689e",
+      "include/uapi/linux/neighbour.h": "bee6113141fbab93740519935dfcb651a41d4d01b3354101908ad649b6dd4b66"
+    },
+    "mt6990": {
+      "include/net/netfilter/nf_flow_table.h": "8a7b21b8c252437cf761cedff6a7cedd0f7206d1b357f14bb1dca43fdd6d2194",
+      "include/net/neighbour.h": "21768f082160013de1fad0eed982acf7179e1eab8a5be2925ad97dd3a9550a5f",
+      "include/uapi/linux/neighbour.h": "a977f66a5fdb78e575d0ad7aceb172257a32daa6583bd24c906049ff090809ef"
+    }
+  },
+  "reference-cas": {
+    "id": "ppe-native-match-reference-v2",
+    "sha256": "242f80c72b56102cbdef5d9a2bbbd47451daa763d4e759a63143f7e10818a06d",
+    "bytes": 225280,
+    "format": "tar",
+    "private": true
+  },
+  "compiler-source-origin": {
+    "mt6890": "e5-250ma-ppe-trial-20261128t031920z-39a7",
+    "mt6990": "er701-ppe-trial-20261128t115811z-da04"
+  },
+  "neighbour-header-origin": {
+    "mt6890": {
+      "source-job": "e5-250ma-native-cooling-kernel-20261130t002646z-4adb",
+      "source-commit": "21b0391e02509721ee494dc1b8b6878e945e3ee2"
+    },
+    "mt6990": {
+      "source-job": "er701-integrated-kernel-20261129t114832z-5b81",
+      "source-commit": "f3a05fd152def82a9ff0ab6a7d3fbbedc1ca8a00"
+    }
+  }
+}

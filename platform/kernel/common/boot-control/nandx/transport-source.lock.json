@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "original": {
+    "core/core_io.c": "561aad3cdcf9d42273157ef3cc205eca0ce77d8b9e467f41ed53d9292e883499",
+    "core/e5-nand-safe-core.inc": "9a3a64d7032215e000409b5f2d5f40ebcea23be2caf7cbb78e964fed3c14907f",
+    "core/e5-nand-ubi-erase.inc": "5f6bf6634d66e3d6af39fe15b8b1e2238a8ba4c51aa419acb307136d0f5b4882",
+    "driver/kernel/driver.c": "883d9dc7834969908ee54c8889757588293de7965e58279d3ba40943ca5ec281",
+    "Nandx.mk": "de2c8ac4ed8532d69e41c3ec51c0bd8b7e5ed0e71f2cf206de913f934d94fb4e"
+  },
+  "transforms": {
+    "core/core_io.c": {
+      "before": "95724f19c2b1f3c1ed2f2a76985559eb5c3d912efe33e44c29e5a4f0ea9a6655",
+      "after": "5eecfa0dfc87c7a9a099a52e136b581ec37c90f2ab6a81abbf618ef4089c046e"
+    },
+    "core/e5-nand-safe-core.inc": {
+      "before": "9a3a64d7032215e000409b5f2d5f40ebcea23be2caf7cbb78e964fed3c14907f",
+      "after": "a5bb2407a85b5c78ebfa8079e4a79989cc452e1435e3b89cdab67bf4b1cf8326"
+    },
+    "core/e5-nand-ubi-erase.inc": {
+      "before": "5f6bf6634d66e3d6af39fe15b8b1e2238a8ba4c51aa419acb307136d0f5b4882",
+      "after": "8cc515fa2aceb116b20ed327942531c680d39f72dd45d07a28a95eb2e5465914"
+    },
+    "driver/kernel/driver.c": {
+      "before": "bb5bace9a29ca822356cb52a40eec69d47df35c4467deb3bffc8b51ea54ad375",
+      "after": "bf8e7f721abe93303a4f0bec10474e621ae01c1fa5a4d0bab2d368689f06c582"
+    },
+    "Nandx.mk": {
+      "before": "de2c8ac4ed8532d69e41c3ec51c0bd8b7e5ed0e71f2cf206de913f934d94fb4e",
+      "after": "2a8aeb3e9715623c9d434bfb424f4fb6d1ff68cf4bf86e74f30a794e368187e0"
+    }
+  }
+}

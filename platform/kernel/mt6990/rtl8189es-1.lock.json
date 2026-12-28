@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "status": "software-qualified",
+  "integration-target": "module-packaging",
+  "cohort-id": "er701-6.18.44-sc-rtl8189es.1",
+  "manifest": "platform/kernel/mt6990/cohorts/er701-rtl8189es-1.json",
+  "manifest-sha256": "8edc6adb13f5993836cbc5eb266ed92623d16e11bc372b31408cce5dc7d71246",
+  "cas": {
+    "id": "er701-6.18.44-sc-rtl8189es.1",
+    "sha256": "c6b14211c0d10cbee11083977112e396fe719a488e1af82aed7c1cf76bbeb575",
+    "bytes": 20449280,
+    "format": "tar",
+    "private": true,
+    "release-directory": "cohort"
+  },
+  "contract-version": 2,
+  "compiler-source-commit": "73af58a2c3203592671c85cc0cbb4adf993a1e63",
+  "compiler-jobs": [
+    "er701-rtl8189es-kernel-20261128t103049z-eb37",
+    "er701-rtl8189es-kernel-20261128t104907z-975d"
+  ],
+  "kernel-release": "6.18.44-sc-mt6990.3",
+  "kernel-image-sha256": "77af8d5bf6a0960dd84e4ca56cae73eae33db71b450dd51a4eb14a065f0c23bf",
+  "module-cohort-sha256": "fcb1db76f4dc8872202596ba2aeb668c36817ccd089a2fe5a1c37525584048df",
+  "features-sha256": "d78db22b9f96718da10c614e6f3425fa4dddb962a791f19b13cff4c55179f2a8",
+  "feature": "wireless-rtl8189es",
+  "native-calibration-property": "realtek,calibration-firmware",
+  "firmware-assembly-admitted": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

@@ -1,0 +1,65 @@
+# Vendored from modemctl drivers/mc7510 (working tree, read-only source)
+# modemctl HEAD 628ba61 plus its uncommitted MC7510 changes as of 2026-10-29T15:18Z
+# Tests were recovered on 2026-10-30; captures stay out of Git (testdata.lock.json).
+# This repository is now authoritative: see docs/MC7510-MIGRATION-BOUNDARIES.md. This
+# file records where the code came from and is not a sync list.
+# sha256 of each file as copied, before local patches (see LOCAL-PATCHES.md):
+d2b47aa6a7c9f7dbe192f1668a7aa44884a3fb713c207f8a00d70c58b921f9db  ./antenna.go
+31e8f2c592a335906c6d0373a407feb7f1c58d2dba5da71f40573f9c4f173856  ./at.go
+dc422c3e8402abee2c4016fe42a90db3b3404c936089f78c0163dfb715430c20  ./auth.go
+1ad9782da5dd428e75e1bf41266a15ec57128ce0715cf011f25389bd62d378e6  ./backup.go
+6b2c9c343b206ae742530826e78263d44accc38e80a5ce645fae24c3c9ad9f04  ./bands.go
+a99ce657d790b761c132ee7e0de18edb437ae6361e536d991c6a12f36e770445  ./bootstrap/LICENSE.dropbear
+5bb5b160726ef5756e4f32fe95b35249c294962419650f48d05134b486d27ccb  ./bootstrap/LICENSE.openssh
+6dc9fe73441f7db4fcb8b64ff231a9e1eca20d620b246a9bca78999cc9be0585  ./bootstrap/dropbear
+d861bc4435584a89a3910096bf3278b153f2189ec2e865dcc9ba985006a4e2df  ./bootstrap/sftp-server
+73012b0ee517f3cf32c4fe0d5b82f7273268a6414f7b8e17238c94a9746719bb  ./carriers.go
+2960aef79f80d1ba634515613ef4feb8886f20d9f778f016231ea96556cf1539  ./cell.go
+dace0561c5871b180b61c2cdec8accf28bf76e207829cce8f0104c4f2f6d0f6b  ./cli.go
+580251ec3cddf373fd3f1baa3a7c0deba75dff40f51106cf169ed50c173f0157  ./client.go
+4ad180964f6bf8e979a1350034caa41cc24932fd71f71aa711a8963d4c2e8e77  ./config.go
+c4538d275437cd15278a0d320058865caada063241d347e1d3fca012b88c934b  ./detail_at.go
+53582fb774f116a6c94e00f67cff56077607b4864f9d90a0b424d7904687c046  ./driver.go
+f1b0ff2f1adb27893ce520daeaefe811704458d74d3a757279e58609d1d6e508  ./logs.go
+36d3f93a493076a73d826555035c5e60a2b7e1b961d0f5e40f0e92ba35173c38  ./mc7510ctl.json
+08af082cf32ff5e14b07f1a2b4c77c4371426efee0c69e5bda5c0d1551c14072  ./measurement.go
+692a6f75c4a09f3d32682adec7697d32e02189ecafae97e8fd2db890f62b502f  ./mode.go
+26dd1d82612810b518940f87ef77c13059f02f1e932bee6fe03c8e850403fc07  ./modem/bound.c
+582a98f1e83a66c5c8fb3649e1c44969b2bc6d6316c83036c189cbec7be59223  ./modem/build-network-scan-native.sh
+d15f28aec3bb2d774173aae5535d3a30850c45bd00df2ee684f2ed660874f70c  ./modem/build-network-scan.sh
+358a737580f86ebb67ffaa4f203f5bbbeb2de064f579813ef8135f48a46f9a44  ./modem/cellscan.h
+9f48e3a276fdf655d63e9336f14db93bbc0656978233a431968a6befd03f088c  ./modem/cellscan_raw.c
+e3f2dbb67d5175280f8584188137f9b74a348c9f1197bbf933d5ac119614c5f2  ./modem/emergency.sh
+6e6398939baf6205c3b7489cb6a83b0dad21a56d508d93abf2fb45a3544f66aa  ./modem/guardian.sh
+c15cee8aba164f2ef5cb689dad054e85ca3a7128e079a4764bb82b44f4f1c40f  ./modem/interpose.c
+da4acaf5ea39c07d39d4d6bd19e29975fe02433c3f7b95f0a5745abe2b362af0  ./modem/lifecycle.c
+1b796f1da15286ecfe39b04f8bccfa9f2bd6b0003fbd6ba98c1ebc9c7ebca696  ./modem/lifecycle.h
+a34efc65775a21f0236abe77a0bfe4d5b0019b39ed96a24c914ee768c85a0ff7  ./modem/network-scan-native.c
+379104f5b46927eacb3064a66e2a8ff223e52ace9bf0261a17a6caf92c7f9b28  ./modem/network-scan-worker.sh
+d97c11b6681508b8fbeca13b157e73068609363dc566fe3f5724c0e134930285  ./modem/relaunch.sh
+0f35e64274684265e8adf352878eb545fd8422ec9819f50a9278b7e4a04f3ce7  ./modem/restore.sh
+1884e76fc29e67ddcaa286758c691f692b06bc135e822ec1662203564b6d5237  ./modem/stream.sh
+ffa45dc874468f2d0c2c5a16cadf37ac43df9ce58e33409d65a5c388234aa93f  ./network-scan-bound.aarch64
+812fe3a8b9cb242f390d659facbeec5a576ccd9a0135886d39445cda758ae9d0  ./network-scan-native.aarch64
+06e7566c3522b4ba3d0cd61295e2db337384bc31c1cfe24e01a9750ad4866545  ./network-scan.so
+a1f6214a51d2acff68dd7fcbff6b333e7e49e6560975c88e39fd147907781764  ./network_scan.go
+62fae0ff6ced15ea37df3a5432a7cdeb660cdbf5edd1ec0c994d5df146167060  ./network_scan_audit.go
+edcc003662ca0fc76a24dd1fca5eff8882301e477938bd134e9da82b557c51b6  ./network_scan_decode.go
+47f95c5413d6fd281c2503f00c9aec2e28c38e814c71a655eb96b5ee1a55e71e  ./network_scan_native.go
+4eca998c9d9212ad1472326a5d6bb0aa08185434ebb1f59862cd3ceb6af647cc  ./network_scan_worker.go
+8f1f3ca0b0a53d6f9f557443832253e08cb77a566dfaf79f9409fdaebdb0f698  ./open_local.go
+bd675bb0c05f9d96c4350f66a80c9d8116306fd2a33d284bb6ee3fa4f8233b66  ./proc_other.go
+0e852b85409f12d4aedd0244688ea6eaafc07274575173e40ae0623ed9ea3804  ./proc_windows.go
+a420e263d6c3b6abdb5c5621d4f89bc396b60237b5e6ca7672a555013361faff  ./sftp_setup.go
+e4562f5400dc1335db8a3fb4112f1bc58af534d6de3cba2f0b34bf4c473e1c34  ./ssh_session.go
+90ebebb1d6bf903cdafc65cca7541da738898334e3a4bd19e8601a96bd770640  ./status.go
+39909dc0da98cbfab3a075c7214b74a012dfa207156af39ec37e46a66d7bb81f  ./transport.go
+fecc2e656de3a6a84518ea1121694532717eccd778fcf41a76a3ce39b776501c  ./transport_device.go
+00a086c06a5f7356d784e84dc9b78ae4852986aac7fd13d0fc76cef5aebe5dac  ./usb_setup.go
+b54e859e028767bcbb8c2e8c300a16a2efd2983db31e4e8d7bd64344f01824b5  ./util.go
+db9e8f88969d11db6cf5faa7095d9901c4d0e4b62f112023cb6afed4b4ad0035  ./wl.go
+8f292f270f47c0f1e6352705ac12f39962d629338961ac745e1385486630fb28  ./wl_access.go
+8c0a7f51be5d8451b71a36ec19b7ad3eb52379b9becb4d57ed5c23628c07004c  ./wl_cmd.go
+11376d71e124c407da5b181509e6e3ec603f3799aaf514ce88856905932a5767  ./wl_package.go
+96d568e274911d69be759269523a0cf41c92c6bf0cf0d031db8ca6b134ac964c  ./wl_routes.go
+9196a42c3a34fd9fc90da5b1b65f71ae9d4299dd6a7555c846b679904317829d  ./wl_toggle.go

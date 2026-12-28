@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "retention-release-job": "e5-250ma-combined-kernel-20261130t031302z-97be",
+  "retained-development-original": "e5-250ma-combined-kernel-20261130t025950z-ac8e",
+  "reason": "Successful exact-input reproduction has no unique engineering state: all74 native outputs and native ELF/bootstrap/prepared-source/firmware derivations are identical; both complete native archives independently retrieved/hashed on NAS; canonical88-artifact bundle independently verified. Original workspace remains pinned for incremental/debug use.",
+  "archive-manifest-sha256": "6169ad4d44b54853c79a59c9bb7f0abe554e89aa50183bc9f16dc4ce9a16c194",
+  "software-freeze": "devices/e5-250ma/combined-1-kernel.lock.json",
+  "reclamation-method": "Existing scbuild unpin and successful clean only; no other job or WED selected",
+  "workspace-reclaimed": false
+}

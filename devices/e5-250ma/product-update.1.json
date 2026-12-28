@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "work-packets": [
+    "B-UI-01",
+    "B-UI-02",
+    "B-RAD-09",
+    "B-PKG-01"
+  ],
+  "kind": "application-only-development-update",
+  "architecture": "aarch64_generic",
+  "baseline": {
+    "candidate": "E5 Platform Alpha5.5",
+    "kernel-cohort": "e5-6.12.112-sc-combined.6",
+    "rootfs-sha256": "70fd24fac3420343c301b57c230c532d39fcbc1d27a155424f2db84a2867c825",
+    "packages-sha256": "eae47441881b45b6d7872e437dafdc3d0df1412b8b1728e00e61cbdbf7f3fe31"
+  },
+  "packages": [
+    {
+      "name": "luci-app-superconsole",
+      "before": {
+        "version": "0.6.3-r1",
+        "file": "luci-app-superconsole-0.6.3-r1.apk",
+        "sha256": "91a21de999280c22ac3aa0a6108a75c7bb11fb2612dad586c79a2273ec27565d"
+      },
+      "after": {
+        "version": "0.6.3-r2",
+        "file": "luci-app-superconsole-0.6.3-r2.apk",
+        "sha256": "f66c226ecd53c7d2356b84d7dcb8ec95c30ff992ea69854556ffd7af9e6f29c2"
+      }
+    },
+    {
+      "name": "luci-app-superconsole-heritage",
+      "before": {
+        "version": "0.3.1-r1",
+        "file": "luci-app-superconsole-heritage-0.3.1-r1.apk",
+        "sha256": "355d3204a0495996a8ea8f456ed931fe717a04fee63c80324c03a424fa07e242"
+      },
+      "after": {
+        "version": "0.3.2-r1",
+        "file": "luci-app-superconsole-heritage-0.3.2-r1.apk",
+        "sha256": "55fcf6be3fcaebf6fe75d1876599f62eed164134f9b5510a5c383b7e32a72abf"
+      }
+    },
+    {
+      "name": "superconsole-t750-backend-e5",
+      "before": {
+        "version": "1.0.0-r8",
+        "file": "superconsole-t750-backend-e5-1.0.0-r8.apk",
+        "sha256": "9b084dd1e8695bbff34324b3ff559876b179e84dd03e87eaf2ab699472d87f64"
+      },
+      "after": {
+        "version": "1.0.0-r9",
+        "file": "superconsole-t750-backend-e5-1.0.0-r9.apk",
+        "sha256": "104a1206838761423dadc9a22ef874112c41018fccc594cc4295db32830a26e6"
+      }
+    }
+  ],
+  "configuration-preserved": [
+    "etc/config/network",
+    "etc/config/firewall",
+    "etc/config/boot_success",
+    "etc/config/wireless",
+    "etc/config/superconsole_cellular",
+    "etc/superconsole/device.json"
+  ],
+  "qualification": "Offline native APK resolver, payload, configuration and downgrade transaction; scripts/services and actual device trial remain separate",
+  "deployment-authorised": false,
+  "boot-success-armed": false,
+  "PPE-default-enabled": false,
+  "WED-selected": false
+}

@@ -1,0 +1,13 @@
+
+config MTK_PPE_NATIVE_MED
+	bool "Native MED host-info owner for nftables PPE"
+	depends on ARM64 && OF_RESERVED_MEM && MTK_PPE_MDMA
+	depends on MTK_TINYSYS_MEDMCU_SUPPORT = y
+	depends on MTK_TINYSYS_MEDMCU_RV33_SUPPORT = y
+	depends on !HW_NAT && !NETFILTER_XT_TARGET_FLOWOFFLOAD
+	default n
+	help
+	  Consume host-info entries through the existing built-in MED owner,
+	  with bounded acknowledgements, range checks and readiness revocation.
+	  No ring mapping, firmware reset or autonomous flow binding is added.
+	  The complete native PPE host and trial profile remain separate.

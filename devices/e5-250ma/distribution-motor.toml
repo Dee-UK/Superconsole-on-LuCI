@@ -1,0 +1,72 @@
+# Explicit motor bench image; no deployment/GPIO/motion permission. New matching module cohort.
+# E5-250MA userspace composition in the common distribution (SC-OWRT). The kernel
+# build kinds in e5-250ma.toml belong to SC-KERNEL (Codex).
+schema = 1
+distribution = "openwrt-25.12.6"
+target = "mt6890"
+subtarget = "generic"
+openwrt_device = "greenpacket_e5-250ma"
+package_arch = "aarch64_generic"
+# Separate motor.1 bench selection on reconciled common MT6890; native DSA/PPE/RGB retained.
+# Exact matching modules are rebuilt; no RGB.1 ABI compatibility is assumed.
+features = ["router", "storage-nand-ubi", "wifi-intree-mt7915", "management", "cellular", "buttons-gpio", "switch-dsa", "native-ppe", "unit-identity", "kernel-identity", "cooling-pwm-fan", "superconsole", "vpn-openvpn", "boot-success"]
+kernel_features = ["base", "router", "pppoe", "storage-nand-ubi", "wifi-mt76"]
+kernel_cohort = "e5-6.12.112-sc-motor.1"
+modem_runtime = "modem-runtime-rg500l"          # private platform runtime (PROVENANCE.json)
+device_package = "superconsole-device-e5-250ma"   # device.json: provider mediatek-t750, connection qldatacall
+kernel_cohort_manifest = "platform/kernel/mt6890/cohorts/e5-motor-1.json"
+# Motor.1 adds bounded GPIO phase control to the common native RGB board binding.
+# Cellular, cooling, protected boot-success, DSA and PPE remain selected.
+# Application/radio implementation comes from the current common product source.
+# Motor trial requires separate owner approval; prior frozen cohorts remain unchanged.
+qualification_target = "platform-alpha"
+kernel_lock = "devices/e5-250ma/motor-1-kernel.lock.json"
+board_overlay = "devices/e5-250ma/base-files"
+image_contract = "devices/e5-250ma/image.toml"
+boot_reference = "heritage persistent94 (codex/mt6890-e5-reconcile f59ac8ce6)"
+
+# Capability closure (distribution admission, distribution/openwrt/tools/check-capability-closure.py):
+# the kernel modules (image or built in) and runtime packages each selected capability needs.
+# Candidate 3 (29 Nov) shipped Wi-Fi without its PCIe host and a radio supervisor requiring
+# heritage 5.4 modules; this declaration and the check make such an image refuse admission.
+pci_host_modules = ["pcie_mediatek_colgin"]
+
+[capabilities.wifi]
+modules = ["pcie_mediatek_colgin", "cfg80211", "mac80211", "mt76", "mt76_connac_lib", "mt7915e"]
+packages = ["kmod-intree-pcie-mediatek-colgin", "kmod-intree-mt7915e", "mt7915-firmware", "wireless-regdb-signed", "wpad-basic-mbedtls", "unit-identity"]
+
+[capabilities.cellular]
+modules = []
+packages = ["modem-runtime-rg500l", "superconsole-radiod", "superconsole-cellular-netifd"]
+# Heritage vendor PPE (5.4 hw_nat, nat46): optional acceleration, loaded only where the running
+# kernel ships it (owner, 29 Nov); not part of basic cellular startup.
+optional_modules = ["nat46", "hw_nat"]
+
+[capabilities.cellular-wan]
+modules = []
+packages = ["superconsole-cellular-netifd"]
+
+[capabilities.ui]
+modules = []
+packages = ["superconsole-core", "luci-app-superconsole", "luci-app-superconsole-system", "luci-theme-superconsole", "luci-ssl", "superconsole-t750-backend-e5", "lua", "luci-lib-nixio", "luci-lib-jsonc", "libubus-lua", "libuci-lua", "luci-lua-runtime"]
+
+[capabilities.boot-success]
+modules = []
+packages = ["boot-success"]
+
+[capabilities.vpn]
+modules = []
+packages = ["luci-app-openvpn", "openvpn-openssl"]
+
+[capabilities.ethernet-identity]
+modules = []
+packages = ["unit-identity"]
+
+[capabilities.buttons]
+modules = ["gpio_button_hotplug"]
+packages = ["kmod-intree-gpio-button-hotplug"]
+
+[capabilities.indicators]
+modules = []
+packages = ["superconsole-indicators", "superconsole-device-e5-250ma"]
+# RGB.1 supplies native multicolour LED classes; policy is an ordinary APK.

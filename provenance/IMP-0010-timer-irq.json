@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "import": "IMP-0010",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "9bf82cd0833300342f9e3eaae27d86da01082897",
+  "byte_identical": false,
+  "purpose": "Reuse the reviewed native MT6890 IRQ callback guard as a strict common source transformation; no UART/DMA or board-policy import",
+  "files": [
+    {
+      "source_path": "device/y5-kernel612/adapt-21.py",
+      "source_blob": "d2e4c8f697e00f308ea5fe074c06312feab9ea64",
+      "source_sha256": "f235927b43f12f1e97a262655fe7119cf40f85297b9c334ba719c5e5bfdf33da",
+      "dest_path": "platform/kernel/mt6890/recipe/repair-timer-irq.py",
+      "sha256": "b970ff8667996ae12b3cd9d422bb7888435a00b27bb4489f9a086b22ee5f3752",
+      "mode": "100644",
+      "transformation": "Only the timer callback condition, re-expressed as a hash-checked owned recipe; all other heritage transformations omitted"
+    }
+  ]
+}

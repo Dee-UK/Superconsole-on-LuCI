@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "soc-family": "mt6890",
+  "native-compatible-aliases": [
+    "mediatek,mt6880-mmc",
+    "mediatek,mt6890-mmc"
+  ],
+  "before": "fd75a415d4e805631f1606f1fa00b3d349fa9a5894cbcdafb04c1ec0df95dd87",
+  "after": "d6ee7bdab3746bfc2828dc0aca9625548748b228034bc97b9328a44ca9e022ce",
+  "proposal-safe-postimage": "165087fb16c39f4eaf0c6873d2f230704b2f88aa7addfd2ebacd30626e951db0",
+  "hardware-evidence": "Y5 session isolated MMC-only normal-path physical-clock and same-frame controls; issue3",
+  "hardware-qualification-transfer": "normal-path evidence only; no new cohort or MT6990 hardware claim",
+  "binding": {
+    "source": "Documentation/devicetree/bindings/mmc/mtk-sd.yaml",
+    "before": "a179957f9610cdc89890139e088d301ade2eba8b81b72f795a69854468726057",
+    "after": "627f6f3af1ffa5fe5d853e51ae6ac9e44257c2b1a16ac860d75f12b4ca7c908d",
+    "schema-validation-claimed": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "record": "ER701 slot B: an ordinary restart stays on slot B (boot-fallback r3), power loss starts slot A; modem runtime fix for the linked island path (modem-runtime-t830 r21)",
+  "recorded": "2026-12-10",
+  "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+  "kernel": "image build er701-amd64-q6kegsa4 (kernel 6.18.44-sc-mt6990.5) with overlay copies of boot-fallback r3 slots/init (c07ac344), the Reboot page (luci-app-superconsole r5) and the modem-runtime-t830 r21 supervisor (44a2866c); not release-qualified",
+  "method": "product-restart-install, product-restart-test (plain 'reboot', clean procd shutdown), product-wan-look, product-supervise-fix; nsmith1979's power cut",
+  "classification": {
+    "observed_in_router_output": {
+      "hook_installed": "06:17 links K90boot-fallback S11boot-fallback; status next b, power_loss a, product_once false",
+      "restart_1": "plain reboot 06:17:30, slot B answered at uptime 50.5 s; WAN down",
+      "fault": "product-wan-look: modem-t830 'fault: island preparation failed'; supervise: mount could not find /opt/modem-t830/root/dev/block/md1img in /proc/mounts (island reached through the /opt/modem-t830 -> sc-t830 link made earlier that morning); cellular proto RUNTIME_NOT_READY; no default route",
+      "restart_2": "plain reboot 06:32:07 with the old supervisor: slot B at uptime 48.7 s (fault repeated; 3 leftover island mounts)",
+      "fix": "product-supervise-fix 06:35: 3 leftover mounts cleared; modem ready after 10 s, root /opt/sc-t830/root; wan up after 12 s; internet up",
+      "restart_3": "plain reboot 06:39:13 with the fixed supervisor: slot B at uptime 49.9 s; status next b, power_loss a"
+    },
+    "reported_by_nsmith1979": [
+      "after restart 1 he cut power and the router started slot A",
+      "after restart 3 the internet came back on its own"
+    ],
+    "inference": [
+      "the first boot after the image install worked only because the modem runtime had started before the link was made; every later boot would have failed without r21"
+    ],
+    "not_claimed": [
+      "a crash or watchdog reset (expected to start slot A, as power loss did)",
+      "boot-fallback r3 and modem-runtime-t830 r21 built into an image",
+      "the 24-hour PPE run, which restarts from 06:39"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "image-sha256": "7887dc8ee7d423085672f55d349c0b698462b4224be31620e5d0b819e1fa50f7",
+  "entry-format": "native-prel32-value-name-namespace",
+  "entry-bytes": 12,
+  "classification": "Table identity by exact retained Image and sorted bounded descriptors; GPL table classification not asserted",
+  "tables": [
+    {
+      "id": "native-table-0",
+      "offset": 13009056,
+      "entries": 5024,
+      "first": "I_BDEV",
+      "last": "zte_usb_extcon_set_role"
+    },
+    {
+      "id": "native-table-1",
+      "offset": 13069344,
+      "entries": 4873,
+      "first": "__ablkcipher_walk_complete",
+      "last": "zte_turn_off_all_leds"
+    }
+  ],
+  "symbol-count": 47726,
+  "scope": "Positive export witnesses only; does not inventory module-provided exports or establish C layouts/loader compatibility"
+}

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "observed-date": "2026-12-02",
+  "packet": "B-HW-E5-03 / B-HW-E5-06",
+  "stock-source": "Preserved13Nov stock rom-a; exact hashes, no vendor source copied",
+  "source-sha256": {
+    "etc/rc.button/wps": "07288c261e63690e3bbe6c439927f315771427709d8feff93d2d1e84b242c0c9",
+    "etc/rc.button/BTN_8": "5434916cc46a7f22f8be59e7f844d81b90fa64bc43254f6833c9948b09c755b8",
+    "etc/board.d/01_leds": "e1e6639e2657648883b81862238fda50885ab162dcb5ac1c34928255ec3752b5",
+    "etc/modemd/led_show.sh": "2664156a6dea4ae46d77f84682e80d90da940387699b55be4949d8c7e651cd8d",
+    "etc/modemd/led_ring.sh": "18fa912b16b0c111d509fcb8103d0987af963be3df7ebe77c6e7d155e6fdbb1c",
+    "lib/functions/leds.sh": "3cb91b5f4e7b9572e0575bb773a875502f8ff9c18cb8a2cde17bb40c5fc25fea",
+    "usr/bin/led_ring": "851e4b1bed78af49e0d0625eb29d9b4adae09d30eb29ade7e9fc1bc68870fd7a",
+    "usr/sbin/modemd": "6a9bad9cb5956b2ed1e7e5d2547ade8a39a86fb6a0768ee4c7078cbdcd9431e8",
+    "usr/bin/signal_sniffer": "9bd60f4f299e1acd7d2bd77dd4274a834680d4f35d42aa8c5f81167de8261214"
+  },
+  "owner-observed": {
+    "front-indicator-white-during-boot": true,
+    "front-indicator-red-flashing-on-development-firmware": true
+  },
+  "live-read-only": {
+    "kernel-cohort": "e5-6.12.112-sc-combined.6",
+    "capture-sha256": "c240ffdee0202aadf72154e6029b5530ae1889b00a7a61a80c4d6a5a372c2266",
+    "sys-red": {
+      "brightness": 1,
+      "trigger": "timer",
+      "on-ms": 500,
+      "off-ms": 500
+    },
+    "sys-green": {
+      "brightness": 0,
+      "trigger": "none"
+    },
+    "hardware-control-written": false
+  },
+  "stock-button-actions": {
+    "wps-release-under1-second": "WPS PBC via cped",
+    "wps-release-1-to-under5-seconds": "No action in the examined handler",
+    "wps-timeout5-seconds-with-other-button-not-held": "led.twist",
+    "wps-release-at-least5-seconds": "Mesh trigger",
+    "either-button-release-at-least10-seconds-with-other-held-and-overlay-present": "Factory reset",
+    "BTN_8-release-at-most1-second": "led.switch toggle",
+    "BTN_8-timeout5-seconds-with-WPS-not-held": "signal_sniffer restart, SYS_B off and red slow blink"
+  },
+  "stock-slow-blink-ms": [
+    1000,
+    1000
+  ],
+  "stock-fast-blink-ms": [
+    100,
+    100
+  ],
+  "stock-label-caveat": "led_show.sh maps SYS_B to sys-green. Physical white/blue/green mapping remains unverified. Do not treat a legacy name as wiring.",
+  "stock-modemd-disassembly": {
+    "function": "0x4041d0",
+    "SIM-not-READY": "sys_b off, sys_r on; SIM/4G/5G indicator requests off",
+    "SIM-READY-registered": "sys_r off, sys_b on",
+    "SIM-READY-not-registered": "sys_b off, sys_r on",
+    "command-dispatch": "0x403974 invokes the stock led_show.sh wrapper; actual ui_led_on can blink while signal_sniffer is active"
+  },
+  "guide-photograph": {
+    "url": "https://broadbandsavvy.com/wp-content/uploads/three-5g-ready-hub-light-meanings-min-1003x1024.jpg",
+    "scope": "Photograph of supplied E5 guide; exact preserved firmware revision equivalence unverified",
+    "front": "White normal; red startup/Wi-Fi/SIM/network errors or antenna motion",
+    "ring": "Blue5G, green4G with signal-strength shade; yellow poor signal",
+    "does-not-define-all-blink-transitions": true
+  },
+  "physical-front-button-location-and-colour-channels-qualified": false,
+  "button-pressed": false,
+  "factory-reset-or-WPS-invoked": false
+}

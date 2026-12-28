@@ -1,0 +1,347 @@
+schema = 1
+
+[device]
+id = "mc7510"
+name = "MC7510"
+soc = "Retained ZTE vendor platform"
+soc_family = "legacy-mc7510"
+arch = "aarch64"
+
+[kernel]
+version = "5.4.238"
+release = "5.4.238"
+source_build = false
+replacement_authorised = false
+
+[openwrt]
+version = "25.12.6"
+integration = "Legacy userspace view on retained vendor host, ADR-0006"
+
+[acceleration]
+provider = "vendor-legacy"
+status = "retained host; no new acceleration qualification"
+
+[signing]
+required = true
+
+[firmware]
+bootable = false
+
+[qualification]
+scope = "Retained stock-kernel ABI and module-source reference qualification; not a new kernel/module cohort or product image"
+
+# Targeted userspace metadata reconciliation; retained kernel and binaries stay
+# byte-identical. Control input pins the reviewed composition and public keys.
+[build.userspace-root-admission]
+runner = "native-vm"
+env = "debian-13-openwrt"
+hostname = "mc7510-root-admission"
+recipe = "build-platform/recipes/mc7510-root-admission.sh"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+    { id = "mc7510-squashfs-tools-v1", dest = "tools", unpack = "tar.gz" },
+    { id = "mc7510-root-061-reference-v1", dest = "base", name = "rootfs-b.img", unpack = "none" },
+    { id = "mc7510-root-admission-control-v3", dest = "control", unpack = "tar" },
+]
+
+[build.userspace-root-admission.resources]
+disk_gb = 4
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = false
+
+[deployment]
+authorised = false
+
+[build.abi-reference]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/legacy-kernel-reference.sh"
+hostname = "legacy-kernel-reference"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mc7510-retained-abi-proof-v1", dest = "reference", name = "sc_mc7510_abi.private.ko", unpack = "none" },
+    { id = "legacy-kernel-reference-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.abi-reference.resources]
+disk_gb = 1
+mem_mb = 256
+max_jobs = 1
+
+# Legacy host symbol evidence only; signed kernel and runtime remain untouched.
+[build.export-reference]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/legacy-kernel-exports.sh"
+hostname = "legacy-host-exports"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mc7510-signed-kernel-reference-v1", dest = "image", name = "Image.private.bin", unpack = "none" },
+    { id = "mc7510-retained-abi-proof-v1", dest = "reference", name = "sc_mc7510_abi.private.ko", unpack = "none" },
+    { id = "legacy-kernel-export-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.export-reference.resources]
+disk_gb = 0.5
+mem_mb = 256
+max_jobs = 1
+retain_workspace = false
+
+# Exact preserved adapted core plus stock dependency; no target module loading.
+[build.nft-reference]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/legacy-kernel-nft-reference.sh"
+hostname = "legacy-nft-reference"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mc7510-signed-kernel-reference-v1", dest = "image", name = "Image.private.bin", unpack = "none" },
+    { id = "mc7510-nft-accepted-core-v1", dest = "core", name = "nf_tables.private.ko", unpack = "none" },
+    { id = "mc7510-stock-nfnetlink-reference-v1", dest = "provider", name = "nfnetlink.private.ko", unpack = "none" },
+    { id = "legacy-kernel-nft-reference-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.nft-reference.resources]
+disk_gb = 0.5
+mem_mb = 256
+max_jobs = 1
+retain_workspace = false
+
+# Module objects and explicit pernet probes only; no Image or target module load.
+[build.nft-source-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/legacy-nft-source-compile.sh"
+hostname = "legacy-nft-source"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "linux-5.4.238-legacy-nft-reference-v1", dest = "upstream", unpack = "tar.xz" },
+    { id = "mc7510-signed-kernel-reference-v1", dest = "image", name = "Image.private.bin", unpack = "none" },
+    { id = "mc7510-stock-nfnetlink-reference-v1", dest = "provider", name = "nfnetlink.private.ko", unpack = "none" },
+    { id = "legacy-nft-source-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.nft-source-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 2
+retain_workspace = true
+
+# Actual nft type/owner consumers under explicit retained/native layout profiles.
+[build.nft-device-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/legacy-nft-device-compile.sh"
+hostname = "legacy-nft-device"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "linux-5.4.238-legacy-nft-reference-v1", dest = "upstream", unpack = "tar.xz" },
+    { id = "mc7510-signed-kernel-reference-v1", dest = "image", name = "Image.private.bin", unpack = "none" },
+    { id = "mc7510-stock-nfnetlink-reference-v1", dest = "provider", name = "nfnetlink.private.ko", unpack = "none" },
+    { id = "legacy-nft-device-tools-v4", dest = "recipe", unpack = "tar" },
+]
+[build.nft-device-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 2
+retain_workspace = true
+
+# Preserved bounded set/concat and allocation-free finalization source stages.
+[build.nft-set-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/legacy-nft-set-compile.sh"
+hostname = "legacy-nft-sets"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "linux-5.4.238-legacy-nft-reference-v1", dest = "upstream", unpack = "tar.xz" },
+    { id = "mc7510-signed-kernel-reference-v1", dest = "image", name = "Image.private.bin", unpack = "none" },
+    { id = "mc7510-stock-nfnetlink-reference-v1", dest = "provider", name = "nfnetlink.private.ko", unpack = "none" },
+    { id = "mc7510-nft-set-patches-v1", dest = "patches", unpack = "tar" },
+    { id = "legacy-nft-set-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.nft-set-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 2
+retain_workspace = true
+
+# Compose qualified source stages; still no target loadable-module admission.
+[build.nft-compat-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/legacy-nft-compat-compile.sh"
+hostname = "legacy-nft-composed"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "linux-5.4.238-legacy-nft-reference-v1", dest = "upstream", unpack = "tar.xz" },
+    { id = "mc7510-signed-kernel-reference-v1", dest = "image", name = "Image.private.bin", unpack = "none" },
+    { id = "mc7510-stock-nfnetlink-reference-v1", dest = "provider", name = "nfnetlink.private.ko", unpack = "none" },
+    { id = "mc7510-nft-set-patches-v1", dest = "patches", unpack = "tar" },
+    { id = "legacy-nft-compat-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.nft-compat-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 2
+retain_workspace = true
+
+[build.nft-route-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/legacy-nft-route-compile.sh"
+hostname = "legacy-nft-routing"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "linux-5.4.238-legacy-nft-reference-v1", dest = "upstream", unpack = "tar.xz" },
+    { id = "mc7510-signed-kernel-reference-v1", dest = "image", name = "Image.private.bin", unpack = "none" },
+    { id = "mc7510-stock-nfnetlink-reference-v1", dest = "provider", name = "nfnetlink.private.ko", unpack = "none" },
+    { id = "mc7510-nft-set-patches-v1", dest = "patches", unpack = "tar" },
+    { id = "legacy-nft-route-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.nft-route-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 2
+retain_workspace = true
+
+# Full expression/NAT source reference; exact original dependencies, no module load.
+[build.nft-firewall-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/legacy-nft-firewall-compile.sh"
+hostname = "legacy-nft-firewall"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "linux-5.4.238-legacy-nft-reference-v1", dest = "upstream", unpack = "tar.xz" },
+    { id = "mc7510-signed-kernel-reference-v1", dest = "image", name = "Image.private.bin", unpack = "none" },
+    { id = "mc7510-stock-nfnetlink-reference-v1", dest = "provider", name = "nfnetlink.private.ko", unpack = "none" },
+    { id = "mc7510-stock-netfilter-providers-v1", dest = "stock-providers", unpack = "tar" },
+    { id = "mc7510-nft-set-patches-v1", dest = "patches", unpack = "tar" },
+    { id = "legacy-nft-firewall-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.nft-firewall-compile.resources]
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = true
+
+# Read-only bounded retained instructions and current-header observations.
+[build.nft-shared-fields-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/legacy-nft-shared-fields-compile.sh"
+hostname = "legacy-nft-shared-fields"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "linux-5.4.238-legacy-nft-reference-v1", dest = "upstream", unpack = "tar.xz" },
+    { id = "mc7510-signed-kernel-reference-v1", dest = "image", name = "Image.private.bin", unpack = "none" },
+    { id = "mc7510-stock-nfnetlink-reference-v1", dest = "provider", name = "nfnetlink.private.ko", unpack = "none" },
+    { id = "mc7510-stock-netfilter-providers-v1", dest = "stock-providers", unpack = "tar" },
+    { id = "mc7510-stock-packet-witnesses-v1", dest = "stock-witnesses", unpack = "tar" },
+    { id = "mc7510-nft-set-patches-v1", dest = "patches", unpack = "tar" },
+    { id = "legacy-nft-shared-fields-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.nft-shared-fields-compile.resources]
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = true
+
+# Bounded real FIB consumer correction, complete source recomposition.
+[build.nft-fib-device-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/legacy-nft-fib-device-compile.sh"
+hostname = "legacy-nft-fib-device"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "linux-5.4.238-legacy-nft-reference-v1", dest = "upstream", unpack = "tar.xz" },
+    { id = "mc7510-signed-kernel-reference-v1", dest = "image", name = "Image.private.bin", unpack = "none" },
+    { id = "mc7510-stock-nfnetlink-reference-v1", dest = "provider", name = "nfnetlink.private.ko", unpack = "none" },
+    { id = "mc7510-stock-netfilter-providers-v1", dest = "stock-providers", unpack = "tar" },
+    { id = "mc7510-nft-set-patches-v1", dest = "patches", unpack = "tar" },
+    { id = "legacy-nft-fib-device-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.nft-fib-device-compile.resources]
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = true
+
+# Reuse qualified payloads and their release inventory; generate metadata via Kbuild.
+[build.nft-module-assembly]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/legacy-nft-module-assembly.sh"
+hostname = "legacy-nft-module-assembly"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "linux-5.4.238-legacy-nft-reference-v1", dest = "upstream", unpack = "tar.xz" },
+    { id = "mc7510-signed-kernel-reference-v1", dest = "image", name = "Image.private.bin", unpack = "none" },
+    { id = "mc7510-stock-netfilter-providers-v1", dest = "stock-providers", unpack = "tar" },
+    { id = "mc7510-fib-device-qualified-release-v1", dest = "reference", unpack = "tar" },
+    { id = "legacy-nft-module-assembly-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.nft-module-assembly.resources]
+disk_gb = 2
+mem_mb = 768
+max_jobs = 2
+retain_workspace = false
+
+# Bounded core/set source correction; all other firewall objects remain qualified references.
+[build.nft-core-lifetime-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/legacy-nft-core-lifetime.sh"
+hostname = "legacy-nft-core-lifetime"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "linux-5.4.238-legacy-nft-reference-v1", dest = "upstream", unpack = "tar.xz" },
+    { id = "mc7510-signed-kernel-reference-v1", dest = "image", name = "Image.private.bin", unpack = "none" },
+    { id = "mc7510-stock-netfilter-providers-v1", dest = "stock-providers", unpack = "tar" },
+    { id = "mc7510-nft-set-patches-v1", dest = "patches", unpack = "tar" },
+    { id = "mc7510-fib-device-qualified-release-v1", dest = "reference", unpack = "tar" },
+    { id = "legacy-nft-core-lifetime-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.nft-core-lifetime-compile.resources]
+disk_gb = 2
+mem_mb = 768
+max_jobs = 2
+retain_workspace = false
+
+# Reuse corrected core/set and all other qualified packet-source objects.
+[build.nft-firewall-module-assembly]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/legacy-nft-firewall-module-assembly.sh"
+hostname = "legacy-nft-firewall-module-assembly"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "linux-5.4.238-legacy-nft-reference-v1", dest = "upstream", unpack = "tar.xz" },
+    { id = "mc7510-signed-kernel-reference-v1", dest = "image", name = "Image.private.bin", unpack = "none" },
+    { id = "mc7510-stock-netfilter-providers-v1", dest = "stock-providers", unpack = "tar" },
+    { id = "mc7510-fib-device-qualified-release-v1", dest = "reference", unpack = "tar" },
+    { id = "mc7510-core-lifetime-qualified-release-v1", dest = "core", unpack = "tar" },
+    { id = "legacy-nft-firewall-module-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.nft-firewall-module-assembly.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 2
+retain_workspace = false
+
+[build.publication-substitution]
+runner = "native-vm"
+env = "debian-13-openwrt"
+hostname = "mc7510-publication"
+recipe = "build-platform/recipes/mc7510-publication-substitution.sh"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+    { id = "mc7510-r29-production-sealed-app-v1", dest = "base", unpack = "tar" },
+    { id = "mc7510-common-apk-r31-v1", dest = "update", unpack = "tar" },
+]
+[build.publication-substitution.resources]
+disk_gb = 4
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = false

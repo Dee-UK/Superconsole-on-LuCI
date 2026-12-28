@@ -1,0 +1,402 @@
+{
+  "version": 1,
+  "scope": "Existing archived native Linux software fixture; never a product kernel or target module cohort",
+  "software-Image-bytes": 5224456,
+  "software-Image-sha256": "8b7646a59af00d79ccb745c05a4f226757f2809927bf254c6df83a503fb53cf0",
+  "original-initramfs-sha256": "2705a7773849450ebd54c2d45d3b04543d92caaadb035ac497b440840fbaabb9",
+  "original-initramfs-entries": {
+    "lib": {
+      "type": "directory",
+      "mode": 16832
+    },
+    "usr": {
+      "type": "directory",
+      "mode": 16832
+    },
+    "usr/sbin": {
+      "type": "directory",
+      "mode": 16832
+    },
+    "modules": {
+      "type": "directory",
+      "mode": 16832
+    },
+    "init": {
+      "type": "file",
+      "mode": 33088,
+      "bytes": 132648,
+      "sha256": "d3a609c84b4e749239ab3c38144e403a0a75dfa93a689df2aea46957ec9b1798"
+    },
+    "modules/crc32c_generic.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 6440,
+      "sha256": "c87a18e218176e56d1fd6a0410b3e0806b66c36bb2771f570c45426b5d1f4ea2"
+    },
+    "modules/nfnetlink.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 15928,
+      "sha256": "98e117418e62d5665357363bd62c545886ea36aa4e93b84f65fb724343cfcf24"
+    },
+    "modules/nf_tables.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 209216,
+      "sha256": "ea27750a98a1b641e537eaec33a336a28446be2a77658ccd86b72dd1f2f5cc8b"
+    },
+    "modules/nf_tables_set.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 59352,
+      "sha256": "e7683a3cc6fec318f518cc903bb35da12674fc3f62cec3b7c960bb066e05fa3d"
+    },
+    "modules/nf_defrag_ipv6.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 16928,
+      "sha256": "9f28b8e88faa24c1c9cbebc7f2d0882c388ff0242577d84325c7873601c43912"
+    },
+    "modules/libcrc32c.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 5888,
+      "sha256": "a10c8b7dfc1d48850bf78fa6615d925c0bed28b9d62e697b77095516e4be5fe0"
+    },
+    "modules/nf_defrag_ipv4.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 6448,
+      "sha256": "f5b540f74f0e2dfe4adee0aabc38400a2a045ff83e62ade63ec65ad0de2a6c61"
+    },
+    "modules/nf_conntrack.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 159888,
+      "sha256": "11fda9cbd97a7ecbdee5575fabfb5b988104fa9daba780a754ffa33c29f25fe4"
+    },
+    "modules/nft_ct.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 19496,
+      "sha256": "2fec35dfb35dc82626bfb02722e1b499a8b17385e1c2b649ec23bf7f543a5734"
+    },
+    "modules/nf_nat.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 46752,
+      "sha256": "9a59cf872a77c35eadf20ed7bb1ff6a9d99f9269c60dfb45d5bd2a96411a9b5e"
+    },
+    "modules/sc_nat_bridge54.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 10752,
+      "sha256": "d0b81194d1a23a5289b408e2e17c51907d630b4d1a57a75cc66fbfe6b3cb47a5"
+    },
+    "modules/nft_chain_nat.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 6632,
+      "sha256": "d9ed857c00aba723d5bbc499f96619c7a57b99fd7ebf6614066582cb0c3c707f"
+    },
+    "modules/nft_nat.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 8784,
+      "sha256": "898641a194c6573d627bcbc0feb9729b5a52d40718c7ac3c745a8806b066a260"
+    },
+    "modules/nft_masq.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 9888,
+      "sha256": "fbc6721e6a2a2eaf0e3b5e3ace65992f71f9d5efe94d8b4a975084c67ced30d1"
+    },
+    "modules/nft_counter.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 10376,
+      "sha256": "f9023a6169c38a3d40cc0493139a4635e4162a6d3546fc48bd8390758309b9ec"
+    },
+    "modules/nft_objref.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 8640,
+      "sha256": "4e8878fc19ce5c33b321d138b798aed20d1debeebf64c7feb4fcac151ca708eb"
+    },
+    "modules/nft_redir.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 9584,
+      "sha256": "14f3e501bd04d63cb3e56297d28a448c20d8bd07b5e259cde157a47d6b6b4c89"
+    },
+    "modules/nft_limit.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 11136,
+      "sha256": "c3e686b1e4013b674efb3b86714332a7c944b73a473d5733e00febde4551e259"
+    },
+    "modules/nft_log.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 7528,
+      "sha256": "b796f93d245ecb2729d374a467623c36dba648f948b62b6c8ad72d3c7ca88a8b"
+    },
+    "modules/nft_reject.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 6176,
+      "sha256": "8e468dbc92dc51995861bd6a8b2c0b1ba18f0ac75acc28a579d12cbac844862b"
+    },
+    "modules/nf_reject_ipv6.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 7592,
+      "sha256": "1422ec21c1a76dd2fd4485dabbdbc7fca5e28403d82d49c5d5b38b2d6350b6e1"
+    },
+    "modules/nf_reject_ipv4.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 6960,
+      "sha256": "73b257ff5171273114f4480f9bf168ea0464922eeab17ec7bfca5cb1433467ce"
+    },
+    "modules/nft_reject_inet.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 6608,
+      "sha256": "267c5623e1ca36425936ca2b0d930451da8317bbf21304e953050ef512f7ca15"
+    },
+    "modules/nft_fib.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 6584,
+      "sha256": "8b34297fb76545ba5e9b433f1d1cc2d54719bcc59734c03f38716652dc0488b5"
+    },
+    "modules/nft_fib_ipv6.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 9216,
+      "sha256": "e1e20402c508448dc9838b6da37a806f24abce9aa593212408acca3a620d364e"
+    },
+    "modules/nft_fib_ipv4.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 7816,
+      "sha256": "6d30f7dfc00544760e3397ee95402ffa5eb8b0e1f74ee6c6017097eabc7cfac7"
+    },
+    "modules/nft_fib_inet.ko": {
+      "type": "file",
+      "mode": 33024,
+      "bytes": 5752,
+      "sha256": "c91da9583d98f02712422eeb1ce56a103d0ccb5a6a0b11d784e0443c7baefe1b"
+    },
+    "usr/sbin/nft": {
+      "type": "file",
+      "mode": 33088,
+      "bytes": 21528,
+      "sha256": "77a9dbda0342fe66c03e06ed5d4419509ddce61ce33389b7d7c7a5b3b536c53e"
+    },
+    "lib/libc.so": {
+      "type": "file",
+      "mode": 33088,
+      "bytes": 3750216,
+      "sha256": "10c1fa677ccc47b1f036b43fafe98d0d39addb200c26c7d37edddf49b4b680ba"
+    },
+    "lib/libgcc_s.so.1": {
+      "type": "file",
+      "mode": 33088,
+      "bytes": 593384,
+      "sha256": "3f5bfe3178ed5950c360f03d8b67781c21b6b77b81619c9c6afa1ca3ec0c8b92"
+    },
+    "lib/libjansson.so.4": {
+      "type": "file",
+      "mode": 33088,
+      "bytes": 107768,
+      "sha256": "7772ab845f3ae6c1d1a819d1712301b95f09f07051b8f7a3fe171bb76ac26e3a"
+    },
+    "lib/libnftnl.so.11": {
+      "type": "file",
+      "mode": 33088,
+      "bytes": 252048,
+      "sha256": "b81a124b7d221734e0b97966603e884b5ae840fcb2f79f9adee9ab40575a8119"
+    },
+    "lib/libmnl.so.0": {
+      "type": "file",
+      "mode": 33088,
+      "bytes": 30160,
+      "sha256": "2705d523d0b3a97c47639a4d2ff2194481cf971623cd5047f5568cfc632ed3ca"
+    },
+    "lib/libnftables.so.1": {
+      "type": "file",
+      "mode": 33088,
+      "bytes": 908704,
+      "sha256": "ea358153f2fe66b932015bf39a6590318411e98aa3a3d1505b58aecbccfae8bb"
+    },
+    "lib/ld-musl-aarch64.so.1": {
+      "type": "file",
+      "mode": 33088,
+      "bytes": 3750216,
+      "sha256": "10c1fa677ccc47b1f036b43fafe98d0d39addb200c26c7d37edddf49b4b680ba"
+    }
+  },
+  "historical-named-inputs": {
+    "modules/crc32c_generic.ko": "c87a18e218176e56d1fd6a0410b3e0806b66c36bb2771f570c45426b5d1f4ea2",
+    "modules/nfnetlink.ko": "98e117418e62d5665357363bd62c545886ea36aa4e93b84f65fb724343cfcf24",
+    "modules/nf_tables.ko": "ea27750a98a1b641e537eaec33a336a28446be2a77658ccd86b72dd1f2f5cc8b",
+    "modules/nf_tables_set.ko": "e7683a3cc6fec318f518cc903bb35da12674fc3f62cec3b7c960bb066e05fa3d",
+    "modules/nf_defrag_ipv6.ko": "9f28b8e88faa24c1c9cbebc7f2d0882c388ff0242577d84325c7873601c43912",
+    "modules/libcrc32c.ko": "a10c8b7dfc1d48850bf78fa6615d925c0bed28b9d62e697b77095516e4be5fe0",
+    "modules/nf_defrag_ipv4.ko": "f5b540f74f0e2dfe4adee0aabc38400a2a045ff83e62ade63ec65ad0de2a6c61",
+    "modules/nf_conntrack.ko": "11fda9cbd97a7ecbdee5575fabfb5b988104fa9daba780a754ffa33c29f25fe4",
+    "modules/nft_ct.ko": "2fec35dfb35dc82626bfb02722e1b499a8b17385e1c2b649ec23bf7f543a5734",
+    "modules/nf_nat.ko": "9a59cf872a77c35eadf20ed7bb1ff6a9d99f9269c60dfb45d5bd2a96411a9b5e",
+    "modules/sc_nat_bridge54.ko": "d0b81194d1a23a5289b408e2e17c51907d630b4d1a57a75cc66fbfe6b3cb47a5",
+    "modules/nft_chain_nat.ko": "d9ed857c00aba723d5bbc499f96619c7a57b99fd7ebf6614066582cb0c3c707f",
+    "modules/nft_nat.ko": "898641a194c6573d627bcbc0feb9729b5a52d40718c7ac3c745a8806b066a260",
+    "modules/nft_masq.ko": "fbc6721e6a2a2eaf0e3b5e3ace65992f71f9d5efe94d8b4a975084c67ced30d1",
+    "modules/nft_counter.ko": "f9023a6169c38a3d40cc0493139a4635e4162a6d3546fc48bd8390758309b9ec",
+    "modules/nft_objref.ko": "4e8878fc19ce5c33b321d138b798aed20d1debeebf64c7feb4fcac151ca708eb",
+    "modules/nft_redir.ko": "14f3e501bd04d63cb3e56297d28a448c20d8bd07b5e259cde157a47d6b6b4c89",
+    "modules/nft_limit.ko": "c3e686b1e4013b674efb3b86714332a7c944b73a473d5733e00febde4551e259",
+    "modules/nft_log.ko": "b796f93d245ecb2729d374a467623c36dba648f948b62b6c8ad72d3c7ca88a8b",
+    "modules/nft_reject.ko": "8e468dbc92dc51995861bd6a8b2c0b1ba18f0ac75acc28a579d12cbac844862b",
+    "modules/nf_reject_ipv6.ko": "1422ec21c1a76dd2fd4485dabbdbc7fca5e28403d82d49c5d5b38b2d6350b6e1",
+    "modules/nf_reject_ipv4.ko": "73b257ff5171273114f4480f9bf168ea0464922eeab17ec7bfca5cb1433467ce",
+    "modules/nft_reject_inet.ko": "267c5623e1ca36425936ca2b0d930451da8317bbf21304e953050ef512f7ca15",
+    "modules/nft_fib.ko": "8b34297fb76545ba5e9b433f1d1cc2d54719bcc59734c03f38716652dc0488b5",
+    "modules/nft_fib_ipv6.ko": "e1e20402c508448dc9838b6da37a806f24abce9aa593212408acca3a620d364e",
+    "modules/nft_fib_ipv4.ko": "6d30f7dfc00544760e3397ee95402ffa5eb8b0e1f74ee6c6017097eabc7cfac7",
+    "modules/nft_fib_inet.ko": "c91da9583d98f02712422eeb1ce56a103d0ccb5a6a0b11d784e0443c7baefe1b",
+    "usr/sbin/nft": "77a9dbda0342fe66c03e06ed5d4419509ddce61ce33389b7d7c7a5b3b536c53e",
+    "lib/libc.so": "10c1fa677ccc47b1f036b43fafe98d0d39addb200c26c7d37edddf49b4b680ba",
+    "lib/libgcc_s.so.1": "3f5bfe3178ed5950c360f03d8b67781c21b6b77b81619c9c6afa1ca3ec0c8b92",
+    "lib/libjansson.so.4": "7772ab845f3ae6c1d1a819d1712301b95f09f07051b8f7a3fe171bb76ac26e3a",
+    "lib/libnftnl.so.11": "b81a124b7d221734e0b97966603e884b5ae840fcb2f79f9adee9ab40575a8119",
+    "lib/libmnl.so.0": "2705d523d0b3a97c47639a4d2ff2194481cf971623cd5047f5568cfc632ed3ca",
+    "lib/libnftables.so.1": "ea358153f2fe66b932015bf39a6590318411e98aa3a3d1505b58aecbccfae8bb",
+    "lib/ld-musl-aarch64.so.1": "10c1fa677ccc47b1f036b43fafe98d0d39addb200c26c7d37edddf49b4b680ba"
+  },
+  "recorded-source-stage-alignment": {
+    "include/net/netfilter/nf_tables.h": {
+      "current-after": "0325c168ef819cb110f2fa447ac18f03a5ab3264f5c05888969d2430b79fc459",
+      "historical-after": "0325c168ef819cb110f2fa447ac18f03a5ab3264f5c05888969d2430b79fc459",
+      "alignment": "identity"
+    },
+    "include/net/netfilter/nf_tables_core.h": {
+      "current-after": "301dd9462fa25c1065c3f369199ca491245af8a3cb692b5d27eea59108f69159",
+      "historical-after": "301dd9462fa25c1065c3f369199ca491245af8a3cb692b5d27eea59108f69159",
+      "alignment": "identity"
+    },
+    "include/net/netns/nftables.h": {
+      "current-after": "a9e7baf91aa9a2fe8347edbb958476b07130f7d4c05df5982f482169730b64cc",
+      "historical-after": "a9e7baf91aa9a2fe8347edbb958476b07130f7d4c05df5982f482169730b64cc",
+      "alignment": "identity"
+    },
+    "include/uapi/linux/netfilter/nf_tables.h": {
+      "current-after": "4386c889c707269c63d72f3f5a4c19ea346c07ec13d04cf18e2d11377a0e6a42",
+      "historical-after": "4386c889c707269c63d72f3f5a4c19ea346c07ec13d04cf18e2d11377a0e6a42",
+      "alignment": "identity"
+    },
+    "net/ipv4/netfilter/nft_fib_ipv4.c": {
+      "current-after": "0c8b4c6813b35fcb05e2f86ce2da337a068d664a4ac164d9abecf04055515bb6",
+      "historical-after": "0c8b4c6813b35fcb05e2f86ce2da337a068d664a4ac164d9abecf04055515bb6",
+      "alignment": "identity"
+    },
+    "net/ipv4/netfilter/route_view54.h": {
+      "current-after": "a6fbaaaf4b149ba33805017ff62c45e26cb5f21dc2df880a08021b0a9e1aae19",
+      "historical-after": "a6fbaaaf4b149ba33805017ff62c45e26cb5f21dc2df880a08021b0a9e1aae19",
+      "alignment": "identity"
+    },
+    "net/netfilter/Makefile": {
+      "current-after": "3b9abca573b7f9e6ce4b89ee1875d4fe64e1d717dc649da6fb3530bbb1a27d4f",
+      "historical-after": "3d0b3d6422b5e01db0ba2a35d688b520a06be62a9b8358a38aeb2b740017ee21",
+      "alignment": "external-bridge-build-entry"
+    },
+    "net/netfilter/device_view54.h": {
+      "current-after": "f009410fd79b9550ac2f1a13f8a73952c7ebe66d7d01c557d18cc6623df1db32",
+      "historical-after": "f009410fd79b9550ac2f1a13f8a73952c7ebe66d7d01c557d18cc6623df1db32",
+      "alignment": "identity"
+    },
+    "net/netfilter/nf_tables_api.c": {
+      "current-after": "2d447ec4696fbd7f8877a6fbbef6c34e93c4cfda2704786e00441790bc66e520",
+      "historical-after": "e39d272a6175339c095370631f58bd2e235b0e9a95806b4129ffe4a049884990",
+      "alignment": "api-comment-only"
+    },
+    "net/netfilter/nf_tables_offload.c": {
+      "current-after": "c14266a7adedfb2722056908a17498c77dec161914482340f07477b4abf2e67b",
+      "historical-after": "c14266a7adedfb2722056908a17498c77dec161914482340f07477b4abf2e67b",
+      "alignment": "identity"
+    },
+    "net/netfilter/nf_tables_set_core.c": {
+      "current-after": "41e3d52d0ff77587a42e4531fc76e2d532f5d447c2b3b5a21757d0db133d42fb",
+      "historical-after": "41e3d52d0ff77587a42e4531fc76e2d532f5d447c2b3b5a21757d0db133d42fb",
+      "alignment": "identity"
+    },
+    "net/netfilter/nf_tables_trace.c": {
+      "current-after": "bd4117acf991a4f7e94819d8ec0602cd91a351b6d6948f9c86b16678bedd604e",
+      "historical-after": "bd4117acf991a4f7e94819d8ec0602cd91a351b6d6948f9c86b16678bedd604e",
+      "alignment": "identity"
+    },
+    "net/netfilter/nft_chain_filter.c": {
+      "current-after": "a0dfb359217030b371036cea72321c8c95a30d291cb6787b3d5d89cad9f17658",
+      "historical-after": "a0dfb359217030b371036cea72321c8c95a30d291cb6787b3d5d89cad9f17658",
+      "alignment": "identity"
+    },
+    "net/netfilter/nft_meta.c": {
+      "current-after": "e128f069f08f0d4e426debb438d732f1c43078eaeadb1c796caa436f4f6bb962",
+      "historical-after": "e128f069f08f0d4e426debb438d732f1c43078eaeadb1c796caa436f4f6bb962",
+      "alignment": "identity"
+    },
+    "net/netfilter/nft_set_pipapo.c": {
+      "current-after": "944698259a414eacebfc63909712c727d733cc367187b72e1dbf2f6b89c251f5",
+      "historical-after": "944698259a414eacebfc63909712c727d733cc367187b72e1dbf2f6b89c251f5",
+      "alignment": "identity"
+    },
+    "net/netfilter/nft_set_pipapo.h": {
+      "current-after": "6bfd151bc7f56ac6dd06e78353141949f90b804b8c3edf37dfa87eb6190a24ff",
+      "historical-after": "6bfd151bc7f56ac6dd06e78353141949f90b804b8c3edf37dfa87eb6190a24ff",
+      "alignment": "identity"
+    },
+    "net/netfilter/owner_view54.h": {
+      "current-after": "efdfa6620e9a0ca8aa929366edf3e63db2b2c7281f3dc3e1380768c43175924a",
+      "historical-after": "efdfa6620e9a0ca8aa929366edf3e63db2b2c7281f3dc3e1380768c43175924a",
+      "alignment": "identity"
+    },
+    "net/netfilter/pipapo_fault54.h": {
+      "current-after": "4a21bc7de2e3eae1ef2b5f6294e5916269a6a01d8fb9612b2f1e0025396769ae",
+      "historical-after": "4a21bc7de2e3eae1ef2b5f6294e5916269a6a01d8fb9612b2f1e0025396769ae",
+      "alignment": "identity"
+    }
+  },
+  "pass-markers": [
+    "NS54_REFERENCE_INET_CT_SET_NAT_COMMIT_PASS",
+    "NS54_TWO_LIVE_PRIVATE_NAMESPACES_PASS",
+    "NS54_REFERENCE_REAL_KERNEL_BATCH_ROLLBACK_PASS",
+    "NS54_REFERENCE_VALIDATE_ONLY_ABORT_PASS",
+    "NS54_NAMESPACE_EXIT_WITH_COMMITTED_RULES_PASS",
+    "NS54_REFERENCE_REPLACE_DELETE_UNLOAD_PASS",
+    "NS54_INET_IPV6_NAT_CONFIGURATION_PASS",
+    "NS54_FRESH_RELOAD_PASS",
+    "NS54_REFERENCE_ALL_PASS",
+    "NS54_CONCAT_INDEPENDENT_RANGES_PACKET_PASS",
+    "NS54_CONCAT_UPDATE_ABORT_FLUSH_PASS",
+    "NS54_CONCAT_RAW_KERNEL_ABORT_PASS",
+    "NS54_PIPAPO_ALLOCATION_FAILURE_SWEEP_PASS",
+    "NS54_PIPAPO_ALLOCATION_FREE_COMMIT_ABORT_PASS",
+    "NS54_PIPAPO_RAW_KERNEL_ENOMEM_PASS",
+    "NS54_SLUB_SANITY_REDZONE_POISON_PASS"
+  ],
+  "fault-counts": [
+    "failures=71 optional_successes=0 finalize_allocations=0"
+  ],
+  "historical-guest-config-sha256": "15a9522d01d8cdc5028e48c5cdf86560be4bd3ba4383570dd03413bf3baf08ca",
+  "guest-config-freshly-retrieved": false,
+  "namespace-profile": "SC_NFT_NATIVE_REFERENCE",
+  "whole-current-source-tree-equivalence-claimed": false,
+  "new-target-module-admission": false,
+  "full-fw4-qualified": false,
+  "private-input-capsule": {
+    "id": "mc7510-existing-nft-software-fixture-v1",
+    "sha256": "2a423e4734e8e54851a087d41d01db6a461aaf12f94032f8166e14b99953f8ab",
+    "independently-NAS-read-back-and-hashed": true
+  }
+}

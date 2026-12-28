@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "status": "frozen",
+  "integration-target": "platform-alpha",
+  "cohort-id": "e5-6.12.112-sc-thermal.1",
+  "manifest": "platform/kernel/mt6890/cohorts/e5-thermal-1.json",
+  "manifest-sha256": "64e69d6e35b34b6c4fe55eef4f4971115a1dafe1e42de9bd71254e1c62810990",
+  "cas": {
+    "id": "e5-6.12.112-sc-thermal.1",
+    "sha256": "8eab65985f88345204d961de8835b0fd70f0e8f0ec52d84059d7215ae8508b1c",
+    "bytes": 21985280,
+    "format": "tar",
+    "private": true,
+    "release-directory": "cohort"
+  },
+  "contract-version": 3,
+  "admission-stage": "kernel-input",
+  "qualification-target": "platform-alpha",
+  "verifier-source-commit": "0e3c5f97b8f519658544021509d107e98ba35fa1",
+  "binary-source-cohort": "e5-6.12.112-sc-thermal-native.1",
+  "compiler-source-commit": "21b0391e02509721ee494dc1b8b6878e945e3ee2",
+  "original-scbuild-job": "e5-250ma-native-cooling-kernel-20261130t002646z-4adb",
+  "kernel-release": "6.12.112",
+  "kernel-image-sha256": "02753e07d5fdd6649e1b98b9618001cd6e5e02dd69a138bb6acf6ef10b3bd229",
+  "module-cohort-sha256": "e3a1e875738fdbcea599068019c9b6f68a39a579ef09a46759bf4e5bfa01a76b",
+  "device-tree-artifacts": [
+    "kernel-runtime-calibration.dtb",
+    "kernel-runtime-calibration.dtimg"
+  ],
+  "runtime-kernel-notes-sha256": "ab922d59945eaa166ad72f7655c4d2f803bb1723f4f1f0c3d8a72ac209dc3925",
+  "consumer-contracts": {
+    "hardware-identity": "102e410495449bf20ca42ffd7147c8a167b73cf617276af285a584f285b378b0",
+    "wireless-calibration": "fd6708b081ecd9a75b8256592436d511cb83614bf52f3739e762f178de272def",
+    "wireless-firmware": "2984d8d08f2ba5a5076b40c1e4f820c762c61f0c2d03313774f1e6909374052e"
+  },
+  "runtime-image-admission-required": true,
+  "change-policy": "Independent opt-in native five-zone thermal and protected boot-success trial. No existing frozen target changes. Automatic acknowledgement remains unselected. Use native thermal policy as sole fan owner; physical starting, curve/load, sensor-fault/resume and NAND/recovery qualification remain. New image admission and explicit approval are required for live operations.",
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "reproduction-scbuild-job": "e5-250ma-native-cooling-kernel-20261130t004320z-6487"
+}

@@ -1,0 +1,46 @@
+#!/bin/sh
+# Board parameters (/lib/usb-recovery/<board_name>.conf):
+#   UR_UDC       device controller name under /sys/class/udc
+#   UR_REQUIRE   optional path that must exist (e.g. a DT property the controller needs
+#                for working reception); absent -> the gadget is not created
+# Creates one gadget "recovery" with acm.gs0 (ttyGS0) and ecm.usb0 (usb0); never replaces an
+# existing gadget. Tests: USB_RECOVERY_CONF, USB_RECOVERY_CONFIGFS, USB_RECOVERY_SYSFS.
+log() { logger -t usb-recovery "$*" 2>/dev/null || echo "usb-recovery: $*" >&2; }
+if [ -n "$USB_RECOVERY_CONF" ]; then conf=$USB_RECOVERY_CONF
+else . /lib/functions.sh; conf=/lib/usb-recovery/$(board_name).conf; fi
+[ -r "$conf" ] || exit 0
+. "$conf"
+SYS=${USB_RECOVERY_SYSFS:-/sys}
+CFS=${USB_RECOVERY_CONFIGFS:-/sys/kernel/config}
+[ -z "$UR_REQUIRE" ] || [ -e "$UR_REQUIRE" ] || { log "required $UR_REQUIRE absent; recovery gadget not created"; exit 0; }
+
+case "${1:-}" in
+up)
+	n=0
+	while [ ! -e "$SYS/class/udc/$UR_UDC" ]; do
+		n=$((n + 1)); [ $n -le 10 ] || { log "device controller $UR_UDC absent"; exit 0; }
+		sleep 1
+	done
+	if [ -z "$USB_RECOVERY_CONFIGFS" ] && ! grep -q " $CFS configfs " /proc/mounts; then
+		mount -t configfs -o nosuid,nodev,noexec configfs "$CFS" || { log "configfs unavailable"; exit 0; }
+	fi
+	[ -d "$CFS/usb_gadget" ] || { log "USB gadget configfs unsupported"; exit 0; }
+	for g in "$CFS"/usb_gadget/*; do [ -e "$g" ] && { log "an existing gadget owns the controller; not replaced"; exit 0; }; done
+	G=$CFS/usb_gadget/recovery
+	mkdir -p "$G/strings/0x409" "$G/configs/c.1/strings/0x409" "$G/functions"
+	echo 0x1d6b > "$G/idVendor"           # Linux Foundation
+	echo 0x0104 > "$G/idProduct"          # multifunction composite gadget
+	echo 0x0200 > "$G/bcdUSB"
+	echo 0xef > "$G/bDeviceClass"; echo 0x02 > "$G/bDeviceSubClass"; echo 0x01 > "$G/bDeviceProtocol"
+	echo SuperConsole > "$G/strings/0x409/manufacturer"
+	echo "SuperConsole recovery" > "$G/strings/0x409/product"
+	echo "Console and isolated management" > "$G/configs/c.1/strings/0x409/configuration"
+	echo 250 > "$G/configs/c.1/MaxPower"
+	mkdir "$G/functions/acm.gs0" && ln -s "$G/functions/acm.gs0" "$G/configs/c.1/acm.gs0" || log "serial console function unavailable"
+	mkdir "$G/functions/ecm.usb0" && ln -s "$G/functions/ecm.usb0" "$G/configs/c.1/ecm.usb0" || log "ECM function unavailable"
+	ls "$G/configs/c.1/" | grep -q '\.' || { log "no gadget function available"; exit 0; }
+	echo "$UR_UDC" > "$G/UDC" || { log "binding $UR_UDC failed"; exit 0; }
+	log "recovery gadget bound to $UR_UDC"
+	;;
+*) exit 64 ;;
+esac

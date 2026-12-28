@@ -1,0 +1,27 @@
+/* Source-derived stock GPIO allocation; native providers only. Not deployed.
+ * See qualification/kernel/evidence/e5-fan-source-binding-20261127.json.
+ */
+/ {
+	fan_gpio: pinctrl@10005000 {
+	};
+	fan_pwm: pwm@10048000 {
+		#pwm-cells = <2>;
+	};
+	fan_supply: regulator-fan {
+		compatible = "regulator-fixed";
+		regulator-name = "fan-power";
+		gpio = <&fan_gpio 9 0>;
+		enable-active-high;
+		regulator-boot-on;
+		status = "okay";
+	};
+	fan {
+		compatible = "pwm-fan";
+		pwms = <&fan_pwm 3 1000000>;
+		fan-supply = <&fan_supply>;
+		#cooling-cells = <2>;
+		/* Safe native startup: full output; no unqualified thermal thresholds. */
+		cooling-levels = <255>;
+		status = "okay";
+	};
+};

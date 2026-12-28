@@ -1,0 +1,15 @@
+#!/bin/sh
+# SuperConsole presentation: select the Footstrap-derived theme in place of OpenWrt's default
+# Bootstrap (owner, 29 Nov: Bootstrap is not the intended product presentation). luci.mk's
+# own theme registration runs first, so upstream Footstrap's script sees the theme already
+# registered and never selects it (E5 update 2, 29 Nov). A theme the user chose (anything
+# other than the stock Bootstrap default) is kept; Bootstrap stays installed and selectable.
+case "$(uci -q get luci.main.mediaurlbase)" in
+	''|/luci-static/bootstrap)
+		uci -q get luci.themes.Footstrap >/dev/null || uci set luci.themes.Footstrap=/luci-static/footstrap
+		uci set luci.main.mediaurlbase=/luci-static/footstrap
+		uci commit luci
+		rm -f /tmp/luci-indexcache* 2>/dev/null
+		;;
+esac
+exit 0

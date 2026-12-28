@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "import": "IMP-0023",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "90f2b7efb36dc09915b825044436cfbfb2b066a1",
+  "byte_identical": false,
+  "purpose": "Continue the existing stock-kernel module-only backport through the authoritative build framework",
+  "files": [
+    {
+      "source_path": "device/mc7510-nft-compat/namespace54.py",
+      "source_blob": "e0bf2150256a905bd048945e12166fcb9d52bb81",
+      "source_sha256": "bcfff074b046fa34adb7f73eea01cb9673094fb35c1ba96e5732b0c2a4708bea",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/prepare-namespace.py",
+      "sha256": "6c6c5eef2130c9af0cf31d21d72fe3929a3fbd8b73936e52cadbb06ca9ff348c",
+      "mode": "100644",
+      "transformation": "Review and reconstruct the bounded private-pernet source migration and explicit retained/native profile probes. Replace historical host/COW commands with the existing native scbuild environment; omit kernel Image builds, guest environments, deployment and claims of complete target ABI. Pin all eight pre/postimages. No vendor source imported."
+    },
+    {
+      "source_path": "device/mc7510-nft-compat/profile54.py",
+      "source_blob": "82f509ffe7431bd88e9ea8d49e8dab8b1b8ee995",
+      "source_sha256": "5ecb517a2c9f9e123a771407ae673f62d057b728a14f505d56b77a3ec79db5be",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/compile-reference.py",
+      "sha256": "43fcec64365d1dbe5f7ceff6c3796630977ece3c783bda3d939fe36aed57652f",
+      "mode": "100644",
+      "transformation": "Review and reconstruct the bounded private-pernet source migration and explicit retained/native profile probes. Replace historical host/COW commands with the existing native scbuild environment; omit kernel Image builds, guest environments, deployment and claims of complete target ABI. Pin all eight pre/postimages. No vendor source imported."
+    },
+    {
+      "source_path": "device/mc7510-nft-compat/build54.py",
+      "source_blob": "4abea5555671b9f680fab257b1dce8e8bfe1ac2c",
+      "source_sha256": "f662495ef9683e6c1ed0c79cb89e6189c95151a7795cc7c94eef4d32326491b0",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/compile-reference.py",
+      "sha256": "43fcec64365d1dbe5f7ceff6c3796630977ece3c783bda3d939fe36aed57652f",
+      "mode": "100644",
+      "transformation": "Review and reconstruct the bounded private-pernet source migration and explicit retained/native profile probes. Replace historical host/COW commands with the existing native scbuild environment; omit kernel Image builds, guest environments, deployment and claims of complete target ABI. Pin all eight pre/postimages. No vendor source imported."
+    }
+  ]
+}

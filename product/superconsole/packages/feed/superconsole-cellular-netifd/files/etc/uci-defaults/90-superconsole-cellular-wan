@@ -1,0 +1,16 @@
+#!/bin/sh
+# Cellular WAN interface (native uci-defaults). A board that declares its WAN as
+# protocol 'cellular' (board.json network.wan) gets no interface from config_generate,
+# which creates one only from a device or ports, and the cellular protocol has neither
+# (no_device): E5 candidate 3 ran without a wan interface (29 Nov). This creates
+# network.wan with that protocol when the board declares it and no wan exists. The
+# firewall's default wan zone already covers it; the APN comes from the SIM unless set.
+# An existing wan is never changed. Runs on first boot and on package install/upgrade.
+BOARD=${SUPERCONSOLE_BOARD_JSON:-/etc/board.json}
+[ -z "$(uci -q get network.wan)" ] || exit 0
+[ "$(jsonfilter -i "$BOARD" -e '@.network.wan.protocol' 2>/dev/null)" = cellular ] || exit 0
+uci set network.wan=interface
+uci set network.wan.proto=cellular
+uci commit network
+logger -t superconsole-cellular "created cellular wan interface (board declaration)"
+exit 0

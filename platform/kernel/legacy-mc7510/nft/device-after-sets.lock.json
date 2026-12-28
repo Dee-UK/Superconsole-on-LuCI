@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "namespace-source-lock-sha256": "42f0e5a812e5f56da79f75370adb3984e12e63a945da053033bd413bba61cc93",
+  "input-set-source-lock-sha256": "7e68801e3f2fc78302289ebe5dfa1480a3b7ad0c49acbb224565d6c18a50a67b",
+  "input-stage": {
+    "include/net/netfilter/nf_tables.h": "0325c168ef819cb110f2fa447ac18f03a5ab3264f5c05888969d2430b79fc459",
+    "include/net/netfilter/nf_tables_core.h": "301dd9462fa25c1065c3f369199ca491245af8a3cb692b5d27eea59108f69159",
+    "include/net/netns/nftables.h": "a9e7baf91aa9a2fe8347edbb958476b07130f7d4c05df5982f482169730b64cc",
+    "include/uapi/linux/netfilter/nf_tables.h": "4386c889c707269c63d72f3f5a4c19ea346c07ec13d04cf18e2d11377a0e6a42",
+    "net/netfilter/Makefile": "3b9abca573b7f9e6ce4b89ee1875d4fe64e1d717dc649da6fb3530bbb1a27d4f",
+    "net/netfilter/nf_tables_api.c": "c6924d4dbe6d25cd90c626ba4e916a5aaf699c1ab3b2293849b2292e461b8973",
+    "net/netfilter/nf_tables_set_core.c": "41e3d52d0ff77587a42e4531fc76e2d532f5d447c2b3b5a21757d0db133d42fb",
+    "net/netfilter/nft_set_pipapo.c": "944698259a414eacebfc63909712c727d733cc367187b72e1dbf2f6b89c251f5",
+    "net/netfilter/nft_set_pipapo.h": "6bfd151bc7f56ac6dd06e78353141949f90b804b8c3edf37dfa87eb6190a24ff",
+    "net/netfilter/pipapo_fault54.h": "4a21bc7de2e3eae1ef2b5f6294e5916269a6a01d8fb9612b2f1e0025396769ae"
+  },
+  "files": {
+    "net/netfilter/nf_tables_api.c": {
+      "before": "c6924d4dbe6d25cd90c626ba4e916a5aaf699c1ab3b2293849b2292e461b8973",
+      "after": "2d447ec4696fbd7f8877a6fbbef6c34e93c4cfda2704786e00441790bc66e520"
+    },
+    "net/netfilter/nf_tables_offload.c": {
+      "before": "dc2fac8241665090b6e3234c6998764e34b3cdc977f7a9eb31e5dd59cbce2705",
+      "after": "c14266a7adedfb2722056908a17498c77dec161914482340f07477b4abf2e67b"
+    },
+    "net/netfilter/nf_tables_trace.c": {
+      "before": "0e50f5cbdf9cc8870e722a18a2e5f7d9567fe0482ce4a46a063b706aa9f92389",
+      "after": "bd4117acf991a4f7e94819d8ec0602cd91a351b6d6948f9c86b16678bedd604e"
+    },
+    "net/netfilter/nft_chain_filter.c": {
+      "before": "8e448425319290d0e1b8c1751094ed2649e1e463b46b59436cc96bbcd70647f0",
+      "after": "a0dfb359217030b371036cea72321c8c95a30d291cb6787b3d5d89cad9f17658"
+    },
+    "net/netfilter/nft_meta.c": {
+      "before": "d11410f931fd4777ca477e06dd5a8ccda2de4cff53911381064808a742d331f4",
+      "after": "e128f069f08f0d4e426debb438d732f1c43078eaeadb1c796caa436f4f6bb962"
+    }
+  },
+  "headers": {
+    "device_view54.h": "f009410fd79b9550ac2f1a13f8a73952c7ebe66d7d01c557d18cc6623df1db32",
+    "owner_view54.h": "efdfa6620e9a0ca8aa929366edf3e63db2b2c7281f3dc3e1380768c43175924a"
+  },
+  "scope": "Same field-specific consumers after exact bounded set/concat and finalization stages; no packet ABI or target module admission"
+}

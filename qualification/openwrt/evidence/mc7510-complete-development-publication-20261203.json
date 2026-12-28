@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "work-packets": [
+    "B-NET-01",
+    "B-RAD-02",
+    "B-SIGN-01"
+  ],
+  "job": "superconsole-apk-publication-sign-20261203t103214z-385e",
+  "input-cas": "mc7510-alpha-complete-signing-input-v1",
+  "input-sha256": "14cf92c189ca32276a85f2d930dd1b7b7eb02865f4f0c01a5ce39b5625679bbf",
+  "repository-cas": "mc7510-alpha-complete-devsigned-repository-v1",
+  "repository-sha256": "8a925d9038670c6c47bcc72120183c3a8b27abbd9ece88c2e6a8139ed5819c00",
+  "repository-bytes": 12902400,
+  "index-cas": "mc7510-alpha-complete-development-index-v1",
+  "index-sha256": "2d13efd4e8e899a717185da56f801816e5d70ca9e779344e84dd89c8118152dd",
+  "readback": {
+    "job": "superconsole-apk-publication-sign-20261203t103214z-385e",
+    "artifacts": 90,
+    "bytes": 12803351,
+    "manifest-sha256": "826b9d8be579793b80655123dffdcc9c9851249cd524f931909e9b73d483802d",
+    "all-independent-NAS-readback": true
+  },
+  "signing": {
+    "schema": 1,
+    "identity": "superconsole-development-v1",
+    "purpose": "development only; separate production release identity required",
+    "public-spki-sha256": "9b12f89da32673f3a921bd9669d11c6d8c9ea6d118a8cb0a16205772ac7cd5fa",
+    "public-pem-sha256": "319e22fc74f35bb089b5f947237ca303f1bad36278e73d76182a12107200a6e4",
+    "packages": 39,
+    "package-payloads-and-metadata-unchanged": true,
+    "signatures-verified": true,
+    "signed-index-loaded": true,
+    "empty-trust-rejected": true,
+    "tampered-package-rejected": true,
+    "device-accessed": false
+  },
+  "packages": [
+    {
+      "id": "dnsmasq-2.93-r3-bnet01-devsigned-apk",
+      "sha256": "0fc756f84a6b6b551a10a2b3c1b4564c8401be2e9e8d1f0db52d53ba26010d5b"
+    },
+    {
+      "id": "firewall4-2025.03.17-b6e51575-r4-mc7510-retained-devsigned-apk",
+      "sha256": "3930706965801e318cf4ba3d822ec3ddffe6fad4e39581aa37ecb5ee295096bd"
+    },
+    {
+      "id": "ip-full-6.18.0-r2-devsigned-apk",
+      "sha256": "6972b2e650735b3e5d99cdb7575f41edc93b7af603595206707b9d3e62501bff"
+    },
+    {
+      "id": "libbpf1-1.6.2-r1-devsigned-apk",
+      "sha256": "db014aa9077b0b743f34d6b26aaf4b9fbf8bb97768426511fda5710e1b850d0e"
+    },
+    {
+      "id": "libcap-ng-0.8.4-r2-devsigned-apk",
+      "sha256": "fd92c0b6bf457f7e65bfbb544307e4939aad646378c7bb82bfdb4a46426ef289"
+    },
+    {
+      "id": "libelf1-0.192-r1-devsigned-apk",
+      "sha256": "8ba8e319f442946e4837ccfcaa72062399a2c82929b179e1faf74a4b0cf87524"
+    },
+    {
+      "id": "liblua5.1.5-5.1.5-r11-devsigned-apk",
+      "sha256": "296167f0475417a4e182020b551f9f5fd0f62d07760ee937b776842fb15a92ac"
+    },
+    {
+      "id": "liblucihttp-lua-2023.03.15-9b5b683f-r1-devsigned-apk",
+      "sha256": "b2fa3d2670cbce818c7d1ebdb14af31689adf008009da4d610363bd1f603f1fb"
+    },
+    {
+      "id": "liblz4-1-1.10.0-r1-devsigned-apk",
+      "sha256": "85dc4ac94323ce38eab98d09b9db1002468d2b2b4a95d16f7990b2350528e084"
+    },
+    {
+      "id": "liblzo2-2.10-r5-devsigned-apk",
+      "sha256": "9d4523a9802b2585922b4ee0096ba52a40940bb63fad0704f4d04bd5bf037fba"
+    },
+    {
+      "id": "libopenssl3-3.5.9-r1-devsigned-apk",
+      "sha256": "9afe2488cb004ff88fcbfab8304204ff9d729ca8a1019dd77ac0c176e629e62a"
+    },
+    {
+      "id": "libubus-lua-2026.06.28-24864e78-r2-devsigned-apk",
+      "sha256": "53f3124cd2281fc826c78dc1be64f019d5374a1d166bdc75cfbbbdeb8cea49e8"
+    },
+    {
+      "id": "libuci-lua-2025.12.02-66127cd7-r1-devsigned-apk",
+      "sha256": "eb6815cdc0529beab78b5491c10ca46e6d4c2f62632b434f0d73f61e840f5f78"
+    },
+    {
+      "id": "lua-5.1.5-r11-devsigned-apk",
+      "sha256": "7b524adb260c9c3b96eff8a0c2616c7f7b960a0ea4f1c7f4718281ee84414ede"
+    },
+    {
+      "id": "luci-app-openvpn-26.331.75246-a3a5e96-devsigned-apk",
+      "sha256": "c09499e7eda215b36718e1f6725b459a7ef4ad7a6436238e2953fcea7d886298"
+    },
+    {
+      "id": "luci-app-superconsole-0.6.3-r1-devsigned-apk",
+      "sha256": "030c5cd1c6ecff6edce69c514eeb60d407c8942a9e49d77f50b1fdba258e374e"
+    },
+    {
+      "id": "luci-app-superconsole-0.6.3-r2-devsigned-apk",
+      "sha256": "22ea7c12dc231af73b219ad14aee3459e0c969186e1c46d24a944efeb8409baf"
+    },
+    {
+      "id": "luci-app-superconsole-heritage-0.3.1-r1-devsigned-apk",
+      "sha256": "eb0d6fd0c8b03ecc15b1056b96520bedb8b72b08dba639800cb6cd4d2118a1d3"
+    },
+    {
+      "id": "luci-app-superconsole-heritage-0.3.2-r2-devsigned-apk",
+      "sha256": "f2dca4bd2a0d4635e8067d0949ef139f9363f3a9a1305cba50650bf69f7fcf09"
+    },
+    {
+      "id": "luci-compat-26.331.75246-a3a5e96-devsigned-apk",
+      "sha256": "685bda47b42d47ba3f5e7014b689c98e828ca5c651f4b0bd018a5d1e144e5f24"
+    },
+    {
+      "id": "luci-lib-base-26.291.00660-5f05dd4-devsigned-apk",
+      "sha256": "98efd53eae6f13d7760c96c83ecee6152b7514518e3a9856dfc6569402834e0b"
+    },
+    {
+      "id": "luci-lib-ip-26.291.00660-5f05dd4-devsigned-apk",
+      "sha256": "39d9effdda6a396a05b117446598f479cb2c915db4a4ef4ced8e6a9c7d330b05"
+    },
+    {
+      "id": "luci-lib-jsonc-26.291.00660-5f05dd4-devsigned-apk",
+      "sha256": "f9afe2cd2d2fa810b82bd65c1211ebb755376a28e5425ae60da606fa92d15c8b"
+    },
+    {
+      "id": "luci-lib-nixio-26.291.00660-5f05dd4-devsigned-apk",
+      "sha256": "de60c917d5c5116845359e96b547f8fa1dcc3ae0b3594e133f050b74d8541389"
+    },
+    {
+      "id": "luci-lua-runtime-26.291.00660-5f05dd4-devsigned-apk",
+      "sha256": "5b0a93dbffc422a100917c49b3b9fa8c58a1a16a60e6ad6e0d49c77edc9d4869"
+    },
+    {
+      "id": "luci-theme-superconsole-0.14.2.2-r1-devsigned-apk",
+      "sha256": "642b962ec2a6fd8047063df97a182620dbb7b195d0a1be7efd4ad6c5839189c2"
+    },
+    {
+      "id": "nftables-json-1.1.6-r4-mc7510-retained-devsigned-apk",
+      "sha256": "4419278b1aac226858b17e3e59c2bb92eedc64ef7d3ec671b07b6d78b33eb418"
+    },
+    {
+      "id": "openvpn-openssl-2.7.7-r2-mc7510-retained-devsigned-apk",
+      "sha256": "ca6333abcaa6be6a5567bb28d0687ff17f5cf694083e324f9bd6e0321df85f3c"
+    },
+    {
+      "id": "superconsole-cellular-netifd-1.2.0-r4-devsigned-apk",
+      "sha256": "9c26e7d63f901e0549454f297e4f5e8fed33d3189ba1616631aaaa1755d22faf"
+    },
+    {
+      "id": "superconsole-core-0.2.0-r10-devsigned-apk",
+      "sha256": "7d07c7fdf9a2f1b96f60e94e5e13451c72870b966b13791e51855b2488a1b59a"
+    },
+    {
+      "id": "superconsole-device-mc7510-1.0.0-r3-devsigned-apk",
+      "sha256": "c7176f003d2f5a25af9c3a3b5c8a5737cbc022792c79657dffc8de786b01a07c"
+    },
+    {
+      "id": "superconsole-keyring-0.1.0-r1-devsigned-apk",
+      "sha256": "5f53dbf54ea71d0d54060f5bf35ff377a67f65790245160caaee12318b86fc75"
+    },
+    {
+      "id": "superconsole-mc7510-firewall-1.0.0-r2-devsigned-apk",
+      "sha256": "122fa9239a74068c3bb443a7bd9b246ceec4b64b7c4a81783682f9c71cfbcb45"
+    },
+    {
+      "id": "superconsole-mc7510-nftables-1.0.0-r2-devsigned-apk",
+      "sha256": "0bfad9ee00c2e12431ba34e780fd2cc424cfadc0e9775653117ef1cf20851bbd"
+    },
+    {
+      "id": "superconsole-mc7510-radio-tools-1.0.0-r2-devsigned-apk",
+      "sha256": "2b7e0ee614a6c16745cb44bb9377d1e8ca5bfbb42431d89c4dbb7920a31b37ab"
+    },
+    {
+      "id": "superconsole-mc7510-tun-5.4.238-r2-devsigned-apk",
+      "sha256": "4981a7d0fb264b4e926cc838409a8f342d968d7c2d61e72ae7f838af7a3aeea1"
+    },
+    {
+      "id": "superconsole-radiod-0.2.0-r8-devsigned-apk",
+      "sha256": "ca19f29637ab3ba54d7112ab0ba743ce5ea6cf5864b028b1f3e62d116613d606"
+    },
+    {
+      "id": "ucode-mod-lua-1-devsigned-apk",
+      "sha256": "761353402cd102e18e6ba61ef01b958e8d352e078344b9007ef148d9baa84167"
+    },
+    {
+      "id": "ucode-mod-socket-2026.01.16-85922056-r2-devsigned-apk",
+      "sha256": "5d19123af0da6ab3b0830a28ca4620c5569e693db8980189167bc557587df23a"
+    }
+  ],
+  "pre-existing-signed-outputs-reused-byte-exact": 18,
+  "rehearsal-equivalence": {
+    "source-tar-sha256": "15eca6ccd046ba993f0eb630f47d022e6a24198770ee3b13adf20bdfce4d024f",
+    "all37-package-names-and-raw-hashes-match": true,
+    "additional-rollback-only-packages": [
+      "luci-app-superconsole-0.6.3-r1",
+      "luci-app-superconsole-heritage-0.3.1-r1"
+    ]
+  },
+  "consumer": {
+    "performed-by": "MC7510 device session; programme-key strict native APK install",
+    "reported-installed-packages": 136,
+    "reported-checks": [
+      "root ownership",
+      "required handoff monitor",
+      "native ip-full alternative",
+      "native dnsmasq",
+      "fw4 check",
+      "OpenVPN startup"
+    ],
+    "private-assembly-cas": "mc7510-alpha-programme-assembly-v1",
+    "assembly-sha256": "5822e4ee301b39c707065e3cab563a82787411cbf760eef21c11caac4235e0f7",
+    "assembly-bytes": 55603200,
+    "principal-verification": "exact assembly hash, all49 covered member hashes and nested root hash independently checked",
+    "root-sha256": "78983dddc78ca8460f8e9b2b8dce9df5fac480d247b1a0725ee05612b98bb00b"
+  },
+  "workspace": "automatically reclaimed after independent NAS verification; no new pin",
+  "hardware-contact": false,
+  "outer-app82-envelope-admitted": false,
+  "production-launcher-admitted": false
+}

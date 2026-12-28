@@ -1,0 +1,117 @@
+{
+ "version": 1,
+ "soc": "mt6990",
+ "source-id": "mt6990-integrated-source-v2",
+ "purpose": "ER701 successor cohort er701-6.18.44-sc-integrated.2 (B-KRN-20); proposed on issue #5 comment 7797595156",
+ "composed-by": "platform/kernel/mt6990/recipe/prepare-integrated-source-v2.py at 47292ae6",
+ "composed": "2026-12-17, nsmith1979's build VM (offline), from mt6990-native-ppe-source-v1 + RTL8189ES inputs + MMC + EEPROM stages, recomposed exactly as build-platform/recipes/mt6990-integrated-source.sh",
+ "input": {
+  "source-id": "mt6990-integrated-source-v1",
+  "source-inventory-sha256": "2ed84f32c10479a8ccec5a9c0bed904d7736f1233142642468d687f86df1365c",
+  "source-entries": 92313,
+  "integrated-1-layers-reversed-exactly": true
+ },
+ "stages": [
+  {
+   "id": "med-owner-ssr1-slot-return",
+   "commits": [
+    "3059493e",
+    "b2212668"
+   ]
+  },
+  {
+   "id": "native-ppe-refresh",
+   "from": "5c5461d6",
+   "locks": [
+    "core/ipv4-source.lock.json",
+    "core/native-flow-source.lock.json",
+    "core/native-ft-source.lock.json",
+    "host/native-eth-source.lock.json",
+    "mdma/med-owner-source.lock.json"
+   ]
+  }
+ ],
+ "files": {
+  "drivers/misc/mediatek/medmcu/rv33/medmcu_helper.c": {
+   "before": "fcfc2024c4e2dc906cdf583daacea04c12cd8fd77b3d6d601b3845673e96ab11",
+   "after": "acb8c9b11d00fdbb942002f08b95c4a24705ac86c409a0263bedecf3e77021b7",
+   "mode": 493
+  },
+  "drivers/net/ethernet/mediatek/mtk_eth_soc.c": {
+   "before": "227fd4e721d5c1de625b8f541415d9ae3755b5313620070dc5cb4df6f5915846",
+   "after": "d8bbaae0822eb146ffec7c9ca087aaed535d08449379028f86b222ac815f6b16",
+   "mode": 420
+  },
+  "drivers/net/ethernet/mediatek/sc_native_ethernet.inc": {
+   "before": "502bd7ad9dac0649a3b19a71a645459955fbf57368e6aa456e0bb978cb56200f",
+   "after": "f7a0e6dc81675c834124914eef43e091485fd3bc5667eeed12e53119a8c2a062",
+   "mode": 436
+  },
+  "drivers/net/mediatek-ppe/Kconfig": {
+   "before": "e8475f660f74f0fc6d14827b9003501652d7858b353a8d83f2d3f4bfd72358d6",
+   "after": "d88f772af88c0a335f3d87ee400c17a135557c3d8b4dff0000e67f268bc07ae3",
+   "mode": 436
+  },
+  "drivers/net/mediatek-ppe/mtk_ppe_native_eth.c": {
+   "before": "b7d6cc90992822e16d1f90573d3a004a1f455cbbb8ab472ae57e6faf3957dac7",
+   "after": "087cb67dfff8bfddffa8a2b78eb4bb9932297b083851181fe76580299008a229",
+   "mode": 436
+  },
+  "drivers/net/mediatek-ppe/mtk_ppe_native_flow.c": {
+   "before": "2955ef13a9b4bfc0b8ecc72e529189dedf90aedec29bdcd2064a1a255558006e",
+   "after": "19a992a018eb4de94c0b44d137ed100a129131d1889b0e84746fe51c7a8f62c9",
+   "mode": 436
+  },
+  "drivers/net/mediatek-ppe/mtk_ppe_native_flow.h": {
+   "before": "861afc6b211361927f4e9a75a2fb6bb1728b9faee05efcbdc792071f60b04431",
+   "after": "993a39ff6f6f8973a7cca969e0e8f346a06eaca79e1b4822ff462f34ceee0aa2",
+   "mode": 436
+  },
+  "drivers/net/mediatek-ppe/mtk_ppe_native_ft.c": {
+   "before": "4bdc42c983559b24f9b8f783aefbeb0b9715b2f41abbb84573aa41214644d2eb",
+   "after": "19d41a39d50638b50e317a80798cb72f2978edc546a2b23a2f391dc3b2bc830c",
+   "mode": 436
+  },
+  "drivers/net/mediatek-ppe/mtk_ppe_native_ft.h": {
+   "before": "b9bc0f5a511da202b6a1028d8cff9e1582f7f8e8502aab5d6596b79730da2522",
+   "after": "dd9fb5eabcde5122876de46ba4a1420901f878439630a031c698b2686d1d6ab8",
+   "mode": 436
+  },
+  "drivers/net/mediatek-ppe/mtk_ppe_native_hw.c": {
+   "before": "9ea50af056a39152a483578e0b0723589190a29ed1e16d58b5e97fa623a4e6b0",
+   "after": "d9790f5d16d55a8f81fcee318e7832015755f3923af30602c7b2f59eb6144254",
+   "mode": 436
+  },
+  "drivers/net/mediatek-ppe/mtk_ppe_native_hw.h": {
+   "before": "7d137186ff2a6cd73e2d63b19d9946072a3ba14278c8c133509ecbf5ae9f74d1",
+   "after": "8cfb484013bfe75e38b0225ac51281a29348da5862999d56db5e27fd4a246480",
+   "mode": 436
+  },
+  "include/linux/mtk_ppe_ipv4.h": {
+   "before": "f9224980381885cb6510b42eb7e4b66a965dee6fe01d8cf672bf06f8ec152c05",
+   "after": "b9fba362aa1f3fad1f0fad1826019b375a08214c02e51ca924a266fe98d6b12f",
+   "mode": 436
+  },
+  "include/linux/mtk_ppe_native_eth.h": {
+   "before": "c52f3b29f2682962ef175e7b1a499df15f4455f900181ab24bbb05cfb248d2be",
+   "after": "9011959399f1070f512f07cc327a705904894e4f16fbda9672391bc667b6473f",
+   "mode": 436
+  }
+ },
+ "source-inventory-sha256": "c70dd1893eaf96ab2acc5066634c69b4e1b18ad2e9d11f96b8ad6b619b07cb3b",
+ "source-entries": 92313,
+ "archive": {
+  "name": "mt6990-integrated-source-v2.tar.zst",
+  "format": "tar.zst",
+  "top": "linux/",
+  "bytes": 162084980,
+  "sha256": "7e4d0207de55eb97355d0d3d0a504c1cc7ec04581b2ed6bba6021093a7a69094",
+  "packing": "tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner --format=gnu | zstd -19",
+  "location": "private: nsmith1979's build VM /build/private/kernel; never Git, issues or APKs"
+ },
+ "observed": "integrated-source-v1 recomposed from the private inputs matched integrated-source.lock.json exactly (92313 entries, every layer rewound); the v2 stages changed exactly the 13 files below",
+ "undeclared-source-changes": false,
+ "compiled": false,
+ "hardware-qualified": false,
+ "deployment-authorised": false
+}

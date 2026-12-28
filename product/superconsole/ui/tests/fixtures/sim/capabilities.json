@@ -1,0 +1,110 @@
+{
+ "contract": 3,
+ "features": {
+  "acceleration": {
+   "reason": "platform service unavailable",
+   "state": "temporarily_unavailable"
+  },
+  "antenna": {
+   "state": "unsupported"
+  },
+  "at.console": {
+   "state": "unsupported"
+  },
+  "bandLock": {
+   "state": "unsupported"
+  },
+  "bootSlots": {
+   "reason": "platform service unavailable",
+   "state": "temporarily_unavailable"
+  },
+  "caWhitelist": {
+   "state": "unsupported"
+  },
+  "carriers": {
+   "state": "supported"
+  },
+  "cellLock": {
+   "max_slots": 1,
+   "modes": {
+    "LTE": "supported",
+    "NSA": "supported",
+    "SA": "unsupported"
+   },
+   "readback": true,
+   "state": "supported"
+  },
+  "mode": {
+   "state": "unsupported"
+  },
+  "neighbours": {
+   "state": "unsupported"
+  },
+  "passthrough": {
+   "state": "unsupported"
+  },
+  "recoveryAccess": {
+   "reason": "platform service unavailable",
+   "state": "temporarily_unavailable"
+  },
+  "routerMode": {
+   "state": "unsupported"
+  },
+  "scan": {
+   "reason": "data_session_active",
+   "state": "temporarily_unavailable"
+  },
+  "settingsRestore": {
+   "state": "unsupported"
+  },
+  "sim.operatorSelect": {
+   "state": "unsupported"
+  },
+  "sim.pin": {
+   "state": "unsupported"
+  },
+  "sim.slot": {
+   "state": "unsupported"
+  },
+  "sms": {
+   "state": "unsupported"
+  },
+  "sms.delete": {
+   "state": "unsupported"
+  },
+  "status": {
+   "state": "supported"
+  },
+  "telemetry": {
+   "state": "unsupported"
+  },
+  "tlsLifecycle": {
+   "state": "unsupported"
+  },
+  "exploration": {
+   "state": "unsupported"
+  }
+ },
+ "measurements": {
+  "LTE": {
+   "duplex": "supported",
+   "rsrp": "supported",
+   "rx_paths": "supported",
+   "scheduling": "supported",
+   "traffic": "supported"
+  },
+  "NR_NSA": {
+   "rsrp": "temporarily_unavailable",
+   "scheduling": "unsupported",
+   "traffic": "supported"
+  },
+  "NR_SA": {
+   "mimo_configured": "supported",
+   "mimo_negotiated": "supported",
+   "rsrp": "supported",
+   "rx_paths": "supported"
+  }
+ },
+ "provider": "simulator",
+ "provider_version": "0.1.0"
+}

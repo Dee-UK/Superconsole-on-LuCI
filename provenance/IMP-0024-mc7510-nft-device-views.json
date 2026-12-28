@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "import": "IMP-0024",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "90f2b7efb36dc09915b825044436cfbfb2b066a1",
+  "byte_identical": false,
+  "purpose": "Continue module-only stock-kernel nftables source compatibility using field-specific views, without whole vendor-structure casts",
+  "files": [
+    {
+      "source_path": "device/mc7510-nft-compat/device_view54.h",
+      "source_blob": "34b16f326a6591eeafcebbc580654c6c69b11ba3",
+      "source_sha256": "f009410fd79b9550ac2f1a13f8a73952c7ebe66d7d01c557d18cc6623df1db32",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/device_view54.h",
+      "sha256": "f009410fd79b9550ac2f1a13f8a73952c7ebe66d7d01c557d18cc6623df1db32",
+      "mode": "100644",
+      "transformation": "Byte-identical reviewed field-specific offline views. The new source compiler uses device type and namespace owner only. Offsets retain historical fixture provenance; no new target admission."
+    },
+    {
+      "source_path": "device/mc7510-nft-compat/owner_view54.h",
+      "source_blob": "e51dc93ac38e10a5c9f6d21442bb7ece5da91034",
+      "source_sha256": "efdfa6620e9a0ca8aa929366edf3e63db2b2c7281f3dc3e1380768c43175924a",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/owner_view54.h",
+      "sha256": "efdfa6620e9a0ca8aa929366edf3e63db2b2c7281f3dc3e1380768c43175924a",
+      "mode": "100644",
+      "transformation": "Byte-identical reviewed field-specific offline views. The new source compiler uses device type and namespace owner only. Offsets retain historical fixture provenance; no new target admission."
+    },
+    {
+      "source_path": "device/mc7510-nft-compat/device_consumers54.py",
+      "source_blob": "d784b686028f49412c939642bac1770bd01b0374",
+      "source_sha256": "964c12798079ac2ef9cbdb929f2c7613c4b6af6c436841ebbafa90b05b1ee389",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/prepare-device.py",
+      "mode": "100644",
+      "transformation": "Reconstruct only five real 5.4 device-type/owner consumer edits with strict complete pre/postimages and no copying/building a guest kernel, external environment or module envelope. Route lookup remains a separate future stage.",
+      "sha256": "6b5e5c1634b28644ad0357603a2eb37757e5b5a4a6c0bcf44ef64698891b34d0"
+    },
+    {
+      "source_path": "device/mc7510-nft-compat/owner54_build.py",
+      "source_blob": "4dc762e54dc42876bf8efcbb3054d8259472d5ee",
+      "source_sha256": "b4fd9ed553a52ca2f0f8bc52309ac9c92d81f097ed6c43cf074ca7ceb71920f1",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/prepare-device.py",
+      "mode": "100644",
+      "transformation": "Reconstruct only five real 5.4 device-type/owner consumer edits with strict complete pre/postimages and no copying/building a guest kernel, external environment or module envelope. Route lookup remains a separate future stage.",
+      "sha256": "6b5e5c1634b28644ad0357603a2eb37757e5b5a4a6c0bcf44ef64698891b34d0"
+    }
+  ]
+}

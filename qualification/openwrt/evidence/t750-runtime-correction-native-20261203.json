@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "packet": "B-RAD-13",
+  "scope": "Common radiod r10 and RG500L runtime r5 userspace correction; no kernel/firmware replacement",
+  "source": {
+    "product-source": "f20eb7f604e18552a949d6b73d7f17cb48b8f75c",
+    "profile-source": "a457875af4d3ffe52b6f16589ad49623d8321b61",
+    "cas": "superconsole-t750-runtime-reconciliation-src-v1",
+    "sha256": "9609ff8dbef0792a39a23d9e9ce5f8237cdde8bfe20e5cfb7d685cd1ce3ce982"
+  },
+  "native-readbacks": {
+    "native": {
+      "job": "openwrt-25.12.6-apks-e5-runtime-20261203t172609z-4b53",
+      "artifacts": 11,
+      "bytes": 7759616,
+      "manifest-sha256": "c004b9fac6080e8c32152085ebc0391a17b2ad43c076eb619827f0ad460efa9e",
+      "all-independent-NAS-readback": true
+    },
+    "signing": {
+      "job": "superconsole-apk-publication-sign-20261203t173719z-4608",
+      "artifacts": 39,
+      "bytes": 21301589,
+      "manifest-sha256": "a20edea94a90bc5ab8438699b99c00e89c9fb004ea76132ea83cdad3cd21d6d5",
+      "all-independent-NAS-readback": true
+    },
+    "transaction": {
+      "job": "luci-app-superconsole-radio-resilience-update-check-20261203t175634z-caa3",
+      "artifacts": 8,
+      "bytes": 6487,
+      "manifest-sha256": "ab26d6a5bf55d716567ce268bd01af5b3124c4dd7c91490ba90fcace563b3489",
+      "all-independent-NAS-readback": true
+    }
+  },
+  "native-supervision": {
+    "host-cases": 6,
+    "native-cases": 8,
+    "packaged-functions-and-start-ownership-tested": true,
+    "vendor-ELFs-unchanged": 48,
+    "vendor-binaries-executed": false
+  },
+  "publication": {
+    "persistent-identity": "superconsole-development-v1",
+    "public-pem-sha256": "319e22fc74f35bb089b5f947237ca303f1bad36278e73d76182a12107200a6e4",
+    "newly-signed": 2,
+    "previously-signed-inputs-preserved": 11,
+    "signed-index-packages": 13,
+    "wrong-trust-and-tamper-rejected": true,
+    "cas": "t750-runtime-correction-devsigned-repository-v1",
+    "sha256": "00a7e46ef5ef4c693deef0633e51564c5d241e171807ae9014fb53c9da3bd1e3",
+    "private-key-in-artifacts": false
+  },
+  "incremental-rehearsal": {
+    "image": {
+      "candidate": "E5 RGB.1 native root",
+      "kernel-cohort": "e5-6.12.112-sc-rgb.1",
+      "rootfs-sha256": "9dbd05da90573df029401c9fb698bf306608fc6de5623a0d3608351234aa51a2",
+      "packages-sha256": "509c716db8a762f68993e0b8cdf8b2044fd297bef40804144c9ef065a11e1cb1"
+    },
+    "primed-by": "devices/e5-250ma/radio-resilience-update.1.json",
+    "selected-before-versions": {
+      "superconsole-radiod": "0.2.0-r9",
+      "modem-runtime-rg500l": "1.0.0-r4"
+    },
+    "selected-after-versions": {
+      "superconsole-radiod": "0.2.0-r10",
+      "modem-runtime-rg500l": "1.0.0-r5"
+    },
+    "native-upgrade-and-rollback-pass": true,
+    "configuration-and-other-payloads-preserved": true,
+    "installed-native-process-outcomes": "exit139 and signal11 use internal, block_restart true and no retries; partial stdout discarded; synthetic client only",
+    "fixture-package-count": 168,
+    "package-maintainer-scripts-executed": false,
+    "earlier-fixture-failure": {
+      "job": "luci-app-superconsole-radio-resilience-update-check-20261203t174911z-e93c",
+      "cause": "selective extracted image lacked null stdin required for native child execution",
+      "correction": "bind only null stdin in private user/mount/network namespace; no package rebuild",
+      "original-failure-preserved": true
+    }
+  },
+  "live-preparation": {
+    "pinned-SSH-reachable": true,
+    "same-RGB.1-kernel-and-boot": true,
+    "modem-runtime": "administratively stopped; native GATED1; no vendor children",
+    "versions-remain": "radiod r9 / RG500L r4",
+    "existing-public-key-matches": true,
+    "all13-APK-signatures-and-digests-verified": true,
+    "exact-two-package-native-simulation-passes": true,
+    "actual-live-package-count": 169,
+    "packages-staged-in-temporary-RAM": true,
+    "installation-restart-or-modem-start-performed": false
+  },
+  "hardware": {
+    "qualified": false,
+    "first-FS-assertion-cause": "unverified",
+    "warm-recovery": "unqualified",
+    "SIM-restoration-and-traffic": "unqualified",
+    "proposed-next-step": "owner-approved held-script APK installation, existing radiod restart and one supervised cold-start trial; stop on fault/repeated native start",
+    "prior-three-native-start-trial-exhausted": true
+  },
+  "frozen-cohorts-changed": false,
+  "WED-parked": true,
+  "motor-action": false,
+  "operator-trial-guard": {
+    "prepared-not-armed": true,
+    "native-start-counter-validated-on-retained-prior-trial": 3,
+    "uses-existing-service-stops": true,
+    "stops-on": [
+      "native exception",
+      "repeated native start",
+      "supervisor fault",
+      "readiness deadline"
+    ],
+    "installation-policy": "native no-scripts installation keeps modem stopped; only existing radiod restarted before approved cold cycle"
+  }
+}

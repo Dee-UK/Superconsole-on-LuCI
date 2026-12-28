@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packet": "B-HRD-01",
+  "evidence-class": "Observed native AArch64 object compilation plus independent NAS, ELF, diagnostic and model-source verification; not full product cohort qualification",
+  "job": "e5-250ma-mcupm-memory-compile-20261128t094855z-1a1c",
+  "source": {
+    "branch": "codex/rtl8189es-regulatory",
+    "commit": "e0ed04d57d0961b26f649deeae5048ad57a8e656",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+    },
+    "tree": "449d1f9becfa9284d99e1a4b3bc348f7a246b956"
+  },
+  "worker-definition-sha256": "f1f92776c7de568b40c1429026ab314a49cee5a0735e08ed39cbc3edaad40c7a",
+  "recipe-sha256": "29f7d8e147d3da959e6ffca6b2c25b849a954d0bd384eaec9269e9cf2a097417",
+  "archive": {
+    "artifacts": {
+      "BUILD-STATUS.txt": "a0b6482ce30fd5d7456b4ebe2e5b711dd1c3a21018ce0b22806341fc79621652",
+      "baseline-builtin.log": "4883ac812b5b0dae7f0d8bf76d4d37ec01c874300164a5c78a6835a06756e41a",
+      "baseline-builtin.o": "f622d51ea04c517d05cdbacabb7102271dc7837898b2b28b451bf4372006b9e4",
+      "baseline-module.log": "cbcb86808ecd93ca9fe7ae7003058a1fa382b059d30a20eab206e976cf726907",
+      "baseline-module.o": "6147061cca877b1557f2e9f3abb7e5905f0e30bf1e7270ca540cd9669f4506ed",
+      "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+      "kernel.config": "5b6a0a1189ea15b94eaf21559eb9e8476b62ee8569dc866f9fe76a40dde6edd3",
+      "mcupm-caller-model.json": "c168c9c7621707105215d06b59629974eaaddba0c91460a65bf3a179132a56bb",
+      "mcupm-model.log": "8b06f84cd536be7a20204f8ad62d744ea9dc67a642967d5e2b8e84e2ba5b2942",
+      "mcupm-native-qualification.json": "96f589b40e217be461d898487f345dd6d18bd3e72797291aace1e088c267f80d",
+      "mcupm-source.json": "f5dec07ec7b1c23cf4aadcd2b07aa05a9b062b4629ecb4f3fc8ca71609705b57",
+      "native-builtin.log": "d8c887840e6f44cd6be9133481f91f85395d570469b72bcb51125a4cde42f320",
+      "native-builtin.o": "c64b85c93d7bb17344a6cee2e91c0ae96de62fabfd2c2aae1862e63ea6f31013",
+      "native-module.log": "d8c887840e6f44cd6be9133481f91f85395d570469b72bcb51125a4cde42f320",
+      "native-module.o": "3ca96c5038e1756c271a1255642da739ecf937055d6b3ef433f9e49f3524c71f",
+      "prepare.log": "5de20c8b5dfc2d68dde1b3d0929c93c0afeb7911184e529e361af6b10a67ed6c"
+    },
+    "build_id": "e5-250ma-mcupm-memory-compile-20261128t094855z-1a1c",
+    "bytes": 342200,
+    "manifest_sha256": "6ebc9603cbbf16950d1a829ecc5cb67c081ce51074f5e64ab5e4411ba9fabd5a",
+    "nas_host": "sc-archive",
+    "nas_path": "/srv/superconsole/releases/e5-250ma/e5-250ma-mcupm-memory-compile-20261128t094855z-1a1c",
+    "schema": 1,
+    "target": "e5-250ma",
+    "transfer_mb_s": 0.2,
+    "transfer_seconds": 1.4,
+    "verified_at": 1795860300.4134982,
+    "verified_by": "NAS sha256sum -c of every artifact plus manifest digest"
+  },
+  "artifacts": {
+    "BUILD-STATUS.txt": "a0b6482ce30fd5d7456b4ebe2e5b711dd1c3a21018ce0b22806341fc79621652",
+    "baseline-builtin.log": "4883ac812b5b0dae7f0d8bf76d4d37ec01c874300164a5c78a6835a06756e41a",
+    "baseline-builtin.o": "f622d51ea04c517d05cdbacabb7102271dc7837898b2b28b451bf4372006b9e4",
+    "baseline-module.log": "cbcb86808ecd93ca9fe7ae7003058a1fa382b059d30a20eab206e976cf726907",
+    "baseline-module.o": "6147061cca877b1557f2e9f3abb7e5905f0e30bf1e7270ca540cd9669f4506ed",
+    "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+    "kernel.config": "5b6a0a1189ea15b94eaf21559eb9e8476b62ee8569dc866f9fe76a40dde6edd3",
+    "mcupm-caller-model.json": "c168c9c7621707105215d06b59629974eaaddba0c91460a65bf3a179132a56bb",
+    "mcupm-model.log": "8b06f84cd536be7a20204f8ad62d744ea9dc67a642967d5e2b8e84e2ba5b2942",
+    "mcupm-native-qualification.json": "96f589b40e217be461d898487f345dd6d18bd3e72797291aace1e088c267f80d",
+    "mcupm-source.json": "f5dec07ec7b1c23cf4aadcd2b07aa05a9b062b4629ecb4f3fc8ca71609705b57",
+    "native-builtin.log": "d8c887840e6f44cd6be9133481f91f85395d570469b72bcb51125a4cde42f320",
+    "native-builtin.o": "c64b85c93d7bb17344a6cee2e91c0ae96de62fabfd2c2aae1862e63ea6f31013",
+    "native-module.log": "d8c887840e6f44cd6be9133481f91f85395d570469b72bcb51125a4cde42f320",
+    "native-module.o": "3ca96c5038e1756c271a1255642da739ecf937055d6b3ef433f9e49f3524c71f",
+    "prepare.log": "5de20c8b5dfc2d68dde1b3d0929c93c0afeb7911184e529e361af6b10a67ed6c"
+  },
+  "artifacts-independently-retrieved": 16,
+  "qualification": {
+    "version": 1,
+    "scope": "MT6890 reference-context native MCUPM object/API gate; no complete E5/Y5 cohort or firmware qualification",
+    "source": "drivers/misc/mediatek/mcupm/v2/mcupm_driver.c",
+    "before-sha256": "34b06df2aa22775e83ba2c1d04930c8b218956a5a66871daa7c26ec764014523",
+    "after-sha256": "befeb9d305f08837034cff8efbe92d08550d58b684f3d2822c347d7ade310d9a",
+    "compiler-modes": {
+      "builtin": {
+        "baseline-warning-count": 1,
+        "native-warning-count": 1,
+        "new-or-increased-warnings": []
+      },
+      "module": {
+        "baseline-warning-count": 1,
+        "native-warning-count": 1,
+        "new-or-increased-warnings": []
+      }
+    },
+    "module-mode": "Kbuild object compilation with explicit -DMODULE; not a loadable-module ABI admission",
+    "full-kernel-link-qualified": false,
+    "both-device-cohorts-qualified": false,
+    "hardware-qualified": false
+  },
+  "source-preparation": {
+    "version": 1,
+    "fix": "mcupm-checked-layout-v1",
+    "source": "drivers/misc/mediatek/mcupm/v2/mcupm_driver.c",
+    "before-sha256": "34b06df2aa22775e83ba2c1d04930c8b218956a5a66871daa7c26ec764014523",
+    "after-sha256": "befeb9d305f08837034cff8efbe92d08550d58b684f3d2822c347d7ade310d9a",
+    "layout-helper-sha256": "9b22b91adca57bbd06a7e4708f7027213d4f7b7857ae4d6665d5eb8f65989496",
+    "scope": "Optional common MT6890 driver source stage; no frozen cohort modification",
+    "invalid-declared-memory": "Refuse before mapping or IPI/PM initialization; preserve the error",
+    "absent-shared-memory": "Retain existing optional logger absence while continuing mandatory PM initialization",
+    "early-virtual-addresses": "Zero until native mapping exists",
+    "native-compiler-qualified": false,
+    "hardware-qualified": false
+  },
+  "actual-caller-model": {
+    "version": 1,
+    "status": "MCUPM_LAYOUT_BOUNDARY_PASS",
+    "layout-helper-sha256": "9b22b91adca57bbd06a7e4708f7027213d4f7b7857ae4d6665d5eb8f65989496",
+    "layout-boundary-cases": 100000,
+    "region-overflow-and-layout-bound-mutations-rejected": true,
+    "actual-driver-callers-tested": true,
+    "actual-module-and-built-in-modes": true,
+    "OF-reference-and-early-virtual-mutations-rejected": true,
+    "source-before-sha256": "34b06df2aa22775e83ba2c1d04930c8b218956a5a66871daa7c26ec764014523",
+    "source-after-sha256": "befeb9d305f08837034cff8efbe92d08550d58b684f3d2822c347d7ade310d9a",
+    "sanitizers": false,
+    "kernel-mapping-and-PM-boundaries-simulated": true,
+    "native-compiler-qualified": false,
+    "hardware-qualified": false
+  },
+  "four-ARM64-relocatable-objects-independently-checked": true,
+  "warning-deltas-independently-recomputed": true,
+  "native-and-host-sanitizer-source-facts-agree": true,
+  "successful-workspace-auto-reclaimed": {
+    "at": 1795860303.167758,
+    "bytes": 1736929280,
+    "release_manifest_sha256": "6ebc9603cbbf16950d1a829ecc5cb67c081ce51074f5e64ab5e4411ba9fabd5a",
+    "why": "after archive"
+  },
+  "full-E5-or-Y5-cohorts-qualified": false,
+  "frozen-E5-cohorts-changed": false,
+  "hardware-qualified": false
+}

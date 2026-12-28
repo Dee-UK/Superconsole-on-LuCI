@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: nftables bridge-rule probe for the IPv4 handoff handler (check-only, nft -c)",
+ "recorded": "2026-12-14",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "observed": {
+  "when": "product-passthrough-look, 14 Dec 11:40, slot B image 8166ef59, router mode, no handoff state",
+  "results": {
+   "empty bridge prerouting chain": "accepted",
+   "release 9 handler rule (meta pkttype broadcast ip saddr <doc address> ether daddr set <br-lan mac>)": "accepted",
+   "release 8 rule with meta ibrname": "rejected",
+   "meta pkttype broadcast alone": "accepted",
+   "ether daddr set alone": "accepted"
+  },
+  "nft_meta_bridge": "no module file, not loaded"
+ },
+ "conclusion": "Confirms the trial 1 cause recorded in er701-passthrough-trial-1-20261214.json: only meta ibrname is unsupported. The release 9 rule (e081c0c0) loads on this kernel, so the broadcast redirect is kept.",
+ "not_observed": ["the release 9 handler running on the unit", "any passthrough lease or traffic"]
+}

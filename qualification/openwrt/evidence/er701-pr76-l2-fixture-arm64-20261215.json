@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "record": "B-NET-01 L2 handoff fixture, ethernet and rawip profiles, on the controller-built PR #76 ER701 rootfs in a full-system ARM64 guest",
+ "recorded": "2026-12-15",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "authority": "owner approval of the nested full-system Debian ARM64 test guest inside nsmith1979's existing build VM: issue #5 comment 7732833678 (15 Dec 11:09); nsmith1979 ran every step",
+ "inputs": {
+  "rootfs": "er701-pr76-4ff94169-3c3c-rootfs.squashfs, 8,798,600 bytes, sha256 6748ea5fb69e3fa001eda3a4968ec6f026c7ef29cdb009a0bea133c92414350b (controller job openwrt-25.12.6-distribution-er701-dev-20261215t122600z-3c3c, issue #5 comment 7735425883); hash checked in the VM and again inside the guest",
+  "fixture": "qualification/openwrt/test-cellular-handoff-netns.sh at c9f642df (nsmith1979/er701-wan-mode, PR #76), sha256 ac8b54249506a46b1d959002c9b48ffbf03e7c98aa83a5946e46543154a48b41",
+  "guest": "Debian 13 genericcloud arm64 image (SHA512SUMS-verified), kernel 6.12.121+deb13-cloud-arm64, nftables 1.1.3, iproute2 6.15.0, squashfs-tools 4.6.1; qemu-system-aarch64 1:10.0.13+ds-0+deb13u1, TCG (no KVM), 4 vCPU, 3 GiB, inside the x86_64 build VM; cloud-init runs both profiles as root with the router PATH /usr/sbin:/usr/bin:/sbin:/bin"
+ },
+ "observed": {
+  "fixture_fix": "On the first real run both profiles stopped at the first lease assertion: dnsmasq served the session's carrier DNS (release 10, e480da0a) but the fixture still expected the gateway and management pair. c9f642df updates the three lease assertions; test-only.",
+  "stock_timing_run": "With c9f642df unmodified (runs 14:21 and 14:42) both profiles passed lease, second-client refusal, carrier and management reachability, carrier-to-management block, fw4 reload and the carrier-loss redial, then timed out in wait_pool (12 polls) after the redial.",
+  "diagnosis": "Diagnostic copy at 15:00: at the timeout the WAN was up with complete handoff data and the LAN was up; a manual dnsmasq reload from the fixture shell generated shared-network, the 2m handoff dhcp-range and no-dhcp-interface for the WAN. The config in use had been generated during the redial gap (WAN down; the hook correctly offers no lease then) and the post-ifup regeneration was still being written when the 12-poll window closed.",
+  "timing_allowance_run": "Diagnostic copy sha256 e5f201beb29b1100... = c9f642df with every polling loop x5 and the two renewal deadlines 150 s and 260 s, plus failure-only state dumps (not triggered). Run 15:15-15:40.",
+  "ethernet": "PASS (ethernet) packaged IPv4 handoff, DHCP, routing, firewall reload, mode switches, redial, same-ID status withdrawal/renewal, direct lease replacement, host SNAT, LAN reconnect and fail-closed activation",
+  "rawip": "PASS (rawip) packaged IPv4 handoff, DHCP, routing, firewall reload, mode switches, redial, same-ID status withdrawal/renewal, direct lease replacement, host SNAT, LAN reconnect and fail-closed activation",
+  "reported_times": "worker ready 24 s after switch; routed-to-passthrough renewal 66/65 s; passthrough-to-routed renewal 66/66 s; WAN address replacement 97/98 s; direct same-ID replacement 99/101 s (ethernet/rawip)"
+ },
+ "inference": [
+  "The redial failure in the unmodified fixture is emulation speed: TCG makes the dnsmasq init regeneration slower than the fixture's 12-poll window. Every behavioural assertion passed once waits were longer; a longer wait cannot turn a wrong state into a pass.",
+  "No product defect was found in the PR #76 handlers or the dnsmasq handoff hook."
+ ],
+ "not_claimed": ["a pass of the unmodified c9f642df fixture under emulation", "native arm64 timing", "hardware qualification of the PR #76 rootfs (fixture rootfs, integrated.1 cohort, passthrough undeclared, no boot container)"]
+}

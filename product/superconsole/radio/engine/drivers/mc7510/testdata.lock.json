@@ -1,0 +1,22 @@
+{
+  "note": "Device captures, kept out of Git by project rule. Restore with scripts/restore-mc7510-fixtures.py.",
+  "source": "modemctl drivers/mc7510/testdata at 628ba61",
+  "files": {
+    "p35-lte-scan-wire.tgz": "e270d8a64e5f800e6de01ee30434c416b2fe3270ece82617499f6d3dc72049f7",
+    "p35-lte-scan.bin": "a8784f54732f0ce45861a2066bc4214fb088f54fdc05274bed9be840e04b70ed",
+    "p35-nr-scan-wire.tgz": "cf3a43c167c94b5cd12f68711b6d9d56677de90f92587b3c47ce00e8e089e7a8",
+    "p35-nr-scan.bin": "5946492f496da9bedcdf9d53a4d8455d8bb19a51b47d164b8edd3887bbf281f2",
+    "p35-stock-sbpid12.mcfopota": "c72ded2db67e1c9ce5fb2264ce9f818e8838d6c49ff3dea6c78db9431a0ff786",
+    "p35-stock-sbpid15.mcfopota": "133128b183fbbb03a018192a138d79166447be84fcfe9cfb84111bdbe3a1f5b3",
+    "p38-large-whitelist.mcfopota": "1b2bbd1956c7e6accc65e5d2ce6a95eda302a6e9d7d725d575ca84a419060891",
+    "p38-lte-scan-wire.tgz": "c93c0bbfa5eb9f7f8670b8946ce3800f97c8a7a6835e87909aa02ecca0e78248",
+    "p38-lte-scan.bin": "5a3b61ddf47a2452a9906873daf70f8e33cf3368901ec52e7782ccd00c97e752",
+    "p38-nr-scan-wire.tgz": "de232084826b5b5bc3b98bbd610565f8fe4595beea3a82edd82d97502f86f85f",
+    "p38-nr-scan.bin": "1f35ba9633b78b602bf283e158cb685d492952dd7ea7c1b1eec2ce3a74a31580",
+    "p38-stock-sbpid16.mcfopota": "4690ff31f79b89f9de2352e3b8558ee08014ba19967f25c1a3cedf7e3971e174",
+    "p38-whitelist.mcfopota": "c83c0131d34124e8bb816165690c4e201f5e2829e255871146e15aaa2964bb67",
+    "ukl-natural-lte.bin": "143ef2e19f254506083da9673adce3ef5bcb7356f63758c529db1b54aeef1d1f",
+    "ukl-natural-nr.bin": "fd40ca967ed935074c1e0614c0c4cd4ec17e236b08de2101362273dc503e25e3",
+    "ukl-unsolicited-interruption.txt": "6303fd66a656f72b2d9aef28e6e65d4ecddadbce24771d244622011d719ccd9b"
+  }
+}

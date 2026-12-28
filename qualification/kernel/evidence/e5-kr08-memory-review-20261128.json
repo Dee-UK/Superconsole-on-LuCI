@@ -1,0 +1,1044 @@
+{
+  "version": 1,
+  "classification": "Observed read-only source/DT/log comparison; not corrective hardware qualification",
+  "evidence-cas-id": "e5-kr08-readonly-reference-evidence-v1",
+  "evidence-cas-sha256": "92db9065a8229a9254f09353da381c2087f45f07cbd19dda92b0f5f9b090400f",
+  "dt": {
+    "persistent94-pre-lk": {
+      "dtb-sha256": "d825f5e7d551123f69943531dd8dc1915ad00c55f7c476e53dacaf5620e7185e",
+      "memory-review": {
+        "fdt-memory-reservations": [],
+        "address-cells": 2,
+        "size-cells": 2,
+        "regions": {
+          "/reserved-memory/reserve-memory-medmcu_share": {
+            "compatible": "mediatek,reserve-memory-medmcu_share",
+            "no-map": true,
+            "enabled": true,
+            "size": 3311360,
+            "alignment": 65536,
+            "allocation-ranges": [
+              {
+                "base": 1610612736,
+                "size": 268435456
+              }
+            ]
+          },
+          "/reserved-memory/gps-reserve-memory": {
+            "compatible": "mediatek,gps-reserve-memory",
+            "no-map": true,
+            "enabled": true,
+            "size": 393216,
+            "alignment": 65536,
+            "allocation-ranges": [
+              {
+                "base": 1073741824,
+                "size": 2147483648
+              }
+            ]
+          },
+          "/reserved-memory/reserve-memory-mcupm_share": {
+            "compatible": "mediatek,reserve-memory-mcupm_share",
+            "no-map": true,
+            "enabled": true,
+            "size": 2162688,
+            "alignment": 65536,
+            "allocation-ranges": [
+              {
+                "base": 1073741824,
+                "size": 1610612736
+              }
+            ]
+          },
+          "/reserved-memory/reserve-memory-sspm_share": {
+            "compatible": "mediatek,reserve-memory-sspm_share",
+            "no-map": true,
+            "enabled": true,
+            "size": 2162688,
+            "alignment": 65536,
+            "allocation-ranges": [
+              {
+                "base": 1073741824,
+                "size": 1610612736
+              }
+            ]
+          },
+          "/reserved-memory/wocpu0_emi@50000000": {
+            "compatible": "mediatek,wocpu0_emi",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1342177280,
+                "size": 524288
+              }
+            ]
+          },
+          "/reserved-memory/wocpu1_emi@50040000": {
+            "compatible": "mediatek,wocpu1_emi",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1342701568,
+                "size": 524288
+              }
+            ]
+          },
+          "/reserved-memory/wocpu_data@50100000": {
+            "compatible": "mediatek,wocpu_data",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1343225856,
+                "size": 1572864
+              }
+            ]
+          },
+          "/reserved-memory/wocpu0_msg@50280000": {
+            "compatible": "mediatek,wocpu0_msg",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1344798720,
+                "size": 1572864
+              }
+            ]
+          },
+          "/reserved-memory/wocpu1_msg@50400000": {
+            "compatible": "mediatek,wocpu1_msg",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1346371584,
+                "size": 1572864
+              }
+            ]
+          }
+        },
+        "sspm-device": "/sspm@10400000",
+        "sspm-share": "/reserved-memory/reserve-memory-sspm_share",
+        "sspm-share-bytes": 2162688
+      }
+    },
+    "alpha1-pre-lk": {
+      "dtb-sha256": "db0a05ad84bfd09e657f5665db09add27714ca0ee6f4755d58de091bccaeef9f",
+      "memory-review": {
+        "fdt-memory-reservations": [],
+        "address-cells": 2,
+        "size-cells": 2,
+        "regions": {
+          "/reserved-memory/reserve-memory-medmcu_share": {
+            "compatible": "mediatek,reserve-memory-medmcu_share",
+            "no-map": true,
+            "enabled": true,
+            "size": 3311360,
+            "alignment": 65536,
+            "allocation-ranges": [
+              {
+                "base": 1610612736,
+                "size": 268435456
+              }
+            ]
+          },
+          "/reserved-memory/gps-reserve-memory": {
+            "compatible": "mediatek,gps-reserve-memory",
+            "no-map": true,
+            "enabled": true,
+            "size": 393216,
+            "alignment": 65536,
+            "allocation-ranges": [
+              {
+                "base": 1073741824,
+                "size": 2147483648
+              }
+            ]
+          },
+          "/reserved-memory/reserve-memory-mcupm_share": {
+            "compatible": "mediatek,reserve-memory-mcupm_share",
+            "no-map": true,
+            "enabled": true,
+            "size": 2162688,
+            "alignment": 65536,
+            "allocation-ranges": [
+              {
+                "base": 1073741824,
+                "size": 1610612736
+              }
+            ]
+          },
+          "/reserved-memory/reserve-memory-sspm_share": {
+            "compatible": "mediatek,reserve-memory-sspm_share",
+            "no-map": true,
+            "enabled": true,
+            "size": 2162688,
+            "alignment": 65536,
+            "allocation-ranges": [
+              {
+                "base": 1073741824,
+                "size": 1610612736
+              }
+            ]
+          },
+          "/reserved-memory/wocpu0_emi@50000000": {
+            "compatible": "mediatek,wocpu0_emi",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1342177280,
+                "size": 524288
+              }
+            ]
+          },
+          "/reserved-memory/wocpu1_emi@50040000": {
+            "compatible": "mediatek,wocpu1_emi",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1342701568,
+                "size": 524288
+              }
+            ]
+          },
+          "/reserved-memory/wocpu_data@50100000": {
+            "compatible": "mediatek,wocpu_data",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1343225856,
+                "size": 1572864
+              }
+            ]
+          },
+          "/reserved-memory/wocpu0_msg@50280000": {
+            "compatible": "mediatek,wocpu0_msg",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1344798720,
+                "size": 1572864
+              }
+            ]
+          },
+          "/reserved-memory/wocpu1_msg@50400000": {
+            "compatible": "mediatek,wocpu1_msg",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1346371584,
+                "size": 1572864
+              }
+            ]
+          }
+        },
+        "sspm-device": "/sspm@10400000",
+        "sspm-share": "/reserved-memory/reserve-memory-sspm_share",
+        "sspm-share-bytes": 2162688
+      }
+    },
+    "persistent94-post-lk": {
+      "dtb-sha256": "9e3622e5418a23d8c885ad4b94c602f4f7808d93c4ed1cf5d5aefe4854075a2f",
+      "memory-review": {
+        "fdt-memory-reservations": [],
+        "address-cells": 2,
+        "size-cells": 2,
+        "regions": {
+          "/reserved-memory/mblock-24-lk_medmcu_reserved": {
+            "compatible": "mediatek,lk_medmcu_reserved",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 2143289344,
+                "size": 262144
+              }
+            ]
+          },
+          "/reserved-memory/mblock-23-ap_md_c_smem": {
+            "compatible": "mediatek,ap_md_c_smem",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1711276032,
+                "size": 108658688
+              }
+            ]
+          },
+          "/reserved-memory/mblock-22-ap_md_nc_smem": {
+            "compatible": "mediatek,ap_md_nc_smem",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 2113929216,
+                "size": 5242880
+              }
+            ]
+          },
+          "/reserved-memory/mblock-21-md_mem_usage": {
+            "compatible": "mediatek,md_mem_usage",
+            "no-map": false,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 2069168128,
+                "size": 44761088
+              }
+            ]
+          },
+          "/reserved-memory/mblock-20-md_mem_usage": {
+            "compatible": "mediatek,md_mem_usage",
+            "no-map": false,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 2007498752,
+                "size": 33161216
+              }
+            ]
+          },
+          "/reserved-memory/mblock-19-md_mem_usage": {
+            "compatible": "mediatek,md_mem_usage",
+            "no-map": false,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 2006974464,
+                "size": 458752
+              }
+            ]
+          },
+          "/reserved-memory/mblock-18-md_mem_usage": {
+            "compatible": "mediatek,md_mem_usage",
+            "no-map": false,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1887436800,
+                "size": 119209984
+              }
+            ]
+          },
+          "/reserved-memory/mblock-17-md_mem_usage": {
+            "compatible": "mediatek,md_mem_usage",
+            "no-map": false,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1882193920,
+                "size": 1179648
+              }
+            ]
+          },
+          "/reserved-memory/mblock-16-md_mem_usage": {
+            "compatible": "mediatek,md_mem_usage",
+            "no-map": false,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1845493760,
+                "size": 34537472
+              }
+            ]
+          },
+          "/reserved-memory/mblock-15-ccci_tag_mem": {
+            "compatible": "mediatek,ccci_tag_mem",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 2144468992,
+                "size": 65536
+              }
+            ]
+          },
+          "/reserved-memory/mblock-14-atf_ramdump": {
+            "compatible": "mediatek,atf_ramdump",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 2144534528,
+                "size": 524288
+              }
+            ]
+          },
+          "/reserved-memory/mblock-13-aee_lk": {
+            "compatible": "mediatek,aee_lk",
+            "no-map": false,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1124073472,
+                "size": 2097152
+              }
+            ]
+          },
+          "/reserved-memory/mblock-12-pl-boottag": {
+            "compatible": "mediatek,pl-boottag",
+            "no-map": false,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1118830592,
+                "size": 1048576
+              }
+            ]
+          },
+          "/reserved-memory/mblock-11-pl-drambuf": {
+            "compatible": "mediatek,pl-drambuf",
+            "no-map": false,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1117782016,
+                "size": 1048576
+              }
+            ]
+          },
+          "/reserved-memory/mblock-10-minirdump": {
+            "compatible": "mediatek,minirdump",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1117126656,
+                "size": 65536
+              }
+            ]
+          },
+          "/reserved-memory/mblock-9-pstore": {
+            "compatible": "mediatek,pstore",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1116209152,
+                "size": 917504
+              }
+            ]
+          },
+          "/reserved-memory/mblock-8-MCUPM-reserved": {
+            "compatible": "mediatek,MCUPM-reserved",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 2145058816,
+                "size": 1048576
+              }
+            ]
+          },
+          "/reserved-memory/mblock-7-SSPM-reserved": {
+            "compatible": "mediatek,SSPM-reserved",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 2146107392,
+                "size": 1048576
+              }
+            ]
+          },
+          "/reserved-memory/mblock-6-atf-log-reserved": {
+            "compatible": "mediatek,atf-log-reserved",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1138753536,
+                "size": 262144
+              }
+            ]
+          },
+          "/reserved-memory/mblock-5-atf-reserved": {
+            "compatible": "mediatek,atf-reserved",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1119879168,
+                "size": 2097152
+              }
+            ]
+          },
+          "/reserved-memory/mblock-4-log_store": {
+            "compatible": "mediatek,log_store",
+            "no-map": false,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 2147213312,
+                "size": 262144
+              }
+            ]
+          },
+          "/reserved-memory/mblock-3-emi_isu_buf": {
+            "compatible": "mediatek,emi_isu_buf",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 2130706432,
+                "size": 8388608
+              }
+            ]
+          },
+          "/reserved-memory/mblock-2-emi_mbist_buf": {
+            "compatible": "mediatek,emi_mbist_buf",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 2147475456,
+                "size": 4096
+              }
+            ]
+          },
+          "/reserved-memory/mblock-1-dramc-rk0": {
+            "compatible": "mediatek,dramc-rk0",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 2147479552,
+                "size": 4096
+              }
+            ]
+          },
+          "/reserved-memory/reserve-memory-medmcu_share": {
+            "compatible": "mediatek,reserve-memory-medmcu_share",
+            "no-map": true,
+            "enabled": true,
+            "size": 3311360,
+            "alignment": 65536,
+            "allocation-ranges": [
+              {
+                "base": 1610612736,
+                "size": 268435456
+              }
+            ]
+          },
+          "/reserved-memory/gps-reserve-memory": {
+            "compatible": "mediatek,gps-reserve-memory",
+            "no-map": true,
+            "enabled": true,
+            "size": 393216,
+            "alignment": 65536,
+            "allocation-ranges": [
+              {
+                "base": 1073741824,
+                "size": 2147483648
+              }
+            ]
+          },
+          "/reserved-memory/reserve-memory-mcupm_share": {
+            "compatible": "mediatek,reserve-memory-mcupm_share",
+            "no-map": true,
+            "enabled": true,
+            "size": 2162688,
+            "alignment": 65536,
+            "allocation-ranges": [
+              {
+                "base": 1073741824,
+                "size": 1610612736
+              }
+            ]
+          },
+          "/reserved-memory/reserve-memory-sspm_share": {
+            "compatible": "mediatek,reserve-memory-sspm_share",
+            "no-map": true,
+            "enabled": true,
+            "size": 2162688,
+            "alignment": 65536,
+            "allocation-ranges": [
+              {
+                "base": 1073741824,
+                "size": 1610612736
+              }
+            ]
+          },
+          "/reserved-memory/wocpu0_emi@50000000": {
+            "compatible": "mediatek,wocpu0_emi",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1342177280,
+                "size": 524288
+              }
+            ]
+          },
+          "/reserved-memory/wocpu1_emi@50040000": {
+            "compatible": "mediatek,wocpu1_emi",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1342701568,
+                "size": 524288
+              }
+            ]
+          },
+          "/reserved-memory/wocpu_data@50100000": {
+            "compatible": "mediatek,wocpu_data",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1343225856,
+                "size": 1572864
+              }
+            ]
+          },
+          "/reserved-memory/wocpu0_msg@50280000": {
+            "compatible": "mediatek,wocpu0_msg",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1344798720,
+                "size": 1572864
+              }
+            ]
+          },
+          "/reserved-memory/wocpu1_msg@50400000": {
+            "compatible": "mediatek,wocpu1_msg",
+            "no-map": true,
+            "enabled": true,
+            "ranges": [
+              {
+                "base": 1346371584,
+                "size": 1572864
+              }
+            ]
+          }
+        },
+        "sspm-device": "/sspm@10400000",
+        "sspm-share": "/reserved-memory/reserve-memory-sspm_share",
+        "sspm-share-bytes": 2162688
+      }
+    }
+  },
+  "persistent94-linux-allocations": {
+    "gps-reserve-memory": [
+      {
+        "base": 2144075776,
+        "size": 393216
+      }
+    ],
+    "mblock-1-dramc-rk0": [
+      {
+        "base": 2147479552,
+        "size": 4096
+      }
+    ],
+    "mblock-10-minirdump": [
+      {
+        "base": 1117126656,
+        "size": 65536
+      }
+    ],
+    "mblock-11-pl-drambuf": [
+      {
+        "base": 1117782016,
+        "size": 1048576
+      }
+    ],
+    "mblock-12-pl-boottag": [
+      {
+        "base": 1118830592,
+        "size": 1048576
+      }
+    ],
+    "mblock-13-aee_lk": [
+      {
+        "base": 1124073472,
+        "size": 2097152
+      }
+    ],
+    "mblock-14-atf_ramdump": [
+      {
+        "base": 2144534528,
+        "size": 524288
+      }
+    ],
+    "mblock-15-ccci_tag_mem": [
+      {
+        "base": 2144468992,
+        "size": 65536
+      }
+    ],
+    "mblock-16-md_mem_usage": [
+      {
+        "base": 1845493760,
+        "size": 34537472
+      }
+    ],
+    "mblock-17-md_mem_usage": [
+      {
+        "base": 1882193920,
+        "size": 1179648
+      }
+    ],
+    "mblock-18-md_mem_usage": [
+      {
+        "base": 1887436800,
+        "size": 119209984
+      }
+    ],
+    "mblock-19-md_mem_usage": [
+      {
+        "base": 2006974464,
+        "size": 458752
+      }
+    ],
+    "mblock-2-emi_mbist_buf": [
+      {
+        "base": 2147475456,
+        "size": 4096
+      }
+    ],
+    "mblock-20-md_mem_usage": [
+      {
+        "base": 2007498752,
+        "size": 33161216
+      }
+    ],
+    "mblock-21-md_mem_usage": [
+      {
+        "base": 2069168128,
+        "size": 44761088
+      }
+    ],
+    "mblock-22-ap_md_nc_smem": [
+      {
+        "base": 2113929216,
+        "size": 5242880
+      }
+    ],
+    "mblock-23-ap_md_c_smem": [
+      {
+        "base": 1711276032,
+        "size": 108658688
+      }
+    ],
+    "mblock-24-lk_medmcu_reserved": [
+      {
+        "base": 2143289344,
+        "size": 262144
+      }
+    ],
+    "mblock-3-emi_isu_buf": [
+      {
+        "base": 2130706432,
+        "size": 8388608
+      }
+    ],
+    "mblock-4-log_store": [
+      {
+        "base": 2147213312,
+        "size": 262144
+      }
+    ],
+    "mblock-5-atf-reserved": [
+      {
+        "base": 1119879168,
+        "size": 2097152
+      }
+    ],
+    "mblock-6-atf-log-reserved": [
+      {
+        "base": 1138753536,
+        "size": 262144
+      }
+    ],
+    "mblock-7-SSPM-reserved": [
+      {
+        "base": 2146107392,
+        "size": 1048576
+      }
+    ],
+    "mblock-8-MCUPM-reserved": [
+      {
+        "base": 2145058816,
+        "size": 1048576
+      }
+    ],
+    "mblock-9-pstore": [
+      {
+        "base": 1116209152,
+        "size": 917504
+      }
+    ],
+    "reserve-memory-mcupm_share": [
+      {
+        "base": 2141126656,
+        "size": 2162688
+      }
+    ],
+    "reserve-memory-medmcu_share": [
+      {
+        "base": 1842151424,
+        "size": 3311360
+      }
+    ],
+    "reserve-memory-sspm_share": [
+      {
+        "base": 2128543744,
+        "size": 2162688
+      }
+    ],
+    "wocpu0_emi@50000000": [
+      {
+        "base": 1342177280,
+        "size": 524288
+      }
+    ],
+    "wocpu0_msg@50280000": [
+      {
+        "base": 1344798720,
+        "size": 1572864
+      }
+    ],
+    "wocpu1_emi@50040000": [
+      {
+        "base": 1342701568,
+        "size": 524288
+      }
+    ],
+    "wocpu1_msg@50400000": [
+      {
+        "base": 1346371584,
+        "size": 1572864
+      }
+    ],
+    "wocpu_data@50100000": [
+      {
+        "base": 1343225856,
+        "size": 1572864
+      }
+    ]
+  },
+  "alpha1-uart-linux-allocations": {
+    "gps-reserve-memory": [
+      {
+        "base": 2144075776,
+        "size": 393216
+      }
+    ],
+    "mblock-1-dramc-rk0": [
+      {
+        "base": 2147479552,
+        "size": 4096
+      }
+    ],
+    "mblock-10-minirdump": [
+      {
+        "base": 1117126656,
+        "size": 65536
+      }
+    ],
+    "mblock-11-pl-drambuf": [
+      {
+        "base": 1117782016,
+        "size": 1048576
+      }
+    ],
+    "mblock-12-pl-boottag": [
+      {
+        "base": 1118830592,
+        "size": 1048576
+      }
+    ],
+    "mblock-13-aee_lk": [
+      {
+        "base": 1124073472,
+        "size": 2097152
+      }
+    ],
+    "mblock-14-atf_ramdump": [
+      {
+        "base": 2144534528,
+        "size": 524288
+      }
+    ],
+    "mblock-15-ccci_tag_mem": [
+      {
+        "base": 2144468992,
+        "size": 65536
+      }
+    ],
+    "mblock-16-md_mem_usage": [
+      {
+        "base": 1845493760,
+        "size": 34537472
+      }
+    ],
+    "mblock-17-md_mem_usage": [
+      {
+        "base": 1882193920,
+        "size": 1179648
+      }
+    ],
+    "mblock-18-md_mem_usage": [
+      {
+        "base": 1887436800,
+        "size": 119209984
+      }
+    ],
+    "mblock-19-md_mem_usage": [
+      {
+        "base": 2006974464,
+        "size": 458752
+      }
+    ],
+    "mblock-2-emi_mbist_buf": [
+      {
+        "base": 2147475456,
+        "size": 4096
+      }
+    ],
+    "mblock-20-md_mem_usage": [
+      {
+        "base": 2007498752,
+        "size": 33161216
+      }
+    ],
+    "mblock-21-md_mem_usage": [
+      {
+        "base": 2069168128,
+        "size": 44761088
+      }
+    ],
+    "mblock-22-ap_md_nc_smem": [
+      {
+        "base": 2113929216,
+        "size": 5242880
+      }
+    ],
+    "mblock-23-ap_md_c_smem": [
+      {
+        "base": 1711276032,
+        "size": 108658688
+      }
+    ],
+    "mblock-24-lk_medmcu_reserved": [
+      {
+        "base": 2143289344,
+        "size": 262144
+      }
+    ],
+    "mblock-3-emi_isu_buf": [
+      {
+        "base": 2130706432,
+        "size": 8388608
+      }
+    ],
+    "mblock-4-log_store": [
+      {
+        "base": 2147213312,
+        "size": 262144
+      }
+    ],
+    "mblock-5-atf-reserved": [
+      {
+        "base": 1119879168,
+        "size": 2097152
+      }
+    ],
+    "mblock-6-atf-log-reserved": [
+      {
+        "base": 1138753536,
+        "size": 262144
+      }
+    ],
+    "mblock-7-SSPM-reserved": [
+      {
+        "base": 2146107392,
+        "size": 1048576
+      }
+    ],
+    "mblock-8-MCUPM-reserved": [
+      {
+        "base": 2145058816,
+        "size": 1048576
+      }
+    ],
+    "mblock-9-pstore": [
+      {
+        "base": 1116209152,
+        "size": 917504
+      }
+    ],
+    "reserve-memory-mcupm_share": [
+      {
+        "base": 2141126656,
+        "size": 2162688
+      }
+    ],
+    "reserve-memory-medmcu_share": [
+      {
+        "base": 1842151424,
+        "size": 3311360
+      }
+    ],
+    "reserve-memory-sspm_share": [
+      {
+        "base": 2128543744,
+        "size": 2162688
+      }
+    ],
+    "wocpu0_emi@50000000": [
+      {
+        "base": 1342177280,
+        "size": 524288
+      }
+    ],
+    "wocpu0_msg@50280000": [
+      {
+        "base": 1344798720,
+        "size": 1572864
+      }
+    ],
+    "wocpu1_emi@50040000": [
+      {
+        "base": 1342701568,
+        "size": 524288
+      }
+    ],
+    "wocpu1_msg@50400000": [
+      {
+        "base": 1346371584,
+        "size": 1572864
+      }
+    ],
+    "wocpu_data@50100000": [
+      {
+        "base": 1343225856,
+        "size": 1572864
+      }
+    ]
+  },
+  "unmatched-persistent94-allocation-names": [],
+  "source-review": {
+    "drivers/misc/mediatek/atf/atf_logger.c": "66917630d24f8f07fdc4cd78157d1d471bc931ae934bb9500d45df92f3a53cee",
+    "drivers/misc/mediatek/mcupm/v2/mcupm_driver.c": "34b06df2aa22775e83ba2c1d04930c8b218956a5a66871daa7c26ec764014523",
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_helper.c": "8c61f4d56992cd614f9a94e88dc29ad92692ccba6cdc165effe25b1acc06d639",
+    "drivers/misc/mediatek/wed/mtk_wed.c": "157c7066e3e7621b8df00a7985ba8989cba76e7c86c367b87182ea91b9bcc689",
+    "drivers/net/ethernet/mediatek/mtk_wed.c": "2adda3fa18c05efb42c4f16fcebe4115ef552f15cc6e5e388d85302472ddf6ce",
+    "drivers/net/ethernet/mediatek/mtk_wed_mcu.c": "642d230e18bdb132452342a03060328676fac3212e3e08e585629444175ca480",
+    "drivers/net/wireless/mediatek/mt76/mt7915/soc.c": "61da22700e58e6716f4c6e2c95415e978daf88465a7996cf87f7b2ae9b304e68"
+  },
+  "alpha1-post-lk-raw-dt-recovered": false,
+  "hardware-changes-performed": false
+}

@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "evidence-class": "observed-corrective-native-6.18-API-and-actual-source-regression",
+  "job": "er701-cooling-binding-compile-20261130t002649z-63aa",
+  "internal-source-interface-version": 2,
+  "native-api": {
+    "version": 1,
+    "scope": "Optional native cooling core/PWM-fan API compilation only",
+    "objects": {
+      "enabled-thermal_core.o": "717bd0caa7fff1b5a792c8fe1dcb18707a84cbb04bf4a5838aa57a31c32455c9",
+      "enabled-thermal_helpers.o": "5b9650018fc9e0eb51dbaffd1d0bfdb296c9ae868a453e7e771e94598f4a51a7",
+      "enabled-gov_step_wise.o": "51bf0c2f109f56c8edca9a419265097ffd030de6d66147d003758b71a0e58f4c",
+      "enabled-gov_power_allocator.o": "e7864c421b6752cc615eae7ad6fdf4ff0bdb7ad98c3ecb762452cbc7484888e8",
+      "enabled-pwm-fan.o": "5338c52904815b72b17c87c6d2c23c9c816cba4c25160f61e70f64fc04b94a6e",
+      "disabled-thermal_core.o": "36346c47cf4ccae5043b74aebc90131b12ebc85b191cd2d57df72d3c93b50a06",
+      "disabled-thermal_helpers.o": "43bc6cf0c4abeb4067d957df7a93002e3a828060de5d8ef17741336148e68030",
+      "disabled-gov_step_wise.o": "51bf0c2f109f56c8edca9a419265097ffd030de6d66147d003758b71a0e58f4c",
+      "disabled-gov_power_allocator.o": "e7864c421b6752cc615eae7ad6fdf4ff0bdb7ad98c3ecb762452cbc7484888e8",
+      "disabled-pwm-fan.o": "27e7b3a843082341040d5b0acec5a07a461cdb32ad1606068d2849d5b184a4d8"
+    },
+    "compiler-warnings": 0,
+    "selected-and-unselected-modes-compiled": true,
+    "normal-governor-sources-changed": false,
+    "full-kernel-linked": false,
+    "board-curve-or-DT-changed": false,
+    "cohort-activated": false,
+    "hardware-qualified": false
+  },
+  "native-resume-model": {
+    "version": 1,
+    "actual-native-callback-cases": {
+      "enabled": 180,
+      "disabled": 180
+    },
+    "old-resume-bug-reproduced-and-rejected": true,
+    "pwm-driver-sha256": "8762993ec32b6ad0ad270d08c3bc136713266b1d044da7481178bceacb22bd9b",
+    "sanitizers": false,
+    "hardware-qualified": false,
+    "scope": "Actual sealed native resume/set-state bodies; physical power, PWM application and PM ordering modeled"
+  },
+  "native-binding-model": {
+    "version": 1,
+    "scope": "Actual standard OF inventory and binding-completeness helper; native OF calls modeled",
+    "inventory-and-reference-cases": 48,
+    "binding-count-cases": 1089,
+    "unsafe-controls-rejected": 4,
+    "sanitizers": false,
+    "source-sha256": {
+      "floor.h": "ac740e9760037d8d92bb94887e295ec7113c2e35315bad7f920d03ba41c1e900",
+      "dt-bindings.inc": "b8eed7e178883ddb4d00d32c546ca683cf5243d1bac8e2341dffce2b3f71af45",
+      "bindings-model.c": "2b257a685fe0748d6b8d5974494d71166f4aded88e02da2bc7d3212c29fa9e45"
+    },
+    "hardware-qualified": false
+  },
+  "independent-NAS-verification": {
+    "job": "er701-cooling-binding-compile-20261130t002649z-63aa",
+    "manifest-sha256": "356a40486ef6ece5d8b4fe04fd94fc1836ef11d2cff1cd67357a03992590004e",
+    "all-native-artifacts-and-manifest-independently-NAS-read-back-and-hashed": true,
+    "archive-SHA256SUMS-independently-compared": true,
+    "artifact-sums": {
+      "BUILD-STATUS.txt": "7740cc54b04dfcebbc5f24ba3ba4d756cff378b87b71cdfe4c18e8f70a95db7f",
+      "bindings-model.log": "ab3d8ec246f035015e346d60b15d9b6b6a09cc51b916ab82ece65aef29a8d9bd",
+      "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+      "cooling-binding-model.json": "b388560d84b1eaf63c2cc4983fbd038786426a4060d8f97f2d60ae2612482ea2",
+      "cooling-failsafe-source.json": "334165730ea17a93e6428ebb22c243b11f393c5a12cdfc3a65337ad1581a0796",
+      "cooling-fault-floor-model.json": "bbefee207774b5a540af34b41e3b0ac4d88919ba5c21e5eaad68d056719f66c7",
+      "cooling-resume-model.json": "6a2cd7357482a033040d2d94fbf66258fcadd60c9a17c95736844ac8bdbe11c7",
+      "disabled-configure.log": "884b4bac50076346670389ceb2fbf4f2446bfb6adbdd7c09b67eccf0ffc08821",
+      "disabled-gov_power_allocator.log": "191df3a5adf031e4afe8dad9adfef31496bdc1a7f3b23667125c6ad0ed78adba",
+      "disabled-gov_power_allocator.o": "e7864c421b6752cc615eae7ad6fdf4ff0bdb7ad98c3ecb762452cbc7484888e8",
+      "disabled-gov_step_wise.log": "191df3a5adf031e4afe8dad9adfef31496bdc1a7f3b23667125c6ad0ed78adba",
+      "disabled-gov_step_wise.o": "51bf0c2f109f56c8edca9a419265097ffd030de6d66147d003758b71a0e58f4c",
+      "disabled-prepare.log": "e30bf4dfe0b7501f94feac653513844278b79e8e71cdf6537bab1b02153180e4",
+      "disabled-pwm-fan.log": "a1fbe9f5808877bca5f22f865ce7abe1094676d55b49796c7ef59ec98c798f28",
+      "disabled-pwm-fan.o": "27e7b3a843082341040d5b0acec5a07a461cdb32ad1606068d2849d5b184a4d8",
+      "disabled-thermal_core.log": "2298cd412dab312936a22f18d01a26f407c661f766714306ddec76bbf135e210",
+      "disabled-thermal_core.o": "36346c47cf4ccae5043b74aebc90131b12ebc85b191cd2d57df72d3c93b50a06",
+      "disabled-thermal_helpers.log": "9644ea0c450d1058c28ed99fcbf851cac0b8fac3b2d9bd4940206df65fecce3c",
+      "disabled-thermal_helpers.o": "43bc6cf0c4abeb4067d957df7a93002e3a828060de5d8ef17741336148e68030",
+      "disabled.config": "1a75d01c1d617ab91b7841029e873f8b93c042c23bd5d5de414f979fa678275b",
+      "enabled-configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+      "enabled-gov_power_allocator.log": "5bc81a92363b1d60752652ca2c510cb854f172288f6b6549f33abe8951e04a17",
+      "enabled-gov_power_allocator.o": "e7864c421b6752cc615eae7ad6fdf4ff0bdb7ad98c3ecb762452cbc7484888e8",
+      "enabled-gov_step_wise.log": "95cfb7229f96c1177d8599cb1db0da0b079e18bdc774da7822ac1e8977c070f7",
+      "enabled-gov_step_wise.o": "51bf0c2f109f56c8edca9a419265097ffd030de6d66147d003758b71a0e58f4c",
+      "enabled-prepare.log": "b14f82a26405b1ee7cf091521e566cceb3c054014dd94ddc151c78ee945784e9",
+      "enabled-pwm-fan.log": "a1fbe9f5808877bca5f22f865ce7abe1094676d55b49796c7ef59ec98c798f28",
+      "enabled-pwm-fan.o": "5338c52904815b72b17c87c6d2c23c9c816cba4c25160f61e70f64fc04b94a6e",
+      "enabled-thermal_core.log": "2298cd412dab312936a22f18d01a26f407c661f766714306ddec76bbf135e210",
+      "enabled-thermal_core.o": "717bd0caa7fff1b5a792c8fe1dcb18707a84cbb04bf4a5838aa57a31c32455c9",
+      "enabled-thermal_helpers.log": "9644ea0c450d1058c28ed99fcbf851cac0b8fac3b2d9bd4940206df65fecce3c",
+      "enabled-thermal_helpers.o": "5b9650018fc9e0eb51dbaffd1d0bfdb296c9ae868a453e7e771e94598f4a51a7",
+      "enabled.config": "4ae425b22a65b6272370b65faf8797691494e955ff33183266dbc7a6ed28e494",
+      "model.log": "6a40bcd11c6ac38179072ee637653c6c5173108b8bcc9665a4352fcf040055cc",
+      "native-cooling-failsafe-api.json": "e642c70a1829fa14f0b8cc709f3fbd622aee46caf4940190a5d60f2b4366e10a"
+    }
+  },
+  "physical-fan-or-ER701-board-qualified": false,
+  "frozen-E5-cohorts-changed": false,
+  "hardware-accessed": false
+}

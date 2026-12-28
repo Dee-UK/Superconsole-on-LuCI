@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "work-packet": "B-PLAT-03 / SC-KERNEL",
+  "evidence-class": "observed-native-module-assembly",
+  "observed-date": "2026-11-29",
+  "job": "mc7510-nft-module-assembly-20261129t191234z-37f8",
+  "source-commit": "b8a4bb2",
+  "release-manifest-sha256": "4a264ad5757cab63528217dfffa071e9dc192be2ca524103588f7755064e7b8e",
+  "module-report-artifact": "module-assembly.json",
+  "module-report-sha256": "d266b39ac585d9b7cd026bdd9758ecf465c158d3b4dc48d9e5516533993777ce",
+  "artifact-count": 11,
+  "all-artifacts-and-manifest-independently-NAS-read-back-and-hashed": true,
+  "module-names": [
+    "nf_tables",
+    "nf_tables_set"
+  ],
+  "source-build-id": "mc7510-nft-fib-device-compile-20261129t145139z-6600",
+  "recompiled-packet-source-objects": 0,
+  "qualified-payload-bytes-unchanged": true,
+  "standard-Kbuild-modpost-seconds": 19,
+  "compiler-or-modpost-warnings": 0,
+  "retained-vermagic": "5.4.238 SMP mod_unload aarch64",
+  "native-record-bytes": 640,
+  "init-exit-relocation-offsets": [
+    336,
+    600
+  ],
+  "init-exit-relocation-kind": "R_AARCH64_ABS64",
+  "identity-authority": "The immutable controller release manifest; no additional candidate lock or artifact allow-list",
+  "symbol-CRC-validations": 0,
+  "new-module-admission": false,
+  "whole-loader-ABI-qualified": false,
+  "full-fw4-qualified": false,
+  "hardware-accessed": false,
+  "successful-workspace-auto-reclaimed-by-existing-controller": true,
+  "failed-attempt": {
+    "job": "mc7510-nft-module-assembly-20261129t191018z-ac45",
+    "cause": "ARM64 placeholder linker script applied twice to already prelinked objects",
+    "correction": "Standard Kbuild linker-script selection; qualified payloads and duplicate-section guard unchanged",
+    "unique-diagnostics-private-CAS": {
+      "id": "mc7510-module-ac45-failed-evidence-v1",
+      "sha256": "e2b7064b1b165eaaa2f3b42fdfc1dae7d0bba3f19b95ee9f503ea3da20d836c7",
+      "bytes": 24709120,
+      "independently-NAS-read-back-and-hashed": true
+    },
+    "workspace-remains-controller-protected": true,
+    "cleanup-authorised": false
+  },
+  "remaining-first-stage-review": [
+    "Used pernet/nfnetlink registration ABI",
+    "Locking, error unwind and module/namespace teardown",
+    "Controlled dormant-trial procedure and explicit hardware-operation approval"
+  ],
+  "WED-resumed": false,
+  "frozen-E5-cohorts-changed": false
+}

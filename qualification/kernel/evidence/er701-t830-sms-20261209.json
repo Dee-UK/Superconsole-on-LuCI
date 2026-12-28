@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: SMS through the common Messages view on the T830",
+ "recorded": "2026-12-09",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "source": "1817a164 (smspdu, providers/t830/sms.go, radio-control sms-*), radiod built by vm-radiod-build 22:08 (sha256 prefix a9f04abef3db92ec, tests passed), staged by product-sim-install",
+ "classification": {
+  "observed_in_router_output": {
+   "source": "product-sms-probe 21:58",
+   "modem": "PDU format by default (+CMGF: 0); storage MT for read, write and receive, 100 slots, 1 used; +CNMI: 0,0,0,0,0 (stored, nothing pushed); the message centre reads back with type 145; one stored message, received unread before the listing"
+  },
+  "observed": [
+   "go test -race passes for providers/t830 and smspdu (local copy and the VM build)"
+  ],
+  "reported_by_nsmith1979": [
+   "22:10: after product-sim-install, the Messages view is working"
+  ],
+  "not_claimed": [
+   "which of reading, sending and the message centre change nsmith1979 exercised (reported as working overall)",
+   "delivery of a sent message (the view reports submitted, never delivered)",
+   "multipart joining, deletion or acknowledgement (not implemented)",
+   "behaviour with the modem storage full",
+   "the packages built into an image"
+  ]
+ }
+}

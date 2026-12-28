@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "scope": "Common MT6890 native MCUPM v2; explicit opt-in preparation, no frozen E5 cohort changes",
+  "reference-input": "e5-kernel94-inputs",
+  "source": "drivers/misc/mediatek/mcupm/v2/mcupm_driver.c",
+  "before": "34b06df2aa22775e83ba2c1d04930c8b218956a5a66871daa7c26ec764014523",
+  "after": "befeb9d305f08837034cff8efbe92d08550d58b684f3d2822c347d7ade310d9a",
+  "layout-helper-sha256": "9b22b91adca57bbd06a7e4708f7027213d4f7b7857ae4d6665d5eb8f65989496"
+}

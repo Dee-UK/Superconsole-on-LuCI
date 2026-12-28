@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "record": "ER701: slot A console 'boot slot B' button re-pinned to the SuperConsole slot B image",
+ "recorded": "2026-12-16",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "authority": "nsmith1979, 16 Dec 2026 11:48 (change the slot A console's saved slot B fingerprint, with backup and undo); nsmith1979 ran every router step",
+ "historical-acceptance": "er701-runtime-inventory-v2-20261204.json: device.json pins boot_a, root_a, boot_b, prefix_b, lk_a, lk_b, tee_a, tee_b, misc_template",
+ "observed": {
+  "prefix_b-rule": "offline, from the private heritage rootfs_b copy (sha256 b950a246...): prefix_b a357c109... = SHA-256 of rootfs_b's first 4,128,768 bytes (0x3F0000). boot_b = SHA-256 of the whole 32 MiB boot_b partition (56594198..., equal to the heritage copy)",
+  "first-pin-12:20": "slot-a-pin-b with prefix length = SquashFS bytes_used rounded to 64 KiB (7,667,712): original saved as /data/er701console/boot/device.json.heritage; boot_b 56594198...->991c78a0..., prefix_b a357c109...->40787159...; lk_b 75fd8d1f... and tee_b abd9da86... matched and were not changed",
+  "button-12:21": "the console refused with 'qualified rootfs_b image differs' (before the pin: 'qualified boot_b image differs'), so boot_b passed and device.json is re-read, not cached",
+  "second-pin": "prefix length fixed at 4,128,768; prefix_b re-pinned (8f100b83... per the 12:20 look)",
+  "button-12:25": "nsmith1979: the slot A button worked"
+ },
+ "inference": ["the console's prefix_b check uses a fixed 4,128,768-byte length rather than one derived from the SquashFS size"],
+ "unverified": ["the restart log after the button press (no product-look recorded here)", "the automatic re-pin added to slot-a-trial-write, untried until the next image install"],
+ "tools": "run.ps1 steps slot-a-pin-look, slot-a-pin-b, slot-a-pin-undo; slot-a-trial-write re-pins after a verified write"
+}

@@ -1,0 +1,59 @@
+{
+  "version": 2,
+  "input-sha256": "db0a05ad84bfd09e657f5665db09add27714ca0ee6f4755d58de091bccaeef9f",
+  "require": [
+    {
+      "node": "/nfi@11005000",
+      "property": "compatible",
+      "value-hex": "6d6564696174656b2c6d74363838302d6e666300"
+    },
+    {
+      "node": "/nfi@11005000",
+      "property": "reg",
+      "value-hex": "0000000011005000000000000000100000000000110060000000000000001000"
+    },
+    {
+      "node": "/nfi@11005000",
+      "property": "status",
+      "value-hex": "6f6b617900"
+    }
+  ],
+  "delete": [],
+  "set": [],
+  "forbid-embedded-unit-identity": true,
+  "create-nodes": [
+    {
+      "node": "/nfi@11005000/boot-control",
+      "properties": [
+        {
+          "property": "compatible",
+          "value-hex": "6d6564696174656b2c6c6b2d6162302d6e616e647800"
+        },
+        {
+          "property": "mediatek,partition-label",
+          "value-hex": "6d69736300"
+        },
+        {
+          "property": "mediatek,partition-offset",
+          "value-hex": "0000000000700000"
+        },
+        {
+          "property": "mediatek,partition-size",
+          "value-hex": "0000000000100000"
+        },
+        {
+          "property": "mediatek,record-offset",
+          "value-hex": "00000800"
+        },
+        {
+          "property": "mediatek,acknowledge-slots",
+          "value-hex": "00000001"
+        },
+        {
+          "property": "status",
+          "value-hex": "6f6b617900"
+        }
+      ]
+    }
+  ]
+}

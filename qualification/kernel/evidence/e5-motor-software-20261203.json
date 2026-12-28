@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "packet": "B-HW-E5-06",
+  "observed-date": "2026-12-03",
+  "jobs": [
+    {
+      "job": "e5-250ma-native-stepper-compile-20261203t004718z-cb42",
+      "source": "ec26cecb62d0657b5d235501651c24b3a5549b0f",
+      "manifest-sha256": "36e15a668ce381369a1aabde0185bd38f54778fdc9d5621a893b9f23da31847c",
+      "artifacts": {
+        "BUILD-STATUS.txt": "b1e6eb00d9ba80e1aadb8f4c390e1ec482baccef6db2cf4d8bf7c19a38676abf",
+        "baseline.config": "3e0734a7021db05ab1c2c42c739fd091741fa61985a00baa47c6e11baf6d3275",
+        "compile.log": "be3d62cdee77431d45280772b60c55ee5e22e573bd42b52dd35f12b9d45dbfef",
+        "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+        "contract-checks.txt": "d1276a2d9d79b9ed0a61446aa751886a8b573a45c52c4fe838159bc8be061837",
+        "dtc-build.log": "90b884db9950f06ad80953b9e47af9e0c9308c34c88cd0708a7a439654bd4ad6",
+        "kernel.config": "abddd3f9b559438156e5e888a0d4899c8bd581f9c86286b6b14fa40cef67b6ab",
+        "native-proof.json": "8cf23ccfb2185ee10ea032b16fb508e1b66523b88eeab9eb7db19c4bd7e09230",
+        "native-stepper.o": "e815eec67eefa18cd331d8321751089f010069cbfa2c384fb99b100930c26862",
+        "prepare.log": "bb0f586c77cee37d1686426b1a29ccf6e0907df3063f60723ac59f040150d7d9",
+        "stepper-modinfo.txt": "5905733c890882096673be9b5a1604e9d9483098a37caae1da79e25f06a4e7e3",
+        "stepper-source.json": "e13fd6852edac89a654b91d896ac605b7733f22f1995535e124ae9dd1aaa49a5"
+      },
+      "independent-readback": true,
+      "workspace-reclaimed": true
+    },
+    {
+      "job": "er701-native-stepper-compile-20261203t004720z-b973",
+      "source": "ec26cecb62d0657b5d235501651c24b3a5549b0f",
+      "manifest-sha256": "3162a0e73cac3d3f3c5215cb6d317b054676670edabb702730cf5c36a97137b3",
+      "artifacts": {
+        "BUILD-STATUS.txt": "b1e6eb00d9ba80e1aadb8f4c390e1ec482baccef6db2cf4d8bf7c19a38676abf",
+        "baseline.config": "7dc203381674814c246f3775e03b897b40cea094865df28b9e901ec12ed2aff5",
+        "compile.log": "be3d62cdee77431d45280772b60c55ee5e22e573bd42b52dd35f12b9d45dbfef",
+        "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+        "contract-checks.txt": "dec5673ee7ead0e86a249ea046dba60aab31a8206a43fedeb035ab8449b4e26d",
+        "dtc-build.log": "90b884db9950f06ad80953b9e47af9e0c9308c34c88cd0708a7a439654bd4ad6",
+        "kernel.config": "e410c3557f0c5dea8c749c2e22bc239e2a77d11391f28116fd51ae9903a16d63",
+        "native-proof.json": "260f12c0687cf6fd766d79990bc566c04f023d6262d81a2d43f41aae6442cb63",
+        "native-stepper.o": "e8d753c9761e0e7ca8628b4a69e71bf0d12b2e4693aae7f2121c9f8ccb482953",
+        "prepare.log": "748e0a7527f24f1da7e360bf56259e14b1fd35bab337f2d9cc3765ea9579c2a1",
+        "stepper-modinfo.txt": "5905733c890882096673be9b5a1604e9d9483098a37caae1da79e25f06a4e7e3",
+        "stepper-source.json": "09662037f3196f805df7aee18f1d7fc66240192ffa04ce608022f96d6ce60f5e"
+      },
+      "independent-readback": true,
+      "workspace-reclaimed": true
+    },
+    {
+      "job": "e5-250ma-native-stepper-checks-20261203t004541z-0a01",
+      "source": "ec26cecb62d0657b5d235501651c24b3a5549b0f",
+      "manifest-sha256": "eabd182e50ff94e62d82ae9e59ddd3a3ce41e0fd8f1d921587c124e95d5d9502",
+      "artifacts": {
+        "BUILD-STATUS.txt": "0090445b6b30304fc218c6368425f0c9a9a97135b14efa5977c9f19c8e6d3dd2",
+        "sequence-checks.txt": "13e8ddea4108d28172e425733133062870cd07bcdda646e6a1acf30f1ade1e65"
+      },
+      "independent-readback": true,
+      "workspace-reclaimed": true
+    }
+  ],
+  "native-driver-compiler-warnings": 0,
+  "native-sanitizers": "ASan/UBSan actual shared C phase sequence, reversal, signed extremes, limits, duration and ABI structure sizes",
+  "contract-checks": "Actual feature resolver exact module closure, selection drift, additive catalogue8 and kernel-built dtc disabled binding checks pass on both kernels",
+  "tested-shared-C-and-contract-files-identical-to-final": true,
+  "full-dt-schema-qualification": false,
+  "kernel-runtime-lifecycle-qualification": false,
+  "hardware-qualified": false,
+  "driver-loaded": false,
+  "motor-moved": false,
+  "live-device-access": false,
+  "matching-motor-cohort-published": false,
+  "frozen-cohorts-changed": false,
+  "WED-selected": false,
+  "understood-failures": {
+    "cause": "Removed no_llseek symbol in both retained APIs; dtc absent from sanitizer worker. Use nonseekable_open without llseek and the pinned kernel-built dtc for binding checks.",
+    "jobs": [
+      {
+        "job": "e5-250ma-native-stepper-compile-20261203t004235z-7ee7",
+        "workspace-bytes": 1731276800,
+        "evidence": {
+          "guest.tar.zst": {
+            "sha256": "dc3e16dfb20b6586e52b8dd1ab4e71f7669f5a49fb82b89c473bb13f12f1b6d6",
+            "bytes": 46292,
+            "independent-readback": true
+          },
+          "console.log": {
+            "sha256": "97c79fa0d598540c6fc20562eb55029189dacfd40d15ba341443b3ea02206bf9",
+            "bytes": 856,
+            "independent-readback": true
+          },
+          "controller.tar.zst": {
+            "sha256": "85a55352f6294326d25445372927f759b134f9759690969a8324e62c171cec09",
+            "bytes": 40960,
+            "independent-readback": true
+          }
+        },
+        "staged-key-absent": true,
+        "reclaimed": true
+      },
+      {
+        "job": "er701-native-stepper-compile-20261203t004237z-25d0",
+        "workspace-bytes": 1784528896,
+        "evidence": {
+          "guest.tar.zst": {
+            "sha256": "9c25b3cfc257fdb02f71172befd5427231bcb8a6fa1c1c4fcefbbb539c1a1a1e",
+            "bytes": 42950,
+            "independent-readback": true
+          },
+          "console.log": {
+            "sha256": "85e8ae8c0fd749c8317466a20631bb15e7af55e55643fae9d8e22bfc8df0997b",
+            "bytes": 829,
+            "independent-readback": true
+          },
+          "controller.tar.zst": {
+            "sha256": "0393b0c34571ed53d98bb16d9baa10f3c340993f9449bb137a74bb56c6bd5fcd",
+            "bytes": 40960,
+            "independent-readback": true
+          }
+        },
+        "staged-key-absent": true,
+        "reclaimed": true
+      },
+      {
+        "job": "e5-250ma-native-stepper-checks-20261203t004239z-5f9d",
+        "workspace-bytes": 278528,
+        "evidence": {
+          "guest.tar.zst": {
+            "sha256": "0be5857861c256c136494d93449ff7556cfb8f3d5ccd2f6ce217c0f578e82dc0",
+            "bytes": 1990,
+            "independent-readback": true
+          },
+          "console.log": {
+            "sha256": "84f6dff0ef95c2897f0d270ccd05c7febc1d6b6b82d73d0951d7c285f7432209",
+            "bytes": 926,
+            "independent-readback": true
+          },
+          "controller.tar.zst": {
+            "sha256": "1d4672687d3eb4f931b99e767c496ccff168374191df5e4c699a5088e4e5571a",
+            "bytes": 40960,
+            "independent-readback": true
+          }
+        },
+        "staged-key-absent": true,
+        "reclaimed": true
+      }
+    ],
+    "no-complete-source-tree-archive": true,
+    "source-history": "Original unpublished failure source history included with compact controller evidence; pinned source bundles preserve reproduction inputs."
+  }
+}

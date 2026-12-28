@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "scope": "Exact existing software fixture and eighteen recorded source-stage postimages",
+  "software-Image-sha256": "8b7646a59af00d79ccb745c05a4f226757f2809927bf254c6df83a503fb53cf0",
+  "initramfs-sha256": "2705a7773849450ebd54c2d45d3b04543d92caaadb035ac497b440840fbaabb9",
+  "original-initramfs-members-verified": 40,
+  "recorded-source-postimages-aligned": 18,
+  "alignment-exceptions": [
+    "One namespace comment only",
+    "External instead of in-tree NAT bridge build entry"
+  ],
+  "whole-current-source-tree-equivalence-claimed": false,
+  "newly-compiled-target-objects-loaded": false,
+  "physical-target-accessed": false,
+  "reference-id": "mc7510-existing-native-nft-software-replay.1",
+  "observed-date": "2026-11-29",
+  "software-Linux-booted": true,
+  "existing-fixture-replayed-with-original-parameters": true,
+  "new-persistent-VM-or-build-environment-created": false,
+  "pass-markers": [
+    "NS54_REFERENCE_INET_CT_SET_NAT_COMMIT_PASS",
+    "NS54_TWO_LIVE_PRIVATE_NAMESPACES_PASS",
+    "NS54_REFERENCE_REAL_KERNEL_BATCH_ROLLBACK_PASS",
+    "NS54_REFERENCE_VALIDATE_ONLY_ABORT_PASS",
+    "NS54_NAMESPACE_EXIT_WITH_COMMITTED_RULES_PASS",
+    "NS54_REFERENCE_REPLACE_DELETE_UNLOAD_PASS",
+    "NS54_INET_IPV6_NAT_CONFIGURATION_PASS",
+    "NS54_FRESH_RELOAD_PASS",
+    "NS54_REFERENCE_ALL_PASS",
+    "NS54_CONCAT_INDEPENDENT_RANGES_PACKET_PASS",
+    "NS54_CONCAT_UPDATE_ABORT_FLUSH_PASS",
+    "NS54_CONCAT_RAW_KERNEL_ABORT_PASS",
+    "NS54_PIPAPO_ALLOCATION_FAILURE_SWEEP_PASS",
+    "NS54_PIPAPO_ALLOCATION_FREE_COMMIT_ABORT_PASS",
+    "NS54_PIPAPO_RAW_KERNEL_ENOMEM_PASS",
+    "NS54_SLUB_SANITY_REDZONE_POISON_PASS"
+  ],
+  "fault-counts": [
+    "failures=71 optional_successes=0 finalize_allocations=0"
+  ],
+  "guest-log-sha256": "b032f3e4707ce85d7c4592778e3830319159ba4333955bec20adc6b5d972c9fa",
+  "emulator-framework-sha256": "f9b26b6520f5793f8104b49979a75a7cc8bddde6380a749531347884b0c0b53b",
+  "launcher-sha256": "10fa8b779929def89f8d0eced5eb659b4e87dee136c0a03f3fd1d0ced172fb32",
+  "signed-MC7510-kernel-or-modules-changed": false,
+  "vendor-ABI-or-hardware-lifetimes-qualified": false,
+  "full-fw4-qualified": false,
+  "new-target-module-admission": false,
+  "deployment-authorised": false,
+  "execution-harness": "Initial session harness with exact archived parameters; canonical source/input/log guards revalidated this observed run without repeating it",
+  "verifier-source-sha256": "5659ee3bcb300e4a0c428934a7ed5074f7c21e59b18a105143856bb9776b04ef",
+  "work-packet": "B-PLAT-03 / SC-KERNEL stock-kernel compatibility",
+  "private-fixture-CAS": {
+    "id": "mc7510-existing-nft-software-fixture-v1",
+    "sha256": "2a423e4734e8e54851a087d41d01db6a461aaf12f94032f8166e14b99953f8ab"
+  },
+  "private-replay-CAS": {
+    "id": "mc7510-existing-nft-software-replay-v1",
+    "sha256": "4cf48265d74c491898881ebcd6f5ebdf29eb35513b6cd5628ede3db7972c6395"
+  },
+  "both-CAS-archives-independently-NAS-read-back-and-hashed": true,
+  "source-observation-job": "mc7510-nft-fib-device-compile-20261129t145139z-6600",
+  "historical-init-provenance": "Original archive and40 exact members recovered;35 named binaries match historical hashes; original init source pin matches IMP-0031; init binary hash first registered by this recovery, not asserted historically recorded",
+  "current-new-objects-loaded-in-this-replay": false,
+  "frozen-E5-cohorts-changed": false,
+  "WED-resumed": false
+}

@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "work-packet": "B-PPE-05",
+  "owner-request": "Prepare Y5 kernel with DPMAIF shrink disabled, assess every r43/current config difference and preserve the working E5",
+  "status": "native-kernel-and-canonical-cohort-verified-hardware-pending",
+  "source-commit": "64c34db48130",
+  "source-input": "superconsole-distribution-64c34db48130",
+  "source-input-sha256": "64852a7acf9567b29374f5a01b4bf5ba6f296d816016b5c02d1f0df1059deb79",
+  "job": "y5-210mu-product-software-rx-kernel-20261204t145128z-459e",
+  "configuration": {
+    "selection": "feature-med-full-bat.config in existing Y5 variant",
+    "requested-delta": "CONFIG_MTK_ECCCI_DPMAIF_SHRINK_MEM_FEATURE=y to unset",
+    "host-BAT-and-FBAT-entries": "8192 to16384, matching the working r43 allocation",
+    "native-PPE-MMC-C45-and-bootstrap": "retain existing common implementations and producer",
+    "additional-driver-or-policy-change": false,
+    "effective-config-delta-verified": true,
+    "effective-config-sha256": "5f1f08c8b90282c91b8c530865bc5069bc2724a56587a2d99765a2439e5386c5",
+    "hardware-qualified": false
+  },
+  "actual-variant-emitter-isolation": {
+    "preimage": "355235e0",
+    "E5-swconfig-before-and-after-sha256": "1c88288207536da93025da50e1b07f30377fcabf277aa27e1476d595b85034c9",
+    "E5-DSA-before-and-after-sha256": "4293fa7555f07e32a903b82131230feddd83546115f24933c32074c55e582477",
+    "E5-both-byte-identical": true,
+    "Y5-before-sha256": "a69dda3c8fcec68c4ad9e2ab480ee5dea14eb0f32a90088bfb78c753ffe5fc2f",
+    "Y5-after-sha256": "de5b191f99d3bd7396dade70b44370828936a7bec79b5c8a72c60ca00b064318",
+    "Y5-added-selections": [
+      "# CONFIG_MTK_ECCCI_DPMAIF_SHRINK_MEM_FEATURE is not set"
+    ],
+    "Y5-removed-selections": [],
+    "checks": "Seven actual variant checks pass, including refusal of y/m substitutions and unchanged E5 fragment ownership"
+  },
+  "E5-impact": {
+    "installed-firmware-or-configuration-changed": false,
+    "existing-E5-reference-selection": "shrink enabled, unchanged",
+    "E5-kernel-built-or-installed-for-this-request": false,
+    "larger-pools-qualified-on-E5": false,
+    "limit": "Isolation establishes no E5 change; it does not establish that applying the Y5 setting to E5 is harmless. Buffer allocations and resident firmware contract would require separate qualification."
+  },
+  "full-config-audit": {
+    "raw-value-or-presence-differences": 794,
+    "status": "All794 r43/rx1 differences individually assessed in the linked ledger; one candidate correction leaves793 differences.394 policy items remain open, including this hardware-pending correction.",
+    "record": "qualification/kernel/MT6890-KCONFIG-RECONCILIATION.md",
+    "ledger": "qualification/kernel/evidence/y5-r43-common-config-differences-20261204.json",
+    "rule": "Record provenance separately from justification; preserve missing versus explicit n and mark unresolved evidence honestly; no broad r43 restoration",
+    "ledger-sha256": "31b90b34dbda6bfbb8d8dbdc4d3aa04ebcad10f98f3d657e88673ad5dbb5c78a"
+  },
+  "acceptance-gates": [
+    "Complete device boot-image assembly using this exact cohort and verified root/module compatibility",
+    "Separate owner approval before deployment or guarded A boot",
+    "Physical MED progress, CPU cellular RX, then eligible native forwarding/fallback qualification"
+  ],
+  "r43-B": "protected; remains operational",
+  "frozen-cohorts-changed": false,
+  "WED": "parked",
+  "new-backup": false,
+  "archive-manifest-sha256": "f268d09702dc994dc6315f3485fb32669d10dd890cfcf45cf4afbf56a6b9893f",
+  "native-admission": {
+    "independently-NAS-verified-artifacts": 103,
+    "Image.gz-sha256": "6d628bc5741f3a72022840971348c16e89f2c71c5b57a7501d16224f63675e4c",
+    "kernel-notes-sha256": "acecac5ff06a804eadb0f3e9d439377c06869484867f796c00d36c7eabf54c6a",
+    "vmlinux-sha256": "d66216f1263d8affdfb2ff4c84f6c653be2c2b1d27486db46d52b904e915a91e",
+    "embedded-config-matches-declared": true,
+    "module-count": 50,
+    "matching-versioned-imports": 2267,
+    "all50-module-payloads-and-Module.symvers-byte-identical-to-rx1": true,
+    "C45-DT-and-container-byte-identical-to-rx1": true,
+    "final-DT-sha256": "7763d9b6d9837046d27d28a0eaafef76690bc57b73f3ee7ad0739a1cc0326869",
+    "early-root-bootstrap-and-compressed-payload-byte-identical-to-rx1": true,
+    "compiler-warning-count": 414,
+    "new-or-increased-warnings": [],
+    "native-PPE-full-link-and-lifetime-symbols": true,
+    "legacy-HNAT-WED-excluded": true,
+    "scope": "One native build; no reproducibility repeat or physical receive/forwarding qualification claimed"
+  },
+  "canonical-cohort": {
+    "id": "y5-6.12.112-sc-product-rx.2",
+    "sha256": "e024fe4e89e698cfe6a6d3a1a01636f28e259593e2da9b5ba56ae34dc2d58a0b",
+    "bytes": 14909440,
+    "artifacts-verified": 105,
+    "independent-NAS-CAS-stream-readback": true,
+    "manifest": "platform/kernel/mt6890/cohorts/y5-product-rx-2.json"
+  },
+  "minimal-debug-CAS": {
+    "id": "y5-product-rx2-native-debug-v1",
+    "sha256": "a4226337199ed7fa753bf5a78589e538ed0a59605a4f41f4a8558fa2db93975c",
+    "bytes": 28928000,
+    "members": [
+      "vmlinux",
+      "product-bootstrap.cpio",
+      "initramfs_inc_data"
+    ],
+    "independent-NAS-CAS-stream-readback": true,
+    "complete-workspace-archive": false
+  },
+  "compiled-buffer-contract": {
+    "independent-ELF-review": true,
+    "BAT-and-FBAT-entries": 16384,
+    "each-DMA-table-bytes": 131072,
+    "initial-entry-credits-per-pool": 16383,
+    "distinct-packet-and-fragment-allocation": true,
+    "allocator-adds-credit": false,
+    "hardware-qualified": false,
+    "independent-review-receipt-sha256": "2fef12f8aa79e8cca00373d495244e2eebd64b0f1d0ef8b0235b0d200cfe772f"
+  },
+  "workspace-lifecycle": {
+    "minimal-inputs-independently-preserved": true,
+    "temporary-pin-released": true,
+    "completed-workspace-reclaimed-GB": 4.0,
+    "complete-workspace-archive": false
+  }
+}

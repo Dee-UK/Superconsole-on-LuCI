@@ -1,0 +1,13 @@
+SuperConsole: preserve the declared cohort module release.
+
+--- a/include/kernel.mk
++++ b/include/kernel.mk
+@@ -70,6 +70,8 @@
+       LINUX_UNAME_VERSION:=$(strip $(shell cat $(LINUX_DIR)/include/config/kernel.release 2>/dev/null))
+   endif
+ 
++  # Cohort release identity is separate from the APK/source version.
++  LINUX_UNAME_VERSION:=$(if $(SC_KERNEL_UNAME_VERSION),$(SC_KERNEL_UNAME_VERSION),$(LINUX_UNAME_VERSION))
+   MODULES_SUBDIR:=lib/modules/$(LINUX_UNAME_VERSION)
+   TARGET_MODULES_DIR:=$(LINUX_TARGET_DIR)/$(MODULES_SUBDIR)
+ 

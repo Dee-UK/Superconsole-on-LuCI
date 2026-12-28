@@ -1,0 +1,68 @@
+--- a/package/network/config/firewall4/Makefile
++++ b/package/network/config/firewall4/Makefile
+@@ -8 +8 @@
+-PKG_RELEASE:=10
++PKG_RELEASE:=11
+@@ -48 +48,2 @@
+-	$(RM) $(1)/etc/init.d/firewall.orig
++	$(RM) $(1)/etc/init.d/firewall.orig
++	$(RM) $(1)/sbin/fw4.orig
+--- /dev/null
++++ b/package/network/config/firewall4/patches/006-nondisruptive-native-ppe-check.patch
+@@ -0,0 +1,56 @@
++--- a/root/sbin/fw4
+++++ b/root/sbin/fw4
++@@ -44 +44 @@
++-	ACTION=print \
+++	ACTION=print FW4_CHECK="$1" \
++@@ -108 +108 @@
++-		QUIET=1 print | nft ${VERBOSE} -c -f $STDIN || die "The rendered ruleset contains errors, not doing firewall restart."
+++		QUIET=1 print check | nft ${VERBOSE} -c -f $STDIN || die "The rendered ruleset contains errors, not doing firewall restart."
++@@ -118 +118 @@
++-		print | nft ${VERBOSE} -c -f $STDIN && echo "Ruleset passes nftables check."
+++		print check | nft ${VERBOSE} -c -f $STDIN && echo "Ruleset passes nftables check."
++--- a/root/usr/share/ucode/fw4.uc
+++++ b/root/usr/share/ucode/fw4.uc
++@@ -501 +501,26 @@
++-function nft_try_hw_offload(devices) {
+++// Even nft -c can bind a temporary hardware block and withdraw the
+++// live native PPE grant. For previews use only an exact installed set.
+++// nft 1.1.6 exposes the devices in JSON but the offload flag only in text.
+++function installed_hw_devices() {
+++	let proc = fs.popen("/usr/sbin/nft list flowtable inet fw4 ft 2>/dev/null", "r");
+++	if (!proc)
+++		return [];
+++
+++	let table = proc.read("all");
+++	if (proc.close() || !table || !match(table, /[[:space:]]flags offload[[:space:]]/))
+++		return [];
+++
+++	for (let item in nft_json_command("list", "flowtables", "inet")) {
+++		let ft = item.flowtable;
+++		if (ft?.table == "fw4" && ft.name == "ft" && ft.dev)
+++			return sort(type(ft.dev) == "array" ? ft.dev : [ ft.dev ]);
+++	}
+++
+++	return [];
+++}
+++
+++function nft_try_hw_offload(devices, installed) {
+++	if (installed != null)
+++		return length(installed) == length(devices) &&
+++			length(filter(devices, dev => index(installed, dev) < 0)) == 0;
+++
++@@ -554 +579,10 @@
++-		if (!nft_try_hw_offload(devices)) {
+++		let installed = null;
+++		if (getenv("ACTION") == "print" && fs.access("/usr/libexec/native-ppe/status", "x")) {
+++			installed = installed_hw_devices();
+++			// Validate the same devices and forwarding rules with nft -c,
+++			// without making a second hardware binding in the final batch.
+++			if (getenv("FW4_CHECK") == "check")
+++				this.state.defaults.flow_offloading_hw = false;
+++		}
+++
+++		if (!nft_try_hw_offload(devices, installed)) {
++@@ -564 +598 @@
++-			    native_ppe_ready() && nft_try_hw_offload(ports))
+++			    native_ppe_ready() && nft_try_hw_offload(ports, installed))

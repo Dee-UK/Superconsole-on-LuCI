@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "import": "IMP-0014",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "6415809ab2ccacf22e5583065226fc13ba2d7519",
+  "byte_identical": false,
+  "purpose": "Reviewed radio identity, native integration and historical acceptance facts only; no private unit calibration/MAC or vendor source imported",
+  "files": [
+    {
+      "source_path": "device/er701-wifi/README.md",
+      "source_blob": "2e30fc934ce4024eb2d5a3921030c31db2ba2cb0",
+      "source_sha256": "2de664aae346e0aca334c32f94916bc5c1d7189beb991b67adb09fbd7a005564",
+      "dest_path": "qualification/kernel/evidence/er701-radio-identification-20261127.json",
+      "sha256": "d466e7071c0ff0bc5f0206f78021f88fbc4c22be59ae9c0ba808e9cc9aa6b76b",
+      "mode": "100644",
+      "transformation": "Selected non-unit hardware/driver/board and bounded historical acceptance facts; source records remain preserved"
+    },
+    {
+      "source_path": "docs/ER701-WIFI-KERNEL-TRIAL.json",
+      "source_blob": "16c40b987584ccd6baf5d9bfc07a8e24a65565d6",
+      "source_sha256": "6faf5d9107223a7b449204681e4636eeed0acd0b268fb8f8ec55a2cff81bc386",
+      "dest_path": "qualification/kernel/evidence/er701-radio-identification-20261127.json",
+      "sha256": "d466e7071c0ff0bc5f0206f78021f88fbc4c22be59ae9c0ba808e9cc9aa6b76b",
+      "mode": "100644",
+      "transformation": "Selected non-unit hardware/driver/board and bounded historical acceptance facts; source records remain preserved"
+    },
+    {
+      "source_path": "docs/ER701-WIFI-CALIBRATION.json",
+      "source_blob": "89c79fe9c7cde0bf0bbc22676e8495336df76871",
+      "source_sha256": "c57c4f9fd2a519839f0fe94a3586b3c7045c97af0913d78096bfd4c91380755f",
+      "dest_path": "qualification/kernel/evidence/er701-radio-identification-20261127.json",
+      "sha256": "d466e7071c0ff0bc5f0206f78021f88fbc4c22be59ae9c0ba808e9cc9aa6b76b",
+      "mode": "100644",
+      "transformation": "Selected non-unit hardware/driver/board and bounded historical acceptance facts; source records remain preserved"
+    },
+    {
+      "source_path": "docs/ER701-WIFI-CLIENT-ACCEPTANCE.json",
+      "source_blob": "d18d76069cb45571b682282912c12511e42be58d",
+      "source_sha256": "ed3f19f733932cc68b954f780de6d8c852d70b06dd7bfdccb2d5edd6930c3cb5",
+      "dest_path": "qualification/kernel/evidence/er701-radio-identification-20261127.json",
+      "sha256": "d466e7071c0ff0bc5f0206f78021f88fbc4c22be59ae9c0ba808e9cc9aa6b76b",
+      "mode": "100644",
+      "transformation": "Selected non-unit hardware/driver/board and bounded historical acceptance facts; source records remain preserved"
+    },
+    {
+      "source_path": "device/er701-wifi/rtl8189es-port.json",
+      "source_blob": "f2278a57e78f5b816d3b7ef68428085c0843b845",
+      "source_sha256": "22b381e48579a7c864bef76e0934f9a36faa8b53e313f695e9f796288924873b",
+      "dest_path": "qualification/kernel/evidence/er701-radio-identification-20261127.json",
+      "sha256": "d466e7071c0ff0bc5f0206f78021f88fbc4c22be59ae9c0ba808e9cc9aa6b76b",
+      "mode": "100644",
+      "transformation": "Selected non-unit hardware/driver/board and bounded historical acceptance facts; source records remain preserved"
+    }
+  ]
+}

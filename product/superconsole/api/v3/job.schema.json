@@ -1,0 +1,134 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://superconsole.invalid/api/v3/job.schema.json",
+ "title": "SuperConsole contract v3 job record (ADR-0012)",
+ "description": "One record in the single job registry. Outcome is set only in state finished and only from verification, cancellation before start, or an explicit executor result.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "kind",
+  "resource",
+  "executor",
+  "requester",
+  "created_at",
+  "deadline",
+  "state",
+  "history"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{32}$"
+  },
+  "kind": {
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9_.]*$"
+  },
+  "resource": {
+   "enum": [
+    "modem",
+    "settings",
+    "tls",
+    "network"
+   ]
+  },
+  "executor": {
+   "enum": [
+    "radiod",
+    "core"
+   ]
+  },
+  "requester": {
+   "type": "string"
+  },
+  "idempotency_key": {
+   "type": "string"
+  },
+  "created_at": {
+   "type": "integer"
+  },
+  "deadline": {
+   "type": "integer"
+  },
+  "plan": {
+   "type": "object"
+  },
+  "state": {
+   "enum": [
+    "queued",
+    "running",
+    "cancel_requested",
+    "interrupted",
+    "verifying",
+    "finished"
+   ]
+  },
+  "outcome": {
+   "enum": [
+    "verified",
+    "acknowledged",
+    "failed",
+    "unknown",
+    "cancelled"
+   ]
+  },
+  "detail": {
+   "type": "object"
+  },
+  "history": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "state",
+     "at"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "state": {
+      "enum": [
+       "queued",
+       "running",
+       "cancel_requested",
+       "interrupted",
+       "verifying",
+       "finished"
+      ]
+     },
+     "at": {
+      "type": "integer"
+     },
+     "reason": {
+      "enum": [
+       "started",
+       "deadline",
+       "cancel",
+       "executor_lost",
+       "engine_restart",
+       "readback",
+       "executor_result",
+       "registry_restart"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "state": {
+      "const": "finished"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "outcome"
+    ]
+   }
+  }
+ ]
+}

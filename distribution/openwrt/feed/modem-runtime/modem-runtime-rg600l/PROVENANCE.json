@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "package": "modem-runtime-rg600l",
+  "licence": "Proprietary, private engineering use only",
+  "private_cas": "y5-r43-rg600l-runtime-reference-v2",
+  "reference": "r43-runtime-reference.json",
+  "scope": "Selected retained RG600L runtime ELF inputs, including the r43 ATCI socket server from the retained installed-root release. No live configuration, modem provisioning or credentials.",
+  "default_apn": {
+    "private_cas": "e5-radio-1-r5-apk-heritage",
+    "path": "etc/default_apn.json",
+    "sha256": "519a7b75961f12d938fe21dd5da1ee29b64bd39b4ad47d994d696ae6cc6b81e1",
+    "scope": "Stock Quectel carrier defaults, byte-identical in the retained Y5 r43 package. No live Y5 configuration is used."
+  }
+}

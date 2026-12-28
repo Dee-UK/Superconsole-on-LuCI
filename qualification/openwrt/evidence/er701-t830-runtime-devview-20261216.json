@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "record": "ER701: first hardware run of T830 runtime r26 (minimal /dev view) on image 910a099b; modem asserted at start until ccci_ccb_ctrl was visible",
+ "recorded": "2026-12-16",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "authority": "nsmith1979: slot B write of trial 20261216T132645Z-product1 (13:38); diagnostic widening of T830_DEV on slot B (14:35); nsmith1979 ran every router step",
+ "historical-acceptance": "er701-t830-daemon-open-devices-20261210.json (steady-state descriptors under r21); commit a122f8eb noted start-up-only nodes as unknown until the first trial",
+ "observed": {
+  "image": "slot B: boot_b 7e87e8ff..., rootfs_b 4bb92346... (local job er701-amd64-3_buo3da at 910a099b, diagnostic kernel 6.18.44-sc-mt6990.5); packages modem-runtime-t830 r26, superconsole-device-er701 r3, superconsole-radiod r41, superconsole-cellular-netifd r10",
+  "restore-boot": "product-state-restore 13:48: modem ready after 4 s, WAN up, internet up (the modem had not been cold-started by this runtime in that boot)",
+  "cold-starts": "first reboot (13:33 router clock): supervisor 'fault: modem not ready after 120s (md1:5)'; product-modem-recover restart: same fault; reboot-slot-b: same fault",
+  "kernel": "ccci_mdinit MD start ioctl -> md_state 0->2->3, 'send runtime data 0', MDEE 3.5 s later ('early exception detected'), md_state 3->5, ee_case 0x1, assert para0 0x1100ff4e para1 0xeeff0011; then 5->7->1 (power off) when the supervisor stopped",
+  "daemon-log": "ccci_mdinit: '[ccci_lib]open /dev/ccci_ccb_ctrl failed, errno=2 ... ctrl_fd error'; the supervisor reported no missing node because the node was undeclared",
+  "host-nodes": "25 ccci_* character nodes on the host, including ccci_ccb_ctrl, ccci_ccb_dhl, ccci_ccb_md_monitor, ccci_ccb_meta",
+  "widened-view": "overlay copy of t830-runtime.conf with T830_DEV=\"ccci_*\" (44 nodes in the view): runtime READY after 24 s, md1:4, no daemon open failures, WAN up; but ccmni1 rx 0 packets / MEDHW DL irq 0 in that boot (after three modem exceptions and stops)",
+  "clean-boot": "reboot-slot-b with the widened view: ccmni1 receiving (rx 200->262 in 10 s), router ping to a public anycast address 3/3, internet up for LAN clients"
+ },
+ "inference": [
+  "ccci_ccb_ctrl (start-up-only) is required by ccci_mdinit; without it the modem asserts at start",
+  "the dead downlink after the widened restart was left by the earlier exception/stop cycles in the same boot (MED path stopped), cleared by a clean boot"
+ ],
+ "unverified": [
+  "whether a narrower list than ccci_* suffices",
+  "reset-only node needs (a modem reset with the widened view has not been exercised)",
+  "the supervisor does not detect a daemon that continues after a failed open"
+ ],
+ "change": "superconsole-device-er701 r4 declares T830_DEV=\"ccci_*\" (host block devices remain hidden)",
+ "tools": [
+  "run.ps1 product-modem-boot-look",
+  "product-modem-devview-trial",
+  "product-passthrough-traffic"
+ ]
+}

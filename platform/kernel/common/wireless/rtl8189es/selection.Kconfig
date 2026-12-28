@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-only
+config RTL8189ES
+	tristate "Realtek RTL8188E/RTL8189ES SDIO wireless"
+	depends on MMC && CFG80211 && FW_LOADER
+	help
+	  Common cfg80211 driver for RTL8188E/RTL8189ES SDIO radios.
+	  A valid per-unit calibration-firmware property and its native
+	  firmware-loader input are mandatory before adapter registration.
+	  This option does not select board power, SDIO or country policy.

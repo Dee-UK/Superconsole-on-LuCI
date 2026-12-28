@@ -1,0 +1,118 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://superconsole.invalid/api/v3/measurement.schema.json",
+ "title": "SuperConsole contract v3 measurement",
+ "description": "One observed or derived value with unit, validity, freshness and provenance. value is null unless validity is valid or stale. Zero never stands in for a missing value. A missing measurement never invalidates other evidence about the same carrier.",
+ "type": "object",
+ "required": [
+  "value",
+  "unit",
+  "validity"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "value": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "unit": {
+   "enum": [
+    "dBm",
+    "dB",
+    "MHz",
+    "kHz",
+    "count",
+    "bytes",
+    "bytes_per_ms",
+    "Mbps",
+    "percent",
+    "layers"
+   ]
+  },
+  "validity": {
+   "enum": [
+    "valid",
+    "unavailable",
+    "stale",
+    "unsupported",
+    "invalid"
+   ]
+  },
+  "observed_at": {
+   "type": "integer",
+   "description": "Unix seconds of the actual measurement, not of the reply"
+  },
+  "max_age_s": {
+   "type": "integer",
+   "minimum": 0,
+   "description": "Freshness bound the provider applied; older samples are reported stale"
+  },
+  "source": {
+   "type": "string",
+   "description": "Provider measurement source, e.g. 'EDMFAPP 6,4', 'MIPC_NW_GET_PS'"
+  },
+  "method": {
+   "enum": [
+    "reported",
+    "derived"
+   ],
+   "description": "reported by the modem, or derived by the provider from other fields"
+  },
+  "derived_from": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "raw": {
+   "type": "string"
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "validity": {
+      "enum": [
+       "unavailable",
+       "unsupported",
+       "invalid"
+      ]
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "value": {
+      "type": "null"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "validity": {
+      "enum": [
+       "valid",
+       "stale"
+      ]
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "value": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "observed_at",
+     "source"
+    ]
+   }
+  }
+ ]
+}

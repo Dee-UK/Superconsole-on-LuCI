@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "observed-date": "2026-12-02",
+  "candidate": "E5 Platform Alpha candidate5.5",
+  "cohort": "e5-6.12.112-sc-combined.6",
+  "work-packets": [
+    "B-PPE-05",
+    "B-KRN-08 stage2"
+  ],
+  "software-admission": "qualification/kernel/evidence/e5-candidate-5-5-admission-20261201.json",
+  "software-admission-sha256": "42c4fe9f5ed2b4a911b81af9b0bf56b86e42cb965b2aed9b47d65645f4e04c71",
+  "owner-authorised": true,
+  "boot-and-platform": {
+    "exact-runtime-notes-and-installed-boot-hash": true,
+    "SSPM-initialised": true,
+    "PMT-partitions": 50,
+    "persistent-UBIFS": true,
+    "owner-confirmed-physical-fan": true,
+    "native-fan-PWM": 77,
+    "thermal-bindings": 10,
+    "sampled-max-temperature-mC": 46605,
+    "unit-identities-RPC-rollback-confirmed": true,
+    "factory-calibration-and21-CCMNI-identities-unchanged-during-transaction": true,
+    "boot-success-disarmed-provider-unopened": true,
+    "stock-B-preserved": true,
+    "four-boot-control-copies-agree-retry": 1,
+    "known-scpsys-eth-power-ack-warning-matches5.4": true
+  },
+  "flows": {
+    "software": {
+      "payload-integrity": "PASS",
+      "same-TCP-connection": true,
+      "payload-bytes-each-direction": 221184,
+      "private-status-sha256": "d9c081683cd6851735b84a2fbc40f3dc397ff71049247e9329bce29d35b4bd87"
+    },
+    "software-flow": {
+      "payload-integrity": "PASS",
+      "same-TCP-connection": true,
+      "payload-bytes-each-direction": 188416,
+      "private-status-sha256": "72c3ef2e549559675906880a8757d67e890594f5c3c06ce7e22806230786a02f"
+    },
+    "hardware": {
+      "payload-integrity": "PASS",
+      "same-TCP-connection": true,
+      "payload-bytes-each-direction": 409600,
+      "private-status-sha256": "7d4dabfef70e522cfd48f48ad8fb7df8c197deef6f69f9b60f242cfab62c6e1e"
+    }
+  },
+  "DSA-native": {
+    "HW_OFFLOAD-exact-flow": true,
+    "hardware-counter-deltas": {
+      "native_ppe_packets_up": 757,
+      "native_ppe_packets_down": 634,
+      "native_ppe_bytes_up": 427341,
+      "native_ppe_bytes_down": 414209
+    },
+    "fresh-polls-both-directions": true,
+    "same-connection-software-fallback": true,
+    "initial-bounded-IPv4-TCP-NAT-hardware-trial-passed": true,
+    "MAC0-special-tag-parser": "disabled",
+    "MAC1-DSA-conduit-special-tag-parser": "enabled"
+  },
+  "session": {
+    "automatic-SIM-APN-native-netifd": true,
+    "one-WAN-device-address-data-and-monotonic-uptime": true,
+    "no-session-control-during-comparisons": true
+  },
+  "final-state": {
+    "original-firewall-restored": true,
+    "pending-UCI-empty": true,
+    "hardware-offload-disabled": true,
+    "entries-up": 0,
+    "entries-down": 0,
+    "slots-up": 0,
+    "slots-down": 0,
+    "DMA-safe": true,
+    "hardware-faults": 0,
+    "captured-Oops-panic-BUG": false,
+    "cable": "DSA lan1",
+    "boot-success-eligible-disarmed-provider-unopened": true,
+    "WiFi-TX-disabled": true,
+    "WED-parked": true,
+    "UART-logger-stopped": true,
+    "device-reservation-released": true
+  },
+  "qualification-scope": {
+    "accepted": "One cellular session; routed DSA Ethernet LAN to cellular WAN; IPv4 TCP/bidirectional NAT, native nftables flowtable hardware counters, payload integrity and same-connection software fallback",
+    "limits": [
+      "Paced functional checks, not equal-duration throughput/CPU benchmarks",
+      "Hardware byte counters include protocol/frame overhead and are not exact application payload totals",
+      "No direct-MAC repeat: no discrepancy requiring the approved control",
+      "No VLAN/isolation matrix, extended protocols, IPv6, WED, performance/endurance or failure injection qualification",
+      "No boot-success ACK, extra persistence reboot or WiFi TX",
+      "No new firmware/kernel build; all published frozen cohorts unchanged"
+    ]
+  },
+  "private-evidence": {
+    "directory": "/Users/dee_uk/SuperConsole/scratch/e5-trial-c5-5-20261201T170011Z/round2-20261201T200715Z/resume-20261202T000612Z",
+    "inventory-sha256": "800ee7c14ba106c9ae85b0a0849fc1fd110cc039ac20611ee891d3884835624b",
+    "files": 80,
+    "UART-sha256": "472419a27d26af199013dedcb8132ac4bb89de4cb3adcf10e3ccc2670b8cb650",
+    "method-sha256": {
+      "tcp-echo-client.py": "e2d2ac00c628c120829da70dfce4476af829f97a74f3c12bf2c6e78af2482995",
+      "collect-ppe-sample.py": "8575ba7698649365b112779e50db1c5413c644f6d46b5903b3ee39c628e8d3ac"
+    },
+    "new-raw-evidence-NAS-or-GitHub-upload": false
+  },
+  "historical-acceptance": "Candidate5.4 direct-MAC hardware proof and DSA upload0 remain unchanged in their own frozen trial records",
+  "inference": "The new bidirectional DSA result is consistent with the observed per-conduit GDMA special-tag parser correction; no additional A/B firmware cycle was performed"
+}

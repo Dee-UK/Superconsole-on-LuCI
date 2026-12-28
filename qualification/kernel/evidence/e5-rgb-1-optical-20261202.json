@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "observed-date": "2026-12-02",
+  "work-packets": [
+    "B-HW-E5-03",
+    "B-HW-E5-04"
+  ],
+  "cohort": "e5-6.12.112-sc-rgb.1",
+  "admission": "qualification/kernel/evidence/e5-rgb-1-admission-20261202.json",
+  "initial-boot": "qualification/kernel/evidence/e5-rgb-1-boot-20261202.json",
+  "functional-LED-hardware-trial": "passed within the scope below; no blanket cohort/platform qualification",
+  "owner-authorisation": "Matching RGB cohort and hardware trial; additional explicit request to make the light bright and flash",
+  "observations": {
+    "fan": "Owner confirmed running at low RPM on this boot",
+    "ring-transport": "Native spi-rgb-chain bound to spi0.0; Linux per-pixel multicolour LED class only",
+    "red": "Owner confirmed whole ring red during three1s flashes at64/255",
+    "green-and-blue": "Owner confirmed both during3s each at64/255",
+    "independent-addressing": "Owner saw red in two separate places during single-pixel0/13/26 sequence at255/255,8s each; back obscured, possibly missed middle",
+    "initial-dim-tests": "One pixel at1/255 and4/255 not reliably visible; no hardware pass claimed from them",
+    "front-indicator-sequence": "Owner: off - on - off - white - red pulse",
+    "front-channels": {
+      "sys-red": {
+        "physical-colour": "red",
+        "DT-GPIO": 12,
+        "native-interface": "GPIO LED class",
+        "final-state": "timer500ms on/500ms off"
+      },
+      "sys-green": {
+        "physical-colour": "white",
+        "DT-GPIO": 13,
+        "native-interface": "GPIO LED class",
+        "legacy-name-does-not-mean-physical-green": true,
+        "final-state": "off/no trigger"
+      }
+    },
+    "physical-button-contacts": "Not pressed; WPS/mesh/reset contact mapping not qualified by LED control"
+  },
+  "final-readbacks": {
+    "boot_a": {
+      "sha256": "7ce1622dff26dd8b2b0d4d85725698431973b5c01d1b3d2040b7f15bbc4350b3",
+      "bytes": 33554432,
+      "matches-admitted-or-stock": true
+    },
+    "boot_b": {
+      "sha256": "011325951a437fd40b68d383d43f57256f4a4645c3a14dde74e27ba11d19d5eb",
+      "bytes": 33554432,
+      "matches-admitted-or-stock": true
+    },
+    "misc": {
+      "all4-records-agree": true,
+      "A-selected": true,
+      "retry": 1
+    },
+    "static-root-matches": true,
+    "same-boot-id-as-first-RGB-health": true,
+    "all27-RGB-off-and-intensities-restored": true,
+    "front-original500ms-timer-restored-white-off": true,
+    "fan-PWM": 77,
+    "maximum-final-sampled-temperature-mC": 44226,
+    "native-PPE-disabled-empty-DMA-safe-fault0": true,
+    "pending-UCI-changes-empty": true,
+    "kernel-Oops-panic-or-SPI-off-failure-observed": false,
+    "dmesg-ring-buffer-no-longer-includes-time-zero": "Complete initial boot retained in earlier UART/native captures; final log parsed by timestamp without repeating partition reads"
+  },
+  "qualification-limits": [
+    "27 native addressable LEDs are declared/exposed; exact fitted pixel count and every index-to-position mapping are unverified",
+    "Exact fitted IC and electrical current/waveform margins not measured",
+    "No full-white supply, continuous animation, endurance, suspend/resume or production brightness qualification",
+    "No automatic modem/network indication policy activated; OpenWrt/common product owns policy",
+    "Frozen original and RGB.1 artifact manifests remain unchanged; this is a separate qualification record"
+  ],
+  "private-evidence-location": "/Users/dee_uk/SuperConsole/scratch/e5-native-rgb-20261202",
+  "private-evidence-inventory-sha256": "2d0dca4fcb9f8548b3c7b2e64ef8fbae4fff16cb041b471fbb5b4e7b646bec68",
+  "raw-unit-or-credential-data-published": false,
+  "frozen-earlier-cohorts-changed": false,
+  "WED-resumed": false
+}

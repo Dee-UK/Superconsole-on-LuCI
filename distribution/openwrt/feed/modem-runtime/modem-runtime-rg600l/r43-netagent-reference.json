@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "scope": "Reference-only r43 netagent dependency evidence; not an admitted payload or deployment proposal",
+  "evidence_class": "observed offline from preserved root",
+  "source": {
+    "kind": "preserved-r43-root-prefix",
+    "bytes": 44433408,
+    "sha256": "943f1ad339eaeb37d5016a7614f41a80b3f53deb8cb8fdbdef7d091e24e498b9",
+    "squashfs_bytes_used": 44422590
+  },
+  "aliases": {
+    "lib/libstdc++.so.6": "libstdc++.so.6.0.30",
+    "lib/ld-musl-aarch64.so.1": "libc.so"
+  },
+  "additional_observed_mappings": [
+    "usr/lib/libtrm.so",
+    "lib/libsetlbf.so"
+  ],
+  "files": {
+    "usr/bin/mtk_netagent": {
+      "sha256": "11c645cdaa92ba599caa0d8ddfa7dddb72c8b80e984c682a2c2b06846ddc4d83",
+      "bytes": 199312,
+      "needed": [
+        "libubus.so.20230605",
+        "libubox.so.20230523",
+        "libmipc_msg.so",
+        "libuci.so",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so"
+      ]
+    },
+    "usr/lib/libtrm.so": {
+      "sha256": "edbe5d9cd42945f295c41055d694f0d1a400091b5554c5d90bbf50245df6cbea",
+      "bytes": 67552,
+      "needed": [
+        "libgcc_s.so.1",
+        "libc.so"
+      ]
+    },
+    "lib/libsetlbf.so": {
+      "sha256": "cc34ae61c1049134c1c27d39a7e3471b09d901b36849fd7d73856b8b2ed3e2f1",
+      "bytes": 4098,
+      "needed": [
+        "libgcc_s.so.1",
+        "libc.so"
+      ]
+    },
+    "lib/libstdc++.so.6.0.30": {
+      "sha256": "e26f53949571a5262ee292af053f176ca56bb2cc19cb0585c5688959f3e8c466",
+      "bytes": 1786472,
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ]
+    },
+    "lib/libubox.so.20230523": {
+      "sha256": "f43af8b30bc8a27ba232eb7e70da6bccc6173c806592b1f4a2880818c7afc1db",
+      "bytes": 67480,
+      "needed": [
+        "libgcc_s.so.1",
+        "libc.so"
+      ]
+    },
+    "lib/libubus.so.20230605": {
+      "sha256": "92667545e249af76347e8852ec7bd6475d4c7b343e720eeb2deee24c612716e8",
+      "bytes": 67568,
+      "needed": [
+        "libubox.so.20230523",
+        "libgcc_s.so.1",
+        "libc.so"
+      ]
+    },
+    "lib/libuci.so": {
+      "sha256": "6915256fb934f196ace5aa1031f00b831cc7c3d331e11d9c64e6174f52e08a04",
+      "bytes": 67496,
+      "needed": [
+        "libubox.so.20230523",
+        "libgcc_s.so.1",
+        "libc.so"
+      ]
+    },
+    "usr/lib/libmipc_msg.so": {
+      "sha256": "e170b51a34f097606dd7c2d9adbfb5aaf66f82c2e82b757580f06be3f02d1392",
+      "bytes": 68568,
+      "needed": [
+        "libgcc_s.so.1",
+        "libc.so"
+      ]
+    },
+    "lib/libc.so": {
+      "sha256": "df69305a63ff7a94dc870e159f9211b725eec8cafb0c4c7428cfbcb5df99b8b2",
+      "bytes": 590852,
+      "needed": []
+    },
+    "lib/libgcc_s.so.1": {
+      "sha256": "68c85e8a82ada65f434f2295e234ffaf52217067b4929eb4e5a78f413233417b",
+      "bytes": 131088,
+      "needed": [
+        "libc.so"
+      ]
+    }
+  },
+  "qualification": {
+    "reference_dt_needed_closed": true,
+    "target_loader_verified": false,
+    "supporting_operation_identified": false,
+    "hardware_qualified": false
+  }
+}

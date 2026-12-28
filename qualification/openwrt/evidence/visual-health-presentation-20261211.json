@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-11",
+ "source": "ea3ebed2",
+ "PR": 74,
+ "scope": "Visual UI refinement only",
+ "fixes": [
+  "Coloured headline values and card accents",
+  "Status icons with concise labels",
+  "Correct versioned radio envelope for live registration",
+  "Filter absent root nodes rather than rendering null",
+  "Correct count pluralisation and zero-loss wording"
+ ],
+ "checks": {
+  "focused_UI": "passed",
+  "existing_UI": 289,
+  "Safari_simulated_designs": [
+   "green",
+   "amber",
+   "red",
+   "inactive",
+   "insufficient data"
+  ]
+ },
+ "native_jobs": [
+  {
+   "job": "luci-app-superconsole-package-20261211t003755z-3e3d",
+   "manifest_sha256": "6b0762ffedf6f597adc47ee394cd7fe3035b5341b74b0696a090d59ec15aaf3d",
+   "NAS_readback": true
+  },
+  {
+   "job": "superconsole-apk-publication-sign-20261211t004031z-4bbc",
+   "manifest_sha256": "1ef2eb49ff1bbac6236fb1306fa07b4f281ff71e653285b1441eb48ee8429614",
+   "NAS_readback": true
+  }
+ ],
+ "Y5": {
+  "UI": "0.6.3-r14",
+  "signed_UI_installed": true,
+  "installed_assets_match": true,
+  "boot_kernel_radio_worker_unchanged": true,
+  "no_service_restarts": true,
+  "additional_modem_diagnostic_queries": 0,
+  "WAN": "2/2",
+  "reservation_released_pending_browser_login": true
+ },
+ "MC7510": {
+  "selected": "r24 restored, WAN2/2",
+  "r25": "not known-good; three initial application health failures, preserved logs",
+  "cause": "Installer cleanup removed r22 while it remained the live overlay lowerdir; Lua runtime disappeared from the live view",
+  "source_comparison": "r24/r25 executables and installer identical; changed static UI assets did not explain the missing runtime",
+  "next": "Existing installer retention fix and exact signed recovery packet being prepared; full view/network restart requires owner window",
+  "recovery_candidate": {
+   "release": "sc25-0.9.0-26-bb636daf7170",
+   "source": "53cf10c562983dc30d5910330b8a5a63a5c803f7",
+   "scope": "same visual UI plus bounded existing installer retention fix",
+   "production_signature_verified": true,
+   "NAS_archive_readback": true,
+   "archive_sha256": "20e29b34300bab0d98246bc6521191505f3d3795bbfa30d1e7c71366a59228e5",
+   "retention_tests": "MC session reproduced old marker bug and missing-overlay protection; final native mounted-overlay test passed",
+   "principal_source_review": "newline normalization and exact live overlay lowerdir retention reviewed",
+   "live_recovery": "pending explicit owner approval; no full-view/network restart performed"
+  }
+ },
+ "actual_device_visual": "Pending: Y5 browser session expired; saved login approval requested after automatic review rejected AutoFill"
+}

@@ -1,0 +1,472 @@
+{
+ "observed_at": 1795700000,
+ "rat_mode": "LTE",
+ "connection": "registered",
+ "operator": {
+  "plmn": "00101",
+  "name": "Test Network"
+ },
+ "serving_cell_id": {
+  "kind": "eNB",
+  "value": 123456,
+  "cell": 3
+ },
+ "tac": 4660,
+ "serving": [
+  {
+   "role": "pcc",
+   "rat": "LTE",
+   "band": "B3",
+   "duplex": "FDD",
+   "identity": {
+    "plmn": {
+     "plmn": "00101"
+    },
+    "pci": 101
+   },
+   "channel": {
+    "dl": {
+     "kind": "EARFCN",
+     "value": 1300
+    },
+    "ul": {
+     "kind": "EARFCN",
+     "value": 19300
+    }
+   },
+   "bandwidth": {
+    "dl": {
+     "value": 20,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "MIPC_CELL_BAND_BANDWIDTH",
+     "method": "reported"
+    },
+    "ul": {
+     "value": 20,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "MIPC_CELL_BAND_BANDWIDTH",
+     "method": "reported"
+    }
+   },
+   "configuration": {
+    "state": "configured",
+    "source": "EDMFAPP 6,4"
+   },
+   "activation": {
+    "state": "reported",
+    "code": 1,
+    "source": "EDMFAPP 6,4"
+   },
+   "rf": {
+    "rsrp": {
+     "value": -95.0,
+     "unit": "dBm",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "rsrq": {
+     "value": -11.0,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "sinr": {
+     "value": 9.5,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "rssi": {
+     "value": -66.0,
+     "unit": "dBm",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    }
+   },
+   "scheduling": {
+    "state": "observed",
+    "source": "EDMFAPP 6,9",
+    "observed_at": 1795700000,
+    "downlink_tbs": {
+     "value": 4200,
+     "unit": "bytes_per_ms",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,9",
+     "method": "reported"
+    },
+    "uplink_tbs": {
+     "value": 300,
+     "unit": "bytes_per_ms",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,9",
+     "method": "reported"
+    }
+   },
+   "traffic": {
+    "state": "unknown"
+   },
+   "contribution": {
+    "state": "evidenced",
+    "basis": [
+     "scheduling"
+    ]
+   }
+  }
+ ],
+ "carriers": [
+  {
+   "role": "pcc",
+   "rat": "LTE",
+   "band": "B3",
+   "duplex": "FDD",
+   "identity": {
+    "plmn": {
+     "plmn": "00101"
+    },
+    "pci": 101
+   },
+   "channel": {
+    "dl": {
+     "kind": "EARFCN",
+     "value": 1300
+    },
+    "ul": {
+     "kind": "EARFCN",
+     "value": 19300
+    }
+   },
+   "bandwidth": {
+    "dl": {
+     "value": 20,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "MIPC_CELL_BAND_BANDWIDTH",
+     "method": "reported"
+    },
+    "ul": {
+     "value": 20,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "MIPC_CELL_BAND_BANDWIDTH",
+     "method": "reported"
+    }
+   },
+   "configuration": {
+    "state": "configured",
+    "source": "EDMFAPP 6,4"
+   },
+   "activation": {
+    "state": "reported",
+    "code": 1,
+    "source": "EDMFAPP 6,4"
+   },
+   "rf": {
+    "rsrp": {
+     "value": -95.0,
+     "unit": "dBm",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "rsrq": {
+     "value": -11.0,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "sinr": {
+     "value": 9.5,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "rssi": {
+     "value": -66.0,
+     "unit": "dBm",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    }
+   },
+   "scheduling": {
+    "state": "observed",
+    "source": "EDMFAPP 6,9",
+    "observed_at": 1795700000,
+    "downlink_tbs": {
+     "value": 4200,
+     "unit": "bytes_per_ms",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,9",
+     "method": "reported"
+    },
+    "uplink_tbs": {
+     "value": 300,
+     "unit": "bytes_per_ms",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,9",
+     "method": "reported"
+    }
+   },
+   "traffic": {
+    "state": "unknown"
+   },
+   "contribution": {
+    "state": "evidenced",
+    "basis": [
+     "scheduling"
+    ]
+   }
+  },
+  {
+   "role": "scc",
+   "rat": "LTE",
+   "band": "B20",
+   "duplex": "FDD",
+   "identity": {
+    "plmn": {
+     "plmn": "00101"
+    },
+    "pci": 202
+   },
+   "channel": {
+    "dl": {
+     "kind": "EARFCN",
+     "value": 6300
+    },
+    "ul": {
+     "kind": "EARFCN",
+     "value": 24300
+    }
+   },
+   "bandwidth": {
+    "dl": {
+     "value": 10,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "MIPC_CELL_BAND_BANDWIDTH",
+     "method": "reported"
+    },
+    "ul": {
+     "value": 10,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "MIPC_CELL_BAND_BANDWIDTH",
+     "method": "reported"
+    }
+   },
+   "configuration": {
+    "state": "configured",
+    "source": "EDMFAPP 6,4"
+   },
+   "activation": {
+    "state": "reported",
+    "code": 1,
+    "source": "EDMFAPP 6,4"
+   },
+   "rf": {
+    "rsrp": {
+     "value": -95.0,
+     "unit": "dBm",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "rsrq": {
+     "value": -11.0,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "sinr": {
+     "value": 9.5,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "rssi": {
+     "value": -66.0,
+     "unit": "dBm",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    }
+   },
+   "scheduling": {
+    "state": "observed",
+    "source": "EDMFAPP 6,9",
+    "observed_at": 1795700000,
+    "downlink_tbs": {
+     "value": 4200,
+     "unit": "bytes_per_ms",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,9",
+     "method": "reported"
+    },
+    "uplink_tbs": {
+     "value": 300,
+     "unit": "bytes_per_ms",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,9",
+     "method": "reported"
+    }
+   },
+   "traffic": {
+    "state": "unknown"
+   },
+   "index": 1,
+   "contribution": {
+    "state": "evidenced",
+    "basis": [
+     "scheduling"
+    ]
+   }
+  },
+  {
+   "role": "scc",
+   "rat": "LTE",
+   "band": "B32",
+   "duplex": "SDL",
+   "identity": {
+    "plmn": {
+     "plmn": "00102"
+    },
+    "pci": 303
+   },
+   "channel": {
+    "dl": {
+     "kind": "EARFCN",
+     "value": 10090
+    },
+    "ul": null
+   },
+   "bandwidth": {
+    "dl": {
+     "value": 20,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "MIPC_CELL_BAND_BANDWIDTH",
+     "method": "reported"
+    },
+    "ul": {
+     "value": 20,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    }
+   },
+   "configuration": {
+    "state": "configured",
+    "source": "EDMFAPP 6,4"
+   },
+   "activation": {
+    "state": "reported",
+    "code": 1,
+    "source": "EDMFAPP 6,4"
+   },
+   "rf": {
+    "rsrp": {
+     "value": null,
+     "unit": "dBm",
+     "validity": "invalid",
+     "raw": "-140"
+    },
+    "rsrq": {
+     "value": null,
+     "unit": "dB",
+     "validity": "unavailable"
+    },
+    "sinr": {
+     "value": null,
+     "unit": "dB",
+     "validity": "unavailable"
+    },
+    "rssi": {
+     "value": null,
+     "unit": "dBm",
+     "validity": "unavailable"
+    }
+   },
+   "scheduling": {
+    "state": "observed",
+    "source": "EDMFAPP 6,9",
+    "observed_at": 1795700000,
+    "downlink_tbs": {
+     "value": 4200,
+     "unit": "bytes_per_ms",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,9",
+     "method": "reported"
+    },
+    "uplink_tbs": {
+     "value": null,
+     "unit": "bytes_per_ms",
+     "validity": "unsupported"
+    }
+   },
+   "traffic": {
+    "state": "unknown"
+   },
+   "index": 2,
+   "contribution": {
+    "state": "evidenced",
+    "basis": [
+     "scheduling"
+    ]
+   }
+  }
+ ],
+ "aggregation": {
+  "configured_count": 3,
+  "contributing_count": 3,
+  "useful_aggregation": true,
+  "basis": [
+   "scheduling"
+  ],
+  "rf_validated_count": 1
+ },
+ "phy_sampled": true,
+ "sources": [
+  "MIPC_NW_GET_PS",
+  "EDMFAPP 6,4",
+  "EDMFAPP 6,9"
+ ],
+ "endc_allowed": true
+}

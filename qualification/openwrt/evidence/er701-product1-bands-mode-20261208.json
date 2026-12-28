@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "record": "er701-product1-bands-mode-20261208",
+  "device": "ER701 (nsmith1979's unit), slot B product image, SIM slot 2 active, no cell lock",
+  "branch": "nsmith1979/er701-bringup",
+  "commits": ["90ef5ca2", "9274d388", "98aee574"],
+  "radiod_sha256_prefix": "6dad8bf23d57dc36",
+  "status": "observed",
+  "observed": {
+    "date": "2026-12-08T09:58Z",
+    "path": "ubus superconsole.radio plan_config + apply_config (kind config) -> control engine job -> radio-control set-bands / set-mode -> readback -> reconnect",
+    "before": {"mode": "4G/5G (ERAT 19)", "lte_bands": "1,3,7,8,20,28,32,38,40,41,42,43,46", "in_use": "B1 + n78"},
+    "changes": [
+      {"change": "4G bands without B46", "job": "verified", "in_use_after": "B7, B1, B20", "internet": true},
+      {"change": "4G bands restored", "job": "verified", "in_use_after": "B7, B1, B20 + n78", "internet": true},
+      {"change": "mode 4G only (3)", "job": "verified", "in_use_after": "B1 only (NR dropped)", "internet": true},
+      {"change": "mode restored (19)", "job": "verified", "in_use_after": "B1 + n78", "internet": true},
+      {"change": "mode 3G/4G/5G (21)", "job": "verified", "in_use_after": "B7, B1, B20 + n78", "internet": true},
+      {"change": "mode restored (19)", "job": "verified", "in_use_after": "B7, B1, B20 + n78", "internet": true}
+    ],
+    "after": {"mode": "4G/5G (ERAT 19)", "lte_bands": "as before"},
+    "change_types_enabled": ["cells", "bands", "mode"]
+  },
+  "inference": "ERAT and EPBSE changes take effect without a radio restart: the cells in use changed within seconds (NR left in 4G-only mode and returned with 4G/5G). This differs from EMMCHLCK, which needs radio off/on.",
+  "not_qualified": [
+    "5G SA only mode (15)",
+    "NR band selection (format not yet known)",
+    "a band change that removes a band in use",
+    "persistence across modem or router restart",
+    "APK packaging (bring-up overlay install)"
+  ]
+}

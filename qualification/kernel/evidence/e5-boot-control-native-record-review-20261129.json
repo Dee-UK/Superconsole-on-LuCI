@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "work-packet": "B-PLAT-02 / KR-11",
+  "evidence-class": "observed-offline-native-instruction-and-original-record-inspection",
+  "original-whole-NAND-sha256": "e231e3a600de2d9e53b3712eff56c25c2246fd891c4baefc6a6d6d138a47e54b",
+  "original-whole-NAND-rehashed-this-session": true,
+  "regions": [
+    {
+      "name": "preloader",
+      "offset": 0,
+      "bytes": 4194304,
+      "sha256": "af4ef0e583009eecd4ea65f60b9837c808f249e1cc67232db6a4b325331df35b"
+    },
+    {
+      "name": "preloader_backup",
+      "offset": 4194304,
+      "bytes": 2097152,
+      "sha256": "da59252cab769c274572c7472ddad151b3099803bfd91d073248bc2d62ad521c"
+    },
+    {
+      "name": "misc",
+      "offset": 7340032,
+      "bytes": 1048576,
+      "sha256": "205a27330bdcca144d31e25302af77374e044c0c0830e06cf76d333982fb1ebc"
+    }
+  ],
+  "stock-LK-sha256": "1d5c616fcef27c5f2db94c9b6412185a28d72cfd56451afcd0d72e969d930b16",
+  "private-evidence-CAS": {
+    "id": "e5-boot-control-stock-evidence-v1",
+    "sha256": "33647af7b6b092a9af18acdce23b9f3f3347134f72659c165100355fe644eb4c",
+    "bytes": 12369920,
+    "independently-NAS-read-back-and-hashed": true
+  },
+  "original-misc-records": {
+    "copies": 4,
+    "erase-spacing": 262144,
+    "record-offset": 2048,
+    "same-16-byte-record-in-all-copies": true,
+    "all-unrelated-bank-bytes-FF": true,
+    "native-bootloader-record-read-bytes": 32,
+    "extra-16-read-bytes-FF": true
+  },
+  "native-file-offsets": {
+    "preloader-read-write-loop": "0x407d0..0x409bc",
+    "preloader-increment": "0x40a4c..0x40aae",
+    "preloader-boot-check": "0x45520..0x45668",
+    "LK-read-select": "0xa05a..0xa17c"
+  },
+  "observations": [
+    "Preloader read path scans up to four erase-spaced records and validates the first four magic bytes; it caches a successful read.",
+    "On a later valid copy the preloader can invoke its writer for the preceding failed location; boot-time read repair must be considered.",
+    "Preloader increments byte9 or byte13 of the higher-priority slot, modulo256, through its separate four-copy write path.",
+    "LK normal boot path reads32 bytes at misc logical offset2048, then selects by slot priority; it is not the located retry incrementer.",
+    "Archived candidate3 UART reports retry0 before and retry1 after the RGU-controlled preloader increment, then LK observes A retry1."
+  ],
+  "inferences": [
+    "Captured four-bank geometry and padding match the already-qualified pure planner.",
+    "A usable fallback record alone is not proof of interrupted physical-program recovery: native read repair, ECC and torn magic/priority bytes remain hardware/media gates."
+  ],
+  "unverified": [
+    "Exact currently installed bootloader bytes and live bad-block mapping",
+    "Preloader repair under ECC/read failure and interrupted physical erase/program",
+    "Read-only transaction model is not execution of these bootloaders"
+  ],
+  "native-bootloader-code-executed": false,
+  "native-NAND-writer-implemented": false,
+  "hardware-accessed": false,
+  "frozen-cohorts-changed": false,
+  "WED-resumed": false
+}

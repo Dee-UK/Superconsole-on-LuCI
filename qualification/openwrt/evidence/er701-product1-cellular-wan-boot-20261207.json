@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: from a plain boot with nothing run by hand, the modem-t830 supervisor, superconsole-radiod and the netifd 'cellular' protocol bring the cellular WAN up by themselves and it carries LAN traffic for a 5-minute watch",
+ "recorded": "2026-12-07",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "supersedes_not_claimed_in": "qualification/openwrt/evidence/er701-product1-cellular-wan-20261207.json (its boot-time item is now observed)",
+ "classification": {
+  "observed": "slot-b-modem-trial 22:06-22:13 (one-time slot B attempt, warm reboot; services enabled from the previous trip, island present and in use); router log and product-modem-watch output",
+  "not_claimed": ["release qualification (overlay-staged files, diagnostic radiod build)", "session-helper admission", "recovery after a modem fault or SIM change", "IPv6, authentication, SIM slot selection"]
+ },
+ "observed": {
+  "boot": "router log: modem-t830 preparing/starting at boot; cellular 'runtime_not_ready; retry backoff 5s' then '10s'; modem-t830 'ready after 4s'; 'cellular: wan up on ccmni1 (session t830:cid1)' 27 s after the supervisor started",
+  "at_first_contact": "uptime 71 s: wan up=true, l3_device ccmni1, no waiting needed",
+  "island_guard": "trip island check reported ISLAND_IN_USE and did not re-stage",
+  "traffic": "15 samples over 317 s all ok (ping, HTTP, DNS); largest sample ccmni1 rx +532089 KiB in about 21 s (about 200 Mbit/s averaged); 'WATCH: link held for 5 minutes'; no hand-made firewall rules"
+ },
+ "source": {"branch_commits": ["7af713cd", "74a7f991", "bd10ddf6"], "radiod_sha256_prefix": "c66aede3090cabde"}
+}

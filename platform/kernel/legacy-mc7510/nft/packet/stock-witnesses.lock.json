@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "scope": "Exact archived stock text witnesses only; never module entry, target loading or candidate imports",
+  "stock-binaries": {
+    "xt_mark.ko": "2049a837f0861d9da4ac104abe29692453fc86fe955201baa8de1a64a20fddd7",
+    "xt_CLASSIFY.ko": "97bd6f31b07f3eb49d53bc97bb1a358a973efa4e5cba39b3274a6ceb57e4e679"
+  },
+  "text-symbols": {
+    "xt_mark.ko": {
+      "stock_mark_target": 0,
+      "stock_mark_match": 36
+    },
+    "xt_CLASSIFY.ko": {
+      "stock_classify_target": 0
+    }
+  },
+  "historical-source": "IMP-0030; earlier run_shared_fields54.py from90f2b7ef, reviewed scalar text offsets"
+}

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Hardware flow offload is on by default on the E5. A saved choice, on or off, is kept.
+for o in flow_offloading flow_offloading_hw; do
+	uci -q get "firewall.@defaults[0].$o" >/dev/null || uci set "firewall.@defaults[0].$o=1"
+done
+uci commit firewall

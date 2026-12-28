@@ -1,0 +1,12 @@
+{
+	"luci-mod-status-index": {
+		"description": "View the SuperConsole system overview",
+		"read": {
+			"ubus": {
+				"superconsole.overview": [
+					"get_status"
+				]
+			}
+		}
+	}
+}

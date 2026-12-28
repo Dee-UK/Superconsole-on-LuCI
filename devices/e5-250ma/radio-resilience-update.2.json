@@ -1,0 +1,63 @@
+{
+  "schema": 2,
+  "kind": "application-only-development-update",
+  "architecture": "aarch64_generic",
+  "baseline": {
+    "candidate": "E5 RGB.1 native root",
+    "kernel-cohort": "e5-6.12.112-sc-rgb.1",
+    "rootfs-sha256": "9dbd05da90573df029401c9fb698bf306608fc6de5623a0d3608351234aa51a2",
+    "packages-sha256": "509c716db8a762f68993e0b8cdf8b2044fd297bef40804144c9ef065a11e1cb1"
+  },
+  "configuration-preserved": [
+    "etc/config/network",
+    "etc/config/firewall",
+    "etc/config/boot_success",
+    "etc/config/wireless",
+    "etc/config/superconsole_cellular",
+    "etc/superconsole/device.json"
+  ],
+  "deployment-authorised": false,
+  "boot-success-armed": false,
+  "PPE-default-enabled": false,
+  "WED-selected": false,
+  "work-packets": [
+    "B-RAD-13"
+  ],
+  "packages": [
+    {
+      "name": "superconsole-radiod",
+      "before": {
+        "version": "0.2.0-r9",
+        "file": "superconsole-radiod-0.2.0-r9.apk",
+        "sha256": "05a848bdbbf2810b6f7399aba7f6a8383ba67a690284f4b50f7ab9a191dcf1fe"
+      },
+      "after": {
+        "version": "0.2.0-r10",
+        "file": "superconsole-radiod-0.2.0-r10.apk",
+        "sha256": "562fcbee6a0fdd2193f0574e1acf8933e16e7debeeea8121d6ab8c049f8c5bff"
+      }
+    },
+    {
+      "name": "modem-runtime-rg500l",
+      "before": {
+        "version": "1.0.0-r4",
+        "file": "modem-runtime-rg500l-1.0.0-r4.apk",
+        "sha256": "ee2076e669edfb03f480c626f3decb0e0878b0fd1d28e4e89114f2ca2f3fbb9e"
+      },
+      "after": {
+        "version": "1.0.0-r5",
+        "file": "modem-runtime-rg500l-1.0.0-r5.apk",
+        "sha256": "c721b22eac18fa3d0bacefdf91359ec71534cd7109159e784193fcc138ab7419"
+      }
+    }
+  ],
+  "qualification": "Offline native APK prime to existing r9/r4 plus retained core/netifd/dependencies, then exact two-package upgrade/rollback and installed native process-failure checks. No device operation or modem recovery acceptance.",
+  "primed-by": "devices/e5-250ma/radio-resilience-update.1.json",
+  "retained-live-packages": {
+    "superconsole-core": "0.2.0-r11",
+    "superconsole-cellular-netifd": "1.2.0-r5",
+    "ip-full": "6.18.0-r2",
+    "libbpf1": "1.6.2-r1",
+    "libelf1": "0.192-r1"
+  }
+}

@@ -1,0 +1,49 @@
+{
+ "error": null,
+ "observed_at": 1796002426,
+ "ok": true,
+ "provider": "mediatek-t750",
+ "value": {
+  "jobs": [
+   {
+    "created_at": 1796002422,
+    "detail": {
+     "message": null,
+     "recovery": null,
+     "result": {
+      "bytes": 268,
+      "clear_bytes": 0,
+      "combinations": [
+       "1A-3A"
+      ],
+      "combo_count": 1,
+      "firmware": "MOLY.NR15.R3.MD700.MP.V123.4.P392024.0428.0324382.2150.00.0",
+      "header_field_24": 11,
+      "item_count": 6,
+      "output": "/data/superconsole-radio/packages/SBPID15-1combos-20261130-013343.mcfopota",
+      "result": "PASS",
+      "sbpid": 15,
+      "scope": "Structure and grammar only; runtime application requires live verification.",
+      "sha256": "a61e50b8762033f6a1a16339ccdff7969fe75e6a9e03eb4c96675b07a621df01",
+      "size": {
+       "combos": 1,
+       "fits": true,
+       "free_bytes": 2010,
+       "limit_bytes": 2016,
+       "pct_used": 0.3,
+       "tight": false,
+       "used_bytes": 6
+      },
+      "warnings": []
+     }
+    },
+    "finished_at": 1796002423,
+    "id": "1796002422-12539",
+    "kind": "radio.whitelist_build",
+    "outcome": "verified",
+    "state": "finished"
+   }
+  ]
+ },
+ "version": 3
+}

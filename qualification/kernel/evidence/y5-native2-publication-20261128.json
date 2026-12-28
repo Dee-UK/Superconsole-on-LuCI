@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packets": [
+    "B-KRN-01",
+    "B-KRN-02"
+  ],
+  "cohort-id": "y5-6.12.112-sc-native.2",
+  "evidence-class": "Observed independent native build, source, ELF, NAS and software admission checks; no hardware operation",
+  "compiler-source-commit": "87d5e5587603c531fb72bd96b285c9b40991476e",
+  "original-job": "y5-210mu-sspm-native-20261128t035811z-4de8",
+  "reproduction-job": "y5-210mu-sspm-native-20261128t035852z-607b",
+  "native-artifacts-byte-identical": 50,
+  "release-artifacts-independently-regenerated": 51,
+  "manifest-and-evidence-independently-regenerated": true,
+  "tar-format": "USTAR, zero owner/time fields, root cohort directory 0755 and sorted declared files 0644",
+  "release-cas-sha256": "184fd6032fbc8b8d86c59caa3176db429533e952d67b355dd4ca9eb2ec76009e",
+  "release-cas-size": 13639680,
+  "complete-tar-independently-reproduced": true,
+  "independent-nas-retrieval-and-every-artifact-hash-verified": true,
+  "module-count": 50,
+  "crc-imports": 2267,
+  "module-report-independently-recomputed": true,
+  "complete-unstripped-elf-sha256": "525f93c181640207fa9a0a187d21916e9195c3dc18d8f3d92ce6be3fedf41cf3",
+  "both-actual-postcompiler-source-hashes": {
+    "sspm_reservedmem.c": "7772494726778b3ffe39ce862ab41e72be0c3a3fc5befbf3b641016693677fc0",
+    "sspm_helper.c": "19f181745fdd4b0bbff3f91ae64bba27313d793980fc301cf8045c14df1f7272"
+  },
+  "raw-qualification-cas": {
+    "id": "y5-native2-raw-qualification-v1",
+    "sha256": "96dd2d25f675f1d9caa79003c13e52cd84c7b6ebce22a67b24eed3acde3258ed",
+    "independently-retrieved-and-hash-verified": true,
+    "both-raw-stdout-canonicalize-exactly": true
+  },
+  "unchanged-predecessor-config-modules-features-dt-bootstrap": true,
+  "distribution-admission": {
+    "features": [
+      "base",
+      "router",
+      "pppoe"
+    ],
+    "require-dtb": true,
+    "findings": []
+  },
+  "raw-native-memory-source-layout-qualified": true,
+  "boot-container-qualified": false,
+  "firmware-assembly-admitted": false,
+  "expected-firmware-assembly-refusal-observed": true,
+  "frozen-e5-alpha-and-ppe-unchanged": true,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

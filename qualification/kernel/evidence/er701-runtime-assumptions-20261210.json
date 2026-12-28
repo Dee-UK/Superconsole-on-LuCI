@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: read-only checks of the assumptions behind unit-identity r2 (RAM calibration) and modem-runtime-t830 r24 (declared device view)",
+ "recorded": "2026-12-10",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "kernel": "image build er701-amd64-4jpd1ubk (kernel 6.18.44-sc-mt6990.5), runtime modem-runtime-t830 r21",
+ "method": "product-devview-look 19:52 and 19:54, product-devpaths-look 19:56, during the PPE endurance run; read-only, no restart, no setting changed. Radio read frames were discarded; only exit codes kept.",
+ "classification": {
+  "observed_in_router_output": {
+   "firmware_class_path": "/sys/module/firmware_class/parameters/path present, mode -rw-r--r--, value empty",
+   "mounts": {"/": "overlay", "/overlay": "ext4", "/rom": "squashfs", "/tmp": "tmpfs"},
+   "calibration_copies": [
+    "/lib/firmware/er701/wifi-calibration.bin, -rw-------, 128 bytes",
+    "/overlay/upper/lib/firmware/er701/wifi-calibration.bin, -rw-------, 128 bytes (persistent overlay)",
+    "none in /rom/lib/firmware/er701"
+   ],
+   "declared_nodes": {"ccci_fs": "char 246,1", "ccci_md1_sta": "char 251,1", "ccci_rpc": "char 246,21", "ccci_monitor": "char 247,0"},
+   "ttyCMIPC": "ttyCMIPC0-9 char 246,7-16 and ttyCMIPC10-14 char 246,22-26, mode crw-rw----",
+   "radio_reads": "serving, operator, carriers, measurements exit 0; channels exit 75 in the first run",
+   "reader_programs": "r21 adapters run er701-radio-at and er701-radio-measurements in the runtime root",
+   "literal_dev_paths": "none in libmipc_msg.so, libccci.so or the er701-* reader/control binaries (printable strings matching ^/dev/...$)"
+  },
+  "inference": [
+   "unit-identity r2's prerequisites hold on this kernel: the custom firmware search path exists and is writable, and /tmp is RAM-backed",
+   "the per-unit 128-byte calibration profile currently persists on the overlay; r2 removes it on first boot and keeps the profile in RAM only",
+   "the reader binaries build any device path at runtime rather than storing a literal /dev path"
+  ],
+  "unknown": [
+   "which device nodes libmipc_msg opens for the workers (T830_DEV_READY=ttyCMIPC* remains an inference). Sampling /proc during the reads saw no process in the runtime root (readers too short-lived), and this BusyBox ls printed no full timestamps for the before/after comparison",
+   "whether r2's RAM profile is loaded by 8189es on hardware (next authorised image trial)"
+  ]
+ },
+ "not_recorded": "no calibration content, MAC, identifier, address or modem data"
+}

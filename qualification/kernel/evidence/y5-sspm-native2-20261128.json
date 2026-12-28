@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "cohort-id": "y5-6.12.112-sc-native.2",
+  "original-job": "y5-210mu-sspm-native-20261128t035811z-4de8",
+  "reproduction-job": "y5-210mu-sspm-native-20261128t035852z-607b",
+  "native-artifacts-byte-identical": 50,
+  "changed-original-artifacts": [
+    "BUILD-STATUS.txt",
+    "Image.gz",
+    "System.map",
+    "board-contract-tests.txt"
+  ],
+  "published-artifacts": 51,
+  "module-count": 50,
+  "crc-imports": 2267,
+  "compiler-warnings": {
+    "schema": 1,
+    "profile": "y5-210mu",
+    "observed-warning-count": 414,
+    "observed-signature-count": 406,
+    "new-or-increased": [],
+    "removed-or-decreased": [
+      {
+        "path": "drivers/misc/mediatek/eccci/fsm/ccci_fsm_ioctl.c",
+        "message": "suggest braces around empty body in an 'else' statement [-Wempty-body]",
+        "source-origin": "pinned MT6890 BSP overlay",
+        "classification": "inherited diagnostic; remediation tracked separately",
+        "warning-option": "-Wempty-body",
+        "source-review": "CCCI_IOC_DL_TRAFFIC_CONTROL currently no-op, returns success and does not propagate copy fault. Not a supported queue-control capability; B-KRN-02 UAPI gap.",
+        "count": 1
+      }
+    ],
+    "passed": true,
+    "scope": "compiler diagnostics only; inherited warnings are not correctness acceptance"
+  },
+  "raw-native-dt-memory-qualified": true,
+  "boot-container-qualified": false,
+  "integration-scope": "module-packaging",
+  "firmware-assembly-admitted": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "import": "IMP-0028",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "90f2b7efb36dc09915b825044436cfbfb2b066a1",
+  "byte_identical": false,
+  "purpose": "Recover existing NAT bridge and complete source/layout reference without manufactured target metadata or a replacement kernel",
+  "files": [
+    {
+      "source_path": "device/mc7510-nft-compat/nat_bridge.c",
+      "source_blob": "7dac0c05d314c79059fb537f7b8ed7f8a5fd45cc",
+      "source_sha256": "ebf7eff87cb9a2dd0dc7658e3eaa244b87a1a5b533c85ed8c98c0672ab1959b6",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/nat/nat_bridge.c",
+      "sha256": "ebf7eff87cb9a2dd0dc7658e3eaa244b87a1a5b533c85ed8c98c0672ab1959b6",
+      "mode": "100644",
+      "transformation": "Byte-identical reviewed source; compile-only reference, not target admission."
+    },
+    {
+      "source_path": "device/mc7510-nft-compat/nat_bridge.h",
+      "source_blob": "023e4b980ef8195cd46da0a3691666b33f5bb1f8",
+      "source_sha256": "08c401ba52d7683b5d7469022e7912f1bdb2afe933f131611483486ac64e44aa",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/nat/nat_bridge.h",
+      "sha256": "08c401ba52d7683b5d7469022e7912f1bdb2afe933f131611483486ac64e44aa",
+      "mode": "100644",
+      "transformation": "Byte-identical reviewed source; compile-only reference, not target admission."
+    },
+    {
+      "source_path": "device/mc7510-nft-compat/nat_fixture.c",
+      "source_blob": "2aa9b673b567585290bb3f8403a0d08a04fc9618",
+      "source_sha256": "9fa13405943ca2ae6ff1470666c957ffe3776de80fff7eaf83547c8ab130ba4b",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/nat/nat_fixture.c",
+      "sha256": "4ed59eb9dd54598300ca526e1599ad97bb02ea63c850e9b244339f6cfc830aa8",
+      "mode": "100644",
+      "transformation": "Format one ambiguous statement boundary; add explicit hook-number/priority preservation assertions to the existing ownership fixture."
+    },
+    {
+      "source_path": "device/mc7510-nft-compat/nat_binding54.c",
+      "source_blob": "04be0dbc74813063e76137cd9c45e1f85187c4f7",
+      "source_sha256": "0f29ad3215b8ab49842cb0c47d7956b1ef2443cab279616a0ff38ec00b567510",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/nat/nat_binding54.c",
+      "sha256": "db00d9930900ed920e72826de2e9f45c74f7c1445b6a6974864a5e01db196f0e",
+      "mode": "100644",
+      "transformation": "Remove every manually constructed module envelope/vermagic block; use normal module_init/module_exit declarations for raw Kbuild source objects only."
+    },
+    {
+      "source_path": "device/mc7510-nft-compat/packet_reference.c",
+      "source_blob": "b438b8bd288deece3bbb8b36b6d171ce5ead02c9",
+      "source_sha256": "8e5a5ab864c2385dc4ede6b146113d9b62d209dd5f698576d6a3e4904037d3dc",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/nat/packet_reference.c",
+      "sha256": "8e5a5ab864c2385dc4ede6b146113d9b62d209dd5f698576d6a3e4904037d3dc",
+      "mode": "100644",
+      "transformation": "Byte-identical reviewed source; compile-only reference, not target admission."
+    },
+    {
+      "source_path": "device/mc7510-nft-compat/packet_audit.py",
+      "source_blob": "8a30efd5ff1e16ce4e6324104ffbcb3e5d7927d5",
+      "source_sha256": "66025dc8e26b370a44da2f8b2343fb8fe122c4036f50f55d11be00e4e54587b4",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/packet-layout-reference-v1.json",
+      "sha256": "ad7b392bcfd7813f0868d1ecca159ef6f2851379b935fb47f39e4634f341785a",
+      "mode": "100644",
+      "transformation": "Recover standard field names and historical bounded offsets as scalar provenance; do not execute the heritage script or inherit its modern6.18 reference as a5.4 ABI verdict."
+    }
+  ]
+}

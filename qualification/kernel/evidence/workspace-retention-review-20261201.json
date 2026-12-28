@@ -1,0 +1,1824 @@
+{
+  "version": 1,
+  "observed-date": "2026-12-01",
+  "owner-direction": "Review/release superseded reservations; preserve compact diagnostics, source identity and reproducible inputs for understood failures rather than complete compiler trees; preserve active, unique, unresolved and parked WED state.",
+  "original-reservations-reviewed": 23,
+  "reservations-released": 21,
+  "additional-measured-bytes-reclaimed": 46016638976,
+  "VM-free-at-review-completion-bytes": 101216047104,
+  "original-reservation-decisions": [
+    {
+      "job": "e5-250ma-combined-kernel-20261130t173845z-4001",
+      "target": "e5-250ma",
+      "status": "cancelled",
+      "action": "release",
+      "reason": "Cancelled before compilation; preserve cancellation log/source snapshot and discard any partial immutable-input staging.",
+      "workspace_bytes": 0,
+      "has_guest_dir": false,
+      "original_pin": {
+        "at": 1796060325.2275572,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "e5-250ma-combined-kernel-20261130t173845z-4001-console.log": {
+          "sha256": "12047a172105aa48ac87fef71f93cd534360b715751ade585c7200d7838d7e9b",
+          "bytes": 1148
+        },
+        "e5-250ma-combined-kernel-20261130t173845z-4001-controller.tar.zst": {
+          "sha256": "defe9232472383364de150bd298028e937312643db5e832e035acb1e7853bc5e",
+          "bytes": 7849
+        },
+        "e5-250ma-combined-kernel-20261130t173845z-4001-guest.tar.zst": {
+          "sha256": "6e1744321bf3d12dc178efb96e701c4c85b8c5e0a168fb8c2b91ff98de1ac818",
+          "bytes": 431
+        },
+        "e5-250ma-combined-kernel-20261130t173845z-4001-selection.json": {
+          "sha256": "d56f8fbe1a8df23f390a04708265fbf2dfe55accd2ec28157298884d9b7fa39f",
+          "bytes": 527
+        },
+        "e5-250ma-combined-kernel-20261130t173845z-4001-SHA256SUMS": {
+          "sha256": "fc80562d89c67c3b306c3f066eb92ecdd5f0f076aff0bd70e121c5e51defc3f9",
+          "bytes": 512
+        }
+      },
+      "selected-entries": 0,
+      "reproduction": {
+        "job": "e5-250ma-combined-kernel-20261130t173845z-4001",
+        "source": {
+          "branch": "codex/e5-ppe-dsa-readiness",
+          "commit": "8eb0ae8b4ca58b5ce46bbf98285ec6ab6e2271d0",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+          },
+          "tree": "043c9c36e496fac750d436cfddebaf6e39534ad2"
+        },
+        "profile_sha256": "29ed628c05c3684c3e8f38fe05ee32f322f43789e5d32611464c17110fedd318",
+        "recipe_sha256": "60fa828d75953c7d05de668ec0243234dc9f7fab90cb8dff9879899ab7bacbf7",
+        "input_ids": [
+          "e5-native-fan-source-proof-v1",
+          "openwrt-gpio-buttons-25.12.6-source",
+          "e5-reference-device-tree-v1",
+          "e5-kernel94-inputs",
+          "mt6890-k1-generic-0101",
+          "superconsole-kernel-tools-v31",
+          "fg370-gem6xxx-files-5.15",
+          "e5-gcc15-feature-recipe-v3"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131827.174144,
+        "why": "scbuild clean (failed, evidence evidence/workspace-retention-review/20261201T132624Z)"
+      }
+    },
+    {
+      "job": "er701-rtl8189es-product-20261128t084757z-3535",
+      "target": "er701",
+      "status": "failed",
+      "action": "release",
+      "reason": "Understood unused-label warning promoted to error; corrected native product compiler and integrated MT6990 cohort supersede it.",
+      "workspace_bytes": 1871331328,
+      "has_guest_dir": true,
+      "original_pin": {
+        "at": 1795855677.3037739,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "er701-rtl8189es-product-20261128t084757z-3535-console.log": {
+          "sha256": "6232103211ff9d42b30a290e225a23d1939df40ce006d64fbd4995ea11eeb5da",
+          "bytes": 3640
+        },
+        "er701-rtl8189es-product-20261128t084757z-3535-controller.tar.zst": {
+          "sha256": "47750c65cffc41d701180ac0f5087f9164f25db26f58d2e30408feed40e7bc69",
+          "bytes": 8240
+        },
+        "er701-rtl8189es-product-20261128t084757z-3535-guest.tar.zst": {
+          "sha256": "d857fe3fad133a9af963ca19637c4850e190c79a9e384e7ea58e13471e9748ff",
+          "bytes": 221807
+        },
+        "er701-rtl8189es-product-20261128t084757z-3535-selection.json": {
+          "sha256": "706ed1d1c5b926a799bfe6a0b519d829e90bc6a901b4ef1ab311ffa65e4b77b8",
+          "bytes": 4707
+        },
+        "er701-rtl8189es-product-20261128t084757z-3535-SHA256SUMS": {
+          "sha256": "01f0f7e3578e40717d58796234a295a9e54fc4fedca1ab78777d274e77fbc624",
+          "bytes": 508
+        }
+      },
+      "selected-entries": 28,
+      "reproduction": {
+        "job": "er701-rtl8189es-product-20261128t084757z-3535",
+        "source": {
+          "branch": "codex/rtl8189es-regulatory",
+          "commit": "0af4c7fac90ace4887ac3e1faf4a833a831d8dc1",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+          },
+          "tree": "897ab112870e0f56f18082c812acb1e955c22854"
+        },
+        "profile_sha256": "42429f8e2230876acf293f089d948b48d579923bc47e47286644c3f762f83449",
+        "recipe_sha256": "714107429c7a940c300f4946e7c4a22bd48ccc43e1dc13a0edca212be6977910",
+        "input_ids": [
+          "mt6990-common-source-v1",
+          "er701-source1-native-module-cache-v1",
+          "er701-source1-native-module-cache-origin-v1",
+          "mt6990-common-source-proof-v1",
+          "er701-source-1-cohort",
+          "kernel-rtl8189es-native-tools-v4",
+          "rtl8189es-upstream-81e7b893",
+          "rtl8189es-linux618-api-port-v1"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131830.417417,
+        "why": "scbuild clean (failed, evidence evidence/workspace-retention-review/20261201T132624Z)"
+      }
+    },
+    {
+      "job": "y5-210mu-native-kernel-20261127t224743z-e93a",
+      "target": "y5-210mu",
+      "status": "cancelled",
+      "action": "release",
+      "reason": "Cancelled before compilation; preserve cancellation log/source snapshot and discard any partial immutable-input staging.",
+      "workspace_bytes": 0,
+      "has_guest_dir": false,
+      "original_pin": {
+        "at": 1795819663.519688,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "y5-210mu-native-kernel-20261127t224743z-e93a-console.log": {
+          "sha256": "089747123de9789806ffebdef745af3797c09f23f60c2b56c4ee0a9ca986f7f8",
+          "bytes": 1336
+        },
+        "y5-210mu-native-kernel-20261127t224743z-e93a-controller.tar.zst": {
+          "sha256": "3c7f2c06dc213892435d13e365ed38cc69b61a0f66683217f236b328e2365457",
+          "bytes": 3596
+        },
+        "y5-210mu-native-kernel-20261127t224743z-e93a-guest.tar.zst": {
+          "sha256": "265be8b29d42f14d9cb9f74ebc4330f432d4c8bceb4ca74e5276dd13cd0e9760",
+          "bytes": 430
+        },
+        "y5-210mu-native-kernel-20261127t224743z-e93a-selection.json": {
+          "sha256": "b173f21e79df5ff0dd61c1f4e5b947c5ca7ec0e8a7f0e536fcf4e660e49c8ee4",
+          "bytes": 525
+        },
+        "y5-210mu-native-kernel-20261127t224743z-e93a-SHA256SUMS": {
+          "sha256": "9d6a735522a2c2c3c2704098c20f9d041181b37d65c492415b1af67d772f60b6",
+          "bytes": 504
+        }
+      },
+      "selected-entries": 0,
+      "reproduction": {
+        "job": "y5-210mu-native-kernel-20261127t224743z-e93a",
+        "source": {
+          "branch": "codex/post-alpha-publication",
+          "commit": "ec608c5072c5820b4e1ce843c87898b3cef6a73f",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+          },
+          "tree": "0780f917e2e931f74d49687ffcb29fa27858e443"
+        },
+        "profile_sha256": "5a3d7fcb90aceceb2306b05ab8f1f400e7fd80af4aae10a6ead77b1f6d50f235",
+        "recipe_sha256": "34892b8dd357f21c6c939d299e7afcf8b77ce6a2d9dfb09c5427a5b5f3072efa",
+        "input_ids": [
+          "openwrt-gpio-buttons-25.12.6-source",
+          "e5-kernel94-inputs",
+          "mt6890-k1-generic-0101",
+          "superconsole-kernel-tools-v21",
+          "fg370-gem6xxx-files-5.15",
+          "e5-gcc15-feature-recipe-v3",
+          "y5-installed-board-20261127"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131831.057456,
+        "why": "scbuild clean (failed, evidence evidence/workspace-retention-review/20261201T132624Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-combined-kernel-20261130t025950z-ac8e",
+      "target": "e5-250ma",
+      "status": "succeeded",
+      "action": "release",
+      "reason": "Superseded combined.1 compiler cache; immutable release, exact recipe/environment/CAS inputs and newer active combined.5 suffice.",
+      "workspace_bytes": 4034265088,
+      "has_guest_dir": true,
+      "original_pin": {
+        "at": 1796007590.89675,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "e5-250ma-combined-kernel-20261130t025950z-ac8e-console.log": {
+          "sha256": "c749c7aa0b9b08f96dfddd79cfefc596bad35985556d396b2ca59a22f9d0545c",
+          "bytes": 289619
+        },
+        "e5-250ma-combined-kernel-20261130t025950z-ac8e-controller.tar.zst": {
+          "sha256": "8f3fed3ade22a52bf2256a8ec3efce60e36aeb8cd25a69c930aed91b67830a37",
+          "bytes": 12360
+        },
+        "e5-250ma-combined-kernel-20261130t025950z-ac8e-guest.tar.zst": {
+          "sha256": "414256a408f613a00f90b2b7c541b3d5cb3b929db3104f34bf7c100547afea08",
+          "bytes": 255362
+        },
+        "e5-250ma-combined-kernel-20261130t025950z-ac8e-selection.json": {
+          "sha256": "869bc374062c3da6fb1d37263bf9832a0120580648fc48635652e88fa41acb72",
+          "bytes": 12389
+        },
+        "e5-250ma-combined-kernel-20261130t025950z-ac8e-SHA256SUMS": {
+          "sha256": "d331755e3cea61c5f575265225975bc4ee0503465e159532005fb26970c54b56",
+          "bytes": 512
+        }
+      },
+      "selected-entries": 78,
+      "reproduction": {
+        "job": "e5-250ma-combined-kernel-20261130t025950z-ac8e",
+        "source": {
+          "branch": "codex/e5-ppe-dsa-readiness",
+          "commit": "0345fd14679b90e2c284aa0606dc00e2737c9a71",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+          },
+          "tree": "5598a5d97fd5c865274d4e83574c714679d667a7"
+        },
+        "profile_sha256": "b35030618c0455281aa7116896ab398c7d29cdcab735ec4741fabae9f0d7461f",
+        "recipe_sha256": "60fa828d75953c7d05de668ec0243234dc9f7fab90cb8dff9879899ab7bacbf7",
+        "input_ids": [
+          "e5-native-fan-source-proof-v1",
+          "openwrt-gpio-buttons-25.12.6-source",
+          "e5-reference-device-tree-v1",
+          "e5-kernel94-inputs",
+          "mt6890-k1-generic-0101",
+          "superconsole-kernel-tools-v28",
+          "fg370-gem6xxx-files-5.15",
+          "e5-gcc15-feature-recipe-v3"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131837.323668,
+        "bytes": 4034265088,
+        "release_manifest_sha256": "6df5549a40ffc0a3b3eecc09020aa34f3277525c780cc04a03323c6f7e799a8f",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "mc7510-nft-device-compile-20261129t125925z-46fb",
+      "target": "mc7510",
+      "status": "failed",
+      "action": "release",
+      "reason": "Post-compilation receipt TypeError hashing a Path; corrected a248 compiler published the same consumer/type reference.",
+      "workspace_bytes": 1093640192,
+      "has_guest_dir": true,
+      "original_pin": {
+        "at": 1795957165.217961,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "mc7510-nft-device-compile-20261129t125925z-46fb-console.log": {
+          "sha256": "7182fbc3a8e2859306f86a39e5b112330e25bbbda27a6d01f7bd3e1b371138b1",
+          "bytes": 2030
+        },
+        "mc7510-nft-device-compile-20261129t125925z-46fb-controller.tar.zst": {
+          "sha256": "b18af7d311835c2c4a4069c4e0350bcab9215487df6d7db96c0f74d608617ddb",
+          "bytes": 4141
+        },
+        "mc7510-nft-device-compile-20261129t125925z-46fb-guest.tar.zst": {
+          "sha256": "ac9eb3f6dbf8834653b75b30157fe45292b74b3a3ddef75f8bb71e3adb5172af",
+          "bytes": 46374
+        },
+        "mc7510-nft-device-compile-20261129t125925z-46fb-selection.json": {
+          "sha256": "6f1060ec43336572605a03ec738d8773c5f97dc89ad2ac765f87711791217bc4",
+          "bytes": 4668
+        },
+        "mc7510-nft-device-compile-20261129t125925z-46fb-SHA256SUMS": {
+          "sha256": "87d34810368e6ea0e0f8bf152ec18c0fb3dc05b9a7a35fcd05549f0cf1d51547",
+          "bytes": 516
+        }
+      },
+      "selected-entries": 27,
+      "reproduction": {
+        "job": "mc7510-nft-device-compile-20261129t125925z-46fb",
+        "source": {
+          "branch": "codex/e5-ppe-dsa-readiness",
+          "commit": "8bd889ecd160ae1ae41706ff99e455697bd78463",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+          },
+          "tree": "b2238c134bb680fb14f9e6724a32facc92965c14"
+        },
+        "profile_sha256": "3b24c783bbba13850f24e2500d35a4ba75c3ad90cba85235aea25ee8c2043f78",
+        "recipe_sha256": "28ab6602548427844911121b644df7131e673bdc1306608ccf91c4561e87fe46",
+        "input_ids": [
+          "linux-5.4.238-legacy-nft-reference-v1",
+          "mc7510-signed-kernel-reference-v1",
+          "mc7510-stock-nfnetlink-reference-v1",
+          "legacy-nft-device-tools-v1"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131839.454932,
+        "why": "scbuild clean (failed, evidence evidence/workspace-retention-review/20261201T132624Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-combined-kernel-20261130t144107z-bf25",
+      "target": "e5-250ma",
+      "status": "succeeded",
+      "action": "release",
+      "reason": "Superseded combined.2 compiler cache; immutable release and private ELF/bootstrap capture are already preserved.",
+      "workspace_bytes": 4035756032,
+      "has_guest_dir": true,
+      "original_pin": {
+        "at": 1796049667.2004879,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "e5-250ma-combined-kernel-20261130t144107z-bf25-console.log": {
+          "sha256": "43151acf271a69bf7deba9865a54a82237ba30b7bc89e83a8d8ac2cc54636d8f",
+          "bytes": 289661
+        },
+        "e5-250ma-combined-kernel-20261130t144107z-bf25-controller.tar.zst": {
+          "sha256": "b5d7bcd319b7ac7e739cd1ae3a08e072924e8eb3b134c1442038506dde5a703c",
+          "bytes": 12450
+        },
+        "e5-250ma-combined-kernel-20261130t144107z-bf25-guest.tar.zst": {
+          "sha256": "0d623970161b46f75eae173104471ed9c1d976e53375429c7e48b16463722584",
+          "bytes": 255707
+        },
+        "e5-250ma-combined-kernel-20261130t144107z-bf25-selection.json": {
+          "sha256": "fa9d22c3e301ab6afa49a2676adeee13a88277d834270dadacac4d29052389aa",
+          "bytes": 12545
+        },
+        "e5-250ma-combined-kernel-20261130t144107z-bf25-SHA256SUMS": {
+          "sha256": "0ada60c676be78c9fad16ed16cf66f60f66015099504f3bfdea3af4930d59ad8",
+          "bytes": 512
+        }
+      },
+      "selected-entries": 79,
+      "reproduction": {
+        "job": "e5-250ma-combined-kernel-20261130t144107z-bf25",
+        "source": {
+          "branch": "codex/e5-ppe-dsa-readiness",
+          "commit": "663d3952e25febb0a5bbabead28a70bead079f5a",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+          },
+          "tree": "9a4e144cb6f3ee4fcd637f25da196f939138d6c5"
+        },
+        "profile_sha256": "4f8b79fdbd0bd9f184f42cb118edaea7b2d4ead09421dc7d9f55164d1a41c6d6",
+        "recipe_sha256": "60fa828d75953c7d05de668ec0243234dc9f7fab90cb8dff9879899ab7bacbf7",
+        "input_ids": [
+          "e5-native-fan-source-proof-v1",
+          "openwrt-gpio-buttons-25.12.6-source",
+          "e5-reference-device-tree-v1",
+          "e5-kernel94-inputs",
+          "mt6890-k1-generic-0101",
+          "superconsole-kernel-tools-v30",
+          "fg370-gem6xxx-files-5.15",
+          "e5-gcc15-feature-recipe-v3"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131845.176658,
+        "bytes": 4035756032,
+        "release_manifest_sha256": "201242e95d20c5c3d148996ce64ef70a6334dd30115587f347d7a5a823771025",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "e5-250ma-combined-kernel-20261201t010319z-9647",
+      "target": "e5-250ma",
+      "status": "succeeded",
+      "action": "retain",
+      "reason": "Current active E5 DSA/PPE ingress debugging against the exact hardware-tested combined.5 kernel; retain incremental source/objects until that investigation moves to its successor.",
+      "workspace_bytes": 4036833280,
+      "has_guest_dir": true,
+      "original_pin": {
+        "at": 1796089455.21332,
+        "by": "dee_uk",
+        "reason": "Codex B-PPE-05 combined.5 current engineering original; source/ELF retained for next bidirectional hardware trial; release intent in workspace-retention.json at0b6947c"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": false,
+      "observed-pin": {
+        "at": 1796132039.624429,
+        "by": "dee_uk",
+        "reason": "Codex active B-PPE-05/B-KRN-08 DSA ingress investigation against hardware-tested combined.5; retain current incremental compiler/debug state only until the corrective successor replaces it and needed diagnostics/ELF are preserved. Historical original-build status alone is not a retention reason."
+      }
+    },
+    {
+      "job": "e5-250ma-wed-firmware-compile-20261128t122449z-e20e",
+      "target": "e5-250ma",
+      "status": "failed",
+      "action": "retain",
+      "reason": "Owner explicitly requires parked WED work preserved; no reactivation or reclamation.",
+      "workspace_bytes": 1732788224,
+      "has_guest_dir": true,
+      "original_pin": null,
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": false,
+      "observed-pin": null
+    },
+    {
+      "job": "y5-210mu-native-kernel-20261127t230459z-614a",
+      "target": "y5-210mu",
+      "status": "failed",
+      "action": "release",
+      "reason": "Completed Image/modules, final unknown board-contract metadata failure; corrected native.1 and subsequent Y5 storage cohorts supersede it.",
+      "workspace_bytes": 3969224704,
+      "has_guest_dir": true,
+      "original_pin": {
+        "at": 1795820699.618649,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "y5-210mu-native-kernel-20261127t230459z-614a-console.log": {
+          "sha256": "30d9bacde9587ecd879023e8d1acf045ff292b5ad7f622763551a78c169acbbc",
+          "bytes": 269491
+        },
+        "y5-210mu-native-kernel-20261127t230459z-614a-controller.tar.zst": {
+          "sha256": "3d4ef82bd3b877a19010309d35726c09dbcf0bb86353e0c68d24bbfe1ac9f0cc",
+          "bytes": 3977
+        },
+        "y5-210mu-native-kernel-20261127t230459z-614a-guest.tar.zst": {
+          "sha256": "3270c845eaee669bafd6362c9d3f7dd09e9224c6f9f1654ddac0c41c25bfefda",
+          "bytes": 212897
+        },
+        "y5-210mu-native-kernel-20261127t230459z-614a-selection.json": {
+          "sha256": "d102d740fade8b6f45ea1b4c3d830159e4866d2b942675d60e2b2bda5d06ce96",
+          "bytes": 7853
+        },
+        "y5-210mu-native-kernel-20261127t230459z-614a-SHA256SUMS": {
+          "sha256": "0045209228ec5781fa63f54c93fe59646434c7053f830323bb128775f0f1b710",
+          "bytes": 504
+        }
+      },
+      "selected-entries": 49,
+      "reproduction": {
+        "job": "y5-210mu-native-kernel-20261127t230459z-614a",
+        "source": {
+          "branch": "codex/y5-native-continuation",
+          "commit": "c96b2a1fa5a13a0ef6124c77625defda73e91c1a",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+          },
+          "tree": "507633e9d80c5838909c3cafdeb935356596e77f"
+        },
+        "profile_sha256": "d518582022866dcaea434cea98246a74f0bc68de53e7202ef16deaa9be0630f3",
+        "recipe_sha256": "34892b8dd357f21c6c939d299e7afcf8b77ce6a2d9dfb09c5427a5b5f3072efa",
+        "input_ids": [
+          "openwrt-gpio-buttons-25.12.6-source",
+          "e5-kernel94-inputs",
+          "mt6890-k1-generic-0101",
+          "kernel-y5-native-tools-v1",
+          "fg370-gem6xxx-files-5.15",
+          "e5-gcc15-feature-recipe-v3",
+          "y5-installed-board-20261127"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131850.219337,
+        "why": "scbuild clean (failed, evidence evidence/workspace-retention-review/20261201T132624Z)"
+      }
+    },
+    {
+      "job": "er701-rtl8189es-kernel-20261128t085510z-4ce5",
+      "target": "er701",
+      "status": "failed",
+      "action": "release",
+      "reason": "Completed kernel/modules; capability resolver lacked Netfilter module descriptors. Collection6ceb and clean independent compiler/publication preserved accepted results.",
+      "workspace_bytes": 2892779520,
+      "has_guest_dir": true,
+      "original_pin": {
+        "at": 1795856111.1505558,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "er701-rtl8189es-kernel-20261128t085510z-4ce5-console.log": {
+          "sha256": "64f7fd1a33a010f41f632a94645d0a9887c92b21fdcf8b156fef6e52904e8153",
+          "bytes": 16490
+        },
+        "er701-rtl8189es-kernel-20261128t085510z-4ce5-controller.tar.zst": {
+          "sha256": "55e94bc007ec825b2f12eb9defb49084bdda757d650dde3efed33e3ae337c882",
+          "bytes": 6898
+        },
+        "er701-rtl8189es-kernel-20261128t085510z-4ce5-guest.tar.zst": {
+          "sha256": "ef98071f629ffc1626b502856aca1adfca9eda5578ba0cf82565438ed87e6ae3",
+          "bytes": 249522
+        },
+        "er701-rtl8189es-kernel-20261128t085510z-4ce5-selection.json": {
+          "sha256": "458026f3571aacc56d98fb42fc947dee7f81a80b25c253dd9560b04ee60b4c64",
+          "bytes": 5098
+        },
+        "er701-rtl8189es-kernel-20261128t085510z-4ce5-SHA256SUMS": {
+          "sha256": "2fee82b3218f66a06339fc95480ef848c2b34edfbd9272d7dcd164135ac8ce76",
+          "bytes": 504
+        }
+      },
+      "selected-entries": 31,
+      "reproduction": {
+        "job": "er701-rtl8189es-kernel-20261128t085510z-4ce5",
+        "source": {
+          "branch": "codex/rtl8189es-regulatory",
+          "commit": "7c2c3a0df891c529e7b9608586b16270645c3080",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+          },
+          "tree": "1df1a0d93fc9cda82f2ce25576bf4b3ccc826fd1"
+        },
+        "profile_sha256": "6a59aa257ff20d4355609cf886c0e37fcf261693c7fbf556ed92af906a5c40f0",
+        "recipe_sha256": "8d0e21bdb9d2da4e0a377be796641d62ed843a8afc3b175c839417793fb83728",
+        "input_ids": [
+          "mt6990-common-source-v1",
+          "er701-kernel3-original-config-v1",
+          "kernel-rtl8189es-integrated-tools-v1",
+          "rtl8189es-upstream-81e7b893",
+          "rtl8189es-linux618-api-port-v1"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131854.715759,
+        "why": "scbuild clean (failed, evidence evidence/workspace-retention-review/20261201T132624Z)"
+      }
+    },
+    {
+      "job": "mc7510-nft-firewall-compile-20261129t134850z-e97c",
+      "target": "mc7510",
+      "status": "failed",
+      "action": "release",
+      "reason": "Missing generated layout-probe target; subsequent full firewall compiler/module assembly preserve the useful results.",
+      "workspace_bytes": 1222402048,
+      "has_guest_dir": true,
+      "original_pin": {
+        "at": 1795960130.867651,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "mc7510-nft-firewall-compile-20261129t134850z-e97c-console.log": {
+          "sha256": "744c486ca2444aa26724691d2f5889479c22a3c9cc7904fc6ccbb47b29b18650",
+          "bytes": 2550
+        },
+        "mc7510-nft-firewall-compile-20261129t134850z-e97c-controller.tar.zst": {
+          "sha256": "a9e64313655a29bba73c6ead65b9d027ef64282ea4d4ca376d48224bce2847cf",
+          "bytes": 4500
+        },
+        "mc7510-nft-firewall-compile-20261129t134850z-e97c-guest.tar.zst": {
+          "sha256": "f225624af269a6f4144e5445000f098a97888758e6960edc4dcdd89df1b9bf2c",
+          "bytes": 62519
+        },
+        "mc7510-nft-firewall-compile-20261129t134850z-e97c-selection.json": {
+          "sha256": "4ba54474ceb278eeb8d16fd5f0bdf5c2d8d93f13fb7e185abc989bf25d446338",
+          "bytes": 19629
+        },
+        "mc7510-nft-firewall-compile-20261129t134850z-e97c-SHA256SUMS": {
+          "sha256": "df72ae3e872f3572058ea5906fa6aa887ebc94ccb7acccd9b74dcda8c82afafd",
+          "bytes": 524
+        }
+      },
+      "selected-entries": 122,
+      "reproduction": {
+        "job": "mc7510-nft-firewall-compile-20261129t134850z-e97c",
+        "source": {
+          "branch": "codex/e5-ppe-dsa-readiness",
+          "commit": "59072c9825fea1fdb1a749df1ef829d6f328d953",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+          },
+          "tree": "6b03a2e0d1dc160f148b8c621d73dfb57f39ab0c"
+        },
+        "profile_sha256": "2a589fc443101f00b54d96dfe4dca3f539d90b74fe1faf1f63b3c84015e96902",
+        "recipe_sha256": "d2c2b00ceef9ec4dfeb8a1b004a4bec624dc78d5ad1b81f848b8ebc37271743f",
+        "input_ids": [
+          "linux-5.4.238-legacy-nft-reference-v1",
+          "mc7510-signed-kernel-reference-v1",
+          "mc7510-stock-nfnetlink-reference-v1",
+          "mc7510-stock-netfilter-providers-v1",
+          "mc7510-nft-set-patches-v1",
+          "legacy-nft-firewall-tools-v1"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131857.0538619,
+        "why": "scbuild clean (failed, evidence evidence/workspace-retention-review/20261201T132624Z)"
+      }
+    },
+    {
+      "job": "er701-rtl8189es-compile-20261128t043448z-e8d5",
+      "target": "er701",
+      "status": "failed",
+      "action": "release",
+      "reason": "Missing cfg80211 provider in the initial reference; corrected selectable native RTL8189ES stack and integrated cohort supersede it.",
+      "workspace_bytes": 2869088256,
+      "has_guest_dir": true,
+      "original_pin": {
+        "at": 1795840488.7949052,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "er701-rtl8189es-compile-20261128t043448z-e8d5-console.log": {
+          "sha256": "562a0f5303a78b92e310eb1d2c40821e6120b3bf198b73b5a7109723b315d452",
+          "bytes": 3127
+        },
+        "er701-rtl8189es-compile-20261128t043448z-e8d5-controller.tar.zst": {
+          "sha256": "f381aad57ac241efd245ff167209abca7f6a47e14a5b1b50816955a23faed315",
+          "bytes": 6870
+        },
+        "er701-rtl8189es-compile-20261128t043448z-e8d5-guest.tar.zst": {
+          "sha256": "fd1f58eddcc0cce1830323e48fbf089e8a2fafcba1b39651b7f46c3f4cc533ca",
+          "bytes": 242101
+        },
+        "er701-rtl8189es-compile-20261128t043448z-e8d5-selection.json": {
+          "sha256": "d2e8a5ce032cd1f5bde863fc28c5f9fdc73734bef0767b8a9cf08f07b61948d6",
+          "bytes": 6978
+        },
+        "er701-rtl8189es-compile-20261128t043448z-e8d5-SHA256SUMS": {
+          "sha256": "a3ebac3abdc23a50b0dbc056675eb6efd8e9e8373cf3e72fe8285458b32623b8",
+          "bytes": 508
+        }
+      },
+      "selected-entries": 43,
+      "reproduction": {
+        "job": "er701-rtl8189es-compile-20261128t043448z-e8d5",
+        "source": {
+          "branch": "codex/rtl8189es-kernel-feature",
+          "commit": "8e2deefb5a6e839d7d3e275f541b4c7f43ec8d49",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+          },
+          "tree": "a473e11bcae4baadd9e5c808fa11b0f963fb8a29"
+        },
+        "profile_sha256": "90b0dd543477160dfabed255a6675182006b5b003baa428c531861a00d8cf339",
+        "recipe_sha256": "506630784f835098d06a6b2f5ed2cbad28bf6262852d5a2897302adfdecb36bb",
+        "input_ids": [
+          "mt6990-common-source-v1",
+          "er701-kernel3-original-config-v1",
+          "mt6990-common-source-proof-v1",
+          "superconsole-kernel-tools-v18",
+          "mt6990-common-source-tools-v1",
+          "er701-6.18.44-sc-crc.1",
+          "kernel-rtl8189es-api-tools-v1",
+          "kernel-rtl8189es-api-tools-v1",
+          "rtl8189es-upstream-81e7b893",
+          "rtl8189es-linux618-api-port-v1"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131860.560267,
+        "why": "scbuild clean (failed, evidence evidence/workspace-retention-review/20261201T132624Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-common-variant-20261127t171309z-719a",
+      "target": "e5-250ma",
+      "status": "failed",
+      "action": "release",
+      "reason": "Declared modem preimage refused before compilation; corrected common MT6890 source and later frozen cohorts supersede it.",
+      "workspace_bytes": 3470442496,
+      "has_guest_dir": true,
+      "original_pin": {
+        "at": 1795799589.992838,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "e5-250ma-common-variant-20261127t171309z-719a-console.log": {
+          "sha256": "2609a3cdd8061a5975a74359cd48571f676a067d964b134d183674d1d384d5ed",
+          "bytes": 2856
+        },
+        "e5-250ma-common-variant-20261127t171309z-719a-controller.tar.zst": {
+          "sha256": "ac46eb15c791e431364d6240f6bc8fe9e8b3afe2a82a2201ce013e422c4468e2",
+          "bytes": 4871
+        },
+        "e5-250ma-common-variant-20261127t171309z-719a-guest.tar.zst": {
+          "sha256": "6c7e8468ec08ae06f287f078af38fa368080476b02e730defa720390b61afbd9",
+          "bytes": 6786
+        },
+        "e5-250ma-common-variant-20261127t171309z-719a-selection.json": {
+          "sha256": "6ab2ba7be58bfc143329fc8cf6237473f8b047e5192adefdaabd38ba36a78e42",
+          "bytes": 2725
+        },
+        "e5-250ma-common-variant-20261127t171309z-719a-SHA256SUMS": {
+          "sha256": "0897dedac027968b8d6936da67e7c9973d7ca47a0d269f641391c55cd9aa6969",
+          "bytes": 508
+        }
+      },
+      "selected-entries": 15,
+      "reproduction": {
+        "job": "e5-250ma-common-variant-20261127t171309z-719a",
+        "source": {
+          "branch": "codex/b-krn-01-inputs",
+          "commit": "b7c866d8ed5646bb027b1624648d0b44a9476739",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+          },
+          "tree": "60353a494324236fc815342f7b8f46ab72fd008c"
+        },
+        "profile_sha256": "1db351ea7d54ed018379a1c20aa26c10ce024ffe7912db7a91ae3b9b3f180c2f",
+        "recipe_sha256": "b3986d26d7a4d1fc01248873af886b947c65e4aab2478043e76e89ded1c9fc7f",
+        "input_ids": [
+          "openwrt-gpio-buttons-25.12.6-source",
+          "e5-reference-device-tree-v1",
+          "e5-kernel94-inputs",
+          "mt6890-k1-generic-0101",
+          "superconsole-kernel-tools-v19",
+          "fg370-gem6xxx-files-5.15",
+          "e5-gcc15-feature-recipe-v3"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131865.245266,
+        "why": "scbuild clean (failed, evidence evidence/workspace-retention-review/20261201T132624Z)"
+      }
+    },
+    {
+      "job": "er701-integrated-kernel-20261129t104849z-ea8e",
+      "target": "er701",
+      "status": "failed",
+      "action": "release",
+      "reason": "Native wireless feature metadata selection mismatch after compilation; corrected integrated5b81/961b reproduce and publish the cohort.",
+      "workspace_bytes": 2821218304,
+      "has_guest_dir": true,
+      "original_pin": {
+        "at": 1795949329.7008991,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "er701-integrated-kernel-20261129t104849z-ea8e-console.log": {
+          "sha256": "f8108dcad683f626ba12f4c3c5d185eed5b92e698d4cc2b8bc80611d507c610f",
+          "bytes": 1271
+        },
+        "er701-integrated-kernel-20261129t104849z-ea8e-controller.tar.zst": {
+          "sha256": "4f63cc556f6e0c29c99ec84cbc2ac6818fd0852d9b4a2b778cdd92927c2237d8",
+          "bytes": 6918
+        },
+        "er701-integrated-kernel-20261129t104849z-ea8e-guest.tar.zst": {
+          "sha256": "e84732722646533d15b7b5712c71b24dd1252ff6adf164cb5bc3158e579aad2e",
+          "bytes": 234243
+        },
+        "er701-integrated-kernel-20261129t104849z-ea8e-selection.json": {
+          "sha256": "5f2cbbc42f981bd0a5be6cc8fc285894542439aa601c74bbeba489e2dd9fe7bc",
+          "bytes": 4805
+        },
+        "er701-integrated-kernel-20261129t104849z-ea8e-SHA256SUMS": {
+          "sha256": "472f89b63d57ccd157e80c2f6bf62f2915adfbcc4d3fe52e616340d21fc978e6",
+          "bytes": 508
+        }
+      },
+      "selected-entries": 29,
+      "reproduction": {
+        "job": "er701-integrated-kernel-20261129t104849z-ea8e",
+        "source": {
+          "branch": "codex/mt6990-integrated-source",
+          "commit": "7d1cb17e2ae9eb1d612e7ac2e215ecabeabb0c9b",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-mt6990-integrated-source"
+          },
+          "tree": "7484d306b927fb6af940d9ec4ba152e65128724a"
+        },
+        "profile_sha256": "6dddf39c6a090964b6e157b75d9bde4f5148151e3a88185fdb841829a79b863f",
+        "recipe_sha256": "40ab23d65ab6049ca8f5524836216a5eec5a17877d3c72402b379562e3fa3c04",
+        "input_ids": [
+          "mt6990-integrated-source-v1",
+          "er701-kernel3-original-config-v1",
+          "kernel-mt6990-integrated-kernel-tools-v1"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131869.056287,
+        "why": "scbuild clean (failed, evidence evidence/workspace-retention-review/20261201T132624Z)"
+      }
+    },
+    {
+      "job": "er701-integrated-kernel-20261129t114832z-5b81",
+      "target": "er701",
+      "status": "succeeded",
+      "action": "release",
+      "reason": "No current incremental compiler work; integrated.1 release, native debug ELF/source inventory and required native-match headers already preserved in CAS.",
+      "workspace_bytes": 2821906432,
+      "has_guest_dir": true,
+      "original_pin": {
+        "at": 1795952912.858712,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "er701-integrated-kernel-20261129t114832z-5b81-console.log": {
+          "sha256": "704a8521c654307daa1eee4dcab5cde16794519d316022cc3c91f58a65d8c5a8",
+          "bytes": 1326
+        },
+        "er701-integrated-kernel-20261129t114832z-5b81-controller.tar.zst": {
+          "sha256": "7a87f6d60a77eb0685f95270a7546eb45bfa5c5ff6956ea8d4924a62fbecf05c",
+          "bytes": 8467
+        },
+        "er701-integrated-kernel-20261129t114832z-5b81-guest.tar.zst": {
+          "sha256": "807f0809dc4c7df96e37da65937bb62fd0cf89f9cd5bce5e9a26a1fca74240c3",
+          "bytes": 235352
+        },
+        "er701-integrated-kernel-20261129t114832z-5b81-selection.json": {
+          "sha256": "d34957d0704776e29413f47d2fa568dd9333027302006b1ff057e221807f2528",
+          "bytes": 5448
+        },
+        "er701-integrated-kernel-20261129t114832z-5b81-SHA256SUMS": {
+          "sha256": "f2da546e3b4885384f5f531bb6e2b808f8e378217110074d7e07a6f99470495d",
+          "bytes": 508
+        }
+      },
+      "selected-entries": 33,
+      "reproduction": {
+        "job": "er701-integrated-kernel-20261129t114832z-5b81",
+        "source": {
+          "branch": "codex/mt6990-integrated-source",
+          "commit": "f3a05fd152def82a9ff0ab6a7d3fbbedc1ca8a00",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-mt6990-integrated-source"
+          },
+          "tree": "94b9d77a390ce27caf6355be418f3719e25c23f5"
+        },
+        "profile_sha256": "b10a686fdd18705232b4a4abde08e986682ed53c760d910599f89c7724a51462",
+        "recipe_sha256": "9eec2985f82464624a05d89a85e9c1a22709212496d57742eefcbb45cf891ef6",
+        "input_ids": [
+          "mt6990-integrated-source-v1",
+          "er701-kernel3-original-config-v1",
+          "kernel-mt6990-integrated-kernel-tools-v2"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131873.284065,
+        "bytes": 2821906432,
+        "release_manifest_sha256": "3cab4b67cf6c6a996f5f4bbd53afcad4ad4bb5844f4e7967cdc3c1ef3910ce3d",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "y5-210mu-common-variant-20261127t171310z-c5ec",
+      "target": "y5-210mu",
+      "status": "failed",
+      "action": "release",
+      "reason": "Declared modem preimage refused before compilation; corrected common MT6890/Y5 source and storage cohorts supersede it.",
+      "workspace_bytes": 3470200832,
+      "has_guest_dir": true,
+      "original_pin": {
+        "at": 1795799590.616161,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "y5-210mu-common-variant-20261127t171310z-c5ec-console.log": {
+          "sha256": "f66fb3c4d1e02cb99028789bfe2e50210b1e9a8d517d06b3b870c6bdd08be0f8",
+          "bytes": 2805
+        },
+        "y5-210mu-common-variant-20261127t171310z-c5ec-controller.tar.zst": {
+          "sha256": "a4adcce0c3bb91f68f7c75f9c3156edc66471f64ccd3056845cba1eb001529e1",
+          "bytes": 3544
+        },
+        "y5-210mu-common-variant-20261127t171310z-c5ec-guest.tar.zst": {
+          "sha256": "3d94534a130e7f3af9fd2c1c4025eee853d0a027e0bae184940d3ffc6f422062",
+          "bytes": 6629
+        },
+        "y5-210mu-common-variant-20261127t171310z-c5ec-selection.json": {
+          "sha256": "332d8fee8b08d43b99d21fc4298e5fb6e50f16902854fe50d0140cb11b4825e4",
+          "bytes": 2725
+        },
+        "y5-210mu-common-variant-20261127t171310z-c5ec-SHA256SUMS": {
+          "sha256": "0f838900d4741553ec704dface9dde727d6aff37b96e26c14bfd3fc230be5752",
+          "bytes": 508
+        }
+      },
+      "selected-entries": 15,
+      "reproduction": {
+        "job": "y5-210mu-common-variant-20261127t171310z-c5ec",
+        "source": {
+          "branch": "codex/b-krn-01-inputs",
+          "commit": "b7c866d8ed5646bb027b1624648d0b44a9476739",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+          },
+          "tree": "60353a494324236fc815342f7b8f46ab72fd008c"
+        },
+        "profile_sha256": "3ed2ad1c6b8dc914c6902514e674336a5266a7174b8d8841bb6c2a470f7fdddc",
+        "recipe_sha256": "830ce4f97eabf408fd23491b06064cf06b364d674ec572667e7384b0a2735111",
+        "input_ids": [
+          "openwrt-gpio-buttons-25.12.6-source",
+          "e5-kernel94-inputs",
+          "mt6890-k1-generic-0101",
+          "superconsole-kernel-tools-v19",
+          "fg370-gem6xxx-files-5.15",
+          "e5-gcc15-feature-recipe-v3"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131878.7297852,
+        "why": "scbuild clean (failed, evidence evidence/workspace-retention-review/20261201T132624Z)"
+      }
+    },
+    {
+      "job": "y5-210mu-native-kernel-20261127t225011z-b908",
+      "target": "y5-210mu",
+      "status": "cancelled",
+      "action": "release",
+      "reason": "Cancelled before compilation; preserve cancellation log/source snapshot and discard any partial immutable-input staging.",
+      "workspace_bytes": 0,
+      "has_guest_dir": true,
+      "original_pin": {
+        "at": 1795819811.470291,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "y5-210mu-native-kernel-20261127t225011z-b908-console.log": {
+          "sha256": "03dba72e86adbf11766b345fa11f14f5660c7ede2a9239f87f434e3a2299823e",
+          "bytes": 7805
+        },
+        "y5-210mu-native-kernel-20261127t225011z-b908-controller.tar.zst": {
+          "sha256": "070a425db4fb5e3916a68e55717035aec0b9429891c74099486fc5b6d364efbd",
+          "bytes": 3816
+        },
+        "y5-210mu-native-kernel-20261127t225011z-b908-guest.tar.zst": {
+          "sha256": "e67cb8d76b2bcc18853bb6b139374a3f10992217fcd71bd3b97cb1d0c03e2cbb",
+          "bytes": 1570
+        },
+        "y5-210mu-native-kernel-20261127t225011z-b908-selection.json": {
+          "sha256": "842ec61ade761f034921defebf14f79964e113e2338b6dff3c076cf76e3ba76e",
+          "bytes": 784
+        },
+        "y5-210mu-native-kernel-20261127t225011z-b908-SHA256SUMS": {
+          "sha256": "b5bab1f81f4b0b6124c128d67f727c063bd7eb208ba90974911e721edb6105b3",
+          "bytes": 504
+        }
+      },
+      "selected-entries": 2,
+      "reproduction": {
+        "job": "y5-210mu-native-kernel-20261127t225011z-b908",
+        "source": {
+          "branch": "codex/post-alpha-publication",
+          "commit": "2547643583c17746c6f5544664dfdb639a067522",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+          },
+          "tree": "f2762f6bbd0a6fba216c3f9ace3848651c4b7ad4"
+        },
+        "profile_sha256": "287a157d10636e633013fa342bc31ac1fbf32cfa8449e717bd3a6e59ec2f83c0",
+        "recipe_sha256": "34892b8dd357f21c6c939d299e7afcf8b77ce6a2d9dfb09c5427a5b5f3072efa",
+        "input_ids": [
+          "openwrt-gpio-buttons-25.12.6-source",
+          "e5-kernel94-inputs",
+          "mt6890-k1-generic-0101",
+          "kernel-y5-native-tools-v1",
+          "fg370-gem6xxx-files-5.15",
+          "e5-gcc15-feature-recipe-v3",
+          "y5-installed-board-20261127"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131879.786601,
+        "why": "scbuild clean (failed, evidence evidence/workspace-retention-review/20261201T132624Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-dsa-e5-20261127t171311z-d946",
+      "target": "e5-250ma",
+      "status": "cancelled",
+      "action": "release",
+      "reason": "Cancelled before compilation; preserve cancellation log/source snapshot and discard any partial immutable-input staging.",
+      "workspace_bytes": 0,
+      "has_guest_dir": false,
+      "original_pin": {
+        "at": 1795799591.25381,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "e5-250ma-dsa-e5-20261127t171311z-d946-console.log": {
+          "sha256": "0ce11a8b04ae39b3c62378a655b847da0fa06097cf1460095f9bd2a4d1384351",
+          "bytes": 682
+        },
+        "e5-250ma-dsa-e5-20261127t171311z-d946-controller.tar.zst": {
+          "sha256": "8031cbd34ba6d6d0ec7bc9ed72334f4d99c02cbcddd92f8fa8cbaec093cde53d",
+          "bytes": 4435
+        },
+        "e5-250ma-dsa-e5-20261127t171311z-d946-guest.tar.zst": {
+          "sha256": "1b31642b25cdb614af65da8c866c82a696e13f84ce99aa4e03bbf4ea703a2590",
+          "bytes": 424
+        },
+        "e5-250ma-dsa-e5-20261127t171311z-d946-selection.json": {
+          "sha256": "fb9658e061ccd5d1b4c4ec19d42ab65422d216938b9309e4bc3e923834ef2681",
+          "bytes": 518
+        },
+        "e5-250ma-dsa-e5-20261127t171311z-d946-SHA256SUMS": {
+          "sha256": "5a16ae88d23630431e5d2f6d75d638eaf60e178a110a23f2cf2325fe5df401e6",
+          "bytes": 476
+        }
+      },
+      "selected-entries": 0,
+      "reproduction": {
+        "job": "e5-250ma-dsa-e5-20261127t171311z-d946",
+        "source": {
+          "branch": "codex/b-krn-01-inputs",
+          "commit": "b7c866d8ed5646bb027b1624648d0b44a9476739",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+          },
+          "tree": "60353a494324236fc815342f7b8f46ab72fd008c"
+        },
+        "profile_sha256": "1db351ea7d54ed018379a1c20aa26c10ce024ffe7912db7a91ae3b9b3f180c2f",
+        "recipe_sha256": "593f1d2ae674e2b856018a127629b12f912c858f84d8a68567a8edfaf5207280",
+        "input_ids": [
+          "openwrt-gpio-buttons-25.12.6-source",
+          "e5-reference-device-tree-v1",
+          "e5-kernel94-inputs",
+          "mt6890-k1-generic-0101",
+          "superconsole-kernel-tools-v19",
+          "fg370-gem6xxx-files-5.15",
+          "e5-gcc15-feature-recipe-v3"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131880.43309,
+        "why": "scbuild clean (failed, evidence evidence/workspace-retention-review/20261201T132624Z)"
+      }
+    },
+    {
+      "job": "mc7510-nft-source-compile-20261129t120115z-6aea",
+      "target": "mc7510",
+      "status": "failed",
+      "action": "release",
+      "reason": "Native export parser envelope assumption; corrected source/compiler01ed and later retained-kernel module qualification supersede it.",
+      "workspace_bytes": 1080811520,
+      "has_guest_dir": true,
+      "original_pin": {
+        "at": 1795953675.1868942,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "mc7510-nft-source-compile-20261129t120115z-6aea-console.log": {
+          "sha256": "e8ecc53e934382eb7fa92741abece7fc7aea51e1612b5c8ddd5d608add9fb0a1",
+          "bytes": 1919
+        },
+        "mc7510-nft-source-compile-20261129t120115z-6aea-controller.tar.zst": {
+          "sha256": "01610f36dea4d070be764caff1d00ffc82db655f2a23d8b21dab868887d804b3",
+          "bytes": 4154
+        },
+        "mc7510-nft-source-compile-20261129t120115z-6aea-guest.tar.zst": {
+          "sha256": "815bad7c83d146c55cbdbde8981afd4d28056d2ca4cc8263211a80dcd20f1efc",
+          "bytes": 42269
+        },
+        "mc7510-nft-source-compile-20261129t120115z-6aea-selection.json": {
+          "sha256": "ec6d7d1c59a7e4ae978a23d96a892cada6e6b2ebcb02e2a3cad67903481e952a",
+          "bytes": 3062
+        },
+        "mc7510-nft-source-compile-20261129t120115z-6aea-SHA256SUMS": {
+          "sha256": "20f4d23ed593c5587b0b51a3ee02522d8e235b975af46b0c94d76c5e87df98c4",
+          "bytes": 516
+        }
+      },
+      "selected-entries": 17,
+      "reproduction": {
+        "job": "mc7510-nft-source-compile-20261129t120115z-6aea",
+        "source": {
+          "branch": "codex/mc7510-official-source",
+          "commit": "83c3c9d7b9fa9d245157c2b3de5b14beaf08a985",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-mc7510-official-source"
+          },
+          "tree": "f2245e7a1e71e1640b909b1ca7cee4b46a37a82d"
+        },
+        "profile_sha256": "58c7b06c4841de76e88728745f6209944e93c0c82d34be73303b802684519075",
+        "recipe_sha256": "23c3461c6b47a674860ba186e741798b8ee4eba61a3aa261121b1d6f488c9bb7",
+        "input_ids": [
+          "linux-5.4.238-legacy-nft-reference-v1",
+          "mc7510-signed-kernel-reference-v1",
+          "mc7510-stock-nfnetlink-reference-v1",
+          "legacy-nft-source-tools-v1"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131882.6937642,
+        "why": "scbuild clean (failed, evidence evidence/workspace-retention-review/20261201T132624Z)"
+      }
+    },
+    {
+      "job": "mc7510-nft-source-compile-20261129t115925z-a6d8",
+      "target": "mc7510",
+      "status": "failed",
+      "action": "release",
+      "reason": "Understood Kbuild preparation failure; corrected source/compiler01ed and later retained-kernel module qualification supersede it.",
+      "workspace_bytes": 1066893312,
+      "has_guest_dir": true,
+      "original_pin": {
+        "at": 1795953565.196845,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "mc7510-nft-source-compile-20261129t115925z-a6d8-console.log": {
+          "sha256": "da1fc017fdcbe21204a717cd0fe258dc67b8b98d1f1390b3873bb3d682c8d743",
+          "bytes": 2088
+        },
+        "mc7510-nft-source-compile-20261129t115925z-a6d8-controller.tar.zst": {
+          "sha256": "36a92afba689a942448192a7e9b882515f2d62b1b12cfd92f7de923b7a9a6c72",
+          "bytes": 4387
+        },
+        "mc7510-nft-source-compile-20261129t115925z-a6d8-guest.tar.zst": {
+          "sha256": "094d144b8b148b564e8967fe2e6a68e9de4070c7b28add38b87be19965d50cc2",
+          "bytes": 40547
+        },
+        "mc7510-nft-source-compile-20261129t115925z-a6d8-selection.json": {
+          "sha256": "257573d6b7ef0b37fc1d14259b84dc7686e9133ba43165a821617c9426845c09",
+          "bytes": 2735
+        },
+        "mc7510-nft-source-compile-20261129t115925z-a6d8-SHA256SUMS": {
+          "sha256": "f740f9023a092b1d64cf3fbae30e65ff801a9c7e528bac59a878548cc9ecde5d",
+          "bytes": 516
+        }
+      },
+      "selected-entries": 15,
+      "reproduction": {
+        "job": "mc7510-nft-source-compile-20261129t115925z-a6d8",
+        "source": {
+          "branch": "codex/mc7510-official-source",
+          "commit": "86e5c27198e5ef99f78f6e588296445664a1b726",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-mc7510-official-source"
+          },
+          "tree": "d4ae2f10e9405666bc8936b15611c9026a441dd6"
+        },
+        "profile_sha256": "257c5a51a13c17bcf4430956c1c079fc5c9fd57742dabd49e23c827ec0d273e0",
+        "recipe_sha256": "23c3461c6b47a674860ba186e741798b8ee4eba61a3aa261121b1d6f488c9bb7",
+        "input_ids": [
+          "linux-5.4.238-legacy-nft-reference-v1",
+          "mc7510-signed-kernel-reference-v1",
+          "mc7510-stock-nfnetlink-reference-v1",
+          "legacy-nft-source-tools-v1"
+        ],
+        "environment": {
+          "arch": "aarch64",
+          "builder": "mmdebstrap",
+          "distribution": "debian",
+          "id": "debian-13-openwrt",
+          "keyring": "/usr/share/keyrings/debian-archive-keyring.gpg",
+          "mirror": "https://snapshot.debian.org/archive/debian/20261125T000000Z",
+          "packages": [
+            "build-essential",
+            "clang",
+            "flex",
+            "bison",
+            "g++",
+            "gawk",
+            "gettext",
+            "git",
+            "libncurses-dev",
+            "libssl-dev",
+            "libelf-dev",
+            "zlib1g-dev",
+            "python3",
+            "python3-dev",
+            "python3-setuptools",
+            "python3-pyelftools",
+            "rsync",
+            "swig",
+            "unzip",
+            "file",
+            "wget",
+            "curl",
+            "ca-certificates",
+            "gnupg",
+            "perl",
+            "time",
+            "xz-utils",
+            "zstd",
+            "bzip2",
+            "patch",
+            "diffutils",
+            "findutils",
+            "procps",
+            "util-linux",
+            "less",
+            "quilt"
+          ],
+          "purpose": "OpenWrt 25.12 build host (SDK, package and image builds)",
+          "release": "13 (trixie)",
+          "rootfs": "env-debian-13-openwrt-rootfs",
+          "snapshot": "20261125T000000Z",
+          "suite": "trixie"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131885.100388,
+        "why": "scbuild clean (failed, evidence evidence/workspace-retention-review/20261201T132624Z)"
+      }
+    },
+    {
+      "job": "er701-common-kernel-20261127t164746z-1aa9",
+      "target": "er701",
+      "status": "failed",
+      "action": "release",
+      "reason": "Undeclared CONFIG_GENKSYMS transition gate refusal; subsequent declared MT6990 configurations and integrated cohort supersede it.",
+      "workspace_bytes": 1782964224,
+      "has_guest_dir": true,
+      "original_pin": {
+        "at": 1795798066.290978,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "er701-common-kernel-20261127t164746z-1aa9-console.log": {
+          "sha256": "756a69003f6c95edbe3581fb149f149e7b515d539898154a233e972933a6bcfd",
+          "bytes": 3464
+        },
+        "er701-common-kernel-20261127t164746z-1aa9-controller.tar.zst": {
+          "sha256": "6cc48af8cb82ac2a00335002b9bd8243dcc1c16ad32d31e907a38a9672e31db5",
+          "bytes": 4441
+        },
+        "er701-common-kernel-20261127t164746z-1aa9-guest.tar.zst": {
+          "sha256": "d74898c7a70b34af0216e99b8a87be29a39e02a24eaa12636c1bbdb704db455e",
+          "bytes": 42235
+        },
+        "er701-common-kernel-20261127t164746z-1aa9-selection.json": {
+          "sha256": "e166330838346143a6dc50c3f62a18274f148318f5b3fd7517002293c4159f21",
+          "bytes": 1469
+        },
+        "er701-common-kernel-20261127t164746z-1aa9-SHA256SUMS": {
+          "sha256": "0f07ada8c08314acbfa7c77c95d8af01ffc21883105dd2eb160986be37a7d622",
+          "bytes": 492
+        }
+      },
+      "selected-entries": 7,
+      "reproduction": {
+        "job": "er701-common-kernel-20261127t164746z-1aa9",
+        "source": {
+          "branch": "codex/b-krn-01-inputs",
+          "commit": "659caacf11a05e28d6be7b48ef650f8d316971f9",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+          },
+          "tree": "45ea776bbe03a6299f3b6185786099f50ad0bd5a"
+        },
+        "profile_sha256": "7e41add93f955066bee487ea2462808caa5cc15574fb4463b6cdd31789bc7008",
+        "recipe_sha256": "f51257661c18aa5acdeb2d43074bf80569537fd453cf6a5703b619c1a8efc099",
+        "input_ids": [
+          "er701-kernel3-inputs",
+          "superconsole-kernel-tools-v17"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131888.4111848,
+        "why": "scbuild clean (failed, evidence evidence/workspace-retention-review/20261201T132624Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-combined-kernel-20261130t143924z-f78e",
+      "target": "e5-250ma",
+      "status": "failed",
+      "action": "release",
+      "reason": "Misleading indentation in the KR-13 regression fixture; corrected combined.2 and later hardware-booted combined.5 supersede it.",
+      "workspace_bytes": 3488067584,
+      "has_guest_dir": true,
+      "original_pin": {
+        "at": 1796049564.477498,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "e5-250ma-combined-kernel-20261130t143924z-f78e-console.log": {
+          "sha256": "bfc8953d637f0ab71e8903fd08e16c311182004e89fc9cef6b54ca5bb4d343b6",
+          "bytes": 3212
+        },
+        "e5-250ma-combined-kernel-20261130t143924z-f78e-controller.tar.zst": {
+          "sha256": "5248e2c2143aad5bd61efc278be2149b438368a2a854360c90de2dfd3b1ebb00",
+          "bytes": 8196
+        },
+        "e5-250ma-combined-kernel-20261130t143924z-f78e-guest.tar.zst": {
+          "sha256": "e148fa1167e056f9d0d1491e82e637115ccd5473a1f034ffb62b633fdadd9ce4",
+          "bytes": 13480
+        },
+        "e5-250ma-combined-kernel-20261130t143924z-f78e-selection.json": {
+          "sha256": "8f7a31b2dcbfca92d65a0908d994cabd9f853314282a2492414ce3d91caeb750",
+          "bytes": 5333
+        },
+        "e5-250ma-combined-kernel-20261130t143924z-f78e-SHA256SUMS": {
+          "sha256": "4b66bf8693a82769067019dff57393b895b0e3e121a18cc3552f6adcab36a99d",
+          "bytes": 512
+        }
+      },
+      "selected-entries": 32,
+      "reproduction": {
+        "job": "e5-250ma-combined-kernel-20261130t143924z-f78e",
+        "source": {
+          "branch": "codex/e5-ppe-dsa-readiness",
+          "commit": "fa88cb147d24c3dd593e6ff30ac88cdecf794817",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+          },
+          "tree": "2890a7ac462550db5fc9bb75efa4f710ce388ee7"
+        },
+        "profile_sha256": "ba590a7dea53add2103cf07355d3e71d0eae8c79265290ca98c5de2f227ac621",
+        "recipe_sha256": "60fa828d75953c7d05de668ec0243234dc9f7fab90cb8dff9879899ab7bacbf7",
+        "input_ids": [
+          "e5-native-fan-source-proof-v1",
+          "openwrt-gpio-buttons-25.12.6-source",
+          "e5-reference-device-tree-v1",
+          "e5-kernel94-inputs",
+          "mt6890-k1-generic-0101",
+          "superconsole-kernel-tools-v29",
+          "fg370-gem6xxx-files-5.15",
+          "e5-gcc15-feature-recipe-v3"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131893.1961899,
+        "why": "scbuild clean (failed, evidence evidence/workspace-retention-review/20261201T132624Z)"
+      }
+    },
+    {
+      "job": "e5-250ma-native-cooling-kernel-20261130t002646z-4adb",
+      "target": "e5-250ma",
+      "status": "succeeded",
+      "action": "release",
+      "reason": "Superseded thermal.1 compiler cache; native thermal implementation is in combined.5, and ELF/bootstrap plus native match headers are already archived.",
+      "workspace_bytes": 4025647104,
+      "has_guest_dir": true,
+      "original_pin": {
+        "at": 1795998406.105773,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "classification_basis": "Observed terminal status and diagnostics; historical accepted corrective/publication evidence; no declared unique manual source edits (inference, not a full-tree audit).",
+      "observed-cleaned": true,
+      "observed-pin": null,
+      "preservation-kind": "compact-diagnostics-not-full-workspace",
+      "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z",
+      "diagnostic-files": {
+        "e5-250ma-native-cooling-kernel-20261130t002646z-4adb-console.log": {
+          "sha256": "186729f85dcd28ab538817a7f25d9e592f121a77d98b95a8bed66d6275a5e308",
+          "bytes": 283581
+        },
+        "e5-250ma-native-cooling-kernel-20261130t002646z-4adb-controller.tar.zst": {
+          "sha256": "ea1dc302dcb38d0523de4ea8a04ea48c9f4707ff6b8f3e61f052b148bca9b9cd",
+          "bytes": 11862
+        },
+        "e5-250ma-native-cooling-kernel-20261130t002646z-4adb-guest.tar.zst": {
+          "sha256": "da8c1acee887d8146a699fc2a05f47bb2e72e7214330b1de2ff12a67dc2eec17",
+          "bytes": 243227
+        },
+        "e5-250ma-native-cooling-kernel-20261130t002646z-4adb-selection.json": {
+          "sha256": "4062a43b25df7b0031a15f6dd0e329494d38652467b032ea55e8ea38bd3224f0",
+          "bytes": 11020
+        },
+        "e5-250ma-native-cooling-kernel-20261130t002646z-4adb-SHA256SUMS": {
+          "sha256": "d9feccc94a33d57bcc017cf78bc5e8bbc6b8e77a05f0f210211a23ce37c35069",
+          "bytes": 536
+        }
+      },
+      "selected-entries": 69,
+      "reproduction": {
+        "job": "e5-250ma-native-cooling-kernel-20261130t002646z-4adb",
+        "source": {
+          "branch": "codex/e5-ppe-dsa-readiness",
+          "commit": "21b0391e02509721ee494dc1b8b6878e945e3ee2",
+          "dirty": false,
+          "repository": {
+            "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+            "origin": "https://github.com/Dee-UK/superconsole.git",
+            "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+          },
+          "tree": "2d3767442e84e19763011506345c4161319759b4"
+        },
+        "profile_sha256": "28926a6476b1f70d218541f1e4ca1f2b3335f344a35f999cba16b1ce3eb36af0",
+        "recipe_sha256": "20caa5ef8276c8f10539fd9be7273fe14336459c078a64eb8ce638cb52073b97",
+        "input_ids": [
+          "e5-native-fan-source-proof-v1",
+          "openwrt-gpio-buttons-25.12.6-source",
+          "e5-reference-device-tree-v1",
+          "e5-kernel94-inputs",
+          "mt6890-k1-generic-0101",
+          "superconsole-kernel-tools-v26",
+          "fg370-gem6xxx-files-5.15",
+          "e5-gcc15-feature-recipe-v3"
+        ],
+        "environment": {
+          "apkset": "alpine-3.24-gcc15-apkset",
+          "arch": "aarch64",
+          "binutils": "2.45.1-r1",
+          "builder": "alpine-apkset",
+          "compiler": "gcc 15.2.0-r5",
+          "distribution": "alpine",
+          "id": "alpine-3.24-gcc15",
+          "release": "3.24",
+          "rootfs": "env-alpine-3.24-gcc15-rootfs"
+        }
+      },
+      "reclaimed": {
+        "at": 1796131899.3341749,
+        "bytes": 4025647104,
+        "release_manifest_sha256": "4f3045730e4717caeff79ca7020184144eab7b14e4cff9fafc393991da038f4f",
+        "why": "scbuild clean"
+      }
+    }
+  ],
+  "additional-current-Y5-pin": {
+    "job": "y5-210mu-storage-ext4-kernel-20261201t120906z-d647",
+    "status": "succeeded",
+    "pinned": {
+      "at": 1796126946.109887,
+      "by": "profile",
+      "reason": "build kind declares retain_workspace"
+    },
+    "outside-original23": true,
+    "purpose": "Current Y5 owner handoff into the requested native PPE successor; dev2/d33f baseline and derived notes are published. This temporary handoff pin must be reviewed/released at packet completion, not retained for historical reference.",
+    "source-handover": "codex/session-y5-integration:devices/y5-210mu/README.md at2e6995b"
+  },
+  "preservation": {
+    "kind": "compact diagnostics plus existing immutable reproduction inputs",
+    "new-payload-bytes": 3971880,
+    "selected-diagnostic-entries": 691,
+    "existing-input-CAS-objects-verified": 44,
+    "existing-debug-CAS-objects-verified": 4,
+    "NAS-checksums-pass": true,
+    "independent-NAS-readback-identical": true,
+    "complete-source-trees-or-object-caches-newly-archived": false,
+    "NAS-evidence-directory": "evidence/workspace-retention-review/20261201T132624Z"
+  },
+  "shared-toolchains-source-caches-frozen-releases-and-WED-preserved": true,
+  "controller-lifecycle-implementation-changed": false,
+  "hardware-modified": false
+}

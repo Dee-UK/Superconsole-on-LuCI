@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-29",
+  "work-packet": "Existing worktree-submission/reproduction contract, design11\u00a78",
+  "evidence-class": "observed-host-and-Linux-controller-unit-qualification",
+  "source-commit": "d036a7b",
+  "observed-defect": "Primary current profile lacks a legitimate archived source-worktree build kind; reproduce exited2 before creating a job. No compilation/environment/device failure.",
+  "source-correction": "Use the archived spec without re-resolving its kind against current profiles. Check archived target/kind consistency. Fresh submissions retain source/profile/catalogue/environment/authority validation.",
+  "Linux-full-suite": {
+    "tests": 54,
+    "failures": 0,
+    "skipped": 0,
+    "existing-VM": "scbuild",
+    "scope": "Temporary isolated unit fixtures, not the authoritative controller state",
+    "archive-sha256": "b6b5508e274697599e757de448f8bf4183fc3ca2c3b1c20cc8e05f73e7870445",
+    "log-sha256": "21e8fe9e010061b6843a260c844f01f28d44d9d7d31cf607302558163ee191f4"
+  },
+  "host-targeted": {
+    "reproduction-regression-tests": 4,
+    "source-submission-tests": 14,
+    "authority-suite": "22 cases,12 GNU-specific skips; all54 observed on Linux"
+  },
+  "source-CLI-sha256": "63b01421b2146a947d03de71dc95052c9ac0165a2dd3a0c3a5b2c8ec3d3aeea0",
+  "installed-primary-CLI-at-this-observation": "Unchanged; controlled deployment after publication checks",
+  "active-build-or-controller-state-changed-by-tests": false,
+  "controller-scheduler-guest-lifecycle-archive-logic-modified": false,
+  "normal-worktree-reproduction-already-running": "e5-250ma-boot-success-kernel-20261129t222335z-7abb",
+  "hardware-accessed": false
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "scope": "Historical native.1 reproduction supplement; original receipts and accepted cohort unchanged",
+  "original-job": "y5-210mu-native-kernel-20261127t232416z-8ca0",
+  "reproduction-job": "y5-210mu-native-kernel-20261127t234101z-0e22",
+  "all-artifacts-independently-nas-verified": true,
+  "native-artifact-count": 46,
+  "byte-identical": 45,
+  "different": [
+    "board-contract-tests.txt"
+  ],
+  "difference-kind": "Unittest elapsed-time field only; all remaining stdout and all compiled artifacts byte-identical",
+  "canonical-test-output-byte-identical": true,
+  "all-46-byte-identical": false,
+  "firmware-assembly-admitted": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "new-corrective-source-input": "kernel-y5-sspm-tools-v1",
+  "corrective-scope": "Apply common checked SSPM source; preserve raw timing receipt in retained workspace and emit explicit deterministic canonical receipt plus policy; do not rewrite native.1",
+  "specs-identical-except-verified-archive-default": true,
+  "complete-unstripped-vmlinux-byte-identical": true,
+  "unstripped-vmlinux-sha256": "cc1130ea55a98719a4583495727c96590e7f9b74b085dc5d3baa16d13ae7813a",
+  "raw-diagnostic-evidence-preserved-in-both-independent-nas-archives": true,
+  "successful-reproduction-eligible-for-official-unpin-after-record-pushed": true,
+  "original-workspace-retained": true,
+  "failed-workspace-cleanup-authorised": false
+}

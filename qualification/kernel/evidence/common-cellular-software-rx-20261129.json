@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "status": "NATIVE_RX_SOFTWARE_FALLBACK_PASS",
+  "source-before-sha256": "d8f2cec50351ad9fbfa05f5b314f5d0c99eace2b0095079dc9f4a91de4505d35",
+  "function-after-sha256": "75c415f7f1edbacc2e6e13e43e44b10762a776fec0c040d5c378e381f838be0b",
+  "actual-routine-cases": 22176,
+  "corrected-profiles": {
+    "legacy-med": 4032,
+    "legacy-med-ethpdu": 4032,
+    "native-no-legacy-owner": 4032
+  },
+  "preserved-original-contexts": {
+    "legacy-med": 3024,
+    "legacy-med-ethpdu": 3024,
+    "native-no-legacy-owner": 4032
+  },
+  "original-missing-hook-defect-reproduced": true,
+  "unsafe-mutations-rejected": 6,
+  "sanitizers": true,
+  "modeled-boundaries": [
+    "skb storage/metadata",
+    "queue admission",
+    "buffer replenishment",
+    "descriptor recycle",
+    "optional callback ownership",
+    "logging"
+  ],
+  "wire-layout-or-DMA-qualified": false,
+  "legacy-HNAT-owner-added": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

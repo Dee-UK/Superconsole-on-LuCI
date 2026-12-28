@@ -1,0 +1,8 @@
+{
+ "network_apn": "actual.example",
+ "saved_apn": "saved.example",
+ "protocol": "IPv4",
+ "configured_protocol": "IPv4 + IPv6",
+ "authentication": "None",
+ "source": "provider-read"
+}

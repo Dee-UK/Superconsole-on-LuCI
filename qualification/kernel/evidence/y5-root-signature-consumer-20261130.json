@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "scope": "Read-only Y5 LK/root metadata and generic SDK producer/consumer recovery; no kernel or firmware change",
+  "private-evidence-CAS": {
+    "id": "kernel-readiness-references-20261130-v1",
+    "sha256": "3f243d3fcd7dc63dd7e18126b65229e16ba695399d4c128b832514fff8723036",
+    "bytes": 14438400,
+    "members": 18,
+    "independent-NAS-readback-and-every-member-verified": true
+  },
+  "preserved-Y5-DT-inspector": {
+    "version": 1,
+    "signature-valid": true,
+    "native-public-key-matches-TBS": true,
+    "signed-image-size": 0,
+    "signed-hash-bytes": 1,
+    "signed-hash-placeholder": true,
+    "chunk-hash-shape-consistent": false,
+    "TBS-sha256": "d7c2e7662bb7971749622acf01af68fccd4b6bab812fbcd2aa8092bc578d5908",
+    "properties": {
+      "pubk": {
+        "bytes": 520,
+        "sha256": "2e708e5ce529a186ff14839273b423a8a78177d017ff0ffe6d67d5e082a62d3a"
+      },
+      "predata": {
+        "bytes": 564,
+        "sha256": "aace27ab0c9ca776725c0d4b996d685ef785b49e960a3eea67a6b9f5d7a8c866"
+      },
+      "hashvallist": {
+        "bytes": 1,
+        "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      },
+      "postdata": {
+        "bytes": 36,
+        "sha256": "dbbb5edd7af6f4a56e3d78fefa555d967dec80e53499b7c754a3847c7ce0b3ec"
+      },
+      "sigval": {
+        "bytes": 256,
+        "sha256": "4d1db1299c5ebf9cfa7450079e2b215b26c7504cd3e36d2ebdd214299782f071"
+      }
+    },
+    "trust-anchor-authenticated": false,
+    "root-payload-verified": false,
+    "installed-policy-verified": false,
+    "firmware-admitted": false,
+    "hardware-accessed": false,
+    "input-DTB-sha256": "690ee49abb0854553328eb71a081c670e0d2da7a56c42d2b6fd7153bd84528cc"
+  },
+  "generic-SDK-root-inspector": {
+    "version": 1,
+    "signature-valid": true,
+    "native-public-key-matches-TBS": true,
+    "signed-image-size": 34722118,
+    "signed-hash-bytes": 32,
+    "signed-hash-placeholder": false,
+    "chunk-hash-shape-consistent": true,
+    "TBS-sha256": "24c588eae14d009aea9ec9882af4a9cd72ee246629740edf63ae1984369367b4",
+    "properties": {
+      "pubk": {
+        "bytes": 520,
+        "sha256": "2e708e5ce529a186ff14839273b423a8a78177d017ff0ffe6d67d5e082a62d3a"
+      },
+      "predata": {
+        "bytes": 533,
+        "sha256": "d15a8692e320c3d089f6c3284227fe3a2316583cc6c5124323def230601f477a"
+      },
+      "hashvallist": {
+        "bytes": 32,
+        "sha256": "bd8a61e8b4cc1404b023a678ca10205979d91d52491f00cad15b4c91875db2eb"
+      },
+      "postdata": {
+        "bytes": 39,
+        "sha256": "90d0678e3d918c8c4793fd79f88f3d50f70373c871b2597f1b39181965ad209f"
+      },
+      "sigval": {
+        "bytes": 256,
+        "sha256": "4516d76c4b6151487d5eb4667dc7fb408c4978704e103299e5d3ebc6b7960d2a"
+      }
+    },
+    "trust-anchor-authenticated": false,
+    "root-payload-verified": false,
+    "installed-policy-verified": false,
+    "firmware-admitted": false,
+    "hardware-accessed": false,
+    "SDK-Squashfs-bytes-used": 34722118,
+    "SDK-root-digest-matches-exact-payload": true
+  },
+  "SDK-source-consumer-scan": {
+    "version": 1,
+    "SDK-sha256": "e50470103ca05d80093eb4b46125d25a8ab19c0a03d689c0346727367d68ec10",
+    "full-independent-stream-sha256": "e50470103ca05d80093eb4b46125d25a8ab19c0a03d689c0346727367d68ec10",
+    "raw-bytes": 11577200640,
+    "source-files-scanned": 86338,
+    "source-bytes-scanned": 1090225098,
+    "scope": "All bounded text kernel/package/OpenWrt target source files; vendor binaries, keys and other trees excluded. Absence is limited to this source snapshot, not installed Y5 enforcement.",
+    "needles": [
+      "rootfs,pubk",
+      "rootfs,predata",
+      "rootfs,hashvallist",
+      "rootfs,postdata",
+      "rootfs,sigval",
+      "rootfs_sig",
+      "hashvallist"
+    ],
+    "matches": {
+      "openwrt/target/linux/mt6890/base-files/lib/upgrade/platform.sh": {
+        "needles": [
+          "rootfs_sig"
+        ],
+        "sha256": "48a077fcfda9908bbd66c20965d61ffcbd27b99b84e8de0d50e37d689fba1759",
+        "bytes": 9033
+      },
+      "openwrt/target/linux/mt6890/base-files/lib/upgrade/bootctrl.sh": {
+        "needles": [
+          "rootfs_sig"
+        ],
+        "sha256": "f4c9f9d2b918325602c4af286b2302abec270ed168b94b2a420bb3f35b415008",
+        "bytes": 14673
+      }
+    },
+    "hardware-accessed": false
+  },
+  "observed-tests": "Seven common inspector regressions pass with existing host Python/OpenSSL; actual preserved Y5 DT and separate SDK certificate inspected successfully",
+  "matching-installed-LK-and-root-policy-established": false,
+  "frozen-cohorts-changed": false,
+  "device-contacted": false,
+  "firmware-admitted": false,
+  "next-meaningful-input": "Matching preserved LK, root signature and root image/key-policy evidence; existing qualified storage.1 remains the kernel input, not another generic compiler job"
+}

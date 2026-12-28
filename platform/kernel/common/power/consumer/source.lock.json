@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "source": "drivers/soc/mediatek/mtk-scpsys-bringup.c",
+  "before": "8318a41564c70fe96ec089973ef7d991c54cf355c0d4f2c564789836fb099cc3",
+  "after": "a6063a44344a793ff16c5686263457b3eb2aa2a12e693ac40e6fbd443d4ae3c6",
+  "lifecycle-sha256": "08b87d6d5f68c59736214c128e186fe7d0689ac7db91ee9bc81459b631162442",
+  "origin": "Hash-identical retained Y5 ba54 source and e5-kernel94-inputs/donor; no Kbuild selection exists in the retained cohort",
+  "scope": "Opt-in source/API proof only; enabling all inherited bring-up DT nodes is not qualified"
+}

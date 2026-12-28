@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "record": "ER701 slot B, composed product image: native PPE after 17.6 hours of ordinary use, ending with a SIM swap and a band lock that moved the WAN to a different ccmni device",
+  "recorded": "2026-12-11",
+  "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+  "kernel": "image build er701-amd64-4jpd1ubk (kernel 6.18.44-sc-mt6990.5), modem-runtime-t830 r21; not release-qualified",
+  "method": "product-ppe-fault-look (read-only) at 06:43:37, uptime 63342 s, i.e. since the 13:07 restart on 10 Dec; compared with the same look at 13:12:55 on 10 Dec (uptime 300 s). The run was planned as 24 h; nsmith1979 shortened it, so this is a 17.6 h reading, not a 24 h one.",
+  "classification": {
+    "observed_in_router_output": {
+      "engine": "status adapter state active, ready, enabled, configured software and hardware; ethtool present 1, ready 1, enabled 1, dead 0, quarantined 0, hw_faults 0",
+      "flows": "16 active (8 up, 8 down) of limit 256; slots 412 each way (112 at 300 s); accepted 54652, refused 103081, retired 3",
+      "revocations": "81 (17 at 300 s)",
+      "refusals_by_reason": "rule 81720, table 19803, full 1490, topology 68, unavailable 0, endpoint 0, duplicate 0",
+      "traffic_through_engine": "17.84 GB / 13.10 M packets down, 1.09 GB / 1.86 M packets up since boot",
+      "med": "ready 1, generation 3, consumed 2868158, dropped 4771, unavailable 0, bad_index 0, timeouts 0, faulted 0; the dpmaif counter line shows the same 4771 drops",
+      "reconnect": "wan up, uptime 1023 s at the look (up since about 06:26:34); flowtable devices ccmni2 and eth0, where the 300 s look showed ccmni1 and eth0",
+      "internet": "up"
+    },
+    "inference": [
+      "the SIM swap and band lock reconnected the cellular link and moved it from ccmni1 to ccmni2; firewall4 rebuilt the flowtable on the new device and the engine kept forwarding, as after the SIM switch on 9 Dec and the cell-lock reconnects on 10 Dec (er701-native-ppe-sim-switch-20261209.json, er701-native-ppe-lock-reconnects-20261210.json)",
+      "most of the 64 new revocations are likely the flows on ccmni1 retired at those reconnects; the look cannot attribute them"
+    ],
+    "unknown": [
+      "how many reconnects the SIM swap and band lock caused in total: the look keeps the last 80 matching kernel lines, and the diagnostic kernel's ER701_RX_COUNTS / MEDHW lines every 10 s fill that window with the last 5 minutes only",
+      "whether there were other reconnects earlier in the run",
+      "why rule refusals outnumber acceptances (still open from 10 Dec)",
+      "whether the 1490 'full' refusals are a sustained limit or bursts"
+    ],
+    "not_claimed": [
+      "a 24-hour run",
+      "behaviour after a power cut",
+      "release qualification"
+    ],
+    "reported_by_nsmith1979": [
+      "shortly before the look he did a SIM swap and a band lock; these caused the reconnect at about 06:26"
+    ]
+  },
+  "not_recorded": "addresses, cell identity, SIM identifiers"
+}

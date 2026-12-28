@@ -1,0 +1,36 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+/* Software qualification candidate. No permission to operate hardware. */
+&{/gsw@0} {
+	status = "disabled";
+};
+
+&{/ethernet@15100000/mdio-bus} {
+	switch@1f {
+		compatible = "mediatek,mt7531";
+		reg = <31>;
+		/* Native 6.12 mt7530 reset API uses 0 then 1, as does the
+		 * preserved legacy driver. Retain the original flags (0).
+		 */
+		reset-gpios = <&{/pinctrl@10005000} 66 0>;
+		reset-assert-us = <30000>;
+		reset-deassert-us = <500000>;
+
+		ethernet-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			port@0 { reg = <0>; label = "lan1"; };
+			/* No fitted sockets established on the other user ports. */
+			port@1 { reg = <1>; status = "disabled"; };
+			port@2 { reg = <2>; status = "disabled"; };
+			port@3 { reg = <3>; status = "disabled"; };
+			port@4 { reg = <4>; status = "disabled"; };
+			port@5 {
+				reg = <5>;
+				ethernet = <&{/ethernet@15100000/mac@1}>;
+				phy-mode = "2500base-x";
+				fixed-link { speed = <2500>; full-duplex; pause; };
+			};
+			port@6 { reg = <6>; status = "disabled"; };
+		};
+	};
+};

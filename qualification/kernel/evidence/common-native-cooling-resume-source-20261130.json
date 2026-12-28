@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "evidence-class": "observed-actual-sealed-native-source-host-regression",
+  "root-cause": "Optional resume called cached cooling-state callback after suspend disabled PWM. Cache already at MAX returned success without reenabling PWM.",
+  "common-correction": "Only accept identical-state fast return while ctx->enabled is true; existing native set_pwm restores power and preserves failures.",
+  "MT6890": {
+    "version": 1,
+    "actual-native-callback-cases": {
+      "enabled": 180,
+      "disabled": 180
+    },
+    "old-resume-bug-reproduced-and-rejected": true,
+    "pwm-driver-sha256": "ff777d543c767d54a39fbf574bc29a324d362075b5401ac321d16d031a39efb1",
+    "sanitizers": true,
+    "hardware-qualified": false,
+    "scope": "Actual sealed native resume/set-state bodies; physical power, PWM application and PM ordering modeled"
+  },
+  "MT6990": {
+    "version": 1,
+    "actual-native-callback-cases": {
+      "enabled": 180,
+      "disabled": 180
+    },
+    "old-resume-bug-reproduced-and-rejected": true,
+    "pwm-driver-sha256": "8762993ec32b6ad0ad270d08c3bc136713266b1d044da7481178bceacb22bd9b",
+    "sanitizers": true,
+    "hardware-qualified": false,
+    "scope": "Actual sealed native resume/set-state bodies; physical power, PWM application and PM ordering modeled"
+  },
+  "native-correction-compiled": false,
+  "first-development-results-not-resume-qualified": [
+    "e5-250ma-native-cooling-kernel-20261130t001627z-4077",
+    "er701-cooling-binding-compile-20261130t001630z-dbbe"
+  ],
+  "frozen-E5-cohorts-selecting-defective-path": [],
+  "hardware-accessed": false
+}

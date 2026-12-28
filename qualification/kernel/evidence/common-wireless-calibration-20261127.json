@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "observed-date": "2026-11-27",
+  "scope": "Exact MT76/MT7915 source function and native object software gates, not complete kernel/firmware or hardware qualification",
+  "source-contract": "platform/kernel/common/wireless/source.lock.json",
+  "gates": [
+    {
+      "job": "e5-250ma-wireless-checks-20261127t183116z-cc7b",
+      "source-commit": "e94c62b08ca38ead8b896d0768b1c70b8f23387a",
+      "archive-manifest-sha256": "2d85d595954fe99cae39867615ad083d8ea4f0f5384107638fcf431f55a82e51",
+      "artifact-count": 6,
+      "artifacts": {
+        "BUILD-STATUS.txt": "3df89c381656c0ae947f8f28ea924e4cad9b51bb2e587f0d3df68e9381a74f70",
+        "mt6890-boundaries.txt": "e261298fc1edf5049ac0786f39f9fcd3840ff1747825986e47da1f7e3de82026",
+        "mt6890-source.json": "ea30d9931c10baf1bf0ea8b84fd8a2a7ff62feb6d6da4e2aaa01c498597eb4fe",
+        "mt6990-boundaries.txt": "e261298fc1edf5049ac0786f39f9fcd3840ff1747825986e47da1f7e3de82026",
+        "mt6990-source.json": "1e1d99ae4beb1e073bdd85b1c884f070a4d32a0b800fa54604c543b7f36f261e",
+        "wireless-inputs.json": "91c9d6bb17f2d22e1f43cc4445fc7bb17b880be592288b1798c6824ca7c7fe60"
+      },
+      "independent-nas-and-retrieval-verification": true
+    },
+    {
+      "job": "e5-250ma-wireless-compile-20261127t183120z-f84e",
+      "source-commit": "e94c62b08ca38ead8b896d0768b1c70b8f23387a",
+      "archive-manifest-sha256": "87ebc7fecdc0be2168176a95aebf07bb6daaa314774a45a5805297fb1b128330",
+      "artifact-count": 9,
+      "artifacts": {
+        "BUILD-STATUS.txt": "0fa5320419e8c8bf11a22da0270523f1fc808485df11124f61d8fc60f30ebc65",
+        "compile.log": "8bc129d5b432ffc752d86f5ce46cf6203570bc5b8ed5d7bf40aa5c68b21d1970",
+        "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+        "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+        "kernel.config": "5b6a0a1189ea15b94eaf21559eb9e8476b62ee8569dc866f9fe76a40dde6edd3",
+        "mt76-eeprom.o": "0e976166167e452786998d77fa41b34885475006c1ec1fcf7bbebb956a224e36",
+        "mt7915-eeprom.o": "3f5cb51f023034435698695805a1100c947904a4da129c4d366b3c9557dc61c5",
+        "prepare.log": "bb0f586c77cee37d1686426b1a29ccf6e0907df3063f60723ac59f040150d7d9",
+        "wireless-source.json": "ea30d9931c10baf1bf0ea8b84fd8a2a7ff62feb6d6da4e2aaa01c498597eb4fe"
+      },
+      "independent-nas-and-retrieval-verification": true,
+      "compiler-warning-count": 0
+    },
+    {
+      "job": "er701-wireless-compile-20261127t183124z-a4fe",
+      "source-commit": "e94c62b08ca38ead8b896d0768b1c70b8f23387a",
+      "archive-manifest-sha256": "43ffd4134ee02000f23897d7ae8be37927eac945af0b02d70980e90b5bd20abb",
+      "artifact-count": 9,
+      "artifacts": {
+        "BUILD-STATUS.txt": "2e1f744365a66f0a70543caa3646c5e931d5e67a5a03f974a22442f02170e5d1",
+        "compile.log": "0151b00bed8a060a324b53ab92c1cb4c05861d23185ae9d56ddbc923961b4e75",
+        "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+        "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+        "kernel.config": "2e0bcba759da6f70abd6fef4fc908160acae2b0a297972aadf90650044a385df",
+        "mt76-eeprom.o": "8a6976438b4c572dfbded48757ca0f6c6ff804a0cb00cc72774e86f45eabe4c7",
+        "mt7915-eeprom.o": "36f84996aa8edb50f7e0637e2389b5514409a6fe504a4d3bfd59bd18380c9a02",
+        "prepare.log": "748e0a7527f24f1da7e360bf56259e14b1fd35bab337f2d9cc3765ea9579c2a1",
+        "wireless-source.json": "1e1d99ae4beb1e073bdd85b1c884f070a4d32a0b800fa54604c543b7f36f261e"
+      },
+      "independent-nas-and-retrieval-verification": true,
+      "compiler-warning-count": 0
+    }
+  ],
+  "dt-composition": {
+    "swconfig-and-dsa-tested": true,
+    "embedded-radio-eeprom-removed": true,
+    "unused-legacy-mac-removed": true,
+    "all-unrelated-properties-preserved": true,
+    "synthetic-dtc-and-rejection-tests": 6
+  },
+  "qualification-limits": [
+    "Native kernel objects compile on both pinned kernels; full new E5 cohort still required",
+    "Runtime OpenWrt read-only factory/caldata extraction and fresh-image preservation remain pending; software-integration-complete remains false",
+    "Existing private-reference cohorts are immutable; no unit values enter common source or new DT artifacts",
+    "No device access, radio activation, RF qualification or deployment"
+  ],
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

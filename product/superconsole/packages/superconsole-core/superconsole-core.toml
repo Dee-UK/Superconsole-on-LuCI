@@ -1,0 +1,77 @@
+schema = 1
+[component]
+id = "superconsole-core"
+name = "SuperConsole common core"
+version = "0.2.0"
+arch = "aarch64"
+[deployment]
+authorised = false
+[build.checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-core-checks.sh"
+hostname = "core-checks"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-ucode-source", dest = "ucode", unpack = "tar.zst" },
+  { id = "superconsole-reconcile-app-8e46d5ab", dest = "product", unpack = "tar" },
+]
+[build.checks.resources]
+disk_gb = 4
+mem_mb = 512
+max_jobs = 3
+
+[build.package]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apks.sh"
+hostname = "sc-superconsole-core"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk-common-c9a0", dest = "sdk", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-reconcile-app-8e46d5ab", dest = "product", unpack = "tar" },
+]
+[build.package.env_vars]
+SC_PACKAGES = "superconsole-core"
+SOURCE_DATE_EPOCH = "1792282260"
+[build.package.resources]
+disk_gb = 7
+mem_mb = 1536
+max_jobs = 4
+
+[build.rpc-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-core-rpc-checks.sh"
+hostname = "core-rpc-checks"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-ucode-source", dest = "ucode", unpack = "tar.zst" },
+  { id = "superconsole-boot-retries-118c4fd7", dest = "product", unpack = "tar" },
+]
+[build.rpc-checks.resources]
+disk_gb = 4
+mem_mb = 512
+max_jobs = 3
+
+# superconsole-jobs against real ubusd and rpcd built from the distribution's pinned sources.
+[build.ubus-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-core-ubus-checks.sh"
+hostname = "core-ubus-checks"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-ucode-source", dest = "ucode", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-ubus-sources", dest = "ubus", unpack = "tar.zst" },
+  { id = "superconsole-reconcile-app-8e46d5ab", dest = "product", unpack = "tar" },
+]
+[build.ubus-checks.resources]
+disk_gb = 4
+mem_mb = 1024
+max_jobs = 4

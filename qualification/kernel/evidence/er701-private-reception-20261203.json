@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "observed-date": "2026-12-03",
+  "work-packet": "B-KRN-20",
+  "kind": "principal-authenticated-private-ER701-evidence-reception",
+  "exchange": "existing private draft release er701-private-evidence-exchange-v1",
+  "assets": [
+    {
+      "name": "er701-capture-20261203.tar.gz.cms",
+      "ciphertext-sha256": "ce1cff0f12770d25473aa1c223a3a1a223952e6226484d37f8d71a06637bcab0",
+      "authenticated-decryption": true,
+      "safe-archive-paths-types": true,
+      "inner-checksums-verified": 16,
+      "private-CAS-id": "er701-board-capture-20261203-v3-private"
+    },
+    {
+      "name": "er701-factory-20261203.tar.gz.cms",
+      "ciphertext-sha256": "041272a490e9dfcccdc6bc806878633f221f938f66baf63c81bd25d803aa118d",
+      "authenticated-decryption": true,
+      "safe-archive-paths-types": true,
+      "inner-checksums-verified": 8,
+      "private-CAS-id": "er701-factory-records-20261203-private"
+    }
+  ],
+  "independent-NAS-stream-readback-verified": true,
+  "unit-data-published": false,
+  "hardware-operated": false,
+  "stock-live-RF-requirement-waived": false,
+  "native-PPE-hardware-qualified": false,
+  "coordination": "https://github.com/Dee-UK/superconsole/issues/5#issuecomment-7389884127",
+  "next": "Check retained historical stock RF evidence; nsmith1979 continues read-only base/modem startup/recovery inputs. No new slot change requested."
+}

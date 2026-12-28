@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "work-packet": "B-KRN-01\u202607 / B-PLAT-01",
+  "historical-repository": "Dee-UK/luci-superconsole",
+  "historical-commit": "7fc2b929904fb7f9ec72ff6e7252afe4dfd0be75",
+  "historical-source-records": [
+    {
+      "path": "device/y5-kernel612/assemble-boot.py",
+      "blob": "5c730386152453a35f22d44ecd91a765bdaa7dd7",
+      "sha256": "24bbd55016dac6b3c9c75140350cd99ef30ea1fc45ef3630f5dbfe2944a6451a"
+    },
+    {
+      "path": "device/y5-kernel618/assemble-boot.py",
+      "blob": "cae921cf2e22ce0244cd415ef9f3239b6d8142b3",
+      "sha256": "f71313c3ceb885d5624434c36af22f1d7923aa96ddda3dce2419dfca71ab8ccb"
+    },
+    {
+      "path": "device/y5-ow25/usb-pmic-successor.json",
+      "blob": "c38eafbd93216524c142cbdbacd42c989b4ccf49",
+      "sha256": "225d0f7cf627acc5c35176b362b746568b1f003aab0f835e18eba74b473fa09f"
+    },
+    {
+      "path": "docs/Y5-KERNEL-MARKER-ACCEPTANCE.md",
+      "blob": "3ca2324cadc40e61f10c769147b451a6149a6061",
+      "sha256": "37898bdcc4da1810932cddfb5dcc5b9f5cd067fdf157e041caf234f8471c90d9"
+    },
+    {
+      "path": "docs/Y5-LINUX612-OPERATIONAL.md",
+      "blob": "9d33e6ac9695f36e188e0cd85bb4f13157920642",
+      "sha256": "154d90966c37f86200b10a5ecbe336bb1e0a049e70a248c3f9dc2a4f218417a7"
+    },
+    {
+      "path": "docs/Y5-OW25-KERNEL8-TRIAL.json",
+      "blob": "b8812020ce0fd8c96c20b77d7a14c66a5524537a",
+      "sha256": "203bb583954e2827d382e54cd5961826366b8784e5f0d2c8f33286ca3d0372f0"
+    },
+    {
+      "path": "docs/Y5-USB-CONSOLE-TRIAL.json",
+      "blob": "01ca88b337c7603be8693732bb08e52d821b0b98",
+      "sha256": "d0c034bf5a144589f8acb5592fcfd4901c09dea6ce9684ecd1d4f331738060d9"
+    }
+  ],
+  "observed-preserved-boot-sha256": "e7bcda0ae78ec784da1f57e6e597148dc150ee2e3193eeb6a37335c294c0fbb2",
+  "observed-decompressed-Image-sha256": "b5303d26a23cf27fdee9c4aae3dc80bf1e760153f701f432c3cdb60864356c7e",
+  "historical-build8-boot-and-Image-identity-matched": true,
+  "observed-common-packer": {
+    "reproduced": true,
+    "unsigned_bytes": 7632896,
+    "board": "mt6890",
+    "cmdline": "bootopt=64S3,32N2,64N2 ",
+    "page": 2048,
+    "os_version": "0x20000",
+    "offsets": {
+      "kernel": "0x80000",
+      "ramdisk": "0x1000000",
+      "second": "0xf00000",
+      "tags": "0x2f00000",
+      "dtb": "0x1f00000"
+    },
+    "unsigned_sha256": "c20893a9f1f57636dc6ce3caa1c1b9ae5b465d753380818f8dc8c3c6649aac50"
+  },
+  "historical-acceptance": "Changed marker payload booted with unchanged certificates and no bootloader/security-policy modification; later6.12/OW25 kernel8 and USB/startup trials report physical Ethernet/cellular/USB success with explicit limits. They are historical records, not a new hardware trial.",
+  "historical-assembly": "Existing6.12 assembler delegates to the6.18 container builder; both explicitly report that retained certificate bytes do not sign the replacement payload.",
+  "decision": "Prepare a declarative Y5 development image using the existing common unsigned packer, qualified current kernel/modules and native userspace integration. E5 signer refusal alone is not a block to this development preparation. Preserve the original trust chain/security settings and label the artifact unsigned.",
+  "remaining": "New assembly/hardware/recovery acceptance and production authentication policy; no inferred replacement bootloader/key or altered verification setting",
+  "full-original-build8-source-recovered": false,
+  "frozen-cohorts-changed": false,
+  "new-kernel-build-started": false,
+  "hardware-contacted": false,
+  "deployment-authorised": false
+}

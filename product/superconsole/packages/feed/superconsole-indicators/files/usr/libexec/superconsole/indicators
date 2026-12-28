@@ -1,0 +1,101 @@
+#!/usr/bin/lua
+local adapter = require 'superconsole.platform.indicators'
+local policy = require 'superconsole.indicator_policy'
+local uci = require 'uci'.cursor()
+local nixio = require 'nixio'
+nixio.openlog('superconsole-indicators', 'pid')
+local p = adapter.load(uci)
+-- Refuse a competing native UCI LED assignment before making any output change.
+assert(not adapter.conflicts(uci, p), 'indicator conflicts with system LED assignment')
+local driver = adapter.native(p)
+if arg[1] == 'off' then driver:off(); os.exit(0) end
+assert(arg[1] == 'worker', 'usage: indicators worker|off')
+if not p.enabled then os.exit(0) end
+local previous, last_sample
+-- The antenna search, when a button can start one. Red pulse while it runs; the ring moves
+-- only while the motor does.
+local antenna_file
+for _, b in pairs(p.buttons) do
+  if b.long_action == 'antenna_search' then antenna_file = '/var/run/superconsole/antenna.json' end
+end
+local function antenna()
+  local f = antenna_file and io.open(antenna_file, 'r')
+  if not f then return false, false end
+  local text = f:read(4096); f:close()
+  return policy.antenna(require('luci.jsonc').parse(text or ''), os.time())
+end
+local function output(f, ...)
+  if pcall(f, driver, ...) then return end
+  nixio.syslog('err', 'native indicator output failed; stopping')
+  pcall(driver.off, driver); os.exit(1)
+end
+-- Wait for the next status sample, showing a search that starts, moves or ends meanwhile.
+local function pause(seconds)
+  if not antenna_file then return nixio.nanosleep(seconds) end
+  local shown, frame, left = nil, 0, seconds
+  while left > 0 do
+    local active, moving = antenna()
+    local now = moving and 'moving' or active and 'measuring' or nil
+    if now ~= shown then
+      if now == nil then return end -- finished: show the real status again at once
+      shown, frame = now, 0
+      output(driver.apply, { state = 'searching' })
+      nixio.syslog('notice', 'antenna:' .. now)
+    end
+    -- While searching stay here: status samples would only compete with the search's own.
+    if active then left = seconds end
+    if moving then
+      for _ = 1, 8 do output(driver.wave, frame); frame = frame + 1; nixio.nanosleep(0, 60000000) end
+    else
+      nixio.nanosleep(1); left = left - 1
+    end
+  end
+end
+-- OpenWrt's standard volatile UCI state preserves the light switch through a
+-- service restart, but never writes flash and resets to the profile on reboot.
+local runtime = require 'uci'.cursor(nil, '/var/state')
+while true do
+  local bus = require 'ubus'.connect(nil, 15)
+  local reply, health, links
+  if bus then
+    local function read(object, method)
+      local ok, result = pcall(bus.call, bus, object, method, {})
+      if ok then return result end
+    end
+    -- Radio reads may be slower/cached. Sample lifecycle and bearer afterwards
+    -- so a SIM loss observed meanwhile overrides that older registered sample.
+    reply = read('superconsole.radio', 'get_status')
+    health = read('superconsole.radio', 'get_health')
+    links = read('network.interface', 'dump')
+    bus:close()
+  end
+  -- Reuse a sample only during explicit radio contention. The same age,
+  -- live SIM and WAN checks below still apply. Never retain across a restart.
+  if p.display then
+    if type(reply) == 'table' and type(reply.error) == 'table' and reply.error.code == 'busy' then
+      reply = last_sample
+    else
+      last_sample = reply
+    end
+  end
+  local state = policy.classify(reply, os.time(), p.age, p.thresholds, health, links)
+  if p.ready_interface then state.lamps = policy.lamps(state, reply, links, p.ready_interface) end
+  runtime:unload('superconsole_indicators')
+  runtime:load('superconsole_indicators')
+  p.ring_enabled = runtime:get('superconsole_indicators', 'main', 'ring_enabled') ~= '0'
+  output(driver.apply, state)
+  -- Optional numeric display, driven from the same observation (no extra poll):
+  -- show the r43 score only when the link is healthy, blank otherwise.
+  local number = p.display and state.state == 'healthy' and (not state.lamps or state.lamps.ready)
+    and policy.score(reply, os.time(), p.age) or nil
+  if p.display and not pcall(driver.display, driver, number, os.time()) then
+    nixio.syslog('err', 'numeric display output failed')
+    pcall(driver.off, driver); os.exit(1)
+  end
+  local key = state.state .. ':' .. state.reason .. ':' .. (state.technology or '') .. ':' .. (state.grade or '')
+  if key ~= previous then
+    nixio.syslog(state.state == 'unavailable' and 'warning' or 'notice', key)
+    previous = key
+  end
+  pause(p.interval)
+end

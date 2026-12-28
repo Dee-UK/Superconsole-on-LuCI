@@ -1,0 +1,17 @@
+{
+ "record": "ER701 board contract: unpopulated PCIe controllers and PHYs disabled",
+ "date": "2026-12-07T10:40:10Z",
+ "session": "nsmith1979 / ER701 - nsmith1979/er701-bringup (Claude session)",
+ "label": "observed: resolver run by nsmith1979 (run.ps1 contract); contract applied on the local build VM with prepare-board-dt.py (run.ps1 vm-contract-check, exit 0); stock slot A PCI enumeration read read-only (run.ps1 slot-a-pcie)",
+ "input-sha256": "7263eef8c798833c2083dab1a06f7c78b8ef059b845af7f8f6f44d6ebe7541b2",
+ "reference-sha256": "94fd58c2d0f341f6c4fba041f0c529738c615cbbf9aa0fd7e7e5f1fc61368e74",
+ "contract-sha256": "787b96d5495d626ed8236131589add68870230428f7b34bb28672838ea8e873b",
+ "previous-contract-sha256": "e12240c5b2a3a81b7d7f8b8a7d42f8d9209384b106bcfd0ccb0551f08358f195",
+ "evidence": "stock 5.4.238 on slot A registers 11280000.pcie, 11288000.pcie, 11290000.pcie and enumerates no PCI device; Wi-Fi is rtl8189es (SDIO), the modem is internal (ccmni*). The stock DT is the MT6990 EVB DT (compatible evb6990_cpe_mt7990_emmc) whose MT7990 PCIe Wi-Fi is not fitted on ER701. The local kernel reported 'PCIe link down, LTSSM detect.quiet' and probe -110 on all three",
+ "difference": "set status \"disabled\" on /pcie@11280000, /pcie@11288000, /pcie@11290000 and their PHYs /phy0@11310000, /phy1@0x11e00000, /phy2@0x11e20000 (stock \"okay\" pinned in require); /pcie_mirror@10201000 unchanged",
+ "validator": "PASS",
+ "applied_comparison": "against the slot-B localnet5 DT: 8 differences = the six status rows above + the trial's duplicate eMMC regulator name (2)",
+ "identity": "no unit identity copied",
+ "not_claimed": ["no slot-B boot with this contract yet"],
+ "hardware": "slot A read-only enumeration only"
+}

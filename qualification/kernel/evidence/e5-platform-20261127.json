@@ -1,0 +1,1002 @@
+{
+  "schema": 1,
+  "capture-sha256": "704a73f3098c956d28c4d63741d414648dbf90355ecb5918810757fd6015fb56",
+  "observation": "read-only snapshot of the existing running kernel; not qualification of a newly compiled cohort",
+  "kernel-release": "6.12.112",
+  "native-interfaces": {
+    "led": [
+      {
+        "path": "/sys/class/leds/5g_evb_air_plane/max_brightness",
+        "value": "255"
+      },
+      {
+        "path": "/sys/class/leds/5g_evb_air_plane/trigger",
+        "value": "[none] timer heartbeat netdev"
+      },
+      {
+        "path": "/sys/class/leds/5g_evb_net_status/max_brightness",
+        "value": "255"
+      },
+      {
+        "path": "/sys/class/leds/5g_evb_net_status/trigger",
+        "value": "[none] timer heartbeat netdev"
+      },
+      {
+        "path": "/sys/class/leds/5g_evb_system/max_brightness",
+        "value": "255"
+      },
+      {
+        "path": "/sys/class/leds/5g_evb_system/trigger",
+        "value": "[none] timer heartbeat netdev"
+      },
+      {
+        "path": "/sys/class/leds/mt76-phy0/max_brightness",
+        "value": "255"
+      },
+      {
+        "path": "/sys/class/leds/mt76-phy0/trigger",
+        "value": "[none] timer heartbeat netdev"
+      },
+      {
+        "path": "/sys/class/leds/mt76-phy1/max_brightness",
+        "value": "255"
+      },
+      {
+        "path": "/sys/class/leds/mt76-phy1/trigger",
+        "value": "[none] timer heartbeat netdev"
+      },
+      {
+        "path": "/sys/class/leds/sys-green/max_brightness",
+        "value": "1"
+      },
+      {
+        "path": "/sys/class/leds/sys-green/trigger",
+        "value": "[none] timer heartbeat netdev"
+      },
+      {
+        "path": "/sys/class/leds/sys-red/max_brightness",
+        "value": "1"
+      },
+      {
+        "path": "/sys/class/leds/sys-red/trigger",
+        "value": "none [timer] heartbeat netdev"
+      }
+    ],
+    "input": [
+      {
+        "path": "/sys/class/input/input0/name",
+        "value": "d5h_buttons"
+      },
+      {
+        "path": "/sys/class/input/input0/phys",
+        "value": "gpio-keys-polled/input0"
+      },
+      {
+        "path": "/sys/class/input/input1/name",
+        "value": "mtk-pmic-keys"
+      },
+      {
+        "path": "/sys/class/input/input1/phys",
+        "value": ""
+      }
+    ],
+    "gpio": [
+      {
+        "path": "/sys/class/gpio/gpiochip512/base",
+        "value": "512"
+      },
+      {
+        "path": "/sys/class/gpio/gpiochip512/ngpio",
+        "value": "244"
+      },
+      {
+        "path": "/sys/class/gpio/gpiochip512/label",
+        "value": "pinctrl_paris"
+      }
+    ],
+    "hwmon": [
+      {
+        "path": "/sys/class/hwmon/hwmon0/name",
+        "value": "mt7915_phy0"
+      },
+      {
+        "path": "/sys/class/hwmon/hwmon1/name",
+        "value": "mt7915_phy1"
+      }
+    ],
+    "thermal": [
+      {
+        "path": "/sys/class/thermal/thermal_zone0/type",
+        "value": "soc_dram_ntc"
+      },
+      {
+        "path": "/sys/class/thermal/thermal_zone1/type",
+        "value": "nrpa_ntc"
+      },
+      {
+        "path": "/sys/class/thermal/thermal_zone2/type",
+        "value": "ltepa_ntc"
+      },
+      {
+        "path": "/sys/class/thermal/thermal_zone3/type",
+        "value": "rf_ntc"
+      },
+      {
+        "path": "/sys/class/thermal/thermal_zone4/type",
+        "value": "md_rf"
+      },
+      {
+        "path": "/sys/class/thermal/thermal_zone5/type",
+        "value": "pmic"
+      },
+      {
+        "path": "/sys/class/thermal/thermal_zone6/type",
+        "value": "pmic_vcore"
+      },
+      {
+        "path": "/sys/class/thermal/thermal_zone7/type",
+        "value": "pmic_vproc"
+      },
+      {
+        "path": "/sys/class/thermal/thermal_zone8/type",
+        "value": "pmic_vgpu"
+      }
+    ],
+    "cooling": [
+      {
+        "path": "/sys/class/thermal/cooling_device0/type",
+        "value": "mutt-pa1"
+      },
+      {
+        "path": "/sys/class/thermal/cooling_device0/max_state",
+        "value": "8"
+      },
+      {
+        "path": "/sys/class/thermal/cooling_device1/type",
+        "value": "mutt-pa2"
+      },
+      {
+        "path": "/sys/class/thermal/cooling_device1/max_state",
+        "value": "8"
+      },
+      {
+        "path": "/sys/class/thermal/cooling_device2/type",
+        "value": "mutt-pa1-no-ims"
+      },
+      {
+        "path": "/sys/class/thermal/cooling_device2/max_state",
+        "value": "1"
+      },
+      {
+        "path": "/sys/class/thermal/cooling_device3/type",
+        "value": "mutt-pa2-no-ims"
+      },
+      {
+        "path": "/sys/class/thermal/cooling_device3/max_state",
+        "value": "1"
+      },
+      {
+        "path": "/sys/class/thermal/cooling_device4/type",
+        "value": "tx-pwr-pa1"
+      },
+      {
+        "path": "/sys/class/thermal/cooling_device4/max_state",
+        "value": "3"
+      },
+      {
+        "path": "/sys/class/thermal/cooling_device5/type",
+        "value": "tx-pwr-pa2"
+      },
+      {
+        "path": "/sys/class/thermal/cooling_device5/max_state",
+        "value": "3"
+      },
+      {
+        "path": "/sys/class/thermal/cooling_device6/type",
+        "value": "scg-off-pa2"
+      },
+      {
+        "path": "/sys/class/thermal/cooling_device6/max_state",
+        "value": "1"
+      },
+      {
+        "path": "/sys/class/thermal/cooling_device7/type",
+        "value": "cpufreq-cpu0"
+      },
+      {
+        "path": "/sys/class/thermal/cooling_device7/max_state",
+        "value": "15"
+      },
+      {
+        "path": "/sys/class/thermal/cooling_device8/type",
+        "value": "mt7915_phy0"
+      },
+      {
+        "path": "/sys/class/thermal/cooling_device8/max_state",
+        "value": "99"
+      },
+      {
+        "path": "/sys/class/thermal/cooling_device9/type",
+        "value": "mt7915_phy1"
+      },
+      {
+        "path": "/sys/class/thermal/cooling_device9/max_state",
+        "value": "99"
+      }
+    ],
+    "regulator": [
+      {
+        "path": "/sys/class/regulator/regulator.0/name",
+        "value": "regulator-dummy"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.0/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.1/name",
+        "value": "lcm_vcc_1v8"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.1/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.10/name",
+        "value": "vcore"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.10/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.10/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.11/name",
+        "value": "vs2"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.11/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.11/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.12/name",
+        "value": "vmd11"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.12/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.12/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.13/name",
+        "value": "vsram_md"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.13/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.13/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.14/name",
+        "value": "vs3"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.14/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.14/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.15/name",
+        "value": "vrfck"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.15/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.15/state",
+        "value": "disabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.16/name",
+        "value": "vsim1"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.16/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.16/state",
+        "value": "disabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.17/name",
+        "value": "vio18_2"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.17/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.17/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.18/name",
+        "value": "vusb"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.18/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.18/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.19/name",
+        "value": "vmdd2"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.19/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.19/state",
+        "value": "disabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.2/name",
+        "value": "lcm_vcc_2v8"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.2/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.20/name",
+        "value": "vcn18"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.20/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.20/state",
+        "value": "disabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.21/name",
+        "value": "vaux18"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.21/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.21/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.22/name",
+        "value": "vsram_core"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.22/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.22/state",
+        "value": "disabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.23/name",
+        "value": "vrf13"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.23/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.23/state",
+        "value": "disabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.24/name",
+        "value": "vsram_proc"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.24/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.24/state",
+        "value": "disabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.25/name",
+        "value": "vxo22"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.25/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.25/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.26/name",
+        "value": "vefuse"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.26/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.26/state",
+        "value": "disabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.27/name",
+        "value": "vio18_1"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.27/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.27/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.28/name",
+        "value": "va12_2"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.28/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.28/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.29/name",
+        "value": "vemc"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.29/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.29/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.3/name",
+        "value": "dvfsrc-vcore"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.3/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.30/name",
+        "value": "vsram_rfdig"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.30/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.30/state",
+        "value": "disabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.31/name",
+        "value": "vrf09"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.31/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.31/state",
+        "value": "disabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.32/name",
+        "value": "vmddr"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.32/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.32/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.33/name",
+        "value": "vrf18"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.33/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.33/state",
+        "value": "disabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.34/name",
+        "value": "vmddq"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.34/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.34/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.35/name",
+        "value": "vmc"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.35/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.35/state",
+        "value": "disabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.36/name",
+        "value": "vbbck"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.36/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.36/state",
+        "value": "disabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.37/name",
+        "value": "va12_1"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.37/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.37/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.38/name",
+        "value": "vsim2"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.38/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.38/state",
+        "value": "disabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.4/name",
+        "value": "vrfdig_p"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.4/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.4/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.5/name",
+        "value": "vmd11_p"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.5/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.5/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.6/name",
+        "value": "vsram_md_p"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.6/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.6/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.7/name",
+        "value": "vs1"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.7/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.7/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.8/name",
+        "value": "vmd12"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.8/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.8/state",
+        "value": "enabled"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.9/name",
+        "value": "vrfdig"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.9/type",
+        "value": "voltage"
+      },
+      {
+        "path": "/sys/class/regulator/regulator.9/state",
+        "value": "enabled"
+      }
+    ],
+    "usb": [
+      {
+        "path": "/sys/bus/usb/devices/usb1/idVendor",
+        "value": "1d6b"
+      },
+      {
+        "path": "/sys/bus/usb/devices/usb1/idProduct",
+        "value": "0002"
+      },
+      {
+        "path": "/sys/bus/usb/devices/usb1/speed",
+        "value": "480"
+      },
+      {
+        "path": "/sys/bus/usb/devices/usb1/bDeviceClass",
+        "value": "09"
+      },
+      {
+        "path": "/sys/bus/usb/devices/usb2/idVendor",
+        "value": "1d6b"
+      },
+      {
+        "path": "/sys/bus/usb/devices/usb2/idProduct",
+        "value": "0003"
+      },
+      {
+        "path": "/sys/bus/usb/devices/usb2/speed",
+        "value": "20000"
+      },
+      {
+        "path": "/sys/bus/usb/devices/usb2/bDeviceClass",
+        "value": "09"
+      }
+    ],
+    "usb-gadget": [
+      {
+        "path": "/sys/class/udc/11201000.usb/state",
+        "value": "not attached"
+      },
+      {
+        "path": "/sys/class/udc/11201000.usb/maximum_speed",
+        "value": "super-speed"
+      }
+    ],
+    "spi": [
+      {
+        "path": "/sys/bus/spi/devices/spi0.0/modalias",
+        "value": "spi:spi-mtk-slave"
+      },
+      {
+        "path": "/sys/bus/spi/devices/spi3.0/modalias",
+        "value": "spi:proslic_spi"
+      }
+    ],
+    "rtc": [
+      {
+        "path": "/sys/class/rtc/rtc0/name",
+        "value": "mt6330-rtc mt6330-rtc"
+      },
+      {
+        "path": "/sys/class/rtc/rtc0/hctosys",
+        "value": "1"
+      }
+    ],
+    "entropy": [
+      {
+        "path": "/sys/class/misc/hw_random/rng_available",
+        "value": "none"
+      },
+      {
+        "path": "/sys/class/misc/hw_random/rng_current",
+        "value": "none"
+      }
+    ]
+  },
+  "temperature-readability": [
+    {
+      "path": "/sys/class/hwmon/hwmon0/temp1_input",
+      "available": true
+    },
+    {
+      "path": "/sys/class/hwmon/hwmon1/temp1_input",
+      "available": true
+    },
+    {
+      "path": "/sys/class/thermal/thermal_zone0/temp",
+      "available": true
+    },
+    {
+      "path": "/sys/class/thermal/thermal_zone1/temp",
+      "available": true
+    },
+    {
+      "path": "/sys/class/thermal/thermal_zone2/temp",
+      "available": true
+    },
+    {
+      "path": "/sys/class/thermal/thermal_zone3/temp",
+      "available": true
+    },
+    {
+      "path": "/sys/class/thermal/thermal_zone4/temp",
+      "available": false
+    },
+    {
+      "path": "/sys/class/thermal/thermal_zone5/temp",
+      "available": true
+    },
+    {
+      "path": "/sys/class/thermal/thermal_zone6/temp",
+      "available": true
+    },
+    {
+      "path": "/sys/class/thermal/thermal_zone7/temp",
+      "available": true
+    },
+    {
+      "path": "/sys/class/thermal/thermal_zone8/temp",
+      "available": true
+    }
+  ],
+  "platform-drivers": [
+    "alarmtimer",
+    "amms",
+    "atf_logger",
+    "bring_up",
+    "ccci_hif_ccif",
+    "ccci_hif_dpmaif",
+    "clk-chk",
+    "clk-dbg",
+    "clk-mt6890",
+    "clk-mt6890-audsys",
+    "clk-mt6890-dbgsys_dem",
+    "clk-mt6890-gce",
+    "clk-mt6890-impe",
+    "clk-mt6890-mfgcfg",
+    "clk-mt6890-mm",
+    "crypto-safexcel",
+    "dramc_drv",
+    "driver_modem",
+    "e5_devapc",
+    "emicen_drv",
+    "emiisu_drv",
+    "emimpu_driver",
+    "fusb304",
+    "gpio-keys-polled",
+    "i2c-mt65xx",
+    "leds-gpio",
+    "leds-mt6330",
+    "mcupm",
+    "mediatek,devinfo",
+    "mediatek-emi-icc",
+    "medmcu",
+    "mt-freqhopping",
+    "mt6330-regulator",
+    "mt6330-rtc",
+    "mt635x-auxadc",
+    "mt635x-efuse",
+    "mt6577-auxadc",
+    "mt6577-uart",
+    "mt68xx-pinctrl",
+    "mt753x",
+    "mtk-board-ntc",
+    "mtk-clock-buffer",
+    "mtk-cpufreq-hw",
+    "mtk-dvfsrc",
+    "mtk-dvfsrc-helper",
+    "mtk-dvfsrc-met",
+    "mtk-dvfsrc-regulator",
+    "mtk-dvfsrc-start",
+    "mtk-extcon-usb",
+    "mtk-md-cooling-mutt",
+    "mtk-md-cooling-scg-off",
+    "mtk-md-cooling-tx-pwr",
+    "mtk-md-rf",
+    "mtk-mt6880-pcie-phy",
+    "mtk-nand",
+    "mtk-pcie",
+    "mtk-pmic-keys",
+    "mtk-pmic-temp",
+    "mtk-scpsys",
+    "mtk-spi",
+    "mtk-static-power",
+    "mtk-tphy",
+    "mtk-trm",
+    "mtk-typec-mux-switch",
+    "mtk-wdt",
+    "mtk_dbgtop_drm",
+    "mtk_soc_eth",
+    "mtk_uart_apdma",
+    "mtu3",
+    "pmif",
+    "psci-cpuidle",
+    "ptn36241g",
+    "ramoops",
+    "reg-dummy",
+    "reg-fixed-voltage",
+    "serial8250",
+    "sgmii_bring_up",
+    "simple-pm-bus",
+    "snd-soc-dummy",
+    "sspm",
+    "syscon-reboot-mode",
+    "ti-syscon-reset",
+    "xhci-mtk"
+  ],
+  "network-assignment": {
+    "br-lan": {
+      "addr_assign_type": "3",
+      "addr_len": "6"
+    },
+    "ccmni0": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni1": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni10": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni11": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni12": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni13": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni14": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni15": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni16": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni17": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni18": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni19": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni2": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni20": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni3": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni4": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni5": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni6": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni7": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni8": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ccmni9": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "eth0": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "eth1": {
+      "addr_assign_type": "1",
+      "addr_len": "6"
+    },
+    "ip_vti0": {
+      "addr_assign_type": "0",
+      "addr_len": "4"
+    },
+    "lo": {
+      "addr_assign_type": "0",
+      "addr_len": "6"
+    },
+    "tunl0": {
+      "addr_assign_type": "0",
+      "addr_len": "4"
+    }
+  },
+  "nvmem-metadata-paths": 53,
+  "nvmem-contents-read": false,
+  "numeric-display-instance-observed": false,
+  "unit-identity-values-included": false,
+  "hardware-controls-exercised": false
+}

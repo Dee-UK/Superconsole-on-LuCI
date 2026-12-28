@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "work-packet": "B-PLAT-02 / KR-11 read-only NAND transport prerequisite",
+  "evidence-class": "observed-native-object-API-and-owned-source-model-qualification",
+  "observed-date": "2026-11-29",
+  "job": "e5-250ma-nandx-ab0-preflight-compile-20261129t210810z-3d64",
+  "source-commit": "b92d920d58cb26e9a1b8e81f4ec40217e1c7ee24",
+  "clean-source-worktree": true,
+  "native-result": {
+    "version": 1,
+    "scope": "Native NAND core object/API compilation only",
+    "baseline-warning-count": 0,
+    "preflight-warning-count": 0,
+    "new-or-increased-warnings": 0,
+    "source-model-cases": 554,
+    "unsafe-controls-rejected": 3,
+    "native-read-function-present": true,
+    "write-guards-MTD-flags-Kconfig-DT-unchanged": true,
+    "native-transport-writer-implemented": false,
+    "full-kernel-link-qualified": false,
+    "cohort-or-DT-activation": false,
+    "hardware-accessed": false
+  },
+  "native-source-model": {
+    "version": 1,
+    "actual-body-cases": 554,
+    "unsafe-controls-rejected": 3,
+    "source-sha256": {
+      "preflight.inc": "03cf4a80d7652135c29b5885aa124243becd2d42ef646e249555b9cee3d838bd",
+      "preflight.h": "3e853e623b8990de82f1091db74d2d1af23b5ecd987f4e0a96f88cb4b995c372",
+      "model.c": "5251bec32510d10914c2cadab07d5898da1f045a44cc07a762d7a7d5b047bb2d"
+    },
+    "sanitizers": false,
+    "read-and-raw-controller-boundaries": "modeled",
+    "native-object-compiled": false,
+    "native-transport-writer-implemented": false,
+    "DT-or-cohort-activated": false,
+    "hardware-accessed": false
+  },
+  "host-sanitizer-model": {
+    "version": 1,
+    "actual-body-cases": 554,
+    "unsafe-controls-rejected": 3,
+    "source-sha256": {
+      "preflight.inc": "03cf4a80d7652135c29b5885aa124243becd2d42ef646e249555b9cee3d838bd",
+      "preflight.h": "3e853e623b8990de82f1091db74d2d1af23b5ecd987f4e0a96f88cb4b995c372",
+      "model.c": "5251bec32510d10914c2cadab07d5898da1f045a44cc07a762d7a7d5b047bb2d"
+    },
+    "sanitizers": true,
+    "read-and-raw-controller-boundaries": "modeled",
+    "native-object-compiled": false,
+    "native-transport-writer-implemented": false,
+    "DT-or-cohort-activated": false,
+    "hardware-accessed": false
+  },
+  "source-preparation": {
+    "version": 1,
+    "source": "drivers/mtd/nandx/core/core_io.c",
+    "before": "561aad3cdcf9d42273157ef3cc205eca0ce77d8b9e467f41ed53d9292e883499",
+    "after": "95724f19c2b1f3c1ed2f2a76985559eb5c3d912efe33e44c29e5a4f0ea9a6655",
+    "owned-files": {
+      "lk-ab0-preflight.inc": "03cf4a80d7652135c29b5885aa124243becd2d42ef646e249555b9cee3d838bd",
+      "lk-ab0-nandx.h": "3e853e623b8990de82f1091db74d2d1af23b5ecd987f4e0a96f88cb4b995c372"
+    },
+    "write-guards-MTD-flags-Kconfig-DT-unchanged": true,
+    "native-transport-writer-implemented": false,
+    "hardware-accessed": false
+  },
+  "independent-NAS-verification": {
+    "job": "e5-250ma-nandx-ab0-preflight-compile-20261129t210810z-3d64",
+    "manifest-sha256": "382b8af2847d2c70816ea24f555ddf49ea9fdbde7853cf4e226d1ae1af7f52c9",
+    "all-native-artifacts-and-manifest-independently-NAS-read-back-and-hashed": true,
+    "archive-SHA256SUMS-independently-compared": true,
+    "artifact-sums": {
+      "BUILD-STATUS.txt": "38ddf69bb72f0e145ce69a1857865d5d71877e13ed6b7943d6c9500c82ebeb33",
+      "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+      "kernel.config": "5b6a0a1189ea15b94eaf21559eb9e8476b62ee8569dc866f9fe76a40dde6edd3",
+      "model.log": "88b6fdbfa8c5e558cfc85c237422c9cdfc814736fe77d920dd7edba46d9dc699",
+      "nandx-ab0-model.json": "72889642610da39deeeebf32b62a10b363eea8e221dbf5a9c69c4ae883b16918",
+      "nandx-ab0-source.json": "6cdce11b25c41c6151105e8c4853c00742f4d33400c44404ce9e8072a323e75a",
+      "native-baseline.log": "f72cd711d85124660dd38178ebc306b085e50e364b33091415b4546bbeb764dd",
+      "native-baseline.o": "660dc958148a11b3c15e1c8717261af882ffacb1b505239e6a90c6c0d4b37d4b",
+      "native-nandx-ab0.json": "6511ca3c565b3d6a10d026e69553b75bf8de18d175742d08830ae61fa1b2d528",
+      "native-preflight.log": "f72cd711d85124660dd38178ebc306b085e50e364b33091415b4546bbeb764dd",
+      "native-preflight.o": "29117d556f898e936c526fe7ad2aba34a80723ac0f83ff11d89342a2f8cd8c39",
+      "prepare.log": "ca3a333194473d9ace08f9eecc2cbef43a70d1056b6dd90c280951c0ec94504f"
+    }
+  },
+  "successful-workspace-automatically-reclaimed": true,
+  "failed-original": {
+    "job": "e5-250ma-nandx-ab0-preflight-compile-20261129t210625z-aac4",
+    "observed-cause": "Native compiler caught direct member access through opaque chip->nand; corrected explicit struct nand_base view. Host boundary now uses the same opaque owner type.",
+    "no-warning-or-admission-gate-weakened": true
+  },
+  "actual-BBT-and-power-mutex-enforcement": "Obligations of later native backend; no caller or registration in this packet",
+  "physical-media-and-power-failure-qualified": false,
+  "native-transport-writer-implemented": false,
+  "frozen-cohorts-changed": false,
+  "WED-resumed": false
+}

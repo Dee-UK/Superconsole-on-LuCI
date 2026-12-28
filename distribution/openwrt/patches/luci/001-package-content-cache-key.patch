@@ -1,0 +1,33 @@
+--- a/modules/luci-base/Makefile
++++ b/modules/luci-base/Makefile
+@@ -20,6 +20,7 @@
+ 	+rpcd-mod-ucode \
+ 	+cgi-io \
+ 	+ucode \
++	+ucode-mod-digest \
+ 	+ucode-mod-fs \
+ 	+ucode-mod-log \
+ 	+ucode-mod-uci \
+--- a/modules/luci-base/ucode/runtime.uc
++++ b/modules/luci-base/ucode/runtime.uc
+@@ -1,7 +1,8 @@
+ // Copyright 2022 Jo-Philipp Wich <jo@mein.io>
+ // Licensed to the public under the Apache License 2.0.
+ 
+-import { access, basename, stat } from 'fs';
++import { access, basename, readfile, stat } from 'fs';
++import { sha256 } from 'digest';
+ import { cursor } from 'uci';
+ 
+ const template_directory = '/usr/share/ucode/luci/template';
+@@ -179,7 +180,9 @@
+ 	self.env.media = media;
+ 	self.env.theme = basename(media);
+ 	self.env.resource = uci.get('luci', 'main', 'resourcebase');
+-	self.env.pkgs_update_time = stat('/lib/apk/db/installed')?.mtime ?? stat('/usr/lib/opkg/status')?.mtime ?? 0;
++	// Reproducible images share file mtimes; installed package content identifies assets.
++	const pkgdb = readfile('/lib/apk/db/installed') ?? readfile('/usr/lib/opkg/status');
++	self.env.pkgs_update_time = pkgdb != null ? sha256(pkgdb) : 0;
+ 	self.env.include = (...args) => self.render_any(...args);
+ 
+ 	return self;

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "job": "er701-rtl8189es-native-stack-20261128t052426z-e855",
+  "entries": 3731,
+  "all-archive-members-verified": true,
+  "guest-state-unchanged-after-cache": true,
+  "scope": "Exact engineering source/debug state, not a product/firmware input",
+  "files": {
+    "rtl8189es-native-stack-engineering.json": {
+      "sha256": "f23a0073fb0358420bc138afe3a06fb2b423aecb38ab487f5401b27775fc0565",
+      "bytes": 601681
+    },
+    "rtl8189es-native-stack-engineering.tar.zst": {
+      "sha256": "c23450ba1b505fb330acd5e11b4cf1a614ee2b15d239f8e9e8d5597e2db54cdc",
+      "bytes": 12584677
+    }
+  },
+  "observed-date": "2026-11-28",
+  "independent-NAS-retrieval-and-sha256-verification": true,
+  "cache-cas-id": "rtl8189es-native-stack-engineering-state-v1",
+  "inventory-cas-id": "rtl8189es-native-stack-engineering-inventory-v1",
+  "omitted-generated-link": "output/source -> /work/source/linux",
+  "accepted-or-frozen-cohorts-changed": false,
+  "failed-or-active-workspaces-affected": false,
+  "release-condition": "Official successful-workspace unpin only after this verified preservation record is committed and pushed; automatic controller NAS admission remains mandatory.",
+  "preserved-paths": [
+    "work/rtl-api",
+    "work/rtl-calibrated",
+    "work/rtl-driver",
+    "work/output",
+    "work/rtl-source-tests.raw.txt",
+    "work/rtl-calibration-tests.raw.txt"
+  ],
+  "remaining-workspace-coverage": "Common Linux source/cache provenance was completely verified before module compilation against immutable mt6990-common-source-v1. Other inputs remain exact CAS objects; all 19 release artifacts and original raw qualification facts are independently preserved.",
+  "additional-release-condition": "Complete postcompiler common Linux inventory must match a2772fd3970a8574ab9a8f417a2870821ca73f6b868e223bc0ddd56551fbbc41 before official unpin. The read-only recheck is running; no equivalence claimed until it passes."
+}

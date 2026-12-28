@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "cohort-id": "e5-6.12.112-sc-dsa-trial.1",
+  "observed": {
+    "archive-sha256": "cde200bcd27e3dad04ed95de96768faeebf32690b42543824c590a3dfa8bf213",
+    "archive-bytes": 22097920,
+    "artifacts-independently-nas-verified": 60,
+    "complete-release-generations-equal": true,
+    "manifest-profile-evidence-generations-equal": true,
+    "compiler-artifacts-identical-to-native-reproduction": 49,
+    "frozen-dsa5-artifacts-unchanged": 50,
+    "assembly-contract-tests": 16,
+    "artifact-contract-tests": 19,
+    "kernel-input-platform-alpha-admitted": true,
+    "verifier-cas-independently-nas-verified": true
+  },
+  "historical-acceptance": {
+    "binary-cohort": "e5-6.12.112-sc-dsa.5",
+    "modules": 58,
+    "crc-imports": 3247,
+    "compiler-warnings": 442,
+    "reference": "qualification/kernel/E5-KR08-SSPM.md"
+  },
+  "inference": [
+    "Explicit native UCI physical-user-port addressing is necessary; late conduit MAC changes are not evidence of user-port identity."
+  ],
+  "unverified": [
+    "Native OpenWrt runtime report v2 and complete firmware assembly",
+    "Physical socket/link/VLAN/isolation/identity/recovery qualification"
+  ],
+  "runtime-image-admitted": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "private-evidence-location": "~/SuperConsole/scratch/dsa-trial-input-20261129/"
+}

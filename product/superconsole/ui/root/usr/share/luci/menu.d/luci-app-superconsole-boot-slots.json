@@ -1,0 +1,19 @@
+{
+	"admin/system/boot-slots": {
+		"title": "Boot Slots",
+		"order": 89,
+		"action": {
+			"type": "view",
+			"path": "superconsole/boot-slots"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-superconsole-boot-slots"
+			],
+			"fs": [
+				{ "/usr/libexec/boot-fallback/slots": "executable" },
+				{ "/usr/libexec/boot-success/retries": "executable" }
+			]
+		}
+	}
+}

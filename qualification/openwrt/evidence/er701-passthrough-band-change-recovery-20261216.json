@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "record": "ER701: band change in IPv4 passthrough now recovers on its own (cellular-netifd r11-r13 overlay trial on image 910a099b)",
+ "recorded": "2026-12-16",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "authority": "nsmith1979: redial fix trial on slot B (15:23); nsmith1979 ran every router step; capture kept on overlay storage (power-cut safe)",
+ "historical-acceptance": "er701-passthrough-rb5009-20261215.json (passthrough to RB5009); fa217fe8 radiod r41 (Connected counts the link-local placeholder)",
+ "observed": {
+  "r10-15:09": "band change at 15:09:08: handoff lease withdrawn, radiod observe failing every 2 s (helper exit 1), WAN left 'up', no redial; the RB5009 kept its old address so the ER701 was unreachable from the LAN; capture ends at the power cut",
+  "r11-15:34": "same: no 'reconciliation failed' log, no redial for 3.5 min; reconcile returned the withdrawal's exit status (0)",
+  "r12-15:51": "reconciliation failed 15:51:46, 'session lost; native netifd retry' 15:52:16; teardown's disconnect refused (helper exit 1), boundary kept, every setup then failed 'mkdir /var/run/cellular/handoff: File exists' with backoff to 60 s",
+  "r13-16:06": "withdrawn 16:06:43; redial requested 16:07:13; 'handoff session t830:cid1 not connected; treated as released' 16:07:13; modem rejected connect (result 0x1416f2) at 16:07:15/20/31/52 and 16:08:32; connect succeeded 16:09:35, lease reconciled (about 3 min after the band change, no power cycle)"
+ },
+ "inference": [
+  "the modem refuses a new data context for about 2 min after a band change; the netifd backoff (up to 60 s) adds up to a minute to recovery",
+  "yesterday's 'hang' after a band change was the same unrecovered session plus lost LAN access, not a kernel or router hang"
+ ],
+ "unverified": [
+  "the netns handoff fixture with r13 (threshold 15 polls)",
+  "cell lock and SIM changes in passthrough with r13",
+  "whether radiod/helper should report a vanished context as not_found instead of exit 1"
+ ],
+ "change": "cellular-netifd r11 (5c7acc48) monitor redials after repeated failed reconciliation; r12 (220008cc) withdrawn lease counts as failure, threshold ~30 s; r13 (b80733c4) refused release of a session not reported connected is treated as released",
+ "tools": [
+  "run.ps1 product-capture-start",
+  "product-capture-fetch",
+  "product-capture-events",
+  "product-handoff-r13-install"
+ ]
+}

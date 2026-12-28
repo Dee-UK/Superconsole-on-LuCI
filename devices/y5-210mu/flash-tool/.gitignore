@@ -1,0 +1,6 @@
+/payload/*
+/dist/
+/build/
+__pycache__/
+
+/sample.gz

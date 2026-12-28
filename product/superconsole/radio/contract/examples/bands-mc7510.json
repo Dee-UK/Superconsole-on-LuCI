@@ -1,0 +1,7 @@
+{
+  "groups": [
+    { "id": "lte", "label": "4G LTE bands", "prefix": "B", "supported": [1, 3, 7, 20, 28, 32], "allowed": [1, 3, 7, 20, 32], "readable": true, "writable": true },
+    { "id": "nr_sa", "label": "5G SA bands", "prefix": "N", "supported": [1, 3, 28, 78], "allowed": [1, 3, 28, 78], "readable": true, "writable": true },
+    { "id": "nr_nsa", "label": "5G NSA bands", "prefix": "N", "supported": [1, 3, 28, 78], "allowed": [1, 3, 28, 78], "readable": true, "writable": true }
+  ]
+}

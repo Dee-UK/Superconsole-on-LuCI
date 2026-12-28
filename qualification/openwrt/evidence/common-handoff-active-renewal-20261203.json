@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "work-packet": "B-NET-01",
+  "source-commit": "57147d23de6fc5ad20d163ba6cb9598adb062876",
+  "source-cas": "superconsole-common-radio-renewal-src-v1",
+  "source-cas-sha256": "21d28b45756e5dcbe2eafa1ff152c4a1f829db42891c507e2fb8be461a139e86",
+  "execution": "existing VM network/PID/mount namespace fixture; simulated radio on disposable retained-userspace overlay; performed by MC7510 device session",
+  "principal-observation": "retained PASS log and exact six source-overlay files plus fixture independently compared against the committed source",
+  "files": {
+    "etc/hotplug.d/iface/30-cellular-handoff": "823dc7de49f23b5e97f3e5b2a7839223b5af5bd0c48295742195a63f269b7631",
+    "etc/uci-defaults/90-superconsole-cellular-wan": "6efe58a91726ed5f36ce8ff06b80ff352301d210706a559bb89637b1fabf9284",
+    "lib/functions/sc-handoff-dhcp.sh": "79e4e85a004434c7f7321dc0045b45ec6b6e045d91ce6d6fd94725b4c0e248ab",
+    "lib/netifd/proto/cellular.sh": "bfb865fb06b019c57bca784ce2408c82966a0ca309dc3de16fa727afaf6e8172",
+    "lib/netifd/proto/scpassthrough.sh": "28fe36eabc9e86b2b8f40d4a5b866fedfd86364c27d5d497a5e29cb179d8bc6f",
+    "usr/libexec/cellular-handoff-monitor": "106a0adfdfe2dfe1a94119ff1f95f9c1377c7db1dc17a7d7351c60a4723581dc"
+  },
+  "fixture-sha256": "50348f5fddc1b42d7349c3a46e386d7cce5afce0ca49a623d06374836a317abc",
+  "log-sha256": "32edf38c01a8df8a00e24d44ca9f7b3e150cacd890b0df39336e3bfbc7b10d3b",
+  "root-tar-sha256": "9d45a84e4a194a70f63d3bef561ee727b16167b8dd6731db57cc911975ae845b",
+  "root-authentication": "reported by MC7510 device session; this receipt hashes the retained test input, not a repeated signature verification",
+  "results": {
+    "same-session-withdrawal-renewal-seconds": 97,
+    "direct-same-session-address-gateway-mtu-dns-replacement-seconds": 100,
+    "no-provider-down-up": true,
+    "old-route-alias-rules-and-pool-retired": true,
+    "independent-management-reachable": true,
+    "new-host-snat-packet-counter": true,
+    "full-fixture-pass": true
+  },
+  "native-rpc": {
+    "job": "superconsole-core-rpc-checks-20261203t101821z-f6a1",
+    "checks": 22,
+    "manifest-sha256": "b84b6a74efab2e7202fb8c560444221009f9f816d0c81ea2abb50b969cb39ae2",
+    "all-four-artifacts-independent-NAS-readback": true
+  },
+  "status-deadline": {
+    "test": "TestHangingSessionStatusHasDeadline",
+    "result": "passed against a real nonreplying local Unix socket",
+    "external-timeout-command": false
+  },
+  "limitations": [
+    "Source overlay, not a signed common package installation",
+    "No target hardware contact or live configuration",
+    "Native package ownership/dependency/payload verification and final signed publication remain separate",
+    "Existing hardware/frozen-cohort/WED boundaries unchanged"
+  ]
+}

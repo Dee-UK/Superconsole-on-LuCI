@@ -1,0 +1,3 @@
+{
+ "luci-app-superconsole-terminal":{"description":"Administrator command prompt with root shell access","write":{"ubus":{"file":["exec"]},"file":{"/usr/libexec/superconsole/diagnostic-run":["exec"]}}}
+}

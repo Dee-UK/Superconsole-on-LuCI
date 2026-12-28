@@ -1,0 +1,11 @@
+#!/usr/bin/lua
+local j=require'luci.jsonc'
+if arg[1]=='list'then io.write('{"classify":{"command":"String"},"read":{"command":"String"},"write":{"command":"String","allow_write":"Boolean"}}\n');return end
+local ok,value=pcall(function()
+ local method=arg[2];assert(arg[1]=='call'and(method=='classify'or method=='read'or method=='write'),'unsupported_method')
+ local raw=io.read(8193)or'';assert(#raw<=8192 and raw:match('^%s*{'),'invalid_request');local v=assert(j.parse(raw));assert(type(v)=='table','invalid_request')
+ for k in pairs(v)do assert(k=='ubus_rpc_session'or k=='command'or(method=='write'and k=='allow_write'),'invalid_request')end
+ local m=require'superconsole.at';if method=='classify'then return{ok=true,value=m.classify(v.command)}end
+ return m.execute(m.native(),method,v.command,v.allow_write)
+end)
+io.write(j.stringify(ok and value or{ok=false,error=tostring(value):match('([a-z_]+)$')or'at_unavailable'}),'\n')

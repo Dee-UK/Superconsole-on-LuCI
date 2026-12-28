@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "scope": "Reusable native controller implementation; board/chip qualification remains independent",
+  "owned": {
+    "drivers/auxdisplay/tm1646-gpio.c": {
+      "source": "tm1646-gpio.c",
+      "sha256": "699bfd6c6620508eb66a7d13dd9a5147264ac20372ebbe19f6da679408008da1"
+    },
+    "drivers/auxdisplay/tm1646-protocol.h": {
+      "source": "protocol.h",
+      "sha256": "b3067b51ddedb8719acd58ce9ab63f74cbb17fc28f0eae56d16a2b6d052378a9"
+    },
+    "Documentation/devicetree/bindings/auxdisplay/titanmec,tm1646.yaml": {
+      "source": "titanmec,tm1646.yaml",
+      "sha256": "cea5f158bcfcdf88a13aa378dfb640278958ae0d8504ec7ae0e704faf9e96ce9"
+    }
+  },
+  "sources": {
+    "mt6890": {
+      "files": {
+        "drivers/auxdisplay/Kconfig": {
+          "before": "0c98f3061b36c4421ac3c02e02169e21250b1cc678883c73a5c828e3401b4b37",
+          "after": "b9a3f75cffe463126045a720f6116a920d5c48ae244c744d9ddb8b3e28f28448"
+        },
+        "drivers/auxdisplay/Makefile": {
+          "before": "7757e2093490a70daa8b0caf2b10161b7b4a7b85fb477093ef55e42db006cf03",
+          "after": "715b394ce63ca5e70ca8a415514cc764e11b98f017bc129be3024c6f8bb371d3"
+        },
+        "Documentation/devicetree/bindings/vendor-prefixes.yaml": {
+          "before": "ac60889bdd76f5fc869afd67ae31423b257b4db28369180cb57acb6f52116031",
+          "after": "12c07b8ec97b9173b9761b66228df935d56cbdfa0e9e66486970b2d070b40b97"
+        }
+      },
+      "read-only": {
+        "drivers/auxdisplay/line-display.c": "a1b6b842e1a4a3dbfae656758bbf7f73f9f687593dbcd820a7eb108778a4919d",
+        "drivers/auxdisplay/line-display.h": "9f56db1f98d3d17cef2b721f5601b464da022aec1c0252a7ed8728f4fe6bd3f2",
+        "include/linux/leds.h": "19a3d746eb256ff2f81bc59e87311a4dc2faf6374986fedc6e9bd5a071eb77f5",
+        "include/uapi/linux/map_to_7segment.h": "1423156bec02eaa18017e59741bf79e1a89d2621fdbf6eed91303961031edc75"
+      }
+    },
+    "mt6990": {
+      "files": {
+        "drivers/auxdisplay/Kconfig": {
+          "before": "cf122310844bdc90c351b47866ce1c1710e55fe693ca7ef9f23502f98ba47297",
+          "after": "f64aa2f283c60e9442e046160f56159f38e3e993615b2ac2d7ac036361c11eef"
+        },
+        "drivers/auxdisplay/Makefile": {
+          "before": "7757e2093490a70daa8b0caf2b10161b7b4a7b85fb477093ef55e42db006cf03",
+          "after": "715b394ce63ca5e70ca8a415514cc764e11b98f017bc129be3024c6f8bb371d3"
+        },
+        "Documentation/devicetree/bindings/vendor-prefixes.yaml": {
+          "before": "a25cb503b3bab03857de7496fd7440c6b975b0f1bd53e7559d8a68be45f6f953",
+          "after": "53de4edee5dd5034a39d00b6980caec8ecf5a9aa7a2c41e1fe9b428b4e8e476f"
+        }
+      },
+      "read-only": {
+        "drivers/auxdisplay/line-display.c": "4e753a72e2b995b6e4c72fc638601224dad34cafe53d536e9a137f1ccabedfb9",
+        "drivers/auxdisplay/line-display.h": "9f56db1f98d3d17cef2b721f5601b464da022aec1c0252a7ed8728f4fe6bd3f2",
+        "include/linux/leds.h": "c53046f1d73a31dcbbebd5b84ee74666afa4a76f03c3f2784175b1bea52ed558",
+        "include/uapi/linux/map_to_7segment.h": "1423156bec02eaa18017e59741bf79e1a89d2621fdbf6eed91303961031edc75"
+      }
+    }
+  }
+}

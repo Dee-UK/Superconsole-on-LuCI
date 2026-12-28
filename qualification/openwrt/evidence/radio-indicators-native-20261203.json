@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "observed-date": "2026-12-03",
+  "scope": "Native common APK build, Lua5.1 policy/worker tests, persistent signing and independent NAS readback; no live installation",
+  "source-main": "d2d0338d9176e722136c236d5c70d9c8be23ff59",
+  "native-SDK": {
+    "job": "openwrt-25.12.6-apks-radio-indicators-20261203t203548z-dee9",
+    "manifest-sha256": "0bf5c46b26f2e0f6b0cfe918a4f67172649a23a7688746b6fa54876ac3351ef9",
+    "source-commit": "b7337be3f68b12eda29b49e0105675ba9cdf7941",
+    "native-Lua5.1-checks": 193,
+    "independent-NAS-readback": true
+  },
+  "native-publication": {
+    "job": "superconsole-apk-publication-sign-20261203t204715z-f0c8",
+    "manifest-sha256": "870bada96acb50c384040e900486a2e66da89863bc58a788eb348ef6057018aa",
+    "identity": "superconsole-development-v1",
+    "public-pem-sha256": "319e22fc74f35bb089b5f947237ca303f1bad36278e73d76182a12107200a6e4",
+    "packages": 18,
+    "unchanged-trusted-inputs": 15,
+    "newly-signed": 3,
+    "payload-and-metadata-preserved": true,
+    "native-signature-and-index-checks": true,
+    "empty-trust-and-tamper-rejected": true,
+    "independent-NAS-readback": true
+  },
+  "reusable-updates": {
+    "superconsole-radiod-0.2.0-r11.apk": "a4d83821a87a033028bda55daabd0da22231a3f19187bb8df93d0fd82346f946",
+    "superconsole-indicators-0.1.0-r3.apk": "d5cb70b527d5f13971823c098d4b372e5716b25818f0fae4ebd4b0be5415eada"
+  },
+  "software-only-superseded-profile": {
+    "package": "superconsole-device-e5-250ma-1.0.0-r6.apk",
+    "reason": "Format2 needs indicator>=0.1.0-r3, but r6 metadata did not declare that floor. Signed r6 is immutable software evidence; not selected for live upgrade. Corrected r7 is building separately.",
+    "installed": false
+  },
+  "repository-v1": "radio-indicators-devsigned-repository-v1",
+  "repository-v1-use": "Reusable signed r11/r3 and unchanged dependencies only; final E5 profile update awaits r7 publication",
+  "device-accessed": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "frozen-cohorts-changed": false,
+  "WED-resumed": false
+}

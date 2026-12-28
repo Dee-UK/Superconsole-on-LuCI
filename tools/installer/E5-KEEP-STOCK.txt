@@ -1,0 +1,39 @@
+SuperConsole Installer | E5-250MA | 0.5.2 private trial
+
+To keep B stock, use --e5-keep-stock. The older install mode without
+this flag modifies B. Start on stock B (5.4.238) with both slots factory
+and a working Ed25519 root SSH key. Use Ethernet and stable power.
+Installation erases A. No backup or vendor files are required.
+
+./superconsole-installer --e5-keep-stock --host ROUTER --port PORT --key FILE --fingerprint SHA256:VALUE --check
+
+The check verifies the stock firmware and 352 initial files. The radio
+programs atcid and ql_ril_service can only be verified after A boots.
+Repeat the command without --check and confirm INSTALL. Choose a unique
+OpenWrt password. Save the printed A host fingerprint. A uses your current
+SSH public key. Its new host private key stays on the E5.
+
+The installer verifies A before selecting it and rebooting. Keep the
+installer open and the computer connected by Ethernet. OpenWrt uses
+192.168.1.1 by default. Renew your DHCP lease if necessary. No app, web
+button or replacement SSH configuration is added to B.
+
+The installer reconnects to A, checks its identity and boot records and
+uses the factory filesystem on B read-only. Both radio programs are
+verified and prepared on the E5. B is detached before either program is
+installed on A. The installer enables the radio and waits for both services.
+Registration and mobile data require a working SIM and a separate check.
+
+If the installer loses contact during flashing, check the selected slot
+before rebooting. Do not repeat INSTALL. To resume after a successful
+first boot, use A's fingerprint and your existing SSH key.
+
+./superconsole-installer --finish-e5 --host 192.168.1.1 --key FILE --fingerprint SHA256:VALUE --check
+
+This checks both programs in RAM without changing flash. Repeat without
+--check to complete radio setup. The programs live in A's writable
+overlay. A factory reset removes them and can also reset SSH access.
+
+Use --e5-keep-stock --status with the running slot's address, SSH port,
+key and fingerprint. Use --e5-keep-stock --switch to switch a confirmed
+pair. A failed boot may require physical recovery.

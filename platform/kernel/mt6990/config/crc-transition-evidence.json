@@ -1,0 +1,14 @@
+{
+  "scope": "Reviewed native module-versioning Kconfig derivations, not a general drift exception",
+  "source-input": "er701-kernel3-inputs",
+  "source-file": "linux/kernel/module/Kconfig",
+  "source-sha256": "4a79b57ac76f8cb3aeb2b2098264982ec9438285cbd59bae7441a8df66d9c17c",
+  "expected-derived-settings": {
+    "CONFIG_ASM_MODVERSIONS": "y",
+    "CONFIG_BASIC_MODVERSIONS": "y",
+    "CONFIG_GENKSYMS": "y"
+  },
+  "reason": "MODVERSIONS enables ASM/basic versioning and the native genksyms tool choice. Actual first configuration changed exactly these three derived settings and the four requested values.",
+  "first-gate": "er701-common-kernel-20261127t164746z-1aa9 refused GENKSYMS before this source review; failed workspace remains protected",
+  "unknown-drift-policy": "Still rejected by verify-config-transition.py; no wildcard or arbitrary new symbols accepted"
+}

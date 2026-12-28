@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "stage": "after-K3-power",
+  "reference-cas": "e5-kernel94-inputs",
+  "files": {
+    "drivers/misc/mediatek/lpm/modules/debug/mt6890/mt6890_dbg_init.c": {
+      "before": "b1304711646dadfc017f8481957b459e059b8bf2ef58a1f18f7ad2d34f12d3a8",
+      "after": "0dff5ffdc7a2ff999c97963e306383d866902f49ea00d6ee77d6a2f4c928055f"
+    },
+    "drivers/misc/mediatek/lpm/modules/debug/mt6890/mt6890_dbg_fs.c": {
+      "before": "53f417731090841325248d1dbbb5e6cc12a07456860806e2da22e05ac099c892",
+      "after": "6b581b7d063483b3130f9c66c2f6e9598f459e694d6d60113755fa57eaacb160"
+    },
+    "drivers/misc/mediatek/lpm/modules/debug/mt6890/mt6890_dbg_power_gs.c": {
+      "before": "7bf05bebac6cfb8c97b2b24a4a9b87ed623d85e66e8a13e63958e46dd13cb761",
+      "after": "636405f5bd0bec75477cc0d3820a21389e79fe7f79d761e04cdb97a00d50b2fa"
+    },
+    "drivers/misc/mediatek/lpm/modules/debug/mt6890/mt6890_lpm_trace_event.c": {
+      "before": "38ef17eaefe31f4643da0691a8a62363e78808db2c5375636cd5c0db865f121a",
+      "after": "4c10823bc15ed9c297578113a33774251c87d913289dc55c65d322c98b0ece56"
+    },
+    "drivers/misc/mediatek/lpm/modules/debug/v1/lpm_dbg_fs_common.c": {
+      "before": "0bf1841aabdd47c878941d1537d7b9772ca098d467fa122639a5f841058c00f1",
+      "after": "42eed6c7bfce9340d3119e0125efe09ee9a1b05f3a801f56b86a77c649f60cb8"
+    },
+    "drivers/misc/mediatek/lpm/modules/debug/v1/mtk_cpupm_dbg.c": {
+      "before": "873f840882df640473937234f5d1f59fc018f4cdd2d0003bf4abd8a74be2efd5",
+      "after": "ed29edada5b780a4a2da5f49d782add5e5d7e2f1b4bcb51114d3907b06f2c7ed"
+    },
+    "drivers/misc/mediatek/lpm/modules/debug/v1/lpm_dbg_logger.c": {
+      "before": "a064bd7f12b0083d7d3a5c1cdb108fe045dbba462eb673f4f9948e16f27e186c",
+      "after": "cf4d9c603046baff9338d47500364a64939272ce9fa87d7ccc53e594333803b0"
+    },
+    "drivers/misc/mediatek/lpm/Kconfig": {
+      "before": "40ab8abd5a8731036cd4374fdb853be13c1ae75c35178729b2b562408fc1f33b",
+      "after": "85f1bbfac6157333d05c9c371fb72d9bfac403fbcde2f175a5da67e6de5e1f62"
+    },
+    "drivers/regulator/core.c": {
+      "before": "b5a44ef09638b6dc5a70667f5abedb5fabebb3617a1c4f056b50ef48f68a89d2",
+      "after": "ca69beb770d18eaace4a18957a8b02a323683cc1aa60bb337d4e661630197552"
+    },
+    "drivers/clk/mediatek/clk-mt6890.c": {
+      "before": "c842b8f129f06ff9a07e31ea94f2e4a098cb3f30e600d76503e700dc0b192002",
+      "after": "5d4c652e78b7236264bc9dac53691283316b4f5006a29c883d0c7433f12c939e"
+    },
+    "drivers/soc/mediatek/mtk-dvfsrc.c": {
+      "before": "18634c7eac9d4efd15a58803d30846e0f0443d2d69558c5deb7bc8634da0e6f9",
+      "after": "4198aeccd861b5f2e1bd45c303c612681577fc79fe1c51d4b80913b22433f075"
+    },
+    "drivers/soc/mediatek/mtk-dvfsrc-start.c": {
+      "before": "82c9336fe67f68063398f6e3cae48f71b12c6f28baa4757d1b83356bae2ec10f",
+      "after": "d06e60f974f9316bb401ca0f93574bc27fe85e6a860a27b874ea8a0058eb5e3e"
+    },
+    "drivers/misc/mediatek/ethernet/e5-ethernet-observe.inc": {
+      "before": "3d2984613657625d4faad75e48f1af64ea93b2c2878f40ebf4679fa54bbff8da",
+      "after": "1f1d52a0c18d88bdbf3389b883a5379090e5adcd0b1d1486372854a8e640474f"
+    },
+    "drivers/pmdomain/mediatek/mtk-scpsys.c": {
+      "before": "6a35a07ca8b488d4ea707e9789be3174f4b08f75b70c4f7710b73576ad2c1d09",
+      "after": "3cfd7b74bc5468c8c9cc45cf6e997214a29d2b7f13fca55e72d1a43b84259d71"
+    },
+    "drivers/misc/mediatek/lpm/modules/debug/v1/lpm_dbg_cpuidle_status.c": {
+      "before": "466f0e3fe1465ef6d21fe6e0fcf5072d91e4fcc5e28e99a65f501b9a219ade86",
+      "after": "3a63640c704aff893caafb624a7dbab64d72fb4c5287b18bdacc1f45ebef86cb"
+    },
+    "drivers/misc/mediatek/lpm/modules/debug/cpc_v3/mtk_cpuidle_cpc.c": {
+      "before": "77bc1cf90633b5bdf63d8d382781ec08512db5268925e7dbdb45e6079c74e118",
+      "after": "1b7309b124ec372eae289aae5cfc645639139bdcfa695111b6586e5feaaa2a20"
+    },
+    "drivers/misc/mediatek/lpm/modules/debug/cpc_v3/mtk_cpuidle_cpc.h": {
+      "before": "992ced1d63e0c4cc3c90213c85d139eb781420db79774bcc596ab615787a4ccd",
+      "after": "d4f2a5afb33437ca2607b3af82b21ceaa026e0846a3a17e1328802255a2950ab"
+    }
+  }
+}

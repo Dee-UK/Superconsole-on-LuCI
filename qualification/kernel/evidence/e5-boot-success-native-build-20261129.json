@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-29",
+  "work-packet": "KR-11 / B-PLAT-02 native NAND write transport",
+  "evidence-class": "observed-complete-native-kernel-module-and-board-software-build",
+  "job": "e5-250ma-boot-success-kernel-20261129t220019z-6f4d",
+  "source": {
+    "branch": "codex/e5-ppe-dsa-readiness",
+    "commit": "b33e25936d937f6fb5abe41abe62ed70e37b94f2",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+    },
+    "tree": "4a469a6b86192f0644d55fe012ca37fd00be066c"
+  },
+  "native-result": {
+    "version": 1,
+    "scope": "Independent complete kernel and board software candidate only",
+    "full-kernel-linked": true,
+    "selected-feature": "boot-success",
+    "logical-NVMEM-contract-version": 1,
+    "ordinary-MTD-flags-and-rootfs-A-arm-preserved": true,
+    "selected-DTB": "kernel-native-board.dtb",
+    "selected-DT-table": "kernel-native-board.dtimg",
+    "firmware-assembly-admitted": false,
+    "physical-media-recovery-qualified": false,
+    "hardware-accessed": false,
+    "deployment-authorised": false,
+    "frozen-cohorts-changed": false
+  },
+  "selected-feature": {
+    "selection": "selected",
+    "state": "built-in",
+    "components": [
+      {
+        "symbol": "CONFIG_NVMEM",
+        "state": "built-in"
+      },
+      {
+        "symbol": "CONFIG_NVMEM_SYSFS",
+        "state": "built-in"
+      },
+      {
+        "symbol": "CONFIG_SC_LK_AB0_BOOT_CONTROL",
+        "state": "built-in"
+      },
+      {
+        "symbol": "CONFIG_SC_LK_AB0_NANDX",
+        "state": "built-in"
+      }
+    ],
+    "alpha-required": false,
+    "alpha-note": null,
+    "userspace-interfaces": [
+      "Logical root-only native NVMEM provider boot-success, size1 byte, contractv1"
+    ],
+    "exclusive-config-symbols": [],
+    "required-modules": [],
+    "firmware": [],
+    "runtime-requirements": [
+      "Read0: already acknowledged and replicas consistent; read1: acknowledgement/repair pending. Errors are not success.",
+      "Only one binary zero at offset0, initial-user-namespace CAP_SYS_BOOT; kernel derives bootslot from the command line. No caller-supplied slot, record or physical address.",
+      "Native OpenWrt success policy/service must check boot milestones before acknowledgement and retain backups/recovery. No general MTD unlock, rootfs-A arm or board-specific partition script.",
+      "Matching board DT declares exact read-only PMT partition identity/extent and permitted slots. Physical ECC/OOB, installed bootloader and interrupted writes require an approved trial."
+    ],
+    "source-evidence": {
+      "contract": "docs/adr/ADR-0021-native-boot-success-interface.md",
+      "transport": "platform/kernel/common/boot-control/nandx/TRANSPORT.md"
+    },
+    "selection-symbols": [
+      "CONFIG_SC_LK_AB0_NANDX"
+    ],
+    "firmware-inventory-complete": true,
+    "configuration-requirements-met": true,
+    "limitations": [
+      "Independent KR-11 native lifecycle software candidate. Frozen Alpha/cellular/PPE/DSA cohorts unchanged; physical NAND/recovery qualification outstanding."
+    ]
+  },
+  "module-count": 52,
+  "versioned-imports-matching": 3102,
+  "compiler-warnings": {
+    "schema": 1,
+    "profile": "e5-250ma-swconfig",
+    "observed-warning-count": 442,
+    "observed-signature-count": 432,
+    "new-or-increased": [],
+    "removed-or-decreased": [
+      {
+        "path": "drivers/misc/mediatek/eccci/fsm/ccci_fsm_ioctl.c",
+        "message": "suggest braces around empty body in an 'else' statement [-Wempty-body]",
+        "source-origin": "pinned MT6890 BSP overlay",
+        "classification": "inherited diagnostic; remediation tracked separately",
+        "warning-option": "-Wempty-body",
+        "source-review": "CCCI_IOC_DL_TRAFFIC_CONTROL currently no-op, returns success and does not propagate copy fault. Not a supported queue-control capability; B-KRN-02 UAPI gap.",
+        "count": 1
+      }
+    ],
+    "passed": true,
+    "scope": "compiler diagnostics only; inherited warnings are not correctness acceptance",
+    "baseline-sha256": "11e07914ae685423a1d3ba6b538bbaa44bcd94f7078a75024e2cd8b32851e921"
+  },
+  "native-transport-model": {
+    "version": 1,
+    "actual-scope-backend-transaction-cases": 17012,
+    "unsafe-controls-rejected": 5,
+    "actual-high-level-and-engine-guard-fragments-exercised": true,
+    "source-sha256": {
+      "scope.h": "f51bce7a331bd27ecdf7951fd80f0c82cc3d5b97b677bccda14273da37bbd3de",
+      "scope.inc": "d99886dec02b4e61e50803e757b687e9f4c126a24ab9e0cf74560717b8f4b5d5",
+      "backend.inc": "1d9c102428e3dcdef68b21c4802ffdcbf13394300154d2b4195c6b72272ecd2f",
+      "transport-model.c": "e0568442f55a6ae9491c75ad758ccf59ce86122a5b4322ce73da8298a5408584"
+    },
+    "sanitizers": false,
+    "PM-BBT-NAND-and-physical-erased-checks": "modeled boundaries; read preflight separately qualified",
+    "native-NAND-transport-source-implemented": true,
+    "physical-media-qualified": false,
+    "hardware-accessed": false
+  },
+  "native-binding-model": {
+    "version": 1,
+    "actual-binding-cases": 61,
+    "unsafe-controls-rejected": 3,
+    "sanitizers": false,
+    "source-sha256": {
+      "binding.inc": "c1f4ec171126a2ba5e007aa266f77439ef851c6e105e2369aee4ddfe19e0d02a",
+      "binding-model.c": "8d594fe96d39e09ed4c4a928d7e02003908d70eecd2fcd4ed7b4842df68b83d8"
+    },
+    "scope": "Actual binding helpers; OF properties/references, MTD identity and devres are modeled boundaries",
+    "native-Linux-registration-runtime-qualified": false,
+    "hardware-accessed": false
+  },
+  "native-provider-lifetime-model": {
+    "version": 1,
+    "actual-frontend-lifetime-cases": 36,
+    "unsafe-controls-rejected": 2,
+    "sanitizers": false,
+    "source-sha256": {
+      "native-nvmem.c": "7a1c796d4775cd92e750d710d3ade606c1efd9829aeda1a890c58b946d49e9ed",
+      "native-nvmem.h": "5c7a3ca583ee39d0c86d25dd5efafa0513d825db2032b153f727893a868a29b1",
+      "lifetime-model.c": "8fd4017fd31a62ec3868abef895f10a7f649803fc19a56364fbf361eca35c494"
+    },
+    "concurrent-host-request-stop-exercised": true,
+    "retained-consumers-tested": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "native-device-NVMEM-references-and-backing-IO": "modeled; not whole Linux runtime qualification",
+    "hardware-accessed": false
+  },
+  "native-board": {
+    "version": 2,
+    "input-sha256": "db0a05ad84bfd09e657f5665db09add27714ca0ee6f4755d58de091bccaeef9f",
+    "contract-sha256": "894368dc56b691fcc6f69aeef528f0d2cd2a455d582a47467dc6e6eff8c4d839",
+    "dtc-sha256": "42fc034f79d926b9a054db43bff19c53a4aa70db5ae15ad447f3b080ab808511",
+    "output-sha256": "d329c7429026686a02ccfb11360c58043cf4b841df5f51f2d7cd5bbd0df0454b",
+    "semantic-check": "Only declared property operations and new leaf nodes; all other nodes, properties and memory reservations preserved",
+    "embedded-unit-macs-serials-eeprom": false,
+    "firmware-ready": false,
+    "hardware-qualified": false,
+    "deployment-authorised": false,
+    "created-leaf-nodes": [
+      "/nfi@11005000/boot-control"
+    ]
+  },
+  "independent-NAS-verification": {
+    "job": "e5-250ma-boot-success-kernel-20261129t220019z-6f4d",
+    "manifest-sha256": "1cdf6ba53055a8c8c687a3b042558e7a984f5f4b3b8b1f4b96da6104b98aca67",
+    "all-native-artifacts-and-manifest-independently-NAS-read-back-and-hashed": true,
+    "archive-SHA256SUMS-independently-compared": true,
+    "artifact-sums": {
+      "BUILD-STATUS.txt": "ceb6d2b6ed0a35ad193d477fd74571ea5ce9a9d49a5387a4d6e5d4c1e589bec9",
+      "Image.gz": "262f09d82dddc8fd6d30bf22f15b3db36d6f121b9c28595c0013e7f81879febe",
+      "Module.symvers": "533b2f24c7a50531f5df011eb5d707e2411024af8a3205ecc202ccc436a54d82",
+      "System.map": "35df25c61c3fd5ea0b33425cc88f40936c3fa2a56df0ef5253e41284eed822b0",
+      "abi-comparison.txt": "72e5c2b07acb4595f6f8fe4ea9f713ec90d5ddad0f1f9971cefca613d4d326d6",
+      "boot-success-binding-model.json": "b380299f964437132271cf4a8905042da2f87c2755743e07ae29e03e41defbe7",
+      "boot-success-lifetime-model.json": "1a703a8a9705785f0af6c4665d34daea5ff2e175ee078ac99ab285573d4ef66e",
+      "boot-success-qualification.json": "20c6c3a0ee7d3df8f67f025d0303d7dae47251e6aeca84611279f1a66e7590db",
+      "boot-success-source.json": "01da3d06a6385a63a7fddc8b9387cfdcfeca0d37d49cc925a04d4b1d2e1c0dff",
+      "boot-success-source.json.pm.json": "f7d61e926e4166b20044172fe689cbb596ef96c8329b0b6eda943a15521aba41",
+      "boot-success-source.json.read.json": "6cdce11b25c41c6151105e8c4853c00742f4d33400c44404ce9e8072a323e75a",
+      "boot-success-symbols.txt": "02fa6a6fb9cedb68333b8480a6f97e21759b8b74aaff1ba2c597de77a324c16d",
+      "boot-success-transport-model.json": "3cf2028fd99eeb7a1d238ea45f6203ef17c71163b464891c7ef0aaee0f3415a1",
+      "bootstrap.json": "9549d65ebdf2f30d0214149ed4bb606709c144c65240ab0edc4c03c5113b58b2",
+      "bsp-composition.json": "c9040789dd46dba023f8635eac120189808298cea12858a077f12d6fb13f33d5",
+      "cellular-rx-regression.json": "dfee8e0a942be2e94276ed9fa3bb4debd55a7b91a17bff32ea4d8a7fb9a0c600",
+      "cellular-rx-regression.txt": "ec411befb31a347fe0599680e5c87053f9552b104acc9fa6b078c0ba699fb1d0",
+      "cellular-rx-source.json": "78123f805948a5cd5b57368afc0763b77c806e380ce3f21a6b68dac5022d12ac",
+      "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+      "config-migration.diff": "c8734b826124db4d8a3b62869f745c5bd61348d7ffdfde5f4e6ac1d049c0d85c",
+      "fan-dt.json": "6a79ed9fa4dbed5700170c02ef7f7adf5dcc9724a83a4dbdede587107647f087",
+      "fan-source-binding.json": "ea07cd22f1da44a071e17c3690cf75e2ce3c0eab4b0f5a063ce5d4a26176a6fe",
+      "features.json": "36714bbe39c939ae790673fe03d1ba59d89114c0f3c3205e7bb26233f8b5f99a",
+      "gpio-buttons.json": "02476017c5cf959c776b0d5dc9b71f240082547ef0bf1e26b3eac50bde22a40e",
+      "kernel-native-board.dtb": "d329c7429026686a02ccfb11360c58043cf4b841df5f51f2d7cd5bbd0df0454b",
+      "kernel-native-board.dtimg": "57d11db0e3a3d6d1806b160fa7fd6435c77da4d5add500cb0546bc33ba520328",
+      "kernel-source-compatibility.diff": "1b05a0be5658fd11c735d686f6de70df83b02900c75eec17fe2122ed5106eed3",
+      "kernel.config": "9b8820aa84ede8ef7658da204f00b36d259c16c093f3bb9d9a9931093fc21c1a",
+      "kernel.release": "2749ccde17f026de34696677d00a322e7f3046c29ee8a7550d7d8782a3e61783",
+      "linker.txt": "bc46e26517e389bde2a1358f89d6daf0bf073147d763ded7989018b100565157",
+      "mac-identity.json": "4338ac6cd0c421f8d816ec9a9ee4c45fde9931a7182d4096ee557eb57cece8ca",
+      "memory-reference-delta.json": "1c07d035eda02bfd099fbbfc2d6a0cf5e54bdff6903b18ba56539908e736a77c",
+      "module-cohort.json": "270389ac6598583eaccb77e096f4162bed5cc72101a10245aaac1c3853132254",
+      "module-count.txt": "6f3e559bbd93fa2f9b25cbd9b5f348a4b20c902d8e6498de5c28d73df8e2f571",
+      "modules.builtin": "0ba29bff88185ac5f8f093516018ae630930f35c095b0d11f21eb079443de259",
+      "modules.builtin.modinfo": "7ea17bfdaeeda79c3074f75e8ceee7eaaa249388621633a7869533e983e8bfbc",
+      "modules.order": "e10cc12ec84a77dd8fd8e993c291b89fcb23720f7e4d7ee860b422ce54edf15d",
+      "modules.tar.gz": "3cccfb3d9ef78e767e0ebc55bc730dfe6b4be45921eedafc96d9966ceb2b6602",
+      "native-board-dt.json": "dd5006703796c4896acf78cabd22e2dc78d8d5455f5420b889aa784a0b011594",
+      "native-board-table.json": "8033b6c4b896692ed4fc92700f078b1d1569cb844f17579a507f1d0b71287dfd",
+      "reconcile-medmcu-memory.json": "6b668d8a771aa985ffcf86bb81578661a1e3969f8162f7f67c1eb68312789588",
+      "reconcile-modem.json": "64c5dd2654ed63dfa01951e978b6d30bb16f0cae027244458ef584ca1d1c78ab",
+      "reconcile-power.json": "774be975925668f17be781258e820fadd9d7e2ccfa9e428a4481bc68c463b6a9",
+      "reconcile-pwm.json": "67cdc8b8e60b6263a19ec1dd72555dec5b1a4f6071bae3af27a26b8fe916bcd2",
+      "regdb-certificates.json": "43d3876ee0bdfcb769b0e5ccd13099fbc9b0507e998b9b1e75fe52e20cfc7b69",
+      "regdb-sforshee.der": "cad3ddc5f274b8213c9956e2611a415252fd3619ca6700dc8ed396ed23acf6b0",
+      "regdb-wens.der": "eeb049594eb3a83e50bfb6782e7fdf9e96fbd5c2954a0bbb0931cd55321d0bcf",
+      "repair-ccci-copy-fault.json": "0ada2c916d692fde58b199b1f2d3afa402f03cfeac6622443008f4a4b4ba1487",
+      "repair-clock-debug.json": "ae16834f35c1aa55cc3ba5ee380be5e4e96cb054d49704d3ae22841030ecfc0a",
+      "repair-modem-format.json": "8a2f74798cbf707a25dc41c016d27a304fc584531378767434870d93bdaeab6b",
+      "repair-optional-ppe.json": "82e97188facde7700773d83f67fef6171be13df6758c1ef0742594a98affec05",
+      "repair-thermal-errors.json": "b97ef65b37a55760b49433665fe2e6b6ba007cc6ee172d9248ae0143df84d840",
+      "repair-timer-irq.json": "ad814ec73391a943f8c4667156f075687dd2a4307c75baf4e1e073cb9d4b56b8",
+      "repair-yaffs-remount.json": "7404e882124ead29efb9a421b80a6b57e4a9065c85b3cfa67ccef89aa880bc67",
+      "repair-yaffs-wrapper.json": "238239e2d8f6602465fd27ce2634891919f5040ed82f19cbaaa596bb2fe9be0a",
+      "sspm-source.json": "59e570a2163f43ed22fbe72b4073bb5092eaee5d01d54a0b2b4edd4a44761816",
+      "ubi-integrity.json": "f8642373bcd5eb2c8bc9c2e3891424b36997bd06fff7fc27feffc38edbdd648c",
+      "variant-config-check.txt": "ccee4c5440cd1f4286aaaf59bfe14ee28a945009c9b51e199a15a9010d87d7ae",
+      "wireless-calibration-dt.json": "8df2a50ab10ac4daa7aad8c568924d56ff4b2fd7b33a83567b3b8258dcd06aa1",
+      "wireless-calibration-source.json": "ea30d9931c10baf1bf0ea8b84fd8a2a7ff62feb6d6da4e2aaa01c498597eb4fe"
+    }
+  },
+  "assembly-metadata-follow-up": "Original wireless-calibration receipt describes an intermediate DT. New verify-final mode validates the already composed final pair without binary edits; retain original stage receipt, derive final receipt during declared cohort packaging. Do not bypass final DT checks.",
+  "final-DT-calibration-contract-consumer-observed": true,
+  "final-DT-same-as-offline-board-proof": true,
+  "reproduction": "Exact original clean commit b33e259 submitted as job7abb through the authoritative worktree build path. Legacy reproduce command requires a kind absent from the stale primary checkout; no new job/environment or controller change was made by that refused command.",
+  "full-software-cohort-frozen": false,
+  "firmware-assembly-admitted": false,
+  "hardware-accessed": false,
+  "physical-media-and-recovery-qualified": false,
+  "frozen-cohorts-changed": false,
+  "WED-resumed": false
+}

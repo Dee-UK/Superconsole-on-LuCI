@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "import": "IMP-0007",
+ "purpose": "E5 first-boot LAN board defaults (eth0 and eth1 in br-lan) for the common MT6890 target; no device operations",
+ "source_repository": "Dee-UK/luci-superconsole",
+ "source_branch": "codex/mt6890-e5-reconcile",
+ "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+ "byte_identical": false,
+ "transformations": [
+  "Added the ccmni0 cellular WAN placeholder (proto none) that platform-mt6890-cellular converts",
+  "Moved the existing network defaults, including cellular WAN and the DSA port selection, into the E5 board overlay."
+ ],
+ "files": [
+  {
+   "source_path": "device/e5-openwrt25/base-files/etc/board.d/02_network",
+   "source_blob": "46959c9063f4e5fe9ea259ffa0fe080e98631768",
+   "source_sha256": "02a6ddaaf9330dba6aac0e4b7557ad403067bc17b2e1c328b3b52ff75e0ef205",
+   "dest_path": "devices/e5-250ma/base-files/etc/board.d/02_network",
+   "sha256": "4d0e5c4e3136a587058aefdca8ec8b14c96587150b304c1170554badad5b85f3",
+   "mode": "100755",
+   "byte_identical": false
+  }
+ ]
+}

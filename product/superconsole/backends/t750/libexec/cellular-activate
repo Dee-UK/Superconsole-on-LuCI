@@ -1,0 +1,6 @@
+#!/usr/bin/lua
+-- procd runner for a native APN profile activation/restore job, or its guard.
+local a=require'superconsole.cellular_activate'
+assert(require'nixio'.getuid()==0)
+if arg[1]=='--guard'then assert(#arg==2 and arg[2]:match('^%d+%-%d+$'));a.guard(arg[2])
+else assert(#arg==1 and arg[1]:match('^%d+%-%d+$'));a.run(arg[1])end

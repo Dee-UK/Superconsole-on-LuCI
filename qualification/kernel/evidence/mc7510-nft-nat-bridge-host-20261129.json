@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "source-sha256": {
+    "nat_bridge.c": "ebf7eff87cb9a2dd0dc7658e3eaa244b87a1a5b533c85ed8c98c0672ab1959b6",
+    "nat_bridge.h": "08c401ba52d7683b5d7469022e7912f1bdb2afe933f131611483486ac64e44aa",
+    "nat_fixture.c": "4ed59eb9dd54598300ca526e1599ad97bb02ea63c850e9b244339f6cfc830aa8"
+  },
+  "markers": [
+    "NAT_BRIDGE_ORDER_SNAPSHOT_LIFETIME_PASS",
+    "NAT_BRIDGE_EXPLICIT_KEY_PASS",
+    "NAT_BRIDGE_FAILURE_UNWIND_PASS",
+    "NAT_BRIDGE_NAMESPACE_SHUTDOWN_PASS",
+    "NAT_BRIDGE_CAPACITY_PASS",
+    "NAT_BRIDGE_ADMISSION_PASS",
+    "NAT_BRIDGE_ALL_PASS"
+  ],
+  "unsafe-mutations-rejected": 6,
+  "sanitizers": true,
+  "scope": "Actual bridge core with synthetic serialization/family-registration/retirement boundaries",
+  "real-Linux-NAT-registry-qualified": false,
+  "stock-kernel-hook-layout-qualified": false,
+  "new-module-admission": false,
+  "full-fw4-qualified": false,
+  "hardware-accessed": false
+}

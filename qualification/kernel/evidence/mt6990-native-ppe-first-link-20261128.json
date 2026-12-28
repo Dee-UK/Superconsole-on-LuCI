@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packet": "B-PPE-04",
+  "scope": "Observed first complete common MT6990 native PPE compiler/link qualification; independent repeat still compiling, no firmware/hardware admission",
+  "job": "er701-ppe-trial-20261128t115811z-da04",
+  "source": {
+    "branch": "codex/rtl8189es-regulatory",
+    "commit": "d3f582140a4ce6770240e4c4724d7db7b11ce736",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+    },
+    "tree": "aaee9181c2a5178f97ebbbb440afbcb4d3e247a6"
+  },
+  "profile-sha256": "c15ee8f4960842d21831b2fd33ed1fb6868db62e1ddc48887ea345833419e4fd",
+  "recipe-sha256": "3c1c28086906c2138ce4ee8df6df4d6b31a4808720c5d5c3814d4e311366b1f9",
+  "worker-definition-sha256": "f1f92776c7de568b40c1429026ab314a49cee5a0735e08ed39cbc3edaad40c7a",
+  "inputs": [
+    {
+      "dest": "source",
+      "id": "mt6990-native-ppe-source-v1",
+      "sha256": "78cc9ed94f7d1e83bd562e783c625e4ec8bb040410638cb63a047af507466d6d",
+      "size": 195652175,
+      "unpack": "tar.zst"
+    },
+    {
+      "dest": "config",
+      "id": "er701-kernel3-original-config-v1",
+      "name": "kernel.config",
+      "sha256": "7dc203381674814c246f3775e03b897b40cea094865df28b9e901ec12ed2aff5",
+      "size": 165351,
+      "unpack": "none"
+    },
+    {
+      "dest": "recipe",
+      "id": "kernel-mt6990-native-ppe-trial-tools-v1",
+      "sha256": "3ab4a479ee64a5254eba5dc6ed57ded048b2ba2c17bce6012240ed83859f871b",
+      "size": 5355520,
+      "unpack": "tar"
+    }
+  ],
+  "archive": {
+    "artifacts": {
+      "BUILD-STATUS.txt": "1f51bb2bd512e2deac639ea6b2affeeda627d577b58f4de76523457322e93890",
+      "Image.gz": "d524beae99df63eac5d05aecab0458161ecaa3dd55b58c1dd561a0819d06b9f5",
+      "Module.symvers": "7a858bc58f06045e70596e1d1ca6afd6ff1672a49d893bc4accb4cca77a18c21",
+      "System.map": "33375e619370ca35d2e1125c3c1b363cce0e3639126723bf77acc4da453eee50",
+      "bootstrap.json": "285e2d86ce6b94deaccd792639ad23fd2d27134f0eabe56c77c8b94191749c57",
+      "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+      "config-transition-evidence.json": "fec0cd152de09fbeb756b4382d855b0ac99aa803f639cda1e4fbdbf7baa0f063",
+      "config-transition.json": "145db94b8d53df65b3897f0232a2c6937c63df02f44f2afaffb689297e4b5f29",
+      "features.json": "7541a329f39e56b78dc20244de5d4d12c1774573cf09377efe06b7e692cf3392",
+      "kernel.config": "2459980a925dc85a005f795ddf87f44d26b55548061d80f7e47e57db5ce48a71",
+      "kernel.release": "8af1943d10303d92d7d9bcc4fcc22057a2451c1a6a0097d7a1b7ffe104ef8e8e",
+      "linker.txt": "bc46e26517e389bde2a1358f89d6daf0bf073147d763ded7989018b100565157",
+      "module-cohort.json": "a8de5fa6c28bee03e531749d4206173b9b2b2e3aec3606c35459fb46172ca601",
+      "modules.builtin": "0abf0305d986333efe155ec9c3bb88b9ce10fbb5d351149ee1fd2ebe236cb4e2",
+      "modules.builtin.modinfo": "f637a5da01c9fc0ff0f5127c4c88c71fb8b7771f76ef6dad92999182a06e0e97",
+      "modules.order": "58a2fbcdaf71d75cef88db05ebfe6c02428253045f3fb4174fef3c9a9cb337ed",
+      "modules.tar.gz": "714198ea88a2257eaf2678a14b2cf847eb0e8ef43fc418ca1765fd29e9a0d98d",
+      "native-compile.log": "15686d4fa2fe53dce1dd56e2728fa346d45602bd03358a0fed6d298402c28f7f",
+      "native-ppe-link-proof.json": "8a2a18f611215abe6f13aceb7712b99456476ff6b58d2bc7fdad52073c70028e",
+      "native-ppe-policy.config": "3f07e0fd7367a1962553c9e5d0310ad112a01e4657814f11eab3f45393e8fb86",
+      "native-ppe-source-before-compile.json": "b7ead1f7e57e3289b86fa7d5ffbc5e81665a6a05e43bfd4c73bf3f3303591113",
+      "regdb-certificates.json": "7bbdbfb166a6f1cb306323d51c330d2cbba856ca5e07bb18536cd76851104ff4",
+      "regdb-sforshee.der": "cad3ddc5f274b8213c9956e2611a415252fd3619ca6700dc8ed396ed23acf6b0",
+      "regdb-wens.der": "eeb049594eb3a83e50bfb6782e7fdf9e96fbd5c2954a0bbb0931cd55321d0bcf",
+      "resource-builtin-sections.txt": "98aaf16bc4e82662c404f769d1b3c5b22be069f99f4d858ca91d0c674dd1b19d",
+      "wireless-calibration-source.json": "1e1d99ae4beb1e073bdd85b1c884f070a4d32a0b800fa54604c543b7f36f261e"
+    },
+    "build_id": "er701-ppe-trial-20261128t115811z-da04",
+    "bytes": 18635373,
+    "manifest_sha256": "4f7292228f3159b9ee84a8873762cc3ff17ab0b18884f1716023d51f1925b0b1",
+    "nas_host": "sc-archive",
+    "nas_path": "/srv/superconsole/releases/er701/er701-ppe-trial-20261128t115811z-da04",
+    "schema": 1,
+    "target": "er701",
+    "transfer_mb_s": 10.0,
+    "transfer_seconds": 1.9,
+    "verified_at": 1795867838.0395179,
+    "verified_by": "NAS sha256sum -c of every artifact plus manifest digest"
+  },
+  "all-26-native-artifacts-independently-NAS-retrieved-and-hashed": true,
+  "artifact-sums": {
+    "BUILD-STATUS.txt": "1f51bb2bd512e2deac639ea6b2affeeda627d577b58f4de76523457322e93890",
+    "Image.gz": "d524beae99df63eac5d05aecab0458161ecaa3dd55b58c1dd561a0819d06b9f5",
+    "Module.symvers": "7a858bc58f06045e70596e1d1ca6afd6ff1672a49d893bc4accb4cca77a18c21",
+    "System.map": "33375e619370ca35d2e1125c3c1b363cce0e3639126723bf77acc4da453eee50",
+    "bootstrap.json": "285e2d86ce6b94deaccd792639ad23fd2d27134f0eabe56c77c8b94191749c57",
+    "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+    "config-transition-evidence.json": "fec0cd152de09fbeb756b4382d855b0ac99aa803f639cda1e4fbdbf7baa0f063",
+    "config-transition.json": "145db94b8d53df65b3897f0232a2c6937c63df02f44f2afaffb689297e4b5f29",
+    "features.json": "7541a329f39e56b78dc20244de5d4d12c1774573cf09377efe06b7e692cf3392",
+    "kernel.config": "2459980a925dc85a005f795ddf87f44d26b55548061d80f7e47e57db5ce48a71",
+    "kernel.release": "8af1943d10303d92d7d9bcc4fcc22057a2451c1a6a0097d7a1b7ffe104ef8e8e",
+    "linker.txt": "bc46e26517e389bde2a1358f89d6daf0bf073147d763ded7989018b100565157",
+    "module-cohort.json": "a8de5fa6c28bee03e531749d4206173b9b2b2e3aec3606c35459fb46172ca601",
+    "modules.builtin": "0abf0305d986333efe155ec9c3bb88b9ce10fbb5d351149ee1fd2ebe236cb4e2",
+    "modules.builtin.modinfo": "f637a5da01c9fc0ff0f5127c4c88c71fb8b7771f76ef6dad92999182a06e0e97",
+    "modules.order": "58a2fbcdaf71d75cef88db05ebfe6c02428253045f3fb4174fef3c9a9cb337ed",
+    "modules.tar.gz": "714198ea88a2257eaf2678a14b2cf847eb0e8ef43fc418ca1765fd29e9a0d98d",
+    "native-compile.log": "15686d4fa2fe53dce1dd56e2728fa346d45602bd03358a0fed6d298402c28f7f",
+    "native-ppe-link-proof.json": "8a2a18f611215abe6f13aceb7712b99456476ff6b58d2bc7fdad52073c70028e",
+    "native-ppe-policy.config": "3f07e0fd7367a1962553c9e5d0310ad112a01e4657814f11eab3f45393e8fb86",
+    "native-ppe-source-before-compile.json": "b7ead1f7e57e3289b86fa7d5ffbc5e81665a6a05e43bfd4c73bf3f3303591113",
+    "regdb-certificates.json": "7bbdbfb166a6f1cb306323d51c330d2cbba856ca5e07bb18536cd76851104ff4",
+    "regdb-sforshee.der": "cad3ddc5f274b8213c9956e2611a415252fd3619ca6700dc8ed396ed23acf6b0",
+    "regdb-wens.der": "eeb049594eb3a83e50bfb6782e7fdf9e96fbd5c2954a0bbb0931cd55321d0bcf",
+    "resource-builtin-sections.txt": "98aaf16bc4e82662c404f769d1b3c5b22be069f99f4d858ca91d0c674dd1b19d",
+    "wireless-calibration-source.json": "1e1d99ae4beb1e073bdd85b1c884f070a4d32a0b800fa54604c543b7f36f261e"
+  },
+  "postcompiler": {
+    "job": "er701-ppe-trial-20261128t115811z-da04",
+    "source-entries": 91766,
+    "source-inventory-sha256": "23f1844edca04f6a1f3e26a139e1597409b9ef861d99011f25e84382d69f02c9",
+    "vmlinux-sha256": "833d7d8e65aa6735152c79f9d931ccee8212b82ae482e7f435f61d8d2b90d529",
+    "vmlinux-bytes": 94004616,
+    "ELF64-AArch64": true
+  },
+  "native-link-proof": {
+    "version": 1,
+    "soc": "mt6990",
+    "scope": "Initial IPv4 TCP Ethernet/cellular native PPE full compiler/link only; no board/firmware/hardware admission",
+    "native-provider-full-kernel-link": true,
+    "source-inventory-sha256": "23f1844edca04f6a1f3e26a139e1597409b9ef861d99011f25e84382d69f02c9",
+    "native-source-unchanged": true,
+    "legacy-hnat-xt-wed-excluded": true,
+    "host-stat-layout-version": 1,
+    "resource-builtin-initcall": "4s",
+    "linked-initcall-order": {
+      "network": {
+        "address": "0xffffffc080eca020",
+        "symbol": "__initcall__kmod_dev__1895_13240_net_dev_init4"
+      },
+      "resources": {
+        "address": "0xffffffc080eca05c",
+        "symbol": "__initcall__kmod_mtk_ppe_resources__963_328_mtk_ppe_resources_init4s"
+      },
+      "ethernet": {
+        "address": "0xffffffc080eca41c",
+        "symbol": "__initcall__kmod_mtk_eth__1901_6641_mtk_driver_init6"
+      }
+    },
+    "compiler-warning-count": 0,
+    "hardware-qualified": false,
+    "deployment-authorised": false
+  },
+  "independently-recomputed-complete-module-report-identical": true,
+  "matching-modules": 102,
+  "matching-CRC-imports": 3916,
+  "debug-cas": {
+    "description": "Read-only complete unstripped ELF and 91766-entry prepared-source inventory for the first successful MT6990 common native PPE compiler; no hardware acceptance",
+    "format": "tar",
+    "id": "mt6990-ppe1-native-debug-v1",
+    "kind": "kernel-debug-evidence",
+    "nas_path": "",
+    "notes": "",
+    "origin": "er701-ppe-trial-20261128t115811z-da04",
+    "private": true,
+    "sha256": "7e1406d7f90f271c6b937b32de7613ec85308f86499665357293e3df82b83444",
+    "size": 109588480
+  },
+  "debug-CAS-independently-NAS-retrieved-and-hashed": true,
+  "repeat": {
+    "job": "er701-ppe-trial-20261128t115826z-d445",
+    "observed-status": "running",
+    "result-unverified": true
+  },
+  "frozen-E5-cohorts-changed": false,
+  "firmware-assembly-admitted": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

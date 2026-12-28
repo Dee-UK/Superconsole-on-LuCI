@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SuperConsole kernel artifact contract v2",
+  "type": "object",
+  "required": [
+    "contract-version",
+    "cohort-id",
+    "integration-scope",
+    "build",
+    "profile",
+    "kernel-release",
+    "artifacts",
+    "device-tree",
+    "boot",
+    "storage",
+    "runtime-dependencies",
+    "capabilities",
+    "qualification",
+    "features"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract-version": {
+      "const": 2
+    },
+    "cohort-id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._+-]*$"
+    },
+    "integration-scope": {
+      "enum": [
+        "module-packaging",
+        "firmware-assembly"
+      ]
+    },
+    "build": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "profile": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "kernel-release": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifacts": {
+      "type": "object",
+      "required": [
+        "Image.gz",
+        "kernel.config",
+        "kernel.release",
+        "Module.symvers",
+        "modules.tar.gz",
+        "module-cohort.json",
+        "modules.order",
+        "modules.builtin",
+        "modules.builtin.modinfo"
+      ],
+      "propertyNames": {
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._+-]*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "device-tree": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "boot": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "storage": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "runtime-dependencies": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "capabilities": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "qualification": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "published-target": {
+          "enum": [
+            "release",
+            "platform-alpha"
+          ],
+          "description": "Optional additive scope declaration. Structural publication uses this target; firmware consumers still default to full release and must explicitly request Platform Alpha."
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "required": [
+        "schema",
+        "device",
+        "soc",
+        "kernel-release",
+        "features",
+        "config-sha256",
+        "module-cohort-sha256"
+      ],
+      "properties": {
+        "features": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/feature-provider-selection"
+          }
+        },
+        "board-contracts": {
+          "type": "object",
+          "properties": {
+            "hardware-identity": {
+              "$ref": "#/$defs/hardware-identity-v1"
+            },
+            "wireless-calibration": {
+              "$ref": "wireless-calibration-v1.schema.json"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$comment": "The offline verifier additionally enforces source/archive identities, assembly completeness and artifact/cohort content consistency.",
+  "$defs": {
+    "hardware-identity-v1": {
+      "type": "object",
+      "required": [
+        "version",
+        "software-provisioning-complete"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "software-provisioning-complete": {
+          "type": "boolean"
+        },
+        "hardware-qualified": {
+          "type": "boolean"
+        },
+        "alpha-required": {
+          "type": "boolean"
+        },
+        "factory-fields": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "ethernet-nodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^/"
+          },
+          "uniqueItems": true
+        }
+      },
+      "$comment": "Provisioning readiness is not inferred from CONFIG_NVMEM. Firmware assembly also requires software-provisioning-complete=true, enforced by verify-artifacts.py. Common records contain mappings, never individual MAC values."
+    },
+    "feature-provider-selection": {
+      "type": "object",
+      "if": {
+        "required": [
+          "available-implementations"
+        ]
+      },
+      "then": {
+        "required": [
+          "implementation",
+          "preferred-implementation"
+        ],
+        "properties": {
+          "implementation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "preferred-implementation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "available-implementations": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            }
+          }
+        }
+      },
+      "$comment": "Feature descriptor schema 3 adds explicit alternative providers. The verifier also checks the selected provider and competing effective Kconfig symbols. Older descriptor schemas remain immutable/readable."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "features"
+        ],
+        "properties": {
+          "features": {
+            "required": [
+              "board-contracts"
+            ],
+            "properties": {
+              "board-contracts": {
+                "required": [
+                  "wireless-calibration"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "artifacts": {
+            "required": [
+              "wireless-calibration-source.json",
+              "wireless-calibration-dt.json"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "keys": [
+    {
+      "id": "35cb2e659758a53f1b78b5b150f0f96b973a8a7c2eca39945dc0ae399d2d1a80",
+      "label": "SuperConsole development release publisher",
+      "public_key": "ed25519:nbLb6CBIgW0aod8Lx9UoMBXV7t9Oz6qdA8girwbqja4="
+    },
+    {
+      "id": "40cf401928de679f54deb36a650c7af270f4d990eefe71ec20a01f3df526694f",
+      "label": "SuperConsole release publisher",
+      "public_key": "ed25519:mS0rix1dMOxWNvxpalnUEZaM2HysTBuQXXlia1AoWV4="
+    }
+  ]
+}

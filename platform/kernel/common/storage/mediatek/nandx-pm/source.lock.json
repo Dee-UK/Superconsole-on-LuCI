@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "source": "drivers/mtd/nandx/driver/kernel/driver.c",
+  "before": "883d9dc7834969908ee54c8889757588293de7965e58279d3ba40943ca5ec281",
+  "after": "bb5bace9a29ca822356cb52a40eec69d47df35c4467deb3bffc8b51ea54ad375",
+  "scope": "Checked runtime PM, active probe hold before PMT callbacks, balanced publication/error unwind; write guards unchanged"
+}

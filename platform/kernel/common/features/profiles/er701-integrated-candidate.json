@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "device": "er701",
+  "soc": "mt6990",
+  "features": {
+    "wireless-stack": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "wireless-mt7915": {
+      "selection": "not-selected",
+      "reason": "Reference selects cfg80211/mac80211 only; fitted radio driver and firmware require independent identification.",
+      "alpha-required": true
+    },
+    "ubi": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "emmc": {
+      "selection": "selected",
+      "alpha-required": false
+    },
+    "usb": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "fan-pwm": {
+      "selection": "not-selected",
+      "alpha-required": true
+    },
+    "fan-gpio": {
+      "selection": "not-selected",
+      "alpha-required": false
+    },
+    "recovery": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "native-ppe": {
+      "selection": "selected",
+      "alpha-required": false,
+      "reason": "Distinct integrated native IPv4 TCP Ethernet/cellular software candidate; no HNAT/XT/WED or hardware admission."
+    },
+    "nand": {
+      "selection": "selected",
+      "alpha-required": true
+    },
+    "ethernet-switch": {
+      "selection": "selected",
+      "alpha-required": true,
+      "implementation": "dsa-mt7530"
+    },
+    "buttons-gpio": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "leds-gpio": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "led-strip": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "thermal-cooling": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "hardware-entropy": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "power-reboot": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "rtc": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "temperature-sensors": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "mac-provisioning": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "calibration-nvmem": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "gpio": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "status-indicators": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "hardware-crypto": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "watchdog-observability": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "board-identity": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "usb-recovery": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "numeric-display": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "physical-keys": {
+      "selection": "pending",
+      "alpha-required": false,
+      "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker."
+    },
+    "serial-recovery": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "usb-host": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "watchdog": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "pwm": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "power-regulators": {
+      "selection": "pending",
+      "alpha-required": true
+    },
+    "leds-multicolor": {
+      "selection": "pending",
+      "alpha-required": false,
+      "reason": "Framework/provider selection and board channel grouping await a native binding; no qualification inferred from physical fitment."
+    },
+    "leds-group-multicolor": {
+      "selection": "pending",
+      "alpha-required": false,
+      "reason": "Framework/provider selection and board channel grouping await a native binding; no qualification inferred from physical fitment."
+    },
+    "wireless-mt7996": {
+      "selection": "not-selected",
+      "alpha-required": false,
+      "reason": "No accepted device profile selects this in-tree driver family; software candidate, firmware identity and per-unit calibration qualification are independent."
+    },
+    "wireless-rtl8189es": {
+      "selection": "selected",
+      "alpha-required": true,
+      "reason": "Complete matching native cfg80211 SDIO driver, calibration/RF/actual board binding still required."
+    },
+    "power-domain-retention": {
+      "selection": "not-selected",
+      "alpha-required": false,
+      "reason": "No ER701-specific lifetime consumers established; do not enable inherited helper nodes."
+    }
+  },
+  "board-contracts": {
+    "mmc-card-bindings": {
+      "version": 1,
+      "native-card-regulators-required": true,
+      "native-mmc-pwrseq-selected-in-kernel": true,
+      "legacy-power-gpio-and-only-1_8v-refused": true,
+      "native-VCORE-request-optional-and-DT-paired": true,
+      "native-TOP-resource-required": true,
+      "userspace-power-helper-required": false,
+      "actual-board-binding-qualified": false,
+      "hardware-qualified": false
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "work-packets": [
+    "B-PPE-02",
+    "B-PPE-04",
+    "B-PPE-05"
+  ],
+  "evidence-class": "observed-native-userspace-C-model-on-existing-Linux-worker",
+  "results": {
+    "mt6890": {
+      "job": "e5-250ma-ppe-native-match-checks-20261130t012334z-256d",
+      "source-commit": "2120af8407b77c6e1d92d8e3d7dd0d2e4c9ebbef",
+      "clean-source": true,
+      "archive-manifest-sha256": "af46f58e21dc27375ad7fbf4e5e8432fefb758a4aa9a119051fcf41815831133",
+      "all-native-artifacts-independently-NAS-read-back": 4,
+      "artifact-sha256": {
+        "BUILD-STATUS.txt": "fdc88ab955ccbefccd175b61f92abcdeafa61093151eac087254a923131d293e",
+        "compiler.txt": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc",
+        "native-match-checks.txt": "3fd52e1b5fb464d604658a0914079b86142eecc78828358af8ba87b3e14965ae",
+        "native-match-result.json": "7a27397389092f173716127ac6491306e4225e96fdcf21173ffcafd48863397c"
+      },
+      "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+      "result": {
+        "version": 2,
+        "soc": "mt6890",
+        "scope": "Actual pinned native direct and neighbour match/dissector/IPv4 TCP NAT action/redirect construction into the unchanged PPE request parser; explicit lookup/locking/lifetime boundaries, no packets/MMIO/hardware",
+        "cases": 8670,
+        "native-neighbour-route-cases": 2072,
+        "native-NUD-declarations-used": true,
+        "native-key-enum-and-key-tuple-declarations": true,
+        "actual-native-match-constructor": true,
+        "actual-native-NAT-and-redirect-constructors": true,
+        "native-dissector-offsets-used-by-field-adapters": true,
+        "mutations-rejected": [
+          "ingress-mask",
+          "TCP-key",
+          "dissector-offset",
+          "redirect-index",
+          "VLAN-pop",
+          "unresolved-neighbour",
+          "neighbour-release",
+          "neighbour-destination"
+        ],
+        "native-inputs": {
+          "net/netfilter/nf_flow_table_offload.c": "989f070f32cef311be7c39c5ea434175a7f7d53e93e867c733c9ea9955d781c4",
+          "include/net/flow_offload.h": "0c0718246c1440d52886fb27289266a52fe83c734b882470cddc41d62eda352a",
+          "include/net/flow_dissector.h": "d32b0459acf41d630b755c6575f79a678041ab9b34c929a6dd3ae00e0b1ee73e",
+          "include/net/netfilter/nf_flow_table.h": "ca62abb1988bdb43a037dcd34b661729b5e061f6d74cc9554be11666991d94ae",
+          "include/net/neighbour.h": "61da9a8647fda0f0fc2bcc1e33457e3744698d9200d4a75876862bea6da2689e",
+          "include/uapi/linux/neighbour.h": "bee6113141fbab93740519935dfcb651a41d4d01b3354101908ad649b6dd4b66"
+        },
+        "owned-parser": {
+          "mtk_ppe_flow_rule.c": "4adca00601bd1c81497b9dfe9f4f87f51cc8fc9351ea01de4562c43c32f32b58",
+          "mtk_ppe_flow_rule.h": "c495dfc0d54bd3d5de295c67041b072f5347d4b9414091cbfe07a078e4f3edf2"
+        },
+        "sanitizers": true,
+        "hardware-qualified": false,
+        "frozen-cohorts-changed": false
+      },
+      "host-and-native-results-identical": true,
+      "workspace-cleaned-by-existing-controller": true
+    },
+    "mt6990": {
+      "job": "er701-ppe-native-match-checks-20261130t012338z-be7f",
+      "source-commit": "2120af8407b77c6e1d92d8e3d7dd0d2e4c9ebbef",
+      "clean-source": true,
+      "archive-manifest-sha256": "6f79d9cb7b1d10b07fc5c99520dd4e1bff0a86b8b365fbb652dc190de05093da",
+      "all-native-artifacts-independently-NAS-read-back": 4,
+      "artifact-sha256": {
+        "BUILD-STATUS.txt": "fdc88ab955ccbefccd175b61f92abcdeafa61093151eac087254a923131d293e",
+        "compiler.txt": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc",
+        "native-match-checks.txt": "3fd52e1b5fb464d604658a0914079b86142eecc78828358af8ba87b3e14965ae",
+        "native-match-result.json": "cf6721424593cc3f2c9e5e1ce0bce76ec472ee9a315591f514bf70608a493d7c"
+      },
+      "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+      "result": {
+        "version": 2,
+        "soc": "mt6990",
+        "scope": "Actual pinned native direct and neighbour match/dissector/IPv4 TCP NAT action/redirect construction into the unchanged PPE request parser; explicit lookup/locking/lifetime boundaries, no packets/MMIO/hardware",
+        "cases": 8670,
+        "native-neighbour-route-cases": 2072,
+        "native-NUD-declarations-used": true,
+        "native-key-enum-and-key-tuple-declarations": true,
+        "actual-native-match-constructor": true,
+        "actual-native-NAT-and-redirect-constructors": true,
+        "native-dissector-offsets-used-by-field-adapters": true,
+        "mutations-rejected": [
+          "ingress-mask",
+          "TCP-key",
+          "dissector-offset",
+          "redirect-index",
+          "VLAN-pop",
+          "unresolved-neighbour",
+          "neighbour-release",
+          "neighbour-destination"
+        ],
+        "native-inputs": {
+          "net/netfilter/nf_flow_table_offload.c": "20c33ea7a4cc7fac9c927da28963780ad96c9d0ef5a6b49f4aec24900c9f79f8",
+          "include/net/flow_offload.h": "4d58526f329e0f3c694792c6db7536a5cfb1bfec572d3ce2dfa75a106e19312e",
+          "include/net/flow_dissector.h": "d32b0459acf41d630b755c6575f79a678041ab9b34c929a6dd3ae00e0b1ee73e",
+          "include/net/netfilter/nf_flow_table.h": "8a7b21b8c252437cf761cedff6a7cedd0f7206d1b357f14bb1dca43fdd6d2194",
+          "include/net/neighbour.h": "21768f082160013de1fad0eed982acf7179e1eab8a5be2925ad97dd3a9550a5f",
+          "include/uapi/linux/neighbour.h": "a977f66a5fdb78e575d0ad7aceb172257a32daa6583bd24c906049ff090809ef"
+        },
+        "owned-parser": {
+          "mtk_ppe_flow_rule.c": "4adca00601bd1c81497b9dfe9f4f87f51cc8fc9351ea01de4562c43c32f32b58",
+          "mtk_ppe_flow_rule.h": "c495dfc0d54bd3d5de295c67041b072f5347d4b9414091cbfe07a078e4f3edf2"
+        },
+        "sanitizers": true,
+        "hardware-qualified": false,
+        "frozen-cohorts-changed": false
+      },
+      "host-and-native-results-identical": true,
+      "workspace-cleaned-by-existing-controller": true
+    }
+  },
+  "reused-inputs": "Frozen parser and all existing kernel/DT/module cohorts unchanged. Existing ppe-native-match-checks kind extended; no new compiler/kernel environment.",
+  "limits": [
+    "Lookup, neighbour locks/references and native netdev lifetime are explicit models; no actual ARP or packet path executes.",
+    "NOARP is accepted using native declarations; actual endpoint mode/neighbour availability remains a hardware observation.",
+    "First functional bidirectional NAT, native hardware counters/invalidation and fallback remain a separately approved trial using the frozen PPE kernel lock."
+  ],
+  "native-runs-complete": true,
+  "hardware-accessed": false,
+  "deployment-authorised": false,
+  "WED-resumed": false
+}

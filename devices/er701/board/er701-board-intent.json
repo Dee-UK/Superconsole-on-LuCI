@@ -1,0 +1,620 @@
+{
+  "version": 1,
+  "status": "draft for principal review; DT changes observed on slot B with the local diagnostic kernel (Ethernet, root, clocks, eMMC); not firmware-ready, not hardware-qualified",
+  "input-sha256": "7263eef8c798833c2083dab1a06f7c78b8ef059b845af7f8f6f44d6ebe7541b2",
+  "input-description": "DT embedded in stock boot_a (offset 6385728, 127184 bytes); historical DT, observed exact match 2026-12-03",
+  "resolver": "devices/er701/tools/resolve-board-contract.py emits a version-3 board contract for platform/kernel/common/tools/prepare-board-dt.py",
+  "selectors": {
+    "emmc": "/mmc@11230000",
+    "sdio": "/mmc@11240000",
+    "vmc": {
+      "phandle-from": [
+        "/mmc@11240000",
+        "vqmmc-supply"
+      ]
+    },
+    "pio": {
+      "gpio-controller-from": [
+        "/mmc@11240000",
+        "power-gpio"
+      ]
+    }
+  },
+  "require": [
+    {
+      "node": "/",
+      "property": "compatible",
+      "basis": "observed: stock root compatible evb6990_cpe_mt7990_emmc"
+    },
+    {
+      "node": "$emmc",
+      "property": "compatible"
+    },
+    {
+      "node": "$emmc",
+      "property": "reg",
+      "check": "two-entries"
+    },
+    {
+      "node": "$emmc",
+      "property": "power-gpio",
+      "check": "gpio:$pio:102:active-low",
+      "basis": "stock value pinned before deletion"
+    },
+    {
+      "node": "$sdio",
+      "property": "compatible"
+    },
+    {
+      "node": "$sdio",
+      "property": "reg",
+      "check": "two-entries"
+    },
+    {
+      "node": "$sdio",
+      "property": "power-gpio",
+      "check": "gpio:$pio:153:active-high"
+    },
+    {
+      "node": "$sdio",
+      "property": "only-1_8v"
+    },
+    {
+      "node": "$sdio",
+      "property": "cd-gpios"
+    },
+    {
+      "node": "$sdio",
+      "property": "vqmmc-supply"
+    },
+    {
+      "node": "$vmc",
+      "property": "regulator-name",
+      "check": "string:vmc"
+    },
+    {
+      "node": "$vmc",
+      "property": "regulator-min-microvolt"
+    },
+    {
+      "node": "$vmc",
+      "property": "regulator-max-microvolt"
+    },
+    {
+      "node": "/cpuhvfs",
+      "property": "proc1-supply",
+      "basis": "stock value pinned before deletion"
+    },
+    {
+      "node": "/cpuhvfs",
+      "property": "proc2-supply",
+      "basis": "stock value pinned before deletion"
+    },
+    {
+      "node": "/dvfsrc@1200F000/dvfsrc-helper",
+      "property": "vcore-supply",
+      "basis": "stock value pinned before deletion"
+    },
+    {
+      "node": "/usb@11201000",
+      "property": "vusb33-supply",
+      "basis": "stock value pinned before deletion"
+    }
+  ],
+  "delete": [
+    {
+      "node": "$emmc",
+      "property": "power-gpio",
+      "basis": "integrated.1 refuses legacy power-gpio; heritage leaves GPIO102 undriven, so it is dropped rather than converted"
+    },
+    {
+      "node": "$sdio",
+      "property": "power-gpio",
+      "basis": "as above; GPIO153 becomes the native Wi-Fi vmmc regulator"
+    },
+    {
+      "node": "$sdio",
+      "property": "only-1_8v",
+      "basis": "integrated.1 refuses only-1_8v; 1.8 V I/O expressed by the vmc regulator constraint below"
+    },
+    {
+      "node": "$sdio",
+      "property": "cd-gpios",
+      "basis": "stale EVB SD-card GPIO99 card-detect on a non-removable SDIO slot (ER701-BOARD-GRAPH.md)"
+    },
+    {
+      "node": "/cpuhvfs",
+      "property": "proc1-supply",
+      "basis": "inference: points into the MT6361/MT6319 PMIC whose drivers are modules on the eMMC; the built-in consumer would wait for them (deferred probe timeout observed on mmc/pcie/usb/medmcu before removal); LK leaves these rails on. Removed in every trial that reached userspace"
+    },
+    {
+      "node": "/cpuhvfs",
+      "property": "proc2-supply",
+      "basis": "inference: points into the MT6361/MT6319 PMIC whose drivers are modules on the eMMC; the built-in consumer would wait for them (deferred probe timeout observed on mmc/pcie/usb/medmcu before removal); LK leaves these rails on. Removed in every trial that reached userspace"
+    },
+    {
+      "node": "/dvfsrc@1200F000/dvfsrc-helper",
+      "property": "vcore-supply",
+      "basis": "inference: points into the MT6361/MT6319 PMIC whose drivers are modules on the eMMC; the built-in consumer would wait for them (deferred probe timeout observed on mmc/pcie/usb/medmcu before removal); LK leaves these rails on. Removed in every trial that reached userspace"
+    },
+    {
+      "node": "$sdio",
+      "property": "vqmmc-supply",
+      "basis": "inference: points into the MT6361/MT6319 PMIC whose drivers are modules on the eMMC; the built-in consumer would wait for them (deferred probe timeout observed on mmc/pcie/usb/medmcu before removal); LK leaves these rails on. Removed in every trial that reached userspace"
+    },
+    {
+      "node": "/usb@11201000",
+      "property": "vusb33-supply",
+      "basis": "inference: points into the MT6361/MT6319 PMIC whose drivers are modules on the eMMC; the built-in consumer would wait for them (deferred probe timeout observed on mmc/pcie/usb/medmcu before removal); LK leaves these rails on. Removed in every trial that reached userspace"
+    }
+  ],
+  "set": [
+    {
+      "node": "/",
+      "property": "compatible",
+      "value": {
+        "strings": [
+          "tplink,er701-5g-outdoor",
+          "mediatek,mt6990"
+        ]
+      },
+      "basis": "historical acceptance: heritage boot_b DT 94fd58c2 uses this root compatible and boots on slot B"
+    },
+    {
+      "node": "/",
+      "property": "model",
+      "value": {
+        "strings": [
+          "TP-Link ER701"
+        ]
+      }
+    },
+    {
+      "node": "$emmc",
+      "property": "vmmc-supply",
+      "value": {
+        "phandle-of": "/regulator-emmc-vmmc"
+      }
+    },
+    {
+      "node": "$sdio",
+      "property": "vmmc-supply",
+      "value": {
+        "phandle-of": "/regulator-wifi-vmmc"
+      }
+    },
+    {
+      "node": "$sdio",
+      "property": "#address-cells",
+      "value": {
+        "u32": [
+          1
+        ]
+      }
+    },
+    {
+      "node": "$sdio",
+      "property": "#size-cells",
+      "value": {
+        "u32": [
+          0
+        ]
+      }
+    },
+    {
+      "node": "$vmc",
+      "property": "regulator-min-microvolt",
+      "value": {
+        "u32": [
+          1800000
+        ]
+      },
+      "basis": "inference: replaces only-1_8v; stock fixed SDIO I/O at 1.8 V"
+    },
+    {
+      "node": "$vmc",
+      "property": "regulator-max-microvolt",
+      "value": {
+        "u32": [
+          1800000
+        ]
+      }
+    },
+    {
+      "node": "/chosen",
+      "property": "bootargs",
+      "value": {
+        "strings": [
+          "console=ttyS0,115200n1 earlycon=uart8250,mmio32,0x11002000 root=PARTLABEL=rootfs_b rootfstype=squashfs rootwait ro fstools_overlay_fstype=ext4 clk_ignore_unused loglevel=8 ignore_loglevel printk.time=1 panic=5"
+        ]
+      },
+      "basis": "observed: stock LK passes DT /chosen/bootargs to the kernel, not the boot-header cmdline (er701-boot-diagnosis-20261206.json); product root handoff plus clk_ignore_unused as stock and heritage"
+    },
+    {
+      "node": "/syscon@10000000",
+      "property": "mediatek,hardware-voter",
+      "value": {
+        "phandle-of": "/syscon@1031C000"
+      },
+      "basis": "observed: integrated.1 clk-mt6990 looks up mediatek,hardware-voter (\"regmap not found for hardware voter clocks\" otherwise; topckgen, scpsys and everything behind them defer); same target as the stock hw-voter-regmap, as the heritage DT"
+    },
+    {
+      "node": "$emmc",
+      "property": "clock-names",
+      "value": {
+        "strings": [
+          "source",
+          "hclk",
+          "axi_cg",
+          "ahb_cg"
+        ]
+      },
+      "basis": "observed: integrated.1 MT6990 MMC requests the axi_cg/ahb_cg gate names; clock phandles unchanged"
+    },
+    {
+      "node": "/netsys@15100000",
+      "property": "compatible",
+      "value": {
+        "strings": [
+          "mediatek,mt6990-netsys",
+          "simple-bus"
+        ]
+      },
+      "basis": "observed: no driver binds mediatek,mt6990-netsys, so ethernet@15100000 is only created when the parent is a simple-bus (heritage DT does the same)"
+    },
+    {
+      "node": "/netsys@15100000",
+      "property": "#address-cells",
+      "value": {
+        "u32": [
+          2
+        ]
+      },
+      "basis": "child reg uses two address cells"
+    },
+    {
+      "node": "/netsys@15100000",
+      "property": "#size-cells",
+      "value": {
+        "u32": [
+          2
+        ]
+      },
+      "basis": "child reg uses two size cells"
+    },
+    {
+      "node": "/sgmiisys@11304000",
+      "property": "compatible",
+      "value": {
+        "strings": [
+          "mediatek,mt6990-sgmiisys",
+          "syscon"
+        ]
+      },
+      "basis": "observed: pcs-mtk-lynxi takes the MT6990 force-2.5G path only for this compatible (as the kernel mt6990.dtsi); stock colgin-sgmiisys_0 leaves the generic LynxI path, link up with no traffic; observed on slot B 2026-12-07 (vm-trial-localnet5, qualification/openwrt/evidence/er701-local-kernel-ethernet-20261207.json)"
+    },
+    {
+      "node": "/sgmiisys@11304000",
+      "property": "phys",
+      "value": {
+        "phandle-of": "/sgmiiphy@11E50000"
+      },
+      "basis": "the MT6990 PCS finds its SerDes through phys; lane 0 is the one stock programs"
+    },
+    {
+      "node": "/sgmiiphy@11E50000",
+      "property": "compatible",
+      "value": {
+        "strings": [
+          "mediatek,mt6990-sgmii-phy"
+        ]
+      },
+      "basis": "observed: phy-mtk-mt6990-sgmii applies the Gen2 SerDes table that stock slot A shows on lane 0 (+0x30/+0x70/+0xec/+0xf4/+0xf8 equal); stock reg (0x11e50000, 0x10000) kept"
+    },
+    {
+      "node": "/sgmiiphy@11E50000",
+      "property": "#phy-cells",
+      "value": {
+        "u32": [
+          0
+        ]
+      },
+      "basis": "single PHY provider"
+    },
+    {
+      "node": "/sgmiiphy@11E50000",
+      "property": "mediatek,sgmii-pll",
+      "value": {
+        "phandle-of": "/sgmiipll@10014000"
+      },
+      "basis": "shared SGMII PLL, CON0 +0x08 enable bit 31 (stock 0x800000ff)"
+    },
+    {
+      "node": "/sgmiiphy@11E50000",
+      "property": "mediatek,spm",
+      "value": {
+        "phandle-of": "/sleep@12001000"
+      },
+      "basis": "SPM syscon holding SGMII TOP0 PWR_CON +0xe8c and PWR_STATUS +0xf38/+0xf3c"
+    },
+    {
+      "node": "/sgmiiphy@11E50000",
+      "property": "mediatek,sgmii-id",
+      "value": {
+        "u32": [
+          0
+        ]
+      },
+      "basis": "lane 0 = TOP0; no power-domains, the driver cycles TOP0 through the SPM"
+    },
+    {
+      "node": "/sgmiiphy@11E50000",
+      "property": "status",
+      "value": {
+        "strings": [
+          "okay"
+        ]
+      },
+      "basis": "explicit"
+    },
+    {
+      "node": "/pcie@11280000",
+      "property": "status",
+      "value": {
+        "strings": [
+          "disabled"
+        ]
+      },
+      "basis": "observed: stock slot A (5.4.238) registers the three MT6990 PCIe controllers but enumerates no PCI device on any of them (slot-a-pcie, 2026-12-07); Wi-Fi is RTL8189ES on SDIO and the modem is internal (ccmni). The EVB MT7990 PCIe Wi-Fi is not fitted on ER701; the local kernel reported link down/detect.quiet and -110 on all three"
+    },
+    {
+      "node": "/pcie@11288000",
+      "property": "status",
+      "value": {
+        "strings": [
+          "disabled"
+        ]
+      },
+      "basis": "observed: stock slot A (5.4.238) registers the three MT6990 PCIe controllers but enumerates no PCI device on any of them (slot-a-pcie, 2026-12-07); Wi-Fi is RTL8189ES on SDIO and the modem is internal (ccmni). The EVB MT7990 PCIe Wi-Fi is not fitted on ER701; the local kernel reported link down/detect.quiet and -110 on all three"
+    },
+    {
+      "node": "/pcie@11290000",
+      "property": "status",
+      "value": {
+        "strings": [
+          "disabled"
+        ]
+      },
+      "basis": "observed: stock slot A (5.4.238) registers the three MT6990 PCIe controllers but enumerates no PCI device on any of them (slot-a-pcie, 2026-12-07); Wi-Fi is RTL8189ES on SDIO and the modem is internal (ccmni). The EVB MT7990 PCIe Wi-Fi is not fitted on ER701; the local kernel reported link down/detect.quiet and -110 on all three"
+    },
+    {
+      "node": "/phy0@11310000",
+      "property": "status",
+      "value": {
+        "strings": [
+          "disabled"
+        ]
+      },
+      "basis": "PHY of an unpopulated PCIe controller (see the matching /pcie@ row)"
+    },
+    {
+      "node": "/phy1@0x11e00000",
+      "property": "status",
+      "value": {
+        "strings": [
+          "disabled"
+        ]
+      },
+      "basis": "PHY of an unpopulated PCIe controller (see the matching /pcie@ row)"
+    },
+    {
+      "node": "/phy2@0x11e20000",
+      "property": "status",
+      "value": {
+        "strings": [
+          "disabled"
+        ]
+      },
+      "basis": "PHY of an unpopulated PCIe controller (see the matching /pcie@ row)"
+    }
+  ],
+  "create-nodes": [
+    {
+      "node": "/regulator-emmc-vmmc",
+      "properties": [
+        {
+          "property": "compatible",
+          "value": {
+            "strings": [
+              "regulator-fixed"
+            ]
+          }
+        },
+        {
+          "property": "regulator-name",
+          "value": {
+            "strings": [
+              "emmc-vmmc"
+            ]
+          }
+        },
+        {
+          "property": "regulator-min-microvolt",
+          "value": {
+            "u32": [
+              3300000
+            ]
+          }
+        },
+        {
+          "property": "regulator-max-microvolt",
+          "value": {
+            "u32": [
+              3300000
+            ]
+          }
+        },
+        {
+          "property": "regulator-boot-on",
+          "value": {
+            "empty": true
+          }
+        },
+        {
+          "property": "regulator-always-on",
+          "value": {
+            "empty": true
+          }
+        },
+        {
+          "property": "phandle",
+          "value": {
+            "new-phandle": true
+          }
+        }
+      ],
+      "basis": "observed: GPIO102 (stock eMMC active-low power-gpio) is unclaimed on the working heritage kernel (er701-startup-recovery-20261203.json), so this regulator does not drive it; inference: 3.3 V card VCC (OCR only), always-on because eMMC holds boot and root"
+    },
+    {
+      "node": "/regulator-wifi-vmmc",
+      "properties": [
+        {
+          "property": "compatible",
+          "value": {
+            "strings": [
+              "regulator-fixed"
+            ]
+          }
+        },
+        {
+          "property": "regulator-name",
+          "value": {
+            "strings": [
+              "wifi-vmmc"
+            ]
+          }
+        },
+        {
+          "property": "regulator-min-microvolt",
+          "value": {
+            "u32": [
+              3300000
+            ]
+          }
+        },
+        {
+          "property": "regulator-max-microvolt",
+          "value": {
+            "u32": [
+              3300000
+            ]
+          }
+        },
+        {
+          "property": "gpio",
+          "value": {
+            "gpio": [
+              "$pio",
+              153,
+              "active-high"
+            ]
+          }
+        },
+        {
+          "property": "enable-active-high",
+          "value": {
+            "empty": true
+          }
+        },
+        {
+          "property": "phandle",
+          "value": {
+            "new-phandle": true
+          }
+        }
+      ],
+      "basis": "observed: stock GPIO153 active-high power-gpio and RTL8189ES enumerating after it (er701-sdio-probe-sequence-20261203.json); observed: the running kernel holds GPIO153 as a kernel \"power\" consumer, not userspace (er701-startup-recovery-20261203.json); inference: 3.3 V RTL8189ES VDD; startup delay unverified"
+    },
+    {
+      "node": "$sdio/wifi@1",
+      "properties": [
+        {
+          "property": "reg",
+          "value": {
+            "u32": [
+              1
+            ]
+          }
+        },
+        {
+          "property": "realtek,calibration-firmware",
+          "value": {
+            "strings": [
+              "er701/wifi-calibration.bin"
+            ]
+          }
+        }
+      ],
+      "basis": "observed: RTL8189ES is SDIO function 1 (024c:8179); calibration contract-v1 property; file name is a common name, the per-unit profile itself is installed outside the DT"
+    }
+  ],
+  "not-changed-yet": [
+    "MSDC VCORE: no req-vcore/dvfsrc-vcore-supply pair added; optional in integrated.1",
+    "MSDC1 UHS SD speed flags inherited from the EVB are left as stock",
+    "LEDs, keys, USB, thermal, modem/MED reservations: stock nodes kept",
+    "Other heritage USB differences (six clocks, role-switch default, xsphy power sequence) not adopted"
+  ],
+  "selectors-basis": "pio: the stock pinctrl compatible is not mediatek,mt6990-pinctrl (observed resolver run 2026-12-03); the controller is taken from the phandle in the stock MSDC1 power-gpio and must carry gpio-controller",
+  "reference-sha256": "94fd58c2d0f341f6c4fba041f0c529738c615cbbf9aa0fd7e7e5f1fc61368e74",
+  "reference-description": "DT embedded in heritage boot_b (offset 13811776, 129112 bytes), the working heritage-B board graph; used only for the explicit adopt-from-reference rows (Codex review on PR #29, issue #5 comments 7416938694 and 7416974584)",
+  "adopt-from-reference": [
+    {
+      "node": "/netsys@15100000/ethernet@15100000",
+      "properties": [
+        "compatible",
+        "mediatek,sgmiisys",
+        "power-domains",
+        "pinctrl-names",
+        "pinctrl-[0-9]*"
+      ],
+      "basis": "native integrated.1 driver binds mediatek,mt6990-eth (mt6990_data) and its PPE adapter requires it; heritage selects one PCS phandle, the existing NETSYS power domain on the Ethernet child, and default pinctrl = existing MDIO+MDC groups"
+    },
+    {
+      "node": "/netsys@15100000/ethernet@15100000/mac@[0-9]",
+      "properties": [
+        "status",
+        "phy-mode"
+      ],
+      "basis": "heritage enables only mac@3 (MAC ID 0, RTL8221B, phy-handle 0x84, 2500base-x) and disables the other eleven EVB alternatives whose duplicate IDs the native mtk_add_mac rejects"
+    },
+    {
+      "node": "/netsys@15100000/ethernet@15100000/mac@1[0-9]",
+      "properties": [
+        "status",
+        "phy-mode"
+      ],
+      "basis": "heritage enables only mac@3 (MAC ID 0, RTL8221B, phy-handle 0x84, 2500base-x) and disables the other eleven EVB alternatives whose duplicate IDs the native mtk_add_mac rejects"
+    },
+    {
+      "node": "*/mdio-bus/phy@1",
+      "properties": [
+        "compatible"
+      ],
+      "basis": "heritage declares the selected PHY Clause 45 (address 1, same phandle); native Clause 45 discovery, no fixed PHY ID"
+    },
+    {
+      "node": "*/mdio-bus",
+      "properties": [
+        "mediatek,er701-phy-reset"
+      ],
+      "basis": "heritage-B opt-in consumed by integrated.1 mtk_er701_reset_phys() (principal review, issue #5 comment 7422389233, mtk_eth_soc.c 227fd4e7...): MT6990-gated, validates the existing stock phy1reset/phy2reset GPIO51/53 tuples, drives both low 100 ms then high with 500 ms settling, matching the stock TP-Link sequence; device-named property admitted only as the temporary exception in ADR-0027"
+    },
+    {
+      "node": "/usb@11201000",
+      "properties": [
+        "mediatek,original-qmu-gpd"
+      ],
+      "basis": "integrated.1 mtu3_hw_init reads this property to select original QMU descriptor encoding; heritage and runtime DTs set it, stock lacks it; no other USB property adopted"
+    }
+  ]
+}

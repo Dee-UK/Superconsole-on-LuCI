@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "import": "IMP-0020",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+  "byte_identical": false,
+  "purpose": "Recover owned native MMC SoC profile facts, corroborated against exact stock SDK; retain one native Linux driver and declarative selections",
+  "files": [
+    {
+      "source_path": "device/y5-kernel618/board-port.py",
+      "source_blob": "0e3fee6d1aac6a91a55fa958d3d14f5c776f50d8",
+      "source_sha256": "ed960f5c947e798d5e8e17df9a371b9704eadd0f7c2b908da6835009edd3df16",
+      "dest_path": "platform/kernel/common/storage/mediatek/mt6880-profile.json",
+      "sha256": "0c3532d84e479951b711e6907517e3ebb9dcc569dcdd1b09775e14b2beaf47f6",
+      "mode": "100644",
+      "transformation": "Extract compatible and hardware descriptor values only. Omit newer fields absent from native 6.12; preserve old implicit false fields explicitly. Required TOP data is corroborated by captured DT and previous port. No vendor source, board-name branch or voltage value in C. The stock SDK also proves identical MT6890 descriptor values, so both native compatibles use one implementation."
+    }
+  ]
+}

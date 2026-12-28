@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "work-packet": "B-PLAT-03 / SC-KERNEL",
+  "observed-date": "2026-11-29",
+  "job": "mc7510-nft-compat-compile-20261129t132303z-044a",
+  "source-commit": "ac1b9766da9c86bfec8d96b6c8011c1de6f4196b",
+  "source-tree": "112351764d156c41fa5ca34c5370f674e62fdf5a",
+  "clean-source-worktree": true,
+  "all-57-artifacts-and-archive-independently-NAS-verified": true,
+  "archive-manifest-sha256": "b35b284bde792492b3941eccfc5ef343ea325e929073503784953e9c20664468",
+  "artifact-sums": {
+    "BUILD-STATUS.txt": "f9225fe61b8b7da079bbac8161e09c32182bb809a9c42487de582ca211e1e133",
+    "core-compile.log": "16c3da436b0c79a68658d88929d8d21d3541fb99038bba2767b1076ebcb65b1a",
+    "device-both-probe.log": "36cc59bcc0c8ebfb4782d5154b026e6068c3668b1e5b391784511b0db1ae5c29",
+    "device-native-aggregate.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "device-native-consumers.log": "98e6cd232c74d8e94f8bc625b9ae0fd01bf1c65eb018bc8e8521cefedcfb9f22",
+    "device-native-device-probe.o": "df7d8bf568317e7a6103bd3102043aef5d0e42a2505a145115f94237af21dad8",
+    "device-native-nf_tables.reference.o": "7ddff80b147eacf5699f7b3afca31f8982e2d722f71b9a6f96065f36b5f22436",
+    "device-native-nf_tables_api.o": "5e0e26a7f4072e8144fe8a4994f3dd180006559941d627453ea72f5c21a1cc31",
+    "device-native-nf_tables_offload.o": "940ad628b2cac4e216a519a1420161cb840695c37c742c62c5344ca11b90e54e",
+    "device-native-nf_tables_set.reference.o": "9bff95183656bd1fbd36c679689ae3eea76c254c97e22ae6dd1c938e1dfe7227",
+    "device-native-nf_tables_trace.o": "6c1933f8fb28434163473056863b20e6883536b13cc9215d48654d9874016c02",
+    "device-native-nft_chain_filter.o": "e77c4d2b4a4c3d0b42006eb866bfb19a78b95bc15b92b8577165d262ecdd7c2d",
+    "device-native-nft_meta.o": "936a9682e2400e33d231c25fd3c323a16f006f2b6d6ffcede6698ccd57130fe5",
+    "device-native-probe.log": "cfa3c20821cd7d437a19b9d6beffdc80306657d8e9d86c3f22c40b900d7cb87c",
+    "device-neither-probe.log": "668f7a9ac636a4824c1d6b1aad8f81ad6ef43ec71aa0b2462f92e18a2945255c",
+    "device-retained-aggregate.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "device-retained-consumers.log": "98e6cd232c74d8e94f8bc625b9ae0fd01bf1c65eb018bc8e8521cefedcfb9f22",
+    "device-retained-device-probe.o": "b07282380d2f3ebe77e489d70f9fc409a5f99968fc028069cf01f5e242fb81e2",
+    "device-retained-nf_tables.reference.o": "00b82a2c2115264d7d40a12d03a2e3bffafdb631e7f4ad191eb8ca0a5efa8574",
+    "device-retained-nf_tables_api.o": "ed3bf818874024b7128c1fb0b9e64b6606d6293ce1e51bd2c87214e4d5814330",
+    "device-retained-nf_tables_offload.o": "4ece9d013c90535fbef62d0bbb67febbb564a07b25d255fc9c868f9de0cce043",
+    "device-retained-nf_tables_set.reference.o": "9bff95183656bd1fbd36c679689ae3eea76c254c97e22ae6dd1c938e1dfe7227",
+    "device-retained-nf_tables_trace.o": "71896f3d70628dc058d49b1120cc3d28351da8483559df5a8d716efb440de6c4",
+    "device-retained-nft_chain_filter.o": "e77c4d2b4a4c3d0b42006eb866bfb19a78b95bc15b92b8577165d262ecdd7c2d",
+    "device-retained-nft_meta.o": "c2f57f2242ff4041dc984bf8c184c96f2ab0abd5e77b4b07c7a73ed9d684b89d",
+    "device-retained-probe.log": "2df757cd79378f0d4cc4c32f63da61dbb9574fecf7d4ae88b458071f91cafa20",
+    "device-source.json": "3e4f793faf36470dfd1976a49aabe69ae9397241d5cd01679252fab02912694e",
+    "device-test-policy.json": "a24e0c9d9d33093315a39d3e7d73084e05e80c278420d35d9f2b26c68c84eee5",
+    "device-tests.txt": "0b04949e5b0341e99ef2862492086a806a19ec90cc3860f2f9983140d0409bd1",
+    "legacy-nft-composed-source.json": "3322b54a283a12427dd09f7a3506fa7b56a670d95afeb6f368d25f2bb5e2a149",
+    "legacy-nft-device-compiler.json": "f0ebb6b6c5ec8ef8cb7f1e530e98caaea26c0a3f15863a4a8d07ed8d7783152a",
+    "legacy-nft-set-compiler.json": "27edd8f13fae5185c2ecdf66bc4f1138395f5efb4286cdcf926b53eb4fde8287",
+    "legacy-nft-source-compiler.json": "01abaa8e574611b1a63fee9cc1a3a21fc54a23fbe4ce54d2a5226b24fbf5814a",
+    "namespace-source.json": "ca014d30c3e297a3a67e0b4470eefbd6a7fe7e3c1a8480870f5858ba54a86896",
+    "native-reference.config": "62d425242200043f24c6b58c90e34076f5e7af57c76bd28c88e597b9d11e0e46",
+    "nf_tables.reference.o": "0c3bf39b22abb00d0bff773449318b1224158382c5f5c37c62f6c81bf15bba6e",
+    "prepare.log": "0821738a3b76c5024e14728e4c9e25b10277c482bfcf115946382634c2d8254e",
+    "set-lifecycle-regression.json": "671d49c6ef148f1f12ad9ccd27e09f3121f1510361a970d9e52fdfe5bcfa7868",
+    "set-lifecycle-regression.txt": "21f157cb9b876b1f32dc84b7d8fe372f799d0ef874d6ba30d4304e74b2440336",
+    "set-native-nf_tables.reference.o": "3f6ef5027072f9fde21a613ae1fffae93b099afb3682f1c6498444c61c7ea3b2",
+    "set-native-nf_tables_set.reference.o": "9bff95183656bd1fbd36c679689ae3eea76c254c97e22ae6dd1c938e1dfe7227",
+    "set-native-set-link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "set-native-set-probe.log": "d01c9918d81bf49764c01c3b32a47307482c0f4b5116af4e294b2aff69b36585",
+    "set-native-set-probe.o": "e40b7fe38084a2c3789cd4b6df04f09060268a8620621303c5a41b86a24fc562",
+    "set-native-sets.log": "98e6cd232c74d8e94f8bc625b9ae0fd01bf1c65eb018bc8e8521cefedcfb9f22",
+    "set-reference.config": "df81c8bc316d5221b0cb728adc2f6c37f39662074637931f9fb67803d35a44fe",
+    "set-retained-nf_tables.reference.o": "1f5a1a5d8f87f1f40a32438b027dfbb08d4479afc5959fc9919933370c673eca",
+    "set-retained-nf_tables_set.reference.o": "9bff95183656bd1fbd36c679689ae3eea76c254c97e22ae6dd1c938e1dfe7227",
+    "set-retained-set-link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "set-retained-set-probe.log": "278d61b9dd88f575cace399ce91cd9bafe3c2ad8502d8f07672ff1ae49adc41b",
+    "set-retained-set-probe.o": "26fa049cf30f9e1438f5cf4343fbdb4e635f80f1c0a8fa480bfd2619629862b7",
+    "set-retained-sets.log": "98e6cd232c74d8e94f8bc625b9ae0fd01bf1c65eb018bc8e8521cefedcfb9f22",
+    "set-set-prepare.log": "96954245ffd4e7cd79a8c5e80c192071e4397c24364dc118b93ffca8a530b649",
+    "set-set-select.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "set-source.json": "4d1d1c28c6594261a4932c4907eb933d657cedc7fb85b291d0fb8d9ca7604246",
+    "sets-test-policy.json": "da5e39a21500e152730f06fdd6dd1b4b22d6ce3440dfa6c1cf6e2d60e82b9bff",
+    "sets-tests.txt": "0b04949e5b0341e99ef2862492086a806a19ec90cc3860f2f9983140d0409bd1"
+  },
+  "reference-result": {
+    "version": 1,
+    "reference-id": "mc7510-stock54-nft-source.1",
+    "integration-scope": "source-compiler-only",
+    "source-stages": [
+      "module-owned pernet state",
+      "bounded concatenated interval membership",
+      "allocation-free finalization",
+      "explicit device type/namespace-owner views"
+    ],
+    "profiles": {
+      "retained": {
+        "core-sha256": "00b82a2c2115264d7d40a12d03a2e3bffafdb631e7f4ad191eb8ca0a5efa8574",
+        "set-provider-sha256": "9bff95183656bd1fbd36c679689ae3eea76c254c97e22ae6dd1c938e1dfe7227",
+        "type-owner-load-offsets": [
+          564,
+          1248
+        ],
+        "provider-counts": {
+          "module-envelope": 1,
+          "private-nft-core": 6,
+          "retained-kernel": 138,
+          "stock-nfnetlink": 8
+        }
+      },
+      "native": {
+        "core-sha256": "7ddff80b147eacf5699f7b3afca31f8982e2d722f71b9a6f96065f36b5f22436",
+        "set-provider-sha256": "9bff95183656bd1fbd36c679689ae3eea76c254c97e22ae6dd1c938e1dfe7227",
+        "type-owner-load-offsets": [
+          548,
+          1184
+        ],
+        "provider-counts": {
+          "module-envelope": 1,
+          "private-nft-core": 6,
+          "retained-kernel": 138,
+          "stock-nfnetlink": 8
+        }
+      }
+    },
+    "private-state-bytes": 104,
+    "actual-lifecycle-cases": 4096,
+    "unsafe-controls-rejected": 6,
+    "kernel-image-sha256": "7887dc8ee7d423085672f55d349c0b698462b4224be31620e5d0b819e1fa50f7",
+    "compiler-source-stage-sha256": "f01d668307d63f5faea3089e04342a7929084ee9432ec463501de0f79ef0a5f4",
+    "firmware-assembly-admitted": false,
+    "module-envelope-produced": false,
+    "new-module-admission": false,
+    "full-fw4-qualified": false,
+    "kernel-replacement": false,
+    "hardware-accessed": false,
+    "deployment-authorised": false,
+    "remaining": [
+      "Route/packet/trace/conntrack ABI and vendor-flow lifetime",
+      "Actual generated fw4 rules, envelope and runtime qualification",
+      "Actual Linux RCU and concurrent packet/set/namespace lifetime",
+      "Full historical module comparison and positive per-module layout/loader qualification"
+    ]
+  },
+  "observed": "All source stages compose in one prepared upstream5.4 tree; both full core/set profile builds pass with zero warnings, complete positive provider names and source-bound lifecycle fixture.",
+  "limits": "Compiler/source/reference only. Full packet/route/conntrack/vendor-flow, Linux concurrency, module envelope/load and actual fw4/NAT qualification remain open."
+}

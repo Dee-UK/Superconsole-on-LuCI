@@ -1,0 +1,22 @@
+{
+ "error": null,
+ "observed_at": 1796002297,
+ "ok": true,
+ "provider": "mediatek-t750",
+ "value": {
+  "job": {
+   "created_at": 1796002297,
+   "detail": {
+    "message": null,
+    "recovery": null,
+    "result": null
+   },
+   "finished_at": null,
+   "id": "1796002297-11462",
+   "kind": "radio.config_restore",
+   "outcome": null,
+   "state": "running"
+  }
+ },
+ "version": 3
+}

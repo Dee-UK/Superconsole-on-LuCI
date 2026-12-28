@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-27",
+  "work-packets": [
+    "B-PPE-01",
+    "B-PPE-02",
+    "B-PPE-04",
+    "B-PPE-05"
+  ],
+  "resource-contract-version": 1,
+  "implementation-revision": 2,
+  "scope": "Serialized netdev unregister flush and provider drain/quiesce, no active hardware provider",
+  "predecessor": "qualification/kernel/evidence/common-ppe-resource-lifetime-20261127.json",
+  "review-finding": "A notifier that skipped a draining provider could return before that device was flushed or all hardware quiesced. Found before product integration; no provider was deployed.",
+  "correction": "Unregister borrows provider teardown lifetime through module exit; a separate mutex serializes common-backend flush and quiesce. Late unregister waits for quiesce and never returns while its forwarding may remain active. Final reservation release rechecks outstanding users under registry mutex.",
+  "callback-contract": "flush_dev/quiesce do not acquire RTNL, unregister devices or recursively remove provider; owner removes before freeing context/leaving module exit",
+  "jobs": [
+    {
+      "job": "e5-250ma-ppe-resources-checks-20261127t213359z-1d2e",
+      "source": {
+        "branch": "codex/ppe-resource-drain",
+        "commit": "086c31de62a5f5481e018bbef2917e476748e296",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "17211a360d4d3c5a55a2862478ac848c36492907"
+      },
+      "recipe-sha256": "0084d82090ae6039e409b16618baf8336e8c9249cf513ba408f824fd2a17dce0",
+      "tool-inputs": [
+        {
+          "dest": "recipe",
+          "id": "common-ppe-resource-tools-v4",
+          "sha256": "a506677e0cf84ddd8ee3a4ac3b2a03418b6b36b2118aa5deefc68fbe732c9d64",
+          "size": 2734080,
+          "unpack": "tar"
+        }
+      ],
+      "archive-manifest-sha256": "ded21ad84993c25e6c69b32a78c836cb4feeb4457a0909cc8cbff1967f4263b1",
+      "artifact-count": 2,
+      "all-retrieved-artifacts-hash-verified": true,
+      "independent-nas-verification": true,
+      "sanitizer-result": "PASS: 1098 cases; actual resource manager, callback/host ownership, module/device refs, allocation failures, netdev flush and pthread drain/exclusive quiesce; ASan/UBSan model, no hardware\nPASS: negative control rejects skipped unregister flush during provider draining"
+    },
+    {
+      "job": "e5-250ma-ppe-resources-compile-20261127t213400z-3313",
+      "source": {
+        "branch": "codex/ppe-resource-drain",
+        "commit": "086c31de62a5f5481e018bbef2917e476748e296",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "17211a360d4d3c5a55a2862478ac848c36492907"
+      },
+      "recipe-sha256": "a333136304045fdb93417228d63c8ec6650f8506a212ed37064fe2be831eb220",
+      "tool-inputs": [
+        {
+          "dest": "recipe",
+          "id": "common-ppe-resource-tools-v4",
+          "sha256": "a506677e0cf84ddd8ee3a4ac3b2a03418b6b36b2118aa5deefc68fbe732c9d64",
+          "size": 2734080,
+          "unpack": "tar"
+        }
+      ],
+      "archive-manifest-sha256": "d19d33434e996349a81d6d9b36c2331aab0d7f7cc131b77c719088ce995cde22",
+      "artifact-count": 15,
+      "all-retrieved-artifacts-hash-verified": true,
+      "independent-nas-verification": true,
+      "native-proof": {
+        "version": 1,
+        "native-resource-object": true,
+        "warning-count": 0,
+        "candidate-resource-config": "m",
+        "legacy-hnat-excluded": true,
+        "provider-registered": false,
+        "mmio-or-dma-operation": false,
+        "full-module-link-qualified": false,
+        "product-cohort-changed": false,
+        "hardware-qualified": false
+      },
+      "object": {
+        "sha256": "fa252a88ab318dabdbfff496ddb28d4eaf71eafc0b08aa614c64842d31d762d4",
+        "bytes": 11048,
+        "elf": "ELF64 little-endian ARM64 ET_REL"
+      }
+    },
+    {
+      "job": "er701-ppe-resources-compile-20261127t213402z-ba13",
+      "source": {
+        "branch": "codex/ppe-resource-drain",
+        "commit": "086c31de62a5f5481e018bbef2917e476748e296",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "17211a360d4d3c5a55a2862478ac848c36492907"
+      },
+      "recipe-sha256": "4429f7b4d8fa28373b858a3cfbd56a1bc5034b51d0eb231585ce252b79611334",
+      "tool-inputs": [
+        {
+          "dest": "recipe",
+          "id": "common-ppe-resource-tools-v4",
+          "sha256": "a506677e0cf84ddd8ee3a4ac3b2a03418b6b36b2118aa5deefc68fbe732c9d64",
+          "size": 2734080,
+          "unpack": "tar"
+        }
+      ],
+      "archive-manifest-sha256": "aea64c454e3355beeeb5895670b412aaa992b118cdd513aaee7bef416a109eb8",
+      "artifact-count": 15,
+      "all-retrieved-artifacts-hash-verified": true,
+      "independent-nas-verification": true,
+      "native-proof": {
+        "version": 1,
+        "native-resource-object": true,
+        "warning-count": 0,
+        "candidate-resource-config": "m",
+        "legacy-hnat-excluded": true,
+        "provider-registered": false,
+        "mmio-or-dma-operation": false,
+        "full-module-link-qualified": false,
+        "product-cohort-changed": false,
+        "hardware-qualified": false
+      },
+      "object": {
+        "sha256": "05c2d33f20fb35a4d9e731c70377a89511fc8b8b8a733f0b339ef5ce326abf4a",
+        "bytes": 44968,
+        "elf": "ELF64 little-endian ARM64 ET_REL"
+      }
+    }
+  ],
+  "observed": [
+    "Both native ARM64 object gates pass with zero warnings",
+    "1098 actual-manager sanitizer cases, with real pthread unregister/drain/quiesce gates",
+    "A skipped-draining-unregister mutation is rejected by the new negative control",
+    "All qualification artifacts independently verified on NAS and individually checked after retrieval"
+  ],
+  "unverified": [
+    "Native kernel lockdep/module unloading",
+    "Actual hardware profile/reset/entry format, DMA ownership and FOE integration",
+    "Functional acceleration and hardware behavior"
+  ],
+  "product-cohort-changed": false,
+  "mmio-or-dma-access": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

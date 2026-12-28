@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packets": [
+    "B-PPE-02",
+    "B-PPE-04",
+    "B-PPE-05"
+  ],
+  "scope": "Native resource v2 / IPv4 format / DMA-MMIO backend leaf-object qualification on both modern kernels; no active datapath",
+  "tools-id": "kernel-ppe-initial-trial-tools-v3",
+  "tools-sha256": "15eab1484a22fe7e404ae1baf5fb2abc39790e7a9d3fce19c935c5af45f38bdf",
+  "native-compilers": [
+    {
+      "soc": "mt6890",
+      "job": "e5-250ma-ppe-initial-compile-20261128t004238z-7abf",
+      "source": {
+        "branch": "codex/e5-kr08-sspm",
+        "commit": "c2e67da9916229ca3ba96191dac96f0036572218",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "e53ae6754e8077fd0c69fc709d51faf9b8fe6ec0"
+      },
+      "archive-manifest-sha256": "ee21ed3b79cd18ed35b2c4eefab47d65b0d9a6302335ce61da1ffc3965bbf451",
+      "independently-retrieved-and-hash-verified": 20,
+      "proof": {
+        "version": 1,
+        "resource-contract-version": 2,
+        "native-resource-ipv4-and-hardware-backend-objects": true,
+        "compiler-warning-count": 0,
+        "legacy-hnat-excluded": true,
+        "active-provider": false,
+        "full-kernel-or-module-link-qualified": false,
+        "hardware-qualified": false
+      },
+      "native-hardware-backend-object-sha256": "184e987abd2f876e8f4f2c9510a1414a07b9f46d3d40ec184de5a3369130a355",
+      "source-receipt": {
+        "version": 1,
+        "files": {
+          "include/linux/mtk_ppe_profile.h": "7619f3caca5dbdeefc823c41023be50dda652684efe8696e77dbaea37444c8c0",
+          "include/linux/mtk_ppe_ipv4.h": "f9224980381885cb6510b42eb7e4b66a965dee6fe01d8cf672bf06f8ec152c05",
+          "drivers/net/mediatek-ppe/mtk_ppe_native_hw.c": "9ea50af056a39152a483578e0b0723589190a29ed1e16d58b5e97fa623a4e6b0",
+          "drivers/net/mediatek-ppe/mtk_ppe_native_hw.h": "7d137186ff2a6cd73e2d63b19d9946072a3ba14278c8c133509ecbf5ae9f74d1",
+          "include/linux/mtk_ppe_mdma_tx.h": "1077ba0996fa940b2cac6732e8add6f496bcdabd69b88dfbf2294c9e38c27870",
+          "include/linux/mtk_ppe_mdma_entry.h": "ba2d953a7bbe34c2cd217e571a6f1310d8ec2f9706f0f6ff8f1b6bb0df935f9e"
+        },
+        "active-provider": false
+      },
+      "workspace-reclaimed-by-controller-after-independent-nas-verification": true
+    },
+    {
+      "soc": "mt6990",
+      "job": "er701-ppe-initial-compile-20261128t004239z-b3b1",
+      "source": {
+        "branch": "codex/e5-kr08-sspm",
+        "commit": "c2e67da9916229ca3ba96191dac96f0036572218",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "e53ae6754e8077fd0c69fc709d51faf9b8fe6ec0"
+      },
+      "archive-manifest-sha256": "e6fc83bd79d99fa07b1af2674f46ee808629d3de866288cec94b1b7419fea42d",
+      "independently-retrieved-and-hash-verified": 20,
+      "proof": {
+        "version": 1,
+        "resource-contract-version": 2,
+        "native-resource-ipv4-and-hardware-backend-objects": true,
+        "compiler-warning-count": 0,
+        "legacy-hnat-excluded": true,
+        "active-provider": false,
+        "full-kernel-or-module-link-qualified": false,
+        "hardware-qualified": false
+      },
+      "native-hardware-backend-object-sha256": "af40cfad5a49cd941b8be89ff448c72f9f7ff68a99e0d4c05632e0a65588ae31",
+      "source-receipt": {
+        "version": 1,
+        "files": {
+          "include/linux/mtk_ppe_profile.h": "7619f3caca5dbdeefc823c41023be50dda652684efe8696e77dbaea37444c8c0",
+          "include/linux/mtk_ppe_ipv4.h": "f9224980381885cb6510b42eb7e4b66a965dee6fe01d8cf672bf06f8ec152c05",
+          "drivers/net/mediatek-ppe/mtk_ppe_native_hw.c": "9ea50af056a39152a483578e0b0723589190a29ed1e16d58b5e97fa623a4e6b0",
+          "drivers/net/mediatek-ppe/mtk_ppe_native_hw.h": "7d137186ff2a6cd73e2d63b19d9946072a3ba14278c8c133509ecbf5ae9f74d1",
+          "include/linux/mtk_ppe_mdma_tx.h": "1077ba0996fa940b2cac6732e8add6f496bcdabd69b88dfbf2294c9e38c27870",
+          "include/linux/mtk_ppe_mdma_entry.h": "ba2d953a7bbe34c2cd217e571a6f1310d8ec2f9706f0f6ff8f1b6bb0df935f9e"
+        },
+        "active-provider": false
+      },
+      "workspace-reclaimed-by-controller-after-independent-nas-verification": true
+    }
+  ],
+  "superseded-failed-compilers-preserved": [
+    "e5-250ma-ppe-initial-compile-20261128t000628z-981b",
+    "er701-ppe-initial-compile-20261128t000750z-a947"
+  ],
+  "remaining": [
+    "Native nftables callback/provider registration and exact tuple/action/lifetime handling",
+    "Actual host identity/resource/clock/reset and route integration",
+    "MED-owned host-info snapshot/drain and modem RX integration; no private skb ABI",
+    "Full kernel/module link, separate E5 trial cohort and software qualification",
+    "Owner-approved three-mode hardware trial; no performance or functional acceleration claim"
+  ],
+  "frozen-alpha1-unchanged": true,
+  "corrective-alpha-source-unchanged": true,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "recorded-date": "2026-11-27",
+  "scope": "Original27-Nov offline/owner evidence is retained below. Dated updates distinguish later actual hardware trials; no blanket qualification of other devices/features.",
+  "work-packets": [
+    "B-KRN-03\u202607",
+    "B-HW-E5-01",
+    "B-HW-E5-03",
+    "B-HW-E5-04",
+    "B-HW-E5-05",
+    "B-HW-E5-06"
+  ],
+  "e5": {
+    "observed": {
+      "source": "Preserved 13-Nov stock rom-a filesystem; LLVM disassembly inspected read-only on host",
+      "sha256": {
+        "usr/bin/led_ring": "851e4b1bed78af49e0d0625eb29d9b4adae09d30eb29ade7e9fc1bc68870fd7a",
+        "usr/lib/libledstrip.so": "4d70cf474b2625b67328fe9cbeb23bcd1bd83bb243d0a710050cf9f771fc9320",
+        "etc/init.d/led_ring": "8d453e4ab5d0e912859ab9e69abc21cf0b58b6ae663ab8acc53d07e0f224f463",
+        "etc/modemd/led_ring.sh": "18fa912b16b0c111d509fcb8103d0987af963be3df7ebe77c6e7d155e6fdbb1c",
+        "etc/board.d/01_leds": "e1e6639e2657648883b81862238fda50885ab162dcb5ac1c34928255ec3752b5",
+        "etc/rc.button/wps": "07288c261e63690e3bbe6c439927f315771427709d8feff93d2d1e84b242c0c9"
+      },
+      "stock-daemon": {
+        "path": "usr/bin/led_ring",
+        "init-call-address": "0x403480",
+        "device-string-address": "0x405ad8",
+        "pixel-count-address": "0x419008",
+        "configured-pixels": 27,
+        "device": "/dev/spidev0.0"
+      },
+      "stock-library": {
+        "path": "usr/lib/libledstrip.so",
+        "spi-setup-address": "0x87c",
+        "colour-encoder-address": "0xb5c",
+        "spi-mode": 3,
+        "spi-bits-per-word": 8,
+        "spi-speed-hz": 3300000,
+        "encoded-bytes-per-pixel": 12,
+        "wire-channel-order": "GRB",
+        "encoding": "Each colour bit becomes four SPI bits: zero=0x8, one=0xc; most significant colour bit sent first",
+        "post-write-delay-us": 300
+      },
+      "reference-dt": {
+        "sha256": "d825f5e7d551123f69943531dd8dc1915ad00c55f7c476e53dacaf5620e7185e",
+        "spi-controller": "/spi0@1100a000",
+        "controller-compatible": "mediatek,mt6765-spi",
+        "child": "/spi0@1100a000/spidev_user@0",
+        "child-compatible": "quectel,spi-mtk-slave",
+        "chip-select": 0,
+        "dt-max-frequency-hz": 24000000,
+        "dt-max-is-not-the-stock-protocol-speed": true
+      },
+      "stock-init": "procd starts led_ring; modemd script supplies indication policy over ubus. These binaries/scripts are evidence, not common product dependencies.",
+      "current-support": "Earlier read-only inventory found SPI child unbound. integration.4 config does not select LEDS_CLASS_MULTICOLOR, LEDS_SPI_BYTE or AUXDISPLAY; basic GPIO LED and button interfaces exist."
+    },
+    "owner-reported": [
+      "illuminated colour-changing button, possibly WPS",
+      "base reset button with short/long press use",
+      "circumferential RGB band",
+      "active cooling fan"
+    ],
+    "inference": [
+      "The daemon name, explicit spidev0.0 endpoint and RGB encoder strongly associate the circumferential band with the unbound SPI0 chip-select0 indicator child. Software evidence alone does not prove the PCB net.",
+      "Waveform is consistent with a WS2812-style serial RGB chain; this does not identify the exact controller/LED part. The configured 27 pixels have not been physically counted."
+    ],
+    "unverified": [
+      "Exact chip identity, wiring/level conversion, electrical limits, safe power-on/off and physical pixel count",
+      "Mapping between GPIO sys-red/sys-green and illuminated status button; WPS physical role has not been exercised",
+      "Fan supply GPIO controller/line/polarity and final cooling DT remain unresolved; existing fan-control contract applies"
+    ],
+    "native-requirements": [
+      "A reusable SPI RGB-chain controller driver with standard per-pixel multicolor LED class, declarative chain length/channel order and explicit validated timing binding",
+      "Do not bind generic spidev or assume leds-spi-byte implements this encoded one-wire protocol",
+      "Keep RGB output provider and existing SPI child mutually exclusive; no raw-SPI SuperConsole service",
+      "GPIO LEDs use LED class; buttons use one native input/OpenWrt GPIO-uevent provider. Short/long press and indicator behaviour remain userspace policy"
+    ]
+  },
+  "y5": {
+    "observed-in-preserved-git": {
+      "repository": "Dee-UK/luci-superconsole",
+      "commit": "7fc2b929904fb7f9ec72ff6e7252afe4dfd0be75",
+      "files": {
+        "device/y5-display/README.md": "842c0da26da169ae739269e389a5c74af0b708d4",
+        "device/y5-display/protocol.h": "5a3895d28b5b21f4c29227c9410a1f486ae88866",
+        "device/y5-display/prepare-board.py": "e7d83d68c27ac3b4d8f9063933bc849ce7927fbc",
+        "device/y5-display/build.py": "61809ddbdde44a7820aa9c9c29489ef61f599199",
+        "docs/Y5-NATIVE-DISPLAY-CANDIDATE.json": "f798f272b5b972d5e59f75f55a3c076035381bcf"
+      },
+      "stock-driver-sha256": "30f9275159156d8df4efacde2fadbe71e2442af09df1533a1ac5b9ccc52bef34",
+      "controller": "TM1646 according to preserved stock-module analysis",
+      "transport": "Two-wire GPIO clock/data protocol; do not assume standard hardware I2C compatibility merely from legacy I2CWritebyte function names",
+      "gpio-offsets": {
+        "data": 102,
+        "clock": 104
+      },
+      "board-dt-input-sha256": "bff16114aa31a05823a7c88988a7ce1fcd5dd6aa86e8793ca603942240574b5b",
+      "conflicting-claims": [
+        "/lcm-vcc-1v8 claims GPIO102",
+        "/lcm-vcc-2v8 claims GPIO104",
+        "/dsi0@1400e000 inherited LCD client"
+      ],
+      "protocol-transactions": [
+        "0x40, stop",
+        "0xc0 plus four segment data bytes, stop",
+        "0x8c, stop"
+      ],
+      "segment-layout": "Retained protocol.h encodes board-specific segment wiring; move this mapping into a declarative board layout, not a Y5-only driver. No source code imported by this record."
+    },
+    "historical-acceptance": [
+      "Receipt records all 100 numeric frames compared against stock set_led machine code, user-visible 50 and subsequent blank. Not rerun here.",
+      "Receipt records system red/blue; 4G blue/green/faint amber and 5G blue/green/faint amber. Kernel 5g-red name does not prove physical red. Extra red channel maps to 4G amber.",
+      "Earlier userspace GPIOv2 helper and temporary LCD unbind are heritage evidence only; neither becomes the standard platform implementation. Corrected-DT permanent worker boot was not historically accepted."
+    ],
+    "owner-reported": [
+      "standard reset button, physically damaged on this development unit",
+      "two-digit LED display",
+      "three status indicators: power, 4G, 5G, each supports three states"
+    ],
+    "unverified": [
+      "Independent common-kernel Y5 build and native display driver/DT probe",
+      "Exact interpretation of three states for the two-channel power indicator; do not invent a third colour",
+      "Final GPIO controller phandles, polarities, reset wiring and safe timing in the common Y5 profile"
+    ],
+    "native-requirements": [
+      "Reusable TM1646 auxdisplay/segment driver with declarative digit/segment map, brightness and blanking; evaluate existing Linux auxdisplay/line-display API before defining a new interface",
+      "Board DT resolves LCD claims before probe; no runtime GPIO stealing or board-specific userspace bit banging",
+      "Preserve other DT properties, memory reservations and matching boot/rootfs requirements",
+      "Keep standard GPIO LED class channels; optional native leds-group-multicolor grouping only after channel ownership is proven",
+      "Physical damage on one unit never removes reset capability from the Y5 board profile"
+    ]
+  },
+  "common-contract": {
+    "feature-classes": {
+      "leds-gpio": "Simple GPIO-controlled LED channels",
+      "leds-multicolor": "Linux multicolor LED class framework",
+      "leds-group-multicolor": "Native grouping provider for independently controlled LED channels",
+      "led-strip": "Serial RGB controller/chain, requiring its own native protocol driver",
+      "numeric-display": "Segment/character display controller and declarative board segment layout",
+      "buttons-gpio": "Physical keys, separate from illumination",
+      "fan-pwm": "Cooling provider/consumer, separate from front-panel indications"
+    },
+    "contract-version-decision": "Additive catalogue IDs and versioned board-contracts.front-panel metadata within existing descriptor schema3 / outer cohort v2. Resolver already requires explicit selection for every catalogue feature. Accepted cohort manifests remain immutable.",
+    "userspace-owner": "Claude / SC-OWRT and common product policy; consume actual enabled/built-in/modular states, required modules, unresolved bindings and exact cohort provenance. Do not reconstruct a separate kernel LED/wireless stack.",
+    "alpha-policy": "Optional indicators and numeric displays do not delay first Alpha; fan/thermal safety, recovery and stable physical identity retain their gates.",
+    "hardware-qualified": false,
+    "native-source-inspection": {
+      "source-cas": "mt6890-k1-generic-0101",
+      "source-sha256": "695f6585578facb155b49ca32428e53ec1510fdef54a7597aaf1a4919c88297a",
+      "read-from": "Retained composed Linux6.12 source of v11 DSA build; exact file identities below",
+      "files": {
+        "drivers/auxdisplay/line-display.h": "9f56db1f98d3d17cef2b721f5601b464da022aec1c0252a7ed8728f4fe6bd3f2",
+        "drivers/auxdisplay/line-display.c": "a1b6b842e1a4a3dbfae656758bbf7f73f9f687593dbcd820a7eb108778a4919d",
+        "drivers/auxdisplay/seg-led-gpio.c": "c0adadc4ca94c0122ea4d2a3200b4ce8ca57e41ef22d526139e6dbd6a600a38d",
+        "drivers/auxdisplay/Kconfig": "0c98f3061b36c4421ac3c02e02169e21250b1cc678883c73a5c828e3401b4b37",
+        "drivers/leds/leds-spi-byte.c": "3c8090c86b57ef49734f4b22f48d5bac7cf553396a003717b0f98dd79390249c",
+        "drivers/leds/rgb/leds-group-multicolor.c": "38724053162995278ee51a91bfabff870c455c71a2028413e475ef874283b5ed",
+        "Documentation/devicetree/bindings/leds/leds-group-multicolor.yaml": "b16a54f004ea93f340f4d0516798a36813563be6c590428a97e63ec2a3667c54"
+      },
+      "observed": [
+        "Existing leds-spi-byte accepts one brightness byte for ubnt,acb-spi-led; it does not implement the E5 12-byte encoded RGB pixel protocol.",
+        "Native leds-group-multicolor DT uses compatible leds-group-multicolor and leds phandles; component channel DT colour identities must be correct.",
+        "Linux6.12 line-display exports linedisp_register/unregister and standard message/scroll/map sysfs. update callback must not sleep; a GPIO transport must snapshot state and defer sleeping I/O to managed work, with race-safe teardown.",
+        "Native seg-led-gpio drives 7 or 8 dedicated segment GPIOs for one digit; it is not a TM1646 serial-controller driver. No TM1646 or WS2812 driver exists in the inspected pinned source inventory."
+      ],
+      "not-imported": "Inspected framework implementation only; no Linux source copied into the product repository."
+    }
+  },
+  "updates": [
+    {
+      "recorded-date": "2026-12-02",
+      "device": "E5-250MA",
+      "work-packets": [
+        "B-HW-E5-03",
+        "B-HW-E5-04"
+      ],
+      "observed-hardware-record": "qualification/kernel/evidence/e5-rgb-1-optical-20261202.json",
+      "observed": {
+        "SPI0CS0-ring-native-red-green-blue-off": true,
+        "independent-visible-ring-areas": "at least two; complete physical pixel count/map unverified",
+        "front-GPIO12-sys-red": "red",
+        "front-GPIO13-legacy-sys-green": "white"
+      },
+      "resolves-historical-inference": "Native SPI0CS0 owns the physical circumferential ring; front light-channel mapping is established",
+      "still-unverified": [
+        "Exact fitted ring IC/electrical margins and physical pixel count",
+        "Physical button-contact WPS/reset/mesh mapping",
+        "Automatic product indication policy"
+      ]
+    }
+  ]
+}

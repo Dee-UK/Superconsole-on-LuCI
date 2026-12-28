@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-27",
+  "work-packets": [
+    "B-KRN-01",
+    "B-KRN-02",
+    "B-KRN-03",
+    "B-HW-E5-05"
+  ],
+  "scope": "Read-only board input recovery; no deployment or new-kernel hardware qualification",
+  "historical-targets": [
+    "bff16114aa31a05823a7c88988a7ce1fcd5dd6aa86e8793ca603942240574b5b",
+    "b816b5f5c0230459d04f9276466aa0e9bd09bfbc78de41a96a519e8590b68e98"
+  ],
+  "exact-historical-artifact-recovered": false,
+  "observed-kernel": "6.12.112",
+  "new-input": {
+    "cas-id": "y5-installed-board-20261127",
+    "sha256": "4303168e5e3fe975ef2ff5cff7330baa48273e092a55301c2b5fe4d20eba1f2a",
+    "bytes": 110532,
+    "source": "Current boot_a and boot_b read-only captures; identical images",
+    "source-image-sha256": "e7bcda0ae78ec784da1f57e6e597148dc150ee2e3193eeb6a37335c294c0fbb2",
+    "source-offset": 7520320,
+    "classification": "Valid new traceable installed board input, not either exact historical artifact",
+    "private-unit-identity-present": true
+  },
+  "running-fdt": {
+    "sha256": "690ee49abb0854553328eb71a081c670e0d2da7a56c42d2b6fd7153bd84528cc",
+    "bytes": 139771,
+    "nodes": 785,
+    "classification": "Live bootloader-fixed DT; preserve privately, do not substitute into generic firmware"
+  },
+  "private-evidence": {
+    "cas-id": "y5-board-recovery-20261127",
+    "sha256": "a9e8a6e28fba90d9538b4ed32ee0d0729433f8e8c76c91fc4d554920093b9039"
+  },
+  "capture-controls": {
+    "inspection-lock-acquired-and-released": true,
+    "boot-id-unchanged": true,
+    "partition-label-and-size-verified-before-read": true,
+    "device-files-written": false,
+    "reboot-or-slot-change": false
+  },
+  "recovery-searches": {
+    "git": {
+      "objects-enumerated": 153659,
+      "raw-fdt-blobs-inspected": 4313,
+      "blob-byte-range": [
+        65536,
+        524288
+      ],
+      "exact-target-match": false,
+      "limit": "Embedded/compressed artifacts outside this range not exhausted"
+    },
+    "stopped-vm": {
+      "original-disks-open-mode": "O_RDONLY; no boot or mount",
+      "current-guest-recreated-date": "2026-11-25 per retained configuration",
+      "nas-snapshot-directories-read": 1087,
+      "named-dtb-boot-kernel-candidates": 0,
+      "scope": "Ordinary reachable home/tmp/root/opt/boot files excluding Git/node_modules/cache; not deleted-block recovery"
+    },
+    "original-codex": {
+      "named-y5-board-or-boot-candidate": false,
+      "limit": "Filename inventory, not exhaustive content recovery"
+    },
+    "bounded-reconstruction": {
+      "transform": "Reverse only the recorded three LCD status changes",
+      "combinations": 27,
+      "exact-target-matches": 0,
+      "classification": "Offline reconstruction attempt, not original artifact recovery"
+    }
+  },
+  "native-binding-observations": {
+    "display": "Installed /y5_tm1646 still gpio-tm1646; inherited LCD regulators and DSI disabled; native TM1646 binding remains candidate work",
+    "indicators": "/y5_leds gpio-leds; inherited /gpio_leds disabled",
+    "buttons": "/y5_buttons gpio-keys-polled; unit damage is not profile-wide absence",
+    "identity": "Three embedded physical MAC properties must not be published in a generic cohort",
+    "clock": "One bench-clock-state diagnostic property remains; diagnostic policy requires explicit review"
+  },
+  "remaining": [
+    "Continue original NAS/boot artifact recovery independently",
+    "Implement generic identity-preserving board normalization and native feature bindings against this new input",
+    "Review PHY/storage/modem memory/clock/bootstrap against common compiled source",
+    "No new kernel or DT hardware acceptance from capture alone"
+  ],
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

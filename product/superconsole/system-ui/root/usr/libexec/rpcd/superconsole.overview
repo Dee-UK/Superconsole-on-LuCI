@@ -1,0 +1,34 @@
+#!/usr/bin/lua
+-- Fixed read-only provider; root reads private lease store without changing it.
+local j=require'luci.jsonc'
+local function reply(v)io.write(j.stringify(v),'\n')end
+local function failure(code)reply({ok=false,read_only=true,error={code=code},session={status='unavailable'},handoff={status='unavailable'},lease={status='unavailable'}})end
+if arg[1]=='list'then io.write('{"get_status":{}}\n');return end
+if arg[1]~='call'or arg[2]~='get_status'then failure('unsupported_method');return end
+local raw=io.read(4097)or'';local v=j.parse(raw)
+if #raw>4096 or not raw:match('^%s*{')or type(v)~='table'then failure('invalid_request');return end
+for k in pairs(v)do if k~='ubus_rpc_session'then failure('invalid_request');return end end
+local u;local ok,result=pcall(function()
+ local fs=require'nixio.fs';local nx=require'nixio';u=assert(require'ubus'.connect(nil,3))
+ local function read(p,n,lease)
+  local s=assert(fs.lstat(p));assert(s.type=='reg')
+  if lease then
+   local account=assert(nx.getpw('dnsmasq'))
+   local dir=assert(fs.lstat('/var/run/superconsole-dhcp'));assert(dir.type=='dir'and dir.uid==account.uid and dir.gid==account.gid and dir.modestr=='rwx------')
+   assert(s.uid==account.uid and s.gid==account.gid and s.modestr=='rw-------')
+  else assert(s.uid==0)end
+  local f=assert(io.open(p));local t=f:read(n+1)or'';f:close();assert(#t<=n);return t
+ end
+ local result=require'superconsole.overview'.observe({read=read,decode=j.parse,now=os.time,call=function(o,m,p)return u:call(o,m,p)end})
+ -- Reuse the established fixed native metrics contract. Resource failures must
+ -- never hide the independently observed WAN/handoff/lease state.
+ local available,resources=pcall(function()
+  return require'superconsole.system'.observe(function(o,m,p)return u:call(o,m,p)end,os.time(),function(path,limit)
+   local f=io.open(path,'r');if not f then return nil end;local text=f:read(limit);f:close();return text
+  end)
+ end)
+ result.resources=available and resources or {ok=false,read_only=true,error={code='metrics_unavailable'}}
+ return result
+end)
+if u then u:close()end
+if ok then reply(result)else failure('backend_unavailable')end

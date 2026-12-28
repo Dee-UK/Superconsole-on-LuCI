@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "status": "frozen",
+  "integration-target": "platform-alpha",
+  "cohort-id": "e5-6.12.112-sc-alpha.2",
+  "manifest": "platform/kernel/mt6890/cohorts/e5-alpha-2.json",
+  "manifest-sha256": "7709990bfa9fc50139080c763149614978d17dc287b3df982dff6fb7684b82ca",
+  "cas": {
+    "id": "e5-6.12.112-sc-alpha.2",
+    "sha256": "3077fc000a13a599143f5321ce78fc23b3df55c435e941f86dcf0bcfaa9974de",
+    "bytes": 21882880,
+    "format": "tar",
+    "private": true,
+    "release-directory": "cohort"
+  },
+  "contract-version": 3,
+  "admission-stage": "kernel-input",
+  "qualification-target": "platform-alpha",
+  "verifier-source-commit": "624d6683379e940d56691c06b60b752156bb9521",
+  "binary-source-cohort": "e5-6.12.112-sc-sspm.1",
+  "compiler-source-commit": "e4494b078f79a3b27faff9dee30b17475aae504b",
+  "original-scbuild-job": "e5-250ma-sspm-alpha-20261128t002653z-1743",
+  "kernel-release": "6.12.112",
+  "kernel-image-sha256": "e8594e02bdd49dd6282999b1a6027097f8a70c86bd4ddaf87008151df3b58072",
+  "module-cohort-sha256": "270389ac6598583eaccb77e096f4162bed5cc72101a10245aaac1c3853132254",
+  "device-tree-artifacts": [
+    "kernel-runtime-calibration.dtb",
+    "kernel-runtime-calibration.dtimg"
+  ],
+  "runtime-kernel-notes-sha256": "1678d9a15f164fc85bd216116e423274580944e4e8f929be49478e2356ff48b7",
+  "consumer-contracts": {
+    "hardware-identity": "102e410495449bf20ca42ffd7147c8a167b73cf617276af285a584f285b378b0",
+    "wireless-calibration": "fd6708b081ecd9a75b8256592436d511cb83614bf52f3739e762f178de272def",
+    "wireless-firmware": "2984d8d08f2ba5a5076b40c1e4f820c762c61f0c2d03313774f1e6909374052e"
+  },
+  "runtime-image-admission-required": true,
+  "change-policy": "Immutable KR-08 corrective Alpha.2 target. Original Alpha.1 remains unchanged; subsequent PPE/DSA/general enhancements use independent cohorts. Explicit SC-OWRT integration selection and later hardware approval required.",
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

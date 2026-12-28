@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "preservation-evidence": "qualification/kernel/evidence/thermal-workspace-preservation-20261130.json",
+  "preservation-review-commit": "3ae979d",
+  "controller-actions": "Exact named-job scbuild unpin, then ordinary successful clean; independent release archive verification retained.",
+  "jobs": [
+    {
+      "job": "e5-250ma-native-cooling-kernel-20261130t001627z-4077",
+      "controller-cleaned-at": 1796002446.733561,
+      "workspace-bytes-before": 4025593856,
+      "archive-reverified-by-controller": true,
+      "pinned": false
+    },
+    {
+      "job": "e5-250ma-native-cooling-kernel-20261130t004320z-6487",
+      "controller-cleaned-at": 1796002450.99422,
+      "workspace-bytes-before": 4025647104,
+      "archive-reverified-by-controller": true,
+      "pinned": false
+    }
+  ],
+  "sum-recorded-workspace-bytes": 8051240960,
+  "disk-before": {
+    "total": 186097844224,
+    "used": 152991907840,
+    "free": 33089159168
+  },
+  "disk-after": {
+    "total": 186097844224,
+    "used": 144828477440,
+    "free": 41252589568
+  },
+  "observed-free-disk-increase-bytes": 8163430400,
+  "corrective-original4adb-retained": true,
+  "frozen-cohorts-changed": false,
+  "failed-or-active-workspaces-affected": false,
+  "Claude-working-files-or-jobs-modified": false,
+  "hardware-accessed": false
+}

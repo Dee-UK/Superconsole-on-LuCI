@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "status": "frozen",
+  "integration-target": "platform-alpha",
+  "cohort-id": "e5-6.12.112-sc-combined.2",
+  "manifest": "platform/kernel/mt6890/cohorts/e5-combined-2.json",
+  "manifest-sha256": "15a1ad16520339135a69cde3be99bbf3961784dcf493523e46d3751266a314d0",
+  "cas": {
+    "id": "e5-6.12.112-sc-combined.2",
+    "sha256": "5e3a503c3ca61230fa8d51f8ff9488c4d2fef4ae914340bb6b8bcfc904142af1",
+    "bytes": 22241280,
+    "format": "tar",
+    "private": true,
+    "release-directory": "cohort"
+  },
+  "contract-version": 3,
+  "admission-stage": "kernel-input",
+  "qualification-target": "platform-alpha",
+  "verifier-source-commit": "0e3c5f97b8f519658544021509d107e98ba35fa1",
+  "binary-source-cohort": "e5-6.12.112-sc-combined-native.2",
+  "compiler-source-commit": "663d3952e25febb0a5bbabead28a70bead079f5a",
+  "original-scbuild-job": "e5-250ma-combined-kernel-20261130t144107z-bf25",
+  "kernel-release": "6.12.112",
+  "kernel-image-sha256": "d6f63c650ca0e2adcc0a9f1965e583222ecaee71cf1d9aee0fd61fad9059e088",
+  "module-cohort-sha256": "72d5d064805941d560cef54b9f9502d5866846e92a3e8f4209dda9f8a522b146",
+  "device-tree-artifacts": [
+    "kernel-runtime-calibration.dtb",
+    "kernel-runtime-calibration.dtimg"
+  ],
+  "runtime-kernel-notes-sha256": "c9b8210c2ab59469646cc1eb4ca364d290cd4fb01bff80e0a15e467426dce520",
+  "consumer-contracts": {
+    "hardware-identity": "1363a54c238a559c40adf37f9e00e53d3c49fb72d58567e27cf182c100377f61",
+    "wireless-calibration": "fd6708b081ecd9a75b8256592436d511cb83614bf52f3739e762f178de272def",
+    "wireless-firmware": "2984d8d08f2ba5a5076b40c1e4f820c762c61f0c2d03313774f1e6909374052e",
+    "ethernet-switch": "ba1d1573d66dd5928c4cc1372cd42a2c7f86004990730a5f6d48e45dc214e712"
+  },
+  "runtime-image-admission-required": true,
+  "change-policy": "KR-13 corrective combined kernel: establish checked NAND runtime PM before PMT and retain a probe reference; optional boot-success provider errors warn without preventing partition registration. Config, DT, bootstrap, all58 module bytes and cellular/DSA/PPE/thermal capabilities unchanged. Existing frozen cohorts unchanged. New software image admission and explicit hardware approval required; boot-success disarmed and PPE off initially.",
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "reproduction-scbuild-job": "e5-250ma-combined-kernel-20261130t144108z-18ec",
+  "assembly-version": 3,
+  "hardware-identity-version": 2,
+  "runtime-image-version": 2,
+  "required-runtime-checks": [
+    "calibration-chip-and-factory-mac",
+    "calibration-exact-size",
+    "calibration-missing-invalid-refused",
+    "calibration-precal-policy",
+    "factory-read-only",
+    "identity-collisions-observable",
+    "identity-existing-uci-preserved",
+    "identity-stable-physical-roles",
+    "kernel-notes-consumer-checked",
+    "native-fstools-contract-checked",
+    "switch-dsa-native-topology",
+    "switch-dsa-physical-identity",
+    "virtual-cellular-unchanged"
+  ],
+  "runtime-consumer-file-roles-required": 6
+}

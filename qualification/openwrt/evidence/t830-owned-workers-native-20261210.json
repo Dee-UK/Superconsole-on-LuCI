@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "observed offline native qualification; no device or firmware ABI qualification",
+  "job": "superconsole-radiod-t830-helpers-apk-20261210t135726z-bd14",
+  "source_commit": "4a6bcc61",
+  "manifest_sha256": "9c7f4581c8db7446dc71b0a74eb6a82162f158ffe131c9e53829afc0538db6ec",
+  "package": "superconsole-t830-helpers-0.1.0-r1",
+  "apk_sha256": "29fea1533c45601c4a41cf4e54a35785f345275e23dc58384d11393c5e54bfb4",
+  "dependencies": [
+    "libc",
+    "libgcc1"
+  ],
+  "private_compile_input": "t830-mipc-abi-headers-v1",
+  "api_reference": "5d71d696e468ed57fd7fc8fbdfa2485e3cdc9e53b67e0f2858d0b3553f6575c5",
+  "boundary_cases": {
+    "observer": 48,
+    "session": 58,
+    "radio_and_measurements": 16
+  },
+  "native_target_checks": {
+    "sha256": "f30ec8e966615e8d3495cd3aa9ecdd128ad1536d0c930c99cd73828fad99bd75",
+    "exact_worker_payload": true,
+    "bookkeeping_inventory_verified": true,
+    "AArch64": true,
+    "musl_describe": true,
+    "nonempty_dynamic_imports": {
+      "t830-measurements": 16,
+      "t830-observer": 28,
+      "t830-radio-at": 16,
+      "t830-session": 33
+    },
+    "forbidden_host_management_imports": false
+  },
+  "NAS_readback_verified": true,
+  "vendor_headers_or_libraries_in_APK": false,
+  "device_image_selection": false,
+  "hardware_qualified": false,
+  "kernel_change": false,
+  "workspace": "reclaimed by existing controller after verified archive",
+  "superseded_checks": {
+    "e042": "APK bookkeeping inventory not separately recognized",
+    "5b38": "functional/native checks passed; stripped ELF import enumeration incomplete, not final acceptance",
+    "5b4c": "required nonempty dynamic imports exposed wrong GNU readelf option combination"
+  }
+}

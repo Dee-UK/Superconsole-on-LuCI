@@ -1,0 +1,6 @@
+{
+ "schema": 1,
+ "auth": {
+  "method": "ql-auth-3"
+ }
+}

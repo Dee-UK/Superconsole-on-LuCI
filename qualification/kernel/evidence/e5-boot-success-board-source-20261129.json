@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-29",
+  "work-packet": "KR-11 / B-PLAT-02 board selection software preparation",
+  "evidence-class": "observed-offline-DTC-semantic-preservation",
+  "board": {
+    "version": 2,
+    "input-sha256": "db0a05ad84bfd09e657f5665db09add27714ca0ee6f4755d58de091bccaeef9f",
+    "contract-sha256": "894368dc56b691fcc6f69aeef528f0d2cd2a455d582a47467dc6e6eff8c4d839",
+    "dtc-sha256": "f826ffc72ecf7c44fed8e027e0851d4525df47bc1586f4ce395634aee3de9998",
+    "output-sha256": "d329c7429026686a02ccfb11360c58043cf4b841df5f51f2d7cd5bbd0df0454b",
+    "semantic-check": "Only declared property operations and new leaf nodes; all other nodes, properties and memory reservations preserved",
+    "embedded-unit-macs-serials-eeprom": false,
+    "firmware-ready": false,
+    "hardware-qualified": false,
+    "deployment-authorised": false,
+    "created-leaf-nodes": [
+      "/nfi@11005000/boot-control"
+    ]
+  },
+  "container": {
+    "version": 1,
+    "format": "MediaTek single-entry DT table v0, page 2048",
+    "raw-dtb-sha256": "d329c7429026686a02ccfb11360c58043cf4b841df5f51f2d7cd5bbd0df0454b",
+    "table-sha256": "57d11db0e3a3d6d1806b160fa7fd6435c77da4d5add500cb0546bc33ba520328",
+    "table-bytes": 110382,
+    "payload-preserved-exactly": true,
+    "scope": "Native DT framing/readback only; boot-container/signature/firmware/hardware admission remains separate",
+    "hardware-qualified": false
+  },
+  "binding-model": {
+    "version": 1,
+    "actual-binding-cases": 61,
+    "unsafe-controls-rejected": 3,
+    "sanitizers": true,
+    "source-sha256": {
+      "binding.inc": "c1f4ec171126a2ba5e007aa266f77439ef851c6e105e2369aee4ddfe19e0d02a",
+      "binding-model.c": "8d594fe96d39e09ed4c4a928d7e02003908d70eecd2fcd4ed7b4842df68b83d8"
+    },
+    "scope": "Actual binding helpers; OF properties/references, MTD identity and devres are modeled boundaries",
+    "native-Linux-registration-runtime-qualified": false,
+    "hardware-accessed": false
+  },
+  "frozen-input": "e5-6.12.112-sc-cellular.1 sanitized DT; read only",
+  "existing-property-and-memory-reservation-preservation": true,
+  "new-node": "/nfi@11005000/boot-control",
+  "booted-slot-permission": "a only; inferred from current accepted A-slot product lifecycle, B acknowledgement remains unselected",
+  "per-unit-data-introduced": false,
+  "hardware-accessed": false,
+  "full-kernel-link-qualified": false,
+  "firmware-assembly-admitted": false,
+  "frozen-cohorts-changed": false
+}

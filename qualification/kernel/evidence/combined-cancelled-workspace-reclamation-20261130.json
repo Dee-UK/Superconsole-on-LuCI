@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "job": "e5-250ma-combined-kernel-20261130t025653z-854d",
+  "observed-status": "cancelled",
+  "target": "e5-250ma",
+  "source": {
+    "branch": "codex/e5-ppe-dsa-readiness",
+    "commit": "3a6231f24ac8d76219ef8c5432cd99f576a83782",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+    },
+    "tree": "c904e972ebdac1c09742842568331127716524d9"
+  },
+  "controller-and-console-preserved": true,
+  "complete-guest-members-verified": 195324,
+  "all-file-contents-mode-owner-and-mtime-verified": true,
+  "guest-state-unchanged-after-capture": true,
+  "NAS-all-checksums-verified": true,
+  "independent-NAS-readback-identical": true,
+  "NAS-evidence-directory": "evidence/kernel-combined-retention/20261130T030200Z",
+  "files": {
+    "e5-250ma-combined-kernel-20261130t025653z-854d-console.log": {
+      "sha256": "d28ebe62924974b92e4ac1fa8cd505df0fece0b3687bdfc33ca616fd15e4d23b",
+      "bytes": 37605
+    },
+    "e5-250ma-combined-kernel-20261130t025653z-854d-controller.tar.zst": {
+      "sha256": "304b1367b1c4e4fc2d9ee80ba0edb23985913bded648d89ae6bd7fbdeafae4d1",
+      "bytes": 8119
+    },
+    "e5-250ma-combined-kernel-20261130t025653z-854d-guest.tar.zst": {
+      "sha256": "d872ffa9dd43c055774e257509308d3cafce50f6c93a6bec59c86aec90d17ddd",
+      "bytes": 486838937
+    },
+    "e5-250ma-combined-kernel-20261130t025653z-854d-inventory.json": {
+      "sha256": "2053f8374fdab8afb8673f3fc5f478bfa1732e468444783a263d30b7d1bf549e",
+      "bytes": 40144282
+    },
+    "e5-250ma-combined-kernel-20261130t025653z-854d-SHA256SUMS": {
+      "sha256": "a479ab35e5a5d3f138db7a2513ed93a61dc1b222346484710f68d075b8a3fbd8",
+      "bytes": 512
+    }
+  },
+  "workspace-reclaimed": true,
+  "reclaim-authority": "Standing owner capacity authority; only our named cancelled preflight-conflicting combined attempt; every original file preserved, after complete independent preservation and recorded release; existing controller unpin/clean only",
+  "observed-date": "2026-11-30",
+  "workspace-retention-release": true,
+  "release-reason": "Cancelled preflight-conflicting attempt; complete workspace, all contents/metadata and logs independently verified on private NAS. Corrected source0345fd1 compiles separately as ac8e. No unique state needs local retention.",
+  "scope": "Only cancelled854d; no active job, frozen reference, Claude workspace or WED state selected",
+  "controller-reclamation": {
+    "at": 1796007904.0849762,
+    "why": "scbuild clean (failed, evidence evidence/kernel-combined-retention/20261130T030200Z)"
+  },
+  "pin-released-through-controller": true
+}

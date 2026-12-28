@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "readback": true,
+ "current": "lte-nr-auto",
+ "supported": [
+  {
+   "id": "lte-nr-auto",
+   "label": "4G + 5G Auto"
+  }
+ ]
+}

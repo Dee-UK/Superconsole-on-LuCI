@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "packet": "B-HW-E5-06",
+  "observed-date": "2026-12-03",
+  "scope": "Read-only identity-verified E5 native binding inventory; no motor or GPIO operation",
+  "transport": "Existing strict SSH host-key pin; USB identity did not identify E5 and was not used further",
+  "kernel-release": "6.12.112",
+  "kernel-notes-sha256": "9ae063316d5942265b081c49cf67e4031598b78eb690e5663866ad12c4873308",
+  "gpio-controller": {
+    "parent": "platform/10005000.pinctrl",
+    "label": "pinctrl_paris",
+    "lines": 244,
+    "observed-dynamic-base": 512
+  },
+  "motor-source-relative-lines": [
+    81,
+    82,
+    4,
+    5
+  ],
+  "GPIO-report": {
+    "sha256": "f7595a500a247ac44a58e4e62b0cef394725326a03dcfa1d19c25c62d1c576ee",
+    "phase-lines-requested-by-gpiolib": false,
+    "native-pinmux-or-electrical-mode-established": false
+  },
+  "disabled-old-EVB-LED-parent": true,
+  "motor-DT-node-found": false,
+  "native-motor-class-node-found": false,
+  "existing-native-ring-LED-classes": 27,
+  "fan-pwm": 77,
+  "indicator-policy-package-installed": false,
+  "diagnostic-limit": "An initial multi-report debugfs dump timed out; no pinmux/electrical conclusion drawn. Subsequent bounded GPIO report and ordinary sysfs/DT reads completed. Basic shell remained responsive.",
+  "driver-loaded-or-GPIO-requested": false,
+  "motor-commanded": false,
+  "live-configuration-changed": false,
+  "hardware-motion-qualified": false,
+  "mechanical-reference-or-travel-qualified": false,
+  "raw-captures": "Private scratch/e5-resume-20261203; no raw unit data in Git"
+}

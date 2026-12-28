@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packet": "B-HRD-01",
+  "scope": "Observed opt-in native WED firmware-parser source and actual-C boundary qualification; no WED enablement or complete native object/link claim",
+  "source-lock": {
+    "version": 1,
+    "scope": "Opt-in later native WED firmware-parser hardening; no frozen cohort changes",
+    "source": "drivers/net/ethernet/mediatek/mtk_wed_mcu.c",
+    "helper-sha256": "d59841eb5630cf07217595bb4983a60d44a666693a469f4baa201148a10e5219",
+    "sources": {
+      "mt6890": {
+        "before": "642d230e18bdb132452342a03060328676fac3212e3e08e585629444175ca480",
+        "after": "033950118ff97d4c6ec5c7b4dfab4bbbdc7c76b420b5389275c2487c1dd5e2f0",
+        "native-header-sha256": "7a30c077d3ed5749c6219ddb229a803a3fdc24d83bfb2aa36d7de576610cbc07"
+      },
+      "mt6990": {
+        "before": "fd2394aab3d2c72501692f26f0280320f348b105ccae9d0c14d1ac841a8db5fa",
+        "after": "9093c8f05c706885041d8fd15099b6cb8aa96f8c22deecda02821dcc02d735a9",
+        "native-header-sha256": "fbb0ab4c28c6a60c2672d523bf973a23cd907b6f5329ec51739c282113c7d7e1"
+      }
+    }
+  },
+  "models": {
+    "mt6890": {
+      "version": 1,
+      "scope": "Owned native WED parser bounds only; not complete WED mapping/ownership/lifetime qualification",
+      "soc": "mt6890",
+      "actual-parser-cases": 822,
+      "actual-pinned-native-declarations": true,
+      "pre-log-loader-guard-source-checked": true,
+      "malformed-length-early-copy-short-trailer-mutations-rejected": true,
+      "sanitizers": true,
+      "native-compiler-qualified": false,
+      "hardware-qualified": false
+    },
+    "mt6990": {
+      "version": 1,
+      "scope": "Owned native WED parser bounds only; not complete WED mapping/ownership/lifetime qualification",
+      "soc": "mt6990",
+      "actual-parser-cases": 822,
+      "actual-pinned-native-declarations": true,
+      "pre-log-loader-guard-source-checked": true,
+      "malformed-length-early-copy-short-trailer-mutations-rejected": true,
+      "sanitizers": true,
+      "native-compiler-qualified": false,
+      "hardware-qualified": false
+    }
+  },
+  "mock-type-layout-cases": 803,
+  "models-use-actual-owned-parser": true,
+  "private-native-declarations-extracted-read-only": true,
+  "frozen-E5-cohorts-changed": false,
+  "first-native-PPE-trials-changed": false,
+  "native-compiler-qualified": false,
+  "hardware-qualified": false,
+  "remaining": [
+    "Native complete parser object/API gate on both maintained kernels",
+    "Full future WED source/link and memory-region ownership/mapping/boot/DMA lifetime qualification",
+    "Firmware authentication/chip/version policy and owner-approved hardware qualification"
+  ]
+}

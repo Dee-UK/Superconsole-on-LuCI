@@ -1,0 +1,73 @@
+# Profile schema2: native LED names and common connection colours, no unit identity.
+config policy 'main'
+ option version '2'
+ option enabled '1'
+ option ring_enabled '1'
+ option interval '5'
+ option max_age '60'
+ # Qualified development optical level; hue identifies connection technology.
+ option brightness '64'
+ option thresholds '-94 -105 -111'
+
+# Owner brief front press: GPIO6 -> BTN_8, despite the legacy reset label.
+config button 'front'
+ option event 'BTN_8'
+ option short_max '1'
+ option short_action 'ring_toggle'
+ option long_seconds '5'
+ # Hold: turn the antenna to the best signal. Hold again to stop.
+ option long_action 'antenna_search'
+
+config indicator 'normal'
+ option role 'healthy'
+ option label 'Front button — normal (white)'
+ list sysfs 'sys-green'
+
+config indicator 'attention'
+ option role 'attention'
+ option label 'Front button — attention (red)'
+ list sysfs 'sys-red'
+
+config indicator 'band'
+ option role 'ring'
+ option label 'Cellular signal band'
+ list sysfs 'rgb:status-0'
+ list sysfs 'rgb:status-1'
+ list sysfs 'rgb:status-2'
+ list sysfs 'rgb:status-3'
+ list sysfs 'rgb:status-4'
+ list sysfs 'rgb:status-5'
+ list sysfs 'rgb:status-6'
+ list sysfs 'rgb:status-7'
+ list sysfs 'rgb:status-8'
+ list sysfs 'rgb:status-9'
+ list sysfs 'rgb:status-10'
+ list sysfs 'rgb:status-11'
+ list sysfs 'rgb:status-12'
+ list sysfs 'rgb:status-13'
+ list sysfs 'rgb:status-14'
+ list sysfs 'rgb:status-15'
+ list sysfs 'rgb:status-16'
+ list sysfs 'rgb:status-17'
+ list sysfs 'rgb:status-18'
+ list sysfs 'rgb:status-19'
+ list sysfs 'rgb:status-20'
+ list sysfs 'rgb:status-21'
+ list sysfs 'rgb:status-22'
+ list sysfs 'rgb:status-23'
+ list sysfs 'rgb:status-24'
+ list sysfs 'rgb:status-25'
+ list sysfs 'rgb:status-26'
+
+# Signal strength remains independent of technology hue.
+config colour 'no_connection'
+ option rgb '255 0 0'
+
+config colour 'lte'
+ option rgb '0 255 0'
+
+config colour 'nr_sa'
+ option rgb '0 0 255'
+
+config colour 'nr_nsa'
+ option rgb '0 255 255'

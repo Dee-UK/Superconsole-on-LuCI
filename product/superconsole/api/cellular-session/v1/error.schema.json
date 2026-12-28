@@ -1,0 +1,47 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://superconsole.invalid/api/cellular-session/v1/error.schema.json",
+ "title": "Cellular session error (v1)",
+ "description": "Execution failure is not modem rejection: unavailable clients and timeouts use runtime_unavailable; crashes and invalid required replies use internal. connect_failed requires a valid negative modem reply; no_apn requires a ready SIM and valid empty catalogue result. Retry flags distinguish bounded transient retry from blocked executable faults.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "code",
+  "message",
+  "retryable",
+  "block_restart"
+ ],
+ "properties": {
+  "code": {
+   "enum": [
+    "runtime_unavailable",
+    "runtime_not_ready",
+    "thermal_stop",
+    "radio_off",
+    "sim_not_ready",
+    "sim_pin_locked",
+    "sim_puk_locked",
+    "no_apn",
+    "auth_failed",
+    "connect_failed",
+    "no_address",
+    "bad_interface",
+    "busy",
+    "unsupported",
+    "invalid_argument",
+    "not_found",
+    "owner_unavailable",
+    "internal"
+   ]
+  },
+  "message": {
+   "type": "string"
+  },
+  "retryable": {
+   "type": "boolean"
+  },
+  "block_restart": {
+   "type": "boolean"
+  }
+ }
+}

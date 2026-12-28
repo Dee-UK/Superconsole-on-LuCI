@@ -1,0 +1,52 @@
+#!/bin/sh
+# The launcher supplies the same controller it will bind to configfs.
+set -eu
+fail() { echo "usb-role-device: $*" >&2; exit 1; }
+udc=${1:-}
+case "$udc" in ''|.*|*[!a-zA-Z0-9_.-]*) fail 'invalid controller' ;; esac
+sys=${USB_RECOVERY_SYSFS:-/sys}
+
+# Use the running build identity, including for a new kernel with the same release.
+want=$(cat "${KERNEL_IDENTITY_EXPECTED:-/lib/kernel-identity/notes.sha256}")
+actual=$(sha256sum "$sys/kernel/notes")
+[ "${actual%% *}" = "$want" ] || fail 'kernel notes mismatch'
+
+controller=$sys/devices/platform/$udc
+[ -d "$controller" ] || fail 'controller absent'
+tr '\000' '\n' < "$controller/of_node/compatible" | grep -qx 'mediatek,mtu3' ||
+	fail 'expected MTU3 controller'
+provider=
+for link in "$sys"/class/usb_role/*; do
+	[ -e "$link" ] || continue
+	path=$(readlink -f "$link") || continue
+	case "$path/" in "$controller/"*) ;; *) continue ;; esac
+	[ -z "$provider" ] || fail 'ambiguous role provider'
+	provider=$path
+done
+[ -n "$provider" ] || fail 'role provider absent'
+
+role=$provider/role
+if [ -f "$role" ] && [ -w "$role" ]; then
+	case "$(cat "$role")" in
+		device) ;;
+		host|none) echo device > "$role" ;;
+		*) fail 'invalid role' ;;
+	esac
+else
+	# Some MTU3 drivers only expose readback. Never write role_mode.
+	role=$controller/role_mode
+	[ "$(cat "$role")" = device ] || fail 'device role unavailable'
+fi
+
+# Role switching runs asynchronously. Verify both the role and UDC parent.
+n=0
+while [ "$n" -lt 5 ]; do
+	if [ "$(cat "$role")" = device ] && [ -d "$sys/class/udc/$udc" ]; then
+		[ "$(readlink -f "$sys/class/udc/$udc")" = "$controller/udc/$udc" ] ||
+			fail 'UDC belongs to a different controller'
+		exit 0
+	fi
+	n=$((n + 1))
+	sleep 1
+done
+fail 'device role or UDC unavailable'

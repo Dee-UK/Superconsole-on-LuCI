@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-27",
+  "work-packets": [
+    "B-PPE-01",
+    "B-PPE-02",
+    "B-PPE-04",
+    "B-PPE-05"
+  ],
+  "scope": "Native CCMNI terminal metadata and guarded nft forward-path software qualification; not a functioning hardware provider",
+  "source-lock": "platform/kernel/common/ppe/ccmni/source.lock.json",
+  "path-contract-version": 1,
+  "jobs": [
+    {
+      "job": "er701-ppe-mdma-path-compile-20261127t201944z-154c",
+      "source-commit": "639f613e55eef5739f47a26884f3a172b8be4912",
+      "source-tree": "b987fd41c33296d7a4ee35e97840bd82d42f9b07",
+      "clean-source-worktree": true,
+      "recipe-sha256": "14db17612ad1a57545bd229105336d2fbc76a4a8d2191260fecb8b62bf29b444",
+      "tool-inputs": [
+        {
+          "dest": "recipe",
+          "id": "common-ppe-mdma-path-tools-v1",
+          "sha256": "a472e18dbfff1086d8066156b97b9708082e373cd7df098267eb77e5321c775c",
+          "size": 2641920,
+          "unpack": "tar"
+        }
+      ],
+      "archive-manifest-sha256": "38d03a82595ee8da6adfd06215a0b43c36e9e27dd0b12e18de9e179fed4cb888",
+      "artifact-count": 19,
+      "all-retrieved-hashes-match": true,
+      "independent-nas-verification": true,
+      "native-objects": {
+        "native-ccmni.o": {
+          "sha256": "68b19335121ef2c6a0149117e481cfbf55353fd2e11c74bf8e33e406f21432d3",
+          "bytes": 292264,
+          "elf": "ELF64 little-endian ARM64 ET_REL"
+        },
+        "native-nft-path.o": {
+          "sha256": "7d2d716f1960b8f74bb38361c726d59828894134b98ab1d5d79baf6d60dcce95",
+          "bytes": 50032,
+          "elf": "ELF64 little-endian ARM64 ET_REL"
+        }
+      },
+      "native-proof": {
+        "version": 1,
+        "native-ccmni-object": true,
+        "native-nft-path-object": true,
+        "baseline-warnings": 0,
+        "candidate-warnings": 0,
+        "new-or-increased-warnings": {},
+        "legacy-hnat-disabled-only-in-offboard-candidate": true,
+        "net-device-ops-layout-unchanged": true,
+        "provider-enabled": false,
+        "ring-or-mmio-operation": false,
+        "product-cohort-changed": false,
+        "hardware-qualified": false
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-mdma-path-checks-20261127t203047z-cade",
+      "source-commit": "548759d41b3e086a0212a7ff134a961789097ece",
+      "source-tree": "e3c40f27196adedff72b08f7c9eccc10b2e46a37",
+      "clean-source-worktree": true,
+      "recipe-sha256": "182ff4603f2540ecf7b845743d09a69b42a4d6fa995ff134c78c74bedfb39c68",
+      "tool-inputs": [
+        {
+          "dest": "recipe",
+          "id": "common-ppe-mdma-path-tools-v2",
+          "sha256": "429f83110231bec7579653e3f53c15e87087faae6af634e06b2fb2e0b2c16c1f",
+          "size": 2641920,
+          "unpack": "tar"
+        }
+      ],
+      "archive-manifest-sha256": "87282d0e43f9f1b61352a8d2a0b83bb72cf2e1e9ad2f8aaa1c4237ad6d69a428",
+      "artifact-count": 7,
+      "all-retrieved-hashes-match": true,
+      "independent-nas-verification": true,
+      "native-objects": {},
+      "native-proof": null
+    },
+    {
+      "job": "e5-250ma-ppe-mdma-path-compile-20261127t203050z-21af",
+      "source-commit": "548759d41b3e086a0212a7ff134a961789097ece",
+      "source-tree": "e3c40f27196adedff72b08f7c9eccc10b2e46a37",
+      "clean-source-worktree": true,
+      "recipe-sha256": "bae1dffc1e14161e4becfe4681a327dad5d7a7a80c87f5726752b0c5903d9bf4",
+      "tool-inputs": [
+        {
+          "dest": "recipe",
+          "id": "common-ppe-mdma-path-tools-v2",
+          "sha256": "429f83110231bec7579653e3f53c15e87087faae6af634e06b2fb2e0b2c16c1f",
+          "size": 2641920,
+          "unpack": "tar"
+        }
+      ],
+      "archive-manifest-sha256": "22602069382aaeae1816858d1a76f8dde2bece78b6c40d16dd475349b3d60486",
+      "artifact-count": 19,
+      "all-retrieved-hashes-match": true,
+      "independent-nas-verification": true,
+      "native-objects": {
+        "native-ccmni.o": {
+          "sha256": "f0b533b2cdff724c674b2f34a20f26cceca693f3e6237ec96465755cb77d70b1",
+          "bytes": 55920,
+          "elf": "ELF64 little-endian ARM64 ET_REL"
+        },
+        "native-nft-path.o": {
+          "sha256": "65f4877edfbded3e6725b9f6c76fe1ea329fedb50a95a40375db7e66d21594db",
+          "bytes": 11496,
+          "elf": "ELF64 little-endian ARM64 ET_REL"
+        }
+      },
+      "native-proof": {
+        "version": 1,
+        "native-ccmni-object": true,
+        "native-nft-path-object": true,
+        "baseline-warnings": 1,
+        "candidate-warnings": 1,
+        "new-or-increased-warnings": {},
+        "legacy-hnat-disabled-only-in-offboard-candidate": true,
+        "net-device-ops-layout-unchanged": true,
+        "provider-enabled": false,
+        "ring-or-mmio-operation": false,
+        "product-cohort-changed": false,
+        "hardware-qualified": false
+      }
+    }
+  ],
+  "sanitizer-cases-per-soc": 76487,
+  "negative-controls": [
+    "channel bounds",
+    "default channel 1",
+    "malformed prefix validation"
+  ],
+  "limits": [
+    "No provider registered, no FOE binding, no DMA/MED ring/MMIO/register operation or packet mutation",
+    "HW_NAT=y preserved references remain unchanged. Only offboard candidate configs disable legacy HNAT and enable native metadata.",
+    "Whole kernel/module rebuild and independently identified cohort required before selecting this API; no accepted product cohort changed.",
+    "Common provider/resource ownership, profile/ENTRY_80B/reset decisions, receive hints, lifecycle/accounting and hardware qualification remain separate work."
+  ],
+  "failed-protected-jobs": [
+    "e5-250ma-ppe-mdma-path-checks-20261127t201938z-2ec3",
+    "e5-250ma-ppe-mdma-path-compile-20261127t201941z-aa18"
+  ],
+  "failure-resolution": "Exact source guard rejected reference statistics-helper difference. All differences reviewed; native path context unchanged. Both complete preimages/outputs now explicitly pinned; guard remains strict.",
+  "hardware-qualified": false,
+  "product-cohort-changed": false,
+  "deployment-authorised": false
+}

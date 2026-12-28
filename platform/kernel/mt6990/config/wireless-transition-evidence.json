@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "scope": "Exact reviewed Kconfig dependency closure for an independent MT7996-family software candidate; no fitted-radio claim",
+  "source-cas": "mt6990-common-source-v1",
+  "source-sha256": "ffc28b2cd9f95d972f03e48d2143395cde534637fe5b3f7168dce56c13d7b084",
+  "configuration-preflight": "er701-wireless-config-20261127t233112z-193d",
+  "configuration-effective-change-count": 14,
+  "original-common-crc-closure": "crc-transition-evidence.json",
+  "source-files": {
+    "drivers/base/Kconfig": "c633df9019d5a65b35170a64056e8c4770f9f40d7bc6fab09c6d8feb17a241c2",
+    "drivers/net/wireless/mediatek/Kconfig": "7637f36bf9f374dde6df785e3caab3a1750b488f9dff841e0578b8c49a4682fd",
+    "drivers/net/wireless/mediatek/mt76/Kconfig": "88aef453176c6dee855b2c290f0b91c20c3db94d64c6a2efe6422a208a702afe",
+    "drivers/net/wireless/mediatek/mt76/mt7996/Kconfig": "fc80996a4aee47f8d980010d49fd1458e142e87d92875d7f3076d7345b78236c",
+    "kernel/module/Kconfig": "4a79b57ac76f8cb3aeb2b2098264982ec9438285cbd59bae7441a8df66d9c17c"
+  },
+  "new-explicit-settings": {
+    "CONFIG_WLAN_VENDOR_MEDIATEK": "y",
+    "CONFIG_MT7996E": "m",
+    "CONFIG_LOCALVERSION": "\"-sc-mt6990.2\""
+  },
+  "new-derived-settings": {
+    "CONFIG_MT76_CONNAC_LIB": {
+      "value": "m",
+      "reason": "Selected by MT7996E"
+    },
+    "CONFIG_MT76_CORE": {
+      "value": "m",
+      "reason": "Selected by MT76_CONNAC_LIB"
+    },
+    "CONFIG_MT76_LEDS": {
+      "value": "y",
+      "reason": "Default y with CORE and compatible existing LEDS_CLASS"
+    },
+    "CONFIG_WANT_DEV_COREDUMP": {
+      "value": "y",
+      "reason": "Selected by MT7996E"
+    },
+    "CONFIG_DEV_COREDUMP": {
+      "value": "y",
+      "reason": "Default y when WANT_DEV_COREDUMP and existing ALLOW_DEV_COREDUMP are enabled"
+    }
+  },
+  "unchanged-prerequisites": [
+    "CONFIG_PCI=y",
+    "CONFIG_WLAN=y",
+    "CONFIG_MAC80211=m",
+    "CONFIG_CFG80211=m",
+    "CONFIG_RELAY=y",
+    "CONFIG_PAGE_POOL=y"
+  ],
+  "unknown-drift-policy": "Reject every undeclared effective change using the unchanged verify-config-transition.py",
+  "firmware-ready": false,
+  "hardware-qualified": false
+}

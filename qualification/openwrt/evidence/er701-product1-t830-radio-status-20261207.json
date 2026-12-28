@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: the shared mediatek-t830 radio provider (PR #54) reports live status through superconsole-radiod and ubus superconsole.radio, via the modem-runtime-t830 radio-read adapter",
+ "recorded": "2026-12-07",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "classification": {
+  "observed": "product-radio-install output (22:19) on slot B while the cellular WAN was up",
+  "not_claimed": ["cell lock, band lock, scan, SIM operations (the provider keeps them temporarily_unavailable/integration_pending)", "read-program admission (heritage island programs from nsmith1979's unit)", "release qualification"]
+ },
+ "source": {"branch_commits": ["4f62936d", "740c1d53"], "provider": "providers/t830 at 638229db (PR #54)", "library_pin_matches": true},
+ "observed": {
+  "reads": "serving exit 0 (JSON registration=1); carriers exit 0 (EDMFAPP 6,4: LTE PCC, LTE SCC 1, NR PCC); measurements exit 0 (LTE_V1 x2, NR_V1 x1); paths exit 0 (EDMFAPP 6,9 per-RX rows); operator exit 0 (+COPS); channels exit 75 with no frame (optional idle-channel fallback; unused while registered); each read about 0.05 s",
+  "provider": "superconsole-radiod status: ok, rat_mode NSA, connection registered, serving LTE B1 FDD PCC with carriers and NR n78",
+  "ubus": "ubus call superconsole.radio get_status returns the same ok report (provider mediatek-t830)",
+  "identifiers": "operator PLMN, cell and area identifiers present in the output; not reproduced here"
+ },
+ "next": ["UI check of the status views", "channels read exit 75 under idle", "cell lock / band lock / SIM integration in the provider (B-RAD-02 follow-up)"]
+}

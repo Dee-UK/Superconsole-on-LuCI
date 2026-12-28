@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "status": "software-qualified",
+  "integration-target": "module-packaging",
+  "cohort-id": "y5-6.12.112-sc-storage.1",
+  "manifest": "platform/kernel/mt6890/cohorts/y5-storage-1.json",
+  "manifest-sha256": "400b8a3190b6eccf2e6c5e6b9700ae099b04cb9c4f602b09be50c8d58580fba7",
+  "cas": {
+    "id": "y5-6.12.112-sc-storage.1",
+    "sha256": "0532e8291997e148f5ce266de7d6497270f2fb410b3a41daefb8a9b50416f88a",
+    "bytes": 14376960,
+    "format": "tar",
+    "private": true,
+    "release-directory": "cohort"
+  },
+  "kernel-release": "6.12.112",
+  "kernel-image-sha256": "9ff2adcdc0f09882da0a66733460dfab1f94159bdd15b0063f751e76387f8158",
+  "module-cohort-sha256": "bbe262933e734bc6229d042a3ee41afe5860178210dad932184d19615da708e5",
+  "features-sha256": "dca569c19cfdbb0d1d02278c64989eac75033c0938f62b0fc4e1e139239cd362",
+  "feature-catalogue-sha256": "4297046f4573f5b508a60cf867505a613451d4e8034e08166dc9b1531e8afbd9",
+  "feature-profile-sha256": "c59d3d0ef1153a5ae8c27ddcdd904105cf73eeb950d8a8547d404ba7c65072af",
+  "compiler-jobs": [
+    "y5-210mu-storage-kernel-20261129t101902z-1863",
+    "y5-210mu-storage-kernel-20261129t102121z-ae35"
+  ],
+  "compiler-source": "e7f42decf6d8bcfc28edb7c431ca18a2cbce48fc",
+  "complete-source-inventory-sha256": "11c84ed2215ca4925634a9d9854de75223e34c541d7cb37c7b0076bf9f76f37c",
+  "full-ELF-sha256": "cf5f02746954d8a6d7fa1178e0809845264db90fe38cfb8bb746dcd619f06a88",
+  "full-ELF-bytes": 28165640,
+  "firmware-assembly-admitted": false,
+  "actual-MSDC-probe-qualified": false,
+  "system-suspend-qualified": false,
+  "complete-DT-schema-qualified": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

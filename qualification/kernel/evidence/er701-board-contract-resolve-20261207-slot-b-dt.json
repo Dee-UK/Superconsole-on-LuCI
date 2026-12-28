@@ -1,0 +1,18 @@
+{
+ "record": "ER701 board contract resolution carrying the DT changes observed working on slot B",
+ "date": "2026-12-07T08:20:34Z",
+ "session": "nsmith1979 / ER701 - nsmith1979/er701-bringup (Claude session)",
+ "label": "observed: resolver run by nsmith1979 on his workstation against the private captures (run.ps1 contract); contract applied to the private stock DT on the local build VM with the repository prepare-board-dt.py and compared with the slot-B trial DT (run.ps1 vm-contract-check); both outputs read directly by the Claude session",
+ "input-sha256": "7263eef8c798833c2083dab1a06f7c78b8ef059b845af7f8f6f44d6ebe7541b2",
+ "reference-sha256": "94fd58c2d0f341f6c4fba041f0c529738c615cbbf9aa0fd7e7e5f1fc61368e74",
+ "intent": "devices/er701/board/er701-board-intent.json at cb699ae2",
+ "contract-sha256": "e12240c5b2a3a81b7d7f8b8a7d42f8d9209384b106bcfd0ccb0551f08358f195",
+ "previous-contract-sha256": "50c8329248352a56760e4063a004ea9593afdbcd194744077e533f5c336b1651",
+ "difference": "set: /chosen bootargs, /syscon@10000000 mediatek,hardware-voter, /mmc@11230000 clock-names, /netsys@15100000 compatible + #address-cells/#size-cells, /sgmiisys@11304000 compatible + phys, /sgmiiphy@11E50000 compatible/#phy-cells/mediatek,sgmii-pll/mediatek,spm/mediatek,sgmii-id/status; delete: /cpuhvfs proc1-supply, proc2-supply, /dvfsrc@1200F000/dvfsrc-helper vcore-supply, /mmc@11240000 vqmmc-supply, /usb@11201000 vusb33-supply (each pinned in require)",
+ "validator": "PASS",
+ "applied_comparison": "prepare-board-dt.py exit 0; against vm-trial-localnet5 DT (Ethernet traffic observed on slot B, er701-local-kernel-ethernet-20261207.json): 2 differences, both the trial's duplicate eMMC regulator (/regulator-sc-emmc-vmmc, same properties as the contract's /regulator-emmc-vmmc)",
+ "identity": "local-mac-address left-as-stock; no unit identity copied",
+ "build_definition": "devices/er701/er701.toml SC_KERNEL_BOARD_CONTRACT_SHA256 updated",
+ "not_claimed": ["no new firmware image built from this contract yet", "no hardware qualification; the slot-B result used the local diagnostic kernel, not the integrated.1 cohort"],
+ "hardware": "none in this record"
+}

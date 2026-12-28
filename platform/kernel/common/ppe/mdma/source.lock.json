@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "work-packets": ["B-PPE-01", "B-PPE-02"],
+  "scope": "Observed source descriptor declaration only; not hardware qualification, ring ownership or flow binding authority",
+  "path": "drivers/misc/mediatek/medmcu/rv33/medmcu_helper.h",
+  "sources": {
+    "mt6890": {
+      "cas": "e5-kernel94-inputs",
+      "sha256": "27e192a15ee474e3cf45f97e4e945a6a83acfaed6e455a3561a43770fbb4cc18"
+    },
+    "mt6990": {
+      "cas": "er701-kernel3-inputs",
+      "sha256": "afee6006b0ed9275296e378d9c4b444e1e620f65e11bb482910f4e2d2905aaea"
+    }
+  },
+  "descriptor": {
+    "bytes": 32,
+    "endianness": "little",
+    "metadata-word-index": 4,
+    "flow-entry": [0, 14],
+    "cpu-reason": [18, 22],
+    "source-port": [26, 29]
+  },
+  "table-policy": "Only 16384 entries accepted; upper-half 15-bit indices and sentinel 32767 rejected, never truncated or masked to table size",
+  "hardware-qualified": false
+}

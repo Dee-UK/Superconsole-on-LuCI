@@ -1,0 +1,667 @@
+{
+  "schema": 1,
+  "reference_cas": "e5-kernel94-inputs",
+  "reference_sha256": "344f0ae78d044307050a6fb4a2964086fbab4670df9f076b35ce447b9d027afb",
+  "donor_cas": "fg370-gem6xxx-files-5.15",
+  "scope": [
+    "drivers/misc/mediatek/ccmni",
+    "drivers/misc/mediatek/eccci",
+    "drivers/misc/mediatek/medmcu"
+  ],
+  "files": {
+    "drivers/misc/mediatek/ccmni/Kconfig": {
+      "sha256": "be1e10bc86c825a0fba59dabc04814b6c0d358cc99c4ecf56e70cea09c999ef0",
+      "donor_sha256": "be1e10bc86c825a0fba59dabc04814b6c0d358cc99c4ecf56e70cea09c999ef0",
+      "bytes": 811
+    },
+    "drivers/misc/mediatek/ccmni/Makefile": {
+      "sha256": "36c85eb076912e8babc61b7099b6c9bcf1ff22238c57ccfae1122ee7d7a987e2",
+      "donor_sha256": "36c85eb076912e8babc61b7099b6c9bcf1ff22238c57ccfae1122ee7d7a987e2",
+      "bytes": 1306
+    },
+    "drivers/misc/mediatek/ccmni/ccmni.c": {
+      "sha256": "6ad50f8b49652fe5c5ee28a713bd85732e8ad59e11211e1ca0fd0fea2b16078e",
+      "donor_sha256": "77ddb508cc28abed38100b2ad4af46af14cb4fe57f8539d61efc7b39a80e10a6",
+      "bytes": 93262
+    },
+    "drivers/misc/mediatek/ccmni/ccmni.h": {
+      "sha256": "d8c70adc44eb500008894e4b0ac4b5be815ecfc05c0d8eeb70b462dfd9c771c7",
+      "donor_sha256": "d8c70adc44eb500008894e4b0ac4b5be815ecfc05c0d8eeb70b462dfd9c771c7",
+      "bytes": 8840
+    },
+    "drivers/misc/mediatek/eccci/Kconfig": {
+      "sha256": "2ded041aba9865d734989c30abcabd6f6929bfbedd2593af366468ee438b0274",
+      "donor_sha256": "2ded041aba9865d734989c30abcabd6f6929bfbedd2593af366468ee438b0274",
+      "bytes": 2465
+    },
+    "drivers/misc/mediatek/eccci/Makefile": {
+      "sha256": "3ae915687f657e804d8ca7dd7203c239bf46425a6056b4c867e121a70c29a3c7",
+      "donor_sha256": "3ae915687f657e804d8ca7dd7203c239bf46425a6056b4c867e121a70c29a3c7",
+      "bytes": 4913
+    },
+    "drivers/misc/mediatek/eccci/ccci_auxadc.c": {
+      "sha256": "f299dba73e993b169c9c3886de480bb3b185a9ae048a90622dfe7319ea3eafd6",
+      "donor_sha256": "f299dba73e993b169c9c3886de480bb3b185a9ae048a90622dfe7319ea3eafd6",
+      "bytes": 2504
+    },
+    "drivers/misc/mediatek/eccci/ccci_auxadc.h": {
+      "sha256": "58908b68155776001d016ee6f482ae0e6d48cba2213eb67db2e2b68c096a1438",
+      "donor_sha256": "58908b68155776001d016ee6f482ae0e6d48cba2213eb67db2e2b68c096a1438",
+      "bytes": 246
+    },
+    "drivers/misc/mediatek/eccci/ccci_bm.c": {
+      "sha256": "8c800f84adaa7738231d66887f6dacc36731b4e09ead551aa407b4a5e73d5e92",
+      "donor_sha256": "8c800f84adaa7738231d66887f6dacc36731b4e09ead551aa407b4a5e73d5e92",
+      "bytes": 16719
+    },
+    "drivers/misc/mediatek/eccci/ccci_common_config.h": {
+      "sha256": "f525ff99bd3fadf15ae45f391453c106bc853350f2cd37e3af72a77d3deea009",
+      "donor_sha256": "f525ff99bd3fadf15ae45f391453c106bc853350f2cd37e3af72a77d3deea009",
+      "bytes": 1988
+    },
+    "drivers/misc/mediatek/eccci/ccci_core.c": {
+      "sha256": "f939c0a23dbcaff9cea72e70f30b67d81a2058e6eb680465bcee4a1fb0a038ea",
+      "donor_sha256": "c37aaa6eacd23be5935050a5ee5f7880c38580edd92595778e549df11c2e8148",
+      "bytes": 2075
+    },
+    "drivers/misc/mediatek/eccci/ccci_ipc_el1_msg_id.h": {
+      "sha256": "067a2c716c2ce2cc16ebe023fb1ac78933e8f9ddc63f933810d5663372749db9",
+      "donor_sha256": "067a2c716c2ce2cc16ebe023fb1ac78933e8f9ddc63f933810d5663372749db9",
+      "bytes": 1302
+    },
+    "drivers/misc/mediatek/eccci/ccci_ipc_msg_id.h": {
+      "sha256": "bb59d05ae56cd6ace18cdec2684acad12606611472e0ef493cb5597c96f46252",
+      "donor_sha256": "bb59d05ae56cd6ace18cdec2684acad12606611472e0ef493cb5597c96f46252",
+      "bytes": 1410
+    },
+    "drivers/misc/mediatek/eccci/ccci_ipc_task_ID.h": {
+      "sha256": "e2e0c227e5bc2600f9a46d64ce6980f564c245bdc095bfe706d215c4ba9ee17f",
+      "donor_sha256": "e2e0c227e5bc2600f9a46d64ce6980f564c245bdc095bfe706d215c4ba9ee17f",
+      "bytes": 3713
+    },
+    "drivers/misc/mediatek/eccci/ccci_md_clk.c": {
+      "sha256": "81175d7d348a92b97fefbfe0f1782202384a81ff4dd9ff84767d81094645b5d7",
+      "donor_sha256": "81175d7d348a92b97fefbfe0f1782202384a81ff4dd9ff84767d81094645b5d7",
+      "bytes": 1905
+    },
+    "drivers/misc/mediatek/eccci/ccci_modem.c": {
+      "sha256": "990ed161eecfd3a601f68fe1cfe2f564feede4b17b23d3f967069a6a89850e71",
+      "donor_sha256": "200f3effdf5d3e9272f49272e366274a3837e66541db9d0dbb0fd6441239a0f4",
+      "bytes": 67820
+    },
+    "drivers/misc/mediatek/eccci/ccci_rtc.c": {
+      "sha256": "2ed1ae5ed6f48a6970236c728f4cb1ae67e797cbee6e4ff766de29f14c76c361",
+      "donor_sha256": "2ed1ae5ed6f48a6970236c728f4cb1ae67e797cbee6e4ff766de29f14c76c361",
+      "bytes": 2345
+    },
+    "drivers/misc/mediatek/eccci/fsm/Makefile": {
+      "sha256": "83d2d3cb65538cb20201559f6201ba760e639a0ca3281099e2cfa8390a9d0e3d",
+      "donor_sha256": "83d2d3cb65538cb20201559f6201ba760e639a0ca3281099e2cfa8390a9d0e3d",
+      "bytes": 1239
+    },
+    "drivers/misc/mediatek/eccci/fsm/ccci_fsm.c": {
+      "sha256": "5eab9f1498ce342db252beb22c528d8b5d30c7efcd648239a09efd7773a580e6",
+      "donor_sha256": "97f5bc65ad0e91482d886a52b1e6d35a20ec1ec0efb101960e7e3c5ba4cc283f",
+      "bytes": 35774
+    },
+    "drivers/misc/mediatek/eccci/fsm/ccci_fsm_ee.c": {
+      "sha256": "9179151ec4663f898dd2ce17144a28e349a419ed83826b11b168b61ffefbddbd",
+      "donor_sha256": "9179151ec4663f898dd2ce17144a28e349a419ed83826b11b168b61ffefbddbd",
+      "bytes": 12918
+    },
+    "drivers/misc/mediatek/eccci/fsm/ccci_fsm_internal.h": {
+      "sha256": "c9cf27f6e2dcef9d5623ab13b42adf33fd472f62e3ccb9b96a96a5027118f587",
+      "donor_sha256": "c9cf27f6e2dcef9d5623ab13b42adf33fd472f62e3ccb9b96a96a5027118f587",
+      "bytes": 7491
+    },
+    "drivers/misc/mediatek/eccci/fsm/ccci_fsm_ioctl.c": {
+      "sha256": "8329c24c12ee60f53dada162c4b6219dc2cd707ed4e5f5d7d521ed8b6cd40d0f",
+      "donor_sha256": "8329c24c12ee60f53dada162c4b6219dc2cd707ed4e5f5d7d521ed8b6cd40d0f",
+      "bytes": 18956
+    },
+    "drivers/misc/mediatek/eccci/fsm/ccci_fsm_monitor.c": {
+      "sha256": "a95642a158154ff2084d81183042956df9d16b6c722d3b3dab6b3ab0d1670a30",
+      "donor_sha256": "a95642a158154ff2084d81183042956df9d16b6c722d3b3dab6b3ab0d1670a30",
+      "bytes": 5523
+    },
+    "drivers/misc/mediatek/eccci/fsm/ccci_fsm_poller.c": {
+      "sha256": "8ebeeab4288c3640c8b629c3200afa58fb0c2aab7b3773c9a8ea2e310678abfc",
+      "donor_sha256": "8ebeeab4288c3640c8b629c3200afa58fb0c2aab7b3773c9a8ea2e310678abfc",
+      "bytes": 5708
+    },
+    "drivers/misc/mediatek/eccci/fsm/ccci_fsm_scp.c": {
+      "sha256": "863dece47c25ff9fbbd6f560f21ce379fab107b5256be904b311aa28617802dd",
+      "donor_sha256": "863dece47c25ff9fbbd6f560f21ce379fab107b5256be904b311aa28617802dd",
+      "bytes": 7064
+    },
+    "drivers/misc/mediatek/eccci/fsm/ccci_fsm_sys.c": {
+      "sha256": "5cf8eeb4a714a6e4e6c5005ec96eb54b5a814ebfcfdd2ade3541d525ace496b5",
+      "donor_sha256": "c174efc88cc791f5a6abc9cb9ab96aba55da9c93905ff55ea03d91409a79d36c",
+      "bytes": 2938
+    },
+    "drivers/misc/mediatek/eccci/fsm/ccci_fsm_sys.h": {
+      "sha256": "62c5b8475102d18d09d83209505ec6cce286dfa450bf819bad6c725a67d61100",
+      "donor_sha256": "62c5b8475102d18d09d83209505ec6cce286dfa450bf819bad6c725a67d61100",
+      "bytes": 361
+    },
+    "drivers/misc/mediatek/eccci/fsm/mdee_dumper_v5.c": {
+      "sha256": "70d352dffe4f9b0c1387061c064a5c4c5b2d2ed919d0ea75ea1670144fe260b1",
+      "donor_sha256": "70d352dffe4f9b0c1387061c064a5c4c5b2d2ed919d0ea75ea1670144fe260b1",
+      "bytes": 33788
+    },
+    "drivers/misc/mediatek/eccci/fsm/mdee_dumper_v5.h": {
+      "sha256": "ccc0fccd4dc484b31e1b684433ba09bab509d5843fd5c88dde52113bfa4afc5d",
+      "donor_sha256": "ccc0fccd4dc484b31e1b684433ba09bab509d5843fd5c88dde52113bfa4afc5d",
+      "bytes": 5606
+    },
+    "drivers/misc/mediatek/eccci/hif/Makefile": {
+      "sha256": "eeb9c3ec079463b1c20fcefa6611154bf4bb4f1939d11a1d68ed34c9f080b780",
+      "donor_sha256": "eeb9c3ec079463b1c20fcefa6611154bf4bb4f1939d11a1d68ed34c9f080b780",
+      "bytes": 1488
+    },
+    "drivers/misc/mediatek/eccci/hif/ccci_hif.c": {
+      "sha256": "4786ed72ec28182aafa373a2c268a702f2a36afe83d81b9edafc616b5c187ea8",
+      "donor_sha256": "8aaa910aa8dff2366c1ce05ba5e149c94f95995621c1eec069507668c68dcc22",
+      "bytes": 9191
+    },
+    "drivers/misc/mediatek/eccci/hif/ccci_hif_ccif.c": {
+      "sha256": "ae91b1237a51731a6ebe37991128387720a2cf90cf9f0e6487cb5b5a91cd5cb1",
+      "donor_sha256": "ae91b1237a51731a6ebe37991128387720a2cf90cf9f0e6487cb5b5a91cd5cb1",
+      "bytes": 60722
+    },
+    "drivers/misc/mediatek/eccci/hif/ccci_hif_ccif.h": {
+      "sha256": "9489a5931af18dba98b14d1ebb75b861d192bbd6c46559bb48f66607b4af25e6",
+      "donor_sha256": "9489a5931af18dba98b14d1ebb75b861d192bbd6c46559bb48f66607b4af25e6",
+      "bytes": 7956
+    },
+    "drivers/misc/mediatek/eccci/hif/ccci_hif_dpmaif.c": {
+      "sha256": "c30d80010a35550a3775788f5aeb86fa94f5c13753630f5087a719706584c0ae",
+      "donor_sha256": "c30d80010a35550a3775788f5aeb86fa94f5c13753630f5087a719706584c0ae",
+      "bytes": 172287
+    },
+    "drivers/misc/mediatek/eccci/hif/ccci_hif_dpmaif.h": {
+      "sha256": "5424604736d6d727c9cfb84a74be5a37493fa8f88106fdc4b6f3c8c080925d36",
+      "donor_sha256": "5424604736d6d727c9cfb84a74be5a37493fa8f88106fdc4b6f3c8c080925d36",
+      "bytes": 15524
+    },
+    "drivers/misc/mediatek/eccci/hif/ccci_hif_internal.h": {
+      "sha256": "379cbed11acca9799d40ec6113a425403f9f1aaae288548238ee01efeba1d13d",
+      "donor_sha256": "379cbed11acca9799d40ec6113a425403f9f1aaae288548238ee01efeba1d13d",
+      "bytes": 7367
+    },
+    "drivers/misc/mediatek/eccci/hif/ccci_ringbuf.c": {
+      "sha256": "c28c0fc0d446e0e9a11e1bc7245673580f5473dbc3fd1a8f1a14bc13df0703e7",
+      "donor_sha256": "c28c0fc0d446e0e9a11e1bc7245673580f5473dbc3fd1a8f1a14bc13df0703e7",
+      "bytes": 11756
+    },
+    "drivers/misc/mediatek/eccci/hif/ccci_ringbuf.h": {
+      "sha256": "545ce24e09ec792e13e8386cafed05697b9036bbb817d85749c4435cd09c18f4",
+      "donor_sha256": "545ce24e09ec792e13e8386cafed05697b9036bbb817d85749c4435cd09c18f4",
+      "bytes": 1237
+    },
+    "drivers/misc/mediatek/eccci/hif/ccif_hif_reg.h": {
+      "sha256": "e593ab650d7b1904d4d689c8415315bacdb14c50629a5961a5a9ee62b6589226",
+      "donor_sha256": "e593ab650d7b1904d4d689c8415315bacdb14c50629a5961a5a9ee62b6589226",
+      "bytes": 2595
+    },
+    "drivers/misc/mediatek/eccci/hif/dpmaif_arch.h": {
+      "sha256": "60f62a29850ef55a22e07edce772e279a5cb80791ce2364e58c7fcf0c092c82b",
+      "donor_sha256": "60f62a29850ef55a22e07edce772e279a5cb80791ce2364e58c7fcf0c092c82b",
+      "bytes": 13849
+    },
+    "drivers/misc/mediatek/eccci/hif/dpmaif_drv.c": {
+      "sha256": "de7f135ec7ad6fd8c5cc3155299bd4fa6681b0b3b94fb8d99c537ebc827c6690",
+      "donor_sha256": "de7f135ec7ad6fd8c5cc3155299bd4fa6681b0b3b94fb8d99c537ebc827c6690",
+      "bytes": 57126
+    },
+    "drivers/misc/mediatek/eccci/hif/dpmaif_drv.h": {
+      "sha256": "2e2fb163d7f2908dbeb0505f46884938e3c61be1c58b655d79c3d8e971b84bfa",
+      "donor_sha256": "2e2fb163d7f2908dbeb0505f46884938e3c61be1c58b655d79c3d8e971b84bfa",
+      "bytes": 5730
+    },
+    "drivers/misc/mediatek/eccci/hif/dpmaif_reg.h": {
+      "sha256": "800161bca157382433feee39ee7af3a2b9cfc8ee317016f1ba0dee0d1a94dcaa",
+      "donor_sha256": "800161bca157382433feee39ee7af3a2b9cfc8ee317016f1ba0dee0d1a94dcaa",
+      "bytes": 17139
+    },
+    "drivers/misc/mediatek/eccci/hif/dpmaif_reg_v2.h": {
+      "sha256": "45ffa9636088de33e22af6f52e5f2d432af39f0b88373669b489a0edf330b698",
+      "donor_sha256": "45ffa9636088de33e22af6f52e5f2d432af39f0b88373669b489a0edf330b698",
+      "bytes": 43515
+    },
+    "drivers/misc/mediatek/eccci/hif/dpmaif_reg_v3.h": {
+      "sha256": "e38e909e1ba6ea9079a62ac81549db0481bc2da023ad1dc95fa910180c579dc3",
+      "donor_sha256": "e38e909e1ba6ea9079a62ac81549db0481bc2da023ad1dc95fa910180c579dc3",
+      "bytes": 55820
+    },
+    "drivers/misc/mediatek/eccci/inc/ccci_bm.h": {
+      "sha256": "f66267e7519047212bcef8877e6444da1625578ffa456a2dfdcb8107ce2e11be",
+      "donor_sha256": "f66267e7519047212bcef8877e6444da1625578ffa456a2dfdcb8107ce2e11be",
+      "bytes": 2874
+    },
+    "drivers/misc/mediatek/eccci/inc/ccci_core.h": {
+      "sha256": "a755318dbd9bcb3b4d1bbd781af5aa354b92484a8f2d96937cf6ccc3b50056cf",
+      "donor_sha256": "a755318dbd9bcb3b4d1bbd781af5aa354b92484a8f2d96937cf6ccc3b50056cf",
+      "bytes": 19593
+    },
+    "drivers/misc/mediatek/eccci/inc/ccci_debug.h": {
+      "sha256": "2b4a67d799931df57d411a74263addbd58fd83cb8baebb2726158845da7b9251",
+      "donor_sha256": "2b4a67d799931df57d411a74263addbd58fd83cb8baebb2726158845da7b9251",
+      "bytes": 5231
+    },
+    "drivers/misc/mediatek/eccci/inc/ccci_fsm.h": {
+      "sha256": "311a88d035ea79f25f7cf44f608dfbd720d43d03e71d6f8ea087eec38d253adf",
+      "donor_sha256": "311a88d035ea79f25f7cf44f608dfbd720d43d03e71d6f8ea087eec38d253adf",
+      "bytes": 1043
+    },
+    "drivers/misc/mediatek/eccci/inc/ccci_hif.h": {
+      "sha256": "7c863378b977bc009eacdc5c6c527b950e3054a8db1908e6d5d4d2102c86425e",
+      "donor_sha256": "7c863378b977bc009eacdc5c6c527b950e3054a8db1908e6d5d4d2102c86425e",
+      "bytes": 1823
+    },
+    "drivers/misc/mediatek/eccci/inc/ccci_modem.h": {
+      "sha256": "56c19d85e8ab775c394a645887310c2436e608006f3b619551a9bc297c70f5ec",
+      "donor_sha256": "56c19d85e8ab775c394a645887310c2436e608006f3b619551a9bc297c70f5ec",
+      "bytes": 12233
+    },
+    "drivers/misc/mediatek/eccci/inc/ccci_port.h": {
+      "sha256": "9a1512d17200d197919d3884f780099df9eced2ced132d1ce68a2e23e09e9b05",
+      "donor_sha256": "9a1512d17200d197919d3884f780099df9eced2ced132d1ce68a2e23e09e9b05",
+      "bytes": 1906
+    },
+    "drivers/misc/mediatek/eccci/inc/ccci_rtc.h": {
+      "sha256": "6374d9db2d2d49d0141c92a0edb0a3a7e4b5306c4d68cb4402a333e0a9ec343d",
+      "donor_sha256": "6374d9db2d2d49d0141c92a0edb0a3a7e4b5306c4d68cb4402a333e0a9ec343d",
+      "bytes": 204
+    },
+    "drivers/misc/mediatek/eccci/mdrf_notify_list.h": {
+      "sha256": "5ea06a71475084360ed52e35a394a0fe9dbb680e61350655a89ec6a08b9348c8",
+      "donor_sha256": "5ea06a71475084360ed52e35a394a0fe9dbb680e61350655a89ec6a08b9348c8",
+      "bytes": 495
+    },
+    "drivers/misc/mediatek/eccci/modem_sys.h": {
+      "sha256": "c5efd147df1bfa6f1e897e6f87db9a8edf912b422b1b481f18dd456285cb0199",
+      "donor_sha256": "c5efd147df1bfa6f1e897e6f87db9a8edf912b422b1b481f18dd456285cb0199",
+      "bytes": 7521
+    },
+    "drivers/misc/mediatek/eccci/modem_sys1.c": {
+      "sha256": "d3b82654c82ae4b44a47de1b2ed5388daa204f0f39c585f26aa357f5567d1fe8",
+      "donor_sha256": "5c728df5a4022c537cd2fe525498e3c567c7f1f07a1e64baf71c7926c02772bd",
+      "bytes": 41461
+    },
+    "drivers/misc/mediatek/eccci/modem_sys3.c": {
+      "sha256": "58e42fafacf8b6439577538586cd5e54c220d97431cd20d59d6e43f53cba635f",
+      "donor_sha256": "58e42fafacf8b6439577538586cd5e54c220d97431cd20d59d6e43f53cba635f",
+      "bytes": 18116
+    },
+    "drivers/misc/mediatek/eccci/platform/Makefile": {
+      "sha256": "860cfff5ee501b02c0607baa0f49c63a2ac78ba8872aad8aa3cde458590b0def",
+      "donor_sha256": "860cfff5ee501b02c0607baa0f49c63a2ac78ba8872aad8aa3cde458590b0def",
+      "bytes": 2254
+    },
+    "drivers/misc/mediatek/eccci/platform/ap_md_reg_dump.c": {
+      "sha256": "6f545e513a758dc9e5e066cc15cedfbd72ab765fa3cb54696bf643388959846b",
+      "donor_sha256": "c2296e2f0306952466aef13c00a73ca841c31a43e8cdb0d28011ff1aaf41522b",
+      "bytes": 30063
+    },
+    "drivers/misc/mediatek/eccci/platform/ap_md_reg_dump.h": {
+      "sha256": "7be6618c3c3c0f8f1856967c4d7b426001f3029ceb7562e220a1ef6ed35c6fe6",
+      "donor_sha256": "7be6618c3c3c0f8f1856967c4d7b426001f3029ceb7562e220a1ef6ed35c6fe6",
+      "bytes": 670
+    },
+    "drivers/misc/mediatek/eccci/platform/ap_md_reg_dump_v1.c": {
+      "sha256": "cf2365edfa1da94a061014f0b5eb46daaaf551716bf15149beab78b99e2c3d8a",
+      "donor_sha256": "9eb95cebceeb2ed6465ec80b86f21cc49c69252ae8d26839b4eeafac7f5e7c6b",
+      "bytes": 69257
+    },
+    "drivers/misc/mediatek/eccci/platform/ap_md_reg_dump_v1.h": {
+      "sha256": "1f37e25e2ecc06bfc4cccbd0507591ab3ecb02481324846993a1e5dd40958bf0",
+      "donor_sha256": "1f37e25e2ecc06bfc4cccbd0507591ab3ecb02481324846993a1e5dd40958bf0",
+      "bytes": 1522
+    },
+    "drivers/misc/mediatek/eccci/platform/ccci_config.h": {
+      "sha256": "6a0dd41bc231b5cc6bf307aae6b6e90ecc4cc2009f48cc9e73563fbf823c5ad5",
+      "donor_sha256": "6a0dd41bc231b5cc6bf307aae6b6e90ecc4cc2009f48cc9e73563fbf823c5ad5",
+      "bytes": 2361
+    },
+    "drivers/misc/mediatek/eccci/platform/ccci_platform.c": {
+      "sha256": "e8a04e361f1fddfed807369408d076af71ca2a0f6ff3bd552c79a725c038baf5",
+      "donor_sha256": "e8a04e361f1fddfed807369408d076af71ca2a0f6ff3bd552c79a725c038baf5",
+      "bytes": 2458
+    },
+    "drivers/misc/mediatek/eccci/platform/ccci_platform.h": {
+      "sha256": "a25607ddce90c8149174f7731b83f7ef9ede2826b057dfaed3c69f9ac3fc0ffe",
+      "donor_sha256": "a25607ddce90c8149174f7731b83f7ef9ede2826b057dfaed3c69f9ac3fc0ffe",
+      "bytes": 1750
+    },
+    "drivers/misc/mediatek/eccci/platform/md_sys1_platform.c": {
+      "sha256": "ac921b0b80aa1bd8b149d9dc48d7589809e0ab3d1ee81daf7be86e1907127d7c",
+      "donor_sha256": "d21f128397ef82ab533cfbf5bd216474aa796623cd594dda8c641c595d280438",
+      "bytes": 41196
+    },
+    "drivers/misc/mediatek/eccci/platform/md_sys1_platform.h": {
+      "sha256": "1f934705399abfbcf3db0ea78b3d92d615947286ab552c06f4913cf0c6cf6771",
+      "donor_sha256": "1f934705399abfbcf3db0ea78b3d92d615947286ab552c06f4913cf0c6cf6771",
+      "bytes": 3055
+    },
+    "drivers/misc/mediatek/eccci/platform/modem_reg_base.h": {
+      "sha256": "20c03e0c8eff921b519dca15ffea851dd33f8073c1f5f0d0d87b36797fb82220",
+      "donor_sha256": "20c03e0c8eff921b519dca15ffea851dd33f8073c1f5f0d0d87b36797fb82220",
+      "bytes": 835
+    },
+    "drivers/misc/mediatek/eccci/platform/modem_secure_base.h": {
+      "sha256": "afaa56120e2ab5e886ab0135bb11fb7731b053f847d7d5060ada935e36e1d7b6",
+      "donor_sha256": "99955c8aaceaf99163e664544a87cea9e495e26f284c5473444f3240364fc959",
+      "bytes": 823
+    },
+    "drivers/misc/mediatek/eccci/port/Makefile": {
+      "sha256": "775593aa0ed0282b82581874094fd5e8d9509f38037c70d2a848b5724dff5dda",
+      "donor_sha256": "775593aa0ed0282b82581874094fd5e8d9509f38037c70d2a848b5724dff5dda",
+      "bytes": 1744
+    },
+    "drivers/misc/mediatek/eccci/port/ccci_swtp.c": {
+      "sha256": "bce8008d6391475b869654d913ba708e4b1577da055df8b162bc93dec7d3d681",
+      "donor_sha256": "290da86737c8a7c7a4adfe5b0b76bb9485826ff2bbbd95df744b5d7cbb7e0495",
+      "bytes": 6673
+    },
+    "drivers/misc/mediatek/eccci/port/ccci_swtp.h": {
+      "sha256": "0a29b32429f92a22765763202a6d5121f1d354c23bf4af0f3228136b4ff898f5",
+      "donor_sha256": "0a29b32429f92a22765763202a6d5121f1d354c23bf4af0f3228136b4ff898f5",
+      "bytes": 923
+    },
+    "drivers/misc/mediatek/eccci/port/port_cfg.c": {
+      "sha256": "425984139b6ddf23c3f3e33ba603f94b65529ebf2f936d062500b60a337adc56",
+      "donor_sha256": "425984139b6ddf23c3f3e33ba603f94b65529ebf2f936d062500b60a337adc56",
+      "bytes": 23515
+    },
+    "drivers/misc/mediatek/eccci/port/port_cfg.h": {
+      "sha256": "4f7bde7269bf2de2150b4649dc926c220f4d058a3c9c18ee75a5911ff47adaea",
+      "donor_sha256": "4f7bde7269bf2de2150b4649dc926c220f4d058a3c9c18ee75a5911ff47adaea",
+      "bytes": 602
+    },
+    "drivers/misc/mediatek/eccci/port/port_char.c": {
+      "sha256": "523cdbbecc633f279d650b16ef101d6d1499ea774e56388fb91c99ec7fee3b23",
+      "donor_sha256": "523cdbbecc633f279d650b16ef101d6d1499ea774e56388fb91c99ec7fee3b23",
+      "bytes": 6176
+    },
+    "drivers/misc/mediatek/eccci/port/port_char.h": {
+      "sha256": "17cef4073b5cd64fb8d85de8b517a1da18b645e7df1835b89651803a7375e035",
+      "donor_sha256": "17cef4073b5cd64fb8d85de8b517a1da18b645e7df1835b89651803a7375e035",
+      "bytes": 341
+    },
+    "drivers/misc/mediatek/eccci/port/port_ctlmsg.c": {
+      "sha256": "a455b7bbadac640f61b1aaa7ba3b3af16383dfdcc30d3337d1b72020c7b51e3d",
+      "donor_sha256": "a455b7bbadac640f61b1aaa7ba3b3af16383dfdcc30d3337d1b72020c7b51e3d",
+      "bytes": 1188
+    },
+    "drivers/misc/mediatek/eccci/port/port_ctlmsg.h": {
+      "sha256": "fac179c5898d10ff3f24f117617ad34f928a0d7c261cb5c6b2f82673add9b3ba",
+      "donor_sha256": "fac179c5898d10ff3f24f117617ad34f928a0d7c261cb5c6b2f82673add9b3ba",
+      "bytes": 421
+    },
+    "drivers/misc/mediatek/eccci/port/port_ipc.c": {
+      "sha256": "517a6d40c301d31daaf618ee0f8c5dd9ca8423ee218c5c86f309d219985b84b4",
+      "donor_sha256": "517a6d40c301d31daaf618ee0f8c5dd9ca8423ee218c5c86f309d219985b84b4",
+      "bytes": 12675
+    },
+    "drivers/misc/mediatek/eccci/port/port_ipc_internal.h": {
+      "sha256": "88f414e4d9ef96dfa746a35618eee050b92bcd24d51d131d48fa3a6554d4747a",
+      "donor_sha256": "88f414e4d9ef96dfa746a35618eee050b92bcd24d51d131d48fa3a6554d4747a",
+      "bytes": 1210
+    },
+    "drivers/misc/mediatek/eccci/port/port_net.c": {
+      "sha256": "846ae85bb3c1b0b8f341032909678d7d42e97ea8586dfae6fa9af96f2e3ef0de",
+      "donor_sha256": "846ae85bb3c1b0b8f341032909678d7d42e97ea8586dfae6fa9af96f2e3ef0de",
+      "bytes": 16501
+    },
+    "drivers/misc/mediatek/eccci/port/port_net.h": {
+      "sha256": "a3037766f0bf123e7b07a5d02ec45a55d0eae3b58f293b0adced47c7868248f8",
+      "donor_sha256": "a3037766f0bf123e7b07a5d02ec45a55d0eae3b58f293b0adced47c7868248f8",
+      "bytes": 292
+    },
+    "drivers/misc/mediatek/eccci/port/port_net_events.h": {
+      "sha256": "eaa67055cf1396db18651488f2254397f9775773e21d3266c1d381b26f5409e8",
+      "donor_sha256": "eaa67055cf1396db18651488f2254397f9775773e21d3266c1d381b26f5409e8",
+      "bytes": 5769
+    },
+    "drivers/misc/mediatek/eccci/port/port_poller.c": {
+      "sha256": "83ebfe89f6b89e9653ce0c2132c9e331ffd4645bcc5b80671652a863aa2bdc26",
+      "donor_sha256": "83ebfe89f6b89e9653ce0c2132c9e331ffd4645bcc5b80671652a863aa2bdc26",
+      "bytes": 1145
+    },
+    "drivers/misc/mediatek/eccci/port/port_poller.h": {
+      "sha256": "c6e453fb4c16c893177c094bdcf81bc5368a7b1342b62db23372b8a2df32ee42",
+      "donor_sha256": "c6e453fb4c16c893177c094bdcf81bc5368a7b1342b62db23372b8a2df32ee42",
+      "bytes": 210
+    },
+    "drivers/misc/mediatek/eccci/port/port_proxy.c": {
+      "sha256": "96c8bcd8e17c26961d9b20951b4bc959d23b42ae9ec8d75eb6d1e22929979db6",
+      "donor_sha256": "a932184ac17c7b31471af0b7c8679914c90fd3e44818d029ad540df4aee1ee73",
+      "bytes": 65038
+    },
+    "drivers/misc/mediatek/eccci/port/port_proxy.h": {
+      "sha256": "b92176d1e02c95af96422e8ae6a6278e002aba10b38ff3c8b6a1a991a697752e",
+      "donor_sha256": "b92176d1e02c95af96422e8ae6a6278e002aba10b38ff3c8b6a1a991a697752e",
+      "bytes": 1704
+    },
+    "drivers/misc/mediatek/eccci/port/port_rpc.c": {
+      "sha256": "3d775812e3eb6ae332f33af33b73740fada56be27ee80de441ddca6a8055d126",
+      "donor_sha256": "c9e39874c397f188822177e8d7351746b2789549e8a7dbbaca24c00cb9e43e75",
+      "bytes": 44221
+    },
+    "drivers/misc/mediatek/eccci/port/port_rpc.h": {
+      "sha256": "d453620e2574529b3aa076c51df679897e3017b85fa8ff0417863ec44724d217",
+      "donor_sha256": "d453620e2574529b3aa076c51df679897e3017b85fa8ff0417863ec44724d217",
+      "bytes": 6584
+    },
+    "drivers/misc/mediatek/eccci/port/port_smem.c": {
+      "sha256": "48a495d13b88565e255c6dde5c3f06bd83e83354d2d974bfdfd8bf4b3709d441",
+      "donor_sha256": "b241d718281dd349594d88a1baf38031e9e0c1ad762e770618eb832ffe00d42b",
+      "bytes": 27951
+    },
+    "drivers/misc/mediatek/eccci/port/port_smem.h": {
+      "sha256": "bde5962f960008bf084de1aadbc03e83b63850e3d6db3800e3d4448d89b9058a",
+      "donor_sha256": "bde5962f960008bf084de1aadbc03e83b63850e3d6db3800e3d4448d89b9058a",
+      "bytes": 1970
+    },
+    "drivers/misc/mediatek/eccci/port/port_sysmsg.c": {
+      "sha256": "b622d80c82ebd53e841dc613888363f111c4cd6694844c2b38f153b706e5a606",
+      "donor_sha256": "b622d80c82ebd53e841dc613888363f111c4cd6694844c2b38f153b706e5a606",
+      "bytes": 7886
+    },
+    "drivers/misc/mediatek/eccci/port/port_sysmsg.h": {
+      "sha256": "e1a1a8749645515cc9ff618900bac8769ffadb2ebe32c07651e68678d982d4ad",
+      "donor_sha256": "e1a1a8749645515cc9ff618900bac8769ffadb2ebe32c07651e68678d982d4ad",
+      "bytes": 209
+    },
+    "drivers/misc/mediatek/eccci/port/port_t.h": {
+      "sha256": "65eea283380e6e5e9408db76ba19a01c09d32e37c1270ff759fb033f48143f88",
+      "donor_sha256": "65eea283380e6e5e9408db76ba19a01c09d32e37c1270ff759fb033f48143f88",
+      "bytes": 5842
+    },
+    "drivers/misc/mediatek/eccci/port/port_udc.c": {
+      "sha256": "18eb36601d66406b08c9fef05e49f2fb384dadeccfda52afb13adf551c813983",
+      "donor_sha256": "18eb36601d66406b08c9fef05e49f2fb384dadeccfda52afb13adf551c813983",
+      "bytes": 32736
+    },
+    "drivers/misc/mediatek/eccci/port/port_udc.h": {
+      "sha256": "e19e016592cc3d67bbea54ab2c37693bcdd393056789f53369f9aba68fcb9b2e",
+      "donor_sha256": "e19e016592cc3d67bbea54ab2c37693bcdd393056789f53369f9aba68fcb9b2e",
+      "bytes": 3433
+    },
+    "drivers/misc/mediatek/eccci/port_ipc.h": {
+      "sha256": "df2718c7cb2c5adb501a34969b5fe4f89d132b2c654fdaae725710427fd567f6",
+      "donor_sha256": "df2718c7cb2c5adb501a34969b5fe4f89d132b2c654fdaae725710427fd567f6",
+      "bytes": 1837
+    },
+    "drivers/misc/mediatek/eccci/udc/Makefile": {
+      "sha256": "7ae5f62a6f9c14677df9f281550f4b0c0d8601f010bd3ca7aa4c1f33fd625a3c",
+      "donor_sha256": "7ae5f62a6f9c14677df9f281550f4b0c0d8601f010bd3ca7aa4c1f33fd625a3c",
+      "bytes": 693
+    },
+    "drivers/misc/mediatek/eccci/udc/udc.c": {
+      "sha256": "17ef513b9eb0e6161c139ba85ea1783a9002c7b95218abed906064e7b16c7b39",
+      "donor_sha256": "17ef513b9eb0e6161c139ba85ea1783a9002c7b95218abed906064e7b16c7b39",
+      "bytes": 8375
+    },
+    "drivers/misc/mediatek/eccci/udc/udc.h": {
+      "sha256": "5a01d115add8eaad2189fd5a8ed3c102da041eca26624ce40e09d849154959ba",
+      "donor_sha256": "5a01d115add8eaad2189fd5a8ed3c102da041eca26624ce40e09d849154959ba",
+      "bytes": 2417
+    },
+    "drivers/misc/mediatek/eccci/udc/udc_dictionary.h": {
+      "sha256": "2c715ef34a57efa327caf9ce8638ad12664a897d5072c8e3ef0295450f066835",
+      "donor_sha256": "2c715ef34a57efa327caf9ce8638ad12664a897d5072c8e3ef0295450f066835",
+      "bytes": 21400
+    },
+    "drivers/misc/mediatek/eccci/udc/udc_lib_inc/udc_zlib.h": {
+      "sha256": "5461a6b35e587c4057f8f69bb111c77c3d33d5fc98d19ffbfc5009bbf72f988f",
+      "donor_sha256": "5461a6b35e587c4057f8f69bb111c77c3d33d5fc98d19ffbfc5009bbf72f988f",
+      "bytes": 4388
+    },
+    "drivers/misc/mediatek/medmcu/Kconfig": {
+      "sha256": "d6ce844521ad95b2e650c107e4ac304543b9d0fee49bd70254180255e4b94f8c",
+      "donor_sha256": "d6ce844521ad95b2e650c107e4ac304543b9d0fee49bd70254180255e4b94f8c",
+      "bytes": 586
+    },
+    "drivers/misc/mediatek/medmcu/Makefile": {
+      "sha256": "cd991fd336b236d693b28808b57afc1032f378952511129c3fa52848393bdeb2",
+      "donor_sha256": "cd991fd336b236d693b28808b57afc1032f378952511129c3fa52848393bdeb2",
+      "bytes": 639
+    },
+    "drivers/misc/mediatek/medmcu/include/medmcu_ipi_pin.h": {
+      "sha256": "990d9db44751f9fba784bab8cb1a243497cb7226831dfd0847961cbb5d4c7fd4",
+      "donor_sha256": "990d9db44751f9fba784bab8cb1a243497cb7226831dfd0847961cbb5d4c7fd4",
+      "bytes": 2156
+    },
+    "drivers/misc/mediatek/medmcu/rv33/Makefile": {
+      "sha256": "68ae28eaac26e4171cbd1c634540a13e2ff2792c4126c5644a7bbe68f26dc4f0",
+      "donor_sha256": "68ae28eaac26e4171cbd1c634540a13e2ff2792c4126c5644a7bbe68f26dc4f0",
+      "bytes": 1511
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_awake.c": {
+      "sha256": "90999c127a3e9126e19289f77f22d76b542f5a7d581c565ab57a6202eed120e2",
+      "donor_sha256": "90999c127a3e9126e19289f77f22d76b542f5a7d581c565ab57a6202eed120e2",
+      "bytes": 6470
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_common.h": {
+      "sha256": "f056aa410e5583f151d9b3cebba7d3bb648a449bf68594f11851688af3efd787",
+      "donor_sha256": "f056aa410e5583f151d9b3cebba7d3bb648a449bf68594f11851688af3efd787",
+      "bytes": 1396
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_dvfs.c": {
+      "sha256": "de74acbb10feb872f13b206ee08c36c152c28a9248141f7f5c6e6a890b1547ad",
+      "donor_sha256": "de74acbb10feb872f13b206ee08c36c152c28a9248141f7f5c6e6a890b1547ad",
+      "bytes": 30321
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_dvfs.h": {
+      "sha256": "a92cb6427182e37ed808fb5c702e17eb89fba0b24affa1c07985fcf76207bc06",
+      "donor_sha256": "a92cb6427182e37ed808fb5c702e17eb89fba0b24affa1c07985fcf76207bc06",
+      "bytes": 2264
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_err_info.h": {
+      "sha256": "20d8defcaaf6d472cb6578629959a2022bae8f24301ea7dff252267cf68e5124",
+      "donor_sha256": "20d8defcaaf6d472cb6578629959a2022bae8f24301ea7dff252267cf68e5124",
+      "bytes": 879
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_excep.c": {
+      "sha256": "0d76f425affd1b6332c59ba18ba65895d742a07db7965dbfcdc0d7094d880e6d",
+      "donor_sha256": "0d76f425affd1b6332c59ba18ba65895d742a07db7965dbfcdc0d7094d880e6d",
+      "bytes": 11862
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_excep.h": {
+      "sha256": "cb04161acbdcbdb0bc2ddb69c8b2aced2d27f740f1a5c4e26e2a9bdb559fdea3",
+      "donor_sha256": "cb04161acbdcbdb0bc2ddb69c8b2aced2d27f740f1a5c4e26e2a9bdb559fdea3",
+      "bytes": 1742
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_feature_define.h": {
+      "sha256": "a386197bd377b6bed4440b46bf4449dfbb5410874970bf73560c4077f73868af",
+      "donor_sha256": "1439c5ae08b12b0227bde3a361fcd4bc0f2fb431666e694c2ad4fcaaaf807ed4",
+      "bytes": 2225
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_feature_table.c": {
+      "sha256": "dbcf390f97a6e6f573cf51e8e89ba8c8ee423b1af870031a70d3040cf48d9cdb",
+      "donor_sha256": "dbcf390f97a6e6f573cf51e8e89ba8c8ee423b1af870031a70d3040cf48d9cdb",
+      "bytes": 880
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_helper.c": {
+      "sha256": "8c61f4d56992cd614f9a94e88dc29ad92692ccba6cdc165effe25b1acc06d639",
+      "donor_sha256": "431d1cfe0802dab877d4998b2c5d561323a37c9d7f8f0427418ebcb1f9899afa",
+      "bytes": 101387
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_helper.h": {
+      "sha256": "27e192a15ee474e3cf45f97e4e945a6a83acfaed6e455a3561a43770fbb4cc18",
+      "donor_sha256": "27e192a15ee474e3cf45f97e4e945a6a83acfaed6e455a3561a43770fbb4cc18",
+      "bytes": 12757
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_ipi.h": {
+      "sha256": "2fb2795f389f1544445aff4757a19732017fcff9d8cdac99fac538f7c6df275d",
+      "donor_sha256": "2fb2795f389f1544445aff4757a19732017fcff9d8cdac99fac538f7c6df275d",
+      "bytes": 941
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_ipi_table.h": {
+      "sha256": "d606eaad8a05d8a5665f27f771c57972a384630d636cd2fd434de301b51814b5",
+      "donor_sha256": "d606eaad8a05d8a5665f27f771c57972a384630d636cd2fd434de301b51814b5",
+      "bytes": 2591
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_ipi_wrapper.h": {
+      "sha256": "6a299ac1ed8ff3dba063022d9aa8e8ebd3a5a001d5a6691601cf790b3b8c381f",
+      "donor_sha256": "6a299ac1ed8ff3dba063022d9aa8e8ebd3a5a001d5a6691601cf790b3b8c381f",
+      "bytes": 535
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_irq.c": {
+      "sha256": "df1ef00ab50a27d229d8146424d204d9911600e93ceb4a837cb307c166250304",
+      "donor_sha256": "df1ef00ab50a27d229d8146424d204d9911600e93ceb4a837cb307c166250304",
+      "bytes": 1991
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_l1c.c": {
+      "sha256": "711d599839a0a142adcac6b16c710759da560ac89fbdf4117a5ed413b5bc8538",
+      "donor_sha256": "711d599839a0a142adcac6b16c710759da560ac89fbdf4117a5ed413b5bc8538",
+      "bytes": 738
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_l1c.h": {
+      "sha256": "d912913881a4764a18d63c78bf52b7845958236b3b217922e02ff9a6b14eff84",
+      "donor_sha256": "d912913881a4764a18d63c78bf52b7845958236b3b217922e02ff9a6b14eff84",
+      "bytes": 1143
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_logger.c": {
+      "sha256": "de6736e347bfa333704debc9e5d11d818b61832d335897847c12206879b79089",
+      "donor_sha256": "de6736e347bfa333704debc9e5d11d818b61832d335897847c12206879b79089",
+      "bytes": 52423
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_mbox_layout.h": {
+      "sha256": "0a0fc613bc13b1b07fc6bb7d4cd29aeccd1f60af8a5a4216a5f4cc4ddd36b87c",
+      "donor_sha256": "0a0fc613bc13b1b07fc6bb7d4cd29aeccd1f60af8a5a4216a5f4cc4ddd36b87c",
+      "bytes": 3546
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_reg.h": {
+      "sha256": "b0eacc9fdd4e3510e998d83a2aa211c61667be0a6c76a1d7f3e802b603015528",
+      "donor_sha256": "b0eacc9fdd4e3510e998d83a2aa211c61667be0a6c76a1d7f3e802b603015528",
+      "bytes": 6472
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_reservedmem_define.h": {
+      "sha256": "fd1f642ed9ce9b7204e993408be3c7bcc7d7c9dba9d9a6d0e270e8c9e8a0577e",
+      "donor_sha256": "fd1f642ed9ce9b7204e993408be3c7bcc7d7c9dba9d9a6d0e270e8c9e8a0577e",
+      "bytes": 2372
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_scpctl.c": {
+      "sha256": "be8f764d4bcf2ae7155717e7bdedbeaf1124ff2e6467cb04b35704e310bdcde7",
+      "donor_sha256": "be8f764d4bcf2ae7155717e7bdedbeaf1124ff2e6467cb04b35704e310bdcde7",
+      "bytes": 1138
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_scpctl.h": {
+      "sha256": "066bfde5ed0b35b216fc68e06e720636a9e7b3d4fc97c443d4c22d1e4a7b737a",
+      "donor_sha256": "066bfde5ed0b35b216fc68e06e720636a9e7b3d4fc97c443d4c22d1e4a7b737a",
+      "bytes": 429
+    },
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_wrapper_ipi.c": {
+      "sha256": "cba575012317788969252734345526a3d7e835a7affaab62b2315090c3c18725",
+      "donor_sha256": "cba575012317788969252734345526a3d7e835a7affaab62b2315090c3c18725",
+      "bytes": 2176
+    }
+  },
+  "outputs": {
+    "drivers/misc/mediatek/eccci/modem_sys1.c": "3e433b5c9496f784aee4cd0116a807d395108699ad007360583a337998d8d8fa",
+    "drivers/misc/mediatek/ccmni/ccmni.c": "4dfc1b9c2da10ab8767220df8bc108c22ff8ed76d155779dbbc8ef91184ffa41"
+  }
+}

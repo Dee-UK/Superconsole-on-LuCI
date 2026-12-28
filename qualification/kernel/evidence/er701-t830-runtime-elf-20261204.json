@@ -1,0 +1,289 @@
+{
+ "version": 1,
+ "observed-date": "2026-12-04",
+ "work-packet": "B-KRN-20 input 4 continuation: T830 runtime ELF dependencies",
+ "session": "nsmith1979 / ER701 \u2014 nsmith1979/er701-bringup (Claude session)",
+ "procedure": {
+  "steps": "nsmith1979 copied /opt/er701-modem-private/root/{usr/bin,usr/lib,lib} to his private workstation (read-only scp) and ran devices/er701/tools/parse-runtime-elfs.py (4daf28b) over each folder; this session received only the three TSV outputs",
+  "tsv-sha256": {
+   "bin": "76d8ba3d5bfb677812710e4f7c2e27a72f8a3c5cf09eabeb9719f62e445196b7",
+   "lib": "955eec0bd982a4f1799ef6ca93f20ad0bd42324d1280b4e0b638303ca5321372",
+   "rootlib": "ef9ac5a6358fe667824be1ba9d131c103022c675b41cc7ee5998a7f971ffba7e"
+  },
+  "magic-readback": "hexdump of the first 16 bytes of ccci_fsd, ccci_mdinit, libccci.so and libc.so on the unit: all 7f 45 4c 46 02 01 01 (ELF64, little-endian); the v2 inventory misclassified them (cause not established; the unit's BusyBox has no od)"
+ },
+ "observed": {
+  "bin": [
+   {
+    "file": "ccci_fsd",
+    "sha256": "d0c4b725f6d7f7358573e696e8fdc1ce02781c7d5039eebe8a6693baea4b9f0c",
+    "kind": "ELF64/aarch64/exec",
+    "interp": "/lib/ld-musl-aarch64.so.1",
+    "soname": "",
+    "runpath-present": true,
+    "needed": [
+     "libnvram.so",
+     "libfile_op.so",
+     "libubox.so",
+     "libgcc_s.so.1",
+     "libc.so"
+    ]
+   },
+   {
+    "file": "ccci_mdinit",
+    "sha256": "82878ef20e7136904cb872219a7bfe3e10c2722a97976a641691a0784d50075a",
+    "kind": "ELF64/aarch64/exec",
+    "interp": "/lib/ld-musl-aarch64.so.1",
+    "soname": "",
+    "runpath-present": true,
+    "needed": [
+     "libccci.so",
+     "libuci.so",
+     "libubox.so",
+     "libgcc_s.so.1",
+     "libc.so"
+    ]
+   },
+   {
+    "file": "ccci_rpcd_com",
+    "sha256": "29a253cbf7ce7a316aa8586b77dd9dce811c1b8a4dfdc778fe90960a78af1028",
+    "kind": "ELF64/aarch64/exec",
+    "interp": "/lib/ld-musl-aarch64.so.1",
+    "soname": "",
+    "runpath-present": true,
+    "needed": [
+     "libccci.so",
+     "libuci.so",
+     "libubox.so",
+     "libgcc_s.so.1",
+     "libc.so"
+    ]
+   },
+   {
+    "file": "er701-control-at",
+    "sha256": "87e4f21b19dd92b42a2134eb8654d392a6ece51aa111ccc459a6ea9e18bcb31a",
+    "kind": "ELF64/aarch64/dyn",
+    "interp": "/lib/ld-musl-aarch64.so.1",
+    "soname": "",
+    "runpath-present": false,
+    "needed": [
+     "libc.so"
+    ]
+   },
+   {
+    "file": "er701-modem-events",
+    "sha256": "9e3a71f15b690835d1b79d6722217932fb5cb814c8ee252cdd13373ccd7b7f65",
+    "kind": "ELF64/aarch64/dyn",
+    "interp": "/lib/ld-musl-aarch64.so.1",
+    "soname": "",
+    "runpath-present": false,
+    "needed": [
+     "libc.so"
+    ]
+   },
+   {
+    "file": "er701-modem-observer",
+    "sha256": "22279ed728a640629b7707a94d687a694d160279fe3d00dec17f61b82f0cccd6",
+    "kind": "ELF64/aarch64/dyn",
+    "interp": "/lib/ld-musl-aarch64.so.1",
+    "soname": "",
+    "runpath-present": false,
+    "needed": [
+     "libc.so"
+    ]
+   },
+   {
+    "file": "er701-modem-session",
+    "sha256": "6ce319cfa8e6eb8993590e8116fb6b9ab307338b33c0c04010712cf4ea04073e",
+    "kind": "ELF64/aarch64/dyn",
+    "interp": "/lib/ld-musl-aarch64.so.1",
+    "soname": "",
+    "runpath-present": false,
+    "needed": [
+     "libc.so"
+    ]
+   },
+   {
+    "file": "er701-radio-at",
+    "sha256": "e30d7bcdc06371192d999d2b52a723d1705093ea8bfd2c46cbd69c720fa5c34b",
+    "kind": "ELF64/aarch64/dyn",
+    "interp": "/lib/ld-musl-aarch64.so.1",
+    "soname": "",
+    "runpath-present": false,
+    "needed": [
+     "libc.so"
+    ]
+   },
+   {
+    "file": "er701-radio-measurements",
+    "sha256": "333cfd47b5b1e355b544cffee79b1b568edf7690ae1b39150342fe9673987777",
+    "kind": "ELF64/aarch64/dyn",
+    "interp": "/lib/ld-musl-aarch64.so.1",
+    "soname": "",
+    "runpath-present": false,
+    "needed": [
+     "libc.so"
+    ]
+   },
+   {
+    "file": "er701-scan-native",
+    "sha256": "27d7f62f0c8b0df2ac081cec8f517cd05b20c5ea50ace49b560a1715484271a7",
+    "kind": "ELF64/aarch64/exec",
+    "interp": "",
+    "soname": "",
+    "runpath-present": false,
+    "needed": []
+   },
+   {
+    "file": "er701-sms-probe",
+    "sha256": "453b14b633a955cf30b749ccaca087044f18b37546d8f06a616b96947ef03429",
+    "kind": "ELF64/aarch64/dyn",
+    "interp": "/lib/ld-musl-aarch64.so.1",
+    "soname": "",
+    "runpath-present": false,
+    "needed": [
+     "libc.so"
+    ]
+   },
+   {
+    "file": "nvram_daemon",
+    "sha256": "03e76f3f0d7a236c38c05971ab5446df1fc695ed21f5e2ee08d7d3ad05008391",
+    "kind": "ELF64/aarch64/exec",
+    "interp": "/lib/ld-musl-aarch64.so.1",
+    "soname": "",
+    "runpath-present": true,
+    "needed": [
+     "libnvram.so",
+     "libfile_op.so",
+     "libubox.so",
+     "libgcc_s.so.1",
+     "libc.so"
+    ]
+   }
+  ],
+  "lib": [
+   {
+    "file": "libccci.so",
+    "sha256": "fdffe6e41eb7b6cce75e89ff8e790ff4d4dc980105f8b978e11f7fdc091e68a8",
+    "kind": "ELF64/aarch64/dyn",
+    "interp": "",
+    "soname": "",
+    "runpath-present": true,
+    "needed": [
+     "libgcc_s.so.1",
+     "libc.so"
+    ]
+   },
+   {
+    "file": "libfile_op.so",
+    "sha256": "821dcf4b82ca321cc7e7e9f2f329f096220f3a0efcc768038940e8f875c00e0b",
+    "kind": "ELF64/aarch64/dyn",
+    "interp": "",
+    "soname": "",
+    "runpath-present": true,
+    "needed": [
+     "libnvram.so",
+     "libgcc_s.so.1",
+     "libc.so"
+    ]
+   },
+   {
+    "file": "libmipc_msg.so",
+    "sha256": "ee47cd64bc57d8d3f1a621f7d6ae5af0a182ebf7238281befedc5ff54502b534",
+    "kind": "ELF64/aarch64/dyn",
+    "interp": "",
+    "soname": "",
+    "runpath-present": true,
+    "needed": [
+     "libgcc_s.so.1",
+     "libc.so"
+    ]
+   },
+   {
+    "file": "libnvram.so",
+    "sha256": "9885da6ae22ec52c90589862e1a2c999aad3491e64f0f2697d59a8dd108bfee0",
+    "kind": "ELF64/aarch64/dyn",
+    "interp": "",
+    "soname": "",
+    "runpath-present": true,
+    "needed": [
+     "libgcc_s.so.1",
+     "libc.so"
+    ]
+   }
+  ],
+  "rootlib": [
+   {
+    "file": "ld-musl-aarch64.so.1",
+    "sha256": "4bb3307ec4870e28990e402fe345f431ae8edb3b6438c25d06c029670a535319",
+    "kind": "ELF64/aarch64/dyn",
+    "interp": "",
+    "soname": "",
+    "runpath-present": false,
+    "needed": []
+   },
+   {
+    "file": "libc.so",
+    "sha256": "4bb3307ec4870e28990e402fe345f431ae8edb3b6438c25d06c029670a535319",
+    "kind": "ELF64/aarch64/dyn",
+    "interp": "",
+    "soname": "",
+    "runpath-present": false,
+    "needed": []
+   },
+   {
+    "file": "libgcc_s.so.1",
+    "sha256": "528ea74dae6fb569829886caacf4ff32510a520936d251714142758edfd6624c",
+    "kind": "ELF64/aarch64/dyn",
+    "interp": "",
+    "soname": "libgcc_s.so.1",
+    "runpath-present": false,
+    "needed": [
+     "libc.so"
+    ]
+   },
+   {
+    "file": "libubox.so",
+    "sha256": "56f0d250e683904f0e18a2fc9d7dc0b200130740bb8d7099a20f7e2626172a6e",
+    "kind": "ELF64/aarch64/dyn",
+    "interp": "",
+    "soname": "libubox.so",
+    "runpath-present": true,
+    "needed": [
+     "libgcc_s.so.1",
+     "libc.so"
+    ]
+   },
+   {
+    "file": "libuci.so",
+    "sha256": "478d8850b19c1dc5ee116795147d22c456941b140fa361e64ab9e86310ace5e1",
+    "kind": "ELF64/aarch64/dyn",
+    "interp": "",
+    "soname": "libuci.so",
+    "runpath-present": true,
+    "needed": [
+     "libubox.so",
+     "libgcc_s.so.1",
+     "libc.so"
+    ]
+   }
+  ]
+ },
+ "observed-summary": [
+  "Vendor daemons ccci_fsd, ccci_mdinit, ccci_rpcd_com and nvram_daemon are dynamic aarch64 musl executables (interpreter /lib/ld-musl-aarch64.so.1) built in TP-Link's omada_gateway tree with gcc 9.3.0 musl for target er701-5g-outdoor_un_v1 (RUNPATH strings)",
+  "NEEDED closure is complete inside the private root: ccci_fsd/nvram_daemon need libnvram, libfile_op, libubox, libgcc_s.so.1, libc.so; ccci_mdinit/ccci_rpcd_com need libccci, libuci, libubox, libgcc_s.so.1, libc.so; libfile_op needs libnvram",
+  "The private root's libc.so and ld-musl-aarch64.so.1 are the same file (sha256 4bb3307e\u2026); libubox, libuci and libgcc_s come from the same stock build",
+  "libmipc_msg.so is not a NEEDED dependency of any binary; er701-modem-events loads it by path (--library /usr/lib/libmipc_msg.so)",
+  "Heritage helpers in the private root (er701-control-at, -modem-events, -modem-observer, -modem-session, -radio-at, -radio-measurements, -sms-probe) are musl-dynamic needing only libc.so; er701-scan-native is static"
+ ],
+ "inference": [
+  "The T830 userspace runtime is a stock TP-Link musl/libubox/libuci ABI island. SuperConsole should keep it in its own root with its own loader and libraries (as heritage does) rather than linking it against OpenWrt 25.12 musl, libubox or libuci, unless ABI compatibility is separately proven.",
+  "Packaging needs: the vendor daemons and libraries as a private, hash-pinned runtime input (not committed), md1img_b, and the per-unit NV state; one owner process; MIPC through libmipc_msg.so."
+ ],
+ "unverified": [
+  "ABI compatibility with OpenWrt 25.12 musl/libubox/libuci",
+  "Kernel CCCI/MIPC interface versions required by these daemons on the integrated.1 kernel"
+ ],
+ "private": "vendor binaries stay on nsmith1979's workstation; only names, hashes and dependency lists are recorded",
+ "not-done": "no execution, no modem command, no device change"
+}

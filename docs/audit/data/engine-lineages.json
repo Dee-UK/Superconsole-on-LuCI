@@ -1,0 +1,2581 @@
+{
+ "base_B": "248274ef6a89f3911db2ab676987fdb97e585e2b",
+ "base_BE": "fd743f028045432cb6f18844b3d591ad10030c8d",
+ "refs": {
+  "Y": "7fc2b929904fb7f9ec72ff6e7252afe4dfd0be75",
+  "E": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+  "M": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3"
+ },
+ "counts": {
+  "common": 227,
+  "YE-only": 21,
+  "M-only": 37
+ },
+ "files": [
+  {
+   "path": "device/radio/FIRST-READ.md",
+   "class": "common",
+   "B": "cf002b12835570395522fa93cd3be8094ad79a85",
+   "BE": "cf002b12835570395522fa93cd3be8094ad79a85",
+   "Y": "cf002b12835570395522fa93cd3be8094ad79a85",
+   "E": "cf002b12835570395522fa93cd3be8094ad79a85",
+   "M": "cf002b12835570395522fa93cd3be8094ad79a85"
+  },
+  {
+   "path": "device/radio/band-packet.h",
+   "class": "common",
+   "B": "c18087b51880fe6ceacb743cfa49ef4851245e51",
+   "BE": "c18087b51880fe6ceacb743cfa49ef4851245e51",
+   "Y": "c18087b51880fe6ceacb743cfa49ef4851245e51",
+   "E": "c18087b51880fe6ceacb743cfa49ef4851245e51",
+   "M": "c18087b51880fe6ceacb743cfa49ef4851245e51"
+  },
+  {
+   "path": "device/radio/cellular-ia.c",
+   "class": "YE-only(E-only)",
+   "B": "780305f64e1beb40f85c57d7e6033cbb45868a9e",
+   "BE": "780305f64e1beb40f85c57d7e6033cbb45868a9e",
+   "Y": "780305f64e1beb40f85c57d7e6033cbb45868a9e",
+   "E": "d5492c4f0e6f3f293271d8790c07ea46ffc94cbe",
+   "M": "780305f64e1beb40f85c57d7e6033cbb45868a9e"
+  },
+  {
+   "path": "device/radio/cellular-roaming.c",
+   "class": "YE-only(E-only)",
+   "B": "59ffc50199cd34b99ad0d5bf23c3db47a07a536c",
+   "BE": "59ffc50199cd34b99ad0d5bf23c3db47a07a536c",
+   "Y": "59ffc50199cd34b99ad0d5bf23c3db47a07a536c",
+   "E": "e22470f67ed4856ee73a428a5f58041507105f2c",
+   "M": "59ffc50199cd34b99ad0d5bf23c3db47a07a536c"
+  },
+  {
+   "path": "device/radio/cellular-sdk.c",
+   "class": "YE-only(E-only)",
+   "B": "a80b1f58338f124f80153d710aea78fb0272f1b9",
+   "BE": "a80b1f58338f124f80153d710aea78fb0272f1b9",
+   "Y": "a80b1f58338f124f80153d710aea78fb0272f1b9",
+   "E": "995e2d67b2c2e4131e16878944c7d85db9e6f0ed",
+   "M": "a80b1f58338f124f80153d710aea78fb0272f1b9"
+  },
+  {
+   "path": "device/radio/contract/examples/bands-mc7510.json",
+   "class": "common",
+   "B": "fb06accab022941a3f04f2700ebd04977ad12058",
+   "BE": "fb06accab022941a3f04f2700ebd04977ad12058",
+   "Y": "fb06accab022941a3f04f2700ebd04977ad12058",
+   "E": "fb06accab022941a3f04f2700ebd04977ad12058",
+   "M": "fb06accab022941a3f04f2700ebd04977ad12058"
+  },
+  {
+   "path": "device/radio/contract/examples/job-finished.json",
+   "class": "common",
+   "B": "17b09ddda47c14e63023022a6bf57301419811fa",
+   "BE": "17b09ddda47c14e63023022a6bf57301419811fa",
+   "Y": "17b09ddda47c14e63023022a6bf57301419811fa",
+   "E": "17b09ddda47c14e63023022a6bf57301419811fa",
+   "M": "17b09ddda47c14e63023022a6bf57301419811fa"
+  },
+  {
+   "path": "device/radio/contract/examples/locks-mc7510.json",
+   "class": "common",
+   "B": "3c2be25b566e9aa835e924624e99a635f2b71886",
+   "BE": "3c2be25b566e9aa835e924624e99a635f2b71886",
+   "Y": "3c2be25b566e9aa835e924624e99a635f2b71886",
+   "E": "3c2be25b566e9aa835e924624e99a635f2b71886",
+   "M": "3c2be25b566e9aa835e924624e99a635f2b71886"
+  },
+  {
+   "path": "device/radio/contract/examples/mode-mc7510.json",
+   "class": "common",
+   "B": "ce8aa9f625e90f13dab86e8cce0e7cb48bc7e99f",
+   "BE": "ce8aa9f625e90f13dab86e8cce0e7cb48bc7e99f",
+   "Y": "ce8aa9f625e90f13dab86e8cce0e7cb48bc7e99f",
+   "E": "ce8aa9f625e90f13dab86e8cce0e7cb48bc7e99f",
+   "M": "ce8aa9f625e90f13dab86e8cce0e7cb48bc7e99f"
+  },
+  {
+   "path": "device/radio/contract/examples/plan-bands.json",
+   "class": "common",
+   "B": "93bae899009661eb63dd973b0cbb132687f6dea6",
+   "BE": "93bae899009661eb63dd973b0cbb132687f6dea6",
+   "Y": "93bae899009661eb63dd973b0cbb132687f6dea6",
+   "E": "93bae899009661eb63dd973b0cbb132687f6dea6",
+   "M": "93bae899009661eb63dd973b0cbb132687f6dea6"
+  },
+  {
+   "path": "device/radio/contract/examples/status-lte-ca.json",
+   "class": "common",
+   "B": "e8f5c6bac34621fb01555871f2fbaa804ec2c821",
+   "BE": "e8f5c6bac34621fb01555871f2fbaa804ec2c821",
+   "Y": "e8f5c6bac34621fb01555871f2fbaa804ec2c821",
+   "E": "e8f5c6bac34621fb01555871f2fbaa804ec2c821",
+   "M": "e8f5c6bac34621fb01555871f2fbaa804ec2c821"
+  },
+  {
+   "path": "device/radio/engine/README.md",
+   "class": "common",
+   "B": "c03ff99c1b88e23f483984c928002b2e06edf214",
+   "BE": "c03ff99c1b88e23f483984c928002b2e06edf214",
+   "Y": "c03ff99c1b88e23f483984c928002b2e06edf214",
+   "E": "c03ff99c1b88e23f483984c928002b2e06edf214",
+   "M": "c03ff99c1b88e23f483984c928002b2e06edf214"
+  },
+  {
+   "path": "device/radio/engine/cmd/sc-radio-mc7510/firmware_test.go",
+   "class": "M-only",
+   "B": "92592779825cfa445b0bfd2550d7178984541f30",
+   "BE": "92592779825cfa445b0bfd2550d7178984541f30",
+   "Y": "92592779825cfa445b0bfd2550d7178984541f30",
+   "E": "92592779825cfa445b0bfd2550d7178984541f30",
+   "M": "4643e613caf4f5b2a8acbf666880b180b4732c63"
+  },
+  {
+   "path": "device/radio/engine/cmd/sc-radio-mc7510/live.go",
+   "class": "M-only",
+   "B": "4c1f4b25ec9957206348d5ffb08b33e1ee5bc303",
+   "BE": "4c1f4b25ec9957206348d5ffb08b33e1ee5bc303",
+   "Y": "4c1f4b25ec9957206348d5ffb08b33e1ee5bc303",
+   "E": "4c1f4b25ec9957206348d5ffb08b33e1ee5bc303",
+   "M": "93c03047d1ed49cee4f67714b437925c0648e77e"
+  },
+  {
+   "path": "device/radio/engine/cmd/sc-radio-mc7510/main.go",
+   "class": "M-only",
+   "B": "4ebdf935bed9de5d5e3a16a4bf11050c29a0ec8b",
+   "BE": "4ebdf935bed9de5d5e3a16a4bf11050c29a0ec8b",
+   "Y": "4ebdf935bed9de5d5e3a16a4bf11050c29a0ec8b",
+   "E": "4ebdf935bed9de5d5e3a16a4bf11050c29a0ec8b",
+   "M": "0d725534e4885ad2b7a9156f35598cd986e06866"
+  },
+  {
+   "path": "device/radio/engine/cmd/sc-radio-mc7510/main_test.go",
+   "class": "common",
+   "B": "05e7b61ffca973fb30bd213ffe8d1486ea1caec3",
+   "BE": "05e7b61ffca973fb30bd213ffe8d1486ea1caec3",
+   "Y": "05e7b61ffca973fb30bd213ffe8d1486ea1caec3",
+   "E": "05e7b61ffca973fb30bd213ffe8d1486ea1caec3",
+   "M": "05e7b61ffca973fb30bd213ffe8d1486ea1caec3"
+  },
+  {
+   "path": "device/radio/engine/cmd/sc-radio-mc7510/release_test.go",
+   "class": "common",
+   "B": "8aea3a79622a4f7b8d444d7f4b6de4b45721ded7",
+   "BE": "8aea3a79622a4f7b8d444d7f4b6de4b45721ded7",
+   "Y": "8aea3a79622a4f7b8d444d7f4b6de4b45721ded7",
+   "E": "8aea3a79622a4f7b8d444d7f4b6de4b45721ded7",
+   "M": "8aea3a79622a4f7b8d444d7f4b6de4b45721ded7"
+  },
+  {
+   "path": "device/radio/engine/cmd/sc-radio-mc7510/scenario_test.go",
+   "class": "common",
+   "B": "cb595b617b5eee214ae5cc1cea162ad9703b589a",
+   "BE": "cb595b617b5eee214ae5cc1cea162ad9703b589a",
+   "Y": "cb595b617b5eee214ae5cc1cea162ad9703b589a",
+   "E": "cb595b617b5eee214ae5cc1cea162ad9703b589a",
+   "M": "cb595b617b5eee214ae5cc1cea162ad9703b589a"
+  },
+  {
+   "path": "device/radio/engine/cmd/sc-radio-mc7510/simmodem.go",
+   "class": "M-only",
+   "B": "c81fff4aa81005f59cfd6444f3b6f11edbb68547",
+   "BE": "c81fff4aa81005f59cfd6444f3b6f11edbb68547",
+   "Y": "c81fff4aa81005f59cfd6444f3b6f11edbb68547",
+   "E": "c81fff4aa81005f59cfd6444f3b6f11edbb68547",
+   "M": "0537283a31e6be37f63c7833c3ff0f64ec755823"
+  },
+  {
+   "path": "device/radio/engine/cmd/superconsole-radio/main.go",
+   "class": "YE-only(Y=E)",
+   "B": "198a9ee094a720f290dbf857515617455a212d94",
+   "BE": "d9222a2cd89c4b5c1d796149dc031eb69dc54599",
+   "Y": "d9222a2cd89c4b5c1d796149dc031eb69dc54599",
+   "E": "d9222a2cd89c4b5c1d796149dc031eb69dc54599",
+   "M": "198a9ee094a720f290dbf857515617455a212d94"
+  },
+  {
+   "path": "device/radio/engine/contract/contract.go",
+   "class": "M-only",
+   "B": "45cb1a9fa5e9a462097c52f93c7a6554f93e4a0a",
+   "BE": "45cb1a9fa5e9a462097c52f93c7a6554f93e4a0a",
+   "Y": "45cb1a9fa5e9a462097c52f93c7a6554f93e4a0a",
+   "E": "45cb1a9fa5e9a462097c52f93c7a6554f93e4a0a",
+   "M": "6a4d79586c7e1d99ee9beddfb618a4cd59927435"
+  },
+  {
+   "path": "device/radio/engine/contract/contract_test.go",
+   "class": "common",
+   "B": "734437981cecc2ac43f619872c7ef6a7dcc6c3c9",
+   "BE": "734437981cecc2ac43f619872c7ef6a7dcc6c3c9",
+   "Y": "734437981cecc2ac43f619872c7ef6a7dcc6c3c9",
+   "E": "734437981cecc2ac43f619872c7ef6a7dcc6c3c9",
+   "M": "734437981cecc2ac43f619872c7ef6a7dcc6c3c9"
+  },
+  {
+   "path": "device/radio/engine/core/at.go",
+   "class": "common",
+   "B": "2bdc5562d8c2a4393f7b35ec1e8c823b3d71782f",
+   "BE": "2bdc5562d8c2a4393f7b35ec1e8c823b3d71782f",
+   "Y": "2bdc5562d8c2a4393f7b35ec1e8c823b3d71782f",
+   "E": "2bdc5562d8c2a4393f7b35ec1e8c823b3d71782f",
+   "M": "2bdc5562d8c2a4393f7b35ec1e8c823b3d71782f"
+  },
+  {
+   "path": "device/radio/engine/core/at_test.go",
+   "class": "common",
+   "B": "3188bb6dbc6fd9ab4962a6fb020df6ac929c2c78",
+   "BE": "3188bb6dbc6fd9ab4962a6fb020df6ac929c2c78",
+   "Y": "3188bb6dbc6fd9ab4962a6fb020df6ac929c2c78",
+   "E": "3188bb6dbc6fd9ab4962a6fb020df6ac929c2c78",
+   "M": "3188bb6dbc6fd9ab4962a6fb020df6ac929c2c78"
+  },
+  {
+   "path": "device/radio/engine/core/atci.go",
+   "class": "common",
+   "B": "cec38569a3086a56c3d639e54f1d2a6adc4b6851",
+   "BE": "cec38569a3086a56c3d639e54f1d2a6adc4b6851",
+   "Y": "cec38569a3086a56c3d639e54f1d2a6adc4b6851",
+   "E": "cec38569a3086a56c3d639e54f1d2a6adc4b6851",
+   "M": "cec38569a3086a56c3d639e54f1d2a6adc4b6851"
+  },
+  {
+   "path": "device/radio/engine/core/atci_test.go",
+   "class": "common",
+   "B": "f45f96885b895855205b281fb70c77dafb5c1e45",
+   "BE": "f45f96885b895855205b281fb70c77dafb5c1e45",
+   "Y": "f45f96885b895855205b281fb70c77dafb5c1e45",
+   "E": "f45f96885b895855205b281fb70c77dafb5c1e45",
+   "M": "f45f96885b895855205b281fb70c77dafb5c1e45"
+  },
+  {
+   "path": "device/radio/engine/core/backup.go",
+   "class": "common",
+   "B": "25fc569583d0f9f663bf8a583184327c922dce6c",
+   "BE": "25fc569583d0f9f663bf8a583184327c922dce6c",
+   "Y": "25fc569583d0f9f663bf8a583184327c922dce6c",
+   "E": "25fc569583d0f9f663bf8a583184327c922dce6c",
+   "M": "25fc569583d0f9f663bf8a583184327c922dce6c"
+  },
+  {
+   "path": "device/radio/engine/core/backup_test.go",
+   "class": "common",
+   "B": "fa5478e647eb71002d3ad6b1167db5060035372b",
+   "BE": "fa5478e647eb71002d3ad6b1167db5060035372b",
+   "Y": "fa5478e647eb71002d3ad6b1167db5060035372b",
+   "E": "fa5478e647eb71002d3ad6b1167db5060035372b",
+   "M": "fa5478e647eb71002d3ad6b1167db5060035372b"
+  },
+  {
+   "path": "device/radio/engine/core/browser.go",
+   "class": "common",
+   "B": "b43a0a6ee0fb128e7d65e887a7b7ed35834443a9",
+   "BE": "b43a0a6ee0fb128e7d65e887a7b7ed35834443a9",
+   "Y": "b43a0a6ee0fb128e7d65e887a7b7ed35834443a9",
+   "E": "b43a0a6ee0fb128e7d65e887a7b7ed35834443a9",
+   "M": "b43a0a6ee0fb128e7d65e887a7b7ed35834443a9"
+  },
+  {
+   "path": "device/radio/engine/core/browser_metadata_test.go",
+   "class": "common",
+   "B": "621f41acf2206ed9a84b951fcbde9a97d33b5c66",
+   "BE": "621f41acf2206ed9a84b951fcbde9a97d33b5c66",
+   "Y": "621f41acf2206ed9a84b951fcbde9a97d33b5c66",
+   "E": "621f41acf2206ed9a84b951fcbde9a97d33b5c66",
+   "M": "621f41acf2206ed9a84b951fcbde9a97d33b5c66"
+  },
+  {
+   "path": "device/radio/engine/core/driver.go",
+   "class": "common",
+   "B": "5cfc90209af27144ba4313b0ea57fd9d8c111e8b",
+   "BE": "5cfc90209af27144ba4313b0ea57fd9d8c111e8b",
+   "Y": "5cfc90209af27144ba4313b0ea57fd9d8c111e8b",
+   "E": "5cfc90209af27144ba4313b0ea57fd9d8c111e8b",
+   "M": "5cfc90209af27144ba4313b0ea57fd9d8c111e8b"
+  },
+  {
+   "path": "device/radio/engine/core/google_ping.go",
+   "class": "common",
+   "B": "f81ffb59b1ff50307b5be9115e099266be408374",
+   "BE": "f81ffb59b1ff50307b5be9115e099266be408374",
+   "Y": "f81ffb59b1ff50307b5be9115e099266be408374",
+   "E": "f81ffb59b1ff50307b5be9115e099266be408374",
+   "M": "f81ffb59b1ff50307b5be9115e099266be408374"
+  },
+  {
+   "path": "device/radio/engine/core/google_ping_test.go",
+   "class": "common",
+   "B": "ed228a9b5138920986e96b9db065d6e0380eb07e",
+   "BE": "ed228a9b5138920986e96b9db065d6e0380eb07e",
+   "Y": "ed228a9b5138920986e96b9db065d6e0380eb07e",
+   "E": "ed228a9b5138920986e96b9db065d6e0380eb07e",
+   "M": "ed228a9b5138920986e96b9db065d6e0380eb07e"
+  },
+  {
+   "path": "device/radio/engine/core/http.go",
+   "class": "common",
+   "B": "ce96eab9dfc8ae09d7ca8cd5fd8f95a876615923",
+   "BE": "ce96eab9dfc8ae09d7ca8cd5fd8f95a876615923",
+   "Y": "ce96eab9dfc8ae09d7ca8cd5fd8f95a876615923",
+   "E": "ce96eab9dfc8ae09d7ca8cd5fd8f95a876615923",
+   "M": "ce96eab9dfc8ae09d7ca8cd5fd8f95a876615923"
+  },
+  {
+   "path": "device/radio/engine/core/network_scan.go",
+   "class": "common",
+   "B": "c65420bbdec493cf78783951e56abf0e20a619cc",
+   "BE": "c65420bbdec493cf78783951e56abf0e20a619cc",
+   "Y": "c65420bbdec493cf78783951e56abf0e20a619cc",
+   "E": "c65420bbdec493cf78783951e56abf0e20a619cc",
+   "M": "c65420bbdec493cf78783951e56abf0e20a619cc"
+  },
+  {
+   "path": "device/radio/engine/core/network_scan_native.go",
+   "class": "common",
+   "B": "b3f865dfe9ddf8765ebcc13b0c8f996e90e0f33c",
+   "BE": "b3f865dfe9ddf8765ebcc13b0c8f996e90e0f33c",
+   "Y": "b3f865dfe9ddf8765ebcc13b0c8f996e90e0f33c",
+   "E": "b3f865dfe9ddf8765ebcc13b0c8f996e90e0f33c",
+   "M": "b3f865dfe9ddf8765ebcc13b0c8f996e90e0f33c"
+  },
+  {
+   "path": "device/radio/engine/core/network_scan_native_test.go",
+   "class": "common",
+   "B": "33ece81bf789a1046c2df38ee2652e02fb54c136",
+   "BE": "33ece81bf789a1046c2df38ee2652e02fb54c136",
+   "Y": "33ece81bf789a1046c2df38ee2652e02fb54c136",
+   "E": "33ece81bf789a1046c2df38ee2652e02fb54c136",
+   "M": "33ece81bf789a1046c2df38ee2652e02fb54c136"
+  },
+  {
+   "path": "device/radio/engine/core/network_scan_test.go",
+   "class": "common",
+   "B": "c22cdfb05b01327495a5e5f3fdf73f46bf91090d",
+   "BE": "c22cdfb05b01327495a5e5f3fdf73f46bf91090d",
+   "Y": "c22cdfb05b01327495a5e5f3fdf73f46bf91090d",
+   "E": "c22cdfb05b01327495a5e5f3fdf73f46bf91090d",
+   "M": "c22cdfb05b01327495a5e5f3fdf73f46bf91090d"
+  },
+  {
+   "path": "device/radio/engine/core/plmn.go",
+   "class": "common",
+   "B": "a1772ceefa2a8d32fcf574d997590179f7ef44e1",
+   "BE": "a1772ceefa2a8d32fcf574d997590179f7ef44e1",
+   "Y": "a1772ceefa2a8d32fcf574d997590179f7ef44e1",
+   "E": "a1772ceefa2a8d32fcf574d997590179f7ef44e1",
+   "M": "a1772ceefa2a8d32fcf574d997590179f7ef44e1"
+  },
+  {
+   "path": "device/radio/engine/core/profiles.go",
+   "class": "common",
+   "B": "c7f4a09ea65dcbba7986cd7dfbf6ec614de9d483",
+   "BE": "c7f4a09ea65dcbba7986cd7dfbf6ec614de9d483",
+   "Y": "c7f4a09ea65dcbba7986cd7dfbf6ec614de9d483",
+   "E": "c7f4a09ea65dcbba7986cd7dfbf6ec614de9d483",
+   "M": "c7f4a09ea65dcbba7986cd7dfbf6ec614de9d483"
+  },
+  {
+   "path": "device/radio/engine/core/speedtest.go",
+   "class": "common",
+   "B": "b14b1831ff2d02b616a3321b2e9c68697ca2236f",
+   "BE": "b14b1831ff2d02b616a3321b2e9c68697ca2236f",
+   "Y": "b14b1831ff2d02b616a3321b2e9c68697ca2236f",
+   "E": "b14b1831ff2d02b616a3321b2e9c68697ca2236f",
+   "M": "b14b1831ff2d02b616a3321b2e9c68697ca2236f"
+  },
+  {
+   "path": "device/radio/engine/core/speedtest_test.go",
+   "class": "common",
+   "B": "06cf6079e7bd659d2f9871a29698d4eed98c156e",
+   "BE": "06cf6079e7bd659d2f9871a29698d4eed98c156e",
+   "Y": "06cf6079e7bd659d2f9871a29698d4eed98c156e",
+   "E": "06cf6079e7bd659d2f9871a29698d4eed98c156e",
+   "M": "06cf6079e7bd659d2f9871a29698d4eed98c156e"
+  },
+  {
+   "path": "device/radio/engine/core/testdata/mc7510-p35-direct-lte-partial.bin",
+   "class": "common",
+   "B": "91a8f3ee7e4966a9c5d069c554eb61cbb82c87e9",
+   "BE": "91a8f3ee7e4966a9c5d069c554eb61cbb82c87e9",
+   "Y": "91a8f3ee7e4966a9c5d069c554eb61cbb82c87e9",
+   "E": "91a8f3ee7e4966a9c5d069c554eb61cbb82c87e9",
+   "M": "91a8f3ee7e4966a9c5d069c554eb61cbb82c87e9"
+  },
+  {
+   "path": "device/radio/engine/core/types.go",
+   "class": "common",
+   "B": "69ebee2b10639ddd0fe3e4fd1f26ae984207e6fe",
+   "BE": "69ebee2b10639ddd0fe3e4fd1f26ae984207e6fe",
+   "Y": "69ebee2b10639ddd0fe3e4fd1f26ae984207e6fe",
+   "E": "69ebee2b10639ddd0fe3e4fd1f26ae984207e6fe",
+   "M": "69ebee2b10639ddd0fe3e4fd1f26ae984207e6fe"
+  },
+  {
+   "path": "device/radio/engine/core/wl_toggle.go",
+   "class": "common",
+   "B": "a6fbc4a82312951425e579cfb1e4283fc2826f35",
+   "BE": "a6fbc4a82312951425e579cfb1e4283fc2826f35",
+   "Y": "a6fbc4a82312951425e579cfb1e4283fc2826f35",
+   "E": "a6fbc4a82312951425e579cfb1e4283fc2826f35",
+   "M": "a6fbc4a82312951425e579cfb1e4283fc2826f35"
+  },
+  {
+   "path": "device/radio/engine/core/wl_toggle_test.go",
+   "class": "common",
+   "B": "aa64903bdc1a589212eabdf0bf0b67318b089d98",
+   "BE": "aa64903bdc1a589212eabdf0bf0b67318b089d98",
+   "Y": "aa64903bdc1a589212eabdf0bf0b67318b089d98",
+   "E": "aa64903bdc1a589212eabdf0bf0b67318b089d98",
+   "M": "aa64903bdc1a589212eabdf0bf0b67318b089d98"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/LOCAL-PATCHES.md",
+   "class": "common",
+   "B": "cfd4b674cb5a853fe715ef5bbb14f9c4d4d05861",
+   "BE": "cfd4b674cb5a853fe715ef5bbb14f9c4d4d05861",
+   "Y": "cfd4b674cb5a853fe715ef5bbb14f9c4d4d05861",
+   "E": "cfd4b674cb5a853fe715ef5bbb14f9c4d4d05861",
+   "M": "cfd4b674cb5a853fe715ef5bbb14f9c4d4d05861"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/SOURCE.txt",
+   "class": "common",
+   "B": "aea6d92e1f0b7e2fbbb52681b307bcfaadfbb5fd",
+   "BE": "aea6d92e1f0b7e2fbbb52681b307bcfaadfbb5fd",
+   "Y": "aea6d92e1f0b7e2fbbb52681b307bcfaadfbb5fd",
+   "E": "aea6d92e1f0b7e2fbbb52681b307bcfaadfbb5fd",
+   "M": "aea6d92e1f0b7e2fbbb52681b307bcfaadfbb5fd"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/antenna.go",
+   "class": "common",
+   "B": "43ad203aa97b71a7ec5b3f920ef4e7820905c51f",
+   "BE": "43ad203aa97b71a7ec5b3f920ef4e7820905c51f",
+   "Y": "43ad203aa97b71a7ec5b3f920ef4e7820905c51f",
+   "E": "43ad203aa97b71a7ec5b3f920ef4e7820905c51f",
+   "M": "43ad203aa97b71a7ec5b3f920ef4e7820905c51f"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/at.go",
+   "class": "common",
+   "B": "ffca61407c9cf8cefcffd95563e1ffcc6c5bed20",
+   "BE": "ffca61407c9cf8cefcffd95563e1ffcc6c5bed20",
+   "Y": "ffca61407c9cf8cefcffd95563e1ffcc6c5bed20",
+   "E": "ffca61407c9cf8cefcffd95563e1ffcc6c5bed20",
+   "M": "ffca61407c9cf8cefcffd95563e1ffcc6c5bed20"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/auth.go",
+   "class": "common",
+   "B": "4b8e4d5dd187ddd381230919754936b9b842e534",
+   "BE": "4b8e4d5dd187ddd381230919754936b9b842e534",
+   "Y": "4b8e4d5dd187ddd381230919754936b9b842e534",
+   "E": "4b8e4d5dd187ddd381230919754936b9b842e534",
+   "M": "4b8e4d5dd187ddd381230919754936b9b842e534"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/backup.go",
+   "class": "common",
+   "B": "4fdb0ad729bfec5f083f49498e09a814283bb859",
+   "BE": "4fdb0ad729bfec5f083f49498e09a814283bb859",
+   "Y": "4fdb0ad729bfec5f083f49498e09a814283bb859",
+   "E": "4fdb0ad729bfec5f083f49498e09a814283bb859",
+   "M": "4fdb0ad729bfec5f083f49498e09a814283bb859"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/bands.go",
+   "class": "common",
+   "B": "fd7677ca777dcd8bacf26816a98da5b21217322d",
+   "BE": "fd7677ca777dcd8bacf26816a98da5b21217322d",
+   "Y": "fd7677ca777dcd8bacf26816a98da5b21217322d",
+   "E": "fd7677ca777dcd8bacf26816a98da5b21217322d",
+   "M": "fd7677ca777dcd8bacf26816a98da5b21217322d"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/bootstrap/LICENSE.dropbear",
+   "class": "common",
+   "B": "a3edf7dbb7ef452a5d529eed8dbaa6ad954dfff2",
+   "BE": "a3edf7dbb7ef452a5d529eed8dbaa6ad954dfff2",
+   "Y": "a3edf7dbb7ef452a5d529eed8dbaa6ad954dfff2",
+   "E": "a3edf7dbb7ef452a5d529eed8dbaa6ad954dfff2",
+   "M": "a3edf7dbb7ef452a5d529eed8dbaa6ad954dfff2"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/bootstrap/LICENSE.openssh",
+   "class": "common",
+   "B": "aeb3017e76c6ca6a53337dfb4af2f434e1628568",
+   "BE": "aeb3017e76c6ca6a53337dfb4af2f434e1628568",
+   "Y": "aeb3017e76c6ca6a53337dfb4af2f434e1628568",
+   "E": "aeb3017e76c6ca6a53337dfb4af2f434e1628568",
+   "M": "aeb3017e76c6ca6a53337dfb4af2f434e1628568"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/bootstrap/dropbear",
+   "class": "common",
+   "B": "a3b9c25f173915fa2a7f49675a4b71d5ade240c5",
+   "BE": "a3b9c25f173915fa2a7f49675a4b71d5ade240c5",
+   "Y": "a3b9c25f173915fa2a7f49675a4b71d5ade240c5",
+   "E": "a3b9c25f173915fa2a7f49675a4b71d5ade240c5",
+   "M": "a3b9c25f173915fa2a7f49675a4b71d5ade240c5"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/bootstrap/sftp-server",
+   "class": "common",
+   "B": "bbcd3b913bc78ae391658d8ea2bc6222d50df1d8",
+   "BE": "bbcd3b913bc78ae391658d8ea2bc6222d50df1d8",
+   "Y": "bbcd3b913bc78ae391658d8ea2bc6222d50df1d8",
+   "E": "bbcd3b913bc78ae391658d8ea2bc6222d50df1d8",
+   "M": "bbcd3b913bc78ae391658d8ea2bc6222d50df1d8"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/cell-lock-native.aarch64",
+   "class": "common",
+   "B": "bd48e170e7ce58db8273694a4ea40dd33792da98",
+   "BE": "bd48e170e7ce58db8273694a4ea40dd33792da98",
+   "Y": "bd48e170e7ce58db8273694a4ea40dd33792da98",
+   "E": "bd48e170e7ce58db8273694a4ea40dd33792da98",
+   "M": "bd48e170e7ce58db8273694a4ea40dd33792da98"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/cell.go",
+   "class": "common",
+   "B": "3af76a1d6aa0e2654e22bf9f8947272d5e456bad",
+   "BE": "3af76a1d6aa0e2654e22bf9f8947272d5e456bad",
+   "Y": "3af76a1d6aa0e2654e22bf9f8947272d5e456bad",
+   "E": "3af76a1d6aa0e2654e22bf9f8947272d5e456bad",
+   "M": "3af76a1d6aa0e2654e22bf9f8947272d5e456bad"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/cell_test.go",
+   "class": "common",
+   "B": "529011b59c479f9bec13072f003e125a52e9277d",
+   "BE": "529011b59c479f9bec13072f003e125a52e9277d",
+   "Y": "529011b59c479f9bec13072f003e125a52e9277d",
+   "E": "529011b59c479f9bec13072f003e125a52e9277d",
+   "M": "529011b59c479f9bec13072f003e125a52e9277d"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/cli.go",
+   "class": "common",
+   "B": "47ac6268e2655a2d51d161834b02cca116af120f",
+   "BE": "47ac6268e2655a2d51d161834b02cca116af120f",
+   "Y": "47ac6268e2655a2d51d161834b02cca116af120f",
+   "E": "47ac6268e2655a2d51d161834b02cca116af120f",
+   "M": "47ac6268e2655a2d51d161834b02cca116af120f"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/client.go",
+   "class": "M-only",
+   "B": "e9d5758ccbccaefdf44826a6dc63ae22a4e311c8",
+   "BE": "e9d5758ccbccaefdf44826a6dc63ae22a4e311c8",
+   "Y": "e9d5758ccbccaefdf44826a6dc63ae22a4e311c8",
+   "E": "e9d5758ccbccaefdf44826a6dc63ae22a4e311c8",
+   "M": "81a5175ac9d887a610dbba343d62d6c4ce87a9cc"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/config.go",
+   "class": "common",
+   "B": "c19fb89870b2236e726a0bdf064757c65e959f29",
+   "BE": "c19fb89870b2236e726a0bdf064757c65e959f29",
+   "Y": "c19fb89870b2236e726a0bdf064757c65e959f29",
+   "E": "c19fb89870b2236e726a0bdf064757c65e959f29",
+   "M": "c19fb89870b2236e726a0bdf064757c65e959f29"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/config_session_test.go",
+   "class": "common",
+   "B": "aedb799fef071b6b2a6626eeec6e2b9ea3cbf895",
+   "BE": "aedb799fef071b6b2a6626eeec6e2b9ea3cbf895",
+   "Y": "aedb799fef071b6b2a6626eeec6e2b9ea3cbf895",
+   "E": "aedb799fef071b6b2a6626eeec6e2b9ea3cbf895",
+   "M": "aedb799fef071b6b2a6626eeec6e2b9ea3cbf895"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/detail_at.go",
+   "class": "common",
+   "B": "ed8758fbc3adc1c32e2f979836307c6679c9b1c8",
+   "BE": "ed8758fbc3adc1c32e2f979836307c6679c9b1c8",
+   "Y": "ed8758fbc3adc1c32e2f979836307c6679c9b1c8",
+   "E": "ed8758fbc3adc1c32e2f979836307c6679c9b1c8",
+   "M": "ed8758fbc3adc1c32e2f979836307c6679c9b1c8"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/detail_at_test.go",
+   "class": "common",
+   "B": "87cbbb9dfd5469af1d505ee101193a4a24310442",
+   "BE": "87cbbb9dfd5469af1d505ee101193a4a24310442",
+   "Y": "87cbbb9dfd5469af1d505ee101193a4a24310442",
+   "E": "87cbbb9dfd5469af1d505ee101193a4a24310442",
+   "M": "87cbbb9dfd5469af1d505ee101193a4a24310442"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/developer_auth_test.go",
+   "class": "common",
+   "B": "8ed5cb7b601a00db343108e0e9e73af4f45ab667",
+   "BE": "8ed5cb7b601a00db343108e0e9e73af4f45ab667",
+   "Y": "8ed5cb7b601a00db343108e0e9e73af4f45ab667",
+   "E": "8ed5cb7b601a00db343108e0e9e73af4f45ab667",
+   "M": "8ed5cb7b601a00db343108e0e9e73af4f45ab667"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/driver.go",
+   "class": "M-only",
+   "B": "f3d0ad5aa3acc4283d6be76bd79294db9b218c48",
+   "BE": "f3d0ad5aa3acc4283d6be76bd79294db9b218c48",
+   "Y": "f3d0ad5aa3acc4283d6be76bd79294db9b218c48",
+   "E": "f3d0ad5aa3acc4283d6be76bd79294db9b218c48",
+   "M": "e925f3f7ea2ce2ce106e466ddaa64e6579734f9f"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/fixtures_test.go",
+   "class": "common",
+   "B": "11d81ac54577cbcf170193b2dfe703786e16392e",
+   "BE": "11d81ac54577cbcf170193b2dfe703786e16392e",
+   "Y": "11d81ac54577cbcf170193b2dfe703786e16392e",
+   "E": "11d81ac54577cbcf170193b2dfe703786e16392e",
+   "M": "11d81ac54577cbcf170193b2dfe703786e16392e"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/logs.go",
+   "class": "common",
+   "B": "fdc69c5a518d6e06a3303cd66f833d1f585ebcd2",
+   "BE": "fdc69c5a518d6e06a3303cd66f833d1f585ebcd2",
+   "Y": "fdc69c5a518d6e06a3303cd66f833d1f585ebcd2",
+   "E": "fdc69c5a518d6e06a3303cd66f833d1f585ebcd2",
+   "M": "fdc69c5a518d6e06a3303cd66f833d1f585ebcd2"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/main_test.go",
+   "class": "common",
+   "B": "558b4ff780fa541a202bc4a719b268fa3c4cb176",
+   "BE": "558b4ff780fa541a202bc4a719b268fa3c4cb176",
+   "Y": "558b4ff780fa541a202bc4a719b268fa3c4cb176",
+   "E": "558b4ff780fa541a202bc4a719b268fa3c4cb176",
+   "M": "558b4ff780fa541a202bc4a719b268fa3c4cb176"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/mc7510ctl.json",
+   "class": "common",
+   "B": "e7b96a809068678884911a82af6d0c7ddcf94b5b",
+   "BE": "e7b96a809068678884911a82af6d0c7ddcf94b5b",
+   "Y": "e7b96a809068678884911a82af6d0c7ddcf94b5b",
+   "E": "e7b96a809068678884911a82af6d0c7ddcf94b5b",
+   "M": "e7b96a809068678884911a82af6d0c7ddcf94b5b"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/mode.go",
+   "class": "common",
+   "B": "4080328ca94a48d1a541b53ab0801ff1f8a8144b",
+   "BE": "4080328ca94a48d1a541b53ab0801ff1f8a8144b",
+   "Y": "4080328ca94a48d1a541b53ab0801ff1f8a8144b",
+   "E": "4080328ca94a48d1a541b53ab0801ff1f8a8144b",
+   "M": "4080328ca94a48d1a541b53ab0801ff1f8a8144b"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/mode_test.go",
+   "class": "common",
+   "B": "e3d530bacaeda163390cc8dc8e85815a8182fd92",
+   "BE": "e3d530bacaeda163390cc8dc8e85815a8182fd92",
+   "Y": "e3d530bacaeda163390cc8dc8e85815a8182fd92",
+   "E": "e3d530bacaeda163390cc8dc8e85815a8182fd92",
+   "M": "e3d530bacaeda163390cc8dc8e85815a8182fd92"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/modem/bound.c",
+   "class": "common",
+   "B": "428359680a420076db36b5a4c259e0d14ed408e5",
+   "BE": "428359680a420076db36b5a4c259e0d14ed408e5",
+   "Y": "428359680a420076db36b5a4c259e0d14ed408e5",
+   "E": "428359680a420076db36b5a4c259e0d14ed408e5",
+   "M": "428359680a420076db36b5a4c259e0d14ed408e5"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/modem/build-cell-lock-native.sh",
+   "class": "common",
+   "B": "c5a272977d8c1cfbc0e93aa9ab37c125428c7d0d",
+   "BE": "c5a272977d8c1cfbc0e93aa9ab37c125428c7d0d",
+   "Y": "c5a272977d8c1cfbc0e93aa9ab37c125428c7d0d",
+   "E": "c5a272977d8c1cfbc0e93aa9ab37c125428c7d0d",
+   "M": "c5a272977d8c1cfbc0e93aa9ab37c125428c7d0d"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/modem/build-network-scan-native.sh",
+   "class": "common",
+   "B": "9f3c1f9a10ba3391d358f88cabb134812f271b24",
+   "BE": "9f3c1f9a10ba3391d358f88cabb134812f271b24",
+   "Y": "9f3c1f9a10ba3391d358f88cabb134812f271b24",
+   "E": "9f3c1f9a10ba3391d358f88cabb134812f271b24",
+   "M": "9f3c1f9a10ba3391d358f88cabb134812f271b24"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/modem/build-network-scan.sh",
+   "class": "common",
+   "B": "795997cad9795cf97f4d96e1e906cbc67cffa81f",
+   "BE": "795997cad9795cf97f4d96e1e906cbc67cffa81f",
+   "Y": "795997cad9795cf97f4d96e1e906cbc67cffa81f",
+   "E": "795997cad9795cf97f4d96e1e906cbc67cffa81f",
+   "M": "795997cad9795cf97f4d96e1e906cbc67cffa81f"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/modem/cell-lock-native.c",
+   "class": "common",
+   "B": "7e80ee8eb4f07e3a3169cc2ba6125adb712202af",
+   "BE": "7e80ee8eb4f07e3a3169cc2ba6125adb712202af",
+   "Y": "7e80ee8eb4f07e3a3169cc2ba6125adb712202af",
+   "E": "7e80ee8eb4f07e3a3169cc2ba6125adb712202af",
+   "M": "7e80ee8eb4f07e3a3169cc2ba6125adb712202af"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/modem/cellscan.h",
+   "class": "common",
+   "B": "0825d8ce483d1cfce33dab052bc48eb621e4f850",
+   "BE": "0825d8ce483d1cfce33dab052bc48eb621e4f850",
+   "Y": "0825d8ce483d1cfce33dab052bc48eb621e4f850",
+   "E": "0825d8ce483d1cfce33dab052bc48eb621e4f850",
+   "M": "0825d8ce483d1cfce33dab052bc48eb621e4f850"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/modem/cellscan_raw.c",
+   "class": "common",
+   "B": "d28e598b26c53955923a271ef54145b24e9825e3",
+   "BE": "d28e598b26c53955923a271ef54145b24e9825e3",
+   "Y": "d28e598b26c53955923a271ef54145b24e9825e3",
+   "E": "d28e598b26c53955923a271ef54145b24e9825e3",
+   "M": "d28e598b26c53955923a271ef54145b24e9825e3"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/modem/emergency.sh",
+   "class": "common",
+   "B": "84ca30fce59fe3bb5da678a0b581e2f12f1e00e0",
+   "BE": "84ca30fce59fe3bb5da678a0b581e2f12f1e00e0",
+   "Y": "84ca30fce59fe3bb5da678a0b581e2f12f1e00e0",
+   "E": "84ca30fce59fe3bb5da678a0b581e2f12f1e00e0",
+   "M": "84ca30fce59fe3bb5da678a0b581e2f12f1e00e0"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/modem/guardian.sh",
+   "class": "common",
+   "B": "c2c973a53f76fdcfa66d782e42df12d0d9bd89b5",
+   "BE": "c2c973a53f76fdcfa66d782e42df12d0d9bd89b5",
+   "Y": "c2c973a53f76fdcfa66d782e42df12d0d9bd89b5",
+   "E": "c2c973a53f76fdcfa66d782e42df12d0d9bd89b5",
+   "M": "c2c973a53f76fdcfa66d782e42df12d0d9bd89b5"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/modem/interpose.c",
+   "class": "common",
+   "B": "b3165306e8cb5d16952d0d4d1b3a0b6e9008ec23",
+   "BE": "b3165306e8cb5d16952d0d4d1b3a0b6e9008ec23",
+   "Y": "b3165306e8cb5d16952d0d4d1b3a0b6e9008ec23",
+   "E": "b3165306e8cb5d16952d0d4d1b3a0b6e9008ec23",
+   "M": "b3165306e8cb5d16952d0d4d1b3a0b6e9008ec23"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/modem/lifecycle.c",
+   "class": "common",
+   "B": "858c2c08145e53e48b9ff719ade407c131569ec2",
+   "BE": "858c2c08145e53e48b9ff719ade407c131569ec2",
+   "Y": "858c2c08145e53e48b9ff719ade407c131569ec2",
+   "E": "858c2c08145e53e48b9ff719ade407c131569ec2",
+   "M": "858c2c08145e53e48b9ff719ade407c131569ec2"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/modem/lifecycle.h",
+   "class": "common",
+   "B": "75408c52be4e3c6ddd385771c3a59da0067e785f",
+   "BE": "75408c52be4e3c6ddd385771c3a59da0067e785f",
+   "Y": "75408c52be4e3c6ddd385771c3a59da0067e785f",
+   "E": "75408c52be4e3c6ddd385771c3a59da0067e785f",
+   "M": "75408c52be4e3c6ddd385771c3a59da0067e785f"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/modem/network-scan-native.c",
+   "class": "common",
+   "B": "787672dff87cd9a3d021ceb102d96ac1f49a1a2d",
+   "BE": "787672dff87cd9a3d021ceb102d96ac1f49a1a2d",
+   "Y": "787672dff87cd9a3d021ceb102d96ac1f49a1a2d",
+   "E": "787672dff87cd9a3d021ceb102d96ac1f49a1a2d",
+   "M": "787672dff87cd9a3d021ceb102d96ac1f49a1a2d"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/modem/network-scan-worker.sh",
+   "class": "common",
+   "B": "ab74800be5bc19edab145b4908ddbb6b18d8e8f8",
+   "BE": "ab74800be5bc19edab145b4908ddbb6b18d8e8f8",
+   "Y": "ab74800be5bc19edab145b4908ddbb6b18d8e8f8",
+   "E": "ab74800be5bc19edab145b4908ddbb6b18d8e8f8",
+   "M": "ab74800be5bc19edab145b4908ddbb6b18d8e8f8"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/modem/relaunch.sh",
+   "class": "common",
+   "B": "6713a022909a36d7f3e3b5b5fae707b26f06d0f9",
+   "BE": "6713a022909a36d7f3e3b5b5fae707b26f06d0f9",
+   "Y": "6713a022909a36d7f3e3b5b5fae707b26f06d0f9",
+   "E": "6713a022909a36d7f3e3b5b5fae707b26f06d0f9",
+   "M": "6713a022909a36d7f3e3b5b5fae707b26f06d0f9"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/modem/restore.sh",
+   "class": "common",
+   "B": "4f66ba6ebe39c813459f400be17692b842391412",
+   "BE": "4f66ba6ebe39c813459f400be17692b842391412",
+   "Y": "4f66ba6ebe39c813459f400be17692b842391412",
+   "E": "4f66ba6ebe39c813459f400be17692b842391412",
+   "M": "4f66ba6ebe39c813459f400be17692b842391412"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/modem/stream.sh",
+   "class": "common",
+   "B": "35618b3010f9705dc5a3031fd3a302fbcbe251d1",
+   "BE": "35618b3010f9705dc5a3031fd3a302fbcbe251d1",
+   "Y": "35618b3010f9705dc5a3031fd3a302fbcbe251d1",
+   "E": "35618b3010f9705dc5a3031fd3a302fbcbe251d1",
+   "M": "35618b3010f9705dc5a3031fd3a302fbcbe251d1"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/network-scan-bound.aarch64",
+   "class": "common",
+   "B": "1e987e3f52fa434115cfce077754d67ee3645ab8",
+   "BE": "1e987e3f52fa434115cfce077754d67ee3645ab8",
+   "Y": "1e987e3f52fa434115cfce077754d67ee3645ab8",
+   "E": "1e987e3f52fa434115cfce077754d67ee3645ab8",
+   "M": "1e987e3f52fa434115cfce077754d67ee3645ab8"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/network-scan-native.aarch64",
+   "class": "common",
+   "B": "c19059b5d4207e1f05cda562b3d54f5b6710986f",
+   "BE": "c19059b5d4207e1f05cda562b3d54f5b6710986f",
+   "Y": "c19059b5d4207e1f05cda562b3d54f5b6710986f",
+   "E": "c19059b5d4207e1f05cda562b3d54f5b6710986f",
+   "M": "c19059b5d4207e1f05cda562b3d54f5b6710986f"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/network-scan.so",
+   "class": "common",
+   "B": "6a4ac046ba129979bbba624abed0bf6d4f44bed1",
+   "BE": "6a4ac046ba129979bbba624abed0bf6d4f44bed1",
+   "Y": "6a4ac046ba129979bbba624abed0bf6d4f44bed1",
+   "E": "6a4ac046ba129979bbba624abed0bf6d4f44bed1",
+   "M": "6a4ac046ba129979bbba624abed0bf6d4f44bed1"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/network_scan.go",
+   "class": "common",
+   "B": "2b46dcd64906c3fee08d058c91126bcf63db49de",
+   "BE": "2b46dcd64906c3fee08d058c91126bcf63db49de",
+   "Y": "2b46dcd64906c3fee08d058c91126bcf63db49de",
+   "E": "2b46dcd64906c3fee08d058c91126bcf63db49de",
+   "M": "2b46dcd64906c3fee08d058c91126bcf63db49de"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/network_scan_audit.go",
+   "class": "common",
+   "B": "95058d41f080cd8d4e304686cb509ac659e17e74",
+   "BE": "95058d41f080cd8d4e304686cb509ac659e17e74",
+   "Y": "95058d41f080cd8d4e304686cb509ac659e17e74",
+   "E": "95058d41f080cd8d4e304686cb509ac659e17e74",
+   "M": "95058d41f080cd8d4e304686cb509ac659e17e74"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/network_scan_budget_test.go",
+   "class": "common",
+   "B": "afdba4faed9fdfb3880e4f2ce64f34a9e060642c",
+   "BE": "afdba4faed9fdfb3880e4f2ce64f34a9e060642c",
+   "Y": "afdba4faed9fdfb3880e4f2ce64f34a9e060642c",
+   "E": "afdba4faed9fdfb3880e4f2ce64f34a9e060642c",
+   "M": "afdba4faed9fdfb3880e4f2ce64f34a9e060642c"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/network_scan_compat_test.go",
+   "class": "common",
+   "B": "80779bbfbd1b4859106642cdfd6b674b2c422fc0",
+   "BE": "80779bbfbd1b4859106642cdfd6b674b2c422fc0",
+   "Y": "80779bbfbd1b4859106642cdfd6b674b2c422fc0",
+   "E": "80779bbfbd1b4859106642cdfd6b674b2c422fc0",
+   "M": "80779bbfbd1b4859106642cdfd6b674b2c422fc0"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/network_scan_decode.go",
+   "class": "common",
+   "B": "7f63089445745642446ef2ba30905731f7c6e0c9",
+   "BE": "7f63089445745642446ef2ba30905731f7c6e0c9",
+   "Y": "7f63089445745642446ef2ba30905731f7c6e0c9",
+   "E": "7f63089445745642446ef2ba30905731f7c6e0c9",
+   "M": "7f63089445745642446ef2ba30905731f7c6e0c9"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/network_scan_native.go",
+   "class": "common",
+   "B": "10b158fd442c023279bab8f64cbdfee6fef1e1db",
+   "BE": "10b158fd442c023279bab8f64cbdfee6fef1e1db",
+   "Y": "10b158fd442c023279bab8f64cbdfee6fef1e1db",
+   "E": "10b158fd442c023279bab8f64cbdfee6fef1e1db",
+   "M": "10b158fd442c023279bab8f64cbdfee6fef1e1db"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/network_scan_native_test.go",
+   "class": "common",
+   "B": "a0bdf4f27a901689097e452744bdda2f46b27aff",
+   "BE": "a0bdf4f27a901689097e452744bdda2f46b27aff",
+   "Y": "a0bdf4f27a901689097e452744bdda2f46b27aff",
+   "E": "a0bdf4f27a901689097e452744bdda2f46b27aff",
+   "M": "a0bdf4f27a901689097e452744bdda2f46b27aff"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/network_scan_preflight_test.go",
+   "class": "common",
+   "B": "34d0931eaa79e7a1d30cde0a990a2dea4901fbf1",
+   "BE": "34d0931eaa79e7a1d30cde0a990a2dea4901fbf1",
+   "Y": "34d0931eaa79e7a1d30cde0a990a2dea4901fbf1",
+   "E": "34d0931eaa79e7a1d30cde0a990a2dea4901fbf1",
+   "M": "34d0931eaa79e7a1d30cde0a990a2dea4901fbf1"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/network_scan_test.go",
+   "class": "common",
+   "B": "fe0f7624461882ef1e0a8a5b88401afc6bd5db9f",
+   "BE": "fe0f7624461882ef1e0a8a5b88401afc6bd5db9f",
+   "Y": "fe0f7624461882ef1e0a8a5b88401afc6bd5db9f",
+   "E": "fe0f7624461882ef1e0a8a5b88401afc6bd5db9f",
+   "M": "fe0f7624461882ef1e0a8a5b88401afc6bd5db9f"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/network_scan_worker.go",
+   "class": "common",
+   "B": "fdb04dc99ff6ed39797f627ebe6748a6f874fb01",
+   "BE": "fdb04dc99ff6ed39797f627ebe6748a6f874fb01",
+   "Y": "fdb04dc99ff6ed39797f627ebe6748a6f874fb01",
+   "E": "fdb04dc99ff6ed39797f627ebe6748a6f874fb01",
+   "M": "fdb04dc99ff6ed39797f627ebe6748a6f874fb01"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/network_scan_worker_test.go",
+   "class": "common",
+   "B": "b854d52a2c12dd63d09093f0cc491eedd735e140",
+   "BE": "b854d52a2c12dd63d09093f0cc491eedd735e140",
+   "Y": "b854d52a2c12dd63d09093f0cc491eedd735e140",
+   "E": "b854d52a2c12dd63d09093f0cc491eedd735e140",
+   "M": "b854d52a2c12dd63d09093f0cc491eedd735e140"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/open_local.go",
+   "class": "common",
+   "B": "365461a2a5c5da9c59d1567bfcb269ff124269da",
+   "BE": "365461a2a5c5da9c59d1567bfcb269ff124269da",
+   "Y": "365461a2a5c5da9c59d1567bfcb269ff124269da",
+   "E": "365461a2a5c5da9c59d1567bfcb269ff124269da",
+   "M": "365461a2a5c5da9c59d1567bfcb269ff124269da"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/owned_status_test.go",
+   "class": "M-only",
+   "B": null,
+   "BE": null,
+   "Y": null,
+   "E": null,
+   "M": "b52e47226dee02b900b6594c936bd8ae07e88029"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/phy.go",
+   "class": "common",
+   "B": "878c13186795f131ced1a669b98cf254a61d555b",
+   "BE": "878c13186795f131ced1a669b98cf254a61d555b",
+   "Y": "878c13186795f131ced1a669b98cf254a61d555b",
+   "E": "878c13186795f131ced1a669b98cf254a61d555b",
+   "M": "878c13186795f131ced1a669b98cf254a61d555b"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/proc_other.go",
+   "class": "common",
+   "B": "897d736140f576082ac30b82f0e0ac94448f1cd4",
+   "BE": "897d736140f576082ac30b82f0e0ac94448f1cd4",
+   "Y": "897d736140f576082ac30b82f0e0ac94448f1cd4",
+   "E": "897d736140f576082ac30b82f0e0ac94448f1cd4",
+   "M": "897d736140f576082ac30b82f0e0ac94448f1cd4"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/proc_windows.go",
+   "class": "common",
+   "B": "e811f35a62d8aeae30a50783d06af50db6e9af22",
+   "BE": "e811f35a62d8aeae30a50783d06af50db6e9af22",
+   "Y": "e811f35a62d8aeae30a50783d06af50db6e9af22",
+   "E": "e811f35a62d8aeae30a50783d06af50db6e9af22",
+   "M": "e811f35a62d8aeae30a50783d06af50db6e9af22"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/reconnect_test.go",
+   "class": "common",
+   "B": "5be39b69302ae6f60464312c41dd601e6ccff8d8",
+   "BE": "5be39b69302ae6f60464312c41dd601e6ccff8d8",
+   "Y": "5be39b69302ae6f60464312c41dd601e6ccff8d8",
+   "E": "5be39b69302ae6f60464312c41dd601e6ccff8d8",
+   "M": "5be39b69302ae6f60464312c41dd601e6ccff8d8"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/refresh_test.go",
+   "class": "common",
+   "B": "c2023b54a00f8a779fbd61015aab1f1a35c24b16",
+   "BE": "c2023b54a00f8a779fbd61015aab1f1a35c24b16",
+   "Y": "c2023b54a00f8a779fbd61015aab1f1a35c24b16",
+   "E": "c2023b54a00f8a779fbd61015aab1f1a35c24b16",
+   "M": "c2023b54a00f8a779fbd61015aab1f1a35c24b16"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/sftp_setup.go",
+   "class": "common",
+   "B": "26d7041d6aec96e78b6a99e0f4cf93c1a106b510",
+   "BE": "26d7041d6aec96e78b6a99e0f4cf93c1a106b510",
+   "Y": "26d7041d6aec96e78b6a99e0f4cf93c1a106b510",
+   "E": "26d7041d6aec96e78b6a99e0f4cf93c1a106b510",
+   "M": "26d7041d6aec96e78b6a99e0f4cf93c1a106b510"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/sftp_setup_test.go",
+   "class": "common",
+   "B": "c8df1c86adbf786105b2c7fcf9e7944e54228334",
+   "BE": "c8df1c86adbf786105b2c7fcf9e7944e54228334",
+   "Y": "c8df1c86adbf786105b2c7fcf9e7944e54228334",
+   "E": "c8df1c86adbf786105b2c7fcf9e7944e54228334",
+   "M": "c8df1c86adbf786105b2c7fcf9e7944e54228334"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/ssh_path_test.go",
+   "class": "common",
+   "B": "64615f6813ecb8e6728d7a765c7313d5c0e7deea",
+   "BE": "64615f6813ecb8e6728d7a765c7313d5c0e7deea",
+   "Y": "64615f6813ecb8e6728d7a765c7313d5c0e7deea",
+   "E": "64615f6813ecb8e6728d7a765c7313d5c0e7deea",
+   "M": "64615f6813ecb8e6728d7a765c7313d5c0e7deea"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/ssh_session.go",
+   "class": "common",
+   "B": "3462ff3be893e8e08b3ef240786b5016edf8d07e",
+   "BE": "3462ff3be893e8e08b3ef240786b5016edf8d07e",
+   "Y": "3462ff3be893e8e08b3ef240786b5016edf8d07e",
+   "E": "3462ff3be893e8e08b3ef240786b5016edf8d07e",
+   "M": "3462ff3be893e8e08b3ef240786b5016edf8d07e"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/ssh_session_test.go",
+   "class": "common",
+   "B": "776cf5d8ec7aef16b6f870daa94dc0c9664143af",
+   "BE": "776cf5d8ec7aef16b6f870daa94dc0c9664143af",
+   "Y": "776cf5d8ec7aef16b6f870daa94dc0c9664143af",
+   "E": "776cf5d8ec7aef16b6f870daa94dc0c9664143af",
+   "M": "776cf5d8ec7aef16b6f870daa94dc0c9664143af"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/status.go",
+   "class": "common",
+   "B": "52a8e056d07e0aade8c9d7360945c365f67c7122",
+   "BE": "52a8e056d07e0aade8c9d7360945c365f67c7122",
+   "Y": "52a8e056d07e0aade8c9d7360945c365f67c7122",
+   "E": "52a8e056d07e0aade8c9d7360945c365f67c7122",
+   "M": "52a8e056d07e0aade8c9d7360945c365f67c7122"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/testdata.lock.json",
+   "class": "M-only",
+   "B": "21829dbb746ca5220ada09bc767ebd7a9b8748da",
+   "BE": "21829dbb746ca5220ada09bc767ebd7a9b8748da",
+   "Y": "21829dbb746ca5220ada09bc767ebd7a9b8748da",
+   "E": "21829dbb746ca5220ada09bc767ebd7a9b8748da",
+   "M": "30376ea3d5f037e0a84d09e058ba296d54f43f55"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/transport.go",
+   "class": "common",
+   "B": "5114d93380dd7cb086d1854408c61f8dfa19facd",
+   "BE": "5114d93380dd7cb086d1854408c61f8dfa19facd",
+   "Y": "5114d93380dd7cb086d1854408c61f8dfa19facd",
+   "E": "5114d93380dd7cb086d1854408c61f8dfa19facd",
+   "M": "5114d93380dd7cb086d1854408c61f8dfa19facd"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/transport_device.go",
+   "class": "common",
+   "B": "fd2b03de89af2515bc43541985e7e0de4b4a6488",
+   "BE": "fd2b03de89af2515bc43541985e7e0de4b4a6488",
+   "Y": "fd2b03de89af2515bc43541985e7e0de4b4a6488",
+   "E": "fd2b03de89af2515bc43541985e7e0de4b4a6488",
+   "M": "fd2b03de89af2515bc43541985e7e0de4b4a6488"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/ubus_local.go",
+   "class": "common",
+   "B": "1e25307e2bb7643992bcf6705f7dda8ef8e45531",
+   "BE": "1e25307e2bb7643992bcf6705f7dda8ef8e45531",
+   "Y": "1e25307e2bb7643992bcf6705f7dda8ef8e45531",
+   "E": "1e25307e2bb7643992bcf6705f7dda8ef8e45531",
+   "M": "1e25307e2bb7643992bcf6705f7dda8ef8e45531"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/usb_setup.go",
+   "class": "common",
+   "B": "8887f500c4d19a8a64e4878e457827cee7b31e74",
+   "BE": "8887f500c4d19a8a64e4878e457827cee7b31e74",
+   "Y": "8887f500c4d19a8a64e4878e457827cee7b31e74",
+   "E": "8887f500c4d19a8a64e4878e457827cee7b31e74",
+   "M": "8887f500c4d19a8a64e4878e457827cee7b31e74"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/usb_setup_test.go",
+   "class": "common",
+   "B": "2dcd6eb71e277c54aba6f09e3913629a8e875f1e",
+   "BE": "2dcd6eb71e277c54aba6f09e3913629a8e875f1e",
+   "Y": "2dcd6eb71e277c54aba6f09e3913629a8e875f1e",
+   "E": "2dcd6eb71e277c54aba6f09e3913629a8e875f1e",
+   "M": "2dcd6eb71e277c54aba6f09e3913629a8e875f1e"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/util.go",
+   "class": "common",
+   "B": "e657ddd796cec664fb7fe6348fb253d6825f7446",
+   "BE": "e657ddd796cec664fb7fe6348fb253d6825f7446",
+   "Y": "e657ddd796cec664fb7fe6348fb253d6825f7446",
+   "E": "e657ddd796cec664fb7fe6348fb253d6825f7446",
+   "M": "e657ddd796cec664fb7fe6348fb253d6825f7446"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/wl.go",
+   "class": "common",
+   "B": "5d8801cb09de07e502cc4e6d44b72f580d30e47b",
+   "BE": "5d8801cb09de07e502cc4e6d44b72f580d30e47b",
+   "Y": "5d8801cb09de07e502cc4e6d44b72f580d30e47b",
+   "E": "5d8801cb09de07e502cc4e6d44b72f580d30e47b",
+   "M": "5d8801cb09de07e502cc4e6d44b72f580d30e47b"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/wl_access.go",
+   "class": "common",
+   "B": "85c267054c3f7098ea2ee26ab730b3ca6fab0852",
+   "BE": "85c267054c3f7098ea2ee26ab730b3ca6fab0852",
+   "Y": "85c267054c3f7098ea2ee26ab730b3ca6fab0852",
+   "E": "85c267054c3f7098ea2ee26ab730b3ca6fab0852",
+   "M": "85c267054c3f7098ea2ee26ab730b3ca6fab0852"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/wl_cmd.go",
+   "class": "common",
+   "B": "cd93b7f55626074709c55c0a5b5f074eea20afd5",
+   "BE": "cd93b7f55626074709c55c0a5b5f074eea20afd5",
+   "Y": "cd93b7f55626074709c55c0a5b5f074eea20afd5",
+   "E": "cd93b7f55626074709c55c0a5b5f074eea20afd5",
+   "M": "cd93b7f55626074709c55c0a5b5f074eea20afd5"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/wl_integration_test.go",
+   "class": "common",
+   "B": "d9513a9bb1706996e75d7a17503c376556806cf5",
+   "BE": "d9513a9bb1706996e75d7a17503c376556806cf5",
+   "Y": "d9513a9bb1706996e75d7a17503c376556806cf5",
+   "E": "d9513a9bb1706996e75d7a17503c376556806cf5",
+   "M": "d9513a9bb1706996e75d7a17503c376556806cf5"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/wl_metadata_test.go",
+   "class": "common",
+   "B": "4222ce6756fe1da9697415c5084870cdab2522ee",
+   "BE": "4222ce6756fe1da9697415c5084870cdab2522ee",
+   "Y": "4222ce6756fe1da9697415c5084870cdab2522ee",
+   "E": "4222ce6756fe1da9697415c5084870cdab2522ee",
+   "M": "4222ce6756fe1da9697415c5084870cdab2522ee"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/wl_package.go",
+   "class": "common",
+   "B": "f9f2a66e32e318211c2594f31562022e551fee4b",
+   "BE": "f9f2a66e32e318211c2594f31562022e551fee4b",
+   "Y": "f9f2a66e32e318211c2594f31562022e551fee4b",
+   "E": "f9f2a66e32e318211c2594f31562022e551fee4b",
+   "M": "f9f2a66e32e318211c2594f31562022e551fee4b"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/wl_routes.go",
+   "class": "common",
+   "B": "c94612ef7405debb8e1a3c1ec08e18b861513ca3",
+   "BE": "c94612ef7405debb8e1a3c1ec08e18b861513ca3",
+   "Y": "c94612ef7405debb8e1a3c1ec08e18b861513ca3",
+   "E": "c94612ef7405debb8e1a3c1ec08e18b861513ca3",
+   "M": "c94612ef7405debb8e1a3c1ec08e18b861513ca3"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/wl_test.go",
+   "class": "common",
+   "B": "c97b794fdb680a69e5d50e1ecffa7165a0460fd4",
+   "BE": "c97b794fdb680a69e5d50e1ecffa7165a0460fd4",
+   "Y": "c97b794fdb680a69e5d50e1ecffa7165a0460fd4",
+   "E": "c97b794fdb680a69e5d50e1ecffa7165a0460fd4",
+   "M": "c97b794fdb680a69e5d50e1ecffa7165a0460fd4"
+  },
+  {
+   "path": "device/radio/engine/drivers/mc7510/wl_toggle.go",
+   "class": "common",
+   "B": "5911bd6244ad9267d079b76ddd7e0016e0ce8d21",
+   "BE": "5911bd6244ad9267d079b76ddd7e0016e0ce8d21",
+   "Y": "5911bd6244ad9267d079b76ddd7e0016e0ce8d21",
+   "E": "5911bd6244ad9267d079b76ddd7e0016e0ce8d21",
+   "M": "5911bd6244ad9267d079b76ddd7e0016e0ce8d21"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/access.go",
+   "class": "common",
+   "B": "d4e9e3b9bd48f213771633761a8a332869cbac34",
+   "BE": "d4e9e3b9bd48f213771633761a8a332869cbac34",
+   "Y": "d4e9e3b9bd48f213771633761a8a332869cbac34",
+   "E": "d4e9e3b9bd48f213771633761a8a332869cbac34",
+   "M": "d4e9e3b9bd48f213771633761a8a332869cbac34"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/access_common.go",
+   "class": "common",
+   "B": "3adf4160e4d9da49611053fa65856bed52a33cf5",
+   "BE": "3adf4160e4d9da49611053fa65856bed52a33cf5",
+   "Y": "3adf4160e4d9da49611053fa65856bed52a33cf5",
+   "E": "3adf4160e4d9da49611053fa65856bed52a33cf5",
+   "M": "3adf4160e4d9da49611053fa65856bed52a33cf5"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/access_test.go",
+   "class": "common",
+   "B": "ce252ad6a08a16baf85e16fecb2100e9dfa5e52d",
+   "BE": "ce252ad6a08a16baf85e16fecb2100e9dfa5e52d",
+   "Y": "ce252ad6a08a16baf85e16fecb2100e9dfa5e52d",
+   "E": "ce252ad6a08a16baf85e16fecb2100e9dfa5e52d",
+   "M": "ce252ad6a08a16baf85e16fecb2100e9dfa5e52d"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/at.go",
+   "class": "YE-only(Y=E)",
+   "B": "232c25a5684afcb6d678079bdcee1e95493261b3",
+   "BE": "a3b99ee6782785935559ff001c44a47d36bde6ff",
+   "Y": "a3b99ee6782785935559ff001c44a47d36bde6ff",
+   "E": "a3b99ee6782785935559ff001c44a47d36bde6ff",
+   "M": "232c25a5684afcb6d678079bdcee1e95493261b3"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/at_inherited_lock_test.go",
+   "class": "YE-only(Y=E)",
+   "B": null,
+   "BE": "eb136791f0e6ecef347eef770b1a8466de633cd3",
+   "Y": "eb136791f0e6ecef347eef770b1a8466de633cd3",
+   "E": "eb136791f0e6ecef347eef770b1a8466de633cd3",
+   "M": null
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/at_lock_test.go",
+   "class": "YE-only(Y=E)",
+   "B": null,
+   "BE": "1798164491b82cdb4bf1cc73e79d62cb7ce48461",
+   "Y": "1798164491b82cdb4bf1cc73e79d62cb7ce48461",
+   "E": "1798164491b82cdb4bf1cc73e79d62cb7ce48461",
+   "M": null
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/auth.go",
+   "class": "common",
+   "B": "49e13f85035ffcb996d3309b33fe92583a8822ba",
+   "BE": "49e13f85035ffcb996d3309b33fe92583a8822ba",
+   "Y": "49e13f85035ffcb996d3309b33fe92583a8822ba",
+   "E": "49e13f85035ffcb996d3309b33fe92583a8822ba",
+   "M": "49e13f85035ffcb996d3309b33fe92583a8822ba"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/backup.go",
+   "class": "common",
+   "B": "021c18f22c87cdcfb5467a8797a09c0f7dfb0fd4",
+   "BE": "021c18f22c87cdcfb5467a8797a09c0f7dfb0fd4",
+   "Y": "021c18f22c87cdcfb5467a8797a09c0f7dfb0fd4",
+   "E": "021c18f22c87cdcfb5467a8797a09c0f7dfb0fd4",
+   "M": "021c18f22c87cdcfb5467a8797a09c0f7dfb0fd4"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/backup_device.go",
+   "class": "common",
+   "B": "762abb2ff5be5f567685e14bca606bfb67fb9ffc",
+   "BE": "762abb2ff5be5f567685e14bca606bfb67fb9ffc",
+   "Y": "762abb2ff5be5f567685e14bca606bfb67fb9ffc",
+   "E": "762abb2ff5be5f567685e14bca606bfb67fb9ffc",
+   "M": "762abb2ff5be5f567685e14bca606bfb67fb9ffc"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/backup_test.go",
+   "class": "common",
+   "B": "e68f64c6d1b8eb105f8a94e53349eda0a2e6a2c0",
+   "BE": "e68f64c6d1b8eb105f8a94e53349eda0a2e6a2c0",
+   "Y": "e68f64c6d1b8eb105f8a94e53349eda0a2e6a2c0",
+   "E": "e68f64c6d1b8eb105f8a94e53349eda0a2e6a2c0",
+   "M": "e68f64c6d1b8eb105f8a94e53349eda0a2e6a2c0"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/bands.go",
+   "class": "common",
+   "B": "a5625ee6c7b6999abe432aee1ad7f8dde2bf5d53",
+   "BE": "a5625ee6c7b6999abe432aee1ad7f8dde2bf5d53",
+   "Y": "a5625ee6c7b6999abe432aee1ad7f8dde2bf5d53",
+   "E": "a5625ee6c7b6999abe432aee1ad7f8dde2bf5d53",
+   "M": "a5625ee6c7b6999abe432aee1ad7f8dde2bf5d53"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/bootstrap/LICENSE.dropbear",
+   "class": "common",
+   "B": "a3edf7dbb7ef452a5d529eed8dbaa6ad954dfff2",
+   "BE": "a3edf7dbb7ef452a5d529eed8dbaa6ad954dfff2",
+   "Y": "a3edf7dbb7ef452a5d529eed8dbaa6ad954dfff2",
+   "E": "a3edf7dbb7ef452a5d529eed8dbaa6ad954dfff2",
+   "M": "a3edf7dbb7ef452a5d529eed8dbaa6ad954dfff2"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/bootstrap/LICENSE.openssh",
+   "class": "common",
+   "B": "aeb3017e76c6ca6a53337dfb4af2f434e1628568",
+   "BE": "aeb3017e76c6ca6a53337dfb4af2f434e1628568",
+   "Y": "aeb3017e76c6ca6a53337dfb4af2f434e1628568",
+   "E": "aeb3017e76c6ca6a53337dfb4af2f434e1628568",
+   "M": "aeb3017e76c6ca6a53337dfb4af2f434e1628568"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/bootstrap/dropbear",
+   "class": "common",
+   "B": "e1b40ef42926ba7e0aa155d36045a7b0151814cf",
+   "BE": "e1b40ef42926ba7e0aa155d36045a7b0151814cf",
+   "Y": "e1b40ef42926ba7e0aa155d36045a7b0151814cf",
+   "E": "e1b40ef42926ba7e0aa155d36045a7b0151814cf",
+   "M": "e1b40ef42926ba7e0aa155d36045a7b0151814cf"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/bootstrap/dropbearkey",
+   "class": "common",
+   "B": "27557ac749138795841965b7a9444f5bcdb1268d",
+   "BE": "27557ac749138795841965b7a9444f5bcdb1268d",
+   "Y": "27557ac749138795841965b7a9444f5bcdb1268d",
+   "E": "27557ac749138795841965b7a9444f5bcdb1268d",
+   "M": "27557ac749138795841965b7a9444f5bcdb1268d"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/bootstrap/rc.local.tmpl",
+   "class": "common",
+   "B": "cd37c955e8a8680c9fa1bdcbe46f6a2680ebb9f2",
+   "BE": "cd37c955e8a8680c9fa1bdcbe46f6a2680ebb9f2",
+   "Y": "cd37c955e8a8680c9fa1bdcbe46f6a2680ebb9f2",
+   "E": "cd37c955e8a8680c9fa1bdcbe46f6a2680ebb9f2",
+   "M": "cd37c955e8a8680c9fa1bdcbe46f6a2680ebb9f2"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/bootstrap/sftp-server",
+   "class": "common",
+   "B": "bbcd3b913bc78ae391658d8ea2bc6222d50df1d8",
+   "BE": "bbcd3b913bc78ae391658d8ea2bc6222d50df1d8",
+   "Y": "bbcd3b913bc78ae391658d8ea2bc6222d50df1d8",
+   "E": "bbcd3b913bc78ae391658d8ea2bc6222d50df1d8",
+   "M": "bbcd3b913bc78ae391658d8ea2bc6222d50df1d8"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/bootstrap/y5-ssh.init",
+   "class": "common",
+   "B": "fe11f4e495633cf0d2f7559337b4581231626724",
+   "BE": "fe11f4e495633cf0d2f7559337b4581231626724",
+   "Y": "fe11f4e495633cf0d2f7559337b4581231626724",
+   "E": "fe11f4e495633cf0d2f7559337b4581231626724",
+   "M": "fe11f4e495633cf0d2f7559337b4581231626724"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/carriers.go",
+   "class": "common",
+   "B": "15a4292bf5fe8a7a3ca015135425ed1cc702e5b0",
+   "BE": "15a4292bf5fe8a7a3ca015135425ed1cc702e5b0",
+   "Y": "15a4292bf5fe8a7a3ca015135425ed1cc702e5b0",
+   "E": "15a4292bf5fe8a7a3ca015135425ed1cc702e5b0",
+   "M": "15a4292bf5fe8a7a3ca015135425ed1cc702e5b0"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/cell-list-lock.aarch64",
+   "class": "YE-only(E-only)",
+   "B": "1284cc95f9cefa6a5eba673ee0607b18e5184c65",
+   "BE": "1284cc95f9cefa6a5eba673ee0607b18e5184c65",
+   "Y": "1284cc95f9cefa6a5eba673ee0607b18e5184c65",
+   "E": "65f3dd8fa80aac83fb4abe2c027f99456451fb18",
+   "M": "1284cc95f9cefa6a5eba673ee0607b18e5184c65"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/cell.go",
+   "class": "common",
+   "B": "10f2b5e5e53d93643b620f831a85206065d76376",
+   "BE": "10f2b5e5e53d93643b620f831a85206065d76376",
+   "Y": "10f2b5e5e53d93643b620f831a85206065d76376",
+   "E": "10f2b5e5e53d93643b620f831a85206065d76376",
+   "M": "10f2b5e5e53d93643b620f831a85206065d76376"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/cell_list_lock.go",
+   "class": "YE-only(E-only)",
+   "B": "e18c2a62339b952885016db82dce71560b2a0c1f",
+   "BE": "e18c2a62339b952885016db82dce71560b2a0c1f",
+   "Y": "e18c2a62339b952885016db82dce71560b2a0c1f",
+   "E": "200aa81013e21f56dcb181f079734947a4eb5e72",
+   "M": "e18c2a62339b952885016db82dce71560b2a0c1f"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/cell_list_lock_test.go",
+   "class": "common",
+   "B": "752be5a187cb824b5f0dfef3faba241921ed903f",
+   "BE": "752be5a187cb824b5f0dfef3faba241921ed903f",
+   "Y": "752be5a187cb824b5f0dfef3faba241921ed903f",
+   "E": "752be5a187cb824b5f0dfef3faba241921ed903f",
+   "M": "752be5a187cb824b5f0dfef3faba241921ed903f"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/cli.go",
+   "class": "common",
+   "B": "f5a566f459a4ba2c7c568b2bb6d19932b82f1cef",
+   "BE": "f5a566f459a4ba2c7c568b2bb6d19932b82f1cef",
+   "Y": "f5a566f459a4ba2c7c568b2bb6d19932b82f1cef",
+   "E": "f5a566f459a4ba2c7c568b2bb6d19932b82f1cef",
+   "M": "f5a566f459a4ba2c7c568b2bb6d19932b82f1cef"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/cli_device.go",
+   "class": "common",
+   "B": "57bc81e072d634938bddb4f47b1a965596452c6f",
+   "BE": "57bc81e072d634938bddb4f47b1a965596452c6f",
+   "Y": "57bc81e072d634938bddb4f47b1a965596452c6f",
+   "E": "57bc81e072d634938bddb4f47b1a965596452c6f",
+   "M": "57bc81e072d634938bddb4f47b1a965596452c6f"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/client.go",
+   "class": "common",
+   "B": "e1ce781b91b606a89ff9452212ddb7447e49b0b6",
+   "BE": "e1ce781b91b606a89ff9452212ddb7447e49b0b6",
+   "Y": "e1ce781b91b606a89ff9452212ddb7447e49b0b6",
+   "E": "e1ce781b91b606a89ff9452212ddb7447e49b0b6",
+   "M": "e1ce781b91b606a89ff9452212ddb7447e49b0b6"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/config.go",
+   "class": "common",
+   "B": "bb662d693df28976b22175edff760cc387d2332d",
+   "BE": "bb662d693df28976b22175edff760cc387d2332d",
+   "Y": "bb662d693df28976b22175edff760cc387d2332d",
+   "E": "bb662d693df28976b22175edff760cc387d2332d",
+   "M": "bb662d693df28976b22175edff760cc387d2332d"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/device_jobs.go",
+   "class": "common",
+   "B": "f7a5a800f1535115be935d5717d63e11b403ae03",
+   "BE": "f7a5a800f1535115be935d5717d63e11b403ae03",
+   "Y": "f7a5a800f1535115be935d5717d63e11b403ae03",
+   "E": "f7a5a800f1535115be935d5717d63e11b403ae03",
+   "M": "f7a5a800f1535115be935d5717d63e11b403ae03"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/device_jobs_test.go",
+   "class": "common",
+   "B": "9251eb71a1de18e76311ec48b38a71f80c849d8f",
+   "BE": "9251eb71a1de18e76311ec48b38a71f80c849d8f",
+   "Y": "9251eb71a1de18e76311ec48b38a71f80c849d8f",
+   "E": "9251eb71a1de18e76311ec48b38a71f80c849d8f",
+   "M": "9251eb71a1de18e76311ec48b38a71f80c849d8f"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/driver.go",
+   "class": "common",
+   "B": "c1745381d106a56476cc1f46d295a9daa84a07b7",
+   "BE": "c1745381d106a56476cc1f46d295a9daa84a07b7",
+   "Y": "c1745381d106a56476cc1f46d295a9daa84a07b7",
+   "E": "c1745381d106a56476cc1f46d295a9daa84a07b7",
+   "M": "c1745381d106a56476cc1f46d295a9daa84a07b7"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/mipc-neighbours.aarch64",
+   "class": "common",
+   "B": "0a23fe00b7b49d9792d6d460062784a28611e1fa",
+   "BE": "0a23fe00b7b49d9792d6d460062784a28611e1fa",
+   "Y": "0a23fe00b7b49d9792d6d460062784a28611e1fa",
+   "E": "0a23fe00b7b49d9792d6d460062784a28611e1fa",
+   "M": "0a23fe00b7b49d9792d6d460062784a28611e1fa"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/modem/build-cell-list-lock.sh",
+   "class": "common",
+   "B": "835c3218801bc69e007f044fb4fba85961181a77",
+   "BE": "835c3218801bc69e007f044fb4fba85961181a77",
+   "Y": "835c3218801bc69e007f044fb4fba85961181a77",
+   "E": "835c3218801bc69e007f044fb4fba85961181a77",
+   "M": "835c3218801bc69e007f044fb4fba85961181a77"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/modem/build-network-scan.sh",
+   "class": "common",
+   "B": "0ab92630b49462251c382b12427c01a4d21da021",
+   "BE": "0ab92630b49462251c382b12427c01a4d21da021",
+   "Y": "0ab92630b49462251c382b12427c01a4d21da021",
+   "E": "0ab92630b49462251c382b12427c01a4d21da021",
+   "M": "0ab92630b49462251c382b12427c01a4d21da021"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/modem/build.sh",
+   "class": "common",
+   "B": "c5e0759894f30a941058c3d997d2a937be3a047e",
+   "BE": "c5e0759894f30a941058c3d997d2a937be3a047e",
+   "Y": "c5e0759894f30a941058c3d997d2a937be3a047e",
+   "E": "c5e0759894f30a941058c3d997d2a937be3a047e",
+   "M": "c5e0759894f30a941058c3d997d2a937be3a047e"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/modem/cell-list-lock.c",
+   "class": "YE-only(E-only)",
+   "B": "e32a3f0c6bfcfc7c71fca86f59d6db2b438f7a0b",
+   "BE": "e32a3f0c6bfcfc7c71fca86f59d6db2b438f7a0b",
+   "Y": "e32a3f0c6bfcfc7c71fca86f59d6db2b438f7a0b",
+   "E": "759f7de6f705c6df9c87c7adb70dee56488a59f4",
+   "M": "e32a3f0c6bfcfc7c71fca86f59d6db2b438f7a0b"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/modem/mipc-neighbours.aarch64",
+   "class": "common",
+   "B": "0a23fe00b7b49d9792d6d460062784a28611e1fa",
+   "BE": "0a23fe00b7b49d9792d6d460062784a28611e1fa",
+   "Y": "0a23fe00b7b49d9792d6d460062784a28611e1fa",
+   "E": "0a23fe00b7b49d9792d6d460062784a28611e1fa",
+   "M": "0a23fe00b7b49d9792d6d460062784a28611e1fa"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/modem/mipc-neighbours.c",
+   "class": "common",
+   "B": "7681580a4cfd3701bd7dc955564e28e370f9f733",
+   "BE": "7681580a4cfd3701bd7dc955564e28e370f9f733",
+   "Y": "7681580a4cfd3701bd7dc955564e28e370f9f733",
+   "E": "7681580a4cfd3701bd7dc955564e28e370f9f733",
+   "M": "7681580a4cfd3701bd7dc955564e28e370f9f733"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/modem/mipc-probe.c",
+   "class": "common",
+   "B": "aee1faa05199dd6637043e470884bc9cc5da77cb",
+   "BE": "aee1faa05199dd6637043e470884bc9cc5da77cb",
+   "Y": "aee1faa05199dd6637043e470884bc9cc5da77cb",
+   "E": "aee1faa05199dd6637043e470884bc9cc5da77cb",
+   "M": "aee1faa05199dd6637043e470884bc9cc5da77cb"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/modem/network-scan-native.c",
+   "class": "common",
+   "B": "97ef0f91ce14664a74cd595b9099f9c60a21b46a",
+   "BE": "97ef0f91ce14664a74cd595b9099f9c60a21b46a",
+   "Y": "97ef0f91ce14664a74cd595b9099f9c60a21b46a",
+   "E": "97ef0f91ce14664a74cd595b9099f9c60a21b46a",
+   "M": "97ef0f91ce14664a74cd595b9099f9c60a21b46a"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/modem/network-scan.c",
+   "class": "YE-only(E-only)",
+   "B": "13e003e7b8b076ec4eafd350aca66a6b59af7a5a",
+   "BE": "13e003e7b8b076ec4eafd350aca66a6b59af7a5a",
+   "Y": "13e003e7b8b076ec4eafd350aca66a6b59af7a5a",
+   "E": "7a860e8605b25ec3745841655066fd68f0656535",
+   "M": "13e003e7b8b076ec4eafd350aca66a6b59af7a5a"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/modem/stub/mipc_stub.c",
+   "class": "common",
+   "B": "809a0b29a7c38e1feff28fcb83d0fd99e2e692ec",
+   "BE": "809a0b29a7c38e1feff28fcb83d0fd99e2e692ec",
+   "Y": "809a0b29a7c38e1feff28fcb83d0fd99e2e692ec",
+   "E": "809a0b29a7c38e1feff28fcb83d0fd99e2e692ec",
+   "M": "809a0b29a7c38e1feff28fcb83d0fd99e2e692ec"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/modem/test-network-scan-native.py",
+   "class": "common",
+   "B": "50e1b0f436ba385089c5ba0bbe573f8bbd1caf7d",
+   "BE": "50e1b0f436ba385089c5ba0bbe573f8bbd1caf7d",
+   "Y": "50e1b0f436ba385089c5ba0bbe573f8bbd1caf7d",
+   "E": "50e1b0f436ba385089c5ba0bbe573f8bbd1caf7d",
+   "M": "50e1b0f436ba385089c5ba0bbe573f8bbd1caf7d"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/modem/test-network-scan.py",
+   "class": "common",
+   "B": "0081e2e932476eec4b0b9954cc62a0e4be5bf481",
+   "BE": "0081e2e932476eec4b0b9954cc62a0e4be5bf481",
+   "Y": "0081e2e932476eec4b0b9954cc62a0e4be5bf481",
+   "E": "0081e2e932476eec4b0b9954cc62a0e4be5bf481",
+   "M": "0081e2e932476eec4b0b9954cc62a0e4be5bf481"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/native_radio_device.go",
+   "class": "common",
+   "B": "4c6a58e287698ed52c154a905f69e1284683467e",
+   "BE": "4c6a58e287698ed52c154a905f69e1284683467e",
+   "Y": "4c6a58e287698ed52c154a905f69e1284683467e",
+   "E": "4c6a58e287698ed52c154a905f69e1284683467e",
+   "M": "4c6a58e287698ed52c154a905f69e1284683467e"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/native_radio_device_test.go",
+   "class": "common",
+   "B": "0acadca2b649d012d0ed4072d388581aa3715daa",
+   "BE": "0acadca2b649d012d0ed4072d388581aa3715daa",
+   "Y": "0acadca2b649d012d0ed4072d388581aa3715daa",
+   "E": "0acadca2b649d012d0ed4072d388581aa3715daa",
+   "M": "0acadca2b649d012d0ed4072d388581aa3715daa"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/neighbours.go",
+   "class": "common",
+   "B": "c08f3f51afdfd5e0aa3078d0da7153ae289d4e6f",
+   "BE": "c08f3f51afdfd5e0aa3078d0da7153ae289d4e6f",
+   "Y": "c08f3f51afdfd5e0aa3078d0da7153ae289d4e6f",
+   "E": "c08f3f51afdfd5e0aa3078d0da7153ae289d4e6f",
+   "M": "c08f3f51afdfd5e0aa3078d0da7153ae289d4e6f"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/network-scan-native.aarch64",
+   "class": "common",
+   "B": "cba75744e0deb13a00f36d30b82ae712b115ab28",
+   "BE": "cba75744e0deb13a00f36d30b82ae712b115ab28",
+   "Y": "cba75744e0deb13a00f36d30b82ae712b115ab28",
+   "E": "cba75744e0deb13a00f36d30b82ae712b115ab28",
+   "M": "cba75744e0deb13a00f36d30b82ae712b115ab28"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/network-scan.aarch64",
+   "class": "YE-only(E-only)",
+   "B": "3169b27825ea6f760bbab0bfc2a243d4d847dd9f",
+   "BE": "3169b27825ea6f760bbab0bfc2a243d4d847dd9f",
+   "Y": "3169b27825ea6f760bbab0bfc2a243d4d847dd9f",
+   "E": "d291052519344ca8fc0eca5da1a49fd18ba22fed",
+   "M": "3169b27825ea6f760bbab0bfc2a243d4d847dd9f"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/network_scan.go",
+   "class": "YE-only(E-only)",
+   "B": "0ffc110d37eb6f7a3057b3d81858431464767613",
+   "BE": "0ffc110d37eb6f7a3057b3d81858431464767613",
+   "Y": "0ffc110d37eb6f7a3057b3d81858431464767613",
+   "E": "30faa678950519378bcb1373f9c3ac1c3d2d4bb7",
+   "M": "0ffc110d37eb6f7a3057b3d81858431464767613"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/network_scan_accumulate_test.go",
+   "class": "common",
+   "B": "02e3805e8cdd14500446a274b370ad2e5b23ebc5",
+   "BE": "02e3805e8cdd14500446a274b370ad2e5b23ebc5",
+   "Y": "02e3805e8cdd14500446a274b370ad2e5b23ebc5",
+   "E": "02e3805e8cdd14500446a274b370ad2e5b23ebc5",
+   "M": "02e3805e8cdd14500446a274b370ad2e5b23ebc5"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/network_scan_native.go",
+   "class": "common",
+   "B": "337a91070e63471e92f7c358e1a8d9ad05523f07",
+   "BE": "337a91070e63471e92f7c358e1a8d9ad05523f07",
+   "Y": "337a91070e63471e92f7c358e1a8d9ad05523f07",
+   "E": "337a91070e63471e92f7c358e1a8d9ad05523f07",
+   "M": "337a91070e63471e92f7c358e1a8d9ad05523f07"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/network_scan_native_test.go",
+   "class": "common",
+   "B": "86051e22cc0fca317c6fbd60681757fc20ad20b3",
+   "BE": "86051e22cc0fca317c6fbd60681757fc20ad20b3",
+   "Y": "86051e22cc0fca317c6fbd60681757fc20ad20b3",
+   "E": "86051e22cc0fca317c6fbd60681757fc20ad20b3",
+   "M": "86051e22cc0fca317c6fbd60681757fc20ad20b3"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/network_scan_survey_test.go",
+   "class": "YE-only(E-only)",
+   "B": "0b549e6efec332c09d611c6aa1fe6b287bebea99",
+   "BE": "0b549e6efec332c09d611c6aa1fe6b287bebea99",
+   "Y": "0b549e6efec332c09d611c6aa1fe6b287bebea99",
+   "E": "d505b74d1db08dd3f11aa32b07684d3ce49b5053",
+   "M": "0b549e6efec332c09d611c6aa1fe6b287bebea99"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/network_scan_test.go",
+   "class": "common",
+   "B": "2eca5afdded32710caf85785d0376bbc8052ce43",
+   "BE": "2eca5afdded32710caf85785d0376bbc8052ce43",
+   "Y": "2eca5afdded32710caf85785d0376bbc8052ce43",
+   "E": "2eca5afdded32710caf85785d0376bbc8052ce43",
+   "M": "2eca5afdded32710caf85785d0376bbc8052ce43"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/open_local.go",
+   "class": "common",
+   "B": "90d97abc630d80f7338a389b5e85b0a0f79392a9",
+   "BE": "90d97abc630d80f7338a389b5e85b0a0f79392a9",
+   "Y": "90d97abc630d80f7338a389b5e85b0a0f79392a9",
+   "E": "90d97abc630d80f7338a389b5e85b0a0f79392a9",
+   "M": "90d97abc630d80f7338a389b5e85b0a0f79392a9"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/proc_other.go",
+   "class": "common",
+   "B": "ee73ec900d9e9d19055a0048f66bd4714cc2b2c0",
+   "BE": "ee73ec900d9e9d19055a0048f66bd4714cc2b2c0",
+   "Y": "ee73ec900d9e9d19055a0048f66bd4714cc2b2c0",
+   "E": "ee73ec900d9e9d19055a0048f66bd4714cc2b2c0",
+   "M": "ee73ec900d9e9d19055a0048f66bd4714cc2b2c0"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/proc_windows.go",
+   "class": "common",
+   "B": "b68779b93a6785a05782507856b452661dd21e41",
+   "BE": "b68779b93a6785a05782507856b452661dd21e41",
+   "Y": "b68779b93a6785a05782507856b452661dd21e41",
+   "E": "b68779b93a6785a05782507856b452661dd21e41",
+   "M": "b68779b93a6785a05782507856b452661dd21e41"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/reconcile_desktop.go",
+   "class": "common",
+   "B": "0956da90248f4761369871237c7a1ce2b2bd0b16",
+   "BE": "0956da90248f4761369871237c7a1ce2b2bd0b16",
+   "Y": "0956da90248f4761369871237c7a1ce2b2bd0b16",
+   "E": "0956da90248f4761369871237c7a1ce2b2bd0b16",
+   "M": "0956da90248f4761369871237c7a1ce2b2bd0b16"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/reconcile_device.go",
+   "class": "common",
+   "B": "f68a88170d2838ae3993f488ed93df5d118413ab",
+   "BE": "f68a88170d2838ae3993f488ed93df5d118413ab",
+   "Y": "f68a88170d2838ae3993f488ed93df5d118413ab",
+   "E": "f68a88170d2838ae3993f488ed93df5d118413ab",
+   "M": "f68a88170d2838ae3993f488ed93df5d118413ab"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/routes.go",
+   "class": "common",
+   "B": "2ca1f064d0a2aea39904a4c9153a5ec8ca4e88a0",
+   "BE": "2ca1f064d0a2aea39904a4c9153a5ec8ca4e88a0",
+   "Y": "2ca1f064d0a2aea39904a4c9153a5ec8ca4e88a0",
+   "E": "2ca1f064d0a2aea39904a4c9153a5ec8ca4e88a0",
+   "M": "2ca1f064d0a2aea39904a4c9153a5ec8ca4e88a0"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/routes_access.go",
+   "class": "common",
+   "B": "9ba48f41498ad96e854324fdd4b3ee20b46b9054",
+   "BE": "9ba48f41498ad96e854324fdd4b3ee20b46b9054",
+   "Y": "9ba48f41498ad96e854324fdd4b3ee20b46b9054",
+   "E": "9ba48f41498ad96e854324fdd4b3ee20b46b9054",
+   "M": "9ba48f41498ad96e854324fdd4b3ee20b46b9054"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/routes_access_device.go",
+   "class": "common",
+   "B": "2cf7cf1f44be901a8872e26062345deb49aab3a6",
+   "BE": "2cf7cf1f44be901a8872e26062345deb49aab3a6",
+   "Y": "2cf7cf1f44be901a8872e26062345deb49aab3a6",
+   "E": "2cf7cf1f44be901a8872e26062345deb49aab3a6",
+   "M": "2cf7cf1f44be901a8872e26062345deb49aab3a6"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/rxpaths.go",
+   "class": "common",
+   "B": "35030553602ed943919ce774b2cff3c64426aed7",
+   "BE": "35030553602ed943919ce774b2cff3c64426aed7",
+   "Y": "35030553602ed943919ce774b2cff3c64426aed7",
+   "E": "35030553602ed943919ce774b2cff3c64426aed7",
+   "M": "35030553602ed943919ce774b2cff3c64426aed7"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/rxpaths_test.go",
+   "class": "common",
+   "B": "cae38b709a76d885fb7e5101bb345d5c449854af",
+   "BE": "cae38b709a76d885fb7e5101bb345d5c449854af",
+   "Y": "cae38b709a76d885fb7e5101bb345d5c449854af",
+   "E": "cae38b709a76d885fb7e5101bb345d5c449854af",
+   "M": "cae38b709a76d885fb7e5101bb345d5c449854af"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/sdk_profile_test.go",
+   "class": "YE-only(E-only)",
+   "B": null,
+   "BE": null,
+   "Y": null,
+   "E": "38f4874a5c2fcdb8b36ead20fec45f55c5e71349",
+   "M": null
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/status.go",
+   "class": "common",
+   "B": "93fd4748f41d9c7a20d0912f22891f9bc3496447",
+   "BE": "93fd4748f41d9c7a20d0912f22891f9bc3496447",
+   "Y": "93fd4748f41d9c7a20d0912f22891f9bc3496447",
+   "E": "93fd4748f41d9c7a20d0912f22891f9bc3496447",
+   "M": "93fd4748f41d9c7a20d0912f22891f9bc3496447"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/status_full.go",
+   "class": "common",
+   "B": "a43d4a34815e38f3733d9dfc3eb61277221bcbcf",
+   "BE": "a43d4a34815e38f3733d9dfc3eb61277221bcbcf",
+   "Y": "a43d4a34815e38f3733d9dfc3eb61277221bcbcf",
+   "E": "a43d4a34815e38f3733d9dfc3eb61277221bcbcf",
+   "M": "a43d4a34815e38f3733d9dfc3eb61277221bcbcf"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/testdata/scan/README.md",
+   "class": "common",
+   "B": "1b7b248e8c10a2261f1ac0ee8e98c6529f69f73f",
+   "BE": "1b7b248e8c10a2261f1ac0ee8e98c6529f69f73f",
+   "Y": "1b7b248e8c10a2261f1ac0ee8e98c6529f69f73f",
+   "E": "1b7b248e8c10a2261f1ac0ee8e98c6529f69f73f",
+   "M": "1b7b248e8c10a2261f1ac0ee8e98c6529f69f73f"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/testdata/scan/failed.bin",
+   "class": "common",
+   "B": "82a8f82c78db29490d4f7e1fdbcd3e2cbcd80a50",
+   "BE": "82a8f82c78db29490d4f7e1fdbcd3e2cbcd80a50",
+   "Y": "82a8f82c78db29490d4f7e1fdbcd3e2cbcd80a50",
+   "E": "82a8f82c78db29490d4f7e1fdbcd3e2cbcd80a50",
+   "M": "82a8f82c78db29490d4f7e1fdbcd3e2cbcd80a50"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/testdata/scan/lte-partial.bin",
+   "class": "common",
+   "B": "a3981f0191a0fce86f6f98365b0d8c471d1e0d18",
+   "BE": "a3981f0191a0fce86f6f98365b0d8c471d1e0d18",
+   "Y": "a3981f0191a0fce86f6f98365b0d8c471d1e0d18",
+   "E": "a3981f0191a0fce86f6f98365b0d8c471d1e0d18",
+   "M": "a3981f0191a0fce86f6f98365b0d8c471d1e0d18"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/testdata/scan/native/native-both-all-20261015T091634Z.bin",
+   "class": "common",
+   "B": "eeac582b79d9ae14bfccdefa2bbd4f1399d0206c",
+   "BE": "eeac582b79d9ae14bfccdefa2bbd4f1399d0206c",
+   "Y": "eeac582b79d9ae14bfccdefa2bbd4f1399d0206c",
+   "E": "eeac582b79d9ae14bfccdefa2bbd4f1399d0206c",
+   "M": "eeac582b79d9ae14bfccdefa2bbd4f1399d0206c"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/testdata/scan/native/native-both-configured-20261015T091149Z.bin",
+   "class": "common",
+   "B": "7c93d24418e0a8fc94c1c8426ebde3fde439520b",
+   "BE": "7c93d24418e0a8fc94c1c8426ebde3fde439520b",
+   "Y": "7c93d24418e0a8fc94c1c8426ebde3fde439520b",
+   "E": "7c93d24418e0a8fc94c1c8426ebde3fde439520b",
+   "M": "7c93d24418e0a8fc94c1c8426ebde3fde439520b"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/testdata/scan/native/native-both-configured-20261015T091427Z.bin",
+   "class": "common",
+   "B": "5f3f4ae28e2a686609cd92a777a96ffde754ea1f",
+   "BE": "5f3f4ae28e2a686609cd92a777a96ffde754ea1f",
+   "Y": "5f3f4ae28e2a686609cd92a777a96ffde754ea1f",
+   "E": "5f3f4ae28e2a686609cd92a777a96ffde754ea1f",
+   "M": "5f3f4ae28e2a686609cd92a777a96ffde754ea1f"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/testdata/scan/native/native-nr-28-20261015T015805Z.bin",
+   "class": "common",
+   "B": "302df79ed6f918cf67eff3cc72af3d4606777358",
+   "BE": "302df79ed6f918cf67eff3cc72af3d4606777358",
+   "Y": "302df79ed6f918cf67eff3cc72af3d4606777358",
+   "E": "302df79ed6f918cf67eff3cc72af3d4606777358",
+   "M": "302df79ed6f918cf67eff3cc72af3d4606777358"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/testdata/scan/native/native-nr-28-78-20261015T014815Z.bin",
+   "class": "common",
+   "B": "97b5d4c749a6a8afba43859589b333ea25c1f3ab",
+   "BE": "97b5d4c749a6a8afba43859589b333ea25c1f3ab",
+   "Y": "97b5d4c749a6a8afba43859589b333ea25c1f3ab",
+   "E": "97b5d4c749a6a8afba43859589b333ea25c1f3ab",
+   "M": "97b5d4c749a6a8afba43859589b333ea25c1f3ab"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/testdata/scan/native/native-nr-all-20261015T015027Z.bin",
+   "class": "common",
+   "B": "514438ecdb7d556445ed74fb61c024d0c0e35f54",
+   "BE": "514438ecdb7d556445ed74fb61c024d0c0e35f54",
+   "Y": "514438ecdb7d556445ed74fb61c024d0c0e35f54",
+   "E": "514438ecdb7d556445ed74fb61c024d0c0e35f54",
+   "M": "514438ecdb7d556445ed74fb61c024d0c0e35f54"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/testdata/scan/native/native-nr-configured-20261015T015534Z.bin",
+   "class": "common",
+   "B": "514438ecdb7d556445ed74fb61c024d0c0e35f54",
+   "BE": "514438ecdb7d556445ed74fb61c024d0c0e35f54",
+   "Y": "514438ecdb7d556445ed74fb61c024d0c0e35f54",
+   "E": "514438ecdb7d556445ed74fb61c024d0c0e35f54",
+   "M": "514438ecdb7d556445ed74fb61c024d0c0e35f54"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/testdata/scan/native/native-nr-configured-20261015T084038Z.bin",
+   "class": "common",
+   "B": "0be0e91cacac0ee5b6db7e8b4a57565a2a5d2e4d",
+   "BE": "0be0e91cacac0ee5b6db7e8b4a57565a2a5d2e4d",
+   "Y": "0be0e91cacac0ee5b6db7e8b4a57565a2a5d2e4d",
+   "E": "0be0e91cacac0ee5b6db7e8b4a57565a2a5d2e4d",
+   "M": "0be0e91cacac0ee5b6db7e8b4a57565a2a5d2e4d"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/testdata/scan/nr-partial.bin",
+   "class": "common",
+   "B": "b478d12c05dd14b37b47970241b3956ed189d17f",
+   "BE": "b478d12c05dd14b37b47970241b3956ed189d17f",
+   "Y": "b478d12c05dd14b37b47970241b3956ed189d17f",
+   "E": "b478d12c05dd14b37b47970241b3956ed189d17f",
+   "M": "b478d12c05dd14b37b47970241b3956ed189d17f"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/transport.go",
+   "class": "common",
+   "B": "4e464969204068d40ee474a20a403156ed9f54a0",
+   "BE": "4e464969204068d40ee474a20a403156ed9f54a0",
+   "Y": "4e464969204068d40ee474a20a403156ed9f54a0",
+   "E": "4e464969204068d40ee474a20a403156ed9f54a0",
+   "M": "4e464969204068d40ee474a20a403156ed9f54a0"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/transport_device.go",
+   "class": "common",
+   "B": "85f17f815f28319beff2cb7c077bc11ff2152b0b",
+   "BE": "85f17f815f28319beff2cb7c077bc11ff2152b0b",
+   "Y": "85f17f815f28319beff2cb7c077bc11ff2152b0b",
+   "E": "85f17f815f28319beff2cb7c077bc11ff2152b0b",
+   "M": "85f17f815f28319beff2cb7c077bc11ff2152b0b"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/transport_device_test.go",
+   "class": "common",
+   "B": "19a458ebf95c2409acc799f109bb575fc7f5198e",
+   "BE": "19a458ebf95c2409acc799f109bb575fc7f5198e",
+   "Y": "19a458ebf95c2409acc799f109bb575fc7f5198e",
+   "E": "19a458ebf95c2409acc799f109bb575fc7f5198e",
+   "M": "19a458ebf95c2409acc799f109bb575fc7f5198e"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/util.go",
+   "class": "common",
+   "B": "08b7be0efec4ddf3d1bbab16922c201a23ee999a",
+   "BE": "08b7be0efec4ddf3d1bbab16922c201a23ee999a",
+   "Y": "08b7be0efec4ddf3d1bbab16922c201a23ee999a",
+   "E": "08b7be0efec4ddf3d1bbab16922c201a23ee999a",
+   "M": "08b7be0efec4ddf3d1bbab16922c201a23ee999a"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/webadmin.go",
+   "class": "common",
+   "B": "9011b709db654eace184292f347381d3fd1e1c89",
+   "BE": "9011b709db654eace184292f347381d3fd1e1c89",
+   "Y": "9011b709db654eace184292f347381d3fd1e1c89",
+   "E": "9011b709db654eace184292f347381d3fd1e1c89",
+   "M": "9011b709db654eace184292f347381d3fd1e1c89"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/webadmin_device.go",
+   "class": "common",
+   "B": "c87c3f7065013b611a01f5fedb01da9d19385ca4",
+   "BE": "c87c3f7065013b611a01f5fedb01da9d19385ca4",
+   "Y": "c87c3f7065013b611a01f5fedb01da9d19385ca4",
+   "E": "c87c3f7065013b611a01f5fedb01da9d19385ca4",
+   "M": "c87c3f7065013b611a01f5fedb01da9d19385ca4"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/webadmin_ssh.go",
+   "class": "common",
+   "B": "f0c2a2453be3da35782cfc1edae138c2ef9a10b2",
+   "BE": "f0c2a2453be3da35782cfc1edae138c2ef9a10b2",
+   "Y": "f0c2a2453be3da35782cfc1edae138c2ef9a10b2",
+   "E": "f0c2a2453be3da35782cfc1edae138c2ef9a10b2",
+   "M": "f0c2a2453be3da35782cfc1edae138c2ef9a10b2"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/webadmin_test.go",
+   "class": "common",
+   "B": "d539d4880885a7f59875f5080a819c099e163c58",
+   "BE": "d539d4880885a7f59875f5080a819c099e163c58",
+   "Y": "d539d4880885a7f59875f5080a819c099e163c58",
+   "E": "d539d4880885a7f59875f5080a819c099e163c58",
+   "M": "d539d4880885a7f59875f5080a819c099e163c58"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/wl.go",
+   "class": "common",
+   "B": "421bafdeb6e880e6e3d5c5e6a671457055684df0",
+   "BE": "421bafdeb6e880e6e3d5c5e6a671457055684df0",
+   "Y": "421bafdeb6e880e6e3d5c5e6a671457055684df0",
+   "E": "421bafdeb6e880e6e3d5c5e6a671457055684df0",
+   "M": "421bafdeb6e880e6e3d5c5e6a671457055684df0"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/wl_cmd.go",
+   "class": "common",
+   "B": "89d00e93c3bce5cafd1d70c6e1fa1399db2fbb76",
+   "BE": "89d00e93c3bce5cafd1d70c6e1fa1399db2fbb76",
+   "Y": "89d00e93c3bce5cafd1d70c6e1fa1399db2fbb76",
+   "E": "89d00e93c3bce5cafd1d70c6e1fa1399db2fbb76",
+   "M": "89d00e93c3bce5cafd1d70c6e1fa1399db2fbb76"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/wl_test.go",
+   "class": "common",
+   "B": "99a8f28f0f025fcaaa9e24b3baa0cfbc84cf7fd5",
+   "BE": "99a8f28f0f025fcaaa9e24b3baa0cfbc84cf7fd5",
+   "Y": "99a8f28f0f025fcaaa9e24b3baa0cfbc84cf7fd5",
+   "E": "99a8f28f0f025fcaaa9e24b3baa0cfbc84cf7fd5",
+   "M": "99a8f28f0f025fcaaa9e24b3baa0cfbc84cf7fd5"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/wl_toggle.go",
+   "class": "common",
+   "B": "1acdff716e8c3094528b1878fad291492b6da329",
+   "BE": "1acdff716e8c3094528b1878fad291492b6da329",
+   "Y": "1acdff716e8c3094528b1878fad291492b6da329",
+   "E": "1acdff716e8c3094528b1878fad291492b6da329",
+   "M": "1acdff716e8c3094528b1878fad291492b6da329"
+  },
+  {
+   "path": "device/radio/engine/drivers/y5/y5ctl.json",
+   "class": "common",
+   "B": "f4c26dd3d7afcc4114f7a28d782345315b5dce0d",
+   "BE": "f4c26dd3d7afcc4114f7a28d782345315b5dce0d",
+   "Y": "f4c26dd3d7afcc4114f7a28d782345315b5dce0d",
+   "E": "f4c26dd3d7afcc4114f7a28d782345315b5dce0d",
+   "M": "f4c26dd3d7afcc4114f7a28d782345315b5dce0d"
+  },
+  {
+   "path": "device/radio/engine/go.mod",
+   "class": "common",
+   "B": "d27593890b5e6a37f88ff808831b09788c5e7d2a",
+   "BE": "d27593890b5e6a37f88ff808831b09788c5e7d2a",
+   "Y": "d27593890b5e6a37f88ff808831b09788c5e7d2a",
+   "E": "d27593890b5e6a37f88ff808831b09788c5e7d2a",
+   "M": "d27593890b5e6a37f88ff808831b09788c5e7d2a"
+  },
+  {
+   "path": "device/radio/engine/go.sum",
+   "class": "common",
+   "B": "60047b24f090dfc3a28f99bac836d744d4829551",
+   "BE": "60047b24f090dfc3a28f99bac836d744d4829551",
+   "Y": "60047b24f090dfc3a28f99bac836d744d4829551",
+   "E": "60047b24f090dfc3a28f99bac836d744d4829551",
+   "M": "60047b24f090dfc3a28f99bac836d744d4829551"
+  },
+  {
+   "path": "device/radio/engine/mc7510/celllist/celllist.go",
+   "class": "common",
+   "B": "638f98cb8913d635948444919757426be0b72af9",
+   "BE": "638f98cb8913d635948444919757426be0b72af9",
+   "Y": "638f98cb8913d635948444919757426be0b72af9",
+   "E": "638f98cb8913d635948444919757426be0b72af9",
+   "M": "638f98cb8913d635948444919757426be0b72af9"
+  },
+  {
+   "path": "device/radio/engine/mc7510/celllist/celllist_test.go",
+   "class": "common",
+   "B": "129ef7695aa62ce790a72bd96e0e11c52f14ab12",
+   "BE": "129ef7695aa62ce790a72bd96e0e11c52f14ab12",
+   "Y": "129ef7695aa62ce790a72bd96e0e11c52f14ab12",
+   "E": "129ef7695aa62ce790a72bd96e0e11c52f14ab12",
+   "M": "129ef7695aa62ce790a72bd96e0e11c52f14ab12"
+  },
+  {
+   "path": "device/radio/engine/mc7510/cellular/cellular.go",
+   "class": "M-only",
+   "B": null,
+   "BE": null,
+   "Y": null,
+   "E": null,
+   "M": "554cd65593097aae0300c0e1313989c38dfbe8d8"
+  },
+  {
+   "path": "device/radio/engine/mc7510/cellular/cellular_test.go",
+   "class": "M-only",
+   "B": null,
+   "BE": null,
+   "Y": null,
+   "E": null,
+   "M": "1bce393a38ea56bc9d3d4832ac31f6c6189280fb"
+  },
+  {
+   "path": "device/radio/engine/mc7510/cellular/store.go",
+   "class": "M-only",
+   "B": null,
+   "BE": null,
+   "Y": null,
+   "E": null,
+   "M": "e9bc6ca6e3604992b20213603d4ef3e81b1b4dfb"
+  },
+  {
+   "path": "device/radio/engine/mc7510/control/control.go",
+   "class": "M-only",
+   "B": "66a92fbbc87e3bf90586967e9e624b8a80b5c149",
+   "BE": "66a92fbbc87e3bf90586967e9e624b8a80b5c149",
+   "Y": "66a92fbbc87e3bf90586967e9e624b8a80b5c149",
+   "E": "66a92fbbc87e3bf90586967e9e624b8a80b5c149",
+   "M": "4ef2ba3db9fca55d281c70844d710454f40c262c"
+  },
+  {
+   "path": "device/radio/engine/mc7510/control/control_test.go",
+   "class": "common",
+   "B": "3e43c60c50984e7549a0698ef343efbc4525977b",
+   "BE": "3e43c60c50984e7549a0698ef343efbc4525977b",
+   "Y": "3e43c60c50984e7549a0698ef343efbc4525977b",
+   "E": "3e43c60c50984e7549a0698ef343efbc4525977b",
+   "M": "3e43c60c50984e7549a0698ef343efbc4525977b"
+  },
+  {
+   "path": "device/radio/engine/mc7510/control/journal.go",
+   "class": "common",
+   "B": "7e244363ffb1063e56c8b1094c393af1224df146",
+   "BE": "7e244363ffb1063e56c8b1094c393af1224df146",
+   "Y": "7e244363ffb1063e56c8b1094c393af1224df146",
+   "E": "7e244363ffb1063e56c8b1094c393af1224df146",
+   "M": "7e244363ffb1063e56c8b1094c393af1224df146"
+  },
+  {
+   "path": "device/radio/engine/mc7510/control/sim/sim.go",
+   "class": "common",
+   "B": "0f1a82987b05e8163d418dfc1524fc37b1be1575",
+   "BE": "0f1a82987b05e8163d418dfc1524fc37b1be1575",
+   "Y": "0f1a82987b05e8163d418dfc1524fc37b1be1575",
+   "E": "0f1a82987b05e8163d418dfc1524fc37b1be1575",
+   "M": "0f1a82987b05e8163d418dfc1524fc37b1be1575"
+  },
+  {
+   "path": "device/radio/engine/mc7510/control/sim/zte.go",
+   "class": "M-only",
+   "B": "a2497dcffa6cbac10dc24d92f221095e6174ec27",
+   "BE": "a2497dcffa6cbac10dc24d92f221095e6174ec27",
+   "Y": "a2497dcffa6cbac10dc24d92f221095e6174ec27",
+   "E": "a2497dcffa6cbac10dc24d92f221095e6174ec27",
+   "M": "9f32c1a6c24eecd6bb6540e26ddf9681f412dc66"
+  },
+  {
+   "path": "device/radio/engine/mc7510/modem/modem.go",
+   "class": "M-only",
+   "B": "02d1421b845d5b24f9a1880f10702cc645fd7f2f",
+   "BE": "02d1421b845d5b24f9a1880f10702cc645fd7f2f",
+   "Y": "02d1421b845d5b24f9a1880f10702cc645fd7f2f",
+   "E": "02d1421b845d5b24f9a1880f10702cc645fd7f2f",
+   "M": "ef4c98acccb969c6d5cf66e53d9524d282cfa5b9"
+  },
+  {
+   "path": "device/radio/engine/mc7510/modem/modem_test.go",
+   "class": "M-only",
+   "B": "cca9f3238c218db6bccc63e5394eb7ceedaa8e37",
+   "BE": "cca9f3238c218db6bccc63e5394eb7ceedaa8e37",
+   "Y": "cca9f3238c218db6bccc63e5394eb7ceedaa8e37",
+   "E": "cca9f3238c218db6bccc63e5394eb7ceedaa8e37",
+   "M": "e59da91c05dc20faf727f5a233bb6687fb5ed039"
+  },
+  {
+   "path": "device/radio/engine/mc7510/modem/result_regression_test.go",
+   "class": "M-only",
+   "B": null,
+   "BE": null,
+   "Y": null,
+   "E": null,
+   "M": "0f66c5f40cddf0f938956d7567a143e27854027c"
+  },
+  {
+   "path": "device/radio/engine/mc7510/modem/uci_guest_test.go",
+   "class": "M-only",
+   "B": null,
+   "BE": null,
+   "Y": null,
+   "E": null,
+   "M": "de74006fa49311285a6dae5437cd2be1efb0d6fa"
+  },
+  {
+   "path": "device/radio/engine/mc7510/modem/uci_legacy.go",
+   "class": "M-only",
+   "B": null,
+   "BE": null,
+   "Y": null,
+   "E": null,
+   "M": "c5a9156244f9edf68d57800c9d93b30ca7ee5937"
+  },
+  {
+   "path": "device/radio/engine/mc7510/modem/uci_native.go",
+   "class": "M-only",
+   "B": null,
+   "BE": null,
+   "Y": null,
+   "E": null,
+   "M": "e08c5182f8ff4f37bb5cdc5ebdf2baf3a9a5ec87"
+  },
+  {
+   "path": "device/radio/engine/mc7510/modem/uci_native_test.go",
+   "class": "M-only",
+   "B": null,
+   "BE": null,
+   "Y": null,
+   "E": null,
+   "M": "54a628dd530012b04c5bd3d55c9d8c592a3d35dd"
+  },
+  {
+   "path": "device/radio/engine/mc7510/read/controls.go",
+   "class": "M-only",
+   "B": "60d3d90b4c369a9af1e352458d2eba21238c88b6",
+   "BE": "60d3d90b4c369a9af1e352458d2eba21238c88b6",
+   "Y": "60d3d90b4c369a9af1e352458d2eba21238c88b6",
+   "E": "60d3d90b4c369a9af1e352458d2eba21238c88b6",
+   "M": "c39d749fc90e2982adb19bcb990c35fcf49cad66"
+  },
+  {
+   "path": "device/radio/engine/mc7510/read/controls_test.go",
+   "class": "M-only",
+   "B": "16e22bc128335d059db079f60b32794a18eedd23",
+   "BE": "16e22bc128335d059db079f60b32794a18eedd23",
+   "Y": "16e22bc128335d059db079f60b32794a18eedd23",
+   "E": "16e22bc128335d059db079f60b32794a18eedd23",
+   "M": "f4c6da1e6af20fe180bca3ee8200357353f0574f"
+  },
+  {
+   "path": "device/radio/engine/mc7510/read/reference_regression_test.go",
+   "class": "M-only",
+   "B": null,
+   "BE": null,
+   "Y": null,
+   "E": null,
+   "M": "986420a1bc0d85c2d4cc5c211ebb9da792e76020"
+  },
+  {
+   "path": "device/radio/engine/mc7510/read/status.go",
+   "class": "M-only",
+   "B": "e6b98d44f04ef493b43dfef4986c670e024156fd",
+   "BE": "e6b98d44f04ef493b43dfef4986c670e024156fd",
+   "Y": "e6b98d44f04ef493b43dfef4986c670e024156fd",
+   "E": "e6b98d44f04ef493b43dfef4986c670e024156fd",
+   "M": "a05e7bdb64f0cca1f5a855d5cf16ed22f5c70a25"
+  },
+  {
+   "path": "device/radio/engine/mc7510/read/status_test.go",
+   "class": "M-only",
+   "B": "a6463eda7b0e76c44b80a5c94b5e9f999243d41d",
+   "BE": "a6463eda7b0e76c44b80a5c94b5e9f999243d41d",
+   "Y": "a6463eda7b0e76c44b80a5c94b5e9f999243d41d",
+   "E": "a6463eda7b0e76c44b80a5c94b5e9f999243d41d",
+   "M": "afd7e3d6da6a9db526feef1b2256f68270c1eb0d"
+  },
+  {
+   "path": "device/radio/engine/mc7510/scan/decode.go",
+   "class": "common",
+   "B": "5d7054f4745d6489f3edb260a1a3389be53493fa",
+   "BE": "5d7054f4745d6489f3edb260a1a3389be53493fa",
+   "Y": "5d7054f4745d6489f3edb260a1a3389be53493fa",
+   "E": "5d7054f4745d6489f3edb260a1a3389be53493fa",
+   "M": "5d7054f4745d6489f3edb260a1a3389be53493fa"
+  },
+  {
+   "path": "device/radio/engine/mc7510/scan/scan.go",
+   "class": "M-only",
+   "B": "60cab9e096a722e5d9239736fb39c2f825e2e186",
+   "BE": "60cab9e096a722e5d9239736fb39c2f825e2e186",
+   "Y": "60cab9e096a722e5d9239736fb39c2f825e2e186",
+   "E": "60cab9e096a722e5d9239736fb39c2f825e2e186",
+   "M": "17ed7d87458e2f99d047dc9f16911ad77f84cf85"
+  },
+  {
+   "path": "device/radio/engine/mc7510/scan/scan_test.go",
+   "class": "M-only",
+   "B": "7b030522f5e583c957b9a10b380f4a3fbe9ac7b7",
+   "BE": "7b030522f5e583c957b9a10b380f4a3fbe9ac7b7",
+   "Y": "7b030522f5e583c957b9a10b380f4a3fbe9ac7b7",
+   "E": "7b030522f5e583c957b9a10b380f4a3fbe9ac7b7",
+   "M": "52efa9712ed3905a42f6a22ed4f9190229875e0c"
+  },
+  {
+   "path": "device/radio/engine/mc7510/whitelist/activation.go",
+   "class": "M-only",
+   "B": null,
+   "BE": null,
+   "Y": null,
+   "E": null,
+   "M": "fc0495cc25a990529d593ede401929b404e88448"
+  },
+  {
+   "path": "device/radio/engine/mc7510/whitelist/activation_test.go",
+   "class": "M-only",
+   "B": null,
+   "BE": null,
+   "Y": null,
+   "E": null,
+   "M": "9442361c75801e8017bd19e1693231883403a458"
+  },
+  {
+   "path": "device/radio/engine/mc7510/whitelist/package.go",
+   "class": "M-only",
+   "B": "b1d7192aa4c503fd1006b86161020bec98159d88",
+   "BE": "b1d7192aa4c503fd1006b86161020bec98159d88",
+   "Y": "b1d7192aa4c503fd1006b86161020bec98159d88",
+   "E": "b1d7192aa4c503fd1006b86161020bec98159d88",
+   "M": "12ead960cd67717b8b1119f84a965928a46304af"
+  },
+  {
+   "path": "device/radio/engine/mc7510/whitelist/preserve.go",
+   "class": "M-only",
+   "B": null,
+   "BE": null,
+   "Y": null,
+   "E": null,
+   "M": "05b8bf2bf2c22f3149bf8edb97773146cf7a8a3e"
+  },
+  {
+   "path": "device/radio/engine/mc7510/whitelist/preserve_test.go",
+   "class": "M-only",
+   "B": null,
+   "BE": null,
+   "Y": null,
+   "E": null,
+   "M": "669736de5c85332613be13a6e8b86c8acdd24b99"
+  },
+  {
+   "path": "device/radio/engine/mc7510/whitelist/whitelist.go",
+   "class": "M-only",
+   "B": "9b11aadd10c6774f410ab06ca62f32841e2a4cbf",
+   "BE": "9b11aadd10c6774f410ab06ca62f32841e2a4cbf",
+   "Y": "9b11aadd10c6774f410ab06ca62f32841e2a4cbf",
+   "E": "9b11aadd10c6774f410ab06ca62f32841e2a4cbf",
+   "M": "6ac0b5ba3685c806eaac9339718d7863ff685269"
+  },
+  {
+   "path": "device/radio/engine/mc7510/whitelist/whitelist_test.go",
+   "class": "M-only",
+   "B": "75519d7b665fa368a718ee58e1bb1680850faa11",
+   "BE": "75519d7b665fa368a718ee58e1bb1680850faa11",
+   "Y": "75519d7b665fa368a718ee58e1bb1680850faa11",
+   "E": "75519d7b665fa368a718ee58e1bb1680850faa11",
+   "M": "85231b4caaaf0391e1cf5c5a796d00433e591ae1"
+  },
+  {
+   "path": "device/radio/engine/mc7510/write/plan.go",
+   "class": "M-only",
+   "B": "90f651c12c4f7ea088b2f7ea096f34f4692d9ccf",
+   "BE": "90f651c12c4f7ea088b2f7ea096f34f4692d9ccf",
+   "Y": "90f651c12c4f7ea088b2f7ea096f34f4692d9ccf",
+   "E": "90f651c12c4f7ea088b2f7ea096f34f4692d9ccf",
+   "M": "f8d4b3046c1d65153d7c78b58b2b80040da7d3e7"
+  },
+  {
+   "path": "device/radio/engine/mc7510/write/write.go",
+   "class": "M-only",
+   "B": "24060e0c5b55f9ce282f795427d3c297a95101a8",
+   "BE": "24060e0c5b55f9ce282f795427d3c297a95101a8",
+   "Y": "24060e0c5b55f9ce282f795427d3c297a95101a8",
+   "E": "24060e0c5b55f9ce282f795427d3c297a95101a8",
+   "M": "27dfc711027781f90337cbc62fe39ef9d175f3df"
+  },
+  {
+   "path": "device/radio/engine/mtkca/ca.go",
+   "class": "common",
+   "B": "4f90808dd36d2945d570fbdd64040d2869b09e7b",
+   "BE": "4f90808dd36d2945d570fbdd64040d2869b09e7b",
+   "Y": "4f90808dd36d2945d570fbdd64040d2869b09e7b",
+   "E": "4f90808dd36d2945d570fbdd64040d2869b09e7b",
+   "M": "4f90808dd36d2945d570fbdd64040d2869b09e7b"
+  },
+  {
+   "path": "device/radio/engine/mtkca/ca_test.go",
+   "class": "common",
+   "B": "c28329ed8e8507c27e889287ecb617b6c243ad92",
+   "BE": "c28329ed8e8507c27e889287ecb617b6c243ad92",
+   "Y": "c28329ed8e8507c27e889287ecb617b6c243ad92",
+   "E": "c28329ed8e8507c27e889287ecb617b6c243ad92",
+   "M": "c28329ed8e8507c27e889287ecb617b6c243ad92"
+  },
+  {
+   "path": "device/radio/engine/mtkphy/bandmask.go",
+   "class": "common",
+   "B": "2582aa3b53a97adfa0f7271006ef75a6b1de93d3",
+   "BE": "2582aa3b53a97adfa0f7271006ef75a6b1de93d3",
+   "Y": "2582aa3b53a97adfa0f7271006ef75a6b1de93d3",
+   "E": "2582aa3b53a97adfa0f7271006ef75a6b1de93d3",
+   "M": "2582aa3b53a97adfa0f7271006ef75a6b1de93d3"
+  },
+  {
+   "path": "device/radio/engine/mtkphy/bands.go",
+   "class": "common",
+   "B": "2b7963d39ab1635c131ccdcd6803da42f4a4c625",
+   "BE": "2b7963d39ab1635c131ccdcd6803da42f4a4c625",
+   "Y": "2b7963d39ab1635c131ccdcd6803da42f4a4c625",
+   "E": "2b7963d39ab1635c131ccdcd6803da42f4a4c625",
+   "M": "2b7963d39ab1635c131ccdcd6803da42f4a4c625"
+  },
+  {
+   "path": "device/radio/engine/mtkphy/carriers.go",
+   "class": "common",
+   "B": "d8594958d6f9b760f9d3b32effcc1a7e843cb1ac",
+   "BE": "d8594958d6f9b760f9d3b32effcc1a7e843cb1ac",
+   "Y": "d8594958d6f9b760f9d3b32effcc1a7e843cb1ac",
+   "E": "d8594958d6f9b760f9d3b32effcc1a7e843cb1ac",
+   "M": "d8594958d6f9b760f9d3b32effcc1a7e843cb1ac"
+  },
+  {
+   "path": "device/radio/engine/mtkphy/doc.go",
+   "class": "common",
+   "B": "4ad87e8dabe7e6d4633a37461360f7a6c719ec7a",
+   "BE": "4ad87e8dabe7e6d4633a37461360f7a6c719ec7a",
+   "Y": "4ad87e8dabe7e6d4633a37461360f7a6c719ec7a",
+   "E": "4ad87e8dabe7e6d4633a37461360f7a6c719ec7a",
+   "M": "4ad87e8dabe7e6d4633a37461360f7a6c719ec7a"
+  },
+  {
+   "path": "device/radio/engine/mtkphy/measurement.go",
+   "class": "common",
+   "B": "acef9957af2a85e2bee1b4e7af4f1e21ba5cd4f2",
+   "BE": "acef9957af2a85e2bee1b4e7af4f1e21ba5cd4f2",
+   "Y": "acef9957af2a85e2bee1b4e7af4f1e21ba5cd4f2",
+   "E": "acef9957af2a85e2bee1b4e7af4f1e21ba5cd4f2",
+   "M": "acef9957af2a85e2bee1b4e7af4f1e21ba5cd4f2"
+  },
+  {
+   "path": "device/radio/engine/mtkphy/rxpaths.go",
+   "class": "common",
+   "B": "b19192831511e12741c1d4ea14f2351f412be0d3",
+   "BE": "b19192831511e12741c1d4ea14f2351f412be0d3",
+   "Y": "b19192831511e12741c1d4ea14f2351f412be0d3",
+   "E": "b19192831511e12741c1d4ea14f2351f412be0d3",
+   "M": "b19192831511e12741c1d4ea14f2351f412be0d3"
+  },
+  {
+   "path": "device/radio/engine/mtkphy/whitelist.go",
+   "class": "common",
+   "B": "b29a2016bcf8ee1e649e7e895d9d25fb8f6e2bd0",
+   "BE": "b29a2016bcf8ee1e649e7e895d9d25fb8f6e2bd0",
+   "Y": "b29a2016bcf8ee1e649e7e895d9d25fb8f6e2bd0",
+   "E": "b29a2016bcf8ee1e649e7e895d9d25fb8f6e2bd0",
+   "M": "b29a2016bcf8ee1e649e7e895d9d25fb8f6e2bd0"
+  },
+  {
+   "path": "device/radio/first-read.lua",
+   "class": "common",
+   "B": "7d21ed7ba30e0e1e46eb5ddab2cfe7b0b33acfdd",
+   "BE": "7d21ed7ba30e0e1e46eb5ddab2cfe7b0b33acfdd",
+   "Y": "7d21ed7ba30e0e1e46eb5ddab2cfe7b0b33acfdd",
+   "E": "7d21ed7ba30e0e1e46eb5ddab2cfe7b0b33acfdd",
+   "M": "7d21ed7ba30e0e1e46eb5ddab2cfe7b0b33acfdd"
+  },
+  {
+   "path": "device/radio/provider-epoch.h",
+   "class": "YE-only(Y=E)",
+   "B": null,
+   "BE": "74ec64f4882f72e8de2bdadacf76613db6b1d853",
+   "Y": "74ec64f4882f72e8de2bdadacf76613db6b1d853",
+   "E": "74ec64f4882f72e8de2bdadacf76613db6b1d853",
+   "M": null
+  },
+  {
+   "path": "device/radio/radio-acceptance.lua",
+   "class": "common",
+   "B": "87b97bf23426f60f1edace9bf479f5e1d927bed3",
+   "BE": "87b97bf23426f60f1edace9bf479f5e1d927bed3",
+   "Y": "87b97bf23426f60f1edace9bf479f5e1d927bed3",
+   "E": "87b97bf23426f60f1edace9bf479f5e1d927bed3",
+   "M": "87b97bf23426f60f1edace9bf479f5e1d927bed3"
+  },
+  {
+   "path": "device/radio/radio-config.c",
+   "class": "YE-only(E-only)",
+   "B": "5e2fc60ef5189f59cfd2b5e989391bc3cb2fbe9a",
+   "BE": "5e2fc60ef5189f59cfd2b5e989391bc3cb2fbe9a",
+   "Y": "5e2fc60ef5189f59cfd2b5e989391bc3cb2fbe9a",
+   "E": "11ea1cd83df74330598af9dec0607b36d1b061ee",
+   "M": "5e2fc60ef5189f59cfd2b5e989391bc3cb2fbe9a"
+  },
+  {
+   "path": "device/radio/radio-first-read-run.c",
+   "class": "common",
+   "B": "f5915ebaa49699f47324854c549b323c769505fd",
+   "BE": "f5915ebaa49699f47324854c549b323c769505fd",
+   "Y": "f5915ebaa49699f47324854c549b323c769505fd",
+   "E": "f5915ebaa49699f47324854c549b323c769505fd",
+   "M": "f5915ebaa49699f47324854c549b323c769505fd"
+  },
+  {
+   "path": "device/radio/radio-profile.h",
+   "class": "YE-only(E-only)",
+   "B": null,
+   "BE": null,
+   "Y": null,
+   "E": "7d41f402c96f54605590b56dc13bc026384f75cb",
+   "M": null
+  },
+  {
+   "path": "device/radio/radio-reader.lua",
+   "class": "common",
+   "B": "8c6a94c9c548d870607b685007724b10e5e202d1",
+   "BE": "8c6a94c9c548d870607b685007724b10e5e202d1",
+   "Y": "8c6a94c9c548d870607b685007724b10e5e202d1",
+   "E": "8c6a94c9c548d870607b685007724b10e5e202d1",
+   "M": "8c6a94c9c548d870607b685007724b10e5e202d1"
+  },
+  {
+   "path": "device/radio/radio-snapshot.c",
+   "class": "YE-only(E-only)",
+   "B": "4ff8fd8ce416f5561b8852f0551f3044b365136d",
+   "BE": "4ff8fd8ce416f5561b8852f0551f3044b365136d",
+   "Y": "4ff8fd8ce416f5561b8852f0551f3044b365136d",
+   "E": "079fa7c7f95d28ba1c212bfff56e62c3c9a7a2b2",
+   "M": "4ff8fd8ce416f5561b8852f0551f3044b365136d"
+  },
+  {
+   "path": "device/radio/rollback-first-read.lua",
+   "class": "common",
+   "B": "2fc621de8a220de84b225f7cf28733003604c29e",
+   "BE": "2fc621de8a220de84b225f7cf28733003604c29e",
+   "Y": "2fc621de8a220de84b225f7cf28733003604c29e",
+   "E": "2fc621de8a220de84b225f7cf28733003604c29e",
+   "M": "2fc621de8a220de84b225f7cf28733003604c29e"
+  },
+  {
+   "path": "device/radio/sms-backlog.h",
+   "class": "common",
+   "B": "bc6d1dc656a39a315540913c5303e6434d96aac9",
+   "BE": "bc6d1dc656a39a315540913c5303e6434d96aac9",
+   "Y": "bc6d1dc656a39a315540913c5303e6434d96aac9",
+   "E": "bc6d1dc656a39a315540913c5303e6434d96aac9",
+   "M": "bc6d1dc656a39a315540913c5303e6434d96aac9"
+  },
+  {
+   "path": "device/radio/sms-read-gate.h",
+   "class": "YE-only(E-only)",
+   "B": "f3d108d07bf0215a85e4ba6e06bff98c73fb9e50",
+   "BE": "f3d108d07bf0215a85e4ba6e06bff98c73fb9e50",
+   "Y": "f3d108d07bf0215a85e4ba6e06bff98c73fb9e50",
+   "E": "cb87cabd96625ae8611a51d180c267afe2501bed",
+   "M": "f3d108d07bf0215a85e4ba6e06bff98c73fb9e50"
+  },
+  {
+   "path": "device/radio/sms-read.c",
+   "class": "common",
+   "B": "f6cd6f8b959b7b45d20387d4820d658552cef46a",
+   "BE": "f6cd6f8b959b7b45d20387d4820d658552cef46a",
+   "Y": "f6cd6f8b959b7b45d20387d4820d658552cef46a",
+   "E": "f6cd6f8b959b7b45d20387d4820d658552cef46a",
+   "M": "f6cd6f8b959b7b45d20387d4820d658552cef46a"
+  },
+  {
+   "path": "device/radio/sms-receive.c",
+   "class": "YE-only(Y=E)",
+   "B": "a60ddd924554245cb15b93bfd10dc160060ac2a6",
+   "BE": "1946b72ed61cb37f19bf47a4417fad3e0199cefe",
+   "Y": "1946b72ed61cb37f19bf47a4417fad3e0199cefe",
+   "E": "1946b72ed61cb37f19bf47a4417fad3e0199cefe",
+   "M": "a60ddd924554245cb15b93bfd10dc160060ac2a6"
+  },
+  {
+   "path": "device/radio/sms-write.c",
+   "class": "common",
+   "B": "92ffcb92c214b705fdb2ff2ceb8557f81eab1bba",
+   "BE": "92ffcb92c214b705fdb2ff2ceb8557f81eab1bba",
+   "Y": "92ffcb92c214b705fdb2ff2ceb8557f81eab1bba",
+   "E": "92ffcb92c214b705fdb2ff2ceb8557f81eab1bba",
+   "M": "92ffcb92c214b705fdb2ff2ceb8557f81eab1bba"
+  }
+ ]
+}

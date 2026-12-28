@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "evidence-class": "Observed controller reclaim after exact NAS preservation and pushed release records",
+  "authorising-record-commit": "cf5a62fa7fbf0524f16c402bfde1e68b59244629",
+  "jobs": [
+    {
+      "job": "e5-250ma-dsa-e5-20261127t171542z-2fe8",
+      "reclamation": {
+        "at": 1795858749.5586329,
+        "bytes": 4015591424,
+        "release_manifest_sha256": "c598e3351595ec78bb1b11674b419a9034beba3967dae5b8c80d1c6d848b799c",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "e5-250ma-common-variant-20261127t171541z-8422",
+      "reclamation": {
+        "at": 1795858790.6039832,
+        "bytes": 4008697856,
+        "release_manifest_sha256": "c249afc7c45003194f180b5a75b07e369d95bf22bd6d20bdb565fa9629a48059",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "e5-250ma-common-variant-20261127t184135z-38c6",
+      "reclamation": {
+        "at": 1795858820.0330281,
+        "bytes": 4010237952,
+        "release_manifest_sha256": "2f348052c62b84fd2f55586822fbf9d569b35071d43a8551b80d0b4cd5694f6f",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "y5-210mu-common-variant-20261127t171542z-6611",
+      "reclamation": {
+        "at": 1795858856.1998641,
+        "bytes": 3965575168,
+        "release_manifest_sha256": "8977aa926aa875f70f60fb3dc8b127f561b6a910b367d79daa6a3db23f67f562",
+        "why": "scbuild clean"
+      }
+    }
+  ],
+  "bytes-reclaimed-this-stage": 16000102400,
+  "previous-stage": "qualification/kernel/evidence/kernel-workspace-cleanup-stage2-20261128.json",
+  "cumulative-bytes-reclaimed": 33949741056,
+  "frozen-E5-cohorts-changed": false,
+  "active-or-failed-jobs-reclaimed": false
+}

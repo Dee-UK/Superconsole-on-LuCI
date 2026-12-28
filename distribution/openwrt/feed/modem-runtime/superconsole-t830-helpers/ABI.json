@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "private_compile_input": "t830-mipc-abi-headers-v1",
+  "sha256": "6f9252d1d059321e8183c263aae74a4d8e59a4be4f790b6ac0fdc23e330d0f26",
+  "source_catalogue": "fg370-sdk-and-drivers",
+  "source_sha256": "2ab6dd60f1ac415c0b855d52182e4ecb77ef94431efe444bab307a794792e530",
+  "headers_in_payload": false,
+  "vendor_libraries_in_payload": false,
+  "runtime_library": "device firmware libmipc_msg.so; compatibility qualified by the device runtime",
+  "rights_record": "docs/audit/LICENCE-REVIEW.md L-1/L-3; private engineering artifacts only",
+  "api_reference": "5d71d696e468ed57fd7fc8fbdfa2485e3cdc9e53b67e0f2858d0b3553f6575c5",
+  "api_reference_source": {
+    "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+    "source_path": "scripts/build-er701-modem-observer.py",
+    "source_blob": "9d403d84d512bf7b2031f5bdb2e6bec5f24250a5"
+  },
+  "working_builder_header_pins_match": true
+}

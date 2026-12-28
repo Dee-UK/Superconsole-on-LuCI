@@ -1,0 +1,465 @@
+#!/bin/sh
+# T830 radio control adapter: the platform side of the mediatek-t830 provider's control
+# interface (providers/t830/README.md). A fixed set of typed operations; arguments are
+# validated here and never become free-form modem commands. One operation per call, the
+# result on stdout, diagnostics on stderr, nonzero exit means not done or not verified.
+#
+#   radio-control sim-slot            -> prints the active SIM slot (1 or 2)
+#   radio-control set-sim-slot 1|2    -> maps that slot, reads it back, prints it
+#   radio-control state               -> lock=<EMMCHLCK values>, rat=<ERAT values>,
+#                                        bands=<EPBSE values>, and hybrid=<EPBSEH values>
+#                                        and nropt=<E5GOPT value> when the modem answers
+#   radio-control bands-supported     -> the EPBSE masks the modem accepts (AT+EPBSE=?)
+#   radio-control set-cell-lock 0     -> removes the cell lock, restarts the radio,
+#                                        prints the readback
+#   radio-control set-cell-lock 7|11 ARFCN PCI
+#                                     -> locks to one LTE (7) or NR (11) cell, restarts
+#                                        the radio, prints the readback
+#   radio-control set-mode 3|15|19|21 -> sets the RAT mode, prints the readback
+#   radio-control set-mode-sa 15|19 0|1
+#                                     -> sets the RAT mode with 5G SA off (0) or on (1)
+#                                        in the 5G options; restarts the radio when the
+#                                        SA setting changes; prints "ERAT values;E5GOPT"
+#   radio-control set-bands F1..F10   -> writes the ten EPBSE masks, prints the readback
+#   radio-control firmware            -> the modem firmware revision (AT+CGMR), read once
+#   radio-control sim-info            -> status=, cops=, cnum=<number>,<type>, and
+#                                        iccid4= / imsi4= (last four digits only: full
+#                                        identifiers never leave this adapter)
+#   radio-control hybrid-supported    -> the EPBSEH masks the modem accepts (AT+EPBSEH=?)
+#   radio-control set-nr-bands HEX    -> writes the 5G NR mask (packed hex, 8-32 digits),
+#                                        keeping the other EPBSEH masks as read; prints
+#                                        the readback
+#   radio-control at-read COMMAND     -> the AT prompt's one read: a single query or test
+#                                        form (AT+NAME? or AT+NAME=?) or a listed standard
+#                                        execution read; prints the modem's reply. The
+#                                        provider classifies first (providers/t830/at.go)
+#                                        and this repeats it; AT+COPS=? (a network search)
+#                                        and every other command are refused.
+#   radio-control scan-operators      -> the operator search (AT+COPS=?), allowed up to
+#                                        180 s; prints the +COPS: answer. Data may pause.
+#   radio-control scan-cells 4|128 SECONDS
+#                                     -> one bounded cell survey (4 LTE, 128 NR), at most
+#                                        SECONDS (10-180), with the common MIPC survey helper
+#                                        (superconsole-mipc-scan); prints its STARTED,
+#                                        SCAN <hex reply frame>, CANCEL and SETTLED lines.
+#                                        Exits nonzero if the helper did not confirm how the
+#                                        survey ended. Data may pause.
+#   radio-control scan-stop           -> asks a running survey to stop (taken without the
+#                                        control lock, which the survey holds)
+#   radio-control cell-list HEX       -> one MIPC multi-cell list request (0x44d, built by the
+#                                        radio engine's shared celllist code) through the
+#                                        common helper (superconsole-mipc-scan's
+#                                        mipc-cell-lock); prints the helper's SUBMITTING /
+#                                        CONFIRM <hex> / NOT_SENT / UNKNOWN lines and
+#                                        EXIT <code>. Never resent.
+#   radio-control reselect            -> AT+COPS=0 (automatic selection again, allowed 60 s),
+#                                        so a stored cell list takes effect
+#   radio-control wl-state            -> CA whitelist state: sbpid=<active operator profile>,
+#                                        flag=<SBP_CONFIG_CA_COMB_BY_SBPID 0|1>,
+#                                        ecasw=<CA switch>, then '--ecacomb--' and the
+#                                        AT+ECACOMB=0,0 reply (the running list)
+#   radio-control wl-read SBPID       -> 'current <hex>' and 'stock <hex>' (empty when absent):
+#                                        the profile's OP-OTA package in the modem island and
+#                                        the stock copy kept by the first install
+#   radio-control wl-install SBPID HEX
+#                                     -> writes an OP-OTA package (hex, 112 B to 32 KiB) for
+#                                        that profile, keeping the stock package as the undo
+#                                        on first use; prints sha256=<installed bytes>. The
+#                                        modem reads it at its next start.
+#   radio-control wl-restore SBPID    -> puts the stock package back; prints sha256=
+#   radio-control wl-flag 0|1         -> sets the whitelist flag (AT+ESBP=5), reads it back
+#   radio-control sms-status          -> PDU format on, then the +CSCA: centre and +CPMS:
+#                                        storage lines
+#   radio-control sms-list            -> AT+CMGL=4 in PDU format (all stored messages; the
+#                                        modem marks unread ones read); nothing deleted
+#   radio-control sms-send LEN PDU    -> one AT+CMGS with the provider's PDU; prints
+#                                        submitted <ref> or refused <reason>; nonzero
+#                                        without a final result (outcome unknown)
+#   radio-control sms-smsc NUMBER     -> sets the message centre (AT+CSCA), prints readback
+#   radio-control sms-delete INDEX    -> deletes the one stored message at that storage index
+#                                        (AT+CMGD=INDEX, delete flag 0); prints deleted. The
+#                                        provider checked the message first and reads back.
+#   radio-control at-write COMMAND    -> the AT prompt's write, sent once the page's Allow
+#                                        switch and confirmation released it: one AT
+#                                        command on one printable line (no ';'). AT+COPS=?
+#                                        and IMEI writes (AT+EGMR=1,...) are refused.
+#                                        Prints the reply; exits nonzero without a final
+#                                        result, when the effect is not known.
+#
+# Formats observed on nsmith1979's ER701 (product-lock-probe, 8 Dec 2026): EMMCHLCK=? gives
+# (0-3),(0,2,7,11),(0,1),(0-2279165),(0-1007); EMMCHLCK? gives 0 when unlocked; ERAT?
+# gives 13,0,19,0,0 (third value: the mode); EPBSE? gives ten decimal masks. Mode numbers
+# from nsmith1979's heritage UI: 3 4G only, 15 5G SA only, 19 4G/5G, 21 3G/4G/5G.
+# product-sa-probe (8 Dec 2026, SIM 2): AT+ERAT=15,0 answered ERROR at once (ERAT? kept 19,
+# C5GREG 0,0); 3, 19 and 21 are accepted. product-sa-enable-probe (8 Dec 2026) found why:
+# AT+E5GOPT read 5 (bit 1 NSA, bit 2 SA: SA off). With E5GOPT=7 and a radio restart the
+# modem registered on 5G SA (C5GREG 0,1, COPS act 11, n78) within ~12 s with data, and
+# ERAT 15 was then accepted and held SA with data; restoring 19 and 5 returned to normal.
+# product-nr-probe (8 Dec 2026): EPBSEH? gives four quoted hex masks (GSM, UMTS, packed
+# LTE, packed NR shared by SA and NSA), e.g. "00000080","00000091","880800C5000027A0",
+# "080000000000000000002000" (NR n28, n78); EPBSEH=? gives the accepted masks.
+#
+# Transport: the CCCI AT port /dev/ttyC0 (one open at a time; serialised by the lock).
+# AT strings belong here, in the platform package, never in common services or the UI.
+# Observed on nsmith1979's ER701 slot B (product-sim-trial, 7 Dec 2026): AT+ESIMMAP=2 and =1 are
+# accepted with OK; the modem re-registers in a few seconds and drops the data call.
+# Observed (product-lock-apply-probe, 8 Dec 2026): a stored EMMCHLCK lock is not obeyed
+# until the radio restarts. AT+CFUN=1 in place did not move the modem in 30 s; AT+CFUN=4
+# then AT+CFUN=1 put it on the locked cell about 12 s later, with data back at once, and
+# the same restart after clearing returned it to normal selection.
+
+RT=/var/run/modem-t830
+PORT=/dev/ttyC0
+OUT=$RT/control.out
+
+[ -f "$RT/ready" ] || { echo "modem runtime not ready" >&2; exit 75; }
+[ -c "$PORT" ] || { echo "control port unavailable" >&2; exit 75; }
+
+CR=$(printf '\r')
+
+# at COMMAND SECONDS: one exchange; the reply (without echo or blank lines) in $R.
+# Reply lines are read as they arrive and the exchange ends at the modem's final result
+# (OK, ERROR, +CME/+CMS ERROR), or after SECONDS with no final result. Observed 8 Dec
+# 2026: fixed waits per query (this BusyBox has no fractional sleep) made a page's two
+# reads pass the web interface's 20 s request limit. No background reader is left: a
+# killed one once held the control lock (8 Dec).
+at() {
+	exec 3<>"$PORT" || { echo "control port busy" >&2; return 1; }
+	# Discard anything already waiting (unsolicited reports); a no-op where read -t takes
+	# whole seconds only.
+	while read -r -t 0.05 l <&3 2>/dev/null; do :; done
+	printf '%s\r' "$1" >&3
+	R='' end=$(($(date +%s) + $2 + 1))
+	while [ "$(date +%s)" -le "$end" ]; do
+		read -r -t 1 l <&3 || continue
+		# The echo can carry two carriage returns (observed); drop them all.
+		case "$l" in *"$CR"*) l=$(printf '%s' "$l" | tr -d '\r') ;; esac
+		[ -z "$l" ] || [ "$l" = "$1" ] && continue
+		R="$R$l
+"
+		case "$l" in OK|ERROR|'+CME ERROR'*|'+CMS ERROR'*) break ;; esac
+	done
+	exec 3>&-
+	R=${R%
+}
+}
+
+# value PREFIX: the values of the reply line '+PREFIX: ...' in $R, into $V.
+value() {
+	V=$(printf '%s\n' "$R" | sed -n "s/^+$1: *//p" | head -n1)
+	[ -n "$V" ] && printf '%s\n' "$R" | grep -qx OK
+}
+
+uint() { case "$1" in ''|*[!0-9]*) return 1 ;; esac; [ ${#1} -le 10 ]; }
+
+# restart: radio off, then on, so the modem selects a cell again. Turning the radio on is
+# retried: a radio left off would leave the router without service.
+restart() {
+	at 'AT+CFUN=4' 4 && printf '%s\n' "$R" | grep -qx OK || { echo "radio off refused" >&2; return 1; }
+	sleep 3
+	for n in 1 2 3; do
+		at 'AT+CFUN=1' 4 && printf '%s\n' "$R" | grep -qx OK && return 0
+		sleep 2
+	done
+	echo "radio on refused" >&2; return 1
+}
+
+slot() {
+	at 'AT+ESIMMAP?' 1 || return 1
+	S=$(printf '%s\n' "$R" | sed -n 's/^+ESIMMAP: *\([12]\)$/\1/p' | head -n1)
+	[ -n "$S" ] && printf '%s\n' "$R" | grep -qx OK
+}
+
+WL_FLAG=SBP_CONFIG_CA_COMB_BY_SBPID
+# wl_paths SBPID: the profile's package in the island and where its stock copy is kept
+# (beside mdota2 in the island's persistent vendor tree, never read by the modem).
+wl_paths() {
+	local root
+	root=$(cat "$RT/root" 2>/dev/null)
+	[ -n "$root" ] && [ -d "$root/mnt/vendor/mdota2/mtk_default" ] || { echo "operator package folder unavailable" >&2; return 1; }
+	WL_FILE=$root/mnt/vendor/mdota2/mtk_default/MTK_OPOTA_SBPID_$1.mcfopota
+	WL_STOCK=$root/mnt/vendor/superconsole-whitelist/MTK_OPOTA_SBPID_$1.mcfopota.stock
+}
+# wl_write HEX: writes beside the destination, then replaces it in one rename. printf
+# octal escapes (as boot-fallback) need no xxd or base64 on the router.
+wl_write() {
+	local t="$WL_FILE.sc-new"
+	rm -f "$t"
+	printf "$(printf '%s' "$1" | awk 'BEGIN{h="0123456789abcdef"}{for(i=1;i<length($0);i+=2)printf "\\%03o",(index(h,substr($0,i,1))-1)*16+index(h,substr($0,i+1,1))-1}')" > "$t" || { rm -f "$t"; return 1; }
+	[ "$(wc -c < "$t")" = $((${#1} / 2)) ] || { rm -f "$t"; echo "package write incomplete" >&2; return 1; }
+	chmod 644 "$t" && sync && mv "$t" "$WL_FILE" && sync || { rm -f "$t"; return 1; }
+	echo "sha256=$(sha256sum < "$WL_FILE" | cut -d' ' -f1)"
+}
+
+SCAN_HELPER=/usr/libexec/superconsole/mipc-network-scan
+LIST_HELPER=/usr/libexec/superconsole/mipc-cell-lock
+SCAN_STOP=$RT/scan.stop
+# The survey helper treats end of input as a stop request, so it reads from a FIFO this
+# shell keeps open (product-scan-trial, 9 Dec 2026: with /dev/null it stopped at once).
+if [ "$1:$#" = scan-stop:1 ]; then : > "$SCAN_STOP" && exit 0; exit 1; fi
+
+exec 8>"$RT/control.lock"
+flock 8 || { echo "control lock unavailable" >&2; exit 75; }
+
+case "$1:$#" in
+	sim-slot:1)
+		slot || { echo "slot read failed" >&2; exit 1; }
+		echo "$S"
+		;;
+	set-sim-slot:2)
+		case "$2" in 1|2) ;; *) echo "invalid slot" >&2; exit 64 ;; esac
+		at "AT+ESIMMAP=$2" 4 || exit 1
+		printf '%s\n' "$R" | grep -qx OK || { echo "slot change refused" >&2; exit 1; }
+		slot || { echo "slot readback failed" >&2; exit 1; }
+		[ "$S" = "$2" ] || { echo "slot readback mismatch" >&2; exit 1; }
+		echo "$S"
+		;;
+	state:1)
+		at 'AT+EMMCHLCK?' 1 && value EMMCHLCK || { echo "lock read failed" >&2; exit 1; }; echo "lock=$V"
+		at 'AT+ERAT?' 1 && value ERAT || { echo "mode read failed" >&2; exit 1; }; echo "rat=$V"
+		at 'AT+EPBSE?' 1 && value EPBSE || { echo "band read failed" >&2; exit 1; }; echo "bands=$V"
+		at 'AT+EPBSEH?' 1 && value EPBSEH && echo "hybrid=$V"
+		at 'AT+E5GOPT?' 1 && value E5GOPT && echo "nropt=$V"
+		;;
+	firmware:1)
+		[ -s "$RT/firmware" ] && { cat "$RT/firmware"; exit 0; }
+		at 'AT+CGMR' 2 && value CGMR || { echo "firmware read failed" >&2; exit 1; }
+		printf '%s\n' "$V" | tr -cd ' -~' | head -c 80 > "$RT/firmware"; echo >> "$RT/firmware"; cat "$RT/firmware"
+		;;
+	sim-info:1)
+		# Formats observed on nsmith1979's ER701 (product-siminfo-probe, 8 Dec 2026): +CPIN: READY;
+		# +COPS: 0,2,"23415",13; +CNUM: "<alpha>","<number>",145,...; +CCID: <digits>;
+		# AT+CIMI answers bare digits.
+		at 'AT+CPIN?' 2 && value CPIN && echo "status=$V"
+		at 'AT+COPS?' 2 && value COPS && echo "cops=$V"
+		if at 'AT+CNUM' 2; then
+			printf '%s\n' "$R" | sed -n 's/^+CNUM: *"[^"]*", *"\(+\{0,1\}[0-9]\{1,20\}\)", *\([0-9]*\).*/cnum=\1,\2/p' | head -n1
+		fi
+		at 'AT+CCID' 2 && value CCID && printf '%s\n' "$(printf '%s' "$V" | tr -cd '0-9')" | sed -n 's/.*\([0-9]\{4\}\)$/iccid4=\1/p'
+		at 'AT+CIMI' 2 && printf '%s\n' "$R" | sed -n 's/^[0-9]\{2,11\}\([0-9]\{4\}\)$/imsi4=\1/p' | head -n1
+		;;
+	hybrid-supported:1)
+		# The accepted masks are fixed for the modem: read once per boot.
+		[ -s "$RT/hybrid-supported" ] && { cat "$RT/hybrid-supported"; exit 0; }
+		at 'AT+EPBSEH=?' 1 && value EPBSEH || { echo "band read failed" >&2; exit 1; }
+		echo "$V" > "$RT/hybrid-supported"; echo "$V"
+		;;
+	set-nr-bands:2)
+		case "$2" in *[!0-9A-F]*|'') echo "invalid NR mask" >&2; exit 64 ;; esac
+		[ ${#2} -ge 8 ] && [ ${#2} -le 32 ] && [ $((${#2} % 8)) = 0 ] || { echo "invalid NR mask" >&2; exit 64; }
+		at 'AT+EPBSEH?' 1 && value EPBSEH || { echo "band read failed" >&2; exit 1; }
+		# Keep the first three masks exactly as read; only the NR mask changes.
+		K=$(printf '%s\n' "$V" | sed -n 's/^\("[0-9A-F]*","[0-9A-F]*","[0-9A-F]*"\),"[0-9A-F]*"$/\1/p')
+		[ -n "$K" ] || { echo "unexpected EPBSEH format" >&2; exit 1; }
+		at "AT+EPBSEH=$K,\"$2\"" 4 && printf '%s\n' "$R" | grep -qx OK || { echo "NR bands refused" >&2; exit 1; }
+		at 'AT+EPBSEH?' 1 && value EPBSEH || { echo "band readback failed" >&2; exit 1; }; echo "$V"
+		;;
+	at-read:2)
+		C=$2
+		case "$C" in *[!A-Z0-9+^=?_]*|'') echo "invalid command" >&2; exit 64 ;; esac
+		[ "$C" = 'AT+COPS=?' ] && { echo "network search refused" >&2; exit 64; }
+		# The same execution reads as the provider's list.
+		case " ATI AT+CGMI AT+CGMM AT+CGMR AT+CSQ AT+CESQ AT+CLAC AT+CGCONTRDP AT+CNUM " in
+			*" $C "*) ;;
+			*) printf '%s\n' "$C" | grep -Eqx 'AT[+^][A-Z][A-Z0-9_]*=?\?' || { echo "not a read command" >&2; exit 64; } ;;
+		esac
+		at "$C" 8 || exit 1
+		printf '%s\n' "$R" | grep -Eqx 'OK|ERROR|\+CM[ES] ERROR.*' || { echo "no final result" >&2; exit 1; }
+		printf '%s\n' "$R" | head -c 15000
+		;;
+	wl-state:1)
+		at 'AT+ESBP?' 2 || exit 1
+		S=$(printf '%s\n' "$R" | sed -n 's/^+ESBP: *0, *\([0-9][0-9]*\),.*/\1/p' | head -n1)
+		uint "$S" && printf '%s\n' "$R" | grep -qx OK || { echo "operator profile read failed" >&2; exit 1; }
+		echo "sbpid=$S"
+		at "AT+ESBP=7,\"$WL_FLAG\"" 2 && value ESBP || { echo "whitelist flag read failed" >&2; exit 1; }
+		echo "flag=$V"
+		at 'AT+ECASW?' 2 && value ECASW && echo "ecasw=$V"
+		at 'AT+ECACOMB=0,0' 15 || { echo "running list read failed" >&2; exit 1; }
+		echo "--ecacomb--"
+		printf '%s\n' "$R" | head -c 15000
+		;;
+	wl-read:2)
+		uint "$2" && [ "$2" -le 65535 ] || { echo "invalid profile" >&2; exit 64; }
+		wl_paths "$2" || exit 75
+		[ -f "$WL_FILE" ] && echo "current $(hexdump -v -e '1/1 "%02x"' "$WL_FILE")" || echo "current"
+		[ -f "$WL_STOCK" ] && echo "stock $(hexdump -v -e '1/1 "%02x"' "$WL_STOCK")" || echo "stock"
+		;;
+	wl-install:3)
+		uint "$2" && [ "$2" -le 65535 ] || { echo "invalid profile" >&2; exit 64; }
+		case "$3" in *[!0-9a-f]*|'') echo "invalid package" >&2; exit 64 ;; esac
+		[ $((${#3} % 2)) = 0 ] && [ ${#3} -le 65536 ] && [ ${#3} -ge 224 ] || { echo "invalid package size" >&2; exit 64; }
+		case "$3" in 04000100*) ;; *) echo "not an OP-OTA package" >&2; exit 64 ;; esac
+		wl_paths "$2" || exit 75
+		# The first install keeps the stock package (or its absence) as the undo.
+		if [ ! -e "$WL_STOCK" ] && [ ! -e "$WL_STOCK.absent" ]; then
+			mkdir -p -m 700 "${WL_STOCK%/*}" || exit 1
+			if [ -f "$WL_FILE" ]; then cp "$WL_FILE" "$WL_STOCK.new" && sync && mv "$WL_STOCK.new" "$WL_STOCK" || exit 1
+			else : > "$WL_STOCK.absent" || exit 1; fi
+		fi
+		wl_write "$3" || exit 1
+		;;
+	wl-restore:2)
+		uint "$2" && [ "$2" -le 65535 ] || { echo "invalid profile" >&2; exit 64; }
+		wl_paths "$2" || exit 75
+		if [ -f "$WL_STOCK" ]; then
+			wl_write "$(hexdump -v -e '1/1 "%02x"' "$WL_STOCK")" || exit 1
+		elif [ -e "$WL_STOCK.absent" ]; then
+			rm -f "$WL_FILE" && sync && echo "sha256=absent" || exit 1
+		else
+			echo "no stock package kept: nothing was installed" >&2; exit 1
+		fi
+		;;
+	wl-flag:2)
+		case "$2" in 0|1) ;; *) echo "invalid flag" >&2; exit 64 ;; esac
+		at "AT+ESBP=5,\"$WL_FLAG\",$2" 4 && printf '%s\n' "$R" | grep -qx OK || { echo "flag change refused" >&2; exit 1; }
+		at "AT+ESBP=7,\"$WL_FLAG\"" 2 && value ESBP || { echo "flag readback failed" >&2; exit 1; }
+		[ "$V" = "$2" ] || { echo "flag readback mismatch" >&2; exit 1; }
+		echo "flag=$V"
+		;;
+	cell-list:2)
+		case "$2" in 84195424*) ;; *) echo "not a MIPC request" >&2; exit 64 ;; esac
+		case "$2" in *[!0-9a-f]*) echo "invalid request" >&2; exit 64 ;; esac
+		[ $((${#2} % 2)) = 0 ] && [ ${#2} -ge 64 ] && [ ${#2} -le 48000 ] || { echo "invalid request size" >&2; exit 64; }
+		[ -x "$LIST_HELPER" ] || { echo "NOT_SENT helper not installed"; exit 0; }
+		"$LIST_HELPER" "$2"
+		echo "EXIT $?"
+		;;
+	reselect:1)
+		at 'AT+COPS=0' 60 && printf '%s\n' "$R" | grep -qx OK || { echo "reselection refused" >&2; exit 1; }
+		echo OK
+		;;
+	scan-cells:3)
+		case "$2" in 4|128) ;; *) echo "invalid survey radio" >&2; exit 64 ;; esac
+		uint "$3" && [ "$3" -ge 10 ] && [ "$3" -le 180 ] || { echo "invalid survey time" >&2; exit 64; }
+		[ -x "$SCAN_HELPER" ] || { echo "survey helper not installed" >&2; exit 75; }
+		F=$RT/scan.fifo; rm -f "$SCAN_STOP" "$F"; mkfifo -m 600 "$F" || exit 1
+		exec 9<>"$F"; rm -f "$F"
+		# Output is bounded by the helper: two reply frames of at most 64 KiB, as hex.
+		"$SCAN_HELPER" "$2" "$3" "$SCAN_STOP" <&9
+		rc=$?; exec 9<&-; rm -f "$SCAN_STOP"
+		exit $rc
+		;;
+	scan-operators:1)
+		at 'AT+COPS=?' 180 || exit 1
+		printf '%s\n' "$R" | grep -qx OK || { echo "operator search failed" >&2; exit 1; }
+		printf '%s\n' "$R" | grep '^+COPS:' | head -c 4000
+		;;
+	at-write:2)
+		C=$2
+		case "$C" in *"$CR"*|*'
+'*|*';'*|''|?) echo "invalid command" >&2; exit 64 ;; esac
+		[ ${#C} -le 128 ] && [ -z "$(printf '%s' "$C" | tr -d ' -~')" ] || { echo "invalid command" >&2; exit 64; }
+		U=$(printf '%s' "$C" | tr a-z A-Z | tr -d ' ')
+		case "$U" in
+			AT*) ;;
+			*) echo "invalid command" >&2; exit 64 ;;
+		esac
+		case "$U" in 'AT+COPS=?'|'AT+EGMR=1'*) echo "command refused" >&2; exit 64 ;; esac
+		at "$C" 10 || exit 1
+		printf '%s\n' "$R" | grep -Eqx 'OK|ERROR|\+CM[ES] ERROR.*' || { printf '%s\n' "$R" | head -c 15000; echo "no final result" >&2; exit 1; }
+		printf '%s\n' "$R" | head -c 15000
+		;;
+	bands-supported:1)
+		[ -s "$RT/bands-supported" ] && { cat "$RT/bands-supported"; exit 0; }
+		at 'AT+EPBSE=?' 1 && value EPBSE || { echo "band read failed" >&2; exit 1; }
+		echo "$V" > "$RT/bands-supported"; echo "$V"
+		;;
+	set-cell-lock:2)
+		[ "$2" = 0 ] || { echo "invalid lock" >&2; exit 64; }
+		at 'AT+EMMCHLCK=0' 3 && printf '%s\n' "$R" | grep -qx OK || { echo "unlock refused" >&2; exit 1; }
+		restart || exit 1
+		at 'AT+EMMCHLCK?' 1 && value EMMCHLCK || { echo "lock readback failed" >&2; exit 1; }; echo "$V"
+		;;
+	set-cell-lock:4)
+		case "$2" in 7|11) ;; *) echo "invalid network type" >&2; exit 64 ;; esac
+		uint "$3" && [ "$3" -le 2279165 ] && uint "$4" && [ "$4" -le 1007 ] || { echo "invalid cell" >&2; exit 64; }
+		at "AT+EMMCHLCK=1,$2,0,$3,$4" 3 && printf '%s\n' "$R" | grep -qx OK || { echo "lock refused" >&2; exit 1; }
+		restart || exit 1
+		at 'AT+EMMCHLCK?' 1 && value EMMCHLCK || { echo "lock readback failed" >&2; exit 1; }; echo "$V"
+		;;
+	set-mode:2)
+		case "$2" in 3|15|19|21) ;; *) echo "invalid mode" >&2; exit 64 ;; esac
+		at "AT+ERAT=$2,0" 4 && printf '%s\n' "$R" | grep -qx OK || { echo "mode refused" >&2; exit 1; }
+		at 'AT+ERAT?' 1 && value ERAT || { echo "mode readback failed" >&2; exit 1; }; echo "$V"
+		;;
+	set-mode-sa:3)
+		case "$2:$3" in 15:0|15:1|19:0|19:1) ;; *) echo "invalid mode" >&2; exit 64 ;; esac
+		at 'AT+E5GOPT?' 1 && value E5GOPT && uint "$V" || { echo "5G options read failed" >&2; exit 1; }
+		G=$V; if [ "$3" = 1 ]; then N=$((G | 2)); else N=$((G & ~2)); fi
+		# SA only needs SA allowed first; any other mode is set before SA is turned off.
+		if [ "$2" = 15 ] && [ "$N" != "$G" ]; then
+			at "AT+E5GOPT=$N" 4 && printf '%s\n' "$R" | grep -qx OK || { echo "5G options refused" >&2; exit 1; }
+			restart || exit 1
+		fi
+		at "AT+ERAT=$2,0" 6 && printf '%s\n' "$R" | grep -qx OK || { echo "mode refused" >&2; exit 1; }
+		if [ "$2" != 15 ] && [ "$N" != "$G" ]; then
+			at "AT+E5GOPT=$N" 4 && printf '%s\n' "$R" | grep -qx OK || { echo "5G options refused" >&2; exit 1; }
+			restart || exit 1
+		fi
+		at 'AT+ERAT?' 1 && value ERAT || { echo "mode readback failed" >&2; exit 1; }; M=$V
+		at 'AT+E5GOPT?' 1 && value E5GOPT || { echo "5G options readback failed" >&2; exit 1; }
+		echo "$M;$V"
+		;;
+	sms-status:1)
+		# PDU format first: the message list and sends use it (observed default, 9 Dec 2026).
+		at 'AT+CMGF=0' 2 && printf '%s\n' "$R" | grep -qx OK || { echo "PDU format refused" >&2; exit 1; }
+		at 'AT+CSCA?' 2 && printf '%s\n' "$R" | grep '^+CSCA:'
+		at 'AT+CPMS?' 2 && printf '%s\n' "$R" | grep '^+CPMS:'
+		echo OK
+		;;
+	sms-list:1)
+		at 'AT+CMGF=0' 2 && printf '%s\n' "$R" | grep -qx OK || { echo "PDU format refused" >&2; exit 1; }
+		at 'AT+CMGL=4' 15 || exit 1
+		printf '%s\n' "$R" | grep -qx OK || { echo "message list failed" >&2; exit 1; }
+		printf '%s\n' "$R" | head -c 300000
+		;;
+	sms-send:3)
+		# One SMS-SUBMIT: TPDU length and PDU (empty centre address) from the provider, which
+		# recorded the send first. Prints "submitted <reference>" or "refused <reason>";
+		# exits nonzero without a final result, when the outcome is not known.
+		uint "$2" && [ "$2" -ge 12 ] && [ "$2" -le 176 ] || { echo "refused invalid length"; exit 64; }
+		case "$3" in *[!0-9A-F]*|'') echo "refused invalid PDU"; exit 64 ;; esac
+		[ ${#3} -eq $((2 * ($2 + 1))) ] || { echo "refused length mismatch"; exit 64; }
+		at 'AT+CMGF=0' 2 && printf '%s\n' "$R" | grep -qx OK || { echo "refused PDU format"; exit 1; }
+		exec 3<>"$PORT" || { echo "refused control port busy"; exit 1; }
+		while read -r -t 0.05 l <&3 2>/dev/null; do :; done
+		printf 'AT+CMGS=%s\r' "$2" >&3
+		# BusyBox read waits for a line and the "> " prompt has none: give the modem a moment.
+		sleep 1
+		printf '%s\032' "$3" >&3
+		MR='' end=$(($(date +%s) + 31))
+		while [ "$(date +%s)" -le "$end" ]; do
+			read -r -t 1 l <&3 || continue
+			l=$(printf '%s' "$l" | tr -d '\r')
+			case "$l" in
+				'+CMGS:'*) MR=$(printf '%s' "$l" | tr -cd '0-9') ;;
+				OK) [ -n "$MR" ] && { exec 3>&-; echo "submitted $MR"; exit 0; } ;;
+				ERROR|'+CMS ERROR'*|'+CME ERROR'*) exec 3>&-; echo "refused $l"; exit 1 ;;
+			esac
+		done
+		exec 3>&-
+		echo "no final result" >&2; exit 1
+		;;
+	sms-smsc:2)
+		case "$2" in +*) N=${2#+} T=145 ;; *) N=$2 T=129 ;; esac
+		case "$N" in *[!0-9]*|'') echo "invalid number" >&2; exit 64 ;; esac
+		[ ${#N} -ge 3 ] && [ ${#N} -le 20 ] || { echo "invalid number" >&2; exit 64; }
+		at "AT+CSCA=\"$2\",$T" 3 && printf '%s\n' "$R" | grep -qx OK || { echo "centre refused" >&2; exit 1; }
+		at 'AT+CSCA?' 2 && printf '%s\n' "$R" | grep '^+CSCA:'
+		;;
+	sms-delete:2)
+		uint "$2" && [ ${#2} -le 3 ] || { echo "invalid index" >&2; exit 64; }
+		at "AT+CMGD=$2" 5 && printf '%s\n' "$R" | grep -qx OK || { echo "delete refused" >&2; exit 1; }
+		echo deleted
+		;;
+	set-bands:11)
+		shift; for f in "$@"; do uint "$f" || { echo "invalid band mask" >&2; exit 64; }; done
+		at "AT+EPBSE=$1,$2,$3,$4,$5,$6,$7,$8,$9,${10}" 4 && printf '%s\n' "$R" | grep -qx OK || { echo "bands refused" >&2; exit 1; }
+		at 'AT+EPBSE?' 1 && value EPBSE || { echo "band readback failed" >&2; exit 1; }; echo "$V"
+		;;
+	*)
+		echo "usage: $0 sim-slot | set-sim-slot 1|2 | state | bands-supported | set-cell-lock 0|7 A P|11 A P | set-mode N | set-mode-sa 15|19 0|1 | firmware | sim-info | set-bands F1..F10 | hybrid-supported | set-nr-bands HEX | at-read COMMAND | at-write COMMAND | scan-operators | sms-status | sms-list | sms-send LEN PDU | sms-smsc NUMBER | sms-delete INDEX" >&2
+		exit 64
+		;;
+esac

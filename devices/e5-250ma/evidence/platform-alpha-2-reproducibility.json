@@ -1,0 +1,62 @@
+{
+ "accepted": [
+  "etc/apk/keys/public-key.pem: per-build package-signing key",
+  "lib/apk/db/installed: signature-dependent fields only (apk-mbedtls, base-files, luci-app-package-manager, luci-base)",
+  "lib/apk/db/scripts.tar.gz: script names carry package identities; contents identical",
+  "artifact rootfs.squashfs: differs only through the accepted signing-key differences",
+  "artifact rootfs_a.ubi: differs only through the accepted signing-key differences"
+ ],
+ "artifacts": {
+  "boot_a-unsigned.img": {
+   "a": "64be9e254106e8037712db9818b23319261f669f5dbdf640d2879ff910cf76e1",
+   "b": "64be9e254106e8037712db9818b23319261f669f5dbdf640d2879ff910cf76e1",
+   "identical": true
+  },
+  "rootfs.squashfs": {
+   "a": "59650a2e64836f6a498bd488c0f6c5d9176e4f2114cfd2c49655159f431efad2",
+   "b": "c699ca9c9c1f769f648450809a2a6b7e4519006d36898ba06a84c26fcc2130aa",
+   "identical": false
+  },
+  "rootfs_a.ubi": {
+   "a": "e1ff0e85d25a0708d731f3fff79d29749f7e483892919b301efee16e04df3b4d",
+   "b": "378179b18ef4ecd437048e3ff236bc6cdd369e3b2e64b83087a2d13499c9db9d",
+   "identical": false
+  }
+ },
+ "bit_identical": false,
+ "builds": {
+  "a": "openwrt-25.12.6-distribution-e5-dev-20261128t083710z-2960 (development, toolchain stage reused)",
+  "b": "openwrt-25.12.6-distribution-e5-20261128t085332z-ab61 (clean release; the candidate)",
+  "kernel_cohort": "e5-6.12.112-sc-alpha.2",
+  "source": "superconsole-distribution-b9833f882848"
+ },
+ "files": {
+  "changed_packages": [
+   "apk-mbedtls",
+   "base-files",
+   "luci-app-package-manager",
+   "luci-base"
+  ],
+  "compared": 1565,
+  "content_identity": {
+   "a": "59781b1d6fa775ed4a920f27977dcbf189ebb812989b4935c527a7122ca3ff03",
+   "b": "59781b1d6fa775ed4a920f27977dcbf189ebb812989b4935c527a7122ca3ff03"
+  },
+  "differ": [
+   "etc/apk/keys/public-key.pem",
+   "lib/apk/db/installed",
+   "lib/apk/db/scripts.tar.gz"
+  ],
+  "key_packages": [
+   "base-files"
+  ]
+ },
+ "findings": [],
+ "reproducible": true,
+ "schema": 1,
+ "signing": {
+  "checks": "all six true (signing-reproducibility.json)",
+  "job": "openwrt-25.12.6-sign-e5-20261128t095117z-800d",
+  "signed_contents_sha256": "9907218b4cd17157697b36538937a81732431b4d67a19a8598087ff84b40629b"
+ }
+}

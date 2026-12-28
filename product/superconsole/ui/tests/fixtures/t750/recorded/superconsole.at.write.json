@@ -1,0 +1,8 @@
+{
+ "ok": true,
+ "value": {
+  "complete": true,
+  "read_only": false,
+  "response": "\r\n+CMEE: 0\r\n\r\nOK\r\n"
+ }
+}

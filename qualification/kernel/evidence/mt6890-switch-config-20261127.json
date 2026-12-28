@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "date": "2026-11-27",
+  "classification": "observed software configuration qualification",
+  "job": "e5-250ma-config-variants-20261127t142114z-fe6c",
+  "source-commit": "c8a4160b0c88e070f0bdb88c367f93aced294876",
+  "source-dirty": false,
+  "source-tools-commit": "74bb2a3",
+  "source-tools-cas": "mt6890-native-feature-tools-v8",
+  "source-tools-sha256": "98c3a109904c3b92e445895eecf19e84fd873bac1e4b9ec87ab9a7201d5e2264",
+  "worker": "existing alpine-3.24-gcc15",
+  "build-seconds": 25.4,
+  "nas-release": "releases/e5-250ma/e5-250ma-config-variants-20261127t142114z-fe6c",
+  "independent-scbuild-verify": {
+    "ok": true,
+    "identity_matches": true,
+    "manifest_matches_receipt": true,
+    "artifacts_match_receipt": true,
+    "artifacts_failed": 0
+  },
+  "variants": {
+    "e5-250ma": {
+      "declared-selections-verified": 16,
+      "config-sha256": "72d988362db3412fcf8d39a153b272f0d3a7cc5d32bac88e238c65f34e556a8e",
+      "kconfig-log-bytes": 0,
+      "check": "e5-250ma: 16 declared selections verified"
+    },
+    "y5-210mu": {
+      "declared-selections-verified": 12,
+      "config-sha256": "188f9db1f7d0aa30cf48cb1f477abb086b34406bdbbe619fdfda515e6aed4ea0",
+      "kconfig-log-bytes": 0,
+      "check": "y5-210mu: 12 declared selections verified"
+    }
+  },
+  "full-kernel-compiled": false,
+  "hardware-qualified": false,
+  "concurrency": "Controller admitted one job alongside Claude distribution-e5 e874; no interruption, cancellation or mutation of its files",
+  "limits": [
+    "This E5 check uses the preserved seed, not the additional native-fan cohort fragments; integration.4 payload unchanged",
+    "Y5 direct-PHY MAC/resource/DT closure and independent full compilation remain open",
+    "No firmware assembly, deployment or live switching migration"
+  ]
+}

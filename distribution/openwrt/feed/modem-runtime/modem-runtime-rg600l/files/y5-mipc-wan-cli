@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/libexec/superconsole/rg600l-exec mipc_wan_cli "$@"

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "import": "IMP-0011",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+  "byte_identical": false,
+  "purpose": "Reuse existing signed-vendor-kernel ABI reference and acceptance boundaries without repeating a hardware trial or promoting a minimal object to general ABI compatibility",
+  "files": [
+    {
+      "source_path": "device/mc7510-module-abi/inputs.json",
+      "source_blob": "77cd9a5ee144e7a447e59985b09798f1ba0172c2",
+      "source_sha256": "b55eeb19239d18645727546893794be51cf21d917ddb16bf089cdbf0e29ee5e3",
+      "dest_path": "platform/kernel/legacy-mc7510/reference.lock.json",
+      "sha256": "344a4cb8f7b9fc6f6d714ad57d034440b5a89973ef6a7d81dc8f398ec7d8cdc0",
+      "mode": "100644",
+      "transformation": "Reviewed exact kernel/module identity and bounded historical acceptance facts only, expressed as owned reference contract; no raw kernel, unit identity or vendor source copied"
+    },
+    {
+      "source_path": "docs/MC7510-READONLY-MODULE-ABI.json",
+      "source_blob": "6884425716f4871dbbfbbb033c19cc59d81a3cf6",
+      "source_sha256": "fcb0e34c4eca1ebf5616a3ddb80b207f1d121524388ee413dd49584f849c475c",
+      "dest_path": "platform/kernel/legacy-mc7510/reference.lock.json",
+      "sha256": "344a4cb8f7b9fc6f6d714ad57d034440b5a89973ef6a7d81dc8f398ec7d8cdc0",
+      "mode": "100644",
+      "transformation": "Reviewed exact kernel/module identity and bounded historical acceptance facts only, expressed as owned reference contract; no raw kernel, unit identity or vendor source copied"
+    },
+    {
+      "source_path": "docs/MC7510-MODULE-TRIAL-ACCEPTANCE.json",
+      "source_blob": "161d6ef893ce220e68adaedca04013920a3dded7",
+      "source_sha256": "007ed7e7d6f3ef7c6909f103398602d087f77636ca2fc4ec856a1bfa88fd7354",
+      "dest_path": "platform/kernel/legacy-mc7510/reference.lock.json",
+      "sha256": "344a4cb8f7b9fc6f6d714ad57d034440b5a89973ef6a7d81dc8f398ec7d8cdc0",
+      "mode": "100644",
+      "transformation": "Reviewed exact kernel/module identity and bounded historical acceptance facts only, expressed as owned reference contract; no raw kernel, unit identity or vendor source copied"
+    }
+  ]
+}

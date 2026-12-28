@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "observed-date": "2026-12-03",
+  "work-packet": "B-RAD-13",
+  "kind": "owner-SIM-hotplug-with-principal-read-only-verification",
+  "installed": "radiod0.2.0-r10 / RG500L1.0.0-r5 / RGB.1 unchanged",
+  "owner-reported": {
+    "SIM-removal-reinsertion-cycles": 2,
+    "light-delay": "about10seconds, light blue then green on removal",
+    "UI": "no service with green, service with blue on reinsertion",
+    "front": "white while restored healthy",
+    "scan": "passed before SIM switches"
+  },
+  "principal-observed": {
+    "captured-native-absence-to-ready-sequences": 1,
+    "SIM-absence": "SDK absent, lifecycle sim_absent, WAN withdrawn with SIM_NOT_READY",
+    "retry-backoff-seconds": [
+      5,
+      10,
+      20
+    ],
+    "native-health-ready-return": "19:39:31 UTC",
+    "native-WAN-up-return": "19:39:35 UTC",
+    "fresh-session-and-address-after-reinsertion": true,
+    "post-restoration-echo": "3/3,34.432\u201382.506ms",
+    "post-restoration-HTTPS": "577bytes completed",
+    "fresh-radio-telemetry": "registered5G SA",
+    "router-reboot-or-modem-restart": false,
+    "native-start-count-remained": 1,
+    "radiod-fault-recovery-attempts": 0,
+    "native-modem-state-remained": "READY"
+  },
+  "follow-ups": [
+    "The installed stock-strength palette uses yellow for no service; owner sees green. New red/LTE-green/SA-blue/NSA-cyan source is tested but not installed.",
+    "Observed notify_proto link-down Permission denied warning also occurs on Y5; withdrawal/retry/fresh session still succeeded. Diagnose common notification ownership separately.",
+    "Modem assertion cause and controlled warm-fault recovery/backoff hardware qualification remain open."
+  ],
+  "private-evidence": {
+    "cas-id": "e5-radio-hotplug-20261203-private-evidence",
+    "sha256": "53139ff44975cc77aba6d5490733d79aadfa674612fe83659ab60eb70116bc0a",
+    "bytes": 256000,
+    "independent-NAS-stream-readback-verified": true
+  },
+  "limits": "Owner reports two consistent cycles; principal captured a complete native transition and post-recovery packet proof, not two precisely timed instrumented trials. No faults were injected.",
+  "new-hardware-operation-by-principal": false
+}

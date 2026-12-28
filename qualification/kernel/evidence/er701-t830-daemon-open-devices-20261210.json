@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "record": "ER701 slot B: device nodes held open by the running T830 vendor daemons (steady state), for a minimal runtime /dev",
+  "recorded": "2026-12-10",
+  "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+  "kernel": "image build er701-amd64-4jpd1ubk (kernel 6.18.44-sc-mt6990.5), runtime modem-runtime-t830 r21 (no private namespace; chroot sees the host /dev by bind)",
+  "method": "product-runtime-fd-look 16:32 during the endurance run: readlink of /proc/PID/fd for the recorded daemon pids and their children, ls -lL for device numbers; read-only, no restart",
+  "classification": {
+    "observed_in_router_output": {
+      "runtime": "ready after 4 s; READY",
+      "ccci_fsd": [
+        "/dev/null",
+        "ccci_fs (char 246,1)",
+        "ccci_md1_sta (char 251,1)"
+      ],
+      "ccci_rpcd_com": [
+        "/dev/null",
+        "ccci_md1_sta (char 251,1)",
+        "ccci_rpc (char 246,21)"
+      ],
+      "ccci_mdinit": [
+        "/dev/null",
+        "ccci_monitor (char 247,0)"
+      ],
+      "children": "none listed",
+      "nvram_daemon": "not running (one-shot); exit status not recorded by r21"
+    },
+    "inference": [
+      "/dev/null is the stdin the supervisor redirects before chroot, opened in the host namespace; whether the daemons open /dev/null themselves is unknown",
+      "the steady-state node set inside the runtime root is ccci_fs, ccci_md1_sta, ccci_rpc, ccci_monitor"
+    ],
+    "unknown": [
+      "nodes opened only during start-up and closed again: nvram_daemon's accesses (nvram/proinfo aliases), ccci_mdinit's modem-image load (md1img alias) and any ccci_* ioctl or boot nodes opened transiently",
+      "nodes opened only on modem reset or other non-steady paths",
+      "nvram_daemon exit status (recorded from r22 on)"
+    ],
+    "not_claimed": [
+      "a complete node list",
+      "a minimal /dev tested on hardware"
+    ]
+  }
+}

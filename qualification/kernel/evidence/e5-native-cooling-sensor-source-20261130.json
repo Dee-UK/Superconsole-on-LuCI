@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "evidence-class": "observed-retained-source-not-electrical-qualification",
+  "source-job": "e5-250ma-boot-success-kernel-20261129t220019z-6f4d",
+  "files": {
+    "board_temp.c": "b5e11d238c9db5c177f76e063df57ac5cc81b6122f69a772550216dd00d20738",
+    "pmic_temp.c": "a423947c09ae32a240e9108b2ca814e36abd870b15b9a84c52d9c80f7876af40"
+  },
+  "native-OF-registration-both-providers": true,
+  "NTC-error-contract": "Invalid pullup type returns EINVAL; invalid TIA data returns EAGAIN; zero/out-of-range conversion returns THERMAL_TEMP_INVALID.",
+  "PMIC-error-contract": "Qualified common repair propagates ADC/efuse errors and unsupported channel EINVAL; no fabricated successful cold sample.",
+  "limits": [
+    "Actual TIA/ADC calibration, rate, electrical fault and stuck-valid samples require hardware evidence.",
+    "No tachometer or physical fan-motion validity is inferred from a successful PWM request."
+  ],
+  "hardware-accessed": false
+}

@@ -1,0 +1,856 @@
+schema = 1
+
+[device]
+id = "er701"
+name = "ER701"
+soc = "MT6990"
+soc_family = "mt6990"
+arch = "aarch64"
+
+[kernel]
+version = "6.18.44"
+release = "6.18.44-er701-openwrt3"
+
+[openwrt]
+version = "25.12.6"
+
+[acceleration]
+provider = "native-ppe"
+status = "not-qualified"
+
+[firmware]
+bootable = false
+
+[signing]
+required = false
+
+[qualification]
+scope = "kernel ABI reconstruction"
+
+[deployment]
+authorised = false
+
+[build.kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/er701-kernel.sh"
+hostname = "er701-offline"
+
+inputs = [
+    { id = "er701-kernel3-inputs", dest = "source", unpack = "tar.gz" }
+]
+
+binds = [
+    { src = "work", dst = "/work" },
+    { src = "work/initramfs", dst = "/er701/build-wifi-20261108-v1" }
+]
+
+[build.kernel.resources]
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 6
+
+# B-KRN-20: recover an exact module cohort from retained successful outputs.
+[build.collect-cohort]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-collect-cohort.sh"
+hostname = "mt6990-cohort"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "er701-kernel3-compiled-snapshot-v1", dest = "compiled", unpack = "tar" },
+    { id = "mt6990-cohort-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.collect-cohort.resources]
+disk_gb = 1
+mem_mb = 384
+max_jobs = 1
+
+# New CRC-enabled candidate, justified by the retained cohort's base-gate rejection.
+[build.common-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-common-kernel.sh"
+hostname = "mt6990-common"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "er701-kernel3-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "superconsole-kernel-tools-v18", dest = "recipe", unpack = "tar" },
+]
+[build.common-kernel.resources]
+retain_workspace = true
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 3
+
+# Compile-only common PPE descriptor API; no product hooks or hardware operations.
+[build.ppe-mdma-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/kernel-ppe-mdma-compile.sh"
+hostname = "common-ppe-compile"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_PPE_SOC = "mt6990" }
+inputs = [
+    { id = "er701-kernel3-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "common-ppe-mdma-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-mdma-compile.resources]
+disk_gb = 4
+mem_mb = 768
+max_jobs = 1
+
+# Native kernel-side calibration object gate; no module cohort or hardware action.
+[build.wireless-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-wireless-eeprom-compile.sh"
+hostname = "wireless-native-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "er701-kernel3-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "common-wireless-eeprom-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.wireless-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Optional PPE path metadata ABI proof; not selected by product kernel builds.
+[build.ppe-path-abi-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-ppe-path-abi-compile.sh"
+hostname = "ppe-path-abi-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "er701-kernel3-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "common-ppe-path-abi-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-path-abi-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Independent native flowtable authority proof; frozen Alpha is unaffected.
+[build.ppe-flow-authority-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-ppe-flow-authority-compile.sh"
+hostname = "ppe-flow-authority-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "er701-kernel3-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "common-ppe-flow-authority-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-flow-authority-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Subsequent native cellular metadata candidate; frozen Alpha stays unchanged.
+[build.ppe-mdma-path-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-ppe-mdma-path-compile.sh"
+hostname = "ppe-native-path-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "er701-kernel3-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "common-ppe-mdma-path-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-mdma-path-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Reusable driver compiler probe; no board controller is bound or loaded.
+[build.native-display-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-native-display-compile.sh"
+hostname = "native-display-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "er701-kernel3-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "common-native-display-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.native-display-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Independent common PPE ownership/lifetime compiler gate; no active provider.
+[build.ppe-resources-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-ppe-resources-compile.sh"
+hostname = "ppe-resource-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "er701-kernel3-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "common-ppe-resource-tools-v4", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-resources-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Common source preparation, separate from compilation and firmware admission.
+[build.source-prepare]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-source-prepare.sh"
+hostname = "mt6990-common-source"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "linux-6.18.44-upstream", dest = "inputs", name = "linux.tar.xz", unpack = "none" },
+    { id = "er701-kernel3-inputs", dest = "inputs", name = "reference.tar.gz", unpack = "none" },
+    { id = "mt6990-common-source-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.source-prepare.resources]
+disk_gb = 3.5
+mem_mb = 512
+max_jobs = 1
+
+# Full compiler comparison of prepared source; accepted CRC cohort remains fixed.
+[build.composed-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-composed-kernel.sh"
+hostname = "mt6990-common"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "source/artifacts/verified-kernel3", name = "kernel.config", unpack = "none" },
+    { id = "mt6990-common-source-proof-v1", dest = "proof", name = "source-composition.json", unpack = "none" },
+    { id = "superconsole-kernel-tools-v18", dest = "recipe", unpack = "tar" },
+    { id = "mt6990-common-source-tools-v1", dest = "source-tools", unpack = "tar" },
+    { id = "er701-6.18.44-sc-crc.1", dest = "accepted", unpack = "tar" },
+]
+[build.composed-kernel.resources]
+retain_workspace = true
+disk_gb = 6
+mem_mb = 2000
+max_jobs = 3
+
+# Scalar destination format API/compiler proof only; no provider or MMIO/DMA.
+[build.ppe-mdma-tx-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-ppe-mdma-tx-compile.sh"
+hostname = "ppe-destination-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "er701-kernel3-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "common-ppe-mdma-tx-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-mdma-tx-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+[build.ppe-entry-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-ppe-entry-compile.sh"
+hostname = "ppe-staging-entry-compile"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "config", name = "kernel.config", unpack = "none" },
+    { id = "mt6990-hnat-reference-source-v1", dest = "reference", unpack = "tar.gz" },
+    { id = "common-ppe-entry-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-entry-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# In-tree wireless family configuration only; no fitted-radio or firmware claim.
+[build.wireless-config]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-wireless-config.sh"
+hostname = "mt6990-wireless-config"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "config", name = "kernel.config", unpack = "none" },
+    { id = "kernel-mt7996-source-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.wireless-config.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Common driver-family compiler candidate, not a declaration of ER701 fitment.
+[build.wireless-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-wireless-kernel.sh"
+hostname = "mt6990-wireless-compile"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "config", name = "kernel.config", unpack = "none" },
+    { id = "kernel-mt7996-source-tools-v3", dest = "recipe", unpack = "tar" },
+]
+[build.wireless-kernel.resources]
+retain_workspace = true
+disk_gb = 6
+mem_mb = 2000
+max_jobs = 3
+
+# Initial IPv4 TCP trial preparation; object qualification, no active provider.
+[build.ppe-initial-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/kernel-ppe-initial-compile.sh"
+hostname = "ppe-ipv4-compile"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_SOC = "mt6990" }
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "source/artifacts/verified-kernel3", name = "kernel.config", unpack = "none" },
+    { id = "kernel-ppe-initial-trial-tools-v7", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-initial-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Actual native nftables constructor/parser sanitizer proof; no provider activation.
+[build.ppe-flow-rule-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-ppe-flow-rule-checks.sh"
+hostname = "ppe-native-rule-tests"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_SOC = "mt6990" }
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "reference", unpack = "tar.zst" },
+    { id = "kernel-ppe-reconciled-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-flow-rule-checks.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Common native MED ownership; independent software qualification, no deployment.
+[build.ppe-med-owner-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/kernel-ppe-med-owner-compile.sh"
+hostname = "ppe-native-med"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_SOC = "mt6990" }
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "source/artifacts/verified-kernel3", name = "kernel.config", unpack = "none" },
+    { id = "superconsole-kernel-tools-v32", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-med-owner-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Common native MED ownership; independent software qualification, no deployment.
+[build.ppe-med-owner-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-ppe-med-owner-checks.sh"
+hostname = "ppe-native-med"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_SOC = "mt6990" }
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "reference", unpack = "tar.zst" },
+    { id = "superconsole-kernel-tools-v32", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-med-owner-checks.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Native host object gate; separately versioned full trial cohort remains required.
+[build.ppe-eth-host-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/kernel-ppe-eth-host-compile.sh"
+hostname = "ppe-native-eth"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_SOC = "mt6990" }
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "source/artifacts/verified-kernel3", name = "kernel.config", unpack = "none" },
+    { id = "superconsole-kernel-tools-v36", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-eth-host-compile.resources]
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 1
+
+# Reusable exact-driver API gate; not firmware selection or historical module reuse.
+[build.rtl8189es-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-rtl8189es-compile.sh"
+hostname = "mt6990-rtl8189es"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "source/artifacts/verified-kernel3", name = "kernel.config", unpack = "none" },
+    { id = "mt6990-common-source-proof-v1", dest = "proof", name = "source-composition.json", unpack = "none" },
+    { id = "superconsole-kernel-tools-v18", dest = "recipe", unpack = "tar" },
+    { id = "mt6990-common-source-tools-v1", dest = "source-tools", unpack = "tar" },
+    { id = "er701-6.18.44-sc-crc.1", dest = "accepted", unpack = "tar" },
+    { id = "kernel-rtl8189es-api-tools-v1", dest = "base-recipe", unpack = "tar" },
+    { id = "kernel-rtl8189es-api-tools-v1", dest = "rtl-tools", unpack = "tar" },
+    { id = "rtl8189es-upstream-81e7b893", dest = "rtl-upstream", unpack = "tar.gz" },
+    { id = "rtl8189es-linux618-api-port-v1", dest = "rtl-port", name = "port.patch", unpack = "none" },
+]
+[build.rtl8189es-compile.resources]
+retain_workspace = true
+disk_gb = 7
+mem_mb = 2000
+max_jobs = 3
+
+# Exact native generated inputs; complete providers checked, no firmware admission.
+[build.rtl8189es-cached]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-rtl8189es-cached-compile.sh"
+hostname = "mt6990-rtl8189es"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_RTL_CALIBRATION = "0" }
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-source1-native-module-cache-v1", dest = "output", unpack = "tar" },
+    { id = "er701-source1-native-module-cache-origin-v1", dest = "proof", name = "module-cache.json", unpack = "none" },
+    { id = "mt6990-common-source-proof-v1", dest = "proof", name = "source-composition.json", unpack = "none" },
+    { id = "er701-source-1-cohort", dest = "reference", unpack = "tar" },
+    { id = "kernel-rtl8189es-native-tools-v2", dest = "recipe", unpack = "tar" },
+    { id = "rtl8189es-upstream-81e7b893", dest = "rtl-upstream", unpack = "tar.gz" },
+    { id = "rtl8189es-linux618-api-port-v1", dest = "rtl-port", name = "port.patch", unpack = "none" },
+]
+[build.rtl8189es-cached.resources]
+retain_workspace = true
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 2
+
+# Exact native generated inputs; complete providers checked, no firmware admission.
+[build.rtl8189es-calibration]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-rtl8189es-cached-compile.sh"
+hostname = "mt6990-rtl8189es"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_RTL_CALIBRATION = "1" }
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-source1-native-module-cache-v1", dest = "output", unpack = "tar" },
+    { id = "er701-source1-native-module-cache-origin-v1", dest = "proof", name = "module-cache.json", unpack = "none" },
+    { id = "mt6990-common-source-proof-v1", dest = "proof", name = "source-composition.json", unpack = "none" },
+    { id = "er701-source-1-cohort", dest = "reference", unpack = "tar" },
+    { id = "kernel-rtl8189es-native-tools-v2", dest = "recipe", unpack = "tar" },
+    { id = "rtl8189es-upstream-81e7b893", dest = "rtl-upstream", unpack = "tar.gz" },
+    { id = "rtl8189es-linux618-api-port-v1", dest = "rtl-port", name = "port.patch", unpack = "none" },
+]
+[build.rtl8189es-calibration.resources]
+retain_workspace = true
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 2
+
+# Full preserved native wireless callbacks, identity and telemetry; no firmware selection.
+[build.rtl8189es-native-stack]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-rtl8189es-cached-compile.sh"
+hostname = "mt6990-rtl8189es"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_RTL_CALIBRATION = "1", SC_RTL_STACK = "1" }
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-source1-native-module-cache-v1", dest = "output", unpack = "tar" },
+    { id = "er701-source1-native-module-cache-origin-v1", dest = "proof", name = "module-cache.json", unpack = "none" },
+    { id = "mt6990-common-source-proof-v1", dest = "proof", name = "source-composition.json", unpack = "none" },
+    { id = "er701-source-1-cohort", dest = "reference", unpack = "tar" },
+    { id = "kernel-rtl8189es-native-tools-v3", dest = "recipe", unpack = "tar" },
+    { id = "rtl8189es-upstream-81e7b893", dest = "rtl-upstream", unpack = "tar.gz" },
+    { id = "rtl8189es-linux618-api-port-v1", dest = "rtl-port", name = "port.patch", unpack = "none" },
+]
+[build.rtl8189es-native-stack.resources]
+retain_workspace = true
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 2
+
+# Native product regulatory/country/power candidate; no firmware selection.
+[build.rtl8189es-product]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-rtl8189es-cached-compile.sh"
+hostname = "mt6990-rtl8189es"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_RTL_CALIBRATION = "1", SC_RTL_STACK = "1", SC_RTL_PRODUCT = "1" }
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-source1-native-module-cache-v1", dest = "output", unpack = "tar" },
+    { id = "er701-source1-native-module-cache-origin-v1", dest = "proof", name = "module-cache.json", unpack = "none" },
+    { id = "mt6990-common-source-proof-v1", dest = "proof", name = "source-composition.json", unpack = "none" },
+    { id = "er701-source-1-cohort", dest = "reference", unpack = "tar" },
+    { id = "kernel-rtl8189es-native-tools-v5", dest = "recipe", unpack = "tar" },
+    { id = "rtl8189es-upstream-81e7b893", dest = "rtl-upstream", unpack = "tar.gz" },
+    { id = "rtl8189es-linux618-api-port-v1", dest = "rtl-port", name = "port.patch", unpack = "none" },
+]
+[build.rtl8189es-product.resources]
+retain_workspace = true
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 2
+
+# Complete separately versioned native SDIO wireless kernel; no firmware admission.
+[build.rtl8189es-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-rtl8189es-kernel.sh"
+hostname = "mt6990-rtl8189es-kernel"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "source/artifacts/verified-kernel3", name = "kernel.config", unpack = "none" },
+    { id = "kernel-rtl8189es-integrated-tools-v2", dest = "recipe", unpack = "tar" },
+    { id = "rtl8189es-upstream-81e7b893", dest = "rtl-upstream", unpack = "tar.gz" },
+    { id = "rtl8189es-linux618-api-port-v1", dest = "rtl-port", name = "port.patch", unpack = "none" },
+]
+[build.rtl8189es-kernel.resources]
+retain_workspace = true
+disk_gb = 6
+mem_mb = 2000
+max_jobs = 3
+
+# Independent recovery of exact completed compiler bytes; original failed job is preserved.
+[build.rtl8189es-collect]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-rtl8189es-collect.sh"
+hostname = "mt6990-rtl8189es-collect"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "rtl8189es-integrated-compiler-context-v1", dest = "compiled", unpack = "tar" },
+    { id = "kernel-rtl8189es-integrated-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.rtl8189es-collect.resources]
+disk_gb = 1
+mem_mb = 768
+max_jobs = 1
+retain_workspace = false
+
+# Explicit source/configuration inspection before native PPE whole-kernel admission.
+[build.ppe-source-config]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-ppe-source-config.sh"
+hostname = "mt6990-native-ppe-source"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "config", name = "kernel.config", unpack = "none" },
+    { id = "kernel-mt6990-native-ppe-source-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-source-config.resources]
+disk_gb = 4
+mem_mb = 1024
+max_jobs = 1
+retain_workspace = false
+
+# Independent native PPE full compiler candidate; no board/firmware deployment.
+[build.ppe-trial]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-ppe-trial-kernel.sh"
+hostname = "mt6990-native-ppe"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6990-native-ppe-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "config", name = "kernel.config", unpack = "none" },
+    { id = "kernel-mt6990-native-ppe-trial-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-trial.resources]
+retain_workspace = true
+disk_gb = 6
+mem_mb = 2000
+max_jobs = 3
+
+# B-HRD-01: opt-in parser leaf-object gate, no WED provider enablement or cohort.
+[build.wed-firmware-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-wed-firmware-compile.sh"
+hostname = "common-wed-parser"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "config", name = "kernel.config", unpack = "none" },
+    { id = "kernel-native-wed-parser-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.wed-firmware-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 2
+
+# Complete native flow producer compatibility; frozen PPE payload is unchanged.
+[build.ppe-native-match-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-ppe-native-match-checks.sh"
+hostname = "ppe-native-match-tests"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_SOC = "mt6990" }
+inputs = [
+    { id = "ppe-native-match-reference-v2", dest = "reference", unpack = "tar" },
+    { id = "kernel-ppe-native-match-tools-v3", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-native-match-checks.resources]
+disk_gb = 1
+mem_mb = 768
+max_jobs = 1
+retain_workspace = false
+
+# Common native genpd API proof; no device/cohort selection from this object gate.
+[build.domain-retention-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/kernel-domain-retention-compile.sh"
+hostname = "native-genpd-api"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_SOC = "mt6990" }
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "config", name = "kernel.config", unpack = "none" },
+    { id = "kernel-domain-retention-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.domain-retention-compile.resources]
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = false
+
+# Optional common native MMC card bindings; accepted cohorts/board contracts unchanged.
+[build.mmc-native-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-mmc-native-compile.sh"
+hostname = "mt6990-mmc-api"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "config", name = "kernel.config", unpack = "none" },
+    { id = "kernel-mt6990-native-mmc-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.mmc-native-compile.resources]
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = false
+
+# Composable feature source/config inspection only; all compiler cohorts unchanged.
+[build.integrated-source]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-integrated-source.sh"
+hostname = "mt6990-integrated-source"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6990-native-ppe-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "config", name = "kernel.config", unpack = "none" },
+    { id = "rtl8189es-upstream-81e7b893", dest = "rtl-upstream", unpack = "tar.gz" },
+    { id = "rtl8189es-linux618-api-port-v1", dest = "rtl-port", name = "port.patch", unpack = "none" },
+    { id = "kernel-mt6990-integrated-source-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.integrated-source.resources]
+disk_gb = 4
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = false
+
+# Independent ABI .5; exact combined source and feature configuration, no board admission.
+[build.integrated-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-integrated-kernel.sh"
+hostname = "mt6990-integrated-kernel"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6990-integrated-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "config", name = "kernel.config", unpack = "none" },
+    { id = "kernel-mt6990-integrated-kernel-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.integrated-kernel.resources]
+retain_workspace = true
+disk_gb = 8
+mem_mb = 2000
+max_jobs = 3
+
+# ER701 successor cohort er701-6.18.44-sc-integrated.2: ABI .6, locked v2 source, root-layout
+# built-in initramfs; the same worker, base config and gates as integrated-kernel.
+[build.integrated-2-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-integrated-2-kernel.sh"
+hostname = "mt6990-integrated-2-kernel"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6990-integrated-source-v2", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "config", name = "kernel.config", unpack = "none" },
+    { id = "kernel-mt6990-integrated-kernel-tools-v3", dest = "recipe", unpack = "tar" },
+]
+[build.integrated-2-kernel.resources]
+retain_workspace = true
+disk_gb = 8
+mem_mb = 2000
+max_jobs = 3
+
+# Same locked input, shared CCCI correction and separate module ABI .7.
+[build.integrated-3-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-integrated-2-kernel.sh"
+hostname = "mt6990-integrated-3-kernel"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_SOURCE_PROFILE = "integrated.3" }
+inputs = [
+    { id = "mt6990-integrated-source-v2", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "config", name = "kernel.config", unpack = "none" },
+    { id = "kernel-ccci-control-4c7a092f", dest = "ccci", name = "ccci-control.py", unpack = "none" },
+    { id = "kernel-mt6990-integrated-kernel-tools-d12ffca7", dest = "recipe", unpack = "tar" },
+]
+[build.integrated-3-kernel.resources]
+retain_workspace = true
+disk_gb = 8
+mem_mb = 2000
+max_jobs = 3
+
+# Common source/API checks only; no ER701 boot-control or fan is selected.
+[build.boot-control-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-boot-control-compile.sh"
+hostname = "mt6990-boot-control-api"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6990-integrated-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "config", name = "kernel.config", unpack = "none" },
+    { id = "kernel-native-lifecycle-api-tools-v3", dest = "recipe", unpack = "tar" },
+]
+[build.boot-control-compile.resources]
+disk_gb = 4
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = false
+
+[build.cooling-failsafe-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-cooling-failsafe-compile.sh"
+hostname = "mt6990-cooling-failsafe-api"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6990-integrated-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "config", name = "kernel.config", unpack = "none" },
+    { id = "kernel-native-lifecycle-api-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.cooling-failsafe-compile.resources]
+disk_gb = 4
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = false
+
+# Shared internal cooling source interface2; no ER701 board feature selected.
+[build.cooling-binding-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-cooling-failsafe-compile.sh"
+hostname = "mt6990-cooling-failsafe-api"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6990-integrated-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "config", name = "kernel.config", unpack = "none" },
+    { id = "superconsole-kernel-tools-v26", dest = "recipe", unpack = "tar" },
+]
+[build.cooling-binding-compile.resources]
+disk_gb = 4
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = false
+
+# Common native RGB API check only; no device binding, module load or frozen cohort change.
+[build.native-rgb-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-native-rgb-compile.sh"
+hostname = "native-rgb-check"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "er701-kernel3-inputs", dest = "source", unpack = "tar.gz" },
+  { id = "common-native-rgb-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.native-rgb-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Common offline driver/API gate only; no selected board binding or firmware.
+[build.native-stepper-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-native-stepper-compile.sh"
+hostname = "native-stepper-check"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "er701-kernel3-inputs", dest = "source", unpack = "tar.gz" },
+  { id = "common-native-stepper-tools-v3", dest = "recipe", unpack = "tar" },
+]
+[build.native-stepper-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+
+# Candidate-scoped baseline CPU transport; historical kinds and inputs unchanged.
+[build.ppe-software-rx-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/kernel-ppe-eth-host-compile.sh"
+hostname = "ppe-native-eth"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_NATIVE_PPE_SOFTWARE_RX = "1", SC_KERNEL_SOC = "mt6990" }
+inputs = [
+    { id = "mt6990-common-source-v1", dest = "source", unpack = "tar.zst" },
+    { id = "er701-kernel3-original-config-v1", dest = "source/artifacts/verified-kernel3", name = "kernel.config", unpack = "none" },
+    { id = "superconsole-distribution-64c34db48130", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-software-rx-compile.resources]
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 1
+
+[build.board-stage]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6990-er701-board-stage.sh"
+hostname = "er701-board-stage"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_BASE_MANIFEST = "/work/recipe/src/platform/kernel/mt6990/cohorts/er701-integrated-2.json", SC_KERNEL_BOARD_CONTRACT = "/work/recipe/src/devices/er701/board/er701-board.contract.json", SC_KERNEL_BOARD_CONTRACT_SHA256 = "787b96d5495d626ed8236131589add68870230428f7b34bb28672838ea8e873b" }
+inputs = [
+    { id = "er701-6.18.44-sc-integrated.2", dest = "baseline", unpack = "tar" },
+    { id = "er701-stock-dtb-7263eef8", dest = "private", name = "stock-boot_a.dtb", unpack = "none" },
+    { id = "mt6890-native-board-tools-v1", dest = "native", unpack = "tar" },
+    { id = "superconsole-distribution-eebf7731aaed", dest = "recipe", unpack = "tar" },
+]
+[build.board-stage.resources]
+disk_gb = 1
+mem_mb = 512
+max_jobs = 1

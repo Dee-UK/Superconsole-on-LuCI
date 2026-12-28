@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "job": "e5-250ma-common-variant-20261127t184135z-38c6",
+  "entries": 106969,
+  "all-archive-members-verified": true,
+  "guest-state-unchanged-after-cache": true,
+  "scope": "Exact engineering source/debug state, not a product/firmware input",
+  "files": {
+    "e5-alpha1-38c6-engineering.json": {
+      "sha256": "cdbeda235ea3e62c9a198914336a1f19d06c19cee4d51d45f50aa850e5903b9d",
+      "bytes": 18340591
+    },
+    "e5-alpha1-38c6-engineering.tar.zst": {
+      "sha256": "70e75a59b5987d376781edff63720e57fd95be9601b7bcf46b72e9a7848c3096",
+      "bytes": 329090068
+    }
+  },
+  "observed-date": "2026-11-28",
+  "independent-NAS-retrieval-and-sha256-verification": true,
+  "cache-cas-id": "e5-alpha1-38c6-engineering-state-v1",
+  "inventory-cas-id": "e5-alpha1-38c6-engineering-inventory-v1",
+  "preserved-paths": [
+    "work/source/linux",
+    "work/output",
+    "work/product-bootstrap.cpio"
+  ],
+  "omitted-generated-link": "output/source -> /work/source/linux",
+  "remaining-workspace-coverage": "Other job inputs and all release artifacts remain pinned in independently verified NAS CAS/releases.",
+  "accepted-or-frozen-cohorts-changed": false,
+  "failed-or-active-workspaces-affected": false,
+  "release-condition": "Official successful-workspace unpin only after this exact NAS preservation record is committed and pushed; controller release re-verification remains mandatory."
+}

@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "owner": "principal",
+  "objective": "Independent OpenWrt platform and SuperConsole application package lifecycles using one native SDK recipe",
+  "observed": [
+    {
+      "job": "openwrt-25.12.6-platform-apks-20261210t164554z-663a",
+      "source_commit": "1306445fe4653b614b07df81d18f7623dba9460d",
+      "manifest_sha256": "02830ef960ff4c889253b3099582685f162ae1fce170043334d0ee9c67d6b80a",
+      "artifacts": {
+        "apks/boot-fallback-1.0.0-r4.adbdump.txt": "8d89fe244dc40378a986c423989c9981c2b745cb57adbdb8c347cae9b3af3442",
+        "apks/boot-fallback-1.0.0-r4.apk": "e3f55e9fbd30afb775fb04928ea68e051529b6d183eed5e583e57e77384d294b",
+        "apks/usb-recovery-1.0.0-r1.adbdump.txt": "838efab5ba1098d1abbd2513c4c8e7b71a00b4bf28203dc1d330b0aa2c722629",
+        "apks/usb-recovery-1.0.0-r1.apk": "3d7eced13349b25e0cf1a4c4736e1b47e6158d3812547eb4bccbc73494029517",
+        "boot-fallback.log.gz": "4bdd23282e50401e5ee9e070705d75708be7ac0a04495ac4c733f3d448b74ef2",
+        "feeds-install.log": "80f0c86e0bdfa848a81064660de2a49b46ff421cd4494fddaab705a2bb4039ce",
+        "feeds-update.log": "e87dee0f329649cefac0e3e7a3c6cd60f083b0746d5bb54fce0c8baeb8c7c0a5",
+        "sdk.config": "578e54e26d4c9e9e9f0c5b03fc1683bd1b7fe04dfce70661224ad3d6078333f0",
+        "usb-recovery.log.gz": "de3af8b02bb287b167f34ddd095d19fd6dd6a0c7889850d134abdde9cce5afda"
+      },
+      "source_inputs": [
+        {
+          "id": "openwrt-25.12.6-sdk-common-c9a0",
+          "sha256": "cc34a18f38aac2654bb2f831b83be6d00e4456afcd0e9358e4be5fa44ed41d6f"
+        },
+        {
+          "id": "openwrt-25.12.6-tree",
+          "sha256": "511c6dff91412e04cd165bee41877332fe3030d23c7e8dcb08552b564a55099a"
+        },
+        {
+          "id": "openwrt-25.12.6-dl-v4",
+          "sha256": "ed801e8f825e2c61dcad3bf914d8ca3c1443526e20d060b8f5ea41541480e081"
+        },
+        {
+          "id": "superconsole-platform-only-source-v1",
+          "sha256": "813b13340f9e72b334071e9a72642c53286a0c69b3cf507b0c06d16d8b2d7a9e"
+        }
+      ],
+      "observed": "native SDK build and independent NAS readback of every artifact and manifest",
+      "scope": "package construction/identity, not full runtime dependency closure or device qualification"
+    },
+    {
+      "job": "superconsole-core-package-20261210t164746z-6d11",
+      "source_commit": "f55b918ad280a216d40fe1e26414764b7a7dc11e",
+      "manifest_sha256": "2bc57e488b10feb88a8dd3bb7924fadc487357a0d217843554629046b52dfb06",
+      "artifacts": {
+        "apks/superconsole-core-0.2.0-r19.adbdump.txt": "eb9c0389adc579e439559b2fa750c3d83d3973e48479458548126f97da0fc55e",
+        "apks/superconsole-core-0.2.0-r19.apk": "001e8d5b7eea34c822661ee44d431fa2f826e31665348440acab33c791e83094",
+        "feeds-install.log": "96628eb5e2397796cbd47606bec3b57895632d5d56db2a8dd334e5ec43cd5fb4",
+        "feeds-update.log": "561a34a2d4137e11c832de32cb05e5dc6873d3b2a670413582efd0e495bb0daf",
+        "sdk.config": "00c626a8ef0577620a01606e4a8c5c6f05c3be38fa11efee8629700e1519aaf6",
+        "superconsole-core.log.gz": "b67618061177697e8dfdeaa86fa30c450e860c39c56fc0fbd80d47442b205e9c"
+      },
+      "source_inputs": [
+        {
+          "id": "openwrt-25.12.6-sdk-common-c9a0",
+          "sha256": "cc34a18f38aac2654bb2f831b83be6d00e4456afcd0e9358e4be5fa44ed41d6f"
+        },
+        {
+          "id": "openwrt-25.12.6-tree",
+          "sha256": "511c6dff91412e04cd165bee41877332fe3030d23c7e8dcb08552b564a55099a"
+        },
+        {
+          "id": "openwrt-25.12.6-dl-v4",
+          "sha256": "ed801e8f825e2c61dcad3bf914d8ca3c1443526e20d060b8f5ea41541480e081"
+        },
+        {
+          "id": "superconsole-composable-app-source-v3",
+          "sha256": "fbed0b7d8e168941be0ccbe6014f9f07a1fd2f08c5fe796460c13489c319b5ff"
+        }
+      ],
+      "observed": "native SDK build and independent NAS readback of every artifact and manifest",
+      "scope": "package construction/identity, not full runtime dependency closure or device qualification"
+    },
+    {
+      "job": "luci-app-superconsole-package-20261210t164958z-3f9f",
+      "source_commit": "7995a40b0d6db58b277122a92bd8b53ef8a6498a",
+      "manifest_sha256": "717dd25775ea2b5e1768dd7058fe7ece116f392de082bf57bbdbb710554b181e",
+      "artifacts": {
+        "apks/luci-app-superconsole-0.6.3-r7.adbdump.txt": "e143fe40f1847c47783a78172e6b8447b8037ba1f23a82be0ace9840b978b361",
+        "apks/luci-app-superconsole-0.6.3-r7.apk": "817c8fb3c29226920d932608e92d35b14851358c77642e86c7a9fa84204ea5e7",
+        "feeds-install.log": "aa4a666af99f71bf8c9ba1fe8e34c620ca6c4e0d898b7401c554c9245447c1c1",
+        "feeds-update.log": "561a34a2d4137e11c832de32cb05e5dc6873d3b2a670413582efd0e495bb0daf",
+        "luci-app-superconsole.log.gz": "2d394933dbdf84dc64ecf594ef6f9a3f926a0f9696592d214e2669d252272608",
+        "sdk.config": "855cb801ad2bd8a565bf38cefeda664bf344d43890b00d1f8f7b95eb197b0ac1"
+      },
+      "source_inputs": [
+        {
+          "id": "openwrt-25.12.6-sdk-common-c9a0",
+          "sha256": "cc34a18f38aac2654bb2f831b83be6d00e4456afcd0e9358e4be5fa44ed41d6f"
+        },
+        {
+          "id": "openwrt-25.12.6-tree",
+          "sha256": "511c6dff91412e04cd165bee41877332fe3030d23c7e8dcb08552b564a55099a"
+        },
+        {
+          "id": "openwrt-25.12.6-dl-v4",
+          "sha256": "ed801e8f825e2c61dcad3bf914d8ca3c1443526e20d060b8f5ea41541480e081"
+        },
+        {
+          "id": "superconsole-composable-app-source-v3",
+          "sha256": "fbed0b7d8e168941be0ccbe6014f9f07a1fd2f08c5fe796460c13489c319b5ff"
+        }
+      ],
+      "observed": "native SDK build and independent NAS readback of every artifact and manifest",
+      "scope": "package construction/identity, not full runtime dependency closure or device qualification"
+    },
+    {
+      "job": "openwrt-25.12.6-platform-apks-20261210t165217z-036a",
+      "source_commit": "7995a40b0d6db58b277122a92bd8b53ef8a6498a",
+      "manifest_sha256": "c9b0743e0c2a712e0920425fcd4aed160ac0fc763c77e7e46d2d19b34f0ef31b",
+      "artifacts": {
+        "apks/boot-fallback-1.0.0-r4.adbdump.txt": "8d89fe244dc40378a986c423989c9981c2b745cb57adbdb8c347cae9b3af3442",
+        "apks/boot-fallback-1.0.0-r4.apk": "e3f55e9fbd30afb775fb04928ea68e051529b6d183eed5e583e57e77384d294b",
+        "apks/usb-recovery-1.0.0-r1.adbdump.txt": "838efab5ba1098d1abbd2513c4c8e7b71a00b4bf28203dc1d330b0aa2c722629",
+        "apks/usb-recovery-1.0.0-r1.apk": "3d7eced13349b25e0cf1a4c4736e1b47e6158d3812547eb4bccbc73494029517",
+        "boot-fallback.log.gz": "41f388a2e08daa4b71b76d4564b901f0f1f4511db552463957e92f5400fb2e83",
+        "feeds-install.log": "eea637d027e1f1520f470ab8fd4a5b0a579d497c06a8c19b106a422751eff1f7",
+        "feeds-update.log": "e87dee0f329649cefac0e3e7a3c6cd60f083b0746d5bb54fce0c8baeb8c7c0a5",
+        "sdk.config": "787a903fffea0dbffcfa642410a7550acdcc3a786e7deb2cc4e6a74d75886955",
+        "usb-recovery.log.gz": "ae3ce55c3d9bd3a19b1356d966fcb62d253f65d982741b806ac89f1a8c51f456"
+      },
+      "source_inputs": [
+        {
+          "id": "openwrt-25.12.6-sdk-common-c9a0",
+          "sha256": "cc34a18f38aac2654bb2f831b83be6d00e4456afcd0e9358e4be5fa44ed41d6f"
+        },
+        {
+          "id": "openwrt-25.12.6-tree",
+          "sha256": "511c6dff91412e04cd165bee41877332fe3030d23c7e8dcb08552b564a55099a"
+        },
+        {
+          "id": "openwrt-25.12.6-dl-v4",
+          "sha256": "ed801e8f825e2c61dcad3bf914d8ca3c1443526e20d060b8f5ea41541480e081"
+        },
+        {
+          "id": "superconsole-platform-only-source-v1",
+          "sha256": "813b13340f9e72b334071e9a72642c53286a0c69b3cf507b0c06d16d8b2d7a9e"
+        }
+      ],
+      "observed": "native SDK build and independent NAS readback of every artifact and manifest",
+      "scope": "package construction/identity, not full runtime dependency closure or device qualification"
+    }
+  ],
+  "implemented": [
+    "standalone core and UI profiles reuse native package selection; two duplicate producer scripts removed",
+    "platform source archive contains only distribution/openwrt; no application or radio tree",
+    "selected-package builds use native feeds dependency resolution instead of installing every feed package",
+    "final UI and platform build logs have no unrelated recursive-dependency errors"
+  ],
+  "preserved": [
+    "kernel/module cohort admission",
+    "confidentiality and artifact integrity",
+    "existing recovery policy and live-operation approvals"
+  ],
+  "not_claimed": [
+    "fresh full distribution image qualification",
+    "target device runtime or live deployment",
+    "new kernel or Qualcomm implementation"
+  ],
+  "related_package_interface_evidence": "qualification/openwrt/evidence/composable-application-packages-20261210.json"
+}

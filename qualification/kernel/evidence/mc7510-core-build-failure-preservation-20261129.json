@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "work-packet": "B-BLD-13 retention coordination / SC-KERNEL",
+  "observed-date": "2026-11-29",
+  "job": "mc7510-nft-core-lifetime-compile-20261129t200311z-2925",
+  "failure": "Command-line obj-m prevented Kbuild internal path expansion before nft module source compilation",
+  "preservation": {
+    "version": 1,
+    "job": "mc7510-nft-core-lifetime-compile-20261129t200311z-2925",
+    "observed-status": "failed",
+    "target": "mc7510",
+    "source": {
+      "branch": "codex/e5-ppe-dsa-readiness",
+      "commit": "ab3029a5eeeb45207ea0509f322eeaaaee1140f5",
+      "dirty": false,
+      "repository": {
+        "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+        "origin": "https://github.com/Dee-UK/superconsole.git",
+        "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+      },
+      "tree": "708fcb342365d791b9cca096f519bdd2df53606f"
+    },
+    "controller-and-console-preserved": true,
+    "complete-guest-members-verified": 73657,
+    "all-file-contents-mode-owner-and-mtime-verified": true,
+    "guest-state-unchanged-after-capture": true,
+    "NAS-all-checksums-verified": true,
+    "independent-NAS-readback-identical": true,
+    "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T200627Z",
+    "files": {
+      "mc7510-nft-core-lifetime-compile-20261129t200311z-2925-console.log": {
+        "sha256": "96390c0d313b4f353785d91babbea24511e398ee5033f24262c27daff6b55005",
+        "bytes": 2665
+      },
+      "mc7510-nft-core-lifetime-compile-20261129t200311z-2925-controller.tar.zst": {
+        "sha256": "725e39f7a9adc027de1fb1d5c13dde4ac7f54f5fe46c293569a283d76028524b",
+        "bytes": 4724
+      },
+      "mc7510-nft-core-lifetime-compile-20261129t200311z-2925-guest.tar.zst": {
+        "sha256": "f99e81688389a61e642dfa06566083fc98473be595726f88555abfdb882c87a8",
+        "bytes": 210793791
+      },
+      "mc7510-nft-core-lifetime-compile-20261129t200311z-2925-inventory.json": {
+        "sha256": "d96ec4d25a5cbfc15b1cef5c9138acf5c91005bc353829d4e12a2fcf40273838",
+        "bytes": 16746683
+      },
+      "mc7510-nft-core-lifetime-compile-20261129t200311z-2925-SHA256SUMS": {
+        "sha256": "0c8cb86da9a03d6ce25fd326cf1c28b2508b2c2700f22ea6317124c107044039",
+        "bytes": 544
+      }
+    },
+    "workspace-reclaimed": false,
+    "reclaim-authority": "Owner request 29 November to free VM space for Claude; existing controller clean only after recorded preservation review"
+  },
+  "decision": "Codex authorizes normal named failed-job cleanup after this record is committed, under existing owner workspace-cleanup authority",
+  "reason": "Complete guest/controller/console snapshots preserve all unique engineering state; restore remaining headroom for unchanged E5 job24dd",
+  "controller-operation": "scbuild clean mc7510 --job mc7510-nft-core-lifetime-compile-20261129t200311z-2925 --include-failed --evidence evidence/kernel-workspace-cleanup/20261129T200627Z --yes",
+  "other-failed-or-active-workspaces-authorized": false,
+  "actual-cleanup-observed": true,
+  "controller-reclamation": {
+    "at": 1795982854.109772,
+    "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261129T200627Z)"
+  }
+}

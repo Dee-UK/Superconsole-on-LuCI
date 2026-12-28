@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "scope": "Owned reusable mandatory RAM calibration hooks only; native SDIO function firmware selection via DT/software-node property, no board filename or policy",
+  "operations": [
+    {
+      "path": "include/hal_data.h",
+      "before": "typedef struct hal_com_data {",
+      "after": "#include <rtl8189es_factory.h>\ntypedef struct hal_com_data {\n\tstruct rtl8189es_factory rtl8189es_factory;"
+    },
+    {
+      "path": "hal/hal_intf.c",
+      "before": "#include <hal_data.h>",
+      "after": "#include <hal_data.h>\n#include <linux/firmware.h>\n#include <linux/property.h>\n#include <rtl8189es_factory_adapter.h>"
+    },
+    {
+      "path": "hal/hal_intf.c",
+      "before": "\tu8 rtn = _SUCCESS;\n\tu8 hci_type = rtw_get_intf_type(padapter);",
+      "after": "\tu8 rtn = _SUCCESS;\n\tu8 hci_type = rtw_get_intf_type(padapter);\n\tconst struct firmware *factory;\n\tconst char *calibration_name;\n\tHAL_DATA_TYPE *h = GET_HAL_DATA(padapter);\n\tPSDIO_DATA sd = &adapter_to_dvobj(padapter)->intf_data;\n\t/* Mandatory factory input; refusal occurs before adapter registration/TX.\n\t * request_firmware_direct never starts a sysfs fallback writer or burns OTP. */\n\tif (device_property_read_string(&sd->func->dev,\n\t\t\"realtek,calibration-firmware\", &calibration_name) ||\n\t    request_firmware_direct(&factory, calibration_name, &sd->func->dev))\n\t\treturn _FAIL;\n\tif (rtl8189es_factory_decode(&h->rtl8189es_factory, factory->data, factory->size)) {\n\t\trelease_firmware(factory);\n\t\treturn _FAIL;\n\t}\n\trelease_firmware(factory);\n\tRTW_INFO(\"RTL8189ES_FACTORY: validated RAM calibration and identity\\n\");"
+    },
+    {
+      "path": "hal/hal_intf.c",
+      "before": "\trtn = padapter->hal_func.read_adapter_info(padapter);",
+      "after": "\trtn = padapter->hal_func.read_adapter_info(padapter);\n\tif (rtn == _SUCCESS) rtl8189es_factory_identity(h);"
+    },
+    {
+      "path": "hal/rtl8188e/rtl8188e_hal_init.c",
+      "before": "#include <rtl8188e_hal.h>",
+      "after": "#include <rtl8188e_hal.h>\n#include <rtl8189es_factory_adapter.h>"
+    },
+    {
+      "path": "hal/rtl8188e/rtl8188e_hal_init.c",
+      "before": "\tif (check_phy_efuse_tx_power_info_valid(padapter) == _FALSE) {",
+      "after": "\trtl8189es_factory_seed(pHalData);\n\tif (check_phy_efuse_tx_power_info_valid(padapter) == _FALSE) {"
+    },
+    {
+      "path": "hal/hal_com_phycfg.c",
+      "before": "#include <hal_data.h>",
+      "after": "#include <hal_data.h>\n#include <rtl8189es_factory_adapter.h>"
+    },
+    {
+      "path": "hal/hal_com_phycfg.c",
+      "before": "\tif (pwr_info_2g)\n\t\trtw_vmfree(pwr_info_2g, sizeof(TxPowerInfo24G));",
+      "after": "\trtl8189es_factory_power(hal_data);\n\tRTW_INFO(\"RTL8189ES_FACTORY: exact per-channel power overlay applied\\n\");\n\tif (pwr_info_2g)\n\t\trtw_vmfree(pwr_info_2g, sizeof(TxPowerInfo24G));"
+    }
+  ]
+}

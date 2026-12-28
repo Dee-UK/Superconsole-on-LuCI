@@ -1,0 +1,25 @@
+--- a/package/network/config/firewall4/Makefile
++++ b/package/network/config/firewall4/Makefile
+@@ -5,7 +5,7 @@
+ include $(TOPDIR)/rules.mk
+ 
+ PKG_NAME:=firewall4
+-PKG_RELEASE:=3
++PKG_RELEASE:=5
+ 
+ PKG_SOURCE_PROTO:=git
+ PKG_SOURCE_URL=$(PROJECT_GIT)/project/firewall4.git
+--- /dev/null
++++ b/package/network/config/firewall4/patches/002-interface-down-reload.patch
+@@ -0,0 +1,11 @@
++--- a/root/etc/hotplug.d/iface/20-firewall
+++++ b/root/etc/hotplug.d/iface/20-firewall
++@@ -7,7 +7,7 @@
++ 	fw4 -q zone "$ZONE" >/dev/null
++ }
++ 
++-[ "$ACTION" = ifup -o "$ACTION" = ifupdate ] || exit 0
+++[ "$ACTION" = ifup -o "$ACTION" = ifupdate -o "$ACTION" = ifdown ] || exit 0
++ [ "$ACTION" = ifupdate -a -z "$IFUPDATE_ADDRESSES" -a -z "$IFUPDATE_DATA" ] && exit 0
++ 
++ /etc/init.d/firewall enabled || exit 0

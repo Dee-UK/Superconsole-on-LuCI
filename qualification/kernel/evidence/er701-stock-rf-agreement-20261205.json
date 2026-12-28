@@ -1,0 +1,32 @@
+{
+  "record": "ER701 RTL8189ES requirement 4: stock live RF settings agree with the redundant factory record",
+  "date": "2026-12-05",
+  "session": "nsmith1979 / ER701 - nsmith1979/er701-bringup (Claude session)",
+  "authorisation": "nsmith1979 (unit owner) booted slot A himself for this read-only capture and returned to slot B with the SuperConsole control",
+  "observed-slot-a": {
+    "time": "06:04",
+    "bootslot": "a",
+    "kernel": "5.4.238 (TP-Link stock)",
+    "modules": "rtl8189es, wlan_portal",
+    "readouts": ["/proc/wlan0/mib_rf", "/proc/wlan0/mib_all", "/proc/wlan0-vxd/mib_rf", "/proc/wlan0-vxd/mib_all"],
+    "each-field-present-once-per-readout": true,
+    "capture": "private only (nsmith1979's workstation, er701-work/private/stock-rf.txt); not published"
+  },
+  "observed-offline-check": {
+    "time": "06:08/06:09",
+    "tool": "devices/er701/tools/check-stock-rf.py",
+    "factory-copy": "private er701-factory-copy-20261203T182110Z",
+    "redundant-factory-records-identical": true,
+    "wlan0-mib_rf-vs-factory": "all nine fields exact",
+    "wlan0-mib_all-vs-wlan0-mib_rf": "identical",
+    "wlan0-vxd-readouts": "differ from wlan0 in the eight non-zero fields (pwrdiffHT40_2S agrees)",
+    "encode_verified": "OK",
+    "profile-bytes": 128,
+    "profile-sha256": "837f306ad9e3e0f353de032daf806f7f645d42f0c462ddf958a89f33a55d5b05",
+    "identical-to-heritage-profile": true
+  },
+  "inference": "wlan0-vxd is the stock driver's virtual repeater interface; its MIB is not the RF state of the operating radio (unconfigured interface). The operating interface wlan0 is the encoder input.",
+  "unverified": "the content of the wlan0-vxd values (not inspected, values withheld)",
+  "private-data-published": "none (no calibration values, MACs or MAC hashes)",
+  "hardware": "slot A visit and return by the unit owner; no write"
+}

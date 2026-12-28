@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "record": "er701-product1-cell-lock-move-20261208",
+  "supersedes_scope_of": "er701-product1-cell-lock-20261208 (that record locked only to the serving cell, which cannot show the lock taking effect; it is kept unchanged)",
+  "device": "ER701 (nsmith1979's unit), slot B product image, SIM slot 2 active",
+  "branch": "nsmith1979/er701-bringup",
+  "commits": ["9274d388", "79da0702", "98aee574"],
+  "radiod_sha256_prefix": "6dad8bf23d57dc36",
+  "packages": {"superconsole-radiod": 17, "superconsole-core": 13, "modem-runtime-t830": 7},
+  "status": "observed",
+  "observed": {
+    "date": "2026-12-08T09:49Z",
+    "path": "ubus superconsole.radio plan_config + set_locks (kind cells) -> control engine job -> radio-control set-cell-lock (stores the lock, radio off/on) -> readback -> reconnect -> Device.Proves (status read shows the locked cell in use)",
+    "before": "LTE primary on EARFCN 223 (band 1), no lock",
+    "lock": {
+      "request": "4G LTE, EARFCN 2850 (band 7), a cell other than the serving one",
+      "job_result": "verified (read back and matched; locked cell in use)",
+      "job_seconds": 30,
+      "serving_while_locked": "EARFCN 2850, requested PCI",
+      "internet_while_locked": true
+    },
+    "unlock": {
+      "job_result": "verified",
+      "job_seconds": 30,
+      "serving_after": "EARFCN 223, the original cell",
+      "internet_after": true
+    },
+    "page_display": "Modes & Locks showed 'Read back and matched. Connection confirmed' after the core job_record fix (nsmith1979, 08:25)"
+  },
+  "diagnosis_observed": [
+    "the modem stores AT+EMMCHLCK without obeying it; AT+CFUN=1 in place did not move it in 30 s; AT+CFUN=4 then AT+CFUN=1 moved it about 12 s later (product-lock-apply-probe, 09:11)",
+    "core job_record read only worker-shaped jobs, so every finished contract job showed as failed without a message",
+    "an adapter killed at the controller's fixed 30 s limit left its port reader holding the control lock; every later radio operation waited (cleared on hardware by ending that reader and the orphaned waiters, 09:47)"
+  ],
+  "not_qualified": [
+    "5G (NR) cell lock",
+    "lock to a cell that cannot serve (restore path on hardware)",
+    "multi-cell lists",
+    "lock persistence across modem or router restart",
+    "APK packaging (bring-up overlay install)"
+  ]
+}

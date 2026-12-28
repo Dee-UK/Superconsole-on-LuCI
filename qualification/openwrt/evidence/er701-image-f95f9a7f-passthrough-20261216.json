@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "record": "ER701: image f95f9a7f (device-er701 r4, cellular-netifd r13) installed on slot B; cold-boot modem start and band-change recovery in passthrough from image files only",
+ "recorded": "2026-12-16",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "authority": "nsmith1979 authorised the slot B write (boot_b f36a6172..., rootfs_b 12c4cc51...); nsmith1979 ran every router step",
+ "observed": {
+  "image": "local job er701-amd64-rvzwdwjd at f95f9a7f, diagnostic kernel 6.18.44-sc-mt6990.5; written and read back from slot A 23:01; packages cellular-netifd r13, device-er701 r4, radiod r41, modem-runtime-t830 r26; no overlay copies hiding image files",
+  "cold-boot": "reboot-slot-b 23:07: modem started and WAN up without intervention; passthrough check 23:11 (uptime 207 s): handoff applied, RB5009 lease, MTU 1380, router internet up, PPE enabled",
+  "band-change": "23:13:47 lease withdrawn and reconciliation failed; 23:14:17 'session lost; native netifd retry'; disconnect refused (helper exit 1) and 'not connected; treated as released'; 23:14:20 WAN up on ccmni1 and lease reconciled (33 s, modem accepted the first connect)"
+ },
+ "inference": [
+  "recovery time depends on how soon the modem accepts a new context: 33 s here, about 3 min in the afternoon overlay trial"
+ ],
+ "unverified": [
+  "netns handoff fixture with r13",
+  "cell lock and SIM swap in passthrough with r13",
+  "release qualification (diagnostic kernel; successor cohort outstanding)"
+ ]
+}

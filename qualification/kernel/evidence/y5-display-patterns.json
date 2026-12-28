@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "classification": "Preserved stock software patterns, not physical controller identification or new hardware qualification",
+  "source-commit": "7fc2b929904fb7f9ec72ff6e7252afe4dfd0be75",
+  "source-path": "device/y5-display/protocol.h",
+  "source-blob": "5a3895d28b5b21f4c29227c9410a1f486ae88866",
+  "source-sha256": "37bf35ee3848038bd969a018f4a225c876331cef4b253c5dbe32ffe070e81a64",
+  "stock-word-patterns": {
+    "tens": [
+      1904,
+      1056,
+      1857,
+      1633,
+      1073,
+      625,
+      881,
+      1120,
+      1905,
+      1649
+    ],
+    "units": [
+      59528,
+      32896,
+      55304,
+      55424,
+      45184,
+      30848,
+      30856,
+      34944,
+      63624,
+      63616
+    ]
+  },
+  "canonical-seg7-digit-patterns": [
+    63,
+    6,
+    91,
+    79,
+    102,
+    109,
+    125,
+    7,
+    127,
+    111
+  ],
+  "segment-order": "a,b,c,d,e,f,g per character, left to right",
+  "stock-word-bit-mapping": [
+    [
+      6,
+      10,
+      5,
+      9,
+      8,
+      4,
+      0
+    ],
+    [
+      11,
+      15,
+      7,
+      14,
+      3,
+      13,
+      12
+    ]
+  ],
+  "titanmec,segment-mapping": [
+    17,
+    9,
+    18,
+    10,
+    11,
+    19,
+    27,
+    8,
+    0,
+    16,
+    1,
+    24,
+    2,
+    3
+  ],
+  "stock-transactions": [
+    {
+      "command": 64,
+      "meaning": "Undocumented in manufacturer TM1646 v1 command table; retained only as stock evidence"
+    },
+    {
+      "command": 192,
+      "data-bytes": 4
+    },
+    {
+      "command": 140,
+      "brightness-level": 5
+    }
+  ],
+  "factory-or-unit-values": false,
+  "hardware-qualified": false
+}

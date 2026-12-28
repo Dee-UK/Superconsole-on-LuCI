@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "observed-date": "2026-11-27",
+  "gates": [
+    {
+      "job": "e5-250ma-fan-source-checks-20261127t181440z-13c7",
+      "source-commit": "2f741174ceb6eb9dfa8098e8cebf058451539a4a",
+      "archive-manifest-sha256": "794355e67b5fa2f02797b93f645758f0b244c8bae8d894810e90ff2bf1591347",
+      "artifact-count": 3,
+      "artifacts": {
+        "BUILD-STATUS.txt": "19efaf14cf3af608dc2ec1e40e3399b0f3905dfdeb4a10e2857651f5d82b26f0",
+        "fan-source-binding.json": "ea07cd22f1da44a071e17c3690cf75e2ce3c0eab4b0f5a063ce5d4a26176a6fe",
+        "fan-source-inputs.json": "51b1a2daba66a944ce258f74bd0de6335cbe74022307324af515785e66b4e9c7"
+      },
+      "independent-nas-and-retrieval-verification": true
+    },
+    {
+      "job": "e5-250ma-modem-uapi-compile-20261127t174339z-31b9",
+      "source-commit": "e3df81f8f0097abb558f00548145dd0563d6d0c7",
+      "archive-manifest-sha256": "64ef48cfc1c55da6bf0d9459da030e8a79362fb1a131206bfe67b5ed9686506c",
+      "artifact-count": 26,
+      "artifacts": {
+        "BUILD-STATUS.txt": "c4de486867dcfb3351a64054296baaa5708a1c3c0e116aaf44634ed37bb3fa7d",
+        "ccci-ioctl-e5-250ma.o": "b0c976f99839357d5f2a93c4b7b420088428a854bb9d9ef65d7dee216b905bd8",
+        "ccci-ioctl-y5-210mu.o": "b0c976f99839357d5f2a93c4b7b420088428a854bb9d9ef65d7dee216b905bd8",
+        "e5-250ma-compile.log": "17b8d18abbeb6ec8f28ec03a242ed8201bf083146982d2d1864398280d40b1b9",
+        "e5-250ma-kconfig.log": "ad30cdea67cff38ed11ddac94ae07d0376aefc72cb7e80ed08ec2fc6cf674728",
+        "e5-250ma-selection.txt": "dffa57fa2f10d305d5f41052ffffd31488eea57154f3a5caafef7187955d17b0",
+        "e5-250ma-warnings.json": "9bfe5272f4d5fe38f701a233ee649906d23e5da180d0c12072127954ea6706ce",
+        "e5-250ma.config": "a11f951bb6294f81a067e5103c65d35cfd5ce12c5810df1a864535fde5c2ef4d",
+        "memory-reference-delta.json": "1c07d035eda02bfd099fbbfc2d6a0cf5e54bdff6903b18ba56539908e736a77c",
+        "reconcile-medmcu-memory.json": "6b668d8a771aa985ffcf86bb81578661a1e3969f8162f7f67c1eb68312789588",
+        "reconcile-modem.json": "64c5dd2654ed63dfa01951e978b6d30bb16f0cae027244458ef584ca1d1c78ab",
+        "reconcile-power.json": "774be975925668f17be781258e820fadd9d7e2ccfa9e428a4481bc68c463b6a9",
+        "reconcile-pwm.json": "67cdc8b8e60b6263a19ec1dd72555dec5b1a4f6071bae3af27a26b8fe916bcd2",
+        "repair-ccci-copy-fault.json": "0ada2c916d692fde58b199b1f2d3afa402f03cfeac6622443008f4a4b4ba1487",
+        "repair-clock-debug.json": "ae16834f35c1aa55cc3ba5ee380be5e4e96cb054d49704d3ae22841030ecfc0a",
+        "repair-modem-format.json": "8a2f74798cbf707a25dc41c016d27a304fc584531378767434870d93bdaeab6b",
+        "repair-optional-ppe.json": "82e97188facde7700773d83f67fef6171be13df6758c1ef0742594a98affec05",
+        "repair-thermal-errors.json": "b97ef65b37a55760b49433665fe2e6b6ba007cc6ee172d9248ae0143df84d840",
+        "repair-timer-irq.json": "ad814ec73391a943f8c4667156f075687dd2a4307c75baf4e1e073cb9d4b56b8",
+        "repair-yaffs-remount.json": "7404e882124ead29efb9a421b80a6b57e4a9065c85b3cfa67ccef89aa880bc67",
+        "repair-yaffs-wrapper.json": "238239e2d8f6602465fd27ce2634891919f5040ed82f19cbaaa596bb2fe9be0a",
+        "y5-210mu-compile.log": "38739dc759bbe09fbc70da889776f484b6ecc131f43eaf5ec272a5756b3b5809",
+        "y5-210mu-kconfig.log": "75cc37282d0277b487a8e4e9fae631338a44a58f6510fec18f9f5258696e52a2",
+        "y5-210mu-selection.txt": "fb8eca18aba393cacc0e989a1c7f440bb005ecf898adb9a05d481de6d448beab",
+        "y5-210mu-warnings.json": "1d31cc9e8a715897a7baaa8b2ac928ace3358900b14fbb92217812d08483aa48",
+        "y5-210mu.config": "0fbed7f18cbf02a6b63b82693fa704cfeb017c23f2504c069c85aa17a9c38324"
+      },
+      "independent-nas-and-retrieval-verification": true
+    },
+    {
+      "job": "e5-250ma-software-checks-20261127t174338z-9af3",
+      "source-commit": "e3df81f8f0097abb558f00548145dd0563d6d0c7",
+      "archive-manifest-sha256": "bec055882700ce4097301a3ae01efbf3f5ffb49c5bb016ac673d154b04b33faf",
+      "artifact-count": 33,
+      "artifacts": {
+        "BUILD-STATUS.txt": "236899d439d669b75c35288726b913e0ca582cc22d580d778178a921e2380d2f",
+        "bootstrap-policy.txt": "c45669ead7af0790e98d1fded16960fcd8b873d143268123ff2ad73855fd8ec8",
+        "ccci-copy-fault-boundaries.txt": "09df7ddb0b167ac10d045e3d36d5909f779b5fe570b1042aa7ed68dada61a755",
+        "clock-boundaries.txt": "e22b430b51406e1925b4ca4f5b10b580d5d81157ddfb8318c43a6f340c057b6b",
+        "lifecycle.json": "90465c29fb2427c43481b39d6e27bd724c3d77f702a70233fc9e7200185cc10d",
+        "mac-identity-boundaries.txt": "dc2c8592956bac0494c9a6b4cc4bed58388d924adf081ea0d746dac83cd7117d",
+        "mac-identity.json": "4338ac6cd0c421f8d816ec9a9ee4c45fde9931a7182d4096ee557eb57cece8ca",
+        "medmcu-memory-boundaries.txt": "22f6234ff9d5e6db324b3781c0b59660535fcc90d3a8993b857ab6425f3c4715",
+        "medmcu-resource-boundaries.txt": "c4b8de12697783b88da12e72de62ed0660fe5a5669f551c7c6b598a78733f58d",
+        "memory-reference-delta.json": "1c07d035eda02bfd099fbbfc2d6a0cf5e54bdff6903b18ba56539908e736a77c",
+        "modem-boundaries.txt": "43b8638d84a02056936dbabbd14ca34946b43f07634a74691f949c8f04d3a383",
+        "nand-boundaries.json": "30ca833d53cac72aa94266cf6cee69615c555c947fc07961c5559270403e27eb",
+        "phy-check.json": "e648957a3044ed6eaf909c4503b2dc827103bfcf68c71d9164b41fe54b646e93",
+        "phy-compiler.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "power-boundaries.txt": "3ab43f66f3fa8c22be0dccdba6232e2ff3c319f99fe440dcb01c1d6d4257dd84",
+        "pwm-boundaries.txt": "73af8351332888e4368396bfdb46aaf39f0bbbc25dae3ce826f3d5fc6627be60",
+        "reconcile-medmcu-memory.json": "6b668d8a771aa985ffcf86bb81578661a1e3969f8162f7f67c1eb68312789588",
+        "reconcile-modem.json": "64c5dd2654ed63dfa01951e978b6d30bb16f0cae027244458ef584ca1d1c78ab",
+        "reconcile-power.json": "774be975925668f17be781258e820fadd9d7e2ccfa9e428a4481bc68c463b6a9",
+        "reconcile-pwm.json": "67cdc8b8e60b6263a19ec1dd72555dec5b1a4f6071bae3af27a26b8fe916bcd2",
+        "repair-ccci-copy-fault.json": "0ada2c916d692fde58b199b1f2d3afa402f03cfeac6622443008f4a4b4ba1487",
+        "repair-clock-debug.json": "ae16834f35c1aa55cc3ba5ee380be5e4e96cb054d49704d3ae22841030ecfc0a",
+        "repair-modem-format.json": "8a2f74798cbf707a25dc41c016d27a304fc584531378767434870d93bdaeab6b",
+        "repair-optional-ppe.json": "82e97188facde7700773d83f67fef6171be13df6758c1ef0742594a98affec05",
+        "repair-thermal-errors.json": "b97ef65b37a55760b49433665fe2e6b6ba007cc6ee172d9248ae0143df84d840",
+        "repair-timer-irq.json": "ad814ec73391a943f8c4667156f075687dd2a4307c75baf4e1e073cb9d4b56b8",
+        "repair-yaffs-remount.json": "7404e882124ead29efb9a421b80a6b57e4a9065c85b3cfa67ccef89aa880bc67",
+        "repair-yaffs-wrapper.json": "238239e2d8f6602465fd27ce2634891919f5040ed82f19cbaaa596bb2fe9be0a",
+        "thermal-errors.txt": "82ba98dbd7cb79e475e7bf1d286d2e8fb26e45b14012ff6a0da11e7bca6bb416",
+        "timer-irq-boundaries.txt": "f9409376172ad3b00a27dfca223ab8e8ba99cebfabebbff3cd0193c0972bc734",
+        "ubi-integrity-boundaries.txt": "06bbcddcde6f5f0f7417e0e9dfd9d7ab5d1e12f2d8bb0d5944e75d94f410ed5a",
+        "ubi-integrity.json": "f8642373bcd5eb2c8bc9c2e3891424b36997bd06fff7fc27feffc38edbdd648c",
+        "yaffs-remount.txt": "8b539a909b696830f779322a431dee84bbd0fac31fc89672a066fc85efcc2064"
+      },
+      "independent-nas-and-retrieval-verification": true
+    },
+    {
+      "job": "e5-250ma-ppe-mdma-checks-20261127t172240z-796c",
+      "source-commit": "b483d3914e07eae8191139fff37e8cd10727477f",
+      "archive-manifest-sha256": "c864a1ffc70c3c74cf7fbdf4ade3cc7b6ffd57910a6e2c37dfbd29720d30c872",
+      "artifact-count": 5,
+      "artifacts": {
+        "BUILD-STATUS.txt": "2acd2cfb90410432afd87b58b412bd88b5cb62112923a30bccf2ee57880fbb4b",
+        "decoder.sha256": "be4cc3b279ec870345ad0e34d08257a7ba56c3ea82613e9379d1308aada24da5",
+        "descriptor-source.json": "988ff909b6e3bae7c0f2ed1afc4d8fa1da8209a97abf5cf06534ed7eb20b7456",
+        "mt6890-mdma-boundaries.txt": "3426a776859f107a105f8e7588ec2da099c700073d825c5e87f8492b9a659cf2",
+        "mt6990-mdma-boundaries.txt": "62180392bc831284b10ff3e361aeeae621f46bfd5b71afac8c81c002ca57188f"
+      },
+      "independent-nas-and-retrieval-verification": true
+    },
+    {
+      "job": "e5-250ma-ppe-mdma-compile-20261127t172241z-854f",
+      "source-commit": "b483d3914e07eae8191139fff37e8cd10727477f",
+      "archive-manifest-sha256": "9c8556b87a229dcfe504a96de5b1a2e1c2b9aa7a030894f35a4c207f1d17bded",
+      "artifact-count": 8,
+      "artifacts": {
+        "BUILD-STATUS.txt": "a74965373fd6103196ddfef4691c7c328d8edbd703399da2bd8ef3a56a495fb9",
+        "compile.log": "8af1ab351283d589b615b9218056f430fdfb23a4559b905a8fbf62f8b4623e2e",
+        "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+        "kconfig.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+        "kernel.config": "5b6a0a1189ea15b94eaf21559eb9e8476b62ee8569dc866f9fe76a40dde6edd3",
+        "prepare.log": "45e9aac3532a26984098631dccb03cdb06e5a5bdfce59df84f4b0d633924ffdc",
+        "sc_ppe_mdma_check.o": "0325e26e721bf1d36911715e234c02d82029d797bb383a95f1786c40c93e51cb",
+        "source-proof.json": "0ba8af96aab12da40788bc28db6ef3f6fb47cf338e952c5c9ba9217216012746"
+      },
+      "independent-nas-and-retrieval-verification": true
+    },
+    {
+      "job": "er701-ppe-mdma-compile-20261127t172241z-60c9",
+      "source-commit": "b483d3914e07eae8191139fff37e8cd10727477f",
+      "archive-manifest-sha256": "2303c34201480fea4a875831cb915b7a12ce831e15ffb26a0e603a771d5d4075",
+      "artifact-count": 8,
+      "artifacts": {
+        "BUILD-STATUS.txt": "a74965373fd6103196ddfef4691c7c328d8edbd703399da2bd8ef3a56a495fb9",
+        "compile.log": "ed2733d8679f907553af2368382ebe27e1a11a6d8a4497a1ee710db61ad49a55",
+        "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+        "kconfig.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+        "kernel.config": "2e0bcba759da6f70abd6fef4fc908160acae2b0a297972aadf90650044a385df",
+        "prepare.log": "e9c82cb2ce502468232cd0bfc66c60e562fbeb760690a61d39f30eb46d624eab",
+        "sc_ppe_mdma_check.o": "9185fcbc8ba4b4b8eca9494043fac89a3f09b6fdbf8854843be0a1b459e301cb",
+        "source-proof.json": "0a1350b2f58d67b8f42981ff70983f041e4f7044fb3112e521a92e24c10134c6"
+      },
+      "independent-nas-and-retrieval-verification": true
+    },
+    {
+      "job": "mc7510-abi-reference-20261127t172831z-9ca1",
+      "source-commit": "e75de96c7c4580e24014e58efd28e33d36e00a5c",
+      "archive-manifest-sha256": "94124006c54f9012abb1143a8c17cc17b5aa2bfbafc2df6c919a26815062e064",
+      "artifact-count": 4,
+      "artifacts": {
+        "BUILD-STATUS.txt": "c91783c88cf0578f98182724c4c4b4f16f817fd6beee5b4c4d26d4f34cc426ff",
+        "legacy-contract.json": "344a4cb8f7b9fc6f6d714ad57d034440b5a89973ef6a7d81dc8f398ec7d8cdc0",
+        "legacy-reference.json": "f02790b96b9bd66e82473bcd54eabe69cdcab3859b802e82a9d13e92fc935091",
+        "reference-tests.txt": "921b60a7fd52e978fbb551cacd29df2d6708879400278e1fcc70fceeb0c6f8e0"
+      },
+      "independent-nas-and-retrieval-verification": true
+    }
+  ],
+  "interpretation": [
+    "Fan controller line9 is source-derived from the preserved stock kernel/DT/module registration evidence; no actuation or cooling safety acceptance",
+    "CCCI copy errors return EFAULT; all valid legacy requests still perform no downlink queue control",
+    "MDMA helper only decodes a copied descriptor and never reads the ring, binds a flow or enables PPE",
+    "MC7510 inspection proves only the exact historically accepted object, not a general ABI or newly built module"
+  ],
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

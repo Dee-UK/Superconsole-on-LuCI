@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "import": "IMP-0022",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "90f2b7efb36dc09915b825044436cfbfb2b066a1",
+  "byte_identical": false,
+  "purpose": "Reuse existing partial legacy nftables acceptance without repeating the logging-module proof or inferring complete fw4 admission",
+  "files": [
+    {
+      "source_path": "docs/MC7510-NFT-CORRECTED-CORE-TRIAL.md",
+      "source_blob": "3fdcdcbb78e7b7e723d2acc81c61b9da64339aae",
+      "source_sha256": "f4698b3243ad2069707931047b7514fb2e009abaffcce98fb2f03d376cb49efe",
+      "dest_path": "platform/kernel/legacy-mc7510/nft-reference.lock.json",
+      "sha256": "decb7d0eab264cbd8f16196adbe5ccd88c61dc7f7f42f75119701eb8cda99053",
+      "mode": "100644",
+      "transformation": "Retain exact accepted adapted-core identity and bounded historical dormant-transaction acceptance; corroborate matching stock provider and exact Image through independent binary read-only inspection. No source, binary or raw capture imported."
+    },
+    {
+      "source_path": "docs/MC7510-NFT-TABLE-CHAIN-HARDWARE.md",
+      "source_blob": "5d5d4af80138557441834c5b05ebb640b7965779",
+      "source_sha256": "c1cd2e0541862ed5f715573c4666fe31a9d9a3f1b50a9e44ec49dd9bc602d0e2",
+      "dest_path": "platform/kernel/legacy-mc7510/nft-reference.lock.json",
+      "sha256": "decb7d0eab264cbd8f16196adbe5ccd88c61dc7f7f42f75119701eb8cda99053",
+      "mode": "100644",
+      "transformation": "Retain exact accepted adapted-core identity and bounded historical dormant-transaction acceptance; corroborate matching stock provider and exact Image through independent binary read-only inspection. No source, binary or raw capture imported."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "package": "modem-runtime-rg500l",
+  "version": "1.0.0-r1",
+  "class": "private platform runtime (owner approval 27 Nov 2026); not a common product or distribution package",
+  "selected_by": [
+    "devices/e5-250ma/distribution.toml"
+  ],
+  "source": {
+    "artifact": "e5-radio-1-r5.apk",
+    "cas_id": "e5-radio-1-r5-apk-heritage",
+    "sha256": "1ba158ee8f0eca53f8f68f43a2f3272e6ebbd0a1060254dffff79e50e5d145fb",
+    "record": "heritage work area persistent91-1/PACKAGE-e5-radio-1-r5.json (signed APK, device_contact false)",
+    "accepted_use": "live on E5 persistent94 (heritage codex/mt6890-e5-reconcile f59ac8ce6, historical acceptance)",
+    "inputs_of_source": {
+      "modem_base_bundle_sha256": "ece94aa806d6cb955d6e99b4042752e900fafb8fe8452a011a110349811760e7",
+      "modem_archive_sha256": "04a9f815a9fb6cf28f5b85464a2a2c71f8676d3cb691a756a22904ac4c9cadb8",
+      "radio_base_bundle_sha256": "ae13ab45c1515c5df01fac9636d392c9420f613afa1f3ab2adfe6ff6bd900c15",
+      "radio_archive_sha256": "5d61e765308fc0b9813bab941f731cc03fb9612568fe96993461c378b71e8148",
+      "stock_vendor_md_sha256": "1808612644ec694a3ff16efe5f52b8fd4586e10a0741776c9092933be2138cfe",
+      "stock_default_apn_sha256": "519a7b75961f12d938fe21dd5da1ee29b64bd39b4ad47d994d696ae6cc6b81e1"
+    }
+  },
+  "inventory": {
+    "job": "openwrt-25.12.6-inventory-e5-radio-20261127t113714z-9385",
+    "inventory_json_sha256": "7a27621b014cff125b6c924acbb505d6a5f091146a421946670a31b4e4688008",
+    "files": 823,
+    "elf_files": 48,
+    "elf_kinds": "aarch64 executables using the payload's own musl loaders under /usr/lib/e5-modem/e5-modem-compat and /usr/lib/e5-radio/e5-modem-compat; one static hookctl (heritage device/e5-radio/hookctl/hookctl.c); two shared objects",
+    "ownership": "every path root:root in the source APK (adbdump); installed root-owned by the OpenWrt rootfs install",
+    "not_installed": [
+      "lib/netifd/proto/e5cell.sh (session moved to superconsole-radiod qldatacall backend, IMP-0008)",
+      "etc/uci-defaults/90-e5-cellular-wan"
+    ]
+  },
+  "dependencies": {
+    "declared_by_source": "none",
+    "runtime": "procd, busybox shell; bundled musl loaders and libraries; kernel CCCI/CCMNI/DPMAIF (cohort capabilities)",
+    "declares": "usr/share/modem-runtime/runtime.json for the superconsole-radiod qldatacall connection backend"
+  },
+  "cpu_requirement": "ARMv8.2-A (Cortex-A55) as supplied; source package arch aarch64_cortex-a55. Packaged for the aarch64_generic repository but selected only by RG500L device profiles; exempt from the B-OWRT-02 ARMv8.0 ISA rule by this record",
+  "firmware_compatibility": "qualified with the E5 stock md1 modem firmware as installed during persistent94 (historical). The exact modem firmware version is not recorded here; read it on the device only under owner authorisation",
+  "licence": "Proprietary (vendor). Redistribution rights not established (OD-14, docs/audit/LICENCE-REVIEW.md)",
+  "storage": "private NAS CAS and private package repository only; never published externally"
+}

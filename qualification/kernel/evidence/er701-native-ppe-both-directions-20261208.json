@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B, diagnostic kernel with the GDMA both-unicast fix: after a firewall4 reload, the native PPE forwarded both download and upload of a LAN-client speed test in hardware; at boot the engine was not enabled until that reload",
+ "recorded": "2026-12-08",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "kernel": "local diagnostic 6.18.44-sc-mt6990.5 built from abfabb5c (update-native-ppe-diagnostic.py over the sealed mt6990-native-ppe-source-v1), installed to boot_b only by slot-a-boot-write (boot_b SHA-256 bfd77d8f...); modules byte-identical to the previous slot B kernel (vm-trial-compare same=true)",
+ "live_change": "firewall4 flow_offloading=1 and flow_offloading_hw=1 kept from product-ppe-on; product-ppe-rebind ran 'fw4 reload' (run by nsmith1979 as device owner)",
+ "supersedes_inference_in": "er701-product1-native-ppe-download-20261208.json (upload in software was attributed to own-address-only GDMA selection; this run is consistent with that)",
+ "classification": {
+  "observed": [
+   "after boot (product-ppe-watch 16:12 and product-ppe-rebind 16:14 'before'): native_ppe_ready 1, enabled 0, dma_safe 1, engine_accepted 0, revokes 17, conntrack HW_OFFLOAD 0; both directions through ccmni1 in software",
+   "the kernel log since boot shows eth0 link up, down at ~27 s and up again at ~40 s, with no native PPE message",
+   "after 'fw4 reload' (same flowtable: devices ccmni1, eth0; flags offload): enabled 1, dma_safe 0, active_up 2, active_down 2, engine_accepted 4, refused 0, hw_faults 0; internet up",
+   "speed test 16:15 on the Three SIM (reported by nsmith1979 93 Mbit/s down, 32 Mbit/s up); 5-second samples (product-ppe-watch 16:15): download samples eth0 tx 71-99 Mbit/s with ccmni1 rx 0 and softirq 0%; upload sample eth0 rx 33 Mbit/s with ccmni1 tx 0 and softirq 0%",
+   "native PPE counters during the test: down +62616/+28368 packets (+85 MB/+38 MB) in the download samples; up +12380 packets (+17 MB) in the upload sample; conntrack HW_OFFLOAD 7-12 and active flows equal to it",
+   "end of watch: engine_accepted 64, refused 0, hw_faults 0, med_dropped 109, med_timeouts 0, med_faulted 0; DPMAIF ER701_RX_COUNTS drop=109 (cumulative since boot)"
+  ],
+  "inference": [
+   "both directions were forwarded by hardware: line-rate traffic on eth0 with no matching ccmni1 traffic, idle softirq and matching native PPE up/down byte counts",
+   "the GDMA both-unicast correction (d4f82900 behaviour, carried into this diagnostic kernel) is what made upload eligible",
+   "the boot-time miss is an ordering problem: the flowtable bound before the native engine was enabled (or the binding was revoked across the eth0 link bounce / pause-resume epoch) and nothing re-bound it; a firewall4 reload re-binds"
+  ],
+  "not_claimed": [
+   "that offload engages after a restart without manual intervention",
+   "behaviour at higher radio rates on this kernel (this run was ~93/32 Mbit/s; the 737 Mbit/s download result is from the previous kernel)",
+   "payload integrity checks or the three-mode comparison of E5-PPE-FIRST-TRIAL.md",
+   "release/cohort qualification (diagnostic kernel)",
+   "the speed-test figures themselves (reported by nsmith1979, not measured by the router)",
+   "the cause of the 109 MED drops"
+  ]
+ }
+}

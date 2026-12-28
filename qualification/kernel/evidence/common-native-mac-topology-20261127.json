@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-27",
+  "work-packet": "B-KRN-01",
+  "scope": "Common native fixed-link/direct-PHY MAC source and object qualification; not a full linked product kernel or hardware trial",
+  "jobs": [
+    {
+      "job": "y5-210mu-native-macs-checks-20261127t223706z-4d03",
+      "source": {
+        "branch": "codex/post-alpha-publication",
+        "commit": "c2be8f276620f974092d97177ccac660410a7acf",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+        },
+        "tree": "455603f2ec4277ee482407ef3609eef0e535310b"
+      },
+      "recipe-sha256": "cdc2c81f714aae7c9f0261f6ac5192c4f81e727ff5d51373cee2cc3525bd1554",
+      "inputs": [
+        {
+          "dest": "recipe",
+          "id": "common-native-macs-tools-v2",
+          "sha256": "21381724d51302bf7736b8a6e3996ccbb797fef222474c1a24499ceec36413dd",
+          "size": 3706880,
+          "unpack": "tar"
+        }
+      ],
+      "worker": "debian-13-openwrt",
+      "archive-manifest-sha256": "1fc5cc3cc5b9aae965c7ab51b030cc70d5dc8e9d16ab7594d822db8336c40a0f",
+      "artifact-count": 3,
+      "all-retrieved-artifacts-hash-verified": true,
+      "independent-nas-verification": true,
+      "sanitizers": "PASS: 3584 actual topology cases; fixed/direct PHY, all MDIO addresses, creation order, malformed/duplicate/missing declarations, defer and OF reference balance; no hardware\nPASS: hardcoded PHY-address regression control rejected"
+    },
+    {
+      "job": "y5-210mu-native-macs-compile-20261127t224408z-f3c2",
+      "source": {
+        "branch": "codex/post-alpha-publication",
+        "commit": "ec608c5072c5820b4e1ce843c87898b3cef6a73f",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+        },
+        "tree": "0780f917e2e931f74d49687ffcb29fa27858e443"
+      },
+      "recipe-sha256": "e76b8406c82a9c0c95f43396526e4c5eefea947385a1cd43cec3c596854565d5",
+      "inputs": [
+        {
+          "dest": "reference",
+          "id": "e5-kernel94-inputs",
+          "sha256": "344f0ae78d044307050a6fb4a2964086fbab4670df9f076b35ce447b9d027afb",
+          "size": 331702456,
+          "unpack": "tar.gz"
+        },
+        {
+          "dest": "source",
+          "id": "mt6890-k1-generic-0101",
+          "sha256": "695f6585578facb155b49ca32428e53ec1510fdef54a7597aaf1a4919c88297a",
+          "size": 221862238,
+          "unpack": "tar.zst"
+        },
+        {
+          "dest": "recipe",
+          "id": "common-native-macs-tools-v2",
+          "sha256": "21381724d51302bf7736b8a6e3996ccbb797fef222474c1a24499ceec36413dd",
+          "size": 3706880,
+          "unpack": "tar"
+        },
+        {
+          "dest": "donor",
+          "id": "fg370-gem6xxx-files-5.15",
+          "sha256": "a57ffa3859a96948a2303948a8686b685f937c4f00a59f6a5e42435efea2ec85",
+          "size": 29931520,
+          "unpack": "tar"
+        }
+      ],
+      "worker": "alpine-3.24-gcc15",
+      "archive-manifest-sha256": "e680fe248184226b82072a2d0d43e2638470830578263265d9a3516abe0abc2c",
+      "artifact-count": 27,
+      "all-retrieved-artifacts-hash-verified": true,
+      "independent-nas-verification": true,
+      "native-proof": {
+        "version": 1,
+        "baseline-warning-count": 15,
+        "candidate-warning-count": 15,
+        "new-or-increased": [],
+        "same-config-for-both-objects": true,
+        "object-source": {
+          "version": 1,
+          "path": "drivers/misc/mediatek/ethernet/mtk_eth_soc.c",
+          "before": "bbba7f01715c4542ab50cd9200e24e1038bc51a77812df237d03e136effc85d6",
+          "after": "a20d0fe5f8b482de774db52b73a4b8b2adbb5a0fcbcd0c8b6cacf7e1aa6f37fd",
+          "scope": "Native fixed-link/direct-PHY topology; validate all MACs before allocation; preserve ordering and native identity resolution",
+          "vendor-dynamic-topology-skipped": "MT6890 native DT branch only",
+          "phy-address-or-board-name-in-new-driver": false,
+          "hardware-qualified": false,
+          "deployment-authorised": false
+        },
+        "native-topology-object": true,
+        "full-module-or-kernel-link": false,
+        "hardware-qualified": false,
+        "deployment-authorised": false
+      },
+      "object": {
+        "sha256": "e5e0df758afe248574294b8b99436680ef4bd696a46c7eee46face705b6b3576",
+        "bytes": 130920,
+        "elf": "ELF64 little-endian ARM64 ET_REL"
+      }
+    }
+  ],
+  "topology-cases": 3584,
+  "regression-control": "Hardcoded PHY address rejected",
+  "native-diagnostics": "15 inherited warnings in both baseline and candidate; zero new or increased signatures",
+  "source-controls": [
+    "All available MAC declarations validated before allocation",
+    "Native phylib owns PHY IDs, C22/C45 discovery and startup; no new PHY address or board-name match",
+    "Preserve original MAC creation/registration ordering and per-MAC DT/NVMEM resolution",
+    "Skip mutable vendor topology discovery only in existing native MT6890 DT branch",
+    "Release fixed-link OF node on successful speed lookup as well as error"
+  ],
+  "failed-attempt": {
+    "job": "y5-210mu-native-macs-compile-20261127t223249z-72f0",
+    "cause": "Existing Alpine native compiler environment lacks ASan/UBSan link libraries",
+    "resolution": "Separate mandatory Debian sanitizer gate and native Alpine object gate; no environment changes",
+    "workspace-protected": true
+  },
+  "capacity": {
+    "initial-measured-peak-gb": 3.5,
+    "revised-reservation-gb": 5,
+    "corrected-observed-peak-gb": 3.5,
+    "headroom-over-measured": ">40%",
+    "controller-safeguards-changed": false
+  },
+  "full-kernel-candidate": "y5-210mu-native-kernel-20261127t224743z-e93a",
+  "limits": [
+    "Full linked kernel/DT/module cohort remains a separate observed-result gate",
+    "Per-unit identity provisioning source and bootstrap integration remain open",
+    "Actual PHY/reset/link/ports and all hardware acceptance require an authorised trial"
+  ],
+  "frozen-alpha-changed": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

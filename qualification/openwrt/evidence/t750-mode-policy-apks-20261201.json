@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "observed-date": "2026-12-01",
+  "work-packet": "B-RAD-09",
+  "job": "openwrt-25.12.6-apks-e5-20261201t023024z-58a3",
+  "build-source-commit": "1ec34869b10fe988ce40bd81f9f6591eade08ff6",
+  "product-source-commit": "918a81272b717914232f166b8132d35a54f6afde",
+  "manifest-sha256": "cac0ecc876243f7576d1c3d0a7b2d56dcf9a0c41bce69d2bf017db46a5739887",
+  "artifacts": {
+    "apks/luci-app-superconsole-0.6.3-r2.adbdump.txt": "7deeb4368638e8166faf451e53f22143b6f8790436ddcf686318e31450abcd3b",
+    "apks/luci-app-superconsole-0.6.3-r2.apk": "f66c226ecd53c7d2356b84d7dcb8ec95c30ff992ea69854556ffd7af9e6f29c2",
+    "apks/luci-app-superconsole-heritage-0.3.1-r1.adbdump.txt": "8d47b686e06080b7567997b8b7180ad074234ebe8f5a1d5cbd06a9d95ecf796b",
+    "apks/luci-app-superconsole-heritage-0.3.1-r1.apk": "5ef15b40cc6938eebf29a6885a44535079d12ef77295d490f6f7b11bb46ad618",
+    "apks/superconsole-device-e5-250ma-1.0.0-r3.adbdump.txt": "05cc89666a913d9945d16c6c0a69b3bdaeddd57f2e566b244ead4f4634125c00",
+    "apks/superconsole-device-e5-250ma-1.0.0-r3.apk": "95853d99a3c17fa3e37ea773dd59e929373f55a4f89d46b8ced64831a9206f95",
+    "apks/superconsole-t750-backend-e5-1.0.0-r9.adbdump.txt": "73428623062da6e398d55833da3f995e3f797ac5d71396a08747a52f590c49f5",
+    "apks/superconsole-t750-backend-e5-1.0.0-r9.apk": "104a1206838761423dadc9a22ef874112c41018fccc594cc4295db32830a26e6",
+    "feeds-install.log": "a6f73c2f981f01ce5409fc9acd78526e17799cd8799efa1017b7975d49b4178f",
+    "feeds-update.log": "34f805844c26daaccf620b65bc08c77bdebae964a657ae5f6dab147fba1b2087",
+    "luci-app-superconsole.log.gz": "4cceec8d550903983a84be2c3f4704a7e3cd9894e7169ab3ec32ddd8a7e7533d",
+    "sdk.config": "acccfdfa0bc961a8283f529b92c6cd131d9a78b9ef6454901a1ca2490d2e76aa",
+    "superconsole-device-e5-250ma.log.gz": "f70124699c19cd35b7b7dbe96044e594f3afac4b26d89619ccd5a37d5d00c692"
+  },
+  "independent-NAS-readback": true,
+  "controller-and-nested-checksums-verified": true,
+  "packaged-source-hashes": {
+    "product/superconsole/backends/t750/lua/superconsole/radio_modes.lua": "36f0b5bbb999889230cd3dcfe9af002428d528d7feab1114eb8608917d988c3a",
+    "product/superconsole/backends/t750/lua/superconsole/radio_control.lua": "f0a3cce19ccdcdd91a4f8614715583ff01eab5ce5c280dd7dfbd2aaa9dc01db5",
+    "product/superconsole/ui/htdocs/luci-static/resources/superconsole/model.js": "3775cdb6014c50bae3b65855fcbd8f5d244f737b97df29ca29750cfe34b81390",
+    "product/superconsole/ui/htdocs/luci-static/resources/superconsole/controls.js": "1be9e704fb5f0608847399dc7ba7950772d40380c040c19e26ad06fe13e0f2c6"
+  },
+  "native-APK-versions": {
+    "luci-app-superconsole": "0.6.3-r2",
+    "superconsole-t750-backend-e5": "1.0.0-r9"
+  },
+  "required-runtime-dependencies-retained": true,
+  "file-ownership-collisions": 0,
+  "host-and-native-software-checks": {
+    "native-Lua-planner": 33,
+    "native-Lua-syslog": 6,
+    "actual-C-transaction-ASan-UBSan": 23,
+    "UI": 247,
+    "API-failures": 0
+  },
+  "kernel-or-firmware-rebuilt": false,
+  "device-accessed": false,
+  "hardware-qualified": false,
+  "T830-translation-qualified": false,
+  "WED-selected": false,
+  "known-sdk-diagnostics": "Inherited feed Kconfig diagnostics and duplicate metadata through nested base/package feeds remain non-blocking development SDK follow-up; no warning-free claim. Selected packages compile and exact output/dependency checks pass.",
+  "failed-workspaces-protected": [
+    "openwrt-25.12.6-apks-e5-20261201t021851z-ef6c",
+    "openwrt-25.12.6-apks-e5-20261201t022733z-01f1"
+  ]
+}

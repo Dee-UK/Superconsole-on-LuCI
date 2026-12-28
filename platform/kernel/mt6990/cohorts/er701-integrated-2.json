@@ -1,0 +1,1543 @@
+{
+  "contract-version": 2,
+  "cohort-id": "er701-6.18.44-sc-integrated.2",
+  "integration-scope": "module-packaging",
+  "build": {
+    "id": "er701-integrated-2-local-20261217t205719z",
+    "source-commit": "804947db5987c00d713aee30c3719ad01abc063d",
+    "source-tree": "d476f4eaaf5c1c7cab2eeff9f2768897f5c6c2e8",
+    "clean-source-worktree": true,
+    "profile-sha256": "b0e11669ce03483c33ca3f213f2d3cfc06c8807df339c538c4f25b3ff15b23b7",
+    "archive-manifest-sha256": "3cda32e357e94a609a27ad04f455100b4baa5960436efec2b6e83ef74bb59419",
+    "archive-host": "nsmith1979-build-vm (local; no NAS archive)",
+    "archive-path": "/build/ki2/build/artifacts",
+    "inputs": [
+      {
+        "dest": "source",
+        "id": "mt6990-integrated-source-v2",
+        "sha256": "7e4d0207de55eb97355d0d3d0a504c1cc7ec04581b2ed6bba6021093a7a69094",
+        "size": 162084980,
+        "unpack": "tar.zst"
+      },
+      {
+        "dest": "config",
+        "id": "er701-kernel3-original-config-v1",
+        "name": "kernel.config",
+        "sha256": "7dc203381674814c246f3775e03b897b40cea094865df28b9e901ec12ed2aff5",
+        "size": 165351,
+        "unpack": "none"
+      },
+      {
+        "dest": "recipe",
+        "id": "superconsole-804947db-git-archive",
+        "sha256": "e37b439eb063c3d5aaf553c77b7e66a67d0039e6ceadc24fe7e7bc7530a4461b",
+        "size": 23879680,
+        "unpack": "tar",
+        "note": "git archive --prefix=src/ 804947db (git 2.43.0); identity is the commit/tree"
+      }
+    ],
+    "worker": "alpine-3.24-gcc15",
+    "worker-definition-sha256": "1e275727faaf4fe7e9c77d9276c4aef2bb12146aa8e51be5ae1aa70d4d31b202",
+    "recipe-sha256": "f1764cf7024ab1b5434f36793cd97b5111a0d4a81f51cdd0e9924652dc062ff1",
+    "source-composition": {
+      "prepared-source-cas": "mt6990-integrated-source-v2",
+      "complete-native-inventory-sha256": "c70dd1893eaf96ab2acc5066634c69b4e1b18ad2e9d11f96b8ad6b619b07cb3b",
+      "source-entries": 92313,
+      "input": "mt6990-integrated-source-v1 (2ed84f32), verified against its lock before composition",
+      "stages": "integrated.1 plus the declared MED owner SSR1 slot return (3059493e/b2212668) and native PPE refresh stages; 13 declared files (platform/kernel/mt6990/integrated-2-source.lock.json)",
+      "residual-BSP-deltas-semantically-unreconciled": 1092
+    },
+    "reproduction": {
+      "status": "reproduced: independent job er701-integrated-2-local-repro (18 Dec 12:37:00-22:08:20 UTC, same environment, umask 0002) produced byte-identical artifacts",
+      "identical": [
+        "Image.gz",
+        "Module.symvers",
+        "module-cohort.json",
+        "modules.tar.gz",
+        "kernel.config",
+        "features.json"
+      ],
+      "evidence": "qualification/kernel/evidence/er701-integrated-2-reproduction-20261218.json"
+    },
+    "debug-preservation": {
+      "status": "not preserved separately; the job workspace /build/ki2/build is retained on the build VM",
+      "private": true
+    },
+    "packaging-excluded-artifacts": {
+      "native-compile.log": "52ae374371f3e31f256dc9b7fd24ad4b94860faa25f4b5b6d1dcb35d571b6378"
+    },
+    "packaging-sidecars": {
+      "SHA256SUMS": "Canonical deterministic native artifact hashes, excluding itself"
+    },
+    "packager": {
+      "source": "platform/kernel/common/tools/package-cohort.py",
+      "sha256": "ed50b28024eb8a446689825a6d8255152e4b84a956b45c4a8f114a36c652d77a",
+      "format": "USTAR, epoch/uid/gid zero, fixed file modes"
+    },
+    "worker-equivalence": {
+      "execution": "nsmith1979 x86_64 build VM; worker root built offline as scbuild-guest env_build_alpine and run under qemu-user 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1, binfmt flag F) in podman: read-only root, tmpfs /tmp, no network, hostname scbuild, umask 0002, 6 jobs. Owner approval 17 Dec (rule 13).",
+      "packages": "build-platform/environments/alpine-3.24-gcc15/packages.lock with 17 declared helper substitutions (revisions replaced on the 3.24 mirror): apk-tools-static 3.0.12-r0, busybox/busybox-binsh/ssl_client 1.37.0-r32, libcrypto3/libssl3/openssl/openssl-dev 3.5.10-r0, libffi 3.8.3-r0, pyc/python3/python3-ndbm/python3-pyc/python3-pycache-pyc0 3.14.11-r0, xz/xz-dev/xz-libs 5.8.5-r0. gcc 15.2.0-r5, binutils 2.45.1-r1 and musl exactly as pinned.",
+      "rootfs-differs-from": "f1f92776c7de568b40c1429026ab314a49cee5a0735e08ed39cbc3edaad40c7a",
+      "equivalence-proof": {
+        "job": "er701-integrated-1-check (local, 17 Dec 10:39-20:11 UTC)",
+        "inputs": "recipe f3a05fd, recomposed mt6990-integrated-source-v1 (inventory 2ed84f32), base config 7dc20338",
+        "identical-to-accepted-integrated.1": [
+          "Image.gz",
+          "Module.symvers",
+          "System.map",
+          "kernel.config",
+          "module-cohort.json",
+          "features.json",
+          "compiler.txt",
+          "linker.txt",
+          "modules.tar.gz"
+        ],
+        "modules.tar.gz-note": "first run used podman umask 0022 (.ko modes 0644, every .ko byte-identical); the recipe archive command over the same modules at mode 0664 (umask 0002, as scbuild) gives 7415df60 exactly; integrated.2 ran with umask 0002"
+      }
+    }
+  },
+  "profile": {
+    "device": "er701",
+    "soc": "mt6990",
+    "architecture": "aarch64",
+    "source-composition": "One sealed common MT6990 source with native RTL8189ES/PPE/MMC and shared mt76 EEPROM stages; no board/RF/firmware admission."
+  },
+  "kernel-release": "6.18.44-sc-mt6990.6",
+  "artifacts": {
+    "BUILD-STATUS.txt": "8b1d4e0a301a86bc8f0e68c1e719ca35e85018e3c858655fbb239ecc265bc248",
+    "Image.gz": "93e4d48393f745e0e4af37c5508a505dc14563578112a7d8a54ad84ad62baa0a",
+    "Module.symvers": "8a64624bbb3b26bed4609671588de52c6ef0b4f9e0ebbad2202868c8ace0ba15",
+    "System.map": "15cfaac1973ad1aff6f3e79b1820bab1f7c47512251677c47a2e2a2def041f6e",
+    "bootstrap.json": "8b446878770f045de3ff90c5d4cf83b099782eb874c8960c7e793703247dea55",
+    "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+    "config-transition-evidence.json": "c0141d08a8bfda37dfd9088f1d9f7438f8acca0f34d490a4e89be5ec8510277e",
+    "config-transition.json": "3dc03916ce9476547a1d1b478bc71ac465ee4e7ee722acfbcbc70374265de07d",
+    "features.json": "a88943101b5ab36c97c4c4b60f9e9aeeb1d84eefad8321f4c8b984196380d59b",
+    "integrated-compiler-proof.json": "c8849939275a8f7c11fa5002df515d5b212bafaf879eb6b82869b0c1d677e729",
+    "integrated-compiler-test-policy.json": "b87ecc866e559633d56225092ce76a5b9268386fa2f0f5db87c687301eb492e0",
+    "integrated-compiler-tests.txt": "e5cf0ffe970d7d3a2a166ecd59ad34f695c35be9494ad6af53f1fa190bf580c4",
+    "integrated-policy.config": "327ae98679ea262d1aa22be8c06ed0caa825e90b529a87aa1462508dcd5399a2",
+    "integrated-source-input.json": "c7179f8f6db0fac243a35661526c71b9882a56e581f10c0e1af68517b726a54c",
+    "kernel.config": "c23e35dbda0f74ef465ed32853f655cd4f12f68794cbe0e2d4aadc689d7b679d",
+    "kernel.release": "e656926e0ec2c8cab14ac994bd94d71fd6a3c09e5b4b334dca3dd9c4ecf45b0f",
+    "linker.txt": "bc46e26517e389bde2a1358f89d6daf0bf073147d763ded7989018b100565157",
+    "module-cohort.json": "2fd40e2cba4c338f87703fef64ab50635745588e1c478e3473c41dc84f3b30f1",
+    "modules.builtin": "0abf0305d986333efe155ec9c3bb88b9ce10fbb5d351149ee1fd2ebe236cb4e2",
+    "modules.builtin.modinfo": "f637a5da01c9fc0ff0f5127c4c88c71fb8b7771f76ef6dad92999182a06e0e97",
+    "modules.order": "d918e34f15c55136f95bb01bc320cdd91e5218a38ff99150116e9d2dfc38c30a",
+    "modules.tar.gz": "0be602d4a57b61958c1bc738dea207aad12ef744da39dbd9424475a5beedb185",
+    "native-ppe-link-proof.json": "2e2f082f9760e40f00df13fa4689d989afe12cdbe64f2cab45e1b6870b7c0561",
+    "native-ppe-source-before-compile.json": "fb65ce3868b9307b851fddcfcdc072f83601267d16f061c29e205d9d7c971109",
+    "regdb-certificates.json": "46f7331f702afdaf4c496fe82a6aeac6d30802812b280943cda22ac8bb43e7de",
+    "regdb-sforshee.der": "cad3ddc5f274b8213c9956e2611a415252fd3619ca6700dc8ed396ed23acf6b0",
+    "regdb-wens.der": "eeb049594eb3a83e50bfb6782e7fdf9e96fbd5c2954a0bbb0931cd55321d0bcf",
+    "resource-builtin-sections.txt": "98aaf16bc4e82662c404f769d1b3c5b22be069f99f4d858ca91d0c674dd1b19d",
+    "SHA256SUMS": "3cda32e357e94a609a27ad04f455100b4baa5960436efec2b6e83ef74bb59419"
+  },
+  "device-tree": {
+    "artifacts": [],
+    "status": "No matching board DT in this module-packaging cohort; board input/firmware qualification separate",
+    "hardware-qualified": false
+  },
+  "boot": {
+    "complete": false,
+    "image": "Image.gz",
+    "embedded-initramfs": "Owned deterministic root-layout CPIO (dev, dev/console, root; no /init, firmware or keys) for the kernel-native root handoff",
+    "bootable-firmware": false,
+    "pending": [
+      "Matching ER701 board DT, boot framing and product root handoff"
+    ]
+  },
+  "storage": {
+    "complete": false,
+    "selection": "Actual preserved kernel3 effective config, not a new board storage claim",
+    "pending": [
+      "Independent board storage/recovery contract"
+    ]
+  },
+  "runtime-dependencies": {
+    "complete": false,
+    "userspace-interfaces": [
+      "Native cfg80211/nl80211 and standard OpenWrt wireless/supplicant/AP consumers",
+      "Property-selected per-unit RAM calibration through the native firmware loader before SDIO probe",
+      "Native nftables hardware flowtable TC_SETUP_FT, standard firewall4/netifd and native ethtool diagnostics",
+      "Only the 103 modules CRC-verified for this exact 6.18.44-sc-mt6990.6 kernel"
+    ],
+    "pending": [
+      "Matching ER701 board DT/boot framing, root/storage/recovery, identity and base modem/MED firmware/reservations",
+      "One authenticated direct MAC0/MAC1 and one fixed IP-mode CCMNI session; initial DSA conduit/VLAN/tunnel paths refused",
+      "Standard native flowtable withdrawal before otherwise invisible session replacement and complete unbind/rebind after revocation",
+      "Owner-approved physical IPv4 TCP NAT/counter/invalidation/fallback qualification; no hardware claim from compilation",
+      "Actual RTL8189ES SDIO/parent supply-clock-reset/pwrseq DT and per-unit calibration/RF qualification",
+      "Native MMC supply/pwrseq board declaration and physical storage/SDIO/recovery qualification"
+    ],
+    "firmware-note": "MODULE_STRIPPED=n restores actual ELF requirements. Source/profile review remains required for dynamic firmware requests.",
+    "regulatory-certificates": {
+      "artifacts": [
+        "regdb-wens.der",
+        "regdb-sforshee.der"
+      ],
+      "policy": "regdb-certificates.json"
+    }
+  },
+  "capabilities": {
+    "compiled": [
+      "One matching RTL8189ES/cfg80211, native PPE/MED/MAC and native MMC source/kernel/module cohort, with the refreshed native PPE and MED owner SSR1 slot-return stages",
+      "103 modules/4107 CRC imports; Module.symvers identical to integrated.1",
+      "Native provider startup ordering and legacy HNAT/XT/WED exclusion"
+    ],
+    "runtime-qualified": [],
+    "wireless": "Software compiler/module closure only; board/per-unit/RF requirements retained",
+    "native-ppe": "Initial IPv4 TCP routed Ethernet/cellular software qualification only; physical NAT/counters/fallback remain unqualified"
+  },
+  "qualification": {
+    "observed": [
+      "One clean native-compiler job (pinned alpine-3.24-gcc15 under qemu-user, declared helper substitutions) succeeded with every recipe gate: v2 source admission, config transition, compiler tests and proof, module cohort",
+      "The same environment reproduced every artifact of the accepted integrated.1 byte for byte (worker-equivalence)",
+      "Release 6.18.44-sc-mt6990.6; 103 modules; 4107 versioned imports matching",
+      "Independent reproduction job: Image.gz, Module.symvers, module-cohort.json, modules.tar.gz, kernel.config and features.json byte-identical"
+    ],
+    "limits": [
+      "Module-packaging/software scope only; board DT, boot framing and firmware assembly come from the ER701 device stage",
+      "No hardware qualification from compilation; slot B qualification follows with owner authorisation",
+      "1092 residual BSP deltas remain semantically unreconciled",
+      "All earlier MT6990 and E5 cohorts unchanged"
+    ],
+    "hardware-qualified": false,
+    "deployment-authorised": false
+  },
+  "features": {
+    "schema": 3,
+    "device": "er701",
+    "soc": "mt6990",
+    "kernel-release": "6.18.44-sc-mt6990.6",
+    "features": {
+      "wireless-stack": {
+        "selection": "selected",
+        "state": "modular",
+        "components": [
+          {
+            "symbol": "CONFIG_CFG80211",
+            "state": "modular",
+            "module": "cfg80211"
+          },
+          {
+            "symbol": "CONFIG_MAC80211",
+            "state": "modular",
+            "module": "mac80211"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [],
+        "exclusive-config-symbols": [],
+        "required-modules": [
+          {
+            "name": "cfg80211",
+            "path": "net/wireless/cfg80211.ko",
+            "sha256": "f69dc05d81104136920b984dc2b97ad903733b386e42f075ab0f175659d038f5"
+          },
+          {
+            "name": "mac80211",
+            "path": "net/mac80211/mac80211.ko",
+            "sha256": "96ae33cd265cc2d211dd9965a7705de59396b9a79589ca4acb51b2bb2ba3ef68"
+          }
+        ],
+        "firmware": [
+          "regulatory.db",
+          "regulatory.db.p7s"
+        ],
+        "runtime-requirements": [
+          "Regulatory database/signature must validate against this kernel regulatory key policy; verify device country/channel/power policy during qualification."
+        ],
+        "source-evidence": {},
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": true,
+        "limitations": []
+      },
+      "wireless-mt7915": {
+        "selection": "not-selected",
+        "state": "not-selected",
+        "components": [
+          {
+            "symbol": "CONFIG_MT76_CORE",
+            "state": "not-selected"
+          },
+          {
+            "symbol": "CONFIG_MT76_CONNAC_LIB",
+            "state": "not-selected"
+          },
+          {
+            "symbol": "CONFIG_MT7915E",
+            "state": "not-selected"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [
+          "mediatek/mt7915_wa.bin",
+          "mediatek/mt7915_wm.bin",
+          "mediatek/mt7915_rom_patch.bin"
+        ],
+        "runtime-requirements": [
+          "Chip identity and matching WM/WA/ROM firmware revision must be verified together; payload hashes are not yet qualified.",
+          "Per-device EEPROM/calibration must match chip ID (0x7915/0x7916), RF chains and fitted board. Never substitute a different device calibration.",
+          "MT7915 EEPROM fallback names: mediatek/mt7915_eeprom.bin or mediatek/mt7915_eeprom_dbdc.bin. A generic fallback is not proof of board calibration.",
+          "Precalibration uses MTD or NVMEM precal when indicated by EEPROM. DT/NVMEM mapping and contents require independent board qualification.",
+          "MT76 core/connac libraries are shared prerequisites; their presence does not select the MT7915 consumer."
+        ],
+        "source-evidence": {
+          "cas": "e5-kernel94-inputs",
+          "sha256": "344f0ae78d044307050a6fb4a2964086fbab4670df9f076b35ce447b9d027afb",
+          "files": {
+            "drivers/net/wireless/mediatek/mt76/mt7915/mt7915.h": "4e98db74ae12d7a0f71478a8a3466b80fcbc570ad04a1a3c3c3fe9e631d4a197",
+            "drivers/net/wireless/mediatek/mt76/mt7915/eeprom.c": "c57b20889f3c8d2c1caa7a1c54fd43fc89d73b2e90a4ab9510eeb72823602014",
+            "drivers/net/wireless/mediatek/mt76/mt7915/mcu.c": "9b7bbc2df785e75b2a691c3a039bdea9832cfd712ad34bfd7192fbe9386437d6",
+            "drivers/net/wireless/mediatek/mt76/mt7915/pci.c": "bcbe74297d2220415632d90d6f1f7722be01f0c1c8eac6cd4ae198b00b73f24b"
+          }
+        },
+        "selection-symbols": [
+          "CONFIG_MT7915E"
+        ],
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": true,
+        "limitations": [
+          "Reference selects cfg80211/mac80211 only; fitted radio driver and firmware require independent identification."
+        ]
+      },
+      "ubi": {
+        "selection": "selected",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_MTD_UBI",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_UBIFS_FS",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": true,
+        "limitations": []
+      },
+      "emmc": {
+        "selection": "selected",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_MMC_BLOCK",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_MMC_MTK",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": false,
+        "alpha-note": null,
+        "userspace-interfaces": [],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": true,
+        "limitations": []
+      },
+      "usb": {
+        "selection": "selected",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_USB_MTU3",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": true,
+        "limitations": []
+      },
+      "fan-pwm": {
+        "selection": "not-selected",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_PWM",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_PWM_MEDIATEK",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_SENSORS_PWM_FAN",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_HWMON",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {
+          "firmware-review": "Native pwm-fan and PWM provider have no firmware-file request; board supply/thermal qualification remains separate",
+          "source-sha256": {
+            "drivers/hwmon/pwm-fan.c": "bb4783487bd6404dde9955a87244859b79e19d410ddf865184d2094f59b4fb20",
+            "drivers/pwm/pwm-mediatek.c": "f3bf62ab8cd9fb6670b8a4119e296b57054e5af3226c51c1bee1893423b0f397"
+          }
+        },
+        "selection-symbols": [
+          "CONFIG_SENSORS_PWM_FAN"
+        ],
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "fan-gpio": {
+        "selection": "not-selected",
+        "state": "not-selected",
+        "components": [
+          {
+            "symbol": "CONFIG_SENSORS_GPIO_FAN",
+            "state": "not-selected"
+          }
+        ],
+        "alpha-required": false,
+        "alpha-note": null,
+        "userspace-interfaces": [],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": true,
+        "limitations": []
+      },
+      "recovery": {
+        "selection": "selected",
+        "state": "partial",
+        "components": [
+          {
+            "symbol": "CONFIG_REBOOT_MODE",
+            "state": "not-selected"
+          },
+          {
+            "symbol": "CONFIG_SERIAL_8250_CONSOLE",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "Standard Linux console and OpenWrt recovery/boot handling; no board-specific SuperConsole recovery daemon."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [
+          "Native console/reboot-mode support plus a declared board rollback/boot contract; actual recovery remains an authorized hardware qualification step."
+        ],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "native-ppe": {
+        "selection": "selected",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_MTK_PPE_NATIVE_ETH",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_MTK_PPE_NATIVE_MED",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_MTK_PPE_MDMA",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_MTK_PPE_RESOURCE_CORE",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_MTK_NET_CCMNI",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_MTK_TINYSYS_MEDMCU_SUPPORT",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_MTK_TINYSYS_MEDMCU_RV33_SUPPORT",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_NF_CONNTRACK",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_NF_NAT",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_NF_TABLES",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_NF_FLOW_TABLE",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_NFT_FLOW_OFFLOAD",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": false,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "Native nftables hardware flowtable via TC_SETUP_FT; standard OpenWrt firewall4/netifd",
+          "Standard ethtool hardware-TC feature admission and read-only ethtool -S native_ppe_* diagnostics v1"
+        ],
+        "exclusive-config-symbols": [
+          "CONFIG_HW_NAT",
+          "CONFIG_NETFILTER_XT_TARGET_FLOWOFFLOAD",
+          "CONFIG_NET_MEDIATEK_SOC_WED",
+          "CONFIG_MTK_WED_SUPPORT"
+        ],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [
+          "Initial software trial scope: IPv4 TCP routed Ethernet LAN to one IP-mode cellular WAN session, bidirectional NAT; unsupported flows retain software forwarding",
+          "Use matching kernel/DT/modules and base modem/MED firmware from this exact cohort; MED host-info ABI and firmware reservations must match",
+          "One authenticated MAC0/MAC1 and one authenticated CCMNI endpoint; initial DSA conduit and VLAN/tunnel routes refused",
+          "Legacy HNAT, XT FLOWOFFLOAD and WED must remain unselected; no independent owner or private ring mapping",
+          "Link, address, MTU, feature, modem epoch, suspend or reset changes revoke all grants; complete standard native flowtable unbind/rebind required to rearm",
+          "Cached hardware MIB samples must be fresh and compared with payload/NAT observations; no hardware qualification inferred from config or accepted requests",
+          "IPv6 acceleration, WED and extended protocols remain deferred in B-PPE-02/04/05; software IPv6 remains available",
+          "MED generation is a transport epoch, not every PDP/APN session; keep one fixed session for the first trial. A standard OpenWrt session owner must withdraw the hardware flowtable before any otherwise invisible session replacement and fully unbind/rebind afterwards"
+        ],
+        "source-evidence": {
+          "implementation-contract": "platform/kernel/common/ppe/host/NATIVE-ETHERNET.md",
+          "source-lock": "platform/kernel/common/ppe/host/native-eth-source.lock.json",
+          "med-owner-source-lock": "platform/kernel/common/ppe/mdma/med-owner-source.lock.json",
+          "firmware-scope": "Owned native provider loads no additional firmware; matching base SoC modem/MED firmware and reservation contract remain mandatory"
+        },
+        "selection-symbols": [
+          "CONFIG_MTK_PPE_NATIVE_ETH"
+        ],
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": true,
+        "limitations": [
+          "Distinct integrated native IPv4 TCP Ethernet/cellular software candidate; no HNAT/XT/WED or hardware admission."
+        ]
+      },
+      "nand": {
+        "selection": "selected",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_MTD_NAND_MTK",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_MTD_NAND_ECC_MEDIATEK",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": true,
+        "limitations": []
+      },
+      "ethernet-switch": {
+        "selection": "selected",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_NET_DSA",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_NET_DSA_MT7530",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_NET_DSA_TAG_MTK",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_NET_DSA_MT7530_MDIO",
+            "state": "built-in"
+          }
+        ],
+        "implementation": "dsa-mt7530",
+        "available-implementations": [
+          "dsa-mt7530"
+        ],
+        "preferred-implementation": "dsa-mt7530",
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "Native Linux DSA ports, bridge VLAN filtering and standard OpenWrt/netifd network device configuration."
+        ],
+        "exclusive-config-symbols": [
+          "CONFIG_MT753X_GSW"
+        ],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [
+          "Qualify MAC/PCS/PHY/MDIO, CPU-port tagging, link changes and bridge/VLAN behaviour for the fitted switch and board; kernel selection alone does not establish a working board binding."
+        ],
+        "source-evidence": {
+          "config": "Preserved ER701 kernel3 effective config selects NET_DSA_MT7530_MDIO as well as the core; bus driver is independently required for external MDIO switch binding."
+        },
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": true,
+        "limitations": []
+      },
+      "buttons-gpio": {
+        "selection": "pending",
+        "state": "not-selected",
+        "components": [
+          {
+            "symbol": "CONFIG_KEYBOARD_GPIO_HOTPLUG",
+            "state": "not-selected"
+          }
+        ],
+        "alpha-required": false,
+        "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker.",
+        "userspace-interfaces": [],
+        "exclusive-config-symbols": [
+          "CONFIG_KEYBOARD_GPIO",
+          "CONFIG_KEYBOARD_GPIO_POLLED"
+        ],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [
+          "GPIO ownership and fitted DT nodes require board qualification."
+        ],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "leds-gpio": {
+        "selection": "pending",
+        "state": "modular",
+        "components": [
+          {
+            "symbol": "CONFIG_LEDS_GPIO",
+            "state": "modular",
+            "module": "leds_gpio"
+          }
+        ],
+        "alpha-required": false,
+        "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker.",
+        "userspace-interfaces": [],
+        "exclusive-config-symbols": [],
+        "required-modules": [
+          {
+            "name": "leds_gpio",
+            "path": "drivers/leds/leds-gpio.ko",
+            "sha256": "a69436e35010de0d134470c2e0da88915c273bb8c51340c0c29f50317c5a6b86"
+          }
+        ],
+        "firmware": [],
+        "runtime-requirements": [
+          "GPIO ownership and fitted DT nodes require board qualification."
+        ],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "gpio": {
+        "selection": "pending",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_GPIOLIB",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_GPIO_CDEV",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "Linux GPIO character-device line names/descriptors; libgpiod; board lines belong in DT, not global GPIO numbers."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "pwm": {
+        "selection": "pending",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_PWM",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_PWM_MEDIATEK",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "Linux PWM provider/consumer framework; consumers bind through DT pwms specifiers."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "status-indicators": {
+        "selection": "pending",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_LEDS_CLASS",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_LEDS_TRIGGERS",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_LEDS_TRIGGER_NETDEV",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": false,
+        "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker.",
+        "userspace-interfaces": [
+          "LED class and native triggers; standard OpenWrt system LED UCI configuration and board.d roles."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "led-strip": {
+        "selection": "pending",
+        "state": "not-selected",
+        "components": [],
+        "alpha-required": false,
+        "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker.",
+        "userspace-interfaces": [
+          "Native controller driver exposes per-pixel multicolor LED class interfaces; no raw SPI device required by the common product layer."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [
+          "Serial RGB controller protocol, timing, channel order, chain length, current limits and pin ownership belong in a reusable driver and declarative board binding. No default animation or cellular policy in the kernel."
+        ],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": [
+          "Serial RGB controller driver/binding not yet implemented or qualified in the common cohort; optional indication does not block Platform Alpha."
+        ]
+      },
+      "numeric-display": {
+        "selection": "pending",
+        "state": "partial",
+        "components": [
+          {
+            "symbol": "CONFIG_AUXDISPLAY",
+            "state": "not-selected"
+          },
+          {
+            "symbol": "CONFIG_LINEDISP",
+            "state": "not-selected"
+          },
+          {
+            "symbol": "CONFIG_LEDS_CLASS",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_AUXDISPLAY_TM1646",
+            "state": "not-selected"
+          }
+        ],
+        "alpha-required": false,
+        "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker.",
+        "userspace-interfaces": [
+          "Native auxdisplay/line-display interface with a controller-specific reusable driver and declarative segment layout; standard userspace text/brightness consumer."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [
+          "A segment display is not a collection of status LEDs. Preserve exclusive GPIO/bus ownership; keep signal-score meaning, refresh and blanking policy in SC-OWRT/SC-PRODUCT."
+        ],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": [
+          "Native TM1646 source/materializer and declarative binding implemented; both pinned kernel object gates and 827 sanitizer cases pass. Exact board controller, GPIO claims, full DT schema and hardware output require qualification. Other controllers need their own implementation."
+        ]
+      },
+      "physical-keys": {
+        "selection": "pending",
+        "state": "partial",
+        "components": [
+          {
+            "symbol": "CONFIG_INPUT",
+            "state": "modular",
+            "module": "input_core"
+          },
+          {
+            "symbol": "CONFIG_INPUT_EVDEV",
+            "state": "not-selected"
+          }
+        ],
+        "alpha-required": false,
+        "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker.",
+        "userspace-interfaces": [
+          "Native input events for PMIC keys; standard OpenWrt input/hotplug handling; no vendor key daemon required by the product architecture."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [
+          {
+            "name": "input_core",
+            "path": "drivers/input/input-core.ko",
+            "sha256": "740272f8d6c1f5d2b471327add81ac168ccc494aa810138727c459a32d3d741b"
+          }
+        ],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "temperature-sensors": {
+        "selection": "pending",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_THERMAL",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_HWMON",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "Thermal zones and hwmon sensor names/units; failed reads remain unavailable, never fabricated zero or cold values."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "thermal-cooling": {
+        "selection": "pending",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_THERMAL",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_CPU_THERMAL",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "Thermal DT trips/cooling maps and cooling-device framework; no board-specific modem-command control from SuperConsole."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "watchdog": {
+        "selection": "pending",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_WATCHDOG",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_MEDIATEK_WATCHDOG",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "Linux watchdog framework, owned by standard OpenWrt procd watchdog policy. Inventory must never open /dev/watchdog."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "watchdog-observability": {
+        "selection": "pending",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_WATCHDOG_SYSFS",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": false,
+        "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker.",
+        "userspace-interfaces": [
+          "Read-only watchdog sysfs diagnostics; absence is a diagnostic gap, not proof of absent hardware."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "power-reboot": {
+        "selection": "pending",
+        "state": "partial",
+        "components": [
+          {
+            "symbol": "CONFIG_POWER_RESET",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_REBOOT_MODE",
+            "state": "not-selected"
+          },
+          {
+            "symbol": "CONFIG_SYSCON_REBOOT_MODE",
+            "state": "not-selected"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "Native kernel restart/poweroff and reboot-mode providers; standard OpenWrt procd/system service."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [
+          "Provider registration/configuration does not qualify reboot, shutdown, suspend or PMIC sequencing; hardware operations require an authorized trial."
+        ],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "usb-host": {
+        "selection": "pending",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_USB_XHCI_HCD",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_USB_XHCI_MTK",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "Native USB host/device classes and standard OpenWrt hotplug packages."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "usb-recovery": {
+        "selection": "pending",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_USB_GADGET",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_USB_CONFIGFS",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "Native USB gadget/configfs functions and role framework; existing gadget availability must be qualified before being relied on for recovery."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "serial-recovery": {
+        "selection": "pending",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_SERIAL_8250",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_SERIAL_8250_CONSOLE",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "Standard Linux console and tty; preserve board bootargs. No custom SuperConsole UART service."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "hardware-crypto": {
+        "selection": "pending",
+        "state": "not-selected",
+        "components": [
+          {
+            "symbol": "CONFIG_CRYPTO_DEV_SAFEXCEL",
+            "state": "not-selected"
+          }
+        ],
+        "alpha-required": false,
+        "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker.",
+        "userspace-interfaces": [
+          "Linux Crypto API/XFRM/AF_ALG where selected; application TLS does not automatically use accelerator hardware."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [
+          "Safexcel registration is observed; hardware crypto known-answer, fallback and stability qualification remain outstanding."
+        ],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "board-identity": {
+        "selection": "pending",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_OF",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_NVMEM",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "DT board identity and declared NVMEM cells; privileged platform integration only. Do not expose unit secrets through presentation or common product services."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "mac-provisioning": {
+        "selection": "pending",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_OF",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_NVMEM",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "Native per-MAC DT/NVMEM address binding; standard OpenWrt interface MAC configuration."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [
+          "Stable physical interface identity requires each board profile to declare proven factory provisioning or explicit per-unit native provisioning; virtual cellular interface addresses are a separate class. Do not infer factory offsets or clone unit addresses."
+        ],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "calibration-nvmem": {
+        "selection": "pending",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_NVMEM",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "Native NVMEM/DT per-unit calibration bindings; firmware and calibration remain owned by SC-KERNEL."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [
+          "Per-unit data must be preserved/provisioned separately from reusable board bindings; never substitute another unit calibration."
+        ],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "rtc": {
+        "selection": "pending",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_RTC_CLASS",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": false,
+        "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker.",
+        "userspace-interfaces": [
+          "Native RTC class and standard time synchronization."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "hardware-entropy": {
+        "selection": "pending",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_HW_RANDOM",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_HW_RANDOM_MTK",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": false,
+        "alpha-note": "Track missing support/physical qualification in the peripheral backlog; not an automatic Platform Alpha blocker.",
+        "userspace-interfaces": [
+          "Native hw_random/CSPRNG; standard operating-system entropy policy."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "power-regulators": {
+        "selection": "pending",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_REGULATOR",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "Native regulator consumers and DT supply bindings; read-only diagnostics. Arbitrary rail control does not belong in SuperConsole."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [
+          "Board rail sequencing and poweroff require explicit hardware qualification."
+        ],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": []
+      },
+      "leds-multicolor": {
+        "selection": "pending",
+        "state": "built-in",
+        "components": [
+          {
+            "symbol": "CONFIG_LEDS_CLASS_MULTICOLOR",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": false,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "Linux multicolor LED class: brightness, multi_index and multi_intensity; standard OpenWrt consumers where supported."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [
+          "A multicolor class alone supplies no controller or wiring. Board DT declares channel colours/functions and the selected provider; product status and animation policy remain in SC-OWRT/SC-PRODUCT."
+        ],
+        "source-evidence": {},
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": [
+          "Framework/provider selection and board channel grouping await a native binding; no qualification inferred from physical fitment."
+        ]
+      },
+      "leds-group-multicolor": {
+        "selection": "pending",
+        "state": "not-selected",
+        "components": [
+          {
+            "symbol": "CONFIG_LEDS_CLASS_MULTICOLOR",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_LEDS_GROUP_MULTICOLOR",
+            "state": "not-selected"
+          }
+        ],
+        "alpha-required": false,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "Native leds-group-multicolor DT grouping of existing LED class channels."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [
+          "Use only for independently controlled channels whose grouping is established by board evidence. Do not also expose an independent policy writer for the grouped channels. Grouping is not a serial RGB-controller driver."
+        ],
+        "source-evidence": {},
+        "selection-symbols": [
+          "CONFIG_LEDS_GROUP_MULTICOLOR"
+        ],
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": false,
+        "limitations": [
+          "Framework/provider selection and board channel grouping await a native binding; no qualification inferred from physical fitment."
+        ]
+      },
+      "wireless-mt7996": {
+        "selection": "not-selected",
+        "state": "not-selected",
+        "components": [
+          {
+            "symbol": "CONFIG_MT76_CORE",
+            "state": "not-selected"
+          },
+          {
+            "symbol": "CONFIG_MT76_CONNAC_LIB",
+            "state": "not-selected"
+          },
+          {
+            "symbol": "CONFIG_MT7996E",
+            "state": "not-selected"
+          }
+        ],
+        "alpha-required": false,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "Standard mac80211/nl80211 and native OpenWrt wifi/netifd/wpad; exact cohort modules and firmware loader/NVMEM requirements."
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [
+          "mediatek/mt7996/mt7990_rom_patch.bin",
+          "mediatek/mt7996/mt7990_wm.bin",
+          "mediatek/mt7996/mt7992_dsp.bin",
+          "mediatek/mt7996/mt7992_dsp_23.bin",
+          "mediatek/mt7996/mt7992_rom_patch.bin",
+          "mediatek/mt7996/mt7992_rom_patch_23.bin",
+          "mediatek/mt7996/mt7992_wa.bin",
+          "mediatek/mt7996/mt7992_wa_23.bin",
+          "mediatek/mt7996/mt7992_wm.bin",
+          "mediatek/mt7996/mt7992_wm_23.bin",
+          "mediatek/mt7996/mt7996_dsp.bin",
+          "mediatek/mt7996/mt7996_rom_patch.bin",
+          "mediatek/mt7996/mt7996_rom_patch_233.bin",
+          "mediatek/mt7996/mt7996_wa.bin",
+          "mediatek/mt7996/mt7996_wa_233.bin",
+          "mediatek/mt7996/mt7996_wm.bin",
+          "mediatek/mt7996/mt7996_wm_233.bin"
+        ],
+        "runtime-requirements": [
+          "Complete in-kernel cfg80211/mac80211/MT76/driver cohort; never independently reconstruct an OpenWrt wireless stack.",
+          "Source-known program names cover multiple radio/SKU variants. Actual PCI/chip identity, exact firmware version/hash compatibility and RF topology must be qualified before firmware assembly.",
+          "Native per-unit EEPROM/NVMEM or equivalent strict board calibration source is mandatory. Generic/default EEPROM filenames are evidence only, never a substitute for calibrated unit data.",
+          "No fitted ER701 radio is inferred from a generic EVB DT label. In the newer source, MT7996 uses PCI ID 0x7990 whereas the separate MT7990 family uses 0x7993; qualify actual hardware."
+        ],
+        "source-evidence": {
+          "cas": "mt6990-common-source-v1",
+          "sha256": "ffc28b2cd9f95d972f03e48d2143395cde534637fe5b3f7168dce56c13d7b084",
+          "files": {
+            "drivers/net/wireless/mediatek/mt76/Kconfig": "88aef453176c6dee855b2c290f0b91c20c3db94d64c6a2efe6422a208a702afe",
+            "drivers/net/wireless/mediatek/mt76/eeprom.c": "1f60ffc50512f7d8ba153499f39c62f0db9786f5b678b8016965b91b9d4cdd5a",
+            "drivers/net/wireless/mediatek/mt76/mt7996/Kconfig": "fc80996a4aee47f8d980010d49fd1458e142e87d92875d7f3076d7345b78236c",
+            "drivers/net/wireless/mediatek/mt76/mt7996/Makefile": "56c4423dba40c79347b644666020962beb28f35ff23cd9ea3668459ffafc3789",
+            "drivers/net/wireless/mediatek/mt76/mt7996/pci.c": "7111cd81eb4131edae87bafab69f27e8ccdcd32815266fe76d5749c7e556de21",
+            "drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h": "0ef856ee900931bab0a9889d2b473330a076540cc0c644b422fb7f270c574087",
+            "drivers/net/wireless/mediatek/mt76/mt7996/eeprom.c": "fb8284203e33d038e7bd9e46f54136fee7783eb71e4cacf5824e737e6ea7abb5",
+            "drivers/net/wireless/mediatek/mt76/mt7996/mcu.c": "e7017f655bf27165c3c9a87ab3a2a3994b6330fb3681dee4327a5b6af644386b"
+          },
+          "default-eeprom-filenames-not-release-calibration": [
+            "mediatek/mt7996/mt7990_eeprom.bin",
+            "mediatek/mt7996/mt7990_eeprom_2i5i.bin",
+            "mediatek/mt7996/mt7992_eeprom.bin",
+            "mediatek/mt7996/mt7992_eeprom_23.bin",
+            "mediatek/mt7996/mt7992_eeprom_23_2i5i.bin",
+            "mediatek/mt7996/mt7992_eeprom_2i5e.bin",
+            "mediatek/mt7996/mt7992_eeprom_2i5i.bin",
+            "mediatek/mt7996/mt7996_eeprom.bin",
+            "mediatek/mt7996/mt7996_eeprom_233.bin",
+            "mediatek/mt7996/mt7996_eeprom_233_2i5i6i.bin",
+            "mediatek/mt7996/mt7996_eeprom_2i5i6i.bin"
+          ],
+          "software-and-board-qualification": "qualification/kernel/evidence/common-mt7996-source-20261127.json"
+        },
+        "selection-symbols": [
+          "CONFIG_MT7996E"
+        ],
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": true,
+        "limitations": [
+          "No accepted device profile selects this in-tree driver family; software candidate, firmware identity and per-unit calibration qualification are independent."
+        ]
+      },
+      "wireless-rtl8189es": {
+        "selection": "selected",
+        "state": "built-in-and-modular",
+        "components": [
+          {
+            "symbol": "CONFIG_RTL8189ES",
+            "state": "modular",
+            "module": "8189es"
+          },
+          {
+            "symbol": "CONFIG_CFG80211",
+            "state": "modular",
+            "module": "cfg80211"
+          },
+          {
+            "symbol": "CONFIG_MMC",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_FW_LOADER",
+            "state": "built-in"
+          }
+        ],
+        "alpha-required": true,
+        "alpha-note": null,
+        "userspace-interfaces": [
+          "Native cfg80211/nl80211; standard OpenWrt wireless configuration and supplicant/AP service"
+        ],
+        "exclusive-config-symbols": [],
+        "required-modules": [
+          {
+            "name": "8189es",
+            "path": "drivers/net/wireless/realtek/rtl8189es/8189es.ko",
+            "sha256": "11c7c3b151f53ef8f50aaaecc12905d83ca606750bf8096a7b04ad3527d73b8f"
+          },
+          {
+            "name": "cfg80211",
+            "path": "net/wireless/cfg80211.ko",
+            "sha256": "f69dc05d81104136920b984dc2b97ad903733b386e42f075ab0f175659d038f5"
+          }
+        ],
+        "firmware": [],
+        "runtime-requirements": [
+          "Actual SDIO function must declare realtek,calibration-firmware; its validated per-unit 128-byte RAM profile must exist before module probe via native board-caldata/autoload ordering.",
+          "Radio microcode is embedded in this exact driver source; no independently versioned external microcode may be substituted.",
+          "Native regulatory database/signature, country/channel/power qualification, parent MMC power/clock/reset and SDIO child binding remain required.",
+          "No default calibration, another unit profile, partition/OTP writer or board-specific SuperConsole startup service."
+        ],
+        "source-evidence": {
+          "driver-source-inventory-sha256": "9295c9ff4d28d4db99096e0d87bc115717a24bea1ff09f782e1cb2c656603618",
+          "calibration-contract": "platform/kernel/common/wireless/rtl8189es/calibration/contract-v1.json",
+          "calibration-contract-sha256": "a64ce3715b2e7dfa52c51f3da5ed7803bf0399287c67e3ac55640636b1b61dea",
+          "source-lock": "platform/kernel/common/wireless/rtl8189es/product.source.lock.json"
+        },
+        "selection-symbols": [
+          "CONFIG_RTL8189ES"
+        ],
+        "firmware-inventory-complete": false,
+        "configuration-requirements-met": false,
+        "limitations": [
+          "Complete matching native cfg80211 SDIO driver, calibration/RF/actual board binding still required.",
+          "Complete matching kernel cohort, actual board binding, per-unit input and RF/hardware qualification remain required; no firmware assembly admission inferred from compilation."
+        ]
+      },
+      "power-domain-retention": {
+        "selection": "not-selected",
+        "state": "not-selected",
+        "components": [
+          {
+            "symbol": "CONFIG_PM_GENERIC_DOMAINS",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_MTK_SCPSYS",
+            "state": "built-in"
+          },
+          {
+            "symbol": "CONFIG_MTK_GENPD_CONSUMER",
+            "state": "not-selected"
+          }
+        ],
+        "alpha-required": false,
+        "alpha-note": null,
+        "userspace-interfaces": [],
+        "exclusive-config-symbols": [],
+        "required-modules": [],
+        "firmware": [],
+        "runtime-requirements": [
+          "Enable only explicitly declared DT consumers; preserve native functional device power-domain ownership. No global genpd ignore/force-success bypass.",
+          "Holds a native runtime-PM reference while bound. System sleep/context retention is a separate unqualified capability; no userspace power startup script."
+        ],
+        "source-evidence": {
+          "owned-common-source": "platform/kernel/common/power/consumer/native-source.lock.json",
+          "scope": "One common native lifecycle; per-device domain topology selected declaratively"
+        },
+        "selection-symbols": [
+          "CONFIG_MTK_GENPD_CONSUMER"
+        ],
+        "firmware-inventory-complete": true,
+        "configuration-requirements-met": true,
+        "limitations": [
+          "No ER701-specific lifetime consumers established; do not enable inherited helper nodes."
+        ]
+      }
+    },
+    "board-contracts": {
+      "mmc-card-bindings": {
+        "version": 1,
+        "native-card-regulators-required": true,
+        "native-mmc-pwrseq-selected-in-kernel": true,
+        "legacy-power-gpio-and-only-1_8v-refused": true,
+        "native-VCORE-request-optional-and-DT-paired": true,
+        "native-TOP-resource-required": true,
+        "userspace-power-helper-required": false,
+        "actual-board-binding-qualified": false,
+        "hardware-qualified": false
+      }
+    },
+    "hardware-qualified": false,
+    "catalogue-sha256": "4297046f4573f5b508a60cf867505a613451d4e8034e08166dc9b1531e8afbd9",
+    "profile-sha256": "2cb26208b91f61bbf7e0b95ca1375f44fe2688e8a049054e81424201bc3ece00",
+    "config-sha256": "c23e35dbda0f74ef465ed32853f655cd4f12f68794cbe0e2d4aadc689d7b679d",
+    "module-cohort-sha256": "2fd40e2cba4c338f87703fef64ab50635745588e1c478e3473c41dc84f3b30f1"
+  }
+}

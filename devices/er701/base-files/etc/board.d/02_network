@@ -1,0 +1,21 @@
+#!/bin/sh
+. /lib/functions.sh
+. /lib/functions/uci-defaults.sh
+
+board_config_update
+case "$(board_name)" in
+  tplink,er701-5g-outdoor)
+    # One 2.5 GbE port (mac@3, RTL8221B; observed 5 Dec 2026 as the only Ethernet netdev,
+    # eth0). It is the LAN/management port. Device owner decision (nsmith1979, 7 Dec 2026): the LAN
+    # address is 192.168.88.1/24, the stock TP-Link slot-A address, so the unit keeps one
+    # management address on either slot. This supersedes the earlier common 192.168.1.1
+    # default for ER701 only; other devices keep the common default.
+    ucidef_set_interface_lan "eth0"
+    ucidef_set_interface "lan" ipaddr "192.168.88.1" netmask "255.255.255.0"
+    # Cellular WAN: the common netifd protocol of cellular-session v1 (ADR-0016).
+    ucidef_set_interface "wan" protocol "cellular"
+    # Wi-Fi regulatory country for generated radios (UK deployment; no SSID defaults).
+    ucidef_set_country "GB"
+    ;;
+esac
+board_config_flush

@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "date": "2026-12-10",
+ "scope": "Permanent common Cellular Network consolidation",
+ "source_commit": "390351fc",
+ "tests": {
+  "common_UI": "289 existing checks plus exact-counter/reliability/lazy-tab/masking/diagnostics/alias cases passed",
+  "API_schema": "all fixtures passed",
+  "focused_Go": [
+   "providers/t750",
+   "providers/t830",
+   "providers/zte",
+   "mc7510/cellular",
+   "service"
+  ]
+ },
+ "native_builds": [
+  {
+   "job": "superconsole-radiod-package-20261210t224132z-0db5",
+   "source_commit": "c10f251e89222f2ecad0ca834ea6e87f43c1e6b0",
+   "manifest_sha256": "7483bc302fd68aeb62307933ed971ce346c8783904c300ef5533f94bc36668ab",
+   "independent_NAS_readback": true,
+   "APKs": {
+    "apks/superconsole-mipc-scan-0.2.0-r37.apk": "61bac4d1cf8bcffe300e1f835dfca73493aa0fb1fba0cf5be2e3cea7113dd99b",
+    "apks/superconsole-radiod-0.2.0-r37.apk": "33e85361bb50fc7605e3584b73b0ab30b92f6e1a55d6efa4670421b75536d657"
+   }
+  },
+  {
+   "job": "superconsole-radiod-ui-core-apks-20261210t224134z-842f",
+   "source_commit": "c10f251e89222f2ecad0ca834ea6e87f43c1e6b0",
+   "manifest_sha256": "27be29c6ccee1635c82da65c025bd048fa15ea60f31501743384439b8753a403",
+   "independent_NAS_readback": true,
+   "APKs": {
+    "apks/luci-app-superconsole-0.6.3-r10.apk": "0d5a8a3c2c58d4d91f8c0307358e16151d321117d68ab1a94e944da7b86b7483",
+    "apks/superconsole-core-0.2.0-r21.apk": "90de5e4baa64dde89d446502b745cebd59ae800c72f041a8c42557ec9ad91b37"
+   }
+  }
+ ],
+ "source_integration": "Existing GitHub PR69",
+ "hardware_acceptance": "pending routine application deployment; no kernel/root/provisioning changes"
+}

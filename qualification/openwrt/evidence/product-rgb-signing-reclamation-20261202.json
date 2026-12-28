@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "observed-date": "2026-12-02",
+  "selected-failed-jobs": [
+    {
+      "job": "e5-250ma-native-rgb-compile-20261202t094558z-96b4",
+      "source": "e35d760f5a98e4869288cbe88307130fbd2e9752",
+      "preservation": {
+        "guest.tar.zst": {
+          "sha256": "0bf0ae2e51fef13c80c0535374acbaaaf5157f8d0ed2e119a4b8a2147d8bf96e",
+          "bytes": 52487,
+          "independent-readback": true
+        },
+        "controller.tar.zst": {
+          "sha256": "e7c3861bd3c37ef8bf18ea56aeeabfbd4593f3d7896d0d8621b30b1519076469",
+          "bytes": 7105,
+          "independent-readback": true
+        },
+        "console.log": {
+          "sha256": "4920044691772ead113364aa85fd9a3809a6b5634e658e590560c99a7d983f28",
+          "bytes": 2072,
+          "independent-readback": true
+        }
+      },
+      "staged-signing-key-absent": true,
+      "reclaimed": true,
+      "workspace-bytes": 1731416064
+    },
+    {
+      "job": "er701-native-rgb-compile-20261202t094600z-2d5e",
+      "source": "e35d760f5a98e4869288cbe88307130fbd2e9752",
+      "preservation": {
+        "guest.tar.zst": {
+          "sha256": "3ada3c7b91c5e9e8e18e774f6dc05dc55f826a311566e6edc2d61270aa069f6f",
+          "bytes": 69029,
+          "independent-readback": true
+        },
+        "controller.tar.zst": {
+          "sha256": "fc20501a17d62129f3d45777b877da50f64add43841299bda0c6fddd35874307",
+          "bytes": 5920,
+          "independent-readback": true
+        },
+        "console.log": {
+          "sha256": "28bc1f4a02154306873f81aef58acdfe07d92469831b7dd45c7a5cce4b9d961c",
+          "bytes": 2046,
+          "independent-readback": true
+        }
+      },
+      "staged-signing-key-absent": true,
+      "reclaimed": true,
+      "workspace-bytes": 1784750080
+    },
+    {
+      "job": "luci-app-superconsole-native-update-check-20261202t014148z-4a1e",
+      "source": "54ca559757f399ede0195f297eaff731ffb4af8b",
+      "preservation": {
+        "guest.tar.zst": {
+          "sha256": "95e5a4a5194257e0bd594598b300fbab551755af4457e81fdde729e482800446",
+          "bytes": 2127,
+          "independent-readback": true
+        },
+        "controller.tar.zst": {
+          "sha256": "e849075ac59d1c38e29b013f242d17e3143c00a595473c3811720d642f567249",
+          "bytes": 4249,
+          "independent-readback": true
+        },
+        "console.log": {
+          "sha256": "e82eec664d52280e346119c4297cf6b4e5daa09ab805c6d09803e2412ca519ac",
+          "bytes": 2875,
+          "independent-readback": true
+        }
+      },
+      "staged-signing-key-absent": true,
+      "reclaimed": true,
+      "workspace-bytes": 847822848
+    },
+    {
+      "job": "luci-app-superconsole-native-update-check-20261202t014401z-e374",
+      "source": "43e6cf2a2d3322e168a9a6bb9e39bab3072c72c5",
+      "preservation": {
+        "guest.tar.zst": {
+          "sha256": "7ca00bcbd6c3e3bc30834f46bc2e09e063d7fea4b1a94a572f681619bdb47353",
+          "bytes": 2123,
+          "independent-readback": true
+        },
+        "controller.tar.zst": {
+          "sha256": "d3a642646a337722f1032d10fd47c87d73bdb46a364063987c6ad56ec5440b91",
+          "bytes": 4308,
+          "independent-readback": true
+        },
+        "console.log": {
+          "sha256": "a2b3235dd06a5884ca94899f786bc9e5b576afaa5764b48f5383f8a9870c7f31",
+          "bytes": 2472,
+          "independent-readback": true
+        }
+      },
+      "staged-signing-key-absent": true,
+      "reclaimed": true,
+      "workspace-bytes": 847843328
+    },
+    {
+      "job": "luci-app-superconsole-native-update-check-20261202t090918z-8669",
+      "source": "1785538d37b5d61abb1c4157ee83b711caeb3be4",
+      "preservation": {
+        "guest.tar.zst": {
+          "sha256": "ded73a0c7c5dd339876e079ffea0a3576566f16e1e19a0ce905b67f14d90e9c5",
+          "bytes": 2268,
+          "independent-readback": true
+        },
+        "controller.tar.zst": {
+          "sha256": "29f71ad3bd82622a6520ea7e52ecd842af22b17738eefc35abff41b9dc04de07",
+          "bytes": 4312,
+          "independent-readback": true
+        },
+        "console.log": {
+          "sha256": "c451ca9b5aaf9f60ea93a2bb1f60dcb5cb4e712910dce37a2446e9d07009c2a8",
+          "bytes": 2537,
+          "independent-readback": true
+        }
+      },
+      "staged-signing-key-absent": true,
+      "reclaimed": true,
+      "workspace-bytes": 847847424
+    },
+    {
+      "job": "superconsole-apk-publication-sign-20261202t103531z-ed80",
+      "source": "df3c7ec879550a0d696b156405b866d111ab0ad7",
+      "preservation": {
+        "guest.tar.zst": {
+          "sha256": "6ca8d9c3282d81403acd8bfc6f31a64fbfd64f8c3ef5e30b842dbd93bbcd53f4",
+          "bytes": 3620,
+          "independent-readback": true
+        },
+        "controller.tar.zst": {
+          "sha256": "cc5b5444cb87fcfbee193331963dddd9490daee626a60bb7d5ed6450a4a3497a",
+          "bytes": 4707,
+          "independent-readback": true
+        },
+        "console.log": {
+          "sha256": "74f50347c06edea592b9ad945722d0d93d2ba67e1d192750403856e8b61c7434",
+          "bytes": 1529,
+          "independent-readback": true
+        }
+      },
+      "staged-signing-key-absent": true,
+      "reclaimed": true,
+      "workspace-bytes": 760266752
+    },
+    {
+      "job": "superconsole-apk-publication-sign-20261202t103647z-0d14",
+      "source": "c4b78d979c23faeb89eef8c4dd2e19fc56703c3d",
+      "preservation": {
+        "guest.tar.zst": {
+          "sha256": "d3d9bf85a265a17786a32e0662c6947db4a56622ac493add7ebacbed209497af",
+          "bytes": 6270,
+          "independent-readback": true
+        },
+        "controller.tar.zst": {
+          "sha256": "39f33a60795b595db06411831332d04558d7abdd0eee5cc0d2124aa996974942",
+          "bytes": 4891,
+          "independent-readback": true
+        },
+        "console.log": {
+          "sha256": "a6c824316734092dc4ebc8413322fa6256ca86c0d5de610da8f59319826d1a0c",
+          "bytes": 1233,
+          "independent-readback": true
+        }
+      },
+      "staged-signing-key-absent": true,
+      "reclaimed": true,
+      "workspace-bytes": 760295424
+    },
+    {
+      "job": "superconsole-apk-publication-sign-20261202t103726z-be8c",
+      "source": "574aa445a58a8de7e27af3fe61fbeed5c4d8b695",
+      "preservation": {
+        "guest.tar.zst": {
+          "sha256": "20127273d9aff2394c70f3c16dc67d9eb264a772fcac2ee96bd6bae616e907c7",
+          "bytes": 6292,
+          "independent-readback": true
+        },
+        "controller.tar.zst": {
+          "sha256": "d3efe464868934c736d7989502389cb0961c7ce2a22733ab3958557efe3c9384",
+          "bytes": 4923,
+          "independent-readback": true
+        },
+        "console.log": {
+          "sha256": "88b0d6d13842a54a9668af29a6fd473ec609a49186f3e45b86e2876166e8d355",
+          "bytes": 1233,
+          "independent-readback": true
+        }
+      },
+      "staged-signing-key-absent": true,
+      "reclaimed": true,
+      "workspace-bytes": 760299520
+    },
+    {
+      "job": "superconsole-apk-publication-sign-20261202t103826z-11ff",
+      "source": "4415bdeae902d1c6bedd56e7075a1dfecc422082",
+      "preservation": {
+        "guest.tar.zst": {
+          "sha256": "f186965f3fe2cefabf5d41727f2c04132f54d916c3cc434b686801daa9f18b21",
+          "bytes": 52545,
+          "independent-readback": true
+        },
+        "controller.tar.zst": {
+          "sha256": "ccf44da95ebd857c723ba05b2c7d35c6dc558453c57546023a467560303bf29e",
+          "bytes": 5052,
+          "independent-readback": true
+        },
+        "console.log": {
+          "sha256": "7c7e6f49c757d919e935a3f1bf23e251707f964fbcf3922741e40bf6f760131a",
+          "bytes": 1146,
+          "independent-readback": true
+        }
+      },
+      "staged-signing-key-absent": true,
+      "reclaimed": true,
+      "workspace-bytes": 760344576
+    },
+    {
+      "job": "superconsole-apk-publication-sign-20261202t103931z-7fe8",
+      "source": "2fc8c9d03ab8e00df765ecb01d475211355c2c4c",
+      "preservation": {
+        "guest.tar.zst": {
+          "sha256": "91f735c7543f82d21154d5e7ea8b9f70d6e9024ddde3c4d4ea9a0ebac4409978",
+          "bytes": 519245,
+          "independent-readback": true
+        },
+        "controller.tar.zst": {
+          "sha256": "bf68286daad61e1920365724fce9e4ec379a74b6904093f7303ab7c843bad637",
+          "bytes": 5061,
+          "independent-readback": true
+        },
+        "console.log": {
+          "sha256": "63f7717891dbb22a36d2f28ffbe393f20a8ea62cf779d79862b51b37cc499378",
+          "bytes": 1146,
+          "independent-readback": true
+        }
+      },
+      "staged-signing-key-absent": true,
+      "reclaimed": true,
+      "workspace-bytes": 760938496
+    }
+  ],
+  "unique-state-preserved": true,
+  "source-trees-archived": false,
+  "private-key-archived-in-evidence": false,
+  "active-jobs-shared-caches-frozen-artifacts-WED-unchanged": true
+}

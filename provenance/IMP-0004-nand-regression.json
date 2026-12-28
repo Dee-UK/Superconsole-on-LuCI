@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "import": "IMP-0004",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+  "byte_identical": false,
+  "purpose": "Reuse owned NAND boundary fixtures; only memory models, no physical writes",
+  "files": [
+    {
+      "source_path": "device/mt6890-common/check_e5_nand_safe.py",
+      "source_blob": "fcd0f0f2ca3a8f6dc9defb9cfd757bd2e259a564",
+      "source_sha256": "42704883349fc7f150cef70d2c9d2a4fbc7a14a5674158cbb4158e29a46f5800",
+      "dest_path": "platform/kernel/mt6890/tests/nand-prefix.c.in",
+      "sha256": "43ffd930cb796acd68cf1a54d56a1018d0eea17dd558294a12f93d56cb51c5e9",
+      "mode": "100644",
+      "transformation": "Extract PREFIX literal, byte-identical literal contents"
+    },
+    {
+      "source_path": "device/mt6890-common/check_e5_nand_scope.py",
+      "source_blob": "3345b3ed12e0732256f2a1452251d2b940b7b24f",
+      "source_sha256": "2fb1fe79605934e8983da734b6acf1e86467b14d3751fad24661797d41d14985",
+      "dest_path": "platform/kernel/mt6890/tests/nand-boundary.c.in",
+      "sha256": "2d10b5da7a9209f7821bd80eefdc651b8a86838c550dcb58b55dc39a76e3981a",
+      "mode": "100644",
+      "transformation": "Extract BOUNDARY literal, byte-identical literal contents"
+    },
+    {
+      "source_path": "device/mt6890-common/check_e5_nand_scope.py",
+      "source_blob": "3345b3ed12e0732256f2a1452251d2b940b7b24f",
+      "source_sha256": "2fb1fe79605934e8983da734b6acf1e86467b14d3751fad24661797d41d14985",
+      "dest_path": "platform/kernel/mt6890/tests/nand-main.c.in",
+      "sha256": "95adf6ad091a474bed085c3f9ca9a876b33c5c98e2c2f2c7cf36e8c796033e37",
+      "mode": "100644",
+      "transformation": "Extract MAIN literal, byte-identical literal contents"
+    }
+  ]
+}

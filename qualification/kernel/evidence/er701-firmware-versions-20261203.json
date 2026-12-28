@@ -1,0 +1,183 @@
+{
+ "version": 1,
+ "observed-date": "2026-12-03",
+ "work-packet": "B-KRN-20 (input 4, step 1, v2)",
+ "session": "nsmith1979 / ER701 — nsmith1979/er701-bringup (Claude session)",
+ "procedure": {
+  "tool": "devices/er701/tools/read-firmware-slots.sh",
+  "tool-version": "v2",
+  "tool-commit": "171e816",
+  "link": "Ethernet management link"
+ },
+ "evidence-basis": "observed by nsmith1979 at 2026-12-03T18:59:33Z (bootslot=b); transcribes the reviewed SUMMARY.tsv version rows. The Claude session did not contact the device.",
+ "companion-of": "qualification/kernel/evidence/er701-firmware-slots-20261203.json",
+ "observed": {
+  "partition-hashes-unchanged-from-v1": true,
+  "version-strings": {
+   "connsys_gnss": {
+    "slot-a": [],
+    "slot-b": [],
+    "version-strings-identical": true
+   },
+   "dpm": {
+    "slot-a": [],
+    "slot-b": [],
+    "version-strings-identical": true
+   },
+   "lk": {
+    "slot-a": [
+     "build_ver",
+     "Version abnormal",
+     "version tag",
+     "build_time",
+     "lk-0",
+     "lk-1",
+     "version property",
+     "version string",
+     "V1.2.0",
+     "build time"
+    ],
+    "slot-b": [
+     "build_ver",
+     "Version abnormal",
+     "version tag",
+     "build_time",
+     "lk-0",
+     "lk-1",
+     "version property",
+     "version string",
+     "V1.2.0",
+     "build time"
+    ],
+    "version-strings-identical": true
+   },
+   "mcf1": {
+    "slot-a": [],
+    "slot-b": [],
+    "version-strings-identical": true
+   },
+   "mcf2": {
+    "slot-a": [
+     "Build_Time",
+     "2025/06/28",
+     "MOLY.NR16.R2.MP.W23.06.P42023.0225.1137312.2240.00.0"
+    ],
+    "slot-b": [
+     "Build_Time",
+     "2025/06/28",
+     "MOLY.NR16.R2.MP.W23.06.P42023.0225.1137312.2240.00.0"
+    ],
+    "version-strings-identical": true
+   },
+   "mcupm": {
+    "slot-a": [
+     "v10.1.0"
+    ],
+    "slot-b": [
+     "v10.1.0"
+    ],
+    "version-strings-identical": true
+   },
+   "md1dsp": {
+    "slot-a": [
+     "MOLY.NR16.R2.MD800.MP.V52.P33",
+     "2025/06/10",
+     "Version 2.0.0",
+     "2017-05-11",
+     "build_fftout"
+    ],
+    "slot-b": [
+     "MOLY.NR16.R2.MD800.MP.V52.P33",
+     "2025/06/10",
+     "Version 2.0.0",
+     "2017-05-11",
+     "build_fftout"
+    ],
+    "version-strings-identical": true
+   },
+   "md1img": {
+    "slot-a": [
+     "version checking",
+     "version invalid",
+     "build_ue_category_ie",
+     "build due",
+     "build cap.",
+     "version == DTLS1_BAD_VER",
+     "Version not",
+     "build time:",
+     "Build_Time",
+     "build nrdc"
+    ],
+    "slot-b": [
+     "version checking",
+     "version invalid",
+     "build_ue_category_ie",
+     "build due",
+     "build cap.",
+     "version == DTLS1_BAD_VER",
+     "Version not",
+     "build time:",
+     "Build_Time",
+     "build nrdc"
+    ],
+    "version-strings-identical": true
+   },
+   "medmcu": {
+    "slot-a": [
+     "Version Num",
+     "v10.1.0"
+    ],
+    "slot-b": [
+     "Version Num",
+     "v10.1.0"
+    ],
+    "version-strings-identical": true
+   },
+   "pi_img": {
+    "slot-a": [],
+    "slot-b": [],
+    "version-strings-identical": true
+   },
+   "spmfw": {
+    "slot-a": [],
+    "slot-b": [],
+    "version-strings-identical": true
+   },
+   "sspm": {
+    "slot-a": [
+     "Build time:",
+     "Mar 27 2024"
+    ],
+    "slot-b": [
+     "Build time:",
+     "Mar 27 2024"
+    ],
+    "version-strings-identical": true
+   },
+   "tee": {
+    "slot-a": [
+     "Jul 23 2026"
+    ],
+    "slot-b": [
+     "Aug 27 2026"
+    ],
+    "version-strings-identical": false
+   }
+  }
+ },
+ "historical-acceptance": {
+  "stock-slot-A-running-kernel": "Linux 5.4.238 #2 SMP Thu Aug 27 07:46:15 UTC 2026 (observed by nsmith1979 on stock, 2026-11-25, recorded in this branch's notes)"
+ },
+ "inference": [
+  "Only tee carries distinct version evidence: slot A TEE build date Jul 23 2026, slot B TEE Aug 27 2026. All other images have identical version/build strings in both slots (lk V1.2.0; sspm build Mar 27 2024; mcupm and medmcu v10.1.0; md1dsp MOLY.NR16.R2.MD800.MP.V52.P33 2025/06/10; mcf2 MOLY.NR16.R2.MP.W23.06.P4 2025/06/28), so their hash differences are most likely per-build signatures/identifiers of the same versions.",
+  "Slot B's TEE build date matches the stock 5.4.238 kernel build date seen when the unit booted stock, so slot B's base firmware set appears to come from the newer (August 2026) TP-Link release while slot A's TEE is from a July build; which release each complete slot represents remains unverified.",
+  "The 924-byte lk difference is not a version change (both V1.2.0); a patch or re-signing is possible and unverified.",
+  "For integrated.1 bring-up the modem set is MOLY.NR16.R2.MD800.MP.V52.P33 (DSP) with the md1img/mcf images of the same release in either slot; heritage already runs slot B's set."
+ ],
+ "unverified": [
+  "meaning of the lk difference",
+  "full release identity of each slot"
+ ],
+ "device-contacted-by-session": false,
+ "device-state-changed": false
+}

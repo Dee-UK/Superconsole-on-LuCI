@@ -1,0 +1,22 @@
+{
+  "version": 6,
+  "contract": "native-nft-flow-engine-v5",
+  "resource-contract-version": 3,
+  "scope": "Common serialized engine, not FT registration/host/MED integration or a product cohort",
+  "built-in-owner-only": true,
+  "flow-limit": 256,
+  "single-flowtable-block": true,
+  "single-ethernet-cellular-pair": true,
+  "prepared-context": {
+    "drivers/net/mediatek-ppe/mtk_ppe_resources.h": "72fa8696b7fca28280ee4423a2b9c06aec3d7504fd6c075d3a65c919712770c0",
+    "drivers/net/mediatek-ppe/mtk_ppe_native_hw.h": "8cfb484013bfe75e38b0225ac51281a29348da5862999d56db5e27fd4a246480",
+    "drivers/net/mediatek-ppe/mtk_ppe_flow_rule.h": "c495dfc0d54bd3d5de295c67041b072f5347d4b9414091cbfe07a078e4f3edf2",
+    "include/linux/mtk_ppe_mdma_path.h": "84f8475c22f7f6f449f09c09e1df6f0901fccba14a40d2a41df02d0ee560b1d2"
+  },
+  "owned": {
+    "mtk_ppe_native_flow.c": "19a992a018eb4de94c0b44d137ed100a129131d1889b0e84746fe51c7a8f62c9",
+    "mtk_ppe_native_flow.h": "993a39ff6f6f8973a7cca969e0e8f346a06eaca79e1b4822ff462f34ceee0aa2"
+  },
+  "hardware-qualified": false,
+  "active-provider": false
+}

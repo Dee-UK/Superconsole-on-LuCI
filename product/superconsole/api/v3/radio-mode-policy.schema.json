@@ -1,0 +1,102 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://superconsole.invalid/api/v3/radio-mode-policy.schema.json",
+ "title": "Read-back radio configuration policy, revision 1",
+ "description": "Permitted RATs and stored SA/NSA policy. Observed serving technology belongs to radio status and must not be inferred from this object.",
+ "type": "object",
+ "required": [
+  "version",
+  "readback"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "version": {
+   "const": 1
+  },
+  "readback": {
+   "type": "boolean"
+  },
+  "permitted_rats": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "UMTS",
+     "LTE",
+     "NR"
+    ]
+   }
+  },
+  "nr_policy": {
+   "enum": [
+    "disabled",
+    "sa",
+    "nsa",
+    "sa-nsa"
+   ]
+  }
+ },
+ "if": {
+  "properties": {
+   "readback": {
+    "const": true
+   }
+  }
+ },
+ "then": {
+  "required": [
+   "permitted_rats",
+   "nr_policy"
+  ]
+ },
+ "$defs": {
+  "selection": {
+   "type": "string",
+   "enum": [
+    "lte-nr-auto",
+    "lte-nr-nsa",
+    "lte-nr-sa",
+    "lte-only",
+    "nr-sa-only"
+   ]
+  },
+  "control": {
+   "type": "object",
+   "required": [
+    "version",
+    "readback",
+    "supported"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "version": {
+     "const": 1
+    },
+    "readback": {
+     "type": "boolean"
+    },
+    "current": {
+     "$ref": "#/$defs/selection"
+    },
+    "supported": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/selection"
+       },
+       "label": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

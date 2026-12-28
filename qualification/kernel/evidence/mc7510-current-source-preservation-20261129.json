@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "work-packet": "B-BLD-13 retention coordination / SC-KERNEL",
+  "observed-date": "2026-11-29",
+  "reason": "Restore disk headroom for unchanged Claude E5 job24dd; preserve current MC7510 source references as complete recoverable CAS snapshots",
+  "workspaces": [
+    {
+      "job": "mc7510-nft-fib-device-compile-20261129t145139z-6600",
+      "private-CAS-id": "mc7510-success-6600-workspace-v1",
+      "sha256": "074c2bbc22db0574308bdb112f30f7059ff240d5d8ce19b172983e3efd07338a",
+      "bytes": 240733600,
+      "inventory-entries": 73580,
+      "all-native-files-modes-and-symlinks-compared": true,
+      "independently-NAS-read-back-and-hashed": true
+    },
+    {
+      "job": "mc7510-nft-firewall-compile-20261129t135330z-9ea1",
+      "private-CAS-id": "mc7510-success-9ea1-workspace-v1",
+      "sha256": "e5506d90ab74e959c5f45216e301accaa350897fd9c95a7ba17b1dba8c3699ca",
+      "bytes": 224022774,
+      "inventory-entries": 73286,
+      "all-native-files-modes-and-symlinks-compared": true,
+      "independently-NAS-read-back-and-hashed": true
+    },
+    {
+      "job": "mc7510-nft-shared-fields-compile-20261129t144027z-5534",
+      "private-CAS-id": "mc7510-success-5534-workspace-v1",
+      "sha256": "e40d7170746c248cbbb2530752b1264a159bb819832829936abc219ae5f00be0",
+      "bytes": 229920551,
+      "inventory-entries": 73447,
+      "all-native-files-modes-and-symlinks-compared": true,
+      "independently-NAS-read-back-and-hashed": true
+    }
+  ],
+  "index-CAS": {
+    "id": "mc7510-current-source-index-v1",
+    "sha256": "db2f58e79859190ec8cb88b37c8a17566f54dbc624c761bb4ad481ea61b027cb",
+    "bytes": 40570880,
+    "independently-NAS-read-back-and-hashed": true
+  },
+  "decision": "Codex authorizes normal named controller unpin and reclamation after this complete preservation record is committed",
+  "scope": "Only these three successful archived workspaces; full source remains in CAS, release artifacts unchanged",
+  "failed-or-active-jobs-authorized-for-cleanup": false,
+  "controller-policy-or-resource-request-changed": false,
+  "actual-cleanup-observed": true,
+  "controller-reclamation": {
+    "mc7510-nft-fib-device-compile-20261129t145139z-6600": {
+      "at": 1795982682.775386,
+      "bytes": 1379913728,
+      "release_manifest_sha256": "12605d2358bfdcf15e142fed4a83174da7358c15504b0ac34c0633a2593fc275",
+      "why": "scbuild clean"
+    },
+    "mc7510-nft-firewall-compile-20261129t135330z-9ea1": {
+      "at": 1795982688.094112,
+      "bytes": 1282232320,
+      "release_manifest_sha256": "099afb1165197a4b90473e9c6c823a96f65ce9b83df767fb57d25606b85fd40e",
+      "why": "scbuild clean"
+    },
+    "mc7510-nft-shared-fields-compile-20261129t144027z-5534": {
+      "at": 1795982692.894697,
+      "bytes": 1317900288,
+      "release_manifest_sha256": "e36e9a3356a70026ed051b49a1fabf27e543c0f213ee5a3e8c0a9c3e7566dad8",
+      "why": "scbuild clean"
+    }
+  },
+  "successful-workspace-bytes-reclaimed": 3980046336
+}

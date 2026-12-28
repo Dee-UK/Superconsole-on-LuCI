@@ -1,0 +1,320 @@
+{
+ "observed_at": 1795700000,
+ "rat_mode": "NSA",
+ "connection": "registered",
+ "operator": {
+  "plmn": "00101",
+  "name": "Test Network"
+ },
+ "serving_cell_id": {
+  "kind": "eNB",
+  "value": 123456,
+  "cell": 3
+ },
+ "tac": 4660,
+ "serving": [
+  {
+   "role": "pcc",
+   "rat": "LTE",
+   "band": "B1",
+   "duplex": "FDD",
+   "identity": {
+    "plmn": {
+     "plmn": "00101"
+    },
+    "pci": 101
+   },
+   "channel": {
+    "dl": {
+     "kind": "EARFCN",
+     "value": 100
+    },
+    "ul": {
+     "kind": "EARFCN",
+     "value": 18100
+    }
+   },
+   "bandwidth": {
+    "dl": {
+     "value": 20,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "MIPC_CELL_BAND_BANDWIDTH",
+     "method": "reported"
+    },
+    "ul": {
+     "value": 20,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "MIPC_CELL_BAND_BANDWIDTH",
+     "method": "reported"
+    }
+   },
+   "configuration": {
+    "state": "configured",
+    "source": "EDMFAPP 6,4"
+   },
+   "activation": {
+    "state": "reported",
+    "code": 1,
+    "source": "EDMFAPP 6,4"
+   },
+   "rf": {
+    "rsrp": {
+     "value": -95.0,
+     "unit": "dBm",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "rsrq": {
+     "value": -11.0,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "sinr": {
+     "value": 9.5,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "rssi": {
+     "value": -66.0,
+     "unit": "dBm",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    }
+   },
+   "scheduling": {
+    "state": "unknown",
+    "source": "EDMFAPP 6,9",
+    "observed_at": 1795700000
+   },
+   "traffic": {
+    "state": "unknown"
+   },
+   "contribution": {
+    "state": "unknown",
+    "basis": []
+   }
+  }
+ ],
+ "carriers": [
+  {
+   "role": "pcc",
+   "rat": "LTE",
+   "band": "B1",
+   "duplex": "FDD",
+   "identity": {
+    "plmn": {
+     "plmn": "00101"
+    },
+    "pci": 101
+   },
+   "channel": {
+    "dl": {
+     "kind": "EARFCN",
+     "value": 100
+    },
+    "ul": {
+     "kind": "EARFCN",
+     "value": 18100
+    }
+   },
+   "bandwidth": {
+    "dl": {
+     "value": 20,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "MIPC_CELL_BAND_BANDWIDTH",
+     "method": "reported"
+    },
+    "ul": {
+     "value": 20,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "MIPC_CELL_BAND_BANDWIDTH",
+     "method": "reported"
+    }
+   },
+   "configuration": {
+    "state": "configured",
+    "source": "EDMFAPP 6,4"
+   },
+   "activation": {
+    "state": "reported",
+    "code": 1,
+    "source": "EDMFAPP 6,4"
+   },
+   "rf": {
+    "rsrp": {
+     "value": -95.0,
+     "unit": "dBm",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "rsrq": {
+     "value": -11.0,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "sinr": {
+     "value": 9.5,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "rssi": {
+     "value": -66.0,
+     "unit": "dBm",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    }
+   },
+   "scheduling": {
+    "state": "unknown",
+    "source": "EDMFAPP 6,9",
+    "observed_at": 1795700000
+   },
+   "traffic": {
+    "state": "unknown"
+   },
+   "contribution": {
+    "state": "unknown",
+    "basis": []
+   }
+  },
+  {
+   "role": "pscell",
+   "rat": "NR",
+   "band": "n78",
+   "duplex": "TDD",
+   "identity": {
+    "plmn": {
+     "plmn": "00101"
+    },
+    "pci": 404
+   },
+   "channel": {
+    "dl": {
+     "kind": "NR-ARFCN",
+     "value": 636666
+    },
+    "ul": {
+     "kind": "NR-ARFCN",
+     "value": 636666
+    }
+   },
+   "bandwidth": {
+    "dl": {
+     "value": 100,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "MIPC_CELL_BAND_BANDWIDTH",
+     "method": "reported"
+    },
+    "ul": {
+     "value": 100,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "MIPC_CELL_BAND_BANDWIDTH",
+     "method": "reported"
+    }
+   },
+   "configuration": {
+    "state": "configured",
+    "source": "EDMFAPP 6,4"
+   },
+   "activation": {
+    "state": "reported",
+    "code": 1,
+    "source": "EDMFAPP 6,4"
+   },
+   "rf": {
+    "rsrp": {
+     "value": null,
+     "unit": "dBm",
+     "validity": "unavailable"
+    },
+    "rsrq": {
+     "value": null,
+     "unit": "dB",
+     "validity": "unavailable"
+    },
+    "sinr": {
+     "value": null,
+     "unit": "dB",
+     "validity": "unavailable"
+    },
+    "rssi": {
+     "value": null,
+     "unit": "dBm",
+     "validity": "unavailable"
+    }
+   },
+   "scheduling": {
+    "state": "unknown",
+    "source": "EDMFAPP 6,9",
+    "observed_at": 1795700000
+   },
+   "traffic": {
+    "state": "evidenced",
+    "dl_bytes": {
+     "value": 52428800,
+     "unit": "bytes",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "ccmni counters",
+     "method": "reported"
+    },
+    "window_s": 10,
+    "source": "ccmni counters"
+   },
+   "contribution": {
+    "state": "evidenced",
+    "basis": [
+     "traffic"
+    ]
+   }
+  }
+ ],
+ "aggregation": {
+  "configured_count": 2,
+  "contributing_count": 1,
+  "useful_aggregation": true,
+  "basis": [
+   "traffic"
+  ],
+  "rf_validated_count": 0
+ },
+ "phy_sampled": false,
+ "sources": [
+  "MIPC_NW_GET_PS",
+  "EDMFAPP 6,4",
+  "EDMFAPP 6,9"
+ ],
+ "endc_allowed": true
+}

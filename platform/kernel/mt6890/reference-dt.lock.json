@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "device": "e5-250ma",
+  "cas": "e5-reference-device-tree-v1",
+  "sha256": "a0297477f6128f69149f5d529bf8cfd67b412b63b9bec0bab44de68452585c58",
+  "format": "tar",
+  "private": true,
+  "source_boot_sha256": "4d1b3cb0a8dfe2f3cce9ff423d4bd2cf1bfdb536a943bacf19e7f9bcb7f7bddb",
+  "artifacts": {
+    "e5-reference.dtimg": "a6e9071a5036dac0e059c9589967970afaad4dbd7cdee9e5e2e9692651ef3e1b",
+    "e5-reference.dtb": "d825f5e7d551123f69943531dd8dc1915ad00c55f7c476e53dacaf5620e7185e"
+  },
+  "reference_profile": "usb-ethernet-meter-phy-reset-wifi-cal",
+  "scope": "Preserved persistent94 functional reference; contains per-device calibration; do not distribute as a generic board DT",
+  "new_kernel_runtime_qualified": false,
+  "fan_binding_identified": false,
+  "deployment_authorised": false
+}

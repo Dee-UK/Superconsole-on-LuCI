@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/leds/superconsole,spi-rgb-chain.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+title: SPI encoded serial RGB LED chains
+maintainers:
+  - SuperConsole kernel maintainers <kernel@superconsole.invalid>
+description: |
+  A continuous MOSI stream represents a serial RGB chain. Each child is one
+  physical pixel, with a unique contiguous index starting at zero. The number
+  of children describes the full chain, including disabled pixels. Channels
+  default to GRB. The driver exposes native multicolor LED class interfaces.
+  Indication, animations and modem status are userspace policy.
+
+  worldsemi,ws2812b uses three SPI bits per colour bit (100/110), 2.105-2.85 MHz
+  and at least 50 microseconds low before and after a frame. The four-bit
+  compatible names only the evidenced transport: 1000/1100, 3.3 MHz, SPI mode 3
+  and at least 300 microseconds low. It does not identify an unknown fitted IC.
+properties:
+  compatible:
+    enum: ["worldsemi,ws2812b", "superconsole,spi-rgb-chain-4bit"]
+  reg:
+    maxItems: 1
+  '#address-cells':
+    const: 1
+  '#size-cells':
+    const: 0
+  spi-max-frequency:
+    minimum: 2105000
+    maximum: 3300000
+  spi-cpol: true
+  spi-cpha: true
+  spi-lsb-first: false
+patternProperties:
+  '^led@[0-9a-f]+$':
+    type: object
+    $ref: common.yaml#
+    properties:
+      reg:
+        maxItems: 1
+      color:
+        const: 9 # LED_COLOR_ID_RGB
+      color-index:
+        $ref: /schemas/types.yaml#/definitions/uint32-array
+        description: Wire-order permutation of LED_COLOR_ID_RED/GREEN/BLUE.
+        minItems: 3
+        maxItems: 3
+        uniqueItems: true
+        items:
+          enum: [1, 2, 3]
+      default-state:
+        const: 'off'
+    required: [reg, color]
+    unevaluatedProperties: false
+required: [compatible, reg, spi-max-frequency, '#address-cells', '#size-cells']
+allOf:
+  - $ref: /schemas/spi/spi-peripheral-props.yaml#
+  - if:
+      properties:
+        compatible:
+          const: superconsole,spi-rgb-chain-4bit
+    then:
+      properties:
+        spi-max-frequency:
+          const: 3300000
+      required: [spi-cpol, spi-cpha]
+    else:
+      properties:
+        spi-max-frequency:
+          maximum: 2850000
+unevaluatedProperties: false
+...

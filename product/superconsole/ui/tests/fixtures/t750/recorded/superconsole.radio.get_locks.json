@@ -1,0 +1,15 @@
+{
+ "error": null,
+ "observed_at": 1796002353,
+ "ok": true,
+ "provider": "mediatek-t750",
+ "value": {
+  "state": {
+   "applied": "2026-11-30T01:32:30Z",
+   "cells": [],
+   "cleared": true,
+   "summary": "Clear all native cell locks"
+  }
+ },
+ "version": 3
+}

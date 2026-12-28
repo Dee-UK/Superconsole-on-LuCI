@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "observed-date": "2026-12-03",
+  "scope": "Current native SDK, RPC, signing, installed-binary and transaction qualification; no hardware qualification",
+  "work-packets": [
+    "B-RAD-04",
+    "B-RAD-09",
+    "B-PLAT-01"
+  ],
+  "native-netifd": {
+    "contributor": "MC7510 session existing retained-root fixture",
+    "record": "https://github.com/Dee-UK/superconsole/issues/4#issuecomment-7381184413",
+    "initial-SIM-ready-restores-WAN-without-ifup": true,
+    "failed-attempt-spacing-seconds": 5.1,
+    "active-loss-withdraws-address-and-default-route": true,
+    "fresh-ready-restores-active-loss-without-restart": true,
+    "administrative-down-cancels-pending-retry": true,
+    "no-activation-after-cancellation-on-ready": true,
+    "PIN-wait-only-passive-reads": true,
+    "stale-ready-refused": true,
+    "fresh-ready-resumes-locked-wait": true,
+    "live-device-contact": false,
+    "retained-root-sha256": "78983dddc78ca8460f8e9b2b8dce9df5fac480d247b1a0725ee05612b98bb00b",
+    "snapshot-sha256": {
+      "cellular.sh": "8778bf7f69e115a080ef47ff5565b359d4ba2fe71c732b88f597c355048f3e06",
+      "cellular-session-monitor": "25d84c7e7ac97fc632a09ca221fb1ae4244b57917d89bc7bf8129ab5e73dceac",
+      "cellular-handoff-monitor": "0567372886b28499570854c7a6df7e709e9dcdc52b19175f29b323827f9b3c9b",
+      "native-netifd-backoff.log": "e8e17f156e33bd00ece537763a217d7864f550fb45595906102fb9ba72647cd5",
+      "run.sh": "71eb407dbce68b0725f9ab4342c1938a3691e2366b99e48f4127a7ddddfd44e4"
+    },
+    "current-source-difference": "cellular.sh additionally treats provider runtime stopping as confirmed loss; only this case alternative changed. Both workers byte-identical; passed retry/cancellation/PIN code unchanged."
+  },
+  "source-checks": {
+    "actual-shell-start-guard-states": 11,
+    "only-native-INVALID-GATED-admitted": true,
+    "focused-Go-cases-pass": true,
+    "API-schema-cases-pass": true,
+    "final-full-release-operator-gates": "pass: normal current-source push hooks, architecture/publication/57 kernel contracts/API/release/operator build, vet and tests",
+    "native-SDK-and-RPC": "pass: common b8ad, runtime c98a, 25 RPC cases in 212f; independent NAS readback",
+    "signed-packages": "pass: exact 11 APKs and index, signing5004; independent NAS readback, missing-trust and tamper rejection"
+  },
+  "candidate-versions": {
+    "superconsole-radiod": "0.2.0-r9",
+    "superconsole-core": "0.2.0-r11",
+    "superconsole-cellular-netifd": "1.2.0-r5",
+    "modem-runtime-rg500l": "1.0.0-r4"
+  },
+  "hardware-qualification": {
+    "SIM-insert-remove-and-traffic": "pending",
+    "naturally-GATED-restart": "pending",
+    "assertion-recovery": "pending",
+    "abnormal-states": "only source-proven startable states selected; unqualified mechanisms unavailable"
+  },
+  "original-assertion-trigger": "unestablished; distinct from identified recovery admission and status defects",
+  "frozen-kernel-cohorts-unchanged": true,
+  "WED-parked": true,
+  "native-jobs": {
+    "common-APKs": {
+      "job": "openwrt-25.12.6-apks-e5-20261203t144403z-b8ad",
+      "artifacts": 13,
+      "bytes": 3799357,
+      "manifest-sha256": "997db83eadd072ea278dac4b73aa06aae27909356e49b39aa122f264ae0cbf6d",
+      "all-independent-NAS-readback": true
+    },
+    "runtime-APK": {
+      "job": "openwrt-25.12.6-apks-e5-runtime-20261203t145615z-c98a",
+      "artifacts": 8,
+      "bytes": 7750912,
+      "manifest-sha256": "7cd9bdf28695c7db8dfc26ad0bca43850225837b79d22c0f9007936cbe0d5513",
+      "all-independent-NAS-readback": true
+    },
+    "RPC": {
+      "job": "superconsole-core-rpc-checks-20261203t144407z-212f",
+      "artifacts": 4,
+      "bytes": 2304,
+      "manifest-sha256": "b530734623b1263ae2aee74c43dcdccfe03925b4aa3d4b7cbf94c00e9ed82363",
+      "all-independent-NAS-readback": true
+    },
+    "signing": {
+      "job": "superconsole-apk-publication-sign-20261203t150341z-5004",
+      "artifacts": 34,
+      "bytes": 14349535,
+      "manifest-sha256": "0d1b81ae459eee3bf5d9ea237dedacc42c252da1f0c97fca03f1c48827873af0",
+      "all-independent-NAS-readback": true
+    }
+  },
+  "runtime-payload-comparison": {
+    "schema": 1,
+    "runtime-path-count": 823,
+    "runtime-changed-files": [
+      "etc/init.d/e5-radio",
+      "usr/libexec/e5-radio/run",
+      "usr/share/modem-runtime/runtime.json"
+    ],
+    "all-other-runtime-payload-metadata-and-digests-unchanged": true,
+    "all-APK-ACLs-root": true,
+    "native-installed-size-by-package": {
+      "ip-full-6.18.0-r2": 527577,
+      "libbpf1-1.6.2-r1": 368769,
+      "libelf1-0.192-r1": 94257,
+      "modem-runtime-rg500l-1.0.0-r3": 12228808,
+      "modem-runtime-rg500l-1.0.0-r4": 12230001,
+      "superconsole-cellular-netifd-1.2.0-r1": 6490,
+      "superconsole-cellular-netifd-1.2.0-r5": 29093,
+      "superconsole-core-0.2.0-r11": 21261,
+      "superconsole-core-0.2.0-r9": 20904,
+      "superconsole-radiod-0.2.0-r6": 7083666,
+      "superconsole-radiod-0.2.0-r9": 7223250
+    },
+    "hardware-qualified": false,
+    "comparison-fields": "File content hash, size, ACL and link fields; normalized mtime excluded. Directory ACLs checked for root ownership."
+  },
+  "persistent-capacity": {
+    "uncompressed-native-installed-size-total": 20494208,
+    "observed-overlay-available-bytes": 24424448,
+    "uncompressed-headroom-bytes": 3930240,
+    "assumes-no-UBIFS-compression-benefit": true,
+    "temporary-APK-storage": "RAM /tmp, outside persistent overlay",
+    "actual-hardware-transaction": "pending approval"
+  },
+  "native-upgrade-rollback": {
+    "first": {
+      "job": "luci-app-superconsole-radio-resilience-update-check-20261203t150551z-1726",
+      "artifacts": 7,
+      "bytes": 8044,
+      "manifest-sha256": "12a850ff04c1d42832107215a95c082a30c9935b20360e126641336e6594b3fd",
+      "all-independent-NAS-readback": true
+    },
+    "installed-native-CLI": {
+      "job": "luci-app-superconsole-radio-resilience-update-check-20261203t150758z-f8d4",
+      "artifacts": 7,
+      "bytes": 8223,
+      "manifest-sha256": "d8494e2a04fea200e0ea7f9e3889630042658c643a2bbecf0ab97c14d161a0b8",
+      "all-independent-NAS-readback": true
+    },
+    "upgrade-and-rollback-pass": true,
+    "base-packages": 165,
+    "configuration-preserved": true,
+    "unchanged-base-files": true,
+    "scripts-executed": false,
+    "actual-modem-operation": false,
+    "native-CLI-phase-and-invalid-refusal-pass": true,
+    "missing-owner-error-pass": true
+  },
+  "native-signing-identity": {
+    "schema": 1,
+    "identity": "superconsole-development-v1",
+    "purpose": "development only; separate production release identity required",
+    "public-spki-sha256": "9b12f89da32673f3a921bd9669d11c6d8c9ea6d118a8cb0a16205772ac7cd5fa",
+    "public-pem-sha256": "319e22fc74f35bb089b5f947237ca303f1bad36278e73d76182a12107200a6e4",
+    "packages": 11,
+    "package-payloads-and-metadata-unchanged": true,
+    "signatures-verified": true,
+    "signed-index-loaded": true,
+    "empty-trust-rejected": true,
+    "tampered-package-rejected": true,
+    "device-accessed": false
+  },
+  "source-record": "common-radio-resilience-source-20261203.json (historical source-stage receipt retained unchanged)",
+  "update-manifest": "devices/e5-250ma/radio-resilience-update.1.json",
+  "runtime-output-admission": "b8ad common APKs retained; missed nonshared runtime repository output corrected by 7fb31dcb, required selected identities and c98a runtime handoff"
+}

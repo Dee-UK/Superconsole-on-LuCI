@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: RTL8189ES Wi-Fi comes up unattended on a repository-built trial (unit-identity 1.5.0 preinit calibration); WPA2 AP carried a phone client; PCIe disabled; LAN 192.168.88.1",
+ "recorded": "2026-12-07",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "authority": "dee_uk, issue #5, 7 Dec 01:25 (local build of mt6990-native-ppe-source-v1 and the private rtl8189es Linux 6.18 API patch, diagnostic on this branch only; signing custody unchanged). Slot B attempt run by nsmith1979.",
+ "classification": {
+  "observed": "vm-trial-product1 receipt (all_pass); product-look over 192.168.88.1 at uptime 82 s on the first slot-B boot of this image",
+  "reported_by_nsmith1979": "after that boot, nsmith1979 enabled an access point in the web UI with WPA2 and his own passphrase; a phone associated and connected",
+  "not_claimed": ["no release image", "no hardware qualification", "no throughput, range, roaming or soak test", "the kernel is the local GCC 14.3.0 diagnostic build, not the integrated.1 cohort", "regulatory/transmit power not measured"]
+ },
+ "trial": {
+  "branch": "8f297098 (nsmith1979/er701-bringup)",
+  "distribution_job": "er701-amd64-fycr4yj4 (local VM, exit 0; 135 packages, 33 modules, 2 firmware files, 0 root filesystem findings)",
+  "board_dt": "devices/er701/board/er701-board.contract.json 787b96d5 (er701.toml pin) applied by prepare-board-dt.py; no hand edits",
+  "kernel": "local 6.18.44-sc-mt6990.5 with the RTL8189ES product layer; all 33 modules from the local build",
+  "boot_b-unsigned_sha256_prefix": "2554775442b7ab70",
+  "rootfs_b_bytes": 4784132
+ },
+ "observed_after": [
+  "8189es and cfg80211 loaded",
+  "/lib/firmware/er701/wifi-calibration.bin present, 128 bytes, mode 0600",
+  "kmsg at 28.0 s: 'unit-identity: calibration er701/wifi-calibration.bin installed from factory wlan_a/wlan_b' (preinit, before probe)",
+  "RTW at 31.0 s: 'RTL8189ES_FACTORY: validated RAM calibration and identity'; 31.5 s 'exact per-channel power overlay applied'",
+  "wifi status: radio0 up, autostart, mac80211 2g channel 1 HT20 country GB, on the SDIO function path; no interfaces before nsmith1979 configured the AP",
+  "no PCIe messages in the kernel log (controllers and PHYs disabled by contract 787b96d5)",
+  "SSH and web UI at 192.168.88.1 (d57d39d3)",
+  "fresh ext4 overlay formatted on first boot (slot-a-trial-write rewrites rootfs_b), so earlier settings such as the hostname were reset as expected"
+ ],
+ "fixes_confirmed": {
+  "8f297098": "unit-identity 1.5.0 installs the calibration in preinit; 8189es uses request_firmware_direct, which never reaches the hotplug provider, so the earlier image logged 'rtw_init_primary_adapter Failed!'",
+  "2613df15": "PCIe controllers/PHYs disabled: no fitted devices; the link-down timeouts are gone",
+  "d57d39d3": "LAN 192.168.88.1 from board.json; this replaces the earlier 'for product consistency' 192.168.1.1 default and needs the principal's review"
+ },
+ "still_open": [
+  "WARNING at phy_chk_ch_setting_consistency (ch:0, bw:0) once during registration, from the inherited regulatory code; Wi-Fi works after it",
+  "T830 modem/WAN (ER701-T830-RUNTIME.md)",
+  "cohort rebuild (root initramfs, GCC 15.2.0) so the shared cohort carries the RTL product layer and these DT results",
+  "mt6361 'Failed to create device link' messages (cosmetic, present in all trials)",
+  "system clock not set (no WAN/NTP)"
+ ],
+ "privacy": "MACs, SSID, passphrase, calibration bytes, IPv6 addresses and identifiers are not reproduced"
+}

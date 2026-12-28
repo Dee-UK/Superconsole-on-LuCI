@@ -1,0 +1,14 @@
+# Staged as target/linux/generic/kernel-6.18.
+#
+# LINUX_VERSION stays the plain upstream release (6.18.44): OpenWrt builds package versions
+# (apk) and source names from it, and apk refuses a version carrying the cohort's
+# LOCALVERSION. The running kernel's release (uname -r) is the admitted cohort's
+# kernel.release. The distribution exports that value from the verified manifest.
+LINUX_VERSION-6.18 = .44
+
+# The toolchain's UAPI headers come from the upstream release already in the pinned download
+# cache (linux-6.12.112, OpenWrt 25.12.6's own series and hash): older UAPI headers are
+# compatible with the newer running kernel, and the cache has no 6.18 tarball
+# (patches/toolchain/001-kernel-headers-upstream-series.patch).
+SC_TOOLCHAIN_HEADERS_VERSION = 6.12.112
+SC_TOOLCHAIN_HEADERS_HASH = 164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03

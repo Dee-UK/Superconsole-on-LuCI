@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "input-inventory-sha256": "4e89677a2cc60bc2f8fbd56f88282842a5b97cbb587f306f36cc761a058070ff",
+  "output-inventory-sha256": "18c3343b9162dcb835a76c5819a4eb68b6fb6824d952a8feb93ee27423d203a3",
+  "operations-sha256": "a0ce4d0b0237aefe9228ed30edc0ef682d2319ca67f78c59040c2b9a0a4ad128",
+  "calibration-contract-sha256": "a64ce3715b2e7dfa52c51f3da5ed7803bf0399287c67e3ac55640636b1b61dea",
+  "files": {
+    "Makefile": {
+      "before": "4d56a824c83e17b54d1ae152088f68bfedc1665028243e1013e46eda70f42d4e",
+      "after": "0301d74d727654989a327ced392a38c49a91fd6e9f5681dce3065e7d02ff2552"
+    },
+    "os_dep/linux/os_intfs.c": {
+      "before": "08dc9eddf7a2603452a972de86bd41705f2871b1dee03343bd35bcdfdbef75cc",
+      "after": "8629b5063401ee2944b68939a0dcb34c07c1c654373c386daca93f868a5e6c40"
+    },
+    "os_dep/linux/ioctl_cfg80211.c": {
+      "before": "d63d61f6c3b69fb8ad412a198e04b5e52eaaaadc5c63e7a4f19819046114e76a",
+      "after": "fd5f027b09b7a299a98200c9bd995f84ffcc495899b6432d01f0b9129ec986aa"
+    },
+    "core/rtw_recv.c": {
+      "before": "85ef8b6852064ef25f74ed7ca207b8bbcbe7d6b4d079ceadf8d4b15ed6a7841b",
+      "after": "d5048a033b5fdec4294d48ab1c8a8b5ad09f892bb058f77e46fad83538cc9615"
+    },
+    "include/sta_info.h": {
+      "before": "1361b920d67add1fb4909ad6904922af07cae5c62a2eb6bca79c7856f4c1fbad",
+      "after": "8639f8f60e081c72e8f36cf5e227497b8a5fe83e7bb8fed412a813c96acb82dd"
+    },
+    "include/rtl8189es_station.h": {
+      "after": "f2be68a9250c89ebd52cc3dc5c32fbc3d3efacbd0c5e3eac6405be0ffda26e76"
+    }
+  },
+  "native-compiler-qualified": false
+}

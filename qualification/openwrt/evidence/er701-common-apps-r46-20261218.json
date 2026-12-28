@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "record": "ER701 activation of the principal's common application kit r46 (24aba6c9)",
+ "date": "2026-12-18",
+ "session": "nsmith1979 / ER701, nsmith1979/er701-bringup (nsmith1979's Claude)",
+ "kit": {
+  "file": "er701-common-apps-24aba6c9-r46.tar",
+  "sha256": "0acf33c1ba580a80827f499dbd431d53261608ea6db0a307086d4e435b29a7ce",
+  "source": "#5 comment 7840332031",
+  "SHA256SUMS": "all six APKs match"
+ },
+ "authorisation": "nsmith1979, 18 Dec 13:00-13:02 (ran product-apps-r46-install after review)",
+ "observed": {
+  "dry-run": "apk add --simulate --no-network: signatures accepted; luci-app-superconsole-heritage-0.3.2-r16 refused for missing lua, luci-lua-runtime, luci-lib-nixio, luci-lib-jsonc, libubus-lua, libuci-lua (not in this image, not in the ER701 device profile); left out",
+  "install": "apk add --no-network, no --allow-untrusted/--force: superconsole-core r23->r24, luci-app-superconsole 0.6.3 r16->r19, superconsole-mipc-scan r41->r46, superconsole-radiod r41->r46, superconsole-cellular-netifd r13 replaced by the common build; post-upgrade scripts ran; 149 packages",
+  "installed-files": "installed.sha256: 63 listed, 37 present all identical (0 differ), 26 absent; absent paths are the Heritage pages (inference from names)",
+  "unchanged": "kernel 6.18.44-sc-mt6990.6, superconsole-device-er701 r4, superconsole-t830-helpers r2, native-ppe-rearm r1, native-ppe-status r2, superconsole-keyring r1",
+  "services": "superconsole-radiod, rpcd, uhttpd running; 8 superconsole ubus objects",
+  "radio-wan": "modem registered, no lock; WAN cellular (Router Mode) up, internet up after the radiod restart",
+  "ppe": "native-ppe status: active, ready, enabled, hardware+software configured, flows active",
+  "wifi": "radio0 configured disabled by nsmith1979's setting at the check",
+  "ui": "nsmith1979 13:07: all looks good"
+ },
+ "hardware-qualified": "for the observed checks only",
+ "deployment-authorised": false
+}

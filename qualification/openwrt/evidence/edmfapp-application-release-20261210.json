@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "scope": "Authorised application-only common MediaTek telemetry release",
+  "native_packages": [
+    {
+      "job": "superconsole-radiod-package-20261210t181626z-9be0",
+      "manifest_sha256": "fa89fbeab90d9770f9da170bf7f740527f49e69460402d6da9f1be422be39228",
+      "source_commit": "e1214242c192c168e7ad1e0e40dfb683dcce26c6",
+      "artifact_sha256": {
+        "apks/superconsole-mipc-scan-0.2.0-r35.adbdump.txt": "513257f6b26fe1a5e5a13047c12a5fe4911ba60d0baa07bea781edfd2308baa4",
+        "apks/superconsole-mipc-scan-0.2.0-r35.apk": "b0f9738bfe1b7a7f67e72f9d20964dbb5be83c6e16a506c52661fc7990cbe081",
+        "apks/superconsole-radiod-0.2.0-r35.adbdump.txt": "797a285bb0f30489684ee31cd1a3bcea8ffefb35def15e943a05f048db0e25ad",
+        "apks/superconsole-radiod-0.2.0-r35.apk": "406319238b95fc27e209972da2ca9a4b9e44c04bf1af1f43dbb0c3ce1e51d58b",
+        "feeds-install.log": "2930b8d929307cf09be23a64de56c335ad7dbdf3e2568ba364252014977d4e2b",
+        "feeds-update.log": "561a34a2d4137e11c832de32cb05e5dc6873d3b2a670413582efd0e495bb0daf",
+        "install-test.log": "47564b7a69ce147170f2c04a6a6fac04b8ea5d8fb72ec6b11cca2179c05ce350",
+        "radiod-contract-v3.txt": "1f294c387a60bd403aaa4caa0de55a78d7261b89f703a511e029a742a3990939",
+        "radiod-file.txt": "61ae7a422ed6a10df1e66e645208c3f0ce30c9dfaf1fae1195389ac47dc9677e",
+        "radiod-simulator-capabilities.json": "83a0cb5feed97ec2335a218cc602bc2d2cf0dcba612203e9a65ec6ee495b4b9c",
+        "radiod-simulator-status.json": "4e0402db1a66dc883a4681b42c9bc46fc9b357ebd3956a6dfcde0099890a668d",
+        "radiod-unknown-provider.txt": "9b0d6e608167176babcdae932b9101e08ea87a4ea289d08c035fdceb6e306c9f",
+        "sdk.config": "5b0ac22cbfc6b7644d001ae8fd740e950d9c25fd42e61d86c898d295b8ca098a",
+        "superconsole-radiod.log.gz": "81989593765c399838a6ce2aa258ad053b09d670c82837e4536c076c5cdc09c1"
+      },
+      "independent_NAS_readback": "passed",
+      "workspace_reclaimed": true
+    },
+    {
+      "job": "luci-app-superconsole-package-20261210t181628z-8ecd",
+      "manifest_sha256": "f7dd8559de6d1fe0162ce94a107401e1425b2be809e75a25186a9fafd387710c",
+      "source_commit": "e1214242c192c168e7ad1e0e40dfb683dcce26c6",
+      "artifact_sha256": {
+        "apks/luci-app-superconsole-0.6.3-r8.adbdump.txt": "3c01537b06f73c070bfc473bdc4e2421a45039d57df845fbb393b99b818e5338",
+        "apks/luci-app-superconsole-0.6.3-r8.apk": "c5c9c9e268117a12fd4c70a22ef85ee8199a2f719890f7f6eed1576ba60d686d",
+        "feeds-install.log": "aa4a666af99f71bf8c9ba1fe8e34c620ca6c4e0d898b7401c554c9245447c1c1",
+        "feeds-update.log": "5fd3f18964767c794d9156ce9e0530e59fba72d42dd83df4977bb406eb4ac557",
+        "luci-app-superconsole.log.gz": "51360ac02ed6e472b88bd3e978f85e40f5c00fa11cee07b5f678135f2c92818d",
+        "sdk.config": "855cb801ad2bd8a565bf38cefeda664bf344d43890b00d1f8f7b95eb197b0ac1"
+      },
+      "independent_NAS_readback": "passed",
+      "workspace_reclaimed": true
+    },
+    {
+      "job": "superconsole-radiod-t750-y5-apk-20261210t183604z-da7c",
+      "manifest_sha256": "f9674c7f9b8b0ad63eb23db12bb7dab922b5eda84be7497f2fea881f6d5943cb",
+      "source_commit": "9ee6ed5ef63f0ce6a5fa4beb5bd63ee499536158",
+      "artifact_sha256": {
+        "apks/superconsole-t750-backend-y5-1.0.0-r11.adbdump.txt": "0bf171767abc23bb85b7d946597a631227a9708f32aa24284bca8d7dad42a37e",
+        "apks/superconsole-t750-backend-y5-1.0.0-r11.apk": "a9eb8d7c644985dae6aa62f281805a374c85ef58a93e123856e661842fd3ece6",
+        "feeds-install.log": "0a64ffe622da3ba7dc5a70cc61ee72bdc17a457a1d235f15dc07f033dc2d6572",
+        "feeds-update.log": "561a34a2d4137e11c832de32cb05e5dc6873d3b2a670413582efd0e495bb0daf",
+        "sdk.config": "6ddf95f17a04c3dda3e96f4a1799631d16ef184a4edd6069b04cbf8c02f2efac",
+        "superconsole-t750-backend-y5.log.gz": "c198e87b575c97da9581694d0a5e63a1409581111167f738b988ba0ceb427e13"
+      },
+      "independent_NAS_readback": "passed",
+      "workspace_reclaimed": true
+    },
+    {
+      "job": "superconsole-apk-publication-sign-20261210t184706z-aef5",
+      "manifest_sha256": "12b175555a6d73e484ee11ee2ba217228f45e342f473dab5e5226707094d8170",
+      "source_commit": "c45038b569175c8f4e1e4028536a72686b42b71c",
+      "artifact_sha256": {
+        "BUILD-STATUS.txt": "a8963b7e69b1555b86c9809a82f1ca389c555a2811b0d633a2b6c4a485057c8c",
+        "apks/luci-app-superconsole-0.6.3-r8.apk": "8248eb683355c0a188553041d3bc7dd9c029ca29640a7b515b1789a951e16176",
+        "apks/packages.adb": "4f5fba394160cd675dec8f8175781c9d0fcd5d76889c00ffc2ed1fcc4d0d7704",
+        "apks/superconsole-core-0.2.0-r19.apk": "a31f6dc2a4b9412e783f3b6439d0ea5b88214eb915d2647ad257aa495f1aca37",
+        "apks/superconsole-mipc-scan-0.2.0-r35.apk": "3313796d01f1e1b8bed623144907b7584c61965e7698659a25532ab738f91814",
+        "apks/superconsole-radiod-0.2.0-r35.apk": "33d099c407123d0214408f6622dfa1de327933c851b0aa128f2a78d016e76426",
+        "apks/superconsole-t750-backend-y5-1.0.0-r11.apk": "26c45483ba84d1214aa9b23841081e5a9d9276160d294eb6add4382371a7b9d6",
+        "database-init.log": "f0b6599b61597357611803d49e9a12c7f51cb5bd3effa2960ea9cb705dddc4e7",
+        "empty-trust-rejection.log": "d494224f8e2a3f9619f93726f62b101dd0cfcf4bea115c738c8ac5765e3839a5",
+        "index-generation.log": "bf7ecfb043d04c64781e8d6e5a75542994b759ed2f87e02bb1665a208e0ae373",
+        "index-verification.log": "7c2c0617d867350f4b1e6e2cd40ddd58d0e76706adc4857e4c24d79c2084f499",
+        "input-trust.log": "0635acd30701e762162e1d1453fd6c605de839577ff371fa0a29a7fba94475a6",
+        "keys/superconsole-development.pem": "319e22fc74f35bb089b5f947237ca303f1bad36278e73d76182a12107200a6e4",
+        "metadata/luci-app-superconsole-0.6.3-r8.adbdump.txt": "c1f0f13b9bc53b28966711e6de60338a63c710d85dbdbd250a53432ce763c898",
+        "metadata/superconsole-core-0.2.0-r19.adbdump.txt": "d83604f7d81c9a5976f0c730f438b227b6b04086a873e96f00f4de1d0f1a5313",
+        "metadata/superconsole-mipc-scan-0.2.0-r35.adbdump.txt": "58034a67eb6fb8689524359f067adf0398acb878346f859e8247d14a02118b9b",
+        "metadata/superconsole-radiod-0.2.0-r35.adbdump.txt": "8c92ef56760957d5320d496474ca233d3cf9bb0e2a22bb4fa1b79e23f5a11a27",
+        "metadata/superconsole-t750-backend-y5-1.0.0-r11.adbdump.txt": "8d36279bf63cd7381573bf4be1af1023b375c4cbf2d7853b8c5f80630cd3f194",
+        "signature-verification.log": "edecd257f8b88572bc952a3af86b3b5e8fc8c91e66cd5a8c73f9ea1ec31a1fcd",
+        "signing.json": "b1195f893ccaf305c0ff79bf0f9c1632b87bae6bed311fc71e148c0a2ddcc9b6",
+        "tamper-control.log": "23123a9d5738ae53ca6aab264e705aee6c3bdcac67faa2afd7d41d0e868a2f84",
+        "tamper-mutation.log": "53374bb17d79da344f4e0ab584ee2684374d9cac71e1614cbd11f9a6d8e51e24",
+        "tamper-rejection.log": "45095b2fc5685efb30ec81fda8acb46c3239ec5f688628c8b1dc8011bef407df"
+      },
+      "independent_NAS_readback": "passed",
+      "workspace_reclaimed": true
+    }
+  ],
+  "y5": {
+    "observed": "on physical device",
+    "slot": "a",
+    "packages": {
+      "superconsole-radiod": "0.2.0-r35",
+      "superconsole-mipc-scan": "0.2.0-r35",
+      "superconsole-core": "0.2.0-r19",
+      "luci-app-superconsole": "0.6.3-r8",
+      "superconsole-t750-backend-y5": "1.0.0-r11"
+    },
+    "native_signature_verification": "passed using pre-existing programme public key; no enrollment",
+    "installed_shared_source_hashes": "match Git",
+    "served_UI_asset_hash": "matches Git",
+    "live_RPC": {
+      "ok": true,
+      "envelope_version": 3,
+      "payload_contract": 2,
+      "connection": "registered",
+      "carriers": 5,
+      "phy_sampled": true,
+      "warnings": []
+    },
+    "native_Nixio_batch_decode": {
+      "rounds": 5,
+      "carriers_each": 5,
+      "elapsed_ms": [
+        19.07,
+        15.29,
+        16.63,
+        16.78,
+        14.46
+      ],
+      "median_ms": 16.63,
+      "additional_modem_polls": 0,
+      "frequency": "one decoder child per fresh successful batch; existing collection cache retained"
+    },
+    "WAN_probe": {
+      "sent": 3,
+      "received": 3
+    },
+    "modem_state": "READY (md1:4)",
+    "kernel_notes_before_after": "acecac5ff06a804eadb0f3e9d439377c06869484867f796c00d36c7eabf54c6a",
+    "kernel_changed": false,
+    "modem_runtime_changed": false,
+    "provisioning_changed": false,
+    "r43_B_untouched": true,
+    "correction": "Target Nixio lacks writeall; backend r11 uses native write with partial-write handling. Intermediate r10 was not accepted as final hardware qualification."
+  },
+  "limitations": [
+    "Legacy contract-2 payload is preserved within RPC v3; aggregate totals remain withheld unless a complete contract-3 snapshot is available.",
+    "No new Y5 NR/NSA or modem-fault qualification is claimed.",
+    "BLER scaling, peaks and health counters remain deferred."
+  ],
+  "MC7510": {
+    "observed_by": "delegated MC7510 sole device operator; production seal independently verified by principal",
+    "release": "sc25-0.9.0-20-d142bb0955c1",
+    "manifest_sha256": "d142bb0955c1d2daa9c9de3109bda07fbaa289cdb8faa1f4669cf13b9c02df52",
+    "state": "active and known-good",
+    "previous_and_automatic_rollback": "r19",
+    "r18": "preserved",
+    "publisher": "6eb8d5a1802c42d13a732f61917d78dfa1f2e62680ca841f5f3be29191d445ff",
+    "sealed_archive_sha256": "a06fc96f1648a1450c9a95a2cac4563c06bb8ca059900410ff45be6847a3fd72",
+    "signed_root_companion": false,
+    "kernel": "5.4.238 unchanged",
+    "root_baseline": "unchanged",
+    "provisioning_changed": false,
+    "WAN_probe": {
+      "sent": 2,
+      "received": 2
+    },
+    "live_carrier_identities_matches": 3,
+    "stable_fields_matching_raw_modem": 12,
+    "installed_app_payload": "matches production-sealed source",
+    "released_UI_renderer": "evaluated real live Carrier Detail and both storage panels",
+    "WiFi_routes": "unavailable through native dispatcher as required",
+    "browser_visual_acceptance": false,
+    "browser_note": "Safari required fresh login; functional rendering checked against live RPC with signed assets"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "work-packet": "B-KRN-01\u202607 / K5",
+  "observed": true,
+  "source-commit": "1ab08d5",
+  "owned-common-source-sha256": "4f9005a5e2b3d40ed7a61ec57ea9fda044e9cca3a838ac531c9ee66ee95dab48",
+  "families": {
+    "mt6890": {
+      "job": "y5-210mu-domain-retention-compile-20261129t033249z-279c",
+      "native-api": {
+        "version": 1,
+        "native-object-modes": [
+          "builtin",
+          "module-compile-api-only"
+        ],
+        "warnings": 0,
+        "default-selected": false,
+        "complete-module-loader-ABI-qualified": false,
+        "full-kernel-link-qualified": false,
+        "DT-activation-qualified": false,
+        "runtime-binding-proven": false,
+        "system-suspend-qualified": false,
+        "hardware-qualified": false
+      },
+      "native-model": {
+        "version": 2,
+        "status": "NATIVE_POWER_CONSUMER_PASS",
+        "cases": 241,
+        "native-preimage-transformed": false,
+        "source-before": null,
+        "source-after": "4f9005a5e2b3d40ed7a61ec57ea9fda044e9cca3a838ac531c9ee66ee95dab48",
+        "sanitizers": false,
+        "mutations-refused": 4,
+        "modeled-boundaries": [
+          "runtime PM API",
+          "device domain attachment",
+          "warning emission"
+        ],
+        "kbuild-selection-changed": true,
+        "hardware-qualified": false,
+        "owned-native-source-sha256": "4f9005a5e2b3d40ed7a61ec57ea9fda044e9cca3a838ac531c9ee66ee95dab48",
+        "owned-native-source-checked": true
+      },
+      "NAS-artifacts-independently-retrieved-and-hashed": 12,
+      "source": {
+        "version": 1,
+        "soc": "mt6890",
+        "owned-common-source": "drivers/pmdomain/mediatek/mtk-genpd-consumer.c",
+        "owned-common-source-sha256": "4f9005a5e2b3d40ed7a61ec57ea9fda044e9cca3a838ac531c9ee66ee95dab48",
+        "changes": [
+          {
+            "path": "drivers/pmdomain/mediatek/Makefile",
+            "before": "9300a4da6379df7b9bc01c6f47d38c54208b63bf72a8864256063987998517dd",
+            "after": "8db6db8ffcc40e29441dc4af057a787aaec9dadc7563ca7ca7ba91d6b1cc45ca"
+          },
+          {
+            "path": "drivers/pmdomain/mediatek/Kconfig",
+            "before": "e98bbd6234119733c7f8cf78ac6a47dcbdb1b1752e64714f912d273a4dd5e93a",
+            "after": "f2f51f03f259e5479dfe5803ec6225a41cdfe2b509a1290dafd24a2bb1b1b8c9"
+          }
+        ],
+        "config-symbol": "CONFIG_MTK_GENPD_CONSUMER",
+        "default-selected": false,
+        "dt-selection-required": true,
+        "system-suspend-qualified": false,
+        "hardware-qualified": false
+      }
+    },
+    "mt6990": {
+      "job": "er701-domain-retention-compile-20261129t033257z-0aa1",
+      "native-api": {
+        "version": 1,
+        "native-object-modes": [
+          "builtin",
+          "module-compile-api-only"
+        ],
+        "warnings": 0,
+        "default-selected": false,
+        "complete-module-loader-ABI-qualified": false,
+        "full-kernel-link-qualified": false,
+        "DT-activation-qualified": false,
+        "runtime-binding-proven": false,
+        "system-suspend-qualified": false,
+        "hardware-qualified": false
+      },
+      "native-model": {
+        "version": 2,
+        "status": "NATIVE_POWER_CONSUMER_PASS",
+        "cases": 241,
+        "native-preimage-transformed": false,
+        "source-before": null,
+        "source-after": "4f9005a5e2b3d40ed7a61ec57ea9fda044e9cca3a838ac531c9ee66ee95dab48",
+        "sanitizers": false,
+        "mutations-refused": 4,
+        "modeled-boundaries": [
+          "runtime PM API",
+          "device domain attachment",
+          "warning emission"
+        ],
+        "kbuild-selection-changed": true,
+        "hardware-qualified": false,
+        "owned-native-source-sha256": "4f9005a5e2b3d40ed7a61ec57ea9fda044e9cca3a838ac531c9ee66ee95dab48",
+        "owned-native-source-checked": true
+      },
+      "NAS-artifacts-independently-retrieved-and-hashed": 12,
+      "source": {
+        "version": 1,
+        "soc": "mt6990",
+        "owned-common-source": "drivers/pmdomain/mediatek/mtk-genpd-consumer.c",
+        "owned-common-source-sha256": "4f9005a5e2b3d40ed7a61ec57ea9fda044e9cca3a838ac531c9ee66ee95dab48",
+        "changes": [
+          {
+            "path": "drivers/pmdomain/mediatek/Makefile",
+            "before": "99be02b94c35fd04b30826877b94a6fd5a3a910a9729a7c0d4c313f87701429f",
+            "after": "6246e98a2e497ccc4c2868c05fad55b1127666b4505755859e357eb81bf0d775"
+          },
+          {
+            "path": "drivers/pmdomain/mediatek/Kconfig",
+            "before": "a2595596d4922d40b42b9efadf6a35f907eaa1c7646dc7f6c873cdb374c221f9",
+            "after": "dd9b996ac4e99230dcee7f4a46775ce796ddc7df479c0f0f44f116867849d34e"
+          }
+        ],
+        "config-symbol": "CONFIG_MTK_GENPD_CONSUMER",
+        "default-selected": false,
+        "dt-selection-required": true,
+        "system-suspend-qualified": false,
+        "hardware-qualified": false
+      }
+    }
+  },
+  "runtime-binding-proven": false,
+  "full-kernel-link-qualified": false,
+  "system-suspend-qualified": false,
+  "hardware-qualified": false
+}

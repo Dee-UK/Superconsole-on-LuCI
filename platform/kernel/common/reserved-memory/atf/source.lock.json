@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "scope": "Opt-in common MT6890 ATF logger; frozen cohorts unchanged",
+  "reference-input": "e5-kernel94-inputs",
+  "source": "drivers/misc/mediatek/atf/atf_logger.c",
+  "before": "66917630d24f8f07fdc4cd78157d1d471bc931ae934bb9500d45df92f3a53cee",
+  "after": "585a3cf35cd8a01b6fd2c815a4f2f085bb482da445fa78d333590c3992471c0b",
+  "owned-helpers": {
+    "bounds.inc": "2be49b49825f17be976260af0f26b5575d86a3513911352cf6fce95ae9ddac89",
+    "runtime.inc": "5df2bb3f0fb33af2c53a78aa4796ab3db75dff974b33817b0dac86780d645265",
+    "lifecycle.inc": "9f74e8a5564b1711fa7937e20d0487a3164f0b21b270bb4927b82a9ad692cbc3"
+  },
+  "kconfig": {
+    "source": "drivers/misc/mediatek/atf/Kconfig",
+    "before": "5cd3bd7ceb2a2b8dfa58c8e0a45e028477b858abe3759c3f6a3d59ba3c84061c",
+    "after": "fb89c2af89f532797403b06ad3cddfbaf2e45a4991ee4bb735573b8613f2eedf"
+  }
+}

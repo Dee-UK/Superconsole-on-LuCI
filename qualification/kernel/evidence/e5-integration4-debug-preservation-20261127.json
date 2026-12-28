@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "job": "e5-250ma-fan-e5-20261127t131741z-3d5b",
+  "entries": 106961,
+  "all-archive-members-verified": true,
+  "guest-state-unchanged-after-cache": true,
+  "scope": "Exact engineering source/debug state, not a product/firmware input",
+  "files": {
+    "e5-integration4-engineering.json": {
+      "sha256": "c69955693ee5d6323c005611002666e6c1549d83dddb3850dd9b1e97854b8afa",
+      "bytes": 18339028
+    },
+    "e5-integration4-engineering.tar.zst": {
+      "sha256": "68c4a90f3f9ed8c6280ced158950a8a8f52c4656a025e73bde5701e9a9e3e706",
+      "bytes": 328858742
+    }
+  },
+  "observed-date": "2026-11-27",
+  "source-commit": "4e88a82547c07b64572cc3a7b1d727ca11657bd4",
+  "independent-nas-sha256-verification": true,
+  "cache-cas-id": "e5-integration4-engineering-state-v1",
+  "inventory-cas-id": "e5-integration4-engineering-inventory-v1",
+  "preserved-paths": [
+    "work/source/linux",
+    "work/output",
+    "work/product-bootstrap.cpio"
+  ],
+  "omitted-generated-link": "output/source -> /work/source/linux",
+  "remaining-workspace-coverage": "Other input directories pinned by immutable job CAS; reference DT/bootstrap/kernel/module release artifacts remain immutable. Alpha/DSA.4 current debug originals stay pinned.",
+  "release-condition": "Official unpin only after this repository record; independent controller NAS verification remains mandatory",
+  "accepted-reference-cohort-changed": false,
+  "frozen-alpha-changed": false,
+  "failed-or-active-workspaces-affected": false
+}

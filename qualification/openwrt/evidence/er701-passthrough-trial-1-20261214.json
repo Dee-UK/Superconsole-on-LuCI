@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: first IPv4 passthrough trial (bring-up overlay), failure and recovery",
+ "recorded": "2026-12-14",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "authority": "nsmith1979 authorised the overlay trial before the arm64 L2 fixture run (14 Dec 10:03) and ran every router step himself, including the slot B reboot (about 11:21).",
+ "classification": {
+  "observed": "run.ps1 outputs product-passthrough-install 10:59, product-passthrough-check 11:08, product-passthrough-undo 11:09, product-wan-recover 11:14, product-wan-recover2 11:17, product-passthrough-look 11:25; nsmith1979's report that the client got no lease",
+  "not_observed": [
+   "any successful passthrough lease or traffic",
+   "the router log between the trial and the reboot beyond the lines captured by the steps (cleared by the reboot)"
+  ]
+ },
+ "observed": {
+  "install": "radiod 2721dadc (612e4af), core plugin/composer/ACLs/Cellular WAN view (612e4af), t830-session.json passthrough_ipv4 true; passthrough_ipv4 true, core feature passthrough supported, WAN mode router, internet up",
+  "switch": "nsmith1979 selected IPv4 passthrough with a client MAC; the client received no address; nsmith1979 selected router mode again",
+  "fw4": "each scpassthrough attempt wrote /var/run/cellular/handoff/*.nft; fw4 rejected bridge.nft line 6 (ibrname br-lan meta pkttype broadcast ip saddr <a> ether daddr set <mac>): 'Could not process rule: Not supported'; netifd retried every 1-3 s (11:04)",
+  "cleanup": "radiod session status for t830:cid1 returned not_found; the handoff fragments stayed included, so every later fw4 reload failed and the router-mode WAN could not start (RUNTIME_UNAVAILABLE, then OWNER_UNAVAILABLE)",
+  "modem": "after the fragments were moved aside and fw4 reloaded cleanly, session helper connect failed (modem_failure, MIPC result 1316567), disconnect 1 failed (modem_failure, 1316563) and observe 1 reported unavailable / timed out; runtime ready file present",
+  "recovery": "product-passthrough-undo restored the eight saved files; product-wan-recover moved the fragments; WAN returned only after a slot B reboot; 11:25 look matches the 07:32 readiness record (router mode, no declaration, public /32 on ccmni1)",
+  "radio": "a multi-cell lock was set by nsmith1979 during the trial (his report)"
+ },
+ "inference": [
+  "The bridge.nft rewrite of the Ethernet destination is not supported by this kernel's nftables bridge family; the netns fixture did not catch it because the L2 run has not completed (qemu-user cannot open NETLINK_NETFILTER) and the readiness probe only checked an empty bridge chain.",
+  "scpassthrough cleanup treats a not_found session as an unconfirmed disconnect and keeps the firewall fragments, which blocks router mode as well.",
+  "The rapid connect/release loop most likely left the modem data path unusable until reboot; the cell lock is a possible contributor, not shown."
+ ],
+ "actions": [
+  "replace or gate the bridge rewrite rule and probe the real rule set against the kernel",
+  "treat not_found on session down as disconnected in cleanup",
+  "back off after a failed handoff activation instead of retrying every second",
+  "add fixture cases for all three",
+  "no further unit trial without nsmith1979's approval; prefer no cell lock for the next one"
+ ]
+}

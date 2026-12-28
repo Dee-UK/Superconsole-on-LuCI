@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "observed-date": "2026-12-01",
+  "candidate": "E5 Platform Alpha candidate5.4",
+  "cohort": "e5-6.12.112-sc-combined.5",
+  "software-admission": "qualification/kernel/evidence/e5-candidate-5-4-admission-20261201.json",
+  "software-admission-sha256": "533f08f120f34c5dbb9b89028ac1cf9b747b49a56f97c4441c0d296f633fbdd5",
+  "owner-authorised": true,
+  "boot-and-platform": {
+    "exact-runtime-notes-and-installed-boot-hash": true,
+    "SSPM-initialised": true,
+    "PMT-partitions": 50,
+    "persistent-UBIFS": true,
+    "owner-confirmed-physical-fan": true,
+    "native-fan-PWM": 77,
+    "thermal-bindings": 10,
+    "unit-identities-RPC-rollback-confirmed": true,
+    "factory-calibration-and21-CCMNI-identities-unchanged-during-transaction": true,
+    "boot-success-disarmed-provider-unopened": true,
+    "stock-B-preserved": true,
+    "four-boot-control-copies-agree-retry": 1,
+    "known-scpsys-eth-power-ack-warning-matches5.3": true,
+    "no-new-captured-boot-diagnostic-after-timestamp-normalization": true
+  },
+  "flows": {
+    "ppe-software": {
+      "same-TCP-connection": true,
+      "payload-integrity": "PASS",
+      "payload-bytes-each-direction": 253952,
+      "private-status-sha256": "16005f42f3ad34b6205b6ab77cc190eded087ce4169dd3056957a184ab06e656"
+    },
+    "ppe-software-flow": {
+      "same-TCP-connection": true,
+      "payload-integrity": "PASS",
+      "payload-bytes-each-direction": 319488,
+      "private-status-sha256": "b65edcf528bbcd3fb1894207cc2601ef3bb9c4fbf067972931d3f5c006d544ef"
+    },
+    "ppe-hardware": {
+      "same-TCP-connection": true,
+      "payload-integrity": "PASS",
+      "payload-bytes-each-direction": 638976,
+      "private-status-sha256": "a1ac2de1b714e2c51a0e3263eb19df04c45777c76901f0e1739e6d8beaa49220"
+    },
+    "ppe-direct-software": {
+      "same-TCP-connection": true,
+      "payload-integrity": "PASS",
+      "payload-bytes-each-direction": 319488,
+      "private-status-sha256": "2d92586494f08cf5fad2503af43020f4b359156869cdd2804d6b6d335647756d"
+    },
+    "ppe-direct-hardware": {
+      "same-TCP-connection": true,
+      "payload-integrity": "PASS",
+      "payload-bytes-each-direction": 458752,
+      "private-status-sha256": "18c4ca701d57afa65860c1078e06f4c62ced3967c9bc600e720af4949f5eace2"
+    }
+  },
+  "DSA-native": {
+    "HW_OFFLOAD-exact-flow": true,
+    "hardware-bytes-up": 0,
+    "hardware-bytes-down": 79473,
+    "hardware-packets-up": 0,
+    "hardware-packets-down": 113,
+    "fresh-polls-both-directions": true,
+    "same-connection-software-fallback": true,
+    "bidirectional-hardware-qualified": false
+  },
+  "direct-native": {
+    "HW_OFFLOAD-exact-flow": true,
+    "hardware-counter-deltas": {
+      "native_ppe_bytes_up": 156551,
+      "native_ppe_bytes_down": 161706,
+      "native_ppe_packets_up": 260,
+      "native_ppe_packets_down": 223
+    },
+    "fresh-polls-both-directions": true,
+    "same-connection-software-fallback": true,
+    "first-bounded-IPv4-TCP-NAT-hardware-trial-passed": true
+  },
+  "session": {
+    "one-WAN-device-address-data-and-monotonic-uptime": true,
+    "modem-session-control-not-invoked": true
+  },
+  "final-state": {
+    "original-firewall-restored": true,
+    "pending-UCI-empty": true,
+    "hardware-offload-disabled": true,
+    "entries-up": 0,
+    "entries-down": 0,
+    "slots-up": 0,
+    "slots-down": 0,
+    "DMA-safe": true,
+    "hardware-faults": 0,
+    "cable": "direct eth0",
+    "no-extra-persistence-reboot": true,
+    "WiFi-TX-not-enabled": true,
+    "WED-not-selected-or-trialled": true
+  },
+  "qualification-boundary": "Direct-MAC single-session IPv4 TCP/NAT is hardware-proven in both directions with safe fallback. DSA upload remains unproven; investigate switched ingress/tag/conduit handling, not infer root cause. No performance, extended-protocol, IPv6, WED or production qualification. Different bounded sampling durations/payload totals; not a throughput benchmark.",
+  "all-frozen-cohorts-unchanged": true,
+  "private-local-evidence-directory": "/Users/dee_uk/SuperConsole/scratch/e5-trial-c5-4-20261201T103623Z",
+  "raw-NAS-upload-authorised": false,
+  "evidence-digests": {
+    "precontrol-backup-proof.private.json": "1f2c344162ee64dc0c07a55c9431472f4e047fbaa5f2966c8dc6fb2f7f398d29",
+    "recovery-before54/capture.json": "1a7149e3c44b78e80d8a98995e3dbc176062ddd9327dfa18393d64ef33513061",
+    "install-invocation.private.json": "e43bab7a55f51d08ee25848ab2951ba41bbcfe45bc5cf83547792c5dabc541d8",
+    "install.private.log": "5f4e8d7aa47a5758af2d1cc34d01e6ae166d4363214685c036af477657295ad8",
+    "candidate-first-check.private.log": "ab344fb1007b88dc36973f2102a876b64ca757aef8cc0d1dab364699bd40c8aa",
+    "identity-transaction.private.json": "4e7738f7c46a785d14c67333e851b8210f98b34c33891746dde05bcbe99a9c1f",
+    "before-ppe-supported-native-state.private.log": "a8bb5a0a46c78ee83955a9d65346c51dce34a48b543bf155d3070a16f82c21c5",
+    "ppe-software-live.private.log": "e0deedfd1cf8aab42e955659df073a1c51887f69447fa9b9b9d084263399456c",
+    "ppe-software-flow-live.private.log": "f45db06c48d9e0f6d66ac339408c9bb158d3d73af966bf6be4c86470d54f23f1",
+    "ppe-hardware-live.private.log": "d22ebc7c574bcadcf5ce5dc9715ade8c12e137ec540069f8df9eaf243850a543",
+    "same-flow-withdrawal.private.log": "dcbae5f638a95038737e28f040cb5067ba055bf006b2a58347360093dd7fff17",
+    "ppe-direct-software-live.private.log": "1a6f93fb81edcbab4fb50533fac30cd0c5076601eea8c4bba6278eede62e7bda",
+    "mode-direct-hardware-before.private.log": "1ce63eefbf31e95aee4ca9ab57059b8513bf28dde12cf59208887f6a144d0c08",
+    "ppe-direct-hardware-live.private.log": "74c3a2d005347f123529da703bab8769133078771cc74aeaa0645c6e8a9083f5",
+    "direct-same-flow-withdrawal.private.log": "1080165aede28cbca627146825e5b0cac2f6191ae5166b8b9aa91bb18221d63e",
+    "final-native-health.private.log": "49db27447db2f3a087f499accea4fc782362d5635a0d8eae82836fd4d4e565ad",
+    "misc-after54.private.bin": "713f3f640ae67321b8a1cb669d70e8bf5866b458d26948c98d9ac0de4814730b",
+    "wan-before-ppe.private.json": "724e4d3de524f07e30438061ccbd1d2b76bcaa7d03e03fc05bf337cd79f0522a",
+    "wan-after-ppe.private.json": "7fcdeb524571f6488f8a4e37185088606a7b1f0e090405e411a785d24ae87fed",
+    "complete-system-log.private.log": "92f6a61af90d9d986c813d26e30deba4a382b138f66744f2234daf109aaa434d",
+    "candidate-uart/console.private.log": "c8f1d81ce4021b01f5f2d1877e5d174c9dc1f4cf406a0443d878342e9f0d252f",
+    "ppe-uart/console.private.log": "ed2bbeb52cf9339f5dcce0a9dcc5e1e807ccc01fcebc35ffb5cf74accf00bbce",
+    "direct-hardware-result.private.json": "571f0846a44e62897e413be8125d695d27fccd47ee320a8626c733b5d2c229ac",
+    "boot-diagnostics-5.4.private.json": "57469964803fdeb50b25e0176711d0190a1fc3b215ae93d51c71b996a8989132",
+    "boot-diagnostics-5.3.private.json": "3435544077ec10cf4f37beccbc49d69f95752a3de8786c2b572eb0a8d161f3d4"
+  }
+}

@@ -1,0 +1,15 @@
+{
+    "package": "modem-runtime-t830-vendor",
+    "classification": "private platform runtime, proprietary, not redistributable",
+    "source": "read-only copy of /opt/er701-modem-private/root/{usr/bin,usr/lib,lib} from nsmith1979's ER701 (running heritage slot B), held privately on nsmith1979's workstation",
+    "evidence": [
+        "qualification/kernel/evidence/er701-t830-runtime-elf-20261204.json (NEEDED closure, ELF headers)",
+        "qualification/kernel/ER701-T830-RUNTIME.md (heritage structure and plan)",
+        "per-file SHA-256 observed offline 2026-12-05T11:17Z (payload.sha256); libmipc_msg.so equals the B-RAD-02 provider pin"
+    ],
+    "excluded": "heritage SuperConsole helpers in the same root (er701-control-at, er701-modem-events, er701-modem-observer, er701-modem-session, er701-radio-at, er701-radio-measurements, er701-scan-native, er701-sms-probe): need their own provenance",
+    "private-input": "t830-vendor-runtime-v1.tar (to be registered in NAS CAS through the encrypted exchange; tar SHA-256 pinned at registration)",
+    "not-included": "per-unit NV state, modem firmware images, any unit data",
+    "split": "9 Dec 2026: the owned supervisor and adapters moved to modem-runtime-t830; this package carries only the vendor island",
+    "status": "not a package (10 Dec 2026): docs/audit/LICENCE-REVIEW.md excludes vendor libraries from SuperConsole packages, so the unit firmware's retained root (declared T830_ROOT=/opt/sc-t830/root) supplies these files and no APK carries them. Kept as the reference description of the 13 vendor files the owned runtime expects."
+}

@@ -1,0 +1,356 @@
+{
+ "schema": 1,
+ "note": "Each exception pins one blob and the SHA-256 of the matched text, so the text itself is not repeated here.",
+ "exceptions": [
+  {
+   "blob": "b143d40305ecae9780029151d310eb2f515faf68",
+   "path": "build-platform/environments/alpine-3.24-gcc15/packages.lock",
+   "kind": "public IPv4",
+   "value_sha256": "927ce69f2acc0ccff1a2c0522e28b6e4d6ef6593f1dd16a6f41721175315ffe8",
+   "reason": "Alpine package version string (skalibs-libs), not an address. A changed file is rescanned."
+  },
+  {
+   "blob": "ed228a9b5138920986e96b9db065d6e0380eb07e",
+   "path": "product/superconsole/radio/engine/core/google_ping_test.go",
+   "kind": "public IPv4",
+   "value_sha256": "a1f8bc4552eb88c9ff2819b8156f00c85c6de2aefd1c5f147b4080fef0a2b6c6",
+   "reason": "Google public address used as a reachability test target; not a device or carrier address"
+  },
+  {
+   "blob": "a3edf7dbb7ef452a5d529eed8dbaa6ad954dfff2",
+   "path": "product/superconsole/radio/engine/drivers/mc7510/bootstrap/LICENSE.dropbear",
+   "kind": "e-mail",
+   "value_sha256": "3ffd9ad1e5c9d9fa6efc1918095be5a3da7af521da58ecc44c66a0fa5b207f5a",
+   "reason": "Author address in an upstream licence file shipped with the bootstrap tools; public licence text"
+  },
+  {
+   "blob": "aeb3017e76c6ca6a53337dfb4af2f434e1628568",
+   "path": "product/superconsole/radio/engine/drivers/mc7510/bootstrap/LICENSE.openssh",
+   "kind": "e-mail",
+   "value_sha256": "1a68d3f29fd467d39d67953e46fc033e4d599aaaefcedee5e44c14d25f73f884",
+   "reason": "Author address in an upstream licence file shipped with the bootstrap tools; public licence text"
+  },
+  {
+   "blob": "aeb3017e76c6ca6a53337dfb4af2f434e1628568",
+   "path": "product/superconsole/radio/engine/drivers/mc7510/bootstrap/LICENSE.openssh",
+   "kind": "e-mail",
+   "value_sha256": "fb1470f9aabb9e0607e51f2bd4fcdda24c71fdde0859fa7b21f44fddc3b905e7",
+   "reason": "Author address in an upstream licence file shipped with the bootstrap tools; public licence text"
+  },
+  {
+   "blob": "aeb3017e76c6ca6a53337dfb4af2f434e1628568",
+   "path": "product/superconsole/radio/engine/drivers/mc7510/bootstrap/LICENSE.openssh",
+   "kind": "e-mail",
+   "value_sha256": "4c9e39c29ef4c7ad9ff33112c90277d85890e1d46ec54bf14ca55b7afb6b208f",
+   "reason": "Author address in an upstream licence file shipped with the bootstrap tools; public licence text"
+  },
+  {
+   "blob": "aeb3017e76c6ca6a53337dfb4af2f434e1628568",
+   "path": "product/superconsole/radio/engine/drivers/mc7510/bootstrap/LICENSE.openssh",
+   "kind": "e-mail",
+   "value_sha256": "f3aedc2cf37fda657748aabdfbecfeb940edccd6254f6945be87bea7fd9b24de",
+   "reason": "Author address in an upstream licence file shipped with the bootstrap tools; public licence text"
+  },
+  {
+   "blob": "aeb3017e76c6ca6a53337dfb4af2f434e1628568",
+   "path": "product/superconsole/radio/engine/drivers/mc7510/bootstrap/LICENSE.openssh",
+   "kind": "e-mail",
+   "value_sha256": "343c6cfd6f20cde638b7382e8f0abfd00a547fa55e033c5d2673a4741a2b1d15",
+   "reason": "Author address in an upstream licence file shipped with the bootstrap tools; public licence text"
+  },
+  {
+   "blob": "aeb3017e76c6ca6a53337dfb4af2f434e1628568",
+   "path": "product/superconsole/radio/engine/drivers/mc7510/bootstrap/LICENSE.openssh",
+   "kind": "e-mail",
+   "value_sha256": "12d8df260469913a38386854ca32bd0aad846d1269e1d9c3c77c7dcd852b32d5",
+   "reason": "Author address in an upstream licence file shipped with the bootstrap tools; public licence text"
+  },
+  {
+   "blob": "aeb3017e76c6ca6a53337dfb4af2f434e1628568",
+   "path": "product/superconsole/radio/engine/drivers/mc7510/bootstrap/LICENSE.openssh",
+   "kind": "e-mail",
+   "value_sha256": "3ffd9ad1e5c9d9fa6efc1918095be5a3da7af521da58ecc44c66a0fa5b207f5a",
+   "reason": "Author address in an upstream licence file shipped with the bootstrap tools; public licence text"
+  },
+  {
+   "blob": "c2c973a53f76fdcfa66d782e42df12d0d9bd89b5",
+   "path": "product/superconsole/radio/engine/drivers/mc7510/modem/guardian.sh",
+   "kind": "public IPv4",
+   "value_sha256": "f1412386aa8db2579aff2636cb9511cacc5fd9880ecab60c048508fbe26ee4d9",
+   "reason": "Cloudflare public DNS resolver used as a reachability target; not a device or carrier address"
+  },
+  {
+   "blob": "a9b70ae5959476131391ee465ec2a5840d4466fe",
+   "path": "product/superconsole/backends/t750/lua/superconsole/sms_pdu.lua",
+   "kind": "public IPv4",
+   "value_sha256": "af3722a9c86ef1a0e6de2f3bae02b38ca9f9bb28486b83e6e02b411b45d41545",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: ETSI document section number in a source comment; not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "d2263157d0716e1c2605f3a3fd74272711939ad65122caf87d09cc22b0582a4f",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "17c845fc4aafdac3f4eceffcd3d3b15bbc6ebd2aa4baf72583be4f8c3b284392",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "1a9bdb1d1aef652a8479883a91e0ea7a24f4baf3ef0e28db4d5371a05d12d219",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "8fb2dc16ba1acf8cc7134b7b6752ec85170a893d8395d7d389f4e3e0e140d8be",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "dd8712f05c1db1a1374284a71cef7c332146f06932ab2b900e64a2fdccb71e4d",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "f0fd506a5bf17f67ad04608379845256181d2f6b31eacad5ddddbd56fa3a1ff9",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "30b9025852267320a3e1a0d7037deb780207d15193325c15ac4db7df9a3f7608",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "9f5cb3e3a5771abf07458597668191a591aa0218a4496e9c485be6cd2968b8a3",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "3de39c1d52d19a7e8fddd73ed1619c811bf00c57a72e28a6ff89e64c569e5c2c",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "96708738c1e331a3d5ab72fb87d723480353b91691d5f18038b43da8480e1f4a",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "84e43b03d987f3ff2bb0fd62972e91276137734551fd399a4b4756a5797bdaa3",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "856357dd76b869738b7e0079da8602fa850307f9c6d8532bbb30aa5e0af192af",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "1709be1779b22d9c28982bf4d59d072ade13b50fcf7d5328719409445e30d24b",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "4547fd32e406cdbee02f368fe748bf38318ffa385eb2050f47976183605534af",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "f69e027fae7f4cae3392ae5642736d00bab2512e2229918696bdda10be2867c2",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "2afc0b8a87e00f57a980c05e747856a827b94dc3ab53599fb210132336c9443e",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "499ac2126213e4e0a11dfa420b636e3d81d0b4b3f52dac8b2d0e5ad073d503c9",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "251fd1def40a42336b3b14e7f24339908ddaf7940142bfe331eb0c03bedb553b",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "3d0fd7ec3d4cf9fa8aeb368ec2ca636c57be6b37adc588d2744ec0ec1691e139",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "e6bcb27aa7b7ea1b663d1a879ac6602aed731c357a6da639434516210ca53b5d",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "adf2170de1d028b8e109406d8394fc8fb2e3f69f9e9abe7e31d49acfbb255ef2",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "1fe30f0d9b4be83e8d2c7b3a97f9b5235f8b4456",
+   "path": "product/superconsole/ui/htdocs/luci-static/resources/superconsole/operators/three.svg",
+   "kind": "public IPv4",
+   "value_sha256": "8ff038a544cb48b8fec49cd4029535791d8b7b9ea976ccbd128d41c856a8c12a",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: SVG path coordinate text; the matched substring is not a network endpoint."
+  },
+  {
+   "blob": "2df1364447fb744f2b0ba12b7ae1a16ca665b17d",
+   "path": "distribution/openwrt/patches/luci/001-package-content-cache-key.patch",
+   "kind": "e-mail",
+   "value_sha256": "3ab0fd21b76397943bedecf0bb392a8d6be6fbf46cb4e9c95ad8bd9418b851ae",
+   "reason": "Ordinary exact-source publication review,30 November2026, under programme integration authority: unchanged public LuCI Apache-2.0 copyright attribution in patch context, confirmed against pinned source and official upstream. ADR-0024; independent of the closed30-entry D1 packet. No path/domain/future-version waiver."
+  },
+  {
+   "blob": "f80778ebf8df5260d7d49fb00fa522648aaf5a91",
+   "path": "platform/kernel/common/leds/spi-rgb-chain/leds-spi-rgb-chain.c",
+   "kind": "e-mail",
+   "value_sha256": "c4153870a6b167d398aa859495922461ee17e0911b5ce8c5b965faae70b2e225",
+   "reason": "ADR-0026 ordinary delegated publication review,2 December2026: unchanged public upstream GPL-2.0-only copyright attribution, verified against IMP-0032 pinned source. Exact immutable blob/text tuple only; no device or credential data and no broad author/path exemption."
+  },
+  {
+   "blob": "382d4e6939b0d9514b3be86ea2a285fe3136daae",
+   "path": "product/superconsole/radio/engine/providers/zte/common_sim_test.go",
+   "kind": "IMEI/ICCID-like",
+   "value_sha256": "e506b911c0f66dded61c6bfab44380b51df74ce08fcb74a35531692dd86f245f",
+   "reason": "ADR-0025 ordinary delegated publication review, 10 December2026: Synthetic test-only IMSI for masked-identifier regression. No device-derived identifier; exact immutable blob/text tuple only."
+  },
+  {
+   "blob": "1eebfbfceec03901e20edb508962285092309640",
+   "path": "product/superconsole/ui/tests/exploration_test.cjs",
+   "kind": "IMEI/ICCID-like",
+   "value_sha256": "fc33937676f9264c1779fb61b155378f8ea1ce6846517f2afd45bbfe40c0365d",
+   "reason": "ADR-0025 delegated publication review. Identical synthetic masking fixture with the APN selection assertion added. Exact blob and text only."
+  },
+  {
+   "blob": "54d4ff238956a123f0e74c1eb95a550e5bbc6666",
+   "path": "product/superconsole/radio/engine/drivers/y5/network_scan.go",
+   "kind": "public IPv4",
+   "value_sha256": "f1412386aa8db2579aff2636cb9511cacc5fd9880ecab60c048508fbe26ee4d9",
+   "reason": "Cloudflare public DNS resolver used as a reachability target; not a device or carrier address"
+  },
+  {
+   "blob": "0d88729976c09fe11d4b25b06b4c7355b2795ebd",
+   "path": "product/superconsole/radio/engine/mc7510/cellular/cellular.go",
+   "kind": "public IPv4",
+   "value_sha256": "f1412386aa8db2579aff2636cb9511cacc5fd9880ecab60c048508fbe26ee4d9",
+   "reason": "Existing public resolver reachability check. Verified only the shared control import changed from 344c1de1."
+  },
+  {
+   "blob": "a94fff917a4c931800eb29f6ec69c010ed1cbe3d",
+   "path": "product/superconsole/system-ui/root/usr/share/ucode/luci/template/admin_status/superconsole-overview.ut",
+   "kind": "e-mail",
+   "value_sha256": "5d044af197d537aa362d35007bc57246ca6209a4986199f9e9f6215f3a6f6203",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: Preserved upstream public copyright attribution; retain required attribution."
+  },
+  {
+   "blob": "a94fff917a4c931800eb29f6ec69c010ed1cbe3d",
+   "path": "product/superconsole/system-ui/root/usr/share/ucode/luci/template/admin_status/superconsole-overview.ut",
+   "kind": "e-mail",
+   "value_sha256": "3ab0fd21b76397943bedecf0bb392a8d6be6fbf46cb4e9c95ad8bd9418b851ae",
+   "reason": "Owner-authorized D1, 30 November 2026; exact blob/text hash reviewed: Preserved upstream public copyright attribution; retain required attribution."
+  },
+  {
+   "blob": "48b3809504f6b84b9f090a4bacf99f9e16a2c87d",
+   "path": "product/superconsole/radio/engine/drivers/mc7510/network_scan.go",
+   "kind": "public IPv4",
+   "value_sha256": "f1412386aa8db2579aff2636cb9511cacc5fd9880ecab60c048508fbe26ee4d9",
+   "reason": "Unchanged Cloudflare reachability target in the scan tool after removing modem version selection."
+  },
+  {
+   "blob": "2a5b3c99c1aec21727618109d158bca682df2c9f",
+   "path": "devices/e5-250ma/flash-tool/main.go",
+   "kind": "e-mail",
+   "value_sha256": "158a68fe30551c8aeb36087fd17d13b86abb47d49a90856df07009cb5a2f4c05",
+   "reason": "ADR-0032. OpenSSH keepalive request name in the installer SSH client at 2b5341c2."
+  },
+  {
+   "blob": "c7ab0445ded492d0d23656b9909e0b5a1295c787",
+   "path": "devices/y5-210mu/flash-tool/main.go",
+   "kind": "e-mail",
+   "value_sha256": "158a68fe30551c8aeb36087fd17d13b86abb47d49a90856df07009cb5a2f4c05",
+   "reason": "ADR-0032. OpenSSH keepalive request name in the installer SSH client at 4d37afac."
+  },
+  {
+   "blob": "bae0fc94234cfee089aa48117ba76ed960306f10",
+   "path": "tools/installer/installer.go",
+   "kind": "e-mail",
+   "value_sha256": "158a68fe30551c8aeb36087fd17d13b86abb47d49a90856df07009cb5a2f4c05",
+   "reason": "ADR-0032. Unchanged SSH keepalive request in the 0.5.2 installer client."
+  },
+  {
+   "blob": "e22edacd569762b470c657c197c6778079b7d14b",
+   "path": "qualification/openwrt/evidence/er701-passthrough-trial-2-20261214.json",
+   "kind": "public IPv4",
+   "value_sha256": "f1412386aa8db2579aff2636cb9511cacc5fd9880ecab60c048508fbe26ee4d9",
+   "reason": "ADR-0030. Same public resolver ping target in the account-labelled trial record."
+  },
+  {
+   "path": "docs/modem-directory/data/records-01.js",
+   "blob": "385be15093ad976ca745bc3cd5d0763502486a43",
+   "kind": "e-mail",
+   "value_sha256": "7b17fb0bd173f625b58636fb796407c22b3d16fc78302d79f0fd30c2fc2fc068",
+   "reason": "ADR-0034. Reserved SIP sample identity."
+  },
+  {
+   "path": "docs/modem-directory/data/records-02.js",
+   "blob": "dac0d97d8c47a5a677ec8c5e6ebb8824eef5c671",
+   "kind": "public IPv4",
+   "value_sha256": "5e61917070c7a8bcc2d11bf8167b73c4f0fea4a19bd75eee1bc0fb1b222247a7",
+   "reason": "ADR-0034. 3GPP TS 36.213 table identifier."
+  },
+  {
+   "path": "docs/modem-directory/radio-panel.html",
+   "blob": "2add17460f29fab194c90cdca766970039c44ccf",
+   "kind": "IMEI/ICCID-like",
+   "value_sha256": "74e9dcb214bb5e7c83cda53bd23e405aa9542bfeb2ae977b5201d84a14abd199",
+   "reason": "ADR-0034. Maximum unsigned 48-bit tick count."
+  }
+ ]
+}

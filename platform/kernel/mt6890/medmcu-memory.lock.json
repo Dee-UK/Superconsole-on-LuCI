@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "inputs": {
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_helper.c": "8c61f4d56992cd614f9a94e88dc29ad92692ccba6cdc165effe25b1acc06d639",
+    "drivers/misc/mediatek/medmcu/Kconfig": "d6ce844521ad95b2e650c107e4ac304543b9d0fee49bd70254180255e4b94f8c"
+  },
+  "outputs": {
+    "drivers/misc/mediatek/medmcu/rv33/medmcu_helper.c": "c7251ce7b6fe2d7b391a1f8e1f0a230dd05b1bb4dc129b35d932996836c5d580",
+    "drivers/misc/mediatek/medmcu/Kconfig": "00db3c1d6302d570aef1996c14efa7ebb5ab377d009981fb5400eb15597b65d9",
+    "drivers/misc/mediatek/medmcu/rv33/mt6890-medmcu-lk-memory.h": "475e69915ba2a6c795341c568e8c58bb4c6809fa36bf364a6e03ee34fe914bcc"
+  },
+  "reference": "pinned persistent94 MED-v1 helper; reusable LK reader provenance IMP-0009",
+  "aperture-policy": "Conservative bound inferred from retained provider remap-window comment; not a new hardware-qualification claim."
+}

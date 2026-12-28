@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "scope": "Destination word formatting only; no whole FOE entry stride, DMA ownership, register or bind qualification",
+  "private-reference": {
+    "cas": "mt6990-hnat-reference-source-v1",
+    "sha256": "42bf89f44c195d5b8ef598b75b31c4e5497e924c6f7771bf831f103a877d79f2",
+    "root": "mt6990-hwnat/src",
+    "files": {
+      "hw_nat/foe_fdb.h": "4c9101287082cd52f9b7a8b6f4bb8b17c2cfeb951d85dc9092e3668b0f0b3ce8",
+      "hw_nat/hnat_common.c": "a7b39b142d8824bb837dbf2070ff905bc8bce7bd91b691fb0aafbf0b64cc3bbb",
+      "hw_nat/frame_engine.h": "7c520492d8d096243dee1083b178b3b8a895009226b413f0333c118d72497382"
+    }
+  },
+  "accepted-y5-input-provenance": "provenance/IMP-0013-ppe-format-facts.json",
+  "functions": {
+    "ppe_set_infoblk2": "52d8543b84f2367208affc49f2b37d102ded7011bb372e2d7410c8abe6a862f8",
+    "set_modem_info": "7525324031ded3318c565928acb8b013ee470cfeb9120153875187e46a41a1ac"
+  },
+  "ib2-declarations": {
+    "v2": "962878e4e5cd8e69cb04b314bcd871f4857eb04a83cecdf7f186e83c18a02073",
+    "v1-extended": "52b43a0c7ee0896995ac6c73c21921b4fe94f9df8c12c809901ef33839ba9d3d"
+  },
+  "supported-subset": {
+    "ntype": 0,
+    "channels-upper-bound-exclusive": 32,
+    "dma-ring": 0,
+    "mdma-pse-port": 10
+  },
+  "field-facts": {
+    "minfo-transmit-valid-bit": 15,
+    "minfo-type": [
+      12,
+      14
+    ],
+    "minfo-channel": [
+      4,
+      11
+    ],
+    "winfo": 0,
+    "ib2-format": "V1 extended port-bit14 or V2 four-bit port9..12"
+  },
+  "owned-header-sha256": "1077ba0996fa940b2cac6732e8add6f496bcdabd69b88dfbf2294c9e38c27870",
+  "hardware-qualified": false
+}

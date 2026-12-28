@@ -1,0 +1,39 @@
+# Composition against the existing kernel manifest. Firmware needs separate cohort admission.
+schema = 1
+distribution = "openwrt-25.12.6"
+target = "mt6890"
+subtarget = "generic"
+openwrt_device = "greenpacket_y5-210mu"
+package_arch = "aarch64_generic"
+features = ["router", "storage-emmc", "management", "cellular", "kernel-identity", "native-ppe", "superconsole"]
+board_packages = ["kmod-intree-aquantia", "superconsole-y5-front-panel"]
+device_package = "superconsole-device-y5-210mu"
+modem_runtime = "modem-runtime-rg600l"
+kernel_features = ["base", "router", "pppoe"]
+kernel_cohort = "y5-6.12.112-sc-product-rx.2"
+kernel_cohort_manifest = "platform/kernel/mt6890/cohorts/y5-product-rx-2.json"
+board_overlay = "devices/y5-210mu/base-files"
+image_contract = "devices/y5-210mu/image.toml"
+
+[inputs]
+lk_root_board_lock = "platform/kernel/mt6890/y5-lk-root-board.lock.json"
+
+[capabilities.ui]
+modules = []
+packages = ["superconsole-core", "luci-app-superconsole", "luci-app-superconsole-system", "luci-theme-superconsole"]
+
+[capabilities.ethernet]
+modules = ["aquantia", "hwmon"]
+packages = ["kmod-intree-aquantia", "kmod-hwmon-core"]
+
+[capabilities.cellular]
+modules = []
+packages = ["modem-runtime-rg600l", "superconsole-radiod", "superconsole-cellular-netifd", "superconsole-device-y5-210mu", "superconsole-t750-backend-y5"]
+
+[capabilities.ppe]
+modules = []
+packages = ["native-ppe-status", "ethtool"]
+
+[capabilities.panel]
+modules = []
+packages = ["superconsole-y5-front-panel"]

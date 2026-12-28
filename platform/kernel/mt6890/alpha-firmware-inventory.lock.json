@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "soc": "mt6890",
+  "source-build": "e5-250ma-common-variant-20261127t184135z-38c6",
+  "features": {
+    "usb": {
+      "source-scopes": [
+        "drivers/usb/mtu3"
+      ],
+      "source-count": 16,
+      "inventory-sha256": "91aa1411e3d52a70b098f472c9a2e4d406fa80f9c995bc29518c8ec07658d646",
+      "firmware-loader-references": []
+    },
+    "nand": {
+      "source-scopes": [
+        "drivers/mtd/nandx"
+      ],
+      "source-count": 45,
+      "inventory-sha256": "7e592dbc154eebfb547ccd47022c236d1e7005536accd4c24678eb014e587267",
+      "firmware-loader-references": []
+    },
+    "ubi": {
+      "source-scopes": [
+        "drivers/mtd/ubi",
+        "fs/ubifs"
+      ],
+      "source-count": 57,
+      "inventory-sha256": "27c9f880957b1320202a4a62a2254fd82ba4c3b8fbffb1ca3a9d5deb9d5f2435",
+      "firmware-loader-references": []
+    }
+  }
+}

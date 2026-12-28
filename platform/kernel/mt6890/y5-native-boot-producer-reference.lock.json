@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "scope": "Generic FG360 SDK boot producer reference; no installed Y5 key-policy, chain equivalence or firmware admission",
+  "private-CAS": {
+    "id": "y5-native-boot-producer-reference-v1",
+    "sha256": "c829caa2a828892bd32359a6dc714049c468489f98e7eecb9b057b695221099a",
+    "bytes": 16097280,
+    "format": "tar",
+    "independent-NAS-readback-verified": true
+  },
+  "original-SDK": {
+    "id": "fg360-release-sdk",
+    "sha256": "e50470103ca05d80093eb4b46125d25a8ab19c0a03d689c0346727367d68ec10",
+    "full-independent-source-hash-observed": true
+  },
+  "members": {
+    "boot.img": {
+      "source-member": "FG360 release_sdk/openwrt/debug_download_image/boot.img",
+      "bytes": 8042496,
+      "sha256": "a3bb2f1af06121c1f0f081b6360de388919395129c0655f7d1846e5db2b629c7"
+    },
+    "boot-verified.img": {
+      "source-member": "FG360 release_sdk/openwrt/debug_download_image/boot-verified.img",
+      "bytes": 8046208,
+      "sha256": "d3248f581888054538ae5714401412b423242a989a66953854f14c1cb3a98e99"
+    }
+  },
+  "observed-analysis": {
+    "boot.img": {
+      "sha256": "a3bb2f1af06121c1f0f081b6360de388919395129c0655f7d1846e5db2b629c7",
+      "existing-native-signer-parse": false,
+      "reason": "cert1 wrapper missing"
+    },
+    "boot-verified.img": {
+      "sha256": "d3248f581888054538ae5714401412b423242a989a66953854f14c1cb3a98e99",
+      "existing-native-signer-parse": true,
+      "header-hash-occurrences": 1,
+      "body-hash-occurrences": 1,
+      "Y5-reference-certificate-contains-SDK-header-hash": 0,
+      "Y5-reference-certificate-contains-SDK-body-hash": 0,
+      "cert1-sha256": "b8690a29b5dda0831aeee838f389552a3d239a1e89d5ea163e80b74ca30c887e"
+    }
+  },
+  "public-key-and-signature-review": {
+    "Y5-preserved": {
+      "image-SPKI-sha256": "051e3c5a1d927b9c756a339e62ed04124d9e3f54246c66fb3202ecffeae26a87",
+      "cert2-RSA-PSS-SHA256-salt32-signature-valid": true,
+      "cert1-header-sha256": "6f28bbc5a2b6eebf4c5cc0e482fcad897e0020caa398e10e518d4588e4005eee",
+      "cert1-payload-bytes": 1709,
+      "cert1-payload-sha256": "b7750621c9b83bff4729cf540617c9a1b112c2b1bf7c2164bcbfd2deccf410a5",
+      "cert1-total-bytes": 2224
+    },
+    "generic-SDK": {
+      "image-SPKI-sha256": "051e3c5a1d927b9c756a339e62ed04124d9e3f54246c66fb3202ecffeae26a87",
+      "cert2-RSA-PSS-SHA256-salt32-signature-valid": true,
+      "cert1-header-sha256": "6f28bbc5a2b6eebf4c5cc0e482fcad897e0020caa398e10e518d4588e4005eee",
+      "cert1-payload-bytes": 1709,
+      "cert1-payload-sha256": "2a07c852c58846426c7a4e381925e0c4e226894e54e15046eb73f88d093bf942",
+      "cert1-total-bytes": 2224
+    }
+  },
+  "preserved-Y5-boot-embedded-release": "6.12.112",
+  "consumer-note": "Existing native signer accepts generic SDK framing and its image hash coverage. Y5 captured cert2 signature is valid but covers neither captured header nor body. Cert1 payload differs despite matching image public key. Do not substitute the generic SDK or E5 chain as a Y5 firmware policy. Preserve the actual Y5 chain and establish installed policy when preparing a producer.",
+  "private-key-accessed": false,
+  "signed-candidate-produced": false,
+  "installed-LK-policy-verified": false,
+  "firmware-admitted": false,
+  "hardware-accessed": false
+}

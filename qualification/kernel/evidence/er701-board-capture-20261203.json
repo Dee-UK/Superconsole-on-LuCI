@@ -1,0 +1,340 @@
+{
+ "version": 1,
+ "observed-date": "2026-12-03",
+ "work-packet": "B-KRN-20 (input 1 of ER701-ENGINEERING-START.md)",
+ "session": "nsmith1979 / ER701 — nsmith1979/er701-bringup (Claude session)",
+ "procedure": {
+  "record": "qualification/kernel/ER701-BOARD-CAPTURE.md",
+  "tool": "devices/er701/tools/read-board-boot-capture.sh",
+  "tool-commit": "87a7154",
+  "tool-version": "read-board-boot-capture.sh v1"
+ },
+ "evidence-basis": "observed by nsmith1979 on his own unit with the read-only capture at 2026-12-03T16:09:22Z; this record transcribes the reviewed SUMMARY.tsv. The Claude session did not contact the device.",
+ "unit": {
+  "model": "TP-Link ER701-5G-Outdoor (EU)",
+  "hardware-revision": "v1",
+  "identifiers": "withheld (private capture only)"
+ },
+ "observed": {
+  "running-kernel-release": "6.18.44-er701-openwrt3",
+  "running-slot": "b",
+  "dt-root-compatible": [
+   "tplink,er701-5g-outdoor",
+   "mediatek,mt6990"
+  ],
+  "cmdline-reviewed-redacted": "console=ttyS0,115200n1 earlycon=uart8250,mmio32,0x11002000 loglevel=8 ignore_loglevel printk.time=1 clk_ignore_unused rdinit=/init panic=5 bootslot=b er701.openwrt=1 er701.diag_usb=1 er701.recovery=1 er701.mmc=b ramoops.mem_address=0x9c100000 ramoops.mem_size=0xe0000 ramoops.record_size=0x1000 ramoops.console_size=0x40000 ramoops.pmsg_size=0x10000 ramoops.ftrace_size=0x1000 ramoops.mem_type=0x0 ramoops.ecc=0x0 fstools_overlay_fstype=ext4",
+  "storage": {
+   "device": "eMMC user area mmcblk1",
+   "layout": "GPT-style labelled A/B; no separate dtb/dtbo partitions",
+   "partition-count": 53,
+   "partitions": [
+    {
+     "index": 1,
+     "label": "misc",
+     "bytes": 524288
+    },
+    {
+     "index": 2,
+     "label": "expdb",
+     "bytes": 20971520
+    },
+    {
+     "index": 3,
+     "label": "nvcfg",
+     "bytes": 10485760
+    },
+    {
+     "index": 4,
+     "label": "nvdata",
+     "bytes": 67108864
+    },
+    {
+     "index": 5,
+     "label": "protect1",
+     "bytes": 8388608
+    },
+    {
+     "index": 6,
+     "label": "protect2",
+     "bytes": 8388608
+    },
+    {
+     "index": 7,
+     "label": "mcf1_a",
+     "bytes": 8388608
+    },
+    {
+     "index": 8,
+     "label": "mcf2_a",
+     "bytes": 8388608
+    },
+    {
+     "index": 9,
+     "label": "mcf1_b",
+     "bytes": 8388608
+    },
+    {
+     "index": 10,
+     "label": "mcf2_b",
+     "bytes": 8388608
+    },
+    {
+     "index": 11,
+     "label": "seccfg",
+     "bytes": 524288
+    },
+    {
+     "index": 12,
+     "label": "boot_para",
+     "bytes": 2097152
+    },
+    {
+     "index": 13,
+     "label": "nvram",
+     "bytes": 41943040
+    },
+    {
+     "index": 14,
+     "label": "connsys_gnss_a",
+     "bytes": 8388608
+    },
+    {
+     "index": 15,
+     "label": "md1img_a",
+     "bytes": 83886080
+    },
+    {
+     "index": 16,
+     "label": "md1dsp_a",
+     "bytes": 10485760
+    },
+    {
+     "index": 17,
+     "label": "spmfw_a",
+     "bytes": 1048576
+    },
+    {
+     "index": 18,
+     "label": "pi_img_a",
+     "bytes": 1048576
+    },
+    {
+     "index": 19,
+     "label": "dpm_a",
+     "bytes": 1048576
+    },
+    {
+     "index": 20,
+     "label": "medmcu_a",
+     "bytes": 1048576
+    },
+    {
+     "index": 21,
+     "label": "sspm_a",
+     "bytes": 1048576
+    },
+    {
+     "index": 22,
+     "label": "mcupm_a",
+     "bytes": 1048576
+    },
+    {
+     "index": 23,
+     "label": "lk_a",
+     "bytes": 2097152
+    },
+    {
+     "index": 24,
+     "label": "tee_a",
+     "bytes": 1048576
+    },
+    {
+     "index": 25,
+     "label": "boot_a",
+     "bytes": 33554432
+    },
+    {
+     "index": 26,
+     "label": "rootfs_a",
+     "bytes": 268435456
+    },
+    {
+     "index": 27,
+     "label": "connsys_gnss_b",
+     "bytes": 8388608
+    },
+    {
+     "index": 28,
+     "label": "md1img_b",
+     "bytes": 83886080
+    },
+    {
+     "index": 29,
+     "label": "md1dsp_b",
+     "bytes": 10485760
+    },
+    {
+     "index": 30,
+     "label": "spmfw_b",
+     "bytes": 1048576
+    },
+    {
+     "index": 31,
+     "label": "pi_img_b",
+     "bytes": 1048576
+    },
+    {
+     "index": 32,
+     "label": "dpm_b",
+     "bytes": 1048576
+    },
+    {
+     "index": 33,
+     "label": "medmcu_b",
+     "bytes": 1048576
+    },
+    {
+     "index": 34,
+     "label": "sspm_b",
+     "bytes": 1048576
+    },
+    {
+     "index": 35,
+     "label": "mcupm_b",
+     "bytes": 1048576
+    },
+    {
+     "index": 36,
+     "label": "lk_b",
+     "bytes": 2097152
+    },
+    {
+     "index": 37,
+     "label": "tee_b",
+     "bytes": 1048576
+    },
+    {
+     "index": 38,
+     "label": "boot_b",
+     "bytes": 33554432
+    },
+    {
+     "index": 39,
+     "label": "rootfs_b",
+     "bytes": 268435456
+    },
+    {
+     "index": 40,
+     "label": "proinfo",
+     "bytes": 3145728
+    },
+    {
+     "index": 41,
+     "label": "oem_para",
+     "bytes": 2097152
+    },
+    {
+     "index": 42,
+     "label": "oem_nv",
+     "bytes": 33554432
+    },
+    {
+     "index": 43,
+     "label": "cust_para",
+     "bytes": 33554432
+    },
+    {
+     "index": 44,
+     "label": "oem_data",
+     "bytes": 10485760
+    },
+    {
+     "index": 45,
+     "label": "oem_info",
+     "bytes": 20971520
+    },
+    {
+     "index": 46,
+     "label": "user_data",
+     "bytes": 33554432
+    },
+    {
+     "index": 47,
+     "label": "wlan_a",
+     "bytes": 5242880
+    },
+    {
+     "index": 48,
+     "label": "wlan_b",
+     "bytes": 5242880
+    },
+    {
+     "index": 49,
+     "label": "lte-config",
+     "bytes": 20971520
+    },
+    {
+     "index": 50,
+     "label": "tp_data",
+     "bytes": 1048576
+    },
+    {
+     "index": 51,
+     "label": "user-config",
+     "bytes": 10485760
+    },
+    {
+     "index": 52,
+     "label": "database",
+     "bytes": 52428800
+    },
+    {
+     "index": 53,
+     "label": "reserved",
+     "bytes": 2572746752
+    }
+   ]
+  },
+  "runtime-fdt": {
+   "bytes": 157718,
+   "sha256": "a9aafb71e85bac6192a55e046c626aa5ba3e5ef15b1f1fdcc089e979b2161407",
+   "matches-historical-DT-7263eef8": false
+  },
+  "boot_a": {
+   "bytes": 33554432,
+   "sha256": "db80a63359b9292c79f58b87f3b3acb2137b5d008c993df7bf0e25c51a57d127",
+   "historical-match": "historical-stock-boot",
+   "exact-match-historical-stock-boot": true
+  },
+  "boot_b": {
+   "bytes": 33554432,
+   "sha256": "56594198f9c2a4a8f4c8e51d198c10dae7fe5bff5a3400d8cc7c34cf1a21256e",
+   "historical-match": "no-historical-match",
+   "exact-match-historical-stock-boot": false
+  },
+  "private-capture-manifest-sha256": "6e075835e3e7523f3b3b737d9e56bc91d160d23cada208c59f946c898cb4676f"
+ },
+ "historical-acceptance": {
+  "source": "qualification/kernel/evidence/er701-board-input-recovery-20261130.json",
+  "stock-boot-sha256": "db80a63359b9292c79f58b87f3b3acb2137b5d008c993df7bf0e25c51a57d127",
+  "historical-DT-sha256": "7263eef8c798833c2083dab1a06f7c78b8ef059b845af7f8f6f44d6ebe7541b2",
+  "historical-DT-path": "work/er701-soak-20261108/candidate/er701-openwrt.dtb"
+ },
+ "inference": [
+  "boot_a (full 33,554,432-byte partition) is byte-identical to the historical stock boot input; the lost stock boot input is recovered exactly from this unit's slot A.",
+  "boot_b and the runtime FDT belong to the heritage er701-openwrt3 build now running; the runtime FDT is not the historical 7263eef8 DT, so that DT remains unrecovered or was a different revision.",
+  "The stock board DT is expected inside the boot_a image (no dtb/dtbo partitions); offline extraction is the next step."
+ ],
+ "unverified": [
+  "stock DT contents and hash (not yet extracted from boot_a)",
+  "runtime power-domain binding/status and firmware-ownership evidence (requested by the principal 2026-12-03; added to capture v2)",
+  "principal receipt of the encrypted private capture"
+ ],
+ "private-evidence": "raw images, runtime DTB and unredacted text held privately by nsmith1979; return via the private draft release er701-private-evidence-exchange-v1 (encrypted CMS only)",
+ "device-contacted-by-session": false,
+ "device-state-changed": false,
+ "slot-changed": false,
+ "new-compiler-job-started": false,
+ "frozen-cohorts-changed": false,
+ "firmware-admitted": false
+}

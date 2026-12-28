@@ -1,0 +1,119 @@
+{
+	"luci-app-superconsole": {
+		"description": "SuperConsole cellular views: reads, and state changes through the job registry (design 07 section 2)",
+		"read": {
+			"ubus": {
+				"superconsole.system": [
+					"get_capabilities"
+				],
+				"superconsole.radio": [
+					"get_status",
+					"get_config",
+					"plan_config",
+					"get_locks",
+					"get_antenna",
+					"get_scan",
+					"get_neighbours",
+					"get_whitelist",
+					"plan_whitelist",
+					"get_exploration"
+				],
+				"superconsole.cellular": [
+					"get_status",
+					"get_profiles",
+					"get_activation",
+					"get_roaming",
+					"get_connection",
+					"get_wan_mode"
+				],
+				"superconsole.sim": [
+					"get_status",
+					"get_slot_profiles"
+				],
+				"superconsole.messages": [
+					"get_status",
+					"list_messages",
+					"prepare_message"
+				],
+				"superconsole.at": [
+					"classify",
+					"read"
+				],
+				"superconsole.jobs": [
+					"list"
+				],
+				"network.interface": [
+					"dump"
+				],
+				"superconsole.platform": [
+					"get_acceleration"
+				]
+			}
+		},
+		"write": {
+			"ubus": {
+				"superconsole.radio": [
+					"apply_config",
+					"set_locks",
+					"set_antenna",
+					"start_scan",
+					"apply_whitelist"
+				],
+				"superconsole.cellular": [
+					"save_profiles",
+					"activate_profile",
+					"restore_activation",
+					"set_roaming",
+					"set_wan_mode"
+				],
+				"superconsole.messages": [
+					"submit_message",
+					"set_smsc",
+					"delete_messages"
+				],
+				"superconsole.jobs": [
+					"cancel"
+				],
+				"superconsole.sim": [
+					"set_slot",
+					"save_slot_profiles"
+				]
+			}
+		}
+	},
+	"luci-app-superconsole-at-write": {
+		"description": "SuperConsole AT Prompt write commands (classified and logged by the service)",
+		"write": {
+			"ubus": {
+				"superconsole.at": [
+					"write"
+				]
+			}
+		}
+	},
+	"luci-app-superconsole-boot-slots": {
+		"description": "View boot slots, reset OpenWrt boot retries and restart into a selected slot",
+		"read": {
+			"ubus": {
+				"superconsole.system": [
+					"get_capabilities"
+				],
+				"superconsole.platform": [
+					"get_boot_slots",
+					"get_boot_retries"
+				]
+			}
+		},
+		"write": {
+			"ubus": {
+				"superconsole.platform": [
+					"set_boot_slot",
+					"reset_boot_retries"
+				],
+				"system": [
+					"reboot"
+				]
+			}
+		}
+	}
+}

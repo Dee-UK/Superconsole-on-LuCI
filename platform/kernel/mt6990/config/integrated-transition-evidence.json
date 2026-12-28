@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "changes": {
+    "CONFIG_ASM_MODVERSIONS": {
+      "before": "n",
+      "after": "y",
+      "classification": "reviewed-native-derived",
+      "reason": "Native ARM64 assembly version metadata derived from MODVERSIONS=y"
+    },
+    "CONFIG_BASIC_MODVERSIONS": {
+      "before": "n",
+      "after": "y",
+      "classification": "reviewed-native-derived",
+      "reason": "Native basic module symbol version format derived from MODVERSIONS=y"
+    },
+    "CONFIG_GENKSYMS": {
+      "before": "n",
+      "after": "y",
+      "classification": "reviewed-native-derived",
+      "reason": "Native CRC generator selected by MODVERSIONS=y"
+    },
+    "CONFIG_HW_NAT": {
+      "before": "y",
+      "after": "n",
+      "classification": "explicit"
+    },
+    "CONFIG_INITRAMFS_SOURCE": {
+      "before": "\"/er701/build-wifi-20261108-v1/rootfs.cpio\"",
+      "after": "\"/work/product-bootstrap.cpio\"",
+      "classification": "explicit"
+    },
+    "CONFIG_LOCALVERSION": {
+      "before": "\"-er701-openwrt3\"",
+      "after": "\"-sc-mt6990.5\"",
+      "classification": "explicit"
+    },
+    "CONFIG_MODULE_STRIPPED": {
+      "before": "y",
+      "after": "n",
+      "classification": "explicit"
+    },
+    "CONFIG_MODVERSIONS": {
+      "before": "n",
+      "after": "y",
+      "classification": "explicit"
+    },
+    "CONFIG_MTK_PPE_MDMA": {
+      "before": "n",
+      "after": "y",
+      "classification": "explicit"
+    },
+    "CONFIG_MTK_PPE_NATIVE_ETH": {
+      "before": "n",
+      "after": "y",
+      "classification": "explicit"
+    },
+    "CONFIG_MTK_PPE_NATIVE_MED": {
+      "before": "n",
+      "after": "y",
+      "classification": "explicit"
+    },
+    "CONFIG_MTK_PPE_RESOURCE_CORE": {
+      "before": "n",
+      "after": "y",
+      "classification": "explicit"
+    },
+    "CONFIG_NETFILTER_NETLINK": {
+      "before": "m",
+      "after": "y",
+      "classification": "reviewed-native-derived",
+      "reason": "Native built-in nf_tables netlink dependency"
+    },
+    "CONFIG_NET_MEDIATEK_SOC_WED": {
+      "before": "y",
+      "after": "n",
+      "classification": "explicit"
+    },
+    "CONFIG_NFT_FLOW_OFFLOAD": {
+      "before": "m",
+      "after": "y",
+      "classification": "explicit"
+    },
+    "CONFIG_NF_CONNTRACK": {
+      "before": "m",
+      "after": "y",
+      "classification": "explicit"
+    },
+    "CONFIG_NF_DEFRAG_IPV4": {
+      "before": "m",
+      "after": "y",
+      "classification": "reviewed-native-derived",
+      "reason": "Native built-in conntrack IPv4 defragmentation dependency"
+    },
+    "CONFIG_NF_DEFRAG_IPV6": {
+      "before": "m",
+      "after": "y",
+      "classification": "reviewed-native-derived",
+      "reason": "Native built-in conntrack software dependency; no IPv6 hardware acceleration selected"
+    },
+    "CONFIG_NF_FLOW_TABLE": {
+      "before": "m",
+      "after": "y",
+      "classification": "explicit"
+    },
+    "CONFIG_NF_NAT": {
+      "before": "m",
+      "after": "y",
+      "classification": "explicit"
+    },
+    "CONFIG_NF_TABLES": {
+      "before": "m",
+      "after": "y",
+      "classification": "explicit"
+    },
+    "CONFIG_RTL8189ES": {
+      "before": "n",
+      "after": "m",
+      "classification": "explicit"
+    }
+  },
+  "all-explicit-requests-met": true,
+  "derived-changes-review-required": false,
+  "full-kernel-link-qualified": false,
+  "firmware-admitted": false,
+  "hardware-qualified": false,
+  "work-packet": "B-KRN-20 / B-PPE-04",
+  "effective-config-change-count": 22,
+  "reviewed-derived-count": 6,
+  "all-unreviewed-changes-refused": true
+}

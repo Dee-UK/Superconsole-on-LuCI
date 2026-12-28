@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "package": "modem-runtime-t830",
+  "version": "0.1.0-r26",
+  "class": "owned platform runtime: SuperConsole supervisor and radiod adapters for the T830; selected only by a device profile (modem_runtime)",
+  "selected_by": [
+    "product/superconsole/packages/feed/superconsole-device-er701"
+  ],
+  "licence": "GPL-2.0-only",
+  "source": {
+    "repository": "Dee-UK/superconsole",
+    "path": "distribution/openwrt/feed/modem-runtime/modem-runtime-t830/files",
+    "note": "written in this repository; no vendor or heritage file"
+  },
+  "storage": "repository (owned source); built packages follow the normal package rules",
+  "vendor_runtime": {
+    "source": "the unit firmware's retained root, declared in product/superconsole/packages/feed/superconsole-device-er701/files/usr/share/modem-runtime/t830-runtime.conf (T830_ROOT)",
+    "reference": "distribution/openwrt/feed/modem-runtime/modem-runtime-t830-vendor/PROVENANCE.json (13 files, payload.sha256)",
+    "packaged": false
+  },
+  "split": "9 Dec 2026: separated from the private vendor island so images carry the owned files as APKs",
+  "workers": "superconsole-t830-helpers (owned, PR #61), bound read-only into the runtime root"
+}

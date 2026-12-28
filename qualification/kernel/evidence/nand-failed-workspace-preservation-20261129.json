@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "work-packets": [
+    "B-HRD-01 shared NAND",
+    "B-PLAT-02 / KR-11",
+    "B-BLD-13 controller retention"
+  ],
+  "evidence-class": "observed-complete-failed-workspace-preservation-before-named-release",
+  "observed-date": "2026-11-29",
+  "proofs": {
+    "e5-250ma-nandx-pm-compile-20261129t203346z-b99d": {
+      "version": 1,
+      "job": "e5-250ma-nandx-pm-compile-20261129t203346z-b99d",
+      "observed-status": "failed",
+      "target": "e5-250ma",
+      "source": {
+        "branch": "codex/e5-ppe-dsa-readiness",
+        "commit": "bb7c5e17eebd0d4fb44dd277a88584d919d96956",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+        },
+        "tree": "e284e0dc6671bb960558b2edf3726110d17dcb19"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 96857,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T211000Z",
+      "files": {
+        "e5-250ma-nandx-pm-compile-20261129t203346z-b99d-console.log": {
+          "sha256": "2f81ec629bf6d2bfe78a72c58c0962562cc5f1910a29bd7712e7898c9b052b28",
+          "bytes": 1146
+        },
+        "e5-250ma-nandx-pm-compile-20261129t203346z-b99d-controller.tar.zst": {
+          "sha256": "7b0e31267915b026bfe2aac207d59af6be519f90ea3e5c69e1d5a0c48f16d49c",
+          "bytes": 8363
+        },
+        "e5-250ma-nandx-pm-compile-20261129t203346z-b99d-guest.tar.zst": {
+          "sha256": "d73cbce7506d3c14a8c6c0710814f2c355ed5ec7332384338ae95205225a3079",
+          "bytes": 246199579
+        },
+        "e5-250ma-nandx-pm-compile-20261129t203346z-b99d-inventory.json": {
+          "sha256": "6455303b3bdf934073916cea746e3457f1ee0a2262c011c48823acfc982f0293",
+          "bytes": 19752106
+        },
+        "e5-250ma-nandx-pm-compile-20261129t203346z-b99d-SHA256SUMS": {
+          "sha256": "a21b6883e476d4a3c71cca963eaa4e04c105b938bd0199ff080e04515ac1cac7",
+          "bytes": 516
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Owner request 29 November to free VM space for Claude; existing controller clean only after recorded preservation review"
+    },
+    "e5-250ma-nandx-ab0-preflight-compile-20261129t210625z-aac4": {
+      "version": 1,
+      "job": "e5-250ma-nandx-ab0-preflight-compile-20261129t210625z-aac4",
+      "observed-status": "failed",
+      "target": "e5-250ma",
+      "source": {
+        "branch": "codex/e5-ppe-dsa-readiness",
+        "commit": "721b06e571000b2e092acb56e72e21e0b9a45eeb",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+        },
+        "tree": "43ab589b76869b8f791f63d209bf3ae9ca95b408"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 96869,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T211000Z",
+      "files": {
+        "e5-250ma-nandx-ab0-preflight-compile-20261129t210625z-aac4-console.log": {
+          "sha256": "90165acd5df8d9021805998c136917cd611408eec905e6bc5f3c26875138ce58",
+          "bytes": 851
+        },
+        "e5-250ma-nandx-ab0-preflight-compile-20261129t210625z-aac4-controller.tar.zst": {
+          "sha256": "6265407dc4ee1531028b8027619a7f41b1005d2ee5a7aa4f91465470ff33bc85",
+          "bytes": 8519
+        },
+        "e5-250ma-nandx-ab0-preflight-compile-20261129t210625z-aac4-guest.tar.zst": {
+          "sha256": "0725e64725896a9b344d6f0a78981343b13889e8408d68d78f3e163fbf22e1d9",
+          "bytes": 246879982
+        },
+        "e5-250ma-nandx-ab0-preflight-compile-20261129t210625z-aac4-inventory.json": {
+          "sha256": "cacd00357593ca68c6ddfba026eafcbc51bdb53a02c23a582b0d09965ccb6c03",
+          "bytes": 19754948
+        },
+        "e5-250ma-nandx-ab0-preflight-compile-20261129t210625z-aac4-SHA256SUMS": {
+          "sha256": "9126064353fa086d1406796c7cc1424f7cfbb3bd093bbeb61eba39ff46a0f463",
+          "bytes": 560
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Owner request 29 November to free VM space for Claude; existing controller clean only after recorded preservation review"
+    }
+  },
+  "decision": "Authorize existing controller named cleanup of these two failed contexts only after this record is committed",
+  "authority": "Existing owner requests to reclaim unneeded kernel workspaces for Claude and delegated engineering authority; full private preservation independently verified first",
+  "existing-preservation-workflow-reused": true,
+  "one-off-scoped-script-sha256": "ee7328d3e58fca2e4d5dcff1b510be5a34469a53f6d724e72d0b462f09ab335c",
+  "WED-and-other-failed-workspaces-affected": false,
+  "active-jobs-artifacts-frozen-cohorts-affected": false,
+  "controller-cleanup-observed": false
+}

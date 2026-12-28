@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "base-product-source": "0b6947cfc8aaeb3786c9eb9631c2ac0d41feeed6",
+  "source-commit": "31a72537eb319e3b7694694890e35fae7dc95e16",
+  "branch": "refs/heads/codex/e5-candidate-5-5-distribution",
+  "metadata-source-commit": "2d473133435c8a01a9ec79c7f3d9bddd547e08fc",
+  "changed-paths": [
+    "devices/e5-250ma/combined-6-kernel.lock.json",
+    "devices/e5-250ma/distribution.toml",
+    "platform/kernel/common/features/profiles/e5-combined-6.json",
+    "platform/kernel/mt6890/cohorts/e5-combined-6.json",
+    "platform/kernel/mt6890/cohorts/e5-combined-native-6.json"
+  ],
+  "application-radio-and-distribution-code-unchanged": true,
+  "frozen-verifier-source-commits": [
+    "0e3c5f97b8f519658544021509d107e98ba35fa1",
+    "532613df570885c9535fde6eaea11656ac786749",
+    "581fc5f4346c6bed6873c45e6b0ec3fd3e477eb6",
+    "624d6683379e940d56691c06b60b752156bb9521",
+    "66f7dc687377f3b609340dd72b3b65478f516db6",
+    "88784fbcd762305151b91e1747ce719eb0f79fee",
+    "adeaad173e3e5d951a2dbf39fd163821e161e09a",
+    "b001cd1b641a955d44c9e1811744552334c26e6d"
+  ],
+  "cas-id": "superconsole-distribution-31a72537eb31",
+  "sha256": "0fbbd61981b85de7a3e7c63ad40ab5a83091cff4deb348d10101d9db46ec105a",
+  "bytes": 31581184,
+  "scope": "Firmware source preparation only; not installation or hardware acceptance",
+  "kernel-cohort": "e5-6.12.112-sc-combined.6",
+  "existing-compiler-toolchain-stage-reused": true,
+  "device-modified": false
+}

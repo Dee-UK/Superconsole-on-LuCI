@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "job": "y5-210mu-common-variant-20261127t164746z-b4e2",
+  "entries": 106530,
+  "all-archive-members-verified": true,
+  "guest-state-unchanged-after-cache": true,
+  "scope": "Exact engineering source/debug state, not a product/firmware input",
+  "files": {
+    "y5-lifecycle-engineering.json": {
+      "sha256": "3062e73f2627605763960a3b0d9e4a7ddfb6af39ea3a54911fb9743da5ecaae5",
+      "bytes": 18269057
+    },
+    "y5-lifecycle-engineering.tar.zst": {
+      "sha256": "e90f9a4324585530919590a7581e69b65a877d92c9a5939a3e57f5044ee6a7f9",
+      "bytes": 312952265
+    }
+  },
+  "observed-date": "2026-11-27",
+  "source-commit": "659caacf11a05e28d6be7b48ef650f8d316971f9",
+  "independent-nas-sha256-verification": true,
+  "cache-cas-id": "y5-lifecycle-engineering-state-v1",
+  "inventory-cas-id": "y5-lifecycle-engineering-inventory-v1",
+  "preserved-paths": [
+    "work/source/linux",
+    "work/output",
+    "work/product-bootstrap.cpio"
+  ],
+  "omitted-generated-link": "output/source -> /work/source/linux",
+  "remaining-workspace-coverage": "Other inputs pinned by immutable job CAS; DT/config/features/bootstrap receipts in independent release archive; no manual edits",
+  "release-condition": "Official unpin after repository integration; controller independent NAS verification remains authoritative",
+  "failed-or-active-workspaces-affected": false
+}

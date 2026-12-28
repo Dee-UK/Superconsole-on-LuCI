@@ -1,0 +1,670 @@
+{
+ "observed_at": 1795700000,
+ "rat_mode": "SA",
+ "connection": "registered",
+ "operator": {
+  "plmn": "00101",
+  "name": "Test Network"
+ },
+ "serving_cell_id": {
+  "kind": "gNB",
+  "value": 123456,
+  "cell": 3
+ },
+ "tac": 4660,
+ "serving": [
+  {
+   "role": "pcc",
+   "rat": "NR",
+   "band": "n78",
+   "duplex": "TDD",
+   "identity": {
+    "plmn": {
+     "plmn": "00101"
+    },
+    "pci": 505,
+    "cell_id": {
+     "kind": "gNB",
+     "value": 1234567,
+     "cell": 1,
+     "nci_or_eci": 5056499713,
+     "gnb_id_bits": 22
+    }
+   },
+   "channel": {
+    "dl": {
+     "kind": "NR-ARFCN",
+     "value": 636666
+    },
+    "ul": {
+     "kind": "NR-ARFCN",
+     "value": 636666
+    }
+   },
+   "bandwidth": {
+    "dl": {
+     "value": 100,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "MIPC_CELL_BAND_BANDWIDTH",
+     "method": "reported"
+    },
+    "ul": {
+     "value": 100,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "MIPC_CELL_BAND_BANDWIDTH",
+     "method": "reported"
+    }
+   },
+   "configuration": {
+    "state": "configured",
+    "source": "EDMFAPP 6,4"
+   },
+   "activation": {
+    "state": "primary",
+    "code": null,
+    "source": "EDMFAPP 6,4"
+   },
+   "rf": {
+    "rsrp": {
+     "value": -95.0,
+     "unit": "dBm",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "method": "reported"
+    },
+    "rsrq": {
+     "value": -11.0,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "sinr": {
+     "value": 9.5,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "rssi": {
+     "value": -66.0,
+     "unit": "dBm",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "rx_paths": [
+     {
+      "rx": 0,
+      "rsrp": {
+       "value": -90.0,
+       "unit": "dBm",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "rsrq": {
+       "value": -10.5,
+       "unit": "dB",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "sinr": {
+       "value": 14.0,
+       "unit": "dB",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "rssi": {
+       "value": -60.0,
+       "unit": "dBm",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      }
+     },
+     {
+      "rx": 1,
+      "rsrp": {
+       "value": -91.0,
+       "unit": "dBm",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "rsrq": {
+       "value": -10.5,
+       "unit": "dB",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "sinr": {
+       "value": 13.0,
+       "unit": "dB",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "rssi": {
+       "value": -60.0,
+       "unit": "dBm",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      }
+     },
+     {
+      "rx": 2,
+      "rsrp": {
+       "value": -92.0,
+       "unit": "dBm",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "rsrq": {
+       "value": -10.5,
+       "unit": "dB",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "sinr": {
+       "value": 12.0,
+       "unit": "dB",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "rssi": {
+       "value": -60.0,
+       "unit": "dBm",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      }
+     },
+     {
+      "rx": 3,
+      "rsrp": {
+       "value": -93.0,
+       "unit": "dBm",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "rsrq": {
+       "value": -10.5,
+       "unit": "dB",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "sinr": {
+       "value": 11.0,
+       "unit": "dB",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "rssi": {
+       "value": -60.0,
+       "unit": "dBm",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      }
+     }
+    ]
+   },
+   "scheduling": {
+    "state": "observed",
+    "source": "EDMFAPP 6,9",
+    "observed_at": 1795700000,
+    "downlink_tbs": {
+     "value": 4200,
+     "unit": "bytes_per_ms",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,9",
+     "method": "reported"
+    },
+    "uplink_tbs": {
+     "value": 300,
+     "unit": "bytes_per_ms",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,9",
+     "method": "reported"
+    }
+   },
+   "traffic": {
+    "state": "unknown"
+   },
+   "contribution": {
+    "state": "evidenced",
+    "basis": [
+     "scheduling"
+    ]
+   },
+   "mimo": {
+    "dl": {
+     "configured_layers": {
+      "value": 4,
+      "unit": "layers",
+      "validity": "valid",
+      "observed_at": 1795700000,
+      "source": "MIPC config",
+      "method": "reported"
+     },
+     "negotiated_layers": {
+      "value": 4,
+      "unit": "layers",
+      "validity": "valid",
+      "observed_at": 1795700000,
+      "source": "EDMFAPP 6,9",
+      "method": "reported"
+     },
+     "rank": {
+      "value": 3,
+      "unit": "layers",
+      "validity": "valid",
+      "observed_at": 1795700000,
+      "source": "EDMFAPP 6,9",
+      "method": "reported"
+     }
+    },
+    "ul": {
+     "configured_layers": {
+      "value": 2,
+      "unit": "layers",
+      "validity": "valid",
+      "observed_at": 1795700000,
+      "source": "MIPC config",
+      "method": "reported"
+     },
+     "negotiated_layers": {
+      "value": 1,
+      "unit": "layers",
+      "validity": "valid",
+      "observed_at": 1795700000,
+      "source": "EDMFAPP 6,9",
+      "method": "reported"
+     }
+    }
+   },
+   "phy": {
+    "mod_dl": "256QAM",
+    "mod_ul": "64QAM",
+    "mcs_dl": {
+     "value": 22,
+     "unit": "count",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,9",
+     "method": "reported"
+    }
+   }
+  }
+ ],
+ "carriers": [
+  {
+   "role": "pcc",
+   "rat": "NR",
+   "band": "n78",
+   "duplex": "TDD",
+   "identity": {
+    "plmn": {
+     "plmn": "00101"
+    },
+    "pci": 505,
+    "cell_id": {
+     "kind": "gNB",
+     "value": 1234567,
+     "cell": 1,
+     "nci_or_eci": 5056499713,
+     "gnb_id_bits": 22
+    }
+   },
+   "channel": {
+    "dl": {
+     "kind": "NR-ARFCN",
+     "value": 636666
+    },
+    "ul": {
+     "kind": "NR-ARFCN",
+     "value": 636666
+    }
+   },
+   "bandwidth": {
+    "dl": {
+     "value": 100,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "MIPC_CELL_BAND_BANDWIDTH",
+     "method": "reported"
+    },
+    "ul": {
+     "value": 100,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "MIPC_CELL_BAND_BANDWIDTH",
+     "method": "reported"
+    }
+   },
+   "configuration": {
+    "state": "configured",
+    "source": "EDMFAPP 6,4"
+   },
+   "activation": {
+    "state": "primary",
+    "code": null,
+    "source": "EDMFAPP 6,4"
+   },
+   "rf": {
+    "rsrp": {
+     "value": -95.0,
+     "unit": "dBm",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "method": "reported"
+    },
+    "rsrq": {
+     "value": -11.0,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "sinr": {
+     "value": 9.5,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "rssi": {
+     "value": -66.0,
+     "unit": "dBm",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,4",
+     "method": "reported"
+    },
+    "rx_paths": [
+     {
+      "rx": 0,
+      "rsrp": {
+       "value": -90.0,
+       "unit": "dBm",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "rsrq": {
+       "value": -10.5,
+       "unit": "dB",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "sinr": {
+       "value": 14.0,
+       "unit": "dB",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "rssi": {
+       "value": -60.0,
+       "unit": "dBm",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      }
+     },
+     {
+      "rx": 1,
+      "rsrp": {
+       "value": -91.0,
+       "unit": "dBm",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "rsrq": {
+       "value": -10.5,
+       "unit": "dB",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "sinr": {
+       "value": 13.0,
+       "unit": "dB",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "rssi": {
+       "value": -60.0,
+       "unit": "dBm",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      }
+     },
+     {
+      "rx": 2,
+      "rsrp": {
+       "value": -92.0,
+       "unit": "dBm",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "rsrq": {
+       "value": -10.5,
+       "unit": "dB",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "sinr": {
+       "value": 12.0,
+       "unit": "dB",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "rssi": {
+       "value": -60.0,
+       "unit": "dBm",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      }
+     },
+     {
+      "rx": 3,
+      "rsrp": {
+       "value": -93.0,
+       "unit": "dBm",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "rsrq": {
+       "value": -10.5,
+       "unit": "dB",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "sinr": {
+       "value": 11.0,
+       "unit": "dB",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      },
+      "rssi": {
+       "value": -60.0,
+       "unit": "dBm",
+       "validity": "valid",
+       "observed_at": 1795700000,
+       "source": "EDMFAPP 6,4",
+       "method": "reported"
+      }
+     }
+    ]
+   },
+   "scheduling": {
+    "state": "observed",
+    "source": "EDMFAPP 6,9",
+    "observed_at": 1795700000,
+    "downlink_tbs": {
+     "value": 4200,
+     "unit": "bytes_per_ms",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,9",
+     "method": "reported"
+    },
+    "uplink_tbs": {
+     "value": 300,
+     "unit": "bytes_per_ms",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,9",
+     "method": "reported"
+    }
+   },
+   "traffic": {
+    "state": "unknown"
+   },
+   "contribution": {
+    "state": "evidenced",
+    "basis": [
+     "scheduling"
+    ]
+   },
+   "mimo": {
+    "dl": {
+     "configured_layers": {
+      "value": 4,
+      "unit": "layers",
+      "validity": "valid",
+      "observed_at": 1795700000,
+      "source": "MIPC config",
+      "method": "reported"
+     },
+     "negotiated_layers": {
+      "value": 4,
+      "unit": "layers",
+      "validity": "valid",
+      "observed_at": 1795700000,
+      "source": "EDMFAPP 6,9",
+      "method": "reported"
+     },
+     "rank": {
+      "value": 3,
+      "unit": "layers",
+      "validity": "valid",
+      "observed_at": 1795700000,
+      "source": "EDMFAPP 6,9",
+      "method": "reported"
+     }
+    },
+    "ul": {
+     "configured_layers": {
+      "value": 2,
+      "unit": "layers",
+      "validity": "valid",
+      "observed_at": 1795700000,
+      "source": "MIPC config",
+      "method": "reported"
+     },
+     "negotiated_layers": {
+      "value": 1,
+      "unit": "layers",
+      "validity": "valid",
+      "observed_at": 1795700000,
+      "source": "EDMFAPP 6,9",
+      "method": "reported"
+     }
+    }
+   },
+   "phy": {
+    "mod_dl": "256QAM",
+    "mod_ul": "64QAM",
+    "mcs_dl": {
+     "value": 22,
+     "unit": "count",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "EDMFAPP 6,9",
+     "method": "reported"
+    }
+   }
+  }
+ ],
+ "aggregation": {
+  "configured_count": 1,
+  "contributing_count": 1,
+  "useful_aggregation": false,
+  "basis": [],
+  "rf_validated_count": 0
+ },
+ "phy_sampled": true,
+ "sources": [
+  "MIPC_NW_GET_PS",
+  "EDMFAPP 6,4",
+  "EDMFAPP 6,9"
+ ]
+}

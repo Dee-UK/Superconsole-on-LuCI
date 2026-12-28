@@ -1,0 +1,28 @@
+{
+  "record": "ER701 heritage modem owner identity (metadata only)",
+  "date": "2026-12-05T11:10Z",
+  "session": "nsmith1979 / ER701 - nsmith1979/er701-bringup (Claude session)",
+  "label": "observed: read-only check on nsmith1979's unit, running heritage slot B; no binary content copied",
+  "running-owner": {
+    "path": "/usr/libexec/er701-modem-private",
+    "bytes": 139640,
+    "sha256": "313cb485518df2928855055517c5a894a3d6bc435eff458926d3e57f4b925ebb",
+    "elf": "ELF64 LE, e_type 2 (ET_EXEC), e_machine 0xb7 (aarch64)",
+    "interpreter-string": false,
+    "go-buildinfo": false,
+    "compiler-ident": "GCC: (GNU) 15.2.0",
+    "processes": 2
+  },
+  "pre-update-copy": {
+    "path": "/etc/er701-normal-operation/before-modem-private",
+    "bytes": 491840,
+    "sha256": "d6695df660b1da00b3a2a1b0ac2a5dd5aeda2ce2551334b4f8ec908507576d43",
+    "elf": "ELF64 LE, e_type 3 (ET_DYN, static-pie), e_machine 0xb7",
+    "interpreter-string": false,
+    "go-buildinfo": false,
+    "compiler-ident": "GCC: (Alpine 15.2.0) 15.2.0"
+  },
+  "comparison": "neither digest matches the heritage core6 C initializer prefix c1f939af2a076f0b quoted by the T830 port session (issue #5, 7436947565)",
+  "inference": "the running owner is a static C build (no Go build-info), produced by a GNU GCC 15.2.0 toolchain, not the Alpine toolchain of the pre-update copy; the earlier 'Go components' are other heritage binaries (er701-cellular-control, update), not the owner",
+  "unverified": "which heritage commit/receipt produced 313cb485...; build-id note not read (no readelf on the unit)"
+}

@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "work-packet": "B-KRN-08",
+  "stage": 1,
+  "scope": "Compiler and offline evidence only; stage2 E5 hardware qualification/migration is separate and unauthorized",
+  "reference": "e5-6.12.112-sc-integration.4 remains immutable swconfig default",
+  "compiled-candidates": [
+    {
+      "job": "e5-250ma-dsa-e5-20261127t144835z-7c88",
+      "status-observed": "succeeded",
+      "source": {
+        "branch": "codex/b-krn-01-inputs",
+        "commit": "6a966107463102ec68959c1923d9b4b64dd1cf1a",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+        },
+        "tree": "b6337dfdd04d00721b58c70aca4f9005624783d8"
+      },
+      "archive-host": "sc-archive",
+      "archive-path": "/srv/superconsole/releases/e5-250ma/e5-250ma-dsa-e5-20261127t144835z-7c88",
+      "archive-manifest-sha256": "eee605502a3e473556049939d69e2f7ff93d44c58b72073d04c994faf6bb0640",
+      "artifact-count": 40,
+      "module-count": 60,
+      "matching-versioned-imports": 3313,
+      "module-cohort-sha256": "714cc15415a73d9a400af363e81116af825fe0f60e79750845f073c9da341bab",
+      "independent-scbuild-verify-observed": true,
+      "workspace-pinned-observed": true,
+      "limitation": "Earlier compiler candidate lacks later RX checksum-trust/GDMA offload correction; do not promote to final runtime cohort."
+    },
+    {
+      "job": "e5-250ma-dsa-e5-20261127t145706z-b32a",
+      "status-observed": "succeeded",
+      "source": {
+        "branch": "codex/b-krn-01-inputs",
+        "commit": "9afff67aa19bd433b0137b5a27a4195a3cf0f5d8",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+        },
+        "tree": "745fd5e695f3e4561084f4949a43b35b831ff6be"
+      },
+      "archive-host": "sc-archive",
+      "archive-path": "/srv/superconsole/releases/e5-250ma/e5-250ma-dsa-e5-20261127t145706z-b32a",
+      "archive-manifest-sha256": "cca25d2e0f2482b0019c0ce9c00f4bf9beeb6772cb495d4bac6a5e86a546a09b",
+      "artifact-count": 40,
+      "module-count": 60,
+      "matching-versioned-imports": 3313,
+      "module-cohort-sha256": "b8858c7d2e5a51ac61dfbad19ab1f7eddc6f32f974f58085ace54cea9589cf59",
+      "independent-scbuild-verify-observed": true,
+      "workspace-pinned-observed": true,
+      "limitation": "Earlier compiler candidate lacks later RX checksum-trust/GDMA offload correction; do not promote to final runtime cohort."
+    }
+  ],
+  "successor": {
+    "job": "e5-250ma-dsa-e5-20261127t153128z-34de",
+    "source-commit": "d0bdff98df2635adb0c4d9dd9848e53b1b147c85",
+    "recipe-cas": "mt6890-native-dsa-tools-v13",
+    "recipe-sha256": "3bb0332e59be90b36d546ec336b22ccea070cab7c0d32d523a5de0dd35fa3bfe",
+    "status-observed": "running",
+    "workspace-retention": "profile retain_workspace=true",
+    "purpose": "Compile final RX software checksum ownership correction, native reset timing and expanded feature contract"
+  },
+  "software-gate": {
+    "job": "e5-250ma-dsa-checks-20261127t153136z-16d5",
+    "status-observed": "queued; existing scheduler capacity, no interruption"
+  },
+  "hardware-qualified": false,
+  "deployment-authorized": false
+}

@@ -1,0 +1,261 @@
+{
+ "schema": 1,
+ "package": "superconsole-t750-backend",
+ "heritage": {
+  "repository": "Dee-UK/luci-superconsole",
+  "branch": "codex/mt6890-e5-reconcile",
+  "commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+  "record": "docs/mt6890-e5-reconcile/development/E5-CELLULAR-PACKET.md (C4; persistent94, live on the E5 26 Nov 2026)"
+ },
+ "installed_on_persistent94": "six Lua modules byte-identical to the installed luci-app-superconsole 0.3.42-r36; radio_runtime.lua differs by one build-time line gating on the heritage image_owner selection (superconsole-e5-platform), which the common product replaces with the capability file and radiod",
+ "changes": [
+  {"file": "lua/superconsole/cellular.lua", "why": "Use the selected cellular interface for T750 connection state and APN handling (5b88a5b4)."},
+  {"file": "lua/superconsole/cellular_activate.lua", "why": "Use the selected cellular interface for T750 connection state and APN handling (5b88a5b4)."},
+  {"file": "lua/superconsole/cellular_profiles.lua", "why": "Use the selected cellular interface for T750 connection state and APN handling (5b88a5b4)."},
+  {"file": "lua/superconsole/cellular_wan.lua", "why": "Use the selected cellular interface for T750 connection state and APN handling (5b88a5b4)."},
+  {"file": "lua/superconsole/radio_runtime.lua", "why": "Use the selected cellular interface for T750 connection state and APN handling (5b88a5b4)."},
+  {
+   "file": "libexec/radio-job",
+   "why": "Commit staged whitelist state when the platform runtime owns volatile modem storage."
+  },
+  {"file": "src/radio-profile.h", "why": "Require exactly one SDK profile at compile time. Keep both installed ABI identities."},
+  {"file": "lua/superconsole/radio.lua", "why": "Use the same SDK profile table for snapshot normalization and runtime checks."},
+  {"file": "lua/superconsole/radio_runtime.lua", "why": "Reuse the profile table exported by radio.lua. Refresh cached negative registration after cellular WAN startup and refresh observations after a wall-clock step, retaining the runtime API."},
+  {
+   "file": "lua/superconsole/radio_control.lua",
+   "why": "scanPlan: a Standard (sdk) request uses the native MIPC scanner only where its library is at the verified Y5 path; on the E5 profile it stays the SDK scan (the engine refuses native there). Found by the acceptance write round, 30 Nov 2026."
+  },
+  {
+   "file": "lua/superconsole/cellular_wan.lua",
+   "why": "the common netifd 'cellular' protocol is a managed WAN handler (routed; APN from the SIM when none is saved), as e5cell was; its proto accepts the heritage APN option names."
+  },
+  {
+   "file": "lua/superconsole/radio_control.lua",
+   "why": "Native syslog lifecycle events for existing asynchronous radio jobs; record bounded identifiers and outcomes without request bodies or private modem replies. Owner requested operation failure visibility after candidate5.3 trial."
+  },
+  {
+   "file": "libexec/radio-job",
+   "why": "Native syslog lifecycle events for existing asynchronous radio jobs; record bounded identifiers and outcomes without request bodies or private modem replies. Owner requested operation failure visibility after candidate5.3 trial."
+  },
+  {
+   "file": "libexec/radio-job",
+   "why": "B-RAD-09: separate permitted RAT and SA/NSA policy through the existing single-owner SDK worker; complete readback, stale-state checks and rollback. Legacy numeric RAT-only clients preserve the independent policy."
+  },
+  {
+   "file": "lua/superconsole/radio_control.lua",
+   "why": "B-RAD-09: separate permitted RAT and SA/NSA policy through the existing single-owner SDK worker; complete readback, stale-state checks and rollback. Legacy numeric RAT-only clients preserve the independent policy."
+  },
+  {
+   "file": "src/radio-config.c",
+   "why": "B-RAD-09: separate permitted RAT and SA/NSA policy through the existing single-owner SDK worker; complete readback, stale-state checks and rollback. Legacy numeric RAT-only clients preserve the independent policy."
+  },
+  {
+   "file": "lua/superconsole/radio_detail.lua",
+   "why": "Decode fresh named carrier snapshots with the shared MediaTek decoder. Empty topology skips unassignable detail queries and the decoder process."
+  },
+  {
+   "file": "lua/superconsole/radio_status.lua",
+   "why": "Consume the scheduled rates supplied by the common decoder."
+  },
+  {
+   "file": "lua/superconsole/radio_detail.lua",
+   "why": "Use native Nixio pipe write with partial-write handling; deployed OpenWrt Nixio has no writeall method."
+  },
+  {
+   "file": "lua/superconsole/radio_detail.lua",
+   "why": "Owner-requested temporary common cellular observations: reuse the accepted fixed read transport, gate, lock and shared decoder for non-resetting snapshot reports."
+  },
+  {
+   "file": "lua/superconsole/radio_exploration.lua",
+   "why": "Owner-requested temporary common cellular observations: reuse the accepted fixed read transport, gate, lock and shared decoder for non-resetting snapshot reports."
+  },
+  {
+   "file": "lua/superconsole/cellular.lua",
+   "why": "Read native cellular auth/pdptype options and the existing owner session by netifd opaque ID; label accepted session APN separately from a network-reported APN. No new modem query or writer."
+  },
+  {
+   "file": "src/radio-snapshot.c",
+   "why": "Read the SDK denial reason only for a denied registration."
+  },
+  {
+   "file": "lua/superconsole/radio.lua",
+   "why": "Distinguish registration denial and searching from no service."
+  },
+  {
+   "file": "lua/superconsole/radio_detail.lua",
+   "why": "Preserve the reported best SSB beam for the matching NR carrier."
+  },
+  {
+   "file": "lua/superconsole/radio_status.lua",
+   "why": "Expose the provider denial reason and measured NR beam in the shared status payload."
+  },
+  {
+   "file": "lua/superconsole/cellular_wan.lua",
+   "why": "Share the existing session lookup and require a connected owner matching the WAN session and interface."
+  },
+  {
+   "file": "lua/superconsole/cellular.lua",
+   "why": "Use the same WAN observation for status and the starting profile. Report selection independently of stored profiles."
+  },
+  {
+   "file": "lua/superconsole/cellular_profiles.lua",
+   "why": "Use the active APN when netifd supplies only a session ID and map configured cellular options to profile values."
+  },
+  {
+   "file": "lua/superconsole/cellular_roaming.lua",
+   "why": "Report the observed modem filter separately from the saved roaming policy."
+  }
+ ],
+ "files": {
+  "config/superconsole_cellular": {
+   "sha256": "5287cf39df02fa83c02627011340403b6323eee0b04572a7c1521cd79429f5d6",
+   "heritage_path": "packages/luci-app-superconsole/root/etc/config/superconsole_cellular"
+  },
+  "libexec/cellular-activate": {
+   "sha256": "69b7aa9545fdc0f14a98c05bed82784aad105e3ed8e057a3486920e03a41c41d",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/libexec/superconsole/cellular-activate"
+  },
+  "libexec/radio-job": {
+   "sha256": "7ffbbd7aa25e1cb9bb615092c076cb9238204d34bcc6074c9c15e536c86cb9f1",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/libexec/superconsole/radio-job"
+  },
+  "lua/superconsole/at.lua": {
+   "sha256": "4ff6dfe221f767c45245ad3c649ace5cd9aa04e4381f8866b90d94ec1d02f721",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/at.lua"
+  },
+  "lua/superconsole/cellular.lua": {
+   "sha256": "ec68ebb21d86503706e7558434773e6c43f1109ed0be8fafabccdd21304edc48",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/cellular.lua"
+  },
+  "lua/superconsole/cellular_activate.lua": {
+   "sha256": "4cf9078f44f4d7c8b0143119a10474ababc3b611d4182e5d24914de6b5e67de2",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/cellular_activate.lua"
+  },
+  "lua/superconsole/cellular_profiles.lua": {
+   "sha256": "e2bc49fded42fecc723dfb40b99ffa16022c1242889a6359f9b6bb371f768cb1",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/cellular_profiles.lua"
+  },
+  "lua/superconsole/cellular_roaming.lua": {
+   "sha256": "1d7a58f2e44938f9e4900777a1ba41483da7c196de2323a9d002e26062584cc7",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/cellular_roaming.lua"
+  },
+  "lua/superconsole/cellular_wan.lua": {
+   "sha256": "ceca0f4717082141b955a9cffbea31603887c77150c393b9ef49bd8cee5918e8",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/cellular_wan.lua"
+  },
+  "lua/superconsole/messages.lua": {
+   "sha256": "fb2ab8f864f83eb4dcf8f09f723a01cd2272b4fae7d2553cc82353614dbf4ba5",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/messages.lua"
+  },
+  "lua/superconsole/messages_archive.lua": {
+   "sha256": "3755cc66c17f4b83aa37fd8df5cf139e0fc8f45eca95c3722870a21d56e419ff",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/messages_archive.lua"
+  },
+  "lua/superconsole/messages_conversations.lua": {
+   "sha256": "e52ab9d31f4b2b244f8f33f36d21e5c3432455eae4078255986d716f19f5dcf4",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/messages_conversations.lua"
+  },
+  "lua/superconsole/messages_history.lua": {
+   "sha256": "a6f887878027c8c2a74f1bc4c597afdd727c753607193c2d9629eb671641e4c4",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/messages_history.lua"
+  },
+  "lua/superconsole/messages_modem.lua": {
+   "sha256": "b9ca70d315daea8ab75c5fd199beec80e7405a5e634a534079a896970e5b3ecc",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/messages_modem.lua"
+  },
+  "lua/superconsole/messages_write.lua": {
+   "sha256": "1cad816cb090d8f956e388c9f59abf0ba65038455fd4991c105f4c2e337e4964",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/messages_write.lua"
+  },
+  "lua/superconsole/radio.lua": {
+   "sha256": "8a74ae2db0ff1bc2530e0baa003f5abd5f82051a3ce2e23b6940a164bac993f6",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/radio.lua"
+  },
+  "lua/superconsole/radio_control.lua": {
+   "sha256": "f0a3cce19ccdcdd91a4f8614715583ff01eab5ce5c280dd7dfbd2aaa9dc01db5",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/radio_control.lua"
+  },
+  "lua/superconsole/radio_detail.lua": {
+   "sha256": "04ec4f055ccd250ca4dbd1dc0029a7425aec08b88bf77c0d4812bf7ed0e68c03",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/radio_detail.lua"
+  },
+  "lua/superconsole/radio_lock.lua": {
+   "sha256": "dbb5f57cf63a6bd9fb981844a8d27ef4876a1f6a7c065c4e561c630e731b26ec",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/radio_lock.lua"
+  },
+  "lua/superconsole/radio_runtime.lua": {
+   "sha256": "9d020b08567679bfdd633a04e63eb8e697be1034b1069b2f78311b1b906568cd",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/radio_runtime.lua"
+  },
+  "lua/superconsole/radio_status.lua": {
+   "sha256": "9657bbc02fc3243d397610e13cfc9359777b06c9f1d733a7d5003f21f6304c25",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/radio_status.lua"
+  },
+  "lua/superconsole/sms_pdu.lua": {
+   "sha256": "cdcf4cf1da136b8d636cb61cd13b7dd66877441338244e90d4d44305a339c9eb",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/sms_pdu.lua"
+  },
+  "rpcd/superconsole.at": {
+   "sha256": "6e958cad3ee60ca87cb31022103efada7bcda7d443938e0347533a8427131cd3",
+   "heritage_path": "packages/luci-app-superconsole/root/usr/libexec/rpcd/superconsole.at"
+  },
+  "src/band-packet.h": {
+   "sha256": "9ff519eeb95fa5d9b9200835c41ce50921c8c6dd0e859dd803202d5921163ba9",
+   "heritage_path": "device/radio/band-packet.h"
+  },
+  "src/cellular-ia.c": {
+   "sha256": "4413a6e76d74114cbb16fb7128b2c1083659d84378b3177c17ddeed6a4553f9f",
+   "heritage_path": "device/radio/cellular-ia.c"
+  },
+  "src/cellular-roaming.c": {
+   "sha256": "39eae36d0fbc665e27a44289b1a20b323e19ffbae42d30e1abcfb766029357bc",
+   "heritage_path": "device/radio/cellular-roaming.c"
+  },
+  "src/cellular-sdk.c": {
+   "sha256": "b2eacfb5f4ea790d7d81249f6f6026a94bf96b9e06ed8ca371085d16c9f1a8cf",
+   "heritage_path": "device/radio/cellular-sdk.c"
+  },
+  "src/radio-config.c": {
+   "sha256": "bbd03e73f3f1c7abb6cb27530702fdd7902f2a5e68c1fcbf04e6d851359d70bf",
+   "heritage_path": "device/radio/radio-config.c"
+  },
+  "src/radio-flock.c": {
+   "sha256": "9e54308cf8081e82cb50b08f2147027fde72e279218c8001d1b5dd97c56960a1",
+   "heritage_path": "device/y5-radio-lock/radio-flock.c"
+  },
+  "src/radio-profile.h": {
+   "sha256": "0d2a1332a9d243452cb13afd0f77d069290a6477583f53516b4d5196c9ca121d",
+   "heritage_path": "device/radio/radio-profile.h"
+  },
+  "src/radio-snapshot.c": {
+   "sha256": "e9612117a8c4a50f78a130f66fa871390ac6d9aeedeaeecee1bdeb32522bbae8",
+   "heritage_path": "device/radio/radio-snapshot.c"
+  },
+  "src/sms-read-gate.h": {
+   "sha256": "a6394affa1d63ba1f075bc43896cae94f3cd0f80039a2228ec1017d3fd577a4f",
+   "heritage_path": "device/radio/sms-read-gate.h"
+  },
+  "src/sms-read.c": {
+   "sha256": "3b7512519a2b0bea120a3ba805c397c5462cf95b063e3b7677bf40c3b4cea5b5",
+   "heritage_path": "device/radio/sms-read.c"
+  },
+  "src/sms-write.c": {
+   "sha256": "6852641b6145844585dc0ca77f33bb7fbeae0a443c68af68d335974ec3e570be",
+   "heritage_path": "device/radio/sms-write.c"
+  },
+  "lua/superconsole/radio_modes.lua": {
+   "sha256": "36f0b5bbb999889230cd3dcfe9af002428d528d7feab1114eb8608917d988c3a",
+   "origin": "SuperConsole original implementation, 1 December2026",
+   "evidence": "qualification/openwrt/T750-SA-NSA-POLICY.md; preserved SDK ABI and native fault-injection qualification"
+  },
+  "src/radio-policy.h": {
+   "sha256": "0b2f349501e2046d21beb77a267094dfa642c3d3d33364cf8f78a3e213f4050d",
+   "origin": "SuperConsole original implementation, 1 December2026",
+   "evidence": "qualification/openwrt/T750-SA-NSA-POLICY.md; preserved SDK ABI and native fault-injection qualification"
+  },
+  "lua/superconsole/radio_exploration.lua": {
+   "origin": "SuperConsole common product; not inherited vendor code",
+   "sha256": "83986d49d8a7f075b49c7b0a02a976c157cfea4be5d9f35a353a7ac9dba1dcbe"
+  }
+ }
+}

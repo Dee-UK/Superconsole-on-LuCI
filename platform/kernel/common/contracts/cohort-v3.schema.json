@@ -1,0 +1,641 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kernel cohort v3: frozen assembly input and independent runtime image admission",
+  "type": "object",
+  "required": [
+    "contract-version",
+    "cohort-id",
+    "integration-scope",
+    "build",
+    "profile",
+    "kernel-release",
+    "artifacts",
+    "device-tree",
+    "boot",
+    "storage",
+    "runtime-dependencies",
+    "capabilities",
+    "qualification",
+    "features",
+    "assembly"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract-version": {
+      "const": 3
+    },
+    "cohort-id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._+-]*$"
+    },
+    "integration-scope": {
+      "enum": [
+        "module-packaging",
+        "firmware-assembly"
+      ]
+    },
+    "build": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "profile": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "kernel-release": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifacts": {
+      "type": "object",
+      "required": [
+        "Image.gz",
+        "kernel.config",
+        "kernel.release",
+        "Module.symvers",
+        "modules.tar.gz",
+        "module-cohort.json",
+        "modules.order",
+        "modules.builtin",
+        "modules.builtin.modinfo"
+      ],
+      "propertyNames": {
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._+-]*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "device-tree": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "boot": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "storage": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "runtime-dependencies": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "capabilities": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "qualification": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "published-target": {
+          "enum": [
+            "release",
+            "platform-alpha"
+          ],
+          "description": "Optional additive scope declaration. Structural publication uses this target; firmware consumers still default to full release and must explicitly request Platform Alpha."
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "required": [
+        "schema",
+        "device",
+        "soc",
+        "kernel-release",
+        "features",
+        "config-sha256",
+        "module-cohort-sha256"
+      ],
+      "properties": {
+        "features": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/feature-provider-selection"
+          }
+        },
+        "board-contracts": {
+          "type": "object",
+          "properties": {
+            "hardware-identity": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/hardware-identity-v1"
+                },
+                {
+                  "$ref": "hardware-identity-v2.schema.json"
+                }
+              ]
+            },
+            "wireless-calibration": {
+              "$ref": "wireless-calibration-v1.schema.json"
+            },
+            "ethernet-switching": {
+              "type": "object",
+              "properties": {
+                "native-topology": {
+                  "type": "object",
+                  "required": [
+                    "version",
+                    "conduit-interface"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "version": {
+                      "const": 1
+                    },
+                    "conduit-interface": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9_.:-]{1,15}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "assembly": {
+      "type": "object",
+      "required": [
+        "version",
+        "stage",
+        "frozen",
+        "freeze-id",
+        "binary-source-cohort",
+        "binary-artifacts",
+        "features-artifact",
+        "profile-artifact",
+        "firmware-inventory-artifact",
+        "firmware-inventory-lock-artifact",
+        "bootstrap-artifact",
+        "embedded-bootstrap-artifact",
+        "kernel-identity-artifact",
+        "kernel-notes-artifact",
+        "consumer-contracts",
+        "required-runtime-checks",
+        "runtime-image-admission-required",
+        "hardware-qualified",
+        "deployment-authorised"
+      ],
+      "properties": {
+        "version": {
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "stage": {
+          "const": "kernel-input"
+        },
+        "frozen": {
+          "const": true
+        },
+        "runtime-image-admission-required": {
+          "const": true
+        },
+        "hardware-qualified": {
+          "const": false
+        },
+        "deployment-authorised": {
+          "const": false
+        },
+        "freeze-id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binary-source-cohort": {
+          "type": "string",
+          "minLength": 1
+        },
+        "features-artifact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "profile-artifact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "firmware-inventory-artifact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "firmware-inventory-lock-artifact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bootstrap-artifact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "embedded-bootstrap-artifact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kernel-identity-artifact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kernel-notes-artifact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binary-artifacts": {
+          "type": "object",
+          "required": [
+            "Image.gz",
+            "kernel.config",
+            "Module.symvers",
+            "modules.tar.gz",
+            "features.json"
+          ],
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "consumer-contracts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "hardware-identity",
+            "wireless-calibration",
+            "wireless-firmware"
+          ],
+          "properties": {
+            "hardware-identity": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "wireless-calibration": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "wireless-firmware": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "ethernet-switch": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "required-runtime-checks": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 11,
+          "maxItems": 13,
+          "items": {
+            "enum": [
+              "calibration-chip-and-factory-mac",
+              "calibration-exact-size",
+              "calibration-missing-invalid-refused",
+              "calibration-precal-policy",
+              "factory-read-only",
+              "identity-collisions-observable",
+              "identity-existing-uci-preserved",
+              "identity-stable-physical-roles",
+              "kernel-notes-consumer-checked",
+              "native-fstools-contract-checked",
+              "switch-dsa-native-topology",
+              "switch-dsa-physical-identity",
+              "virtual-cellular-unchanged"
+            ]
+          }
+        },
+        "boot-memory-artifact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "feature-runtime-checks": {
+          "type": "object",
+          "required": [
+            "ethernet-switch"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "ethernet-switch": {
+              "type": "object",
+              "required": [
+                "implementation",
+                "checks",
+                "file-roles"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "implementation": {
+                  "const": "dsa-mt7530"
+                },
+                "checks": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "switch-dsa-native-topology",
+                      "switch-dsa-physical-identity"
+                    ]
+                  }
+                },
+                "file-roles": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "network-handler",
+                      "network-profile"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "version": {
+                "enum": [
+                  2,
+                  3
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "boot-memory-artifact"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "boot-memory-artifact"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "version": {
+                "const": 3
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "feature-runtime-checks"
+            ],
+            "properties": {
+              "consumer-contracts": {
+                "required": [
+                  "ethernet-switch"
+                ]
+              },
+              "required-runtime-checks": {
+                "minItems": 13,
+                "maxItems": 13
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "feature-runtime-checks"
+              ]
+            },
+            "properties": {
+              "consumer-contracts": {
+                "not": {
+                  "required": [
+                    "ethernet-switch"
+                  ]
+                }
+              },
+              "required-runtime-checks": {
+                "minItems": 11,
+                "maxItems": 11,
+                "items": {
+                  "enum": [
+                    "calibration-chip-and-factory-mac",
+                    "calibration-exact-size",
+                    "calibration-missing-invalid-refused",
+                    "calibration-precal-policy",
+                    "factory-read-only",
+                    "identity-collisions-observable",
+                    "identity-existing-uci-preserved",
+                    "identity-stable-physical-roles",
+                    "kernel-notes-consumer-checked",
+                    "native-fstools-contract-checked",
+                    "virtual-cellular-unchanged"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$comment": "The offline verifier additionally enforces source/archive identities, assembly completeness and artifact/cohort content consistency.",
+  "$defs": {
+    "hardware-identity-v1": {
+      "type": "object",
+      "required": [
+        "version",
+        "software-provisioning-complete"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "software-provisioning-complete": {
+          "type": "boolean"
+        },
+        "hardware-qualified": {
+          "type": "boolean"
+        },
+        "alpha-required": {
+          "type": "boolean"
+        },
+        "factory-fields": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "ethernet-nodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^/"
+          },
+          "uniqueItems": true
+        }
+      },
+      "$comment": "V3 kernel-input admission preserves consumer completion state. Separate runtime-image admission is mandatory. V1/v2 retain the earlier gate."
+    },
+    "feature-provider-selection": {
+      "type": "object",
+      "if": {
+        "required": [
+          "available-implementations"
+        ]
+      },
+      "then": {
+        "required": [
+          "implementation",
+          "preferred-implementation"
+        ],
+        "properties": {
+          "implementation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "preferred-implementation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "available-implementations": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            }
+          }
+        }
+      },
+      "$comment": "Feature descriptor schema 3 adds explicit alternative providers. The verifier also checks the selected provider and competing effective Kconfig symbols. Older descriptor schemas remain immutable/readable."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "features"
+        ],
+        "properties": {
+          "features": {
+            "required": [
+              "board-contracts"
+            ],
+            "properties": {
+              "board-contracts": {
+                "required": [
+                  "wireless-calibration"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "artifacts": {
+            "required": [
+              "wireless-calibration-source.json",
+              "wireless-calibration-dt.json"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "assembly": {
+            "properties": {
+              "version": {
+                "const": 3
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "features": {
+            "properties": {
+              "board-contracts": {
+                "required": [
+                  "ethernet-switching"
+                ],
+                "properties": {
+                  "ethernet-switching": {
+                    "required": [
+                      "native-topology"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "features": {
+            "properties": {
+              "features": {
+                "required": [
+                  "ethernet-switch"
+                ],
+                "properties": {
+                  "ethernet-switch": {
+                    "required": [
+                      "selection",
+                      "implementation"
+                    ],
+                    "properties": {
+                      "selection": {
+                        "const": "selected"
+                      },
+                      "implementation": {
+                        "const": "dsa-mt7530"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assembly": {
+            "properties": {
+              "version": {
+                "const": 3
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$id": "https://superconsole.invalid/contracts/kernel/cohort-v3.schema.json"
+}

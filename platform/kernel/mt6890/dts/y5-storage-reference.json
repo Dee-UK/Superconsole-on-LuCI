@@ -1,0 +1,32 @@
+[
+  {
+    "label": "boot_a",
+    "device": "/dev/mmcblk0p26",
+    "bytes": 33554432
+  },
+  {
+    "label": "rootfs_a",
+    "device": "/dev/mmcblk0p28",
+    "bytes": 67108864
+  },
+  {
+    "label": "rootfs_sig_a",
+    "device": "/dev/mmcblk0p27",
+    "bytes": 524288
+  },
+  {
+    "label": "boot_b",
+    "device": "/dev/mmcblk0p39",
+    "bytes": 33554432
+  },
+  {
+    "label": "rootfs_b",
+    "device": "/dev/mmcblk0p41",
+    "bytes": 67108864
+  },
+  {
+    "label": "rootfs_sig_b",
+    "device": "/dev/mmcblk0p40",
+    "bytes": 524288
+  }
+]

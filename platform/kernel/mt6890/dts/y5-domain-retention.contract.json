@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "driver-compatibles": [
+    "mediatek,scpsys-bring-up",
+    "mediatek,scpsys-bringup-mt6779"
+  ],
+  "selected-nodes": [
+    "/clkao/bring-up-pd-msdc"
+  ],
+  "disabled-nodes": [
+    "/clkao/bring-up-pd-sgmii_0_phy",
+    "/clkao/bring-up-pd-sgmii_0_top",
+    "/clkao/bring-up-pd-sgmii_1_phy",
+    "/clkao/bring-up-pd-sgmii_1_top"
+  ],
+  "native-parent-buses": {
+    "/clkao": "simple-bus"
+  }
+}

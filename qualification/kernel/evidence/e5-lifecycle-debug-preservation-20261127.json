@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "job": "e5-250ma-common-variant-20261127t164745z-5b9c",
+  "entries": 106962,
+  "all-archive-members-verified": true,
+  "guest-state-unchanged-after-cache": true,
+  "scope": "Exact engineering source/debug state, not a product/firmware input",
+  "files": {
+    "e5-lifecycle-engineering.json": {
+      "sha256": "322633cbae238976d390d3e642af42ee3d1696e540b749efe6dfa4e01664328d",
+      "bytes": 18339237
+    },
+    "e5-lifecycle-engineering.tar.zst": {
+      "sha256": "7810cc5f668c29328c4bbd2699784d083501edfffc78c341a69c4358099ae9e3",
+      "bytes": 328822776
+    }
+  },
+  "observed-date": "2026-11-27",
+  "source-commit": "659caacf11a05e28d6be7b48ef650f8d316971f9",
+  "independent-nas-sha256-verification": true,
+  "cache-cas-id": "e5-lifecycle-engineering-state-v1",
+  "inventory-cas-id": "e5-lifecycle-engineering-inventory-v1",
+  "preserved-paths": [
+    "work/source/linux",
+    "work/output",
+    "work/product-bootstrap.cpio"
+  ],
+  "omitted-generated-link": "output/source -> /work/source/linux",
+  "remaining-workspace-coverage": "Other inputs pinned by immutable job CAS; DT/config/features/bootstrap receipts in independent release archive; no manual edits",
+  "release-condition": "Official unpin after repository integration; controller independent NAS verification remains authoritative",
+  "failed-or-active-workspaces-affected": false
+}

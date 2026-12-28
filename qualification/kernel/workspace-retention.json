@@ -1,0 +1,2618 @@
+{
+  "schema": 1,
+  "recorded-date": "2026-12-01",
+  "coordination-work-packet": "B-BLD-13",
+  "controller-owner": "Codex / SC-BUILD (owner consolidated transfer,30 Nov2026)",
+  "kernel-owner": "Codex",
+  "scope": "Kernel workspace retention coordination and owner-directed review using the existing B-BLD-13 controller pin/clean APIs; no competing lifecycle implementation",
+  "enforcement-state": "Retain a complete compiler workspace only for active incremental work or unique, unpreserved or unresolved engineering state. Review/release superseded pins at packet completion, failure diagnosis and handover. Understood failures need compact relevant diagnostics and exact available reproduction inputs, not complete unchanged source/object trees. Existing controller authority, NAS verification, active-job protection, shared caches, frozen releases and parked WED remain mandatory.",
+  "retention": [
+    {
+      "job": "e5-250ma-fan-e5-20261127t131741z-3d5b",
+      "owner": "Codex / SC-KERNEL",
+      "role": "integration.4 preserved reference",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-fan-e5-20261127t131741z-3d5b",
+      "retention-requested": false,
+      "reason": "Retain full prepared source, exact output/.config, Module.symvers, unstripped vmlinux/object tree for DSA ABI, datapath and source comparisons. Release artifacts are on NAS; object/debug state is not part of that cohort payload.",
+      "release-condition": "Release after DSA comparison/debug needs close or required full debug/source state is independently archived and Codex records release.",
+      "controller-pin": {
+        "at": 1795792733.771185,
+        "by": "codex",
+        "reason": "Codex kernel retention requirement in qualification/kernel/workspace-retention.json; preserve full source, objects and debug state until explicit release"
+      },
+      "release": {
+        "recorded-date": "2026-11-27",
+        "decision": "Authorise official unpin after full exact source/debug/bootstrap cache and inventory independently NAS verified and recorded in Git",
+        "evidence": "qualification/kernel/evidence/e5-integration4-debug-preservation-20261127.json",
+        "reason": "All 106961 entries match archive and unchanged guest. Known working integration.4 release stays immutable; current Alpha/DSA originals retained.",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": false,
+        "failed-workspaces-affected": false
+      }
+    },
+    {
+      "job": "e5-250ma-dsa-e5-20261127t144835z-7c88",
+      "owner": "Codex / SC-KERNEL",
+      "role": "native DSA first compiler candidate",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-dsa-e5-20261127t144835z-7c88",
+      "retention-requested": false,
+      "reason": "Retain on completion for comparison/debug of native DSA, mixed-MAC datapath and subsequent timed-reset revision; do not auto-remove immediately after archive.",
+      "release-condition": "Release after timed successor b32a is software-qualified and its retained workspace/debug state replaces this candidate; explicit Codex release record.",
+      "release": {
+        "recorded-date": "2026-11-27",
+        "decision": "Official pin released after integrated preservation record and independent NAS verification; only normal controller reclamation is eligible",
+        "reason": "Newer DSA/cohort state retained; complete older source, bootstrap and unstripped debug/object state independently verified in private NAS CAS and matched to unchanged guest workspace",
+        "evidence": "qualification/kernel/evidence/e5-dsa-v11-debug-preservation-20261127.json",
+        "controller-action": "Use existing B-BLD-13 scbuild pin --unpin only; automatic successful-workspace safeguards remain authoritative",
+        "failed-workspaces-affected": false,
+        "controller-unpinned-observed": true,
+        "controller-reclaimed-observed": true
+      },
+      "previous-controller-pin": {
+        "at": 1795792733.8471239,
+        "by": "codex",
+        "reason": "Codex kernel retention requirement in qualification/kernel/workspace-retention.json; preserve full source, objects and debug state until explicit release"
+      },
+      "controller-pin": null
+    },
+    {
+      "job": "e5-250ma-dsa-e5-20261127t145706z-b32a",
+      "owner": "Codex / SC-KERNEL",
+      "role": "timed native DSA candidate; active build preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-dsa-e5-20261127t145706z-b32a",
+      "retention-requested": false,
+      "reason": "Forward retention request for full source, unstripped kernel/object tree and incremental development state for B-KRN-08 and later kernel work.",
+      "release-condition": "Retain through candidate qualification/cohort publication and follow-up development; explicit Codex release or verified preservation of needed state.",
+      "controller-pin": {
+        "at": 1795792733.921288,
+        "by": "codex",
+        "reason": "Codex kernel retention requirement in qualification/kernel/workspace-retention.json; preserve full source, objects and debug state until explicit release"
+      },
+      "release": {
+        "recorded-date": "2026-11-28",
+        "decision": "Owner-requested cleanup: authorise official unpin after exact source/debug archive and inventory independently NAS verified and this record pushed",
+        "evidence": "qualification/kernel/evidence/e5-dsa-b32a-debug-preservation-20261128.json",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-reclaimed-observed": {
+          "at": 1795857699.6471848,
+          "bytes": 4019253248,
+          "release_manifest_sha256": "cca25d2e0f2482b0019c0ce9c00f4bf9beeb6772cb495d4bac6a5e86a546a09b",
+          "why": "before admission"
+        }
+      }
+    },
+    {
+      "job": "er701-kernel-20261126t132314z-86ae",
+      "owner": "Codex / SC-KERNEL",
+      "role": "preserved MT6990 kernel3 reference",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/er701-kernel-20261126t132314z-86ae",
+      "retention-requested": false,
+      "reason": "Retain exact prepared kernel source and build/debug object state for B-KRN-20/common native PPE continuation. Existing release and input CAS remain authoritative.",
+      "release-condition": "Release after successor MT6990/PPE development workspace is retained and needed reference/debug state independently preserved; explicit Codex release.",
+      "controller-pin": {
+        "at": 1795792734.0072162,
+        "by": "codex",
+        "reason": "Codex kernel retention requirement in qualification/kernel/workspace-retention.json; preserve full source, objects and debug state until explicit release"
+      },
+      "release": {
+        "recorded-date": "2026-11-28",
+        "decision": "Owner-requested cleanup: authorise official unpin after exact source/debug archive and inventory independently NAS verified and this record pushed",
+        "evidence": "qualification/kernel/evidence/er701-kernel3-86ae-debug-preservation-20261128.json",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-reclaimed-observed": {
+          "at": 1795859603.806731,
+          "bytes": 2818600960,
+          "release_manifest_sha256": "0027d6fe6b22d244ec42598b19cfb5a7dcd7072a5ab139946619c4b864d42e64",
+          "why": "scbuild clean"
+        }
+      }
+    },
+    {
+      "job": "e5-250ma-dsa-e5-20261127t153128z-34de",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Published native DSA cohort1 reference",
+      "retention-requested": false,
+      "reason": "Preserve full prepared source, unstripped objects/debug state and subsequent kernel/PPE development context. Source and release CAS remain immutable.",
+      "release-condition": "Explicit Codex release after successor/debug state is independently preserved and reviewed.",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-dsa-e5-20261127t153128z-34de",
+      "controller-pin": {
+        "at": 1795793488.793578,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release": {
+        "recorded-date": "2026-11-28",
+        "decision": "Owner-requested cleanup: authorise official unpin after exact source/debug archive and inventory independently NAS verified and this record pushed",
+        "evidence": "qualification/kernel/evidence/e5-dsa-34de-debug-preservation-20261128.json",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-reclaimed-observed": {
+          "at": 1795857724.9538949,
+          "bytes": 4019302400,
+          "release_manifest_sha256": "25e792922d14c3eb2947b97cc1ffa78715997b7578dad58100b8be797d9409f6",
+          "why": "before admission"
+        }
+      }
+    },
+    {
+      "job": "e5-250ma-common-variant-20261127t160528z-b61b",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Common MED-v1 source E5 compiler variant",
+      "retention-requested": false,
+      "reason": "Preserve full prepared source, unstripped objects/debug state and subsequent kernel/PPE development context. Source and release CAS remain immutable.",
+      "release-condition": "Explicit Codex release after successor/debug state is independently preserved and reviewed.",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-common-variant-20261127t160528z-b61b",
+      "controller-pin": {
+        "at": 1795795528.3173509,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release": {
+        "recorded-date": "2026-11-27",
+        "decision": "Authorise official unpin after integrated exact engineering cache and independent NAS verification",
+        "evidence": "qualification/kernel/evidence/e5-med-v1-debug-preservation-20261127.json",
+        "reason": "All 106962 source/output/bootstrap entries verified against archive and unchanged guest; complete private source/debug cache and inventory separately hashed on NAS. Newer current originals remain pinned.",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "failed-workspaces-affected": false,
+        "controller-unpinned-observed": true,
+        "controller-reclaimed-observed": true
+      }
+    },
+    {
+      "job": "y5-210mu-common-variant-20261127t160528z-25fb",
+      "owner": "Codex / SC-KERNEL",
+      "role": "First independent common-source Y5 full compiler variant",
+      "retention-requested": false,
+      "reason": "Preserve full prepared source, unstripped objects/debug state and subsequent kernel/PPE development context. Source and release CAS remain immutable.",
+      "release-condition": "Explicit Codex release after successor/debug state is independently preserved and reviewed.",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/y5-210mu-common-variant-20261127t160528z-25fb",
+      "controller-pin": {
+        "at": 1795795529.069796,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release": {
+        "recorded-date": "2026-11-27",
+        "decision": "Authorise official unpin after exact source/debug cache and inventory recorded and independently NAS verified",
+        "evidence": "qualification/kernel/evidence/y5-med-v1-debug-preservation-20261127.json",
+        "reason": "All 106530 source/output/bootstrap entries verified against cache and unchanged guest; new services.1 original remains pinned. No failed or active workspace affected.",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-reclaimed-observed": false
+      }
+    },
+    {
+      "job": "e5-250ma-common-variant-20261127t164745z-5b9c",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Current common lifecycle E5 source candidate",
+      "retention-requested": false,
+      "reason": "Retain source, exact config and full output/debug state for qualification, reproducibility and native PPE continuation",
+      "release-condition": "Explicit Codex release after successor state is retained or needed state independently preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-common-variant-20261127t164745z-5b9c",
+      "controller-pin": {
+        "at": 1795798065.604251,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release": {
+        "recorded-date": "2026-11-27",
+        "decision": "Authorise official unpin after complete engineering cache and inventory independently NAS verified and this repository record integrated",
+        "evidence": "qualification/kernel/evidence/e5-lifecycle-debug-preservation-20261127.json",
+        "reason": "All source/output/bootstrap entries match cache and unchanged guest. Current originals remain pinned.",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-reclaimed-observed": true
+      }
+    },
+    {
+      "job": "y5-210mu-common-variant-20261127t164746z-b4e2",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Current common lifecycle Y5 source candidate",
+      "retention-requested": false,
+      "reason": "Retain source, exact config and full output/debug state for qualification, reproducibility and native PPE continuation",
+      "release-condition": "Explicit Codex release after successor state is retained or needed state independently preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/y5-210mu-common-variant-20261127t164746z-b4e2",
+      "controller-pin": {
+        "at": 1795798066.950476,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release": {
+        "recorded-date": "2026-11-27",
+        "decision": "Authorise official unpin after complete engineering cache and inventory independently NAS verified and this repository record integrated",
+        "evidence": "qualification/kernel/evidence/y5-lifecycle-debug-preservation-20261127.json",
+        "reason": "All source/output/bootstrap entries match cache and unchanged guest. Current originals remain pinned.",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-reclaimed-observed": true
+      }
+    },
+    {
+      "job": "er701-common-kernel-20261127t165547z-4e45",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Distinct CRC-enabled MT6990 candidate",
+      "retention-requested": false,
+      "reason": "Retain source, exact config and full output/debug state for qualification, reproducibility and native PPE continuation",
+      "release-condition": "Explicit Codex release after successor state is retained or needed state independently preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/er701-common-kernel-20261127t165547z-4e45",
+      "controller-pin": {
+        "at": 1795798547.3800309,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release": {
+        "recorded-date": "2026-11-27",
+        "decision": "Authorise official unpin after complete exact engineering cache and inventory independently NAS verified and recorded in Git",
+        "evidence": "qualification/kernel/evidence/er701-crc-debug-preservation-20261127.json",
+        "reason": "All 111451 source/output/bootstrap entries match archive and unchanged guest. New common-source compiler original remains pinned.",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": false,
+        "failed-workspaces-affected": false
+      }
+    },
+    {
+      "job": "e5-250ma-common-variant-20261127t171541z-8422",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Provider-bound common firmware-service candidate",
+      "retention-requested": false,
+      "reason": "Retain unique full source, objects, exact config and unstripped debug state for firmware provider qualification and reproducibility",
+      "release-condition": "Explicit Codex release only after needed engineering state is independently preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-common-variant-20261127t171541z-8422",
+      "controller-pin": {
+        "at": 1795799741.8738291,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release": {
+        "recorded-date": "2026-11-28",
+        "decision": "Owner-requested cleanup: authorise official unpin after exact source/debug archive and inventory independently NAS verified and this record pushed",
+        "evidence": "qualification/kernel/evidence/e5-common-8422-debug-preservation-20261128.json",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-reclaimed-observed": {
+          "at": 1795858790.6039832,
+          "bytes": 4008697856,
+          "release_manifest_sha256": "c249afc7c45003194f180b5a75b07e369d95bf22bd6d20bdb565fa9629a48059",
+          "why": "scbuild clean"
+        }
+      }
+    },
+    {
+      "job": "y5-210mu-common-variant-20261127t171542z-6611",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Provider-bound common firmware-service candidate",
+      "retention-requested": false,
+      "reason": "Retain unique full source, objects, exact config and unstripped debug state for firmware provider qualification and reproducibility",
+      "release-condition": "Explicit Codex release only after needed engineering state is independently preserved",
+      "observed-status": "running",
+      "observed-archived": false,
+      "workspace": "/build/jobs/y5-210mu-common-variant-20261127t171542z-6611",
+      "controller-pin": {
+        "at": 1795799742.427871,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release": {
+        "recorded-date": "2026-11-28",
+        "decision": "Owner-requested cleanup: authorise official unpin after exact source/debug archive and inventory independently NAS verified and this record pushed",
+        "evidence": "qualification/kernel/evidence/y5-common-6611-debug-preservation-20261128.json",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-reclaimed-observed": {
+          "at": 1795858856.1998641,
+          "bytes": 3965575168,
+          "release_manifest_sha256": "8977aa926aa875f70f60fb3dc8b127f561b6a910b367d79daa6a3db23f67f562",
+          "why": "scbuild clean"
+        }
+      }
+    },
+    {
+      "job": "e5-250ma-dsa-e5-20261127t171542z-2fe8",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Provider-bound common firmware-service candidate",
+      "retention-requested": false,
+      "reason": "Retain unique full source, objects, exact config and unstripped debug state for firmware provider qualification and reproducibility",
+      "release-condition": "Explicit Codex release only after needed engineering state is independently preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-dsa-e5-20261127t171542z-2fe8",
+      "controller-pin": {
+        "at": 1795799742.994912,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release": {
+        "recorded-date": "2026-11-28",
+        "decision": "Owner-requested cleanup: authorise official unpin after exact source/debug archive and inventory independently NAS verified and this record pushed",
+        "evidence": "qualification/kernel/evidence/e5-dsa-2fe8-debug-preservation-20261128.json",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-reclaimed-observed": {
+          "at": 1795858749.5586329,
+          "bytes": 4015591424,
+          "release_manifest_sha256": "c598e3351595ec78bb1b11674b419a9034beba3967dae5b8c80d1c6d848b799c",
+          "why": "scbuild clean"
+        }
+      }
+    },
+    {
+      "job": "er701-common-kernel-20261127t171850z-520d",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Frozen-source reproducibility candidate",
+      "retention-requested": false,
+      "reason": "Retain full source/output/debug state until independent artifact comparison and subsequent development-state preservation",
+      "release-condition": "Explicit Codex release after comparison/evidence and unique debug state are preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/er701-common-kernel-20261127t171850z-520d",
+      "release": {
+        "recorded-date": "2026-11-27",
+        "decision": "Authorise official unpin after repository recording; controller independently verifies NAS before eligible reclamation",
+        "reason": "All accepted release artifacts reproduced bit for bit. Original same-source/config full prepared source and unstripped output/Module.symvers/config observed present and remain pinned; immutable reproduction has no manual engineering edits and no further unique development state is required.",
+        "retained-equivalent-engineering-workspace": "er701-common-kernel-20261127t165547z-4e45",
+        "evidence": "qualification/kernel/evidence/common-kernel-reproduction-20261127.json",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "failed-workspaces-affected": false,
+        "controller-unpinned-observed": true,
+        "controller-reclaimed-observed": true
+      },
+      "previous-controller-pin": {
+        "at": 1795799930.2041962,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "controller-pin": null
+    },
+    {
+      "job": "e5-250ma-common-variant-20261127t173711z-03b6",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Frozen-source reproducibility candidate",
+      "retention-requested": false,
+      "reason": "Retain full source/output/debug state until independent artifact comparison and subsequent development-state preservation",
+      "release-condition": "Explicit Codex release after comparison/evidence and unique debug state are preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": null,
+      "release": {
+        "recorded-date": "2026-11-27",
+        "decision": "Authorise official unpin after repository recording; controller independently verifies NAS before eligible reclamation",
+        "reason": "All accepted release artifacts reproduced bit for bit. Original same-source/config full prepared source and unstripped output/Module.symvers/config observed present and remain pinned; immutable reproduction has no manual engineering edits and no further unique development state is required.",
+        "retained-equivalent-engineering-workspace": "e5-250ma-common-variant-20261127t171541z-8422",
+        "evidence": "qualification/kernel/evidence/common-kernel-reproduction-20261127.json",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "failed-workspaces-affected": false,
+        "controller-unpinned-observed": true,
+        "controller-reclaimed-observed": true
+      },
+      "previous-controller-pin": {
+        "at": 1795801031.489512,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "controller-pin": null
+    },
+    {
+      "job": "e5-250ma-dsa-e5-20261127t173715z-b321",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Frozen-source reproducibility candidate",
+      "retention-requested": false,
+      "reason": "Retain full source/output/debug state until independent artifact comparison and subsequent development-state preservation",
+      "release-condition": "Explicit Codex release after comparison/evidence and unique debug state are preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": null,
+      "release": {
+        "recorded-date": "2026-11-27",
+        "decision": "Authorise official unpin after repository recording; controller independently verifies NAS before eligible reclamation",
+        "reason": "All accepted release artifacts reproduced bit for bit. Original same-source/config full prepared source and unstripped output/Module.symvers/config observed present and remain pinned; immutable reproduction has no manual engineering edits and no further unique development state is required.",
+        "retained-equivalent-engineering-workspace": "e5-250ma-dsa-e5-20261127t171542z-2fe8",
+        "evidence": "qualification/kernel/evidence/common-kernel-reproduction-20261127.json",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "failed-workspaces-affected": false,
+        "controller-unpinned-observed": true,
+        "controller-reclaimed-observed": true
+      },
+      "previous-controller-pin": {
+        "at": 1795801035.163933,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "controller-pin": null
+    },
+    {
+      "job": "e5-250ma-common-variant-20261127t182156z-df29",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Native built-in fan supply candidate with matching source/DT and copy-fault repair",
+      "retention-requested": false,
+      "reason": "Retain full source, unstripped objects and debug state for E5 source/DSA/cooling qualification and continued engineering",
+      "release-condition": "Explicit Codex release after needed engineering state independently archived or retained in a reviewed successor",
+      "observed-status": "running",
+      "observed-archived": false,
+      "workspace": "/build/jobs/e5-250ma-common-variant-20261127t182156z-df29",
+      "controller-pin": {
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release": {
+        "recorded-date": "2026-11-27",
+        "decision": "Authorise official unpin after all exact source/debug/bootstrap cache entries independently NAS verified and recorded",
+        "evidence": "qualification/kernel/evidence/e5-fan-builtin-engineering-preservation-20261127.json",
+        "reason": "Exact per-entry cache/inventory preserves unique state; current Alpha/DSA.4 originals retained",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": false,
+        "failed-workspaces-affected": false
+      }
+    },
+    {
+      "job": "e5-250ma-dsa-e5-20261127t182209z-7153",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Native built-in fan supply candidate with matching source/DT and copy-fault repair",
+      "retention-requested": false,
+      "reason": "Retain full source, unstripped objects and debug state for E5 source/DSA/cooling qualification and continued engineering",
+      "release-condition": "Explicit Codex release after needed engineering state independently archived or retained in a reviewed successor",
+      "observed-status": "queued",
+      "observed-archived": false,
+      "workspace": "/build/jobs/e5-250ma-dsa-e5-20261127t182209z-7153",
+      "controller-pin": {
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release": {
+        "recorded-date": "2026-11-27",
+        "decision": "Authorise official unpin after all exact source/debug/bootstrap cache entries independently NAS verified and recorded",
+        "evidence": "qualification/kernel/evidence/e5-dsa-fan-builtin-engineering-preservation-20261127.json",
+        "reason": "Exact per-entry cache/inventory preserves unique state; current Alpha/DSA.4 originals retained",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": false,
+        "failed-workspaces-affected": false
+      }
+    },
+    {
+      "job": "e5-250ma-common-variant-20261127t184135z-38c6",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Native per-unit firmware calibration, generic DT and built-in cooling candidate",
+      "retention-requested": false,
+      "reason": "Retain full source, matching config, unstripped objects and debug state through qualification and continued E5 kernel/PPE work",
+      "release-condition": "Explicit Codex release after needed state independently preserved or retained in a qualified successor",
+      "observed-status": "running",
+      "observed-archived": false,
+      "workspace": "/build/jobs/e5-250ma-common-variant-20261127t184135z-38c6",
+      "controller-pin": {
+        "at": 1795804895.231678,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release": {
+        "recorded-date": "2026-11-28",
+        "decision": "Owner-requested cleanup: authorise official unpin after exact source/debug archive and inventory independently NAS verified and this record pushed",
+        "evidence": "qualification/kernel/evidence/e5-alpha1-38c6-debug-preservation-20261128.json",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-reclaimed-observed": {
+          "at": 1795858820.0330281,
+          "bytes": 4010237952,
+          "release_manifest_sha256": "2f348052c62b84fd2f55586822fbf9d569b35071d43a8551b80d0b4cd5694f6f",
+          "why": "scbuild clean"
+        }
+      }
+    },
+    {
+      "job": "e5-250ma-dsa-e5-20261127t184137z-8f16",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Native per-unit firmware calibration, generic DT and built-in cooling candidate",
+      "retention-requested": false,
+      "reason": "Retain full source, matching config, unstripped objects and debug state through qualification and continued E5 kernel/PPE work",
+      "release-condition": "Explicit Codex release after needed state independently preserved or retained in a qualified successor",
+      "observed-status": "running",
+      "observed-archived": false,
+      "workspace": "/build/jobs/e5-250ma-dsa-e5-20261127t184137z-8f16",
+      "controller-pin": {
+        "at": 1795804898.0452049,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release": {
+        "recorded-date": "2026-11-28",
+        "decision": "Authorise official successful-workspace unpin after exact engineering state independently NAS preserved, this record pushed and all stated additional conditions pass",
+        "evidence": "qualification/kernel/evidence/e5-dsa4-debug-preservation-20261128.json",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-reclaimed-observed": {
+          "at": 1795857031.811251,
+          "bytes": 4017106944,
+          "release_manifest_sha256": "3a2e44253e4ac9feb61072d964ed58f2a11dc3d191d2694b43573cd276e49f6d",
+          "why": "before admission"
+        }
+      }
+    },
+    {
+      "job": "y5-210mu-common-variant-20261127t190114z-cfa2",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Frozen-source software reproduction; source/debug state retained for verification and engineering continuation",
+      "retention-requested": false,
+      "reason": "Retain full source, exact config and unstripped output/debug state pending comparison and preservation decision",
+      "release-condition": "Explicit Codex release after needed state is retained in reviewed successor or independently preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/y5-210mu-common-variant-20261127t190114z-cfa2",
+      "controller-pin": null,
+      "release": {
+        "recorded-date": "2026-11-27",
+        "decision": "Authorise official unpin of successful duplicate reproduction after repository coordination; normal controller NAS re-verification/reclamation only",
+        "reason": "All release artifacts reproduced bit for bit and are independently NAS verified. No intentional engineering edits in these immutable-source reproductions. Original same-source/config cohort source, unstripped objects and debug state remain pinned and were observed present in VM; reproduction-only intermediate state no longer needed.",
+        "retained-equivalent-engineering-workspace": "y5-210mu-common-variant-20261127t171542z-6611",
+        "evidence": "qualification/kernel/evidence/e5-alpha-freeze-20261127.json",
+        "controller-action": "scbuild pin JOB --unpin; no direct workspace removal",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-reclaimed-observed": true
+      },
+      "previous-controller-pin": {
+        "at": 1795806074.8961978,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      }
+    },
+    {
+      "job": "e5-250ma-common-variant-20261127t190430z-c18d",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Frozen-source software reproduction; source/debug state retained for verification and engineering continuation",
+      "retention-requested": false,
+      "reason": "Retain full source, exact config and unstripped output/debug state pending comparison and preservation decision",
+      "release-condition": "Explicit Codex release after needed state is retained in reviewed successor or independently preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-common-variant-20261127t190430z-c18d",
+      "controller-pin": null,
+      "release": {
+        "recorded-date": "2026-11-27",
+        "decision": "Authorise official unpin of successful duplicate reproduction after repository coordination; normal controller NAS re-verification/reclamation only",
+        "reason": "All release artifacts reproduced bit for bit and are independently NAS verified. No intentional engineering edits in these immutable-source reproductions. Original same-source/config cohort source, unstripped objects and debug state remain pinned and were observed present in VM; reproduction-only intermediate state no longer needed.",
+        "retained-equivalent-engineering-workspace": "e5-250ma-common-variant-20261127t184135z-38c6",
+        "evidence": "qualification/kernel/evidence/e5-alpha-freeze-20261127.json",
+        "controller-action": "scbuild pin JOB --unpin; no direct workspace removal",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-reclaimed-observed": true
+      },
+      "previous-controller-pin": {
+        "at": 1795806270.231781,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      }
+    },
+    {
+      "job": "e5-250ma-dsa-e5-20261127t190436z-1d01",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Frozen-source software reproduction; source/debug state retained for verification and engineering continuation",
+      "retention-requested": false,
+      "reason": "Retain full source, exact config and unstripped output/debug state pending comparison and preservation decision",
+      "release-condition": "Explicit Codex release after needed state is retained in reviewed successor or independently preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-dsa-e5-20261127t190436z-1d01",
+      "controller-pin": null,
+      "release": {
+        "recorded-date": "2026-11-27",
+        "decision": "Authorise official unpin of successful duplicate reproduction after repository coordination; normal controller NAS re-verification/reclamation only",
+        "reason": "All release artifacts reproduced bit for bit and are independently NAS verified. No intentional engineering edits in these immutable-source reproductions. Original same-source/config cohort source, unstripped objects and debug state remain pinned and were observed present in VM; reproduction-only intermediate state no longer needed.",
+        "retained-equivalent-engineering-workspace": "e5-250ma-dsa-e5-20261127t184137z-8f16",
+        "evidence": "qualification/kernel/evidence/e5-alpha-freeze-20261127.json",
+        "controller-action": "scbuild pin JOB --unpin; no direct workspace removal",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-reclaimed-observed": true
+      },
+      "previous-controller-pin": {
+        "at": 1795806276.335731,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      }
+    },
+    {
+      "job": "er701-composed-kernel-20261127t214102z-8ffd",
+      "owner": "Codex / SC-KERNEL",
+      "role": "First full compiler candidate from common MT6990 source composition",
+      "retention-requested": false,
+      "reason": "Retain source, exact config, unstripped vmlinux/objects and debug state for full-source reproduction, profile/host PPE continuation and board enablement",
+      "release-condition": "Explicit Codex release after needed unique state independently preserved; B-BLD-13 only",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/er701-composed-kernel-20261127t214102z-8ffd",
+      "controller-pin": {
+        "at": 1795815662.8515341,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Authorize named official unpin/reclaim after complete independent NAS preservation",
+        "evidence": "qualification/kernel/evidence/superseded-full-kernel-workspace-preservation-20261129.json",
+        "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T220800Z",
+        "reason": "Full engineering/debug state and immutable release independently preserved; superseded by current common sources or unchanged frozen cohort archives; no unique state remains solely in guest",
+        "controller-action": "scbuild pin er701-composed-kernel-20261127t214102z-8ffd --unpin; then scbuild clean er701 --job er701-composed-kernel-20261127t214102z-8ffd --yes",
+        "controller-unpinned-observed": true,
+        "controller-reclaimed-observed": {
+          "at": 1795991141.763318,
+          "bytes": 2794123264,
+          "release_manifest_sha256": "16eaad1d4d2ca7a58d73fdaab1b4c232354e7ebce9368e4331084f4465399377",
+          "why": "scbuild clean"
+        }
+      }
+    },
+    {
+      "job": "y5-210mu-native-kernel-20261127t224743z-e93a",
+      "owner": "Codex / SC-KERNEL",
+      "role": "First common native MAC/display Y5 board candidate after read-only board recovery",
+      "retention-requested": false,
+      "reason": "Queued request replaced before staging to correct recipe ID collision; no source/debug workspace existed",
+      "release-condition": "Explicit Codex release after required unique state independently preserved; B-BLD-13 only",
+      "observed-status": "cancelled",
+      "observed-archived": false,
+      "workspace": null,
+      "controller-pin": null,
+      "replacement-job": "y5-210mu-native-kernel-20261127t225011z-b908",
+      "previous-controller-pin": {
+        "at": 1795819663.519688,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "workspace-reclaimed": true,
+      "current-review": {
+        "date": "2026-12-01",
+        "decision": "released after understood/superseded state review and compact evidence preservation",
+        "evidence": "qualification/kernel/evidence/workspace-retention-review-20261201.json"
+      }
+    },
+    {
+      "job": "y5-210mu-native-kernel-20261127t225011z-b908",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Current independent native Y5 board/kernel candidate; descriptive recipe input ID",
+      "retention-requested": false,
+      "reason": "Queued request replaced before staging using observed 4 GB full Y5 workspace and 8 GB reservation; controller reserve unchanged",
+      "release-condition": "Explicit Codex release after needed unique state independently preserved; official B-BLD-13 API only",
+      "observed-status": "cancelled",
+      "observed-archived": false,
+      "workspace": null,
+      "controller-pin": null,
+      "replacement-job": "y5-210mu-native-kernel-20261127t230459z-614a",
+      "previous-controller-pin": {
+        "at": 1795819811.470291,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "workspace-reclaimed": true,
+      "current-review": {
+        "date": "2026-12-01",
+        "decision": "released after understood/superseded state review and compact evidence preservation",
+        "evidence": "qualification/kernel/evidence/workspace-retention-review-20261201.json"
+      }
+    },
+    {
+      "job": "y5-210mu-native-kernel-20261127t230459z-614a",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Current full independent Y5 native candidate with measured 8 GB reservation",
+      "retention-requested": false,
+      "reason": "Kernel/50 matching modules and DT stages compiled/prepared, but final unsupported overlay metadata failed; retain complete original state. No reclamation authorised.",
+      "release-condition": "Explicit release after needed unique state independently preserved; official controller only",
+      "observed-status": "failed",
+      "observed-archived": false,
+      "workspace": "/build/jobs/y5-210mu-native-kernel-20261127t230459z-614a",
+      "controller-pin": null,
+      "previous-controller-pin": {
+        "at": 1795820699.618649,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "workspace-reclaimed": true,
+      "current-review": {
+        "date": "2026-12-01",
+        "decision": "released after understood/superseded state review and compact evidence preservation",
+        "evidence": "qualification/kernel/evidence/workspace-retention-review-20261201.json"
+      }
+    },
+    {
+      "job": "y5-210mu-native-kernel-20261127t232416z-8ca0",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Corrected complete native Y5 pipeline; metadata-only overlay fix",
+      "retention-requested": false,
+      "reason": "Retain full source/config/debug output and DT stages for qualification/reproduction; earlier failed predecessor separately protected",
+      "release-condition": "Explicit release after unique state independently preserved; official controller only",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/y5-210mu-native-kernel-20261127t232416z-8ca0",
+      "controller-pin": {
+        "at": 1795821856.7258492,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release": {
+        "recorded-date": "2026-11-28",
+        "decision": "Authorise official successful-workspace unpin after exact engineering state independently NAS preserved, this record pushed and all stated additional conditions pass",
+        "evidence": "qualification/kernel/evidence/y5-native1-debug-preservation-20261128.json",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-reclaimed-observed": {
+          "at": 1795857035.608146,
+          "bytes": 3969466368,
+          "release_manifest_sha256": "88088f31537e1c521f2a5b1dfb217b479f38526bb460ce31ffc86c3b5c4bb8d9",
+          "why": "scbuild clean"
+        }
+      }
+    },
+    {
+      "job": "y5-210mu-native-kernel-20261127t234101z-0e22",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Independent identical-input Y5 native kernel reproduction",
+      "retention-requested": false,
+      "reason": "Retain until bit comparison and complete archive verification; unique diagnostics protected on failure",
+      "release-condition": "Explicit Codex release after unique state independently preserved; official controller only",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/y5-210mu-native-kernel-20261127t234101z-0e22",
+      "controller-pin": {
+        "at": 1795822861.808216,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release": {
+        "recorded-date": "2026-11-28",
+        "decision": "Authorise official controller unpin only after this record is integrated/pushed; successful duplicate only",
+        "evidence": "qualification/kernel/evidence/y5-native1-reproduction-supplement-20261128.json",
+        "reason": "All 45 compiled/source/DT artifacts and complete unstripped ELF reproduce exactly. Sole remaining receipt difference is unittest elapsed 0.005 versus 0.007 seconds, independently NAS preserved in both raw archives. Original 8ca0 stays retained. This is not a claim of 46 byte-identical artifacts.",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false
+      }
+    },
+    {
+      "job": "e5-250ma-sspm-alpha-20261128t002653z-1743",
+      "owner": "Codex / SC-KERNEL",
+      "role": "KR-08 corrective native compiler/source debug original",
+      "retention-requested": false,
+      "reason": "Retain original corrective source/ELF for boot-memory and source qualification; comparison retained until independent archive and equality proof. Failed state remains protected.",
+      "release-condition": "Explicit Codex release after unique state preserved; official controller only",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-sspm-alpha-20261128t002653z-1743",
+      "controller-pin": {
+        "at": 1795825613.293712,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "independent-native-artifacts-verified": 48,
+      "reproduced-byte-identical": true,
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Authorize named official unpin/reclaim after complete independent NAS preservation",
+        "evidence": "qualification/kernel/evidence/superseded-full-kernel-workspace-preservation-20261129.json",
+        "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T220800Z",
+        "reason": "Full engineering/debug state and immutable release independently preserved; superseded by current common sources or unchanged frozen cohort archives; no unique state remains solely in guest",
+        "controller-action": "scbuild pin e5-250ma-sspm-alpha-20261128t002653z-1743 --unpin; then scbuild clean e5-250ma --job e5-250ma-sspm-alpha-20261128t002653z-1743 --yes",
+        "controller-unpinned-observed": true,
+        "controller-reclaimed-observed": {
+          "at": 1795991147.452389,
+          "bytes": 4010315776,
+          "release_manifest_sha256": "a9862e747bdb45f95cb429415f4605e7f3d69e315656e7c2da4e885e034f8d56",
+          "why": "scbuild clean"
+        }
+      }
+    },
+    {
+      "job": "e5-250ma-sspm-alpha-20261128t002654z-f157",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Independent KR-08 corrective clean reproducibility comparison",
+      "retention-requested": false,
+      "reason": "No unique engineering changes; identical-input independent reproduction retained until corrective freeze published",
+      "release-condition": "Eligible for official unpin after publication: all 48 native and derived ELF/bootstrap/source inventory artifacts reproduce; original 1743 debug source/ELF remains pinned",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": null,
+      "controller-pin": {
+        "at": 1795825614.4069,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "independent-native-artifacts-verified": 48,
+      "reproduced-byte-identical": true,
+      "release-authorised": {
+        "date": "2026-11-28",
+        "decision": "Official unpin permitted after published Alpha.2 freeze/tag a6441ac; all native and derived artifacts, complete descriptors and CAS tar byte-reproduced and independently NAS-verified",
+        "evidence": "qualification/kernel/evidence/e5-kr08-corrective-freeze-20261128.json",
+        "unique-engineering-state": false,
+        "retained-debug-original": "e5-250ma-sspm-alpha-20261128t002653z-1743",
+        "failed-workspace-reclamation-authorised": false
+      }
+    },
+    {
+      "job": "e5-250ma-sspm-dsa-20261128t011026z-7a29",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Current corrective DSA source/object/debug original",
+      "retention-requested": false,
+      "reason": "Preserve exact source, objects and unstripped ELF until separate DSA correction cohort and independently verified reproducibility evidence are published",
+      "release-condition": "Original remains pinned for native DSA/PPE comparison; reproduction may be released only after successful publication and recorded independent verification",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-sspm-dsa-20261128t011026z-7a29",
+      "controller-pin": {
+        "at": 1795828226.2333162,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Authorize named official unpin/reclaim after complete independent NAS preservation",
+        "evidence": "qualification/kernel/evidence/superseded-full-kernel-workspace-preservation-20261129.json",
+        "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T220800Z",
+        "reason": "Full engineering/debug state and immutable release independently preserved; superseded by current common sources or unchanged frozen cohort archives; no unique state remains solely in guest",
+        "controller-action": "scbuild pin e5-250ma-sspm-dsa-20261128t011026z-7a29 --unpin; then scbuild clean e5-250ma --job e5-250ma-sspm-dsa-20261128t011026z-7a29 --yes",
+        "controller-unpinned-observed": true,
+        "controller-reclaimed-observed": {
+          "at": 1795991153.756425,
+          "bytes": 4017172480,
+          "release_manifest_sha256": "8b6b073b53dcf954c5fe773c203cc5391a410a8d7728534ba3ff2c545df1be57",
+          "why": "scbuild clean"
+        }
+      }
+    },
+    {
+      "job": "e5-250ma-sspm-dsa-20261128t012814z-54fe",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Independent corrective DSA reproduction",
+      "retention-requested": false,
+      "reason": "Preserve exact source, objects and unstripped ELF until separate DSA correction cohort and independently verified reproducibility evidence are published",
+      "release-condition": "Original remains pinned for native DSA/PPE comparison; reproduction may be released only after successful publication and recorded independent verification",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-sspm-dsa-20261128t012814z-54fe",
+      "controller-pin": {
+        "at": 1795829294.485975,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "independent-native-artifacts-verified": 49,
+      "reproduced-byte-identical": true,
+      "release-authorised": {
+        "date": "2026-11-28",
+        "decision": "Official unpin after this separately versioned DSA.5 publication; all 49 native artifacts and derived boot-memory receipt reproduce and CAS independently reverified",
+        "evidence": "qualification/kernel/evidence/e5-dsa5-correction-20261128.json",
+        "unique-engineering-state": false,
+        "retained-debug-original": "e5-250ma-sspm-dsa-20261128t011026z-7a29",
+        "failed-workspace-reclamation-authorised": false,
+        "controller-unpinned-observed": true,
+        "publication-commit": "85e2145"
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-trial-20261128t031920z-39a7",
+      "owner": "Codex / SC-KERNEL",
+      "role": "first full native PPE trial engineering source/objects",
+      "observed-status": "succeeded",
+      "workspace": "/build/jobs/e5-250ma-ppe-trial-20261128t031920z-39a7",
+      "retention-requested": false,
+      "controller-retention": {
+        "mechanism": "build.ppe-trial.resources.retain_workspace",
+        "value": true
+      },
+      "reason": "Preserve exact prepared common source, full unstripped vmlinux, native PPE/MED/MAC objects and bootstrap for first functional trial qualification. No hardware acceptance yet.",
+      "release-condition": "First original stays retained until engineering/debug state is independently preserved or superseded; reproduction may be released only after independent NAS verification and byte comparison are recorded. No failed-workspace cleanup authorised.",
+      "observed-archived": true,
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Authorize named official unpin/reclaim after complete independent NAS preservation",
+        "evidence": "qualification/kernel/evidence/superseded-full-kernel-workspace-preservation-20261129.json",
+        "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T220800Z",
+        "reason": "Full engineering/debug state and immutable release independently preserved; superseded by current common sources or unchanged frozen cohort archives; no unique state remains solely in guest",
+        "controller-action": "scbuild pin e5-250ma-ppe-trial-20261128t031920z-39a7 --unpin; then scbuild clean e5-250ma --job e5-250ma-ppe-trial-20261128t031920z-39a7 --yes",
+        "controller-unpinned-observed": true,
+        "controller-reclaimed-observed": {
+          "at": 1795991160.4008331,
+          "bytes": 4021563392,
+          "release_manifest_sha256": "b329cdc2b232162ce554a6fbeaca038cb11f13b2bafb7ab603a17c4aae18da00",
+          "why": "scbuild clean"
+        }
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-trial-20261128t032046z-6089",
+      "owner": "Codex / SC-KERNEL",
+      "role": "independent native PPE trial reproduction pending byte comparison",
+      "observed-status": "succeeded",
+      "workspace": "/build/jobs/e5-250ma-ppe-trial-20261128t032046z-6089",
+      "retention-requested": false,
+      "controller-retention": {
+        "mechanism": "build.ppe-trial.resources.retain_workspace",
+        "value": true
+      },
+      "reason": "Preserve exact prepared common source, full unstripped vmlinux, native PPE/MED/MAC objects and bootstrap for first functional trial qualification. No hardware acceptance yet.",
+      "release-condition": "First original stays retained until engineering/debug state is independently preserved or superseded; reproduction may be released only after independent NAS verification and byte comparison are recorded. No failed-workspace cleanup authorised.",
+      "observed-archived": true,
+      "release": {
+        "recorded-date": "2026-11-28",
+        "decision": "Authorise official controller unpin after this record is integrated/pushed; successful duplicate only",
+        "evidence": "qualification/kernel/evidence/e5-ppe-trial-publication-20261128.json",
+        "reason": "Both clean builds reproduce all 56 compiler artifacts and independent ELF/bootstrap/source/firmware derivations; 67 release artifacts, all three descriptors and complete USTAR object independently reproduce and pass NAS/assembly admission. Original 39a7 stays retained.",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false
+      }
+    },
+    {
+      "job": "y5-210mu-sspm-native-20261128t035811z-4de8",
+      "owner": "Codex / SC-KERNEL",
+      "role": "shared SSPM native Y5 corrective engineering original",
+      "observed-status": "succeeded",
+      "workspace": "/build/jobs/y5-210mu-sspm-native-20261128t035811z-4de8",
+      "retention-requested": false,
+      "controller-retention": {
+        "mechanism": "build.sspm-native.resources.retain_workspace",
+        "value": true
+      },
+      "reason": "Preserve source, complete ELF, raw unittest timing evidence and native DT/source memory qualification for review/reproduction; live Y5 unchanged",
+      "release-condition": "Explicit review, independent archive and unique-state preservation; existing official controller only. Failed workspaces remain protected.",
+      "observed-archived": true,
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Authorize named official unpin/reclaim after complete independent NAS preservation",
+        "evidence": "qualification/kernel/evidence/superseded-full-kernel-workspace-preservation-20261129.json",
+        "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T220800Z",
+        "reason": "Full engineering/debug state and immutable release independently preserved; superseded by current common sources or unchanged frozen cohort archives; no unique state remains solely in guest",
+        "controller-action": "scbuild pin y5-210mu-sspm-native-20261128t035811z-4de8 --unpin; then scbuild clean y5-210mu --job y5-210mu-sspm-native-20261128t035811z-4de8 --yes",
+        "controller-unpinned-observed": true,
+        "controller-reclaimed-observed": {
+          "at": 1795991166.900498,
+          "bytes": 3980292096,
+          "release_manifest_sha256": "72edd28f075479e55e8ff1a88dc58a3709759ab9c3fbc1c9d109a328fc2e6405",
+          "why": "scbuild clean"
+        }
+      }
+    },
+    {
+      "job": "y5-210mu-sspm-native-20261128t035852z-607b",
+      "owner": "Codex / SC-KERNEL",
+      "role": "independent identical-input Y5 corrective reproduction",
+      "observed-status": "succeeded",
+      "workspace": "/build/jobs/y5-210mu-sspm-native-20261128t035852z-607b",
+      "retention-requested": true,
+      "controller-retention": {
+        "mechanism": "build.sspm-native.resources.retain_workspace",
+        "value": true
+      },
+      "reason": "Preserve source, complete ELF, raw unittest timing evidence and native DT/source memory qualification for review/reproduction; live Y5 unchanged",
+      "release-condition": "Explicit review, independent archive and unique-state preservation; existing official controller only. Failed workspaces remain protected.",
+      "observed-archived": true,
+      "release": {
+        "recorded-date": "2026-11-28",
+        "decision": "Authorise official controller unpin after this record is integrated/pushed; successful duplicate only",
+        "evidence": "qualification/kernel/evidence/y5-native2-publication-20261128.json",
+        "reason": "Both clean builds reproduce all 50 compiler artifacts and complete ELF. All 51 release artifacts, descriptor/evidence and complete USTAR independently reproduce; original raw test stdout and actual source/ELF attestations independently preserved/retrieved in private CAS. Original 4de8 stays retained.",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false
+      }
+    },
+    {
+      "job": "er701-rtl8189es-compile-20261128t043448z-e8d5",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Original RTL8189ES exact common-kernel native API/compiler engineering state",
+      "observed-status": "failed",
+      "workspace": "/build/jobs/er701-rtl8189es-compile-20261128t043448z-e8d5",
+      "retention-requested": false,
+      "controller-retention": {
+        "mechanism": "build.rtl8189es-compile.resources.retain_workspace",
+        "value": true
+      },
+      "reason": "Preserve newly recovered exact driver source, complete common kernel/generated headers, raw source regressions and matching module diagnostics. Baseline API gate only; calibration/lifecycle/identity/telemetry repairs remain subsequent work.",
+      "release-condition": "Explicit review, independent NAS archive and unique source/raw evidence preservation; official controller only. Failed workspaces protected.",
+      "observed-archived": false,
+      "private-failure-evidence": {
+        "cas": "rtl8189es-api-e8d5-failure-evidence-v1",
+        "independently-nas-retrieved": true,
+        "workspace-release-authorised": false
+      },
+      "controller-pin": null,
+      "workspace-reclaimed": true,
+      "current-review": {
+        "date": "2026-12-01",
+        "decision": "released after understood/superseded state review and compact evidence preservation",
+        "evidence": "qualification/kernel/evidence/workspace-retention-review-20261201.json"
+      }
+    },
+    {
+      "job": "er701-rtl8189es-cached-20261128t045717z-9a4e",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Original exact-native-context RTL8189ES module qualification rtl8189es-cached",
+      "observed-status": "succeeded",
+      "workspace": "/build/jobs/er701-rtl8189es-cached-20261128t045717z-9a4e",
+      "retention-requested": true,
+      "controller-retention": {
+        "mechanism": "build.rtl8189es-cached.resources.retain_workspace",
+        "value": true
+      },
+      "reason": "Preserve new source/compiled module, complete provider-closure evidence and original raw source tests; no hardware admission",
+      "release-condition": "Independent NAS archive and unique source/raw output preservation; recorded official controller release only. Failed workspaces remain protected.",
+      "observed-archived": true,
+      "release": {
+        "recorded-date": "2026-11-28",
+        "decision": "Authorise official controller unpin after this record is integrated/pushed; successful redundant API context only",
+        "evidence": "qualification/kernel/evidence/rtl8189es-native-compiler-20261128.json",
+        "reason": "Independent full/native-cache API modules are byte-identical, all 12 native artifacts NAS verified, complete 111-provider CRC report independently recomputed, actual source and original raw stdout independently preserved in private CAS. Failed full workspace and original calibration context remain protected.",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false
+      }
+    },
+    {
+      "job": "er701-rtl8189es-calibration-20261128t045720z-f31b",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Original exact-native-context RTL8189ES module qualification rtl8189es-calibration",
+      "observed-status": "succeeded",
+      "workspace": "/build/jobs/er701-rtl8189es-calibration-20261128t045720z-f31b",
+      "retention-requested": false,
+      "controller-retention": {
+        "mechanism": "build.rtl8189es-calibration.resources.retain_workspace",
+        "value": true
+      },
+      "reason": "Preserve new source/compiled module, complete provider-closure evidence and original raw source tests; no hardware admission",
+      "release-condition": "Independent NAS archive and unique source/raw output preservation; recorded official controller release only. Failed workspaces remain protected.",
+      "observed-archived": true,
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Owner requested space for Claude; authorize official successful-workspace unpin/cleanup now that earlier release conditions are satisfied",
+        "reason": "Complete newer RTL8189ES kernel cohort is published and independently reproduced. This exact older module/source stage is reproducible from its pinned inputs; all 15 calibration / 21 product artifacts independently NAS retrieved and rehashed today. Full native RTL original eb37 remains pinned. No unique manual engineering state.",
+        "evidence": "qualification/kernel/evidence/rtl8189es-cohort-publication-20261128.json",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-cleaned-observed": true
+      }
+    },
+    {
+      "job": "er701-rtl8189es-native-stack-20261128t052426z-e855",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Original combined native RTL8189ES callback/physical-radio identity/telemetry qualification",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/er701-rtl8189es-native-stack-20261128t052426z-e855",
+      "retention-requested": false,
+      "controller-retention": {
+        "mechanism": "build.rtl8189es-native-stack.resources.retain_workspace",
+        "value": true
+      },
+      "reason": "Preserve combined 547-file native source, model reports, raw regressions and newly compiled module/provider closure; no hardware acceptance",
+      "release-condition": "Explicit recorded review and independent unique-state preservation; official controller only. Failed workspaces protected.",
+      "release": {
+        "recorded-date": "2026-11-28",
+        "decision": "Authorise official successful-workspace unpin after exact engineering state independently NAS preserved, this record pushed and all stated additional conditions pass",
+        "evidence": "qualification/kernel/evidence/rtl8189es-native-stack-debug-preservation-20261128.json",
+        "controller-action": "scbuild pin JOB --unpin only",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-reclaimed-observed": {
+          "at": 1795857031.020702,
+          "bytes": 1924509696,
+          "release_manifest_sha256": "0a947cebcc2e55b62ab85304ed8e23c15bb3d8db883a11eedccf7c1316cf1731",
+          "why": "scbuild clean"
+        }
+      }
+    },
+    {
+      "job": "er701-rtl8189es-product-20261128t084757z-3535",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Product manufacturing-disabled compiler diagnostic",
+      "observed-status": "failed",
+      "observed-archived": false,
+      "workspace": "/build/jobs/er701-rtl8189es-product-20261128t084757z-3535",
+      "retention-requested": false,
+      "reason": "Preserve source and compiler diagnostics: inherited bypass_concurrent_hdl label has only a manufacturing-conditional goto; manufacturing-disabled candidate exposes -Werror unused-label. No reclaim authorised.",
+      "release-condition": "Independent evidence/unique-output preservation and explicit recorded failed-workspace reclamation authorisation.",
+      "controller-pin": null,
+      "workspace-reclaimed": true,
+      "current-review": {
+        "date": "2026-12-01",
+        "decision": "released after understood/superseded state review and compact evidence preservation",
+        "evidence": "qualification/kernel/evidence/workspace-retention-review-20261201.json"
+      }
+    },
+    {
+      "job": "er701-rtl8189es-product-20261128t085007z-7e0b",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Qualified mandatory-calibration native product wireless compiler original",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/er701-rtl8189es-product-20261128t085007z-7e0b",
+      "retention-requested": false,
+      "reason": "Retain exact native sources, objects and original product diagnostics until complete selectable kernel cohort comparison closes. Release artifacts and original source/model facts preserved on private NAS.",
+      "release-condition": "Complete selectable cohort qualified or unique source/debug state independently archived with recorded release.",
+      "controller-pin": {
+        "at": 1795855807.152867,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Owner requested space for Claude; authorize official successful-workspace unpin/cleanup now that earlier release conditions are satisfied",
+        "reason": "Complete newer RTL8189ES kernel cohort is published and independently reproduced. This exact older module/source stage is reproducible from its pinned inputs; all 15 calibration / 21 product artifacts independently NAS retrieved and rehashed today. Full native RTL original eb37 remains pinned. No unique manual engineering state.",
+        "evidence": "qualification/kernel/evidence/rtl8189es-cohort-publication-20261128.json",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-cleaned-observed": true
+      }
+    },
+    {
+      "job": "er701-rtl8189es-kernel-20261128t085510z-4ce5",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Complete separately versioned Kconfig-selected RTL8189ES kernel candidate",
+      "observed-status": "failed",
+      "observed-archived": false,
+      "retention-requested": false,
+      "reason": "Protect complete native kernel/compiler output: kernel and 111 modules/4655 CRC imports compiled, then capability publication refused five missing modular Netfilter prerequisite descriptors on the unselected native-PPE feature. Native source/postcompiler validation and independent collection required; no reclaim authorised.",
+      "release-condition": "Release only after new cohort/reproduction evidence and unique engineering state independently preserved.",
+      "controller-pin": null,
+      "workspace": "/build/jobs/er701-rtl8189es-kernel-20261128t085510z-4ce5",
+      "previous-controller-pin": {
+        "at": 1795856111.1505558,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "workspace-reclaimed": true,
+      "current-review": {
+        "date": "2026-12-01",
+        "decision": "released after understood/superseded state review and compact evidence preservation",
+        "evidence": "qualification/kernel/evidence/workspace-retention-review-20261201.json"
+      }
+    },
+    {
+      "job": "er701-rtl8189es-kernel-20261128t103049z-eb37",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Independent full compiler candidate and subsequent engineering context",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "reason": "Protect complete source, unstripped ELF and compiler products for independent comparison, source verification and follow-up development. Profile declares retention.",
+      "release-condition": "Only after matching cohort/qualification and unique engineering state are independently NAS preserved, followed by a pushed release record and official controller cleanup.",
+      "controller-pin": {
+        "at": 1795861849.804241,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "workspace": "/build/jobs/er701-rtl8189es-kernel-20261128t103049z-eb37",
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Authorize named official unpin/reclaim after complete independent NAS preservation",
+        "evidence": "qualification/kernel/evidence/superseded-full-kernel-workspace-preservation-20261129.json",
+        "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T220800Z",
+        "reason": "Full engineering/debug state and immutable release independently preserved; superseded by current common sources or unchanged frozen cohort archives; no unique state remains solely in guest",
+        "controller-action": "scbuild pin er701-rtl8189es-kernel-20261128t103049z-eb37 --unpin; then scbuild clean er701 --job er701-rtl8189es-kernel-20261128t103049z-eb37 --yes",
+        "controller-unpinned-observed": true,
+        "controller-reclaimed-observed": {
+          "at": 1795991171.013582,
+          "bytes": 2892881920,
+          "release_manifest_sha256": "cfa1cd9591bb839cf5cf45ff3385705adebf0095d22114daf3839b8f772f61d2",
+          "why": "scbuild clean"
+        }
+      }
+    },
+    {
+      "job": "e5-250ma-memory-kernel-20261128t104553z-9354",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Independent full compiler candidate and subsequent engineering context",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "reason": "Protect complete source, unstripped ELF and compiler products for independent comparison, source verification and follow-up development. Profile declares retention.",
+      "release-condition": "Only after matching cohort/qualification and unique engineering state are independently NAS preserved, followed by a pushed release record and official controller cleanup.",
+      "controller-pin": {
+        "at": 1795862753.801975,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "workspace": "/build/jobs/e5-250ma-memory-kernel-20261128t104553z-9354",
+      "preserved-debug-cas": {
+        "id": "e5-memory1-native-debug-v1",
+        "sha256": "efc0d2a9976e39919563406453d5ee6afbbbf1a99419007fe20a1d9462974c23",
+        "bytes": 45189120,
+        "format": "tar",
+        "private": true,
+        "full-ELF-member": "vmlinux",
+        "complete-source-inventory-member": "source-inventory.json",
+        "actual-source-postimages": "Five preserved SSPM/MCUPM/ATF C/Kconfig files",
+        "independently-NAS-verified": true
+      },
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "After this record is pushed, official successful-workspace unpin/cleanup authorised under owner request to free VM space for Claude",
+        "reason": "Matching memory cohort and full ELF/source-inventory debug references are independently NAS preserved; CAS hashes rechecked today. Exact source is reconstructible from pinned Git/tools/CAS and its complete inventory; no unique manual engineering edits or incremental development use remain. Current Y5 storage1863 and frozen E5 Alpha/PPE/DSA originals remain pinned. Cached compiler objects are reproducible.",
+        "evidence": "qualification/kernel/evidence/common-memory-cohorts-publication-20261128.json",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-cleaned-observed": true,
+        "reclaimed-GB": 4.0
+      }
+    },
+    {
+      "job": "y5-210mu-memory-kernel-20261128t104601z-ba54",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Independent full compiler candidate and subsequent engineering context",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "reason": "Protect complete source, unstripped ELF and compiler products for independent comparison, source verification and follow-up development. Profile declares retention.",
+      "release-condition": "Only after matching cohort/qualification and unique engineering state are independently NAS preserved, followed by a pushed release record and official controller cleanup.",
+      "controller-pin": {
+        "at": 1795862761.788956,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "workspace": "/build/jobs/y5-210mu-memory-kernel-20261128t104601z-ba54",
+      "preserved-debug-cas": {
+        "id": "y5-memory1-native-debug-v1",
+        "sha256": "1a7829d28b5f42390953cc717e610a9c07a3697ea39da67df31c22edf5b5c545",
+        "bytes": 43141120,
+        "format": "tar",
+        "private": true,
+        "full-ELF-member": "vmlinux",
+        "complete-source-inventory-member": "source-inventory.json",
+        "actual-source-postimages": "Five preserved SSPM/MCUPM/ATF C/Kconfig files",
+        "independently-NAS-verified": true
+      },
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "After this record is pushed, official successful-workspace unpin/cleanup authorised under owner request to free VM space for Claude",
+        "reason": "Matching memory cohort and full ELF/source-inventory debug references are independently NAS preserved; CAS hashes rechecked today. Exact source is reconstructible from pinned Git/tools/CAS and its complete inventory; no unique manual engineering edits or incremental development use remain. Current Y5 storage1863 and frozen E5 Alpha/PPE/DSA originals remain pinned. Cached compiler objects are reproducible.",
+        "evidence": "qualification/kernel/evidence/common-memory-cohorts-publication-20261128.json",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-cleaned-observed": true,
+        "reclaimed-GB": 4.0
+      }
+    },
+    {
+      "job": "er701-rtl8189es-kernel-20261128t104907z-975d",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Same-source/profile/tools clean RTL kernel repeat",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "reason": "Exact source inventories, full ELF and all deterministic native artifacts match the retained primary. Native archives and published canonical cohorts independently NAS verified; full ELF/debug context independently preserved in private CAS. No unique engineering state remains in this duplicate.",
+      "release-condition": "Record pushed to main, then only official controller unpin/clean for this exact successful job.",
+      "controller-pin": null,
+      "workspace": "/build/jobs/er701-rtl8189es-kernel-20261128t104907z-975d",
+      "protected-primary": "er701-rtl8189es-kernel-20261128t103049z-eb37",
+      "preserved-debug-cas": {
+        "id": "rtl8189es-integrated-compiler-context-v1",
+        "sha256": "bdd2a76d293b53156bb3862ca15ae73e9bec4baff2ad5ab408eb11852fcee331"
+      },
+      "observed-reclaimed": {
+        "at": 1795865935.478026,
+        "bytes": 2892890112,
+        "release_manifest_sha256": "8ea877e16a138638876b8e934bb355d5ac4a8b77938a8b4fc944bc5eb5e6aabc",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "e5-250ma-memory-kernel-20261128t110231z-c230",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Same-source/profile/tools full memory hardening repeat",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "reason": "Exact source inventories, full ELF and all deterministic native artifacts match the retained primary. Native archives and published canonical cohorts independently NAS verified; full ELF/debug context independently preserved in private CAS. No unique engineering state remains in this duplicate.",
+      "release-condition": "Record pushed to main, then only official controller unpin/clean for this exact successful job.",
+      "controller-pin": null,
+      "workspace": "/build/jobs/e5-250ma-memory-kernel-20261128t110231z-c230",
+      "protected-primary": "e5-250ma-memory-kernel-20261128t104553z-9354",
+      "preserved-debug-cas": {
+        "id": "e5-memory1-native-debug-v1",
+        "sha256": "efc0d2a9976e39919563406453d5ee6afbbbf1a99419007fe20a1d9462974c23"
+      },
+      "observed-reclaimed": {
+        "at": 1795865948.3129768,
+        "bytes": 4016701440,
+        "release_manifest_sha256": "b84b7e54e05ee89e30fae4be5a42ffd91a288814a77a4d7ae5891f0839f38ed4",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "y5-210mu-memory-kernel-20261128t110242z-b1f3",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Same-source/profile/tools full memory hardening repeat",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "reason": "Exact source inventories, full ELF and all deterministic native artifacts match the retained primary. Native archives and published canonical cohorts independently NAS verified; full ELF/debug context independently preserved in private CAS. No unique engineering state remains in this duplicate.",
+      "release-condition": "Record pushed to main, then only official controller unpin/clean for this exact successful job.",
+      "controller-pin": null,
+      "workspace": "/build/jobs/y5-210mu-memory-kernel-20261128t110242z-b1f3",
+      "protected-primary": "y5-210mu-memory-kernel-20261128t104601z-ba54",
+      "preserved-debug-cas": {
+        "id": "y5-memory1-native-debug-v1",
+        "sha256": "1a7829d28b5f42390953cc717e610a9c07a3697ea39da67df31c22edf5b5c545"
+      },
+      "observed-reclaimed": {
+        "at": 1795865961.8239691,
+        "bytes": 3975925760,
+        "release_manifest_sha256": "f1a4e359b1ddf95b8e1e73d9ca30f6923732da15e01fb553ba8921236afaf6f6",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "er701-ppe-trial-20261128t115811z-da04",
+      "owner": "Codex / SC-KERNEL / SC-PPE",
+      "role": "Superseded successful source context, full contents independently NAS preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "reason": "Preserve complete prepared source, exact configuration, unstripped kernel and object state for B-PPE-04 full-link qualification, reproducibility and follow-up development. No manual source edits.",
+      "release-condition": "This exact full-preservation release record committed, followed by normal named controller cleanup with independent original release-archive verification. Current combined references remain retained.",
+      "controller-pin": null,
+      "workspace": "/build/jobs/er701-ppe-trial-20261128t115811z-da04",
+      "source-commit": "d3f582140a4ce6770240e4c4724d7db7b11ce736",
+      "profile-sha256": "c15ee8f4960842d21831b2fd33ed1fb6868db62e1ddc48887ea345833419e4fd",
+      "recipe-sha256": "3c1c28086906c2138ce4ee8df6df4d6b31a4808720c5d5c3814d4e311366b1f9",
+      "preserved-debug-cas": {
+        "id": "mt6990-ppe1-native-debug-v1",
+        "sha256": "7e1406d7f90f271c6b937b32de7613ec85308f86499665357293e3df82b83444"
+      },
+      "release-authorized-after-this-record-committed": true,
+      "release-evidence": "qualification/kernel/evidence/kernel-capacity-preservation-20261129.json",
+      "previous-controller-pin": {
+        "at": 1795867091.1218638,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release-state": "Observed: normal controller unpin/reclaim completed after full independent preservation and committed release decision",
+      "release-observation": "qualification/kernel/evidence/kernel-capacity-cleanup-20261129.json"
+    },
+    {
+      "job": "er701-ppe-trial-20261128t115826z-d445",
+      "owner": "Codex / SC-KERNEL / SC-PPE",
+      "role": "Same-source/profile/tools MT6990 native PPE full compiler repeat",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "reason": "Exact prepared source inventories, full unstripped ELF and all deterministic native artifacts match the retained primary; both native archives, canonical cohort and first full ELF/inventory debug CAS independently NAS verified. No unique engineering state in this duplicate.",
+      "release-condition": "After this record is pushed, use only official controller unpin/clean for this exact successful repeat; first da04 stays pinned.",
+      "controller-pin": {
+        "at": 1795867106.375788,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "workspace": "/build/jobs/er701-ppe-trial-20261128t115826z-d445",
+      "source-commit": "d3f582140a4ce6770240e4c4724d7db7b11ce736",
+      "profile-sha256": "c15ee8f4960842d21831b2fd33ed1fb6868db62e1ddc48887ea345833419e4fd",
+      "recipe-sha256": "3c1c28086906c2138ce4ee8df6df4d6b31a4808720c5d5c3814d4e311366b1f9",
+      "protected-primary": "er701-ppe-trial-20261128t115811z-da04",
+      "release": {
+        "recorded-date": "2026-11-28",
+        "decision": "Authorise official unpin after this release record is integrated",
+        "evidence": "qualification/kernel/evidence/mt6990-native-ppe-cohort-publication-20261128.json",
+        "controller-unpinned-observed": false,
+        "failed-workspaces-affected": false
+      }
+    },
+    {
+      "job": "y5-210mu-emmc-kernel-20261129t030937z-7284",
+      "owner": "Codex / SC-KERNEL",
+      "role": "First complete Y5 native MT6880 MMC compiler reference before explicit MSDC lifetime selection",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "workspace": "/build/jobs/y5-210mu-emmc-kernel-20261129t030937z-7284",
+      "source-commit": "8c34ee6",
+      "controller-pin": {
+        "at": 1795921777.6513438,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "reason": "Unique complete prepared source, unstripped ELF and objects required for subsequent native power-domain and storage cohort comparison. All 72 release artifacts independently NAS retrieved and rehashed; debug/source are not yet archived.",
+      "release-condition": "After private exact debug/source preservation and independently reproduced successor, record an explicit successful-workspace release before official controller unpin.",
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "After this evidence is integrated, authorize official controller unpin/reclamation of this exact successful workspace",
+        "evidence": "qualification/kernel/evidence/y5-storage-cohort-publication-20261129.json",
+        "reason": "Superseded successful component or identical repeat. Release artifacts, exact full ELF, complete source inventory and selected native source postimages independently preserved/verified on NAS; no unique manual engineering state. Original1863 remains retained.",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-cleaned-observed": true,
+        "reclaimed-GB": 4.0
+      },
+      "preserved-debug-cas": {
+        "id": "y5-mmc-native-debug-v1",
+        "sha256": "53f08fea131edb6416dd073c8854b856e4ca022242cdcdcb8ba5a80c04204af6"
+      }
+    },
+    {
+      "job": "y5-210mu-storage-kernel-20261129t101902z-1863",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Corrected full Y5 storage candidate original compiler",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "workspace": "/build/jobs/y5-210mu-storage-kernel-20261129t101902z-1863",
+      "source-commit": "e7f42decf6d8bcfc28edb7c431ca18a2cbce48fc",
+      "controller-pin": {
+        "at": 1795947542.484024,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "reason": "Retain full prepared source, ELF and objects through independent NAS artifact/debug verification, complete source/ELF reproduction and cohort publication. Failed attempts remain separately protected.",
+      "release-condition": "Original retained for subsequent storage/runtime comparisons. Repeat may be released only after recorded independent complete reproduction and explicit controller unpin decision.",
+      "preserved-debug-cas": {
+        "id": "y5-storage1-native-debug-v1",
+        "sha256": "edea83fae7cba2c83debe2e849931f0bac2769f0dcdae98d659db2484985235d"
+      },
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Authorize named official unpin/reclaim after complete independent NAS preservation",
+        "evidence": "qualification/kernel/evidence/superseded-full-kernel-workspace-preservation-20261129.json",
+        "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T220800Z",
+        "reason": "Full engineering/debug state and immutable release independently preserved; superseded by current common sources or unchanged frozen cohort archives; no unique state remains solely in guest",
+        "controller-action": "scbuild pin y5-210mu-storage-kernel-20261129t101902z-1863 --unpin; then scbuild clean y5-210mu --job y5-210mu-storage-kernel-20261129t101902z-1863 --yes",
+        "controller-unpinned-observed": true,
+        "controller-reclaimed-observed": {
+          "at": 1795991176.884497,
+          "bytes": 3990200320,
+          "release_manifest_sha256": "e84b5de1cdcdbdcbe7cc4d2ecea1694a6072366486e5fe6579b4cfd4ba5c7da2",
+          "why": "scbuild clean"
+        }
+      }
+    },
+    {
+      "job": "y5-210mu-storage-kernel-20261129t102121z-ae35",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Identical-source Y5 storage candidate full repeat",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "workspace": "/build/jobs/y5-210mu-storage-kernel-20261129t102121z-ae35",
+      "source-commit": "e7f42decf6d8bcfc28edb7c431ca18a2cbce48fc",
+      "controller-pin": {
+        "at": 1795947681.430759,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "reason": "Retain full prepared source, ELF and objects through independent NAS artifact/debug verification, complete source/ELF reproduction and cohort publication. Failed attempts remain separately protected.",
+      "release-condition": "Original retained for subsequent storage/runtime comparisons. Repeat may be released only after recorded independent complete reproduction and explicit controller unpin decision.",
+      "preserved-debug-cas": {
+        "id": "y5-storage1-native-debug-v1",
+        "sha256": "edea83fae7cba2c83debe2e849931f0bac2769f0dcdae98d659db2484985235d"
+      },
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "After this evidence is integrated, authorize official controller unpin/reclamation of this exact successful workspace",
+        "evidence": "qualification/kernel/evidence/y5-storage-cohort-publication-20261129.json",
+        "reason": "Superseded successful component or identical repeat. Release artifacts, exact full ELF, complete source inventory and selected native source postimages independently preserved/verified on NAS; no unique manual engineering state. Original1863 remains retained.",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-cleaned-observed": true,
+        "reclaimed-GB": 4.0
+      }
+    },
+    {
+      "job": "mc7510-nft-source-compile-20261129t115925z-a6d8",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Legacy nft module-source preparation diagnostic",
+      "observed-status": "failed",
+      "reason": "Debian existing environment lacks bc, required by upstream timeconst generation. Exact source pre/postimages, configuration and preparation logs remain useful; no Image or module was built/loaded. Retry uses the already approved Alpine kernel environment with bc.",
+      "release-condition": "Failed workspace protected until complete evidence and unique outputs are independently preserved and exact controller reclamation authorised.",
+      "official-pin-observed": true,
+      "controller-pin": null,
+      "retention-requested": false,
+      "workspace-reclaimed": true,
+      "current-review": {
+        "date": "2026-12-01",
+        "decision": "released after understood/superseded state review and compact evidence preservation",
+        "evidence": "qualification/kernel/evidence/workspace-retention-review-20261201.json"
+      }
+    },
+    {
+      "job": "mc7510-nft-source-compile-20261129t120115z-6aea",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Legacy nft native source-object diagnostic",
+      "observed-status": "failed",
+      "reason": "Actual source and core object compile completed. The post-check correctly refused per-symbol prelink sections as a final module export table; next tools use unmodified upstream linker scripts for grouping only, without a module envelope. Preserve compiler objects and logs.",
+      "release-condition": "Complete independent evidence preservation and exact recorded failed-workspace controller release.",
+      "official-pin-observed": true,
+      "controller-pin": null,
+      "retention-requested": false,
+      "workspace-reclaimed": true,
+      "current-review": {
+        "date": "2026-12-01",
+        "decision": "released after understood/superseded state review and compact evidence preservation",
+        "evidence": "qualification/kernel/evidence/workspace-retention-review-20261201.json"
+      }
+    },
+    {
+      "job": "mc7510-nft-source-compile-20261129t120507z-01ed",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Superseded successful source context, full contents independently NAS preserved",
+      "observed-status": "succeeded",
+      "reason": "Preserve complete prepared upstream source, generated headers and unstripped compiler objects for continuing legacy packet/backport engineering; public source references and native evidence independently archived.",
+      "official-pin-observed": true,
+      "release-condition": "This exact full-preservation release record committed, followed by normal named controller cleanup with independent original release-archive verification. Current combined references remain retained.",
+      "release-authorized-after-this-record-committed": true,
+      "release-evidence": "qualification/kernel/evidence/kernel-capacity-preservation-20261129.json",
+      "previous-controller-pin": {
+        "at": 1795953907.317149,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "controller-pin": null,
+      "retention-requested": false,
+      "release-state": "Observed: normal controller unpin/reclaim completed after full independent preservation and committed release decision",
+      "release-observation": "qualification/kernel/evidence/kernel-capacity-cleanup-20261129.json"
+    },
+    {
+      "job": "er701-integrated-kernel-20261129t114832z-5b81",
+      "owner": "Codex / SC-KERNEL",
+      "role": "First successful combined RTL/PPE/MMC source compiler",
+      "observed-status": "succeeded",
+      "reason": "Preserve complete integrated source, unstripped ELF and matching objects until independent reproduction/cohort publication and debug/reference preservation.",
+      "official-pin-observed": true,
+      "release-condition": "Independent debug/unique-state preservation, recorded release and existing controller cleanup only; never automatically unpin.",
+      "controller-pin": null,
+      "retention-requested": false,
+      "workspace-reclaimed": true,
+      "current-review": {
+        "date": "2026-12-01",
+        "decision": "released after understood/superseded state review and compact evidence preservation",
+        "evidence": "qualification/kernel/evidence/workspace-retention-review-20261201.json"
+      }
+    },
+    {
+      "job": "e5-250ma-cellular-fallback-20261129t121736z-5046",
+      "owner": "Codex / SC-KERNEL",
+      "role": "E5 cellular corrective original full compiler",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-cellular-fallback-20261129t121736z-5046",
+      "retention-requested": false,
+      "controller-pin": {
+        "at": 1795954656.398369,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "reason": "Keep native source, complete ELF and objects for follow-up engineering; release artifacts independently verified and new cohort separately published. No unique manual changes introduced.",
+      "release-condition": "Explicit recorded release only after needed debug/source evidence preserved; existing controller safeguards remain authoritative.",
+      "release": {
+        "recorded-date": "2026-11-30",
+        "decision": "Standing owner capacity authority: superseded successful workspace, complete contents and metadata independently preserved and NAS read back; current combined and thermal originals remain pinned.",
+        "evidence": "qualification/kernel/evidence/superseded-capacity-preservation-20261130.json",
+        "controller-action": "scbuild pin JOB --unpin; ordinary exact-job successful cleanup only",
+        "controller-unpinned-observed": true,
+        "workspace-reclaimed-observed": true,
+        "failed-or-active-workspaces-affected": false
+      },
+      "reclaimed": true
+    },
+    {
+      "job": "e5-250ma-cellular-fallback-20261129t123612z-5a85",
+      "owner": "Codex / SC-KERNEL",
+      "role": "E5 cellular corrective exact-code repeat",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-cellular-fallback-20261129t123612z-5a85",
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "Keep native source, complete ELF and objects for follow-up engineering; release artifacts independently verified and new cohort separately published. No unique manual changes introduced.",
+      "release-condition": "Explicit recorded release only after needed debug/source evidence preserved; existing controller safeguards remain authoritative.",
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Once this record is committed, authorise existing controller unpin/cleanup of this exact successful duplicate only",
+        "evidence": "qualification/kernel/evidence/kernel-duplicate-release-20261129.json",
+        "reason": "Every native release artifact independently NAS verified; complete postcompiler source inventory and whole unstripped ELF equal the retained original. Original debug capsule independently NAS verified; no manual engineering state introduced. Originals5046/5b81 and all failed workspaces stay protected.",
+        "controller-unpinned-observed": true,
+        "controller-cleaned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-reclaimed": {
+          "at": 1795958909.340508,
+          "bytes": 4017229824,
+          "release_manifest_sha256": "093594e40826ba390869fe0a84310e6b7ad31f44e2d1d662161e5b3f5c90c577",
+          "why": "scbuild clean"
+        }
+      },
+      "previous-controller-pin": {
+        "at": 1795955772.228947,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      }
+    },
+    {
+      "job": "er701-integrated-kernel-20261129t120812z-961b",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Combined MT6990 exact-code full compiler repeat",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/er701-integrated-kernel-20261129t120812z-961b",
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "Keep native source, complete ELF and objects for follow-up engineering; release artifacts independently verified and new cohort separately published. No unique manual changes introduced.",
+      "release-condition": "Explicit recorded release only after needed debug/source evidence preserved; existing controller safeguards remain authoritative.",
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Once this record is committed, authorise existing controller unpin/cleanup of this exact successful duplicate only",
+        "evidence": "qualification/kernel/evidence/kernel-duplicate-release-20261129.json",
+        "reason": "Every native release artifact independently NAS verified; complete postcompiler source inventory and whole unstripped ELF equal the retained original. Original debug capsule independently NAS verified; no manual engineering state introduced. Originals5046/5b81 and all failed workspaces stay protected.",
+        "controller-unpinned-observed": true,
+        "controller-cleaned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-reclaimed": {
+          "at": 1795958927.771171,
+          "bytes": 2821898240,
+          "release_manifest_sha256": "f7fb24f47f6f5442397c9d3dc2b16ce611917a26f66e4d6066568b4f758686a4",
+          "why": "scbuild clean"
+        }
+      },
+      "previous-controller-pin": {
+        "at": 1795954092.107141,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      }
+    },
+    {
+      "job": "mc7510-nft-device-compile-20261129t125925z-46fb",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Complete type/owner compiler output with failed final receipt writer",
+      "observed-status": "failed",
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "Both real consumer profiles and all explicit profile controls compiled as expected; final report used a Path instead of its bytes. Preserve objects, logs and generated source. New tools correct reporting only.",
+      "release-condition": "Full unique diagnostic evidence independently preserved and exact failed-workspace release recorded before controller cleanup.",
+      "previous-controller-pin": {
+        "at": 1795957165.217961,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "workspace-reclaimed": true,
+      "current-review": {
+        "date": "2026-12-01",
+        "decision": "released after understood/superseded state review and compact evidence preservation",
+        "evidence": "qualification/kernel/evidence/workspace-retention-review-20261201.json"
+      }
+    },
+    {
+      "job": "mc7510-nft-device-compile-20261129t130409z-a248",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Superseded successful source context, full contents independently NAS preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "Preserve complete prepared source, headers and native objects for remaining stock-kernel source engineering. All release evidence independently NAS verified. No manual source changes.",
+      "release-condition": "This exact full-preservation release record committed, followed by normal named controller cleanup with independent original release-archive verification. Current combined references remain retained.",
+      "release-authorized-after-this-record-committed": true,
+      "release-evidence": "qualification/kernel/evidence/kernel-capacity-preservation-20261129.json",
+      "previous-controller-pin": {
+        "at": 1795957449.202052,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release-state": "Observed: normal controller unpin/reclaim completed after full independent preservation and committed release decision",
+      "release-observation": "qualification/kernel/evidence/kernel-capacity-cleanup-20261129.json"
+    },
+    {
+      "job": "mc7510-nft-device-compile-20261129t130119z-5709",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Superseded successful source context, full contents independently NAS preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "Preserve complete prepared source, headers and native objects for remaining stock-kernel source engineering. All release evidence independently NAS verified. No manual source changes.",
+      "release-condition": "This exact full-preservation release record committed, followed by normal named controller cleanup with independent original release-archive verification. Current combined references remain retained.",
+      "release-authorized-after-this-record-committed": true,
+      "release-evidence": "qualification/kernel/evidence/kernel-capacity-preservation-20261129.json",
+      "previous-controller-pin": {
+        "at": 1795957279.8962371,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release-state": "Observed: normal controller unpin/reclaim completed after full independent preservation and committed release decision",
+      "release-observation": "qualification/kernel/evidence/kernel-capacity-cleanup-20261129.json"
+    },
+    {
+      "job": "mc7510-nft-device-compile-20261129t130818z-5800",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Superseded successful compiler context, complete private workspace independently preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "Keep generated headers, all17 linked core members and exact two-profile objects for common source composition; all release artifacts independently NAS verified.",
+      "release-condition": "Explicit recorded release after needed full source/debug state independently preserved; authoritative controller only.",
+      "release-authorized-after-this-record-integrated": true,
+      "release-evidence": "qualification/kernel/evidence/mc7510-superseded-preservation-20261129.json",
+      "previous-controller-pin": {
+        "at": 1795957698.3322082,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release-state": "Observed: unpinned and reclaimed by existing controller after independent release archive verification"
+    },
+    {
+      "job": "mc7510-nft-set-compile-20261129t131325z-305f",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Superseded successful source context, full contents independently NAS preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "Preserve prepared source and compiler objects through actual lifecycle fixture qualification and composition with field-specific device/route work. Native release independently NAS verified.",
+      "release-condition": "This exact full-preservation release record committed, followed by normal named controller cleanup with independent original release-archive verification. Current combined references remain retained.",
+      "release-authorized-after-this-record-committed": true,
+      "release-evidence": "qualification/kernel/evidence/kernel-capacity-preservation-20261129.json",
+      "previous-controller-pin": {
+        "at": 1795958005.849698,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release-state": "Observed: normal controller unpin/reclaim completed after full independent preservation and committed release decision",
+      "release-observation": "qualification/kernel/evidence/kernel-capacity-cleanup-20261129.json"
+    },
+    {
+      "job": "mc7510-nft-set-compile-20261129t131855z-a5dd",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Superseded successful compiler context, complete private workspace independently preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "Retain current prepared source, generated headers and unstripped core/set objects for source composition; all28 archived outputs independently NAS verified. Prior26 outputs unchanged.",
+      "release-condition": "Needed full source/debug state independently preserved, explicit recorded release and existing controller cleanup only.",
+      "release-authorized-after-this-record-integrated": true,
+      "release-evidence": "qualification/kernel/evidence/mc7510-superseded-preservation-20261129.json",
+      "previous-controller-pin": {
+        "at": 1795958335.308583,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release-state": "Observed: unpinned and reclaimed by existing controller after independent release archive verification"
+    },
+    {
+      "job": "mc7510-nft-compat-compile-20261129t132303z-044a",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Superseded successful compiler context, complete private workspace independently preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "Retain the complete composed namespace/set/type-owner source, headers and unstripped reference objects for route/packet compatibility continuation. All57 native artifacts independently NAS verified.",
+      "release-condition": "Needed full debug/source state independently preserved, explicit recorded release and existing controller cleanup only.",
+      "release-authorized-after-this-record-integrated": true,
+      "release-evidence": "qualification/kernel/evidence/mc7510-superseded-preservation-20261129.json",
+      "previous-controller-pin": {
+        "at": 1795958583.923334,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release-state": "Observed: unpinned and reclaimed by existing controller after independent release archive verification"
+    },
+    {
+      "job": "mc7510-nft-route-compile-20261129t133611z-c8bd",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Superseded successful compiler context, complete private workspace independently preserved",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "Preserve exact matching final routing configuration, generated headers and six raw source objects per explicit profile through full expression/NAT qualification. All90 native outputs independently NAS verified.",
+      "release-condition": "Needed full source/debug state independently preserved; explicit recorded release and existing controller cleanup only.",
+      "release-authorized-after-this-record-integrated": true,
+      "release-evidence": "qualification/kernel/evidence/mc7510-superseded-preservation-20261129.json",
+      "previous-controller-pin": {
+        "at": 1795959371.173252,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "release-state": "Observed: unpinned and reclaimed by existing controller after independent release archive verification"
+    },
+    {
+      "job": "mc7510-nft-firewall-compile-20261129t134850z-e97c",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Full firewall source and NAT binding diagnostic; missing layout probe build target",
+      "observed-status": "failed",
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "Retained-profile nineteen nft objects and native NAT bridge compile. External Kbuild omitted packet_reference from its declared target list; corrected tools add that entry. Preserve source, objects and log; no admission was granted.",
+      "release-condition": "Complete independent diagnostic/unique-output preservation and exact failed-workspace release before any controller reclamation.",
+      "previous-controller-pin": {
+        "at": 1795960130.867651,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "workspace-reclaimed": true,
+      "current-review": {
+        "date": "2026-12-01",
+        "decision": "released after understood/superseded state review and compact evidence preservation",
+        "evidence": "qualification/kernel/evidence/workspace-retention-review-20261201.json"
+      }
+    },
+    {
+      "job": "mc7510-nft-firewall-compile-20261129t135330z-9ea1",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Current complete twenty-object stock-kernel firewall/NAT source and layout reference",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "Preserve final complete source, exact configuration/generated headers, all per-profile expression/NAT objects and typed layout probes for remaining packet ABI/runtime qualification. All182 native outputs independently NAS verified.",
+      "release-condition": "Needed full source/debug state independently preserved, explicit recorded release and existing controller cleanup only.",
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Authorize existing controller unpin/reclaim after this record is committed; complete reference source now NAS recoverable",
+        "evidence": "qualification/kernel/evidence/mc7510-current-source-preservation-20261129.json",
+        "reason": "Restore headroom for queued E5 job24dd; every native file/mode/symlink and all three remote archive hashes independently verified",
+        "failed-workspaces-affected": false,
+        "controller-action": "Normal scbuild pin --unpin and named successful-job clean only",
+        "controller-unpinned-observed": true,
+        "controller-reclaimed-observed": {
+          "at": 1795982688.094112,
+          "bytes": 1282232320,
+          "release_manifest_sha256": "099afb1165197a4b90473e9c6c823a96f65ce9b83df767fb57d25606b85fd40e",
+          "why": "scbuild clean"
+        }
+      }
+    },
+    {
+      "job": "mc7510-nft-shared-fields-compile-20261129t144027z-5534",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Current complete twenty-object source and bounded packet/device retained-instruction witness",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "Preserve exact source/configuration/generated headers and offline fixture for remaining packet/device/route ABI work. All187 outputs independently NAS verified; bounded existing-QEMU execution passes. No manual source changes.",
+      "release-condition": "Needed full source/debug state independently preserved, explicit recorded release and existing controller cleanup only.",
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Authorize existing controller unpin/reclaim after this record is committed; complete reference source now NAS recoverable",
+        "evidence": "qualification/kernel/evidence/mc7510-current-source-preservation-20261129.json",
+        "reason": "Restore headroom for queued E5 job24dd; every native file/mode/symlink and all three remote archive hashes independently verified",
+        "failed-workspaces-affected": false,
+        "controller-action": "Normal scbuild pin --unpin and named successful-job clean only",
+        "controller-unpinned-observed": true,
+        "controller-reclaimed-observed": {
+          "at": 1795982692.894697,
+          "bytes": 1317900288,
+          "release_manifest_sha256": "e36e9a3356a70026ed051b49a1fabf27e543c0f213ee5a3e8c0a9c3e7566dad8",
+          "why": "scbuild clean"
+        }
+      }
+    },
+    {
+      "job": "mc7510-nft-fib-device-compile-20261129t145139z-6600",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Current complete FIB-corrected twenty-object source and actual inline witness",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "All281 outputs independently NAS verified; actual consumer96 shadow-offset cases pass. Retain current prepared source, headers, full compiler objects and witness through remaining legacy ABI engineering.",
+      "release-condition": "Needed full source/debug state independently preserved, explicit recorded release and existing controller cleanup only.",
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Authorize existing controller unpin/reclaim after this record is committed; complete reference source now NAS recoverable",
+        "evidence": "qualification/kernel/evidence/mc7510-current-source-preservation-20261129.json",
+        "reason": "Restore headroom for queued E5 job24dd; every native file/mode/symlink and all three remote archive hashes independently verified",
+        "failed-workspaces-affected": false,
+        "controller-action": "Normal scbuild pin --unpin and named successful-job clean only",
+        "controller-unpinned-observed": true,
+        "controller-reclaimed-observed": {
+          "at": 1795982682.775386,
+          "bytes": 1379913728,
+          "release_manifest_sha256": "12605d2358bfdcf15e142fed4a83174da7358c15504b0ac34c0633a2593fc275",
+          "why": "scbuild clean"
+        }
+      }
+    },
+    {
+      "job": "e5-250ma-cooling-failsafe-compile-20261129t181656z-e245",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Failed native cooling built-in configuration admission, diagnostic evidence",
+      "observed-status": "failed",
+      "observed-archived": false,
+      "workspace": "/build/jobs/e5-250ma-cooling-failsafe-compile-20261129t181656z-e245",
+      "retention-requested": false,
+      "reason": "Retain failed source/config/object state until diagnostic review closes; existing failed-job reclamation protection applies. Successful-only release archive is retained. Thirty outputs/job metadata/log privately CAS preserved and independently NAS read back.",
+      "evidence": "qualification/kernel/evidence/common-cooling-failsafe-native-20261129.json",
+      "release-condition": "Named subsequent release only after complete unique-state preservation; no cleanup authorised by this entry.",
+      "cleanup-authorised": true,
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Authorize named existing-controller cleanup after complete independent NAS preservation",
+        "evidence": "qualification/kernel/evidence/native-api-failed-workspace-preservation-20261129.json",
+        "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T215500Z",
+        "controller-action": "scbuild clean e5-250ma --job e5-250ma-cooling-failsafe-compile-20261129t181656z-e245 --include-failed --evidence evidence/kernel-workspace-cleanup/20261129T215500Z --yes",
+        "controller-reclaimed-observed": {
+          "at": 1795989377.5561652,
+          "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261129T215500Z)"
+        }
+      }
+    },
+    {
+      "job": "er701-cooling-failsafe-compile-20261129t182633z-63d0",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Failed native6.18 cooling API diagnostics, removed thermal-instance owner",
+      "observed-status": "failed",
+      "observed-archived": false,
+      "workspace": "/build/jobs/er701-cooling-failsafe-compile-20261129t182633z-63d0",
+      "retention-requested": false,
+      "reason": "Keep failed source/config/object diagnostics until review closes. Existing failed-job protection applies. Nine outputs/job/log privately NAS-CAS preserved and independently read back; no success-only release archive bypass.",
+      "evidence": "qualification/kernel/evidence/common-native-lifecycle-mt6990-20261129.json",
+      "release-condition": "Named release only after complete unique-state preservation; no cleanup authorised by this record.",
+      "cleanup-authorised": true,
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Authorize named existing-controller cleanup after complete independent NAS preservation",
+        "evidence": "qualification/kernel/evidence/native-api-failed-workspace-preservation-20261129.json",
+        "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T215500Z",
+        "controller-action": "scbuild clean er701 --job er701-cooling-failsafe-compile-20261129t182633z-63d0 --include-failed --evidence evidence/kernel-workspace-cleanup/20261129T215500Z --yes",
+        "controller-reclaimed-observed": {
+          "at": 1795989380.590189,
+          "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261129T215500Z)"
+        }
+      }
+    },
+    {
+      "job": "mc7510-nft-module-assembly-20261129t191018z-ac45",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Failed first prelinked ARM64 module assembly; duplicate PLT diagnostic",
+      "observed-status": "failed",
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "Existing controller protects failed workspaces by default. Unique generated outputs/job/log are privately NAS preserved; no new pin or cleanup permission is inferred.",
+      "evidence": "qualification/kernel/evidence/mc7510-standard-module-assembly-20261129.json",
+      "release-condition": "Named reclamation authorization after required diagnostics are preserved.",
+      "cleanup-authorised": true,
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Authorize named existing-controller cleanup after complete independent NAS preservation",
+        "evidence": "qualification/kernel/evidence/native-api-failed-workspace-preservation-20261129.json",
+        "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T215500Z",
+        "controller-action": "scbuild clean mc7510 --job mc7510-nft-module-assembly-20261129t191018z-ac45 --include-failed --evidence evidence/kernel-workspace-cleanup/20261129T215500Z --yes",
+        "controller-reclaimed-observed": {
+          "at": 1795989383.344476,
+          "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261129T215500Z)"
+        }
+      }
+    },
+    {
+      "job": "mc7510-nft-core-lifetime-compile-20261129t200311z-2925",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Failed bounded source-build invocation before source compilation",
+      "observed-status": "failed",
+      "retention-requested": false,
+      "controller-pin": null,
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Named failed-job release under owner workspace-cleanup authority after complete source/controller/console preservation and independent NAS verification",
+        "evidence": "qualification/kernel/evidence/mc7510-core-build-failure-preservation-20261129.json",
+        "controller-action": "Existing scbuild clean --job --include-failed --evidence only",
+        "controller-reclaimed-observed": {
+          "at": 1795982854.109772,
+          "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261129T200627Z)"
+        }
+      }
+    },
+    {
+      "job": "e5-250ma-nandx-pm-compile-20261129t203346z-b99d",
+      "owner": "Codex / SC-KERNEL",
+      "role": "failed diagnostic-comparison context; native objects compiled",
+      "observed-status": "failed",
+      "workspace": "/build/jobs/e5-250ma-nandx-pm-compile-20261129t203346z-b99d",
+      "retention-requested": false,
+      "reason": "Existing controller failed-workspace protection; preserve original diagnostics and objects. Corrected job22bb is independently NAS verified.",
+      "release-condition": "Complete unique evidence preservation and named release before failed-workspace reclamation; no release in this packet.",
+      "evidence": "qualification/kernel/evidence/common-nandx-power-native-20261129.json",
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Authorize named normal controller cleanup after complete independent NAS preservation",
+        "evidence": "qualification/kernel/evidence/nand-failed-workspace-preservation-20261129.json",
+        "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T211000Z",
+        "reason": "Qualified successors22bb and3d64 and original failure source/object/diagnostics fully preserved; no unique state remains solely in guest",
+        "controller-action": "scbuild clean e5-250ma --job e5-250ma-nandx-pm-compile-20261129t203346z-b99d --include-failed --evidence evidence/kernel-workspace-cleanup/20261129T211000Z --yes",
+        "controller-reclaimed-observed": true,
+        "last-measured-workspace-bytes": 1739726848
+      }
+    },
+    {
+      "job": "e5-250ma-nandx-ab0-preflight-compile-20261129t210625z-aac4",
+      "owner": "Codex / SC-KERNEL",
+      "role": "failed native read-only NAND preflight owner-type context",
+      "observed-status": "failed",
+      "workspace": "/build/jobs/e5-250ma-nandx-ab0-preflight-compile-20261129t210625z-aac4",
+      "retention-requested": false,
+      "release": {
+        "recorded-date": "2026-11-29",
+        "decision": "Authorize named normal controller cleanup after complete independent NAS preservation",
+        "evidence": "qualification/kernel/evidence/nand-failed-workspace-preservation-20261129.json",
+        "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T211000Z",
+        "reason": "Qualified successors22bb and3d64 and original failure source/object/diagnostics fully preserved; no unique state remains solely in guest",
+        "controller-action": "scbuild clean e5-250ma --job e5-250ma-nandx-ab0-preflight-compile-20261129t210625z-aac4 --include-failed --evidence evidence/kernel-workspace-cleanup/20261129T211000Z --yes",
+        "controller-reclaimed-observed": true,
+        "last-measured-workspace-bytes": 1739730944
+      }
+    },
+    {
+      "job": "e5-250ma-boot-success-kernel-20261129t220019z-6f4d",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Independent KR-11 complete kernel/selected-board software candidate",
+      "observed-status": "queued",
+      "retention-requested": false,
+      "workspace": "/build/jobs/e5-250ma-boot-success-kernel-20261129t220019z-6f4d",
+      "reason": "Preserve unique full unstripped ELF/source/debug until kernel admission and independent source/archive review; no frozen cohort dependency",
+      "release-condition": "Named release after independent native artifact verification and full unique-state preservation; no cleanup authorized while queued or active",
+      "hardware-operation-authorised": false,
+      "latest-observation": {
+        "recorded-date": "2026-11-29",
+        "observed-status": "succeeded",
+        "observed-archived": true,
+        "controller-pin": {
+          "at": 1795989620.334243,
+          "by": "profile",
+          "reason": "build kind declares retain_workspace"
+        },
+        "reclaimed": false,
+        "cohort": "e5-6.12.112-sc-boot-success.1",
+        "evidence": "qualification/kernel/evidence/e5-boot-success-freeze-20261129.json",
+        "retention-requested": true,
+        "reason": "Keep full original/reproduction source, unstripped ELF and complete object/debug trees for KR-11 physical trial diagnostics. Release archive and extracted ELF evidence are verified; whole unique workspaces have not yet been independently preserved.",
+        "release-condition": "Named release only after full unique-state preservation and review; successful release publication alone does not unpin this workspace."
+      },
+      "release": {
+        "recorded-date": "2026-11-30",
+        "decision": "Standing owner capacity authority: superseded successful workspace, complete contents and metadata independently preserved and NAS read back; current combined and thermal originals remain pinned.",
+        "evidence": "qualification/kernel/evidence/superseded-capacity-preservation-20261130.json",
+        "controller-action": "scbuild pin JOB --unpin; ordinary exact-job successful cleanup only",
+        "controller-unpinned-observed": true,
+        "workspace-reclaimed-observed": true,
+        "failed-or-active-workspaces-affected": false
+      },
+      "reclaimed": true
+    },
+    {
+      "job": "e5-250ma-boot-success-kernel-20261129t222335z-7abb",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Independent KR-11 exact-input full kernel reproduction",
+      "workspace": "/build/jobs/e5-250ma-boot-success-kernel-20261129t222335z-7abb",
+      "recorded-date": "2026-11-29",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "controller-pin": {
+        "at": 1795991015.495002,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "reclaimed": true,
+      "cohort": "e5-6.12.112-sc-boot-success.1",
+      "evidence": "qualification/kernel/evidence/e5-boot-success-freeze-20261129.json",
+      "retention-requested": false,
+      "reason": "Keep full original/reproduction source, unstripped ELF and complete object/debug trees for KR-11 physical trial diagnostics. Release archive and extracted ELF evidence are verified; whole unique workspaces have not yet been independently preserved.",
+      "release-condition": "Named release only after full unique-state preservation and review; successful release publication alone does not unpin this workspace.",
+      "release": {
+        "recorded-date": "2026-11-30",
+        "decision": "Standing owner capacity authority: superseded successful workspace, complete contents and metadata independently preserved and NAS read back; current combined and thermal originals remain pinned.",
+        "evidence": "qualification/kernel/evidence/superseded-capacity-preservation-20261130.json",
+        "controller-action": "scbuild pin JOB --unpin; ordinary exact-job successful cleanup only",
+        "controller-unpinned-observed": true,
+        "workspace-reclaimed-observed": true,
+        "failed-or-active-workspaces-affected": false
+      }
+    },
+    {
+      "job": "e5-250ma-native-cooling-kernel-20261130t001627z-4077",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Independent native thermal/boot-success development kernel",
+      "observed-status": "succeeded",
+      "retention-requested": false,
+      "workspace": "/build/jobs/e5-250ma-native-cooling-kernel-20261130t001627z-4077",
+      "controller-pin": {
+        "at": 1795997787.1483982,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "reason": "Retain full unstripped ELF, complete prepared source and object tree for native thermal qualification, reproducible cohort derivation and first hardware diagnostics.",
+      "release-condition": "Named release only after independent preservation and review of unique engineering state; frozen release publication alone does not reclaim this source tree.",
+      "hardware-operation-authorised": false,
+      "observed-archived": true,
+      "release-note": "Superseded development kernel with diagnosed optional PWM resume defect; not a thermal freeze input. Retain complete debug state until independent full preservation and named release.",
+      "release": {
+        "recorded-date": "2026-11-30",
+        "decision": "Standing owner capacity authority: release only this completed superseded development/reproduction workspace after exact full-state preservation and independent NAS verification; corrected original4adb remains pinned.",
+        "evidence": "qualification/kernel/evidence/thermal-workspace-preservation-20261130.json",
+        "controller-action": "scbuild pin JOB --unpin; ordinary exact-job successful cleanup only",
+        "controller-unpinned-observed": true,
+        "failed-or-active-workspaces-affected": false,
+        "workspace-reclaimed-observed": true
+      },
+      "reclaimed": true
+    },
+    {
+      "job": "e5-250ma-native-cooling-kernel-20261130t002646z-4adb",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Corrective native fan resume and thermal whole-kernel development",
+      "observed-status": "succeeded",
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "Preserve exact source, unstripped ELF and objects for independently reproduced thermal cohort and physical qualification; no existing freeze is replaced.",
+      "release-condition": "Explicit named release after full unique-state preservation and review.",
+      "hardware-operation-authorised": false,
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-native-cooling-kernel-20261130t002646z-4adb",
+      "cohort": "e5-6.12.112-sc-thermal.1",
+      "evidence": "qualification/kernel/evidence/e5-native-thermal-freeze-20261130.json",
+      "previous-controller-pin": {
+        "at": 1795998406.105773,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "workspace-reclaimed": true,
+      "current-review": {
+        "date": "2026-12-01",
+        "decision": "released after understood/superseded state review and compact evidence preservation",
+        "evidence": "qualification/kernel/evidence/workspace-retention-review-20261201.json"
+      }
+    },
+    {
+      "job": "e5-250ma-native-cooling-kernel-20261130t004320z-6487",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Archived exact-input reproduction of corrective native thermal kernel",
+      "observed-status": "succeeded",
+      "workspace": "/build/jobs/e5-250ma-native-cooling-kernel-20261130t004320z-6487",
+      "retention-requested": false,
+      "controller-pin": {
+        "at": 1795999400.401802,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "reason": "Preserve the independent full ELF/source/object observation until reproduction and thermal cohort qualification; the first source remains retained.",
+      "release-condition": "Named release after preservation and review of unique state.",
+      "hardware-operation-authorised": false,
+      "observed-archived": true,
+      "cohort": "e5-6.12.112-sc-thermal.1",
+      "evidence": "qualification/kernel/evidence/e5-native-thermal-freeze-20261130.json",
+      "release": {
+        "recorded-date": "2026-11-30",
+        "decision": "Standing owner capacity authority: release only this completed superseded development/reproduction workspace after exact full-state preservation and independent NAS verification; corrected original4adb remains pinned.",
+        "evidence": "qualification/kernel/evidence/thermal-workspace-preservation-20261130.json",
+        "controller-action": "scbuild pin JOB --unpin; ordinary exact-job successful cleanup only",
+        "controller-unpinned-observed": true,
+        "failed-or-active-workspaces-affected": false,
+        "workspace-reclaimed-observed": true
+      },
+      "reclaimed": true
+    },
+    {
+      "job": "e5-250ma-combined-kernel-20261130t144107z-bf25",
+      "owner": "Codex / SC-KERNEL",
+      "role": "KR-13 corrected combined kernel original; retain for development and first hardware diagnostics",
+      "observed-status": "succeeded",
+      "workspace": "/build/jobs/e5-250ma-combined-kernel-20261130t144107z-bf25",
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "Declared retain_workspace protects exact compiled source/ELF evidence. No uncommitted manual engineering in the guest is asserted.",
+      "release-condition": "Original stays pinned for KR-13 trial. Reproduction may be released after independently verified archive/source/ELF equality and recorded publication.",
+      "hardware-operation-authorised": false,
+      "previous-controller-pin": {
+        "at": 1796049667.2004879,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "workspace-reclaimed": true,
+      "current-review": {
+        "date": "2026-12-01",
+        "decision": "released after understood/superseded state review and compact evidence preservation",
+        "evidence": "qualification/kernel/evidence/workspace-retention-review-20261201.json"
+      }
+    },
+    {
+      "job": "e5-250ma-combined-kernel-20261130t144108z-18ec",
+      "owner": "Codex / SC-KERNEL",
+      "role": "KR-13 clean reproduction; retain through complete cohort publication",
+      "observed-status": "succeeded",
+      "workspace": "/build/jobs/e5-250ma-combined-kernel-20261130t144108z-18ec",
+      "retention-requested": false,
+      "controller-pin": {
+        "at": 1796049668.936051,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "reason": "Declared retain_workspace protects exact compiled source/ELF evidence. No uncommitted manual engineering in the guest is asserted.",
+      "release-condition": "Original stays pinned for KR-13 trial. Reproduction may be released after independently verified archive/source/ELF equality and recorded publication.",
+      "hardware-operation-authorised": false,
+      "observed-archived": true,
+      "reclaimed": true,
+      "release": {
+        "recorded-date": "2026-11-30",
+        "decision": "Release only the exact byte-identical successful reproduction; original bf25 remains pinned. No unique guest engineering state: committed inputs, both ELF/source/bootstrap captures,75 native outputs, derivations and canonical cohort preserved.",
+        "evidence-CAS": "e5-combined-2-kr13-publication-evidence",
+        "evidence-sha256": "0e8a8c4102f2174a8e97a987b600ab5374c665626bea12d0a715d84e2fb57c0c",
+        "independent-whole-evidence-NAS-readback": true,
+        "controller-action": "scbuild pin JOB --unpin; scbuild clean e5-250ma --job JOB --yes",
+        "controller-reclamation": {
+          "at": 1796051451.2160761,
+          "bytes": 4035756032,
+          "release_manifest_sha256": "0757d4f55000b170930d82ce93e03885cc5b1570352c66c29a6eedd057f5768f",
+          "why": "scbuild clean"
+        },
+        "failed-or-active-workspaces-affected": false
+      }
+    },
+    {
+      "job": "e5-250ma-combined-kernel-20261130t172955z-33b7",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Superseded unchanged-MED DSA/thermal control",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-combined-kernel-20261130t172955z-33b7",
+      "retention-requested": false,
+      "reason": "All native release artifacts and unique ELF/bootstrap/source state independently preserved; not a published cohort or active workspace",
+      "release-condition": "Satisfied; only this exact successful workspace reclaimed through scbuild",
+      "controller-reclaimed": {
+        "at": 1796061515.262553,
+        "bytes": 4036104192,
+        "release_manifest_sha256": "29ae661520eaf5f71a7ade3a1c9b09137309a4443af38563c341838e5fdde9db",
+        "why": "scbuild clean"
+      },
+      "private-preservation-CAS": {
+        "id": "e5-dsa-thermal-med-control-evidence-20261130",
+        "sha256": "16c4c1a23910be42e86d4fed34fd8156a41d12a8dc4f1a73914290f988252964",
+        "independent-NAS-readback": true
+      }
+    },
+    {
+      "job": "e5-250ma-combined-kernel-20261130t174023z-8a4e",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Superseded unchanged-MED DSA/thermal control",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-combined-kernel-20261130t174023z-8a4e",
+      "retention-requested": false,
+      "reason": "All native release artifacts and unique ELF/bootstrap/source state independently preserved; not a published cohort or active workspace",
+      "release-condition": "Satisfied; only this exact successful workspace reclaimed through scbuild",
+      "controller-reclaimed": {
+        "at": 1796061520.09653,
+        "bytes": 4036104192,
+        "release_manifest_sha256": "f290e23d7efffc742abbc90e74e009994858fe63810ba03a74a7d479691dce0b",
+        "why": "scbuild clean"
+      },
+      "private-preservation-CAS": {
+        "id": "e5-dsa-thermal-med-control-evidence-20261130",
+        "sha256": "16c4c1a23910be42e86d4fed34fd8156a41d12a8dc4f1a73914290f988252964",
+        "independent-NAS-readback": true
+      }
+    },
+    {
+      "job": "e5-250ma-combined-kernel-20261130t175210z-f5be",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Frozen combined.3 original; retained for next approved corrective hardware trial",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-combined-kernel-20261130t175210z-f5be",
+      "retention-requested": false,
+      "reason": "Retain prepared source/ELF/bootstrap for final cohort publication and next approved trial",
+      "release-condition": "Independent archive/source preservation and explicit recorded release",
+      "controller-pin": null,
+      "release": {
+        "recorded-date": "2026-11-30",
+        "decision": "Release redundant successful combined.3 compiler workspace through existing controller after preserving every unique fault-comparison input. Immutable cohort, firmware, stock backups and private hardware evidence stay unchanged. Reconstructible object/source cache is no longer needed; new corrected original0075 stays pinned.",
+        "evidence": "qualification/kernel/evidence/e5-combined-3-workspace-release-20261130.json",
+        "controller-action": "scbuild pin JOB --unpin; normal verified successful-workspace reclamation",
+        "controller-unpinned-observed": true,
+        "failed-workspaces-affected": false,
+        "controller-reclaimed-observed": {
+          "at": 1796072697.315605,
+          "bytes": 4036116480,
+          "release_manifest_sha256": "2b4237f39150c04c8206456d996f51239ad300a1e8d139bc90da6ebfc1c81df8",
+          "why": "before admission"
+        }
+      },
+      "previous-controller-pin": {
+        "at": 1796061487.821331,
+        "by": "dee_uk",
+        "reason": "Final corrective combined E5 build: native MED bank, DSA registration and cooling references; retain source/ELF for firmware assembly and next hardware trial"
+      }
+    },
+    {
+      "job": "e5-250ma-combined-kernel-20261130t175214z-b072",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Exact-input combined.3 reproduction",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-combined-kernel-20261130t175214z-b072",
+      "retention-requested": false,
+      "reason": "All76 native and90 canonical outputs reproduce; independently derived ELF/bootstrap/source/firmware state preserved on private NAS before official cleanup",
+      "release-condition": "Satisfied; originalf5be remains pinned for the next approved trial",
+      "release": {
+        "decision": "Release only this successful redundant workspace through the existing controller; no unique guest engineering state is asserted",
+        "private-evidence-CAS": "e5-combined-3-publication-evidence-20261130",
+        "private-evidence-sha256": "1902d2eb6250f1b90cee41eb82e7c12d25880e8210f050a6db1a548cfd506b5c",
+        "independent-whole-evidence-NAS-readback": true,
+        "controller-reclamation": {
+          "at": 1796063066.1243489,
+          "bytes": 4036116480,
+          "release_manifest_sha256": "5175be05aa967418dbda6f8a8ed937502f4fd318a933dbc937fc1ab385ae5b7c",
+          "why": "scbuild clean"
+        },
+        "failed-or-active-workspaces-affected": false
+      },
+      "reclaimed": true
+    },
+    {
+      "job": "e5-250ma-combined-kernel-20261130t204736z-0075",
+      "owner": "Codex / SC-KERNEL",
+      "role": "B-PPE-05 native GDMA correction original; separately versioned combined.4 publication pending",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-combined-kernel-20261130t204736z-0075",
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "Retain actual prepared source, unstripped vmlinux, modules and objects for independent cohort derivation and hardware-fault comparison. No manual state is replaced.",
+      "release-condition": "After corrective cohort publication/hardware debugging, or complete independently verified preservation and an explicit release record.",
+      "release-record": "1 Dec2026: combined.4 hardware comparison complete; current combined.5 original9647 supersedes this engineering workspace. All frozen payloads and complete ELF/bootstrap derivations retained, independently NAS verified; use existing controller cleanup only.",
+      "debug-preservation": {
+        "CAS": "e5-combined-4-publication-evidence-20261130",
+        "sha256": "1502a1888d62dfa22c2dc114b9e44a23e547d1c43e171ba497a9f1a6f3df758e",
+        "independent-NAS-readback": true,
+        "NAS-hash-rechecked": "2026-12-01"
+      },
+      "workspace-reclaimed": true
+    },
+    {
+      "job": "e5-250ma-combined-kernel-20261130t204939z-23fb",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Exact combined.4 independent reproduction; fully archived before cache release",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-combined-kernel-20261130t204939z-23fb",
+      "retention-requested": false,
+      "release": {
+        "decision": "Release redundant reproducible cache; every native artifact plus unstripped ELF/bootstrap/source proof independently NAS preserved; original0075 stays pinned",
+        "evidence": "qualification/kernel/evidence/gdma-compiler-cache-release-20261130.json",
+        "controller-action": "scbuild pin JOB --unpin",
+        "controller-unpinned-observed": true,
+        "controller-reclaimed-observed": {
+          "at": 1796074122.431208,
+          "bytes": 4036464640,
+          "release_manifest_sha256": "2a967233872d919356c61b4b926ff6a656e1f8fb8f3222a8d5a2232c0c6c92b2",
+          "why": "scbuild clean"
+        }
+      }
+    },
+    {
+      "job": "e5-250ma-combined-kernel-20261201t010319z-9647",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Combined.5 superseded compiler; frozen reference/debug preserved, workspace reclaimed",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-combined-kernel-20261201t010319z-9647",
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "Current active E5 DSA/PPE ingress debugging against the exact hardware-tested combined.5 kernel; retain incremental source/objects until that investigation moves to its successor.",
+      "debug-preservation": {
+        "CAS": "e5-combined-5-publication-evidence-20261201",
+        "sha256": "0addfb03f47d99cd4f42b7fef7b234bcdedef63ca483b3990d48889e9ea44eee",
+        "independent-NAS-readback": true
+      },
+      "release-condition": "Release when the corrective DSA/PPE successor replaces this active compiler/debug workspace and necessary diagnostics/ELF plus reproduction inputs are preserved; no indefinite original-build retention.",
+      "hardware-operation-authorised": false,
+      "workspace-reclaimed": true,
+      "release-record": "1 Dec2026: active DSA ingress successor4a61 replaces this compiler. Existing combined.5 publication evidence preserves both original/reproduction ELF/bootstrap/source proofs; direct debug object also independently NAS read back. scbuild unpin/clean reclaimed4036833280 bytes; frozen native/canonical releases and selected source references retained.",
+      "direct-debug-preservation": {
+        "version": 1,
+        "CAS-id": "e5-combined-5-native-debug-v1",
+        "sha256": "933dc756ae04e80c10b11c9a8fc8b1dd366af9523d11299c50b755d60b607827",
+        "bytes": 36290560,
+        "independent-NAS-readback-verified": true,
+        "source-job": "e5-250ma-combined-kernel-20261201t010319z-9647",
+        "scope": "Native ELF/bootstrap/fingerprints, no device capture or complete compiler tree"
+      }
+    },
+    {
+      "job": "e5-250ma-combined-kernel-20261201t010357z-9908",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Independent combined.5 reproduction: redundant workspace released after canonical/debug archive verification",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/e5-250ma-combined-kernel-20261201t010357z-9908",
+      "retention-requested": false,
+      "controller-pin": null,
+      "reason": "All76 native/90 canonical outputs and independent compiler ELF/bootstrap derivations reproduced and independently NAS verified. No manual guest edits asserted.",
+      "debug-preservation": {
+        "CAS": "e5-combined-5-publication-evidence-20261201",
+        "sha256": "0addfb03f47d99cd4f42b7fef7b234bcdedef63ca483b3990d48889e9ea44eee",
+        "independent-NAS-readback": true
+      },
+      "release-condition": "Retain original for next hardware comparison; independently preserved reproduction may be reclaimed through existing controller only.",
+      "hardware-operation-authorised": false,
+      "workspace-reclaimed": true
+    },
+    {
+      "job": "y5-210mu-storage-ext4-kernel-20261201t120906z-d647",
+      "owner": "Codex Y5 integration stream",
+      "role": "Current Y5 ext4/native-PPE successor handoff, outside original23 review",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "workspace": "/build/jobs/y5-210mu-storage-ext4-kernel-20261201t120906z-d647",
+      "retention-requested": true,
+      "controller-pin": {
+        "at": 1796126946.109887,
+        "by": "profile",
+        "reason": "build kind declares retain_workspace"
+      },
+      "reason": "Current Y5 owner handoff into the requested native PPE successor; dev2/d33f baseline and derived notes are published. This temporary handoff pin must be reviewed/released at packet completion, not retained for historical reference.",
+      "release-condition": "Review and release at completion of the current kernel/PPE handoff after required outputs and reproducible inputs are preserved; historical reference use alone is insufficient.",
+      "current-review": {
+        "date": "2026-12-01",
+        "evidence": "qualification/kernel/evidence/workspace-retention-review-20261201.json"
+      }
+    },
+    {
+      "job": "e5-250ma-combined-kernel-20261201t150242z-4a61",
+      "owner": "Codex / SC-KERNEL",
+      "role": "Combined.6 completed compiler; necessary debug evidence preserved, workspace reclaimed",
+      "observed-status": "succeeded",
+      "observed-archived": true,
+      "retention-requested": false,
+      "workspace": "/build/jobs/e5-250ma-combined-kernel-20261201t150242z-4a61",
+      "reason": "Current compilation/derivation only; running jobs are protected by the controller.",
+      "release-condition": "Preserve verified native artifacts plus necessary ELF/bootstrap/source fingerprints and reproduction inputs, then release the profile pin and reclaim routinely; retain complete workspace only if a specific active incremental/debug need remains.",
+      "hardware-operation-authorised": false,
+      "workspace-reclaimed": true,
+      "controller-pin": null,
+      "debug-preservation": {
+        "version": 1,
+        "observed-date": "2026-12-01",
+        "CAS-id": "e5-combined-6-publication-evidence-20261201",
+        "sha256": "d86a7895743264fe5cc993b463b50d6ff6be7888bcf5748a9efa6b5565af2010",
+        "bytes": 44185600,
+        "independent-NAS-readback-verified": true,
+        "scope": "Native ELF/bootstrap, three source files and reproduction/publication inputs only; no full workspace or device capture"
+      },
+      "release-record": "1 Dec2026: canonical90 and native76 artifacts independently NAS verified; actual ELF/bootstrap and three relevant source files plus reproduction/publication inputs preserved. scbuild unpin/clean reclaimed4037513216 bytes. No complete compiler workspace needed for the next hardware trial."
+    }
+  ],
+  "failed-workspaces": {
+    "policy": "Protect active/unique/unresolved state. An understood historical failure may be reclaimed by exact named-job controller clean after relevant diagnostic evidence, source/environment identity and available pinned reproduction inputs are verified on NAS. A full unchanged compiler-tree backup is not required.",
+    "observed-jobs": [
+      "e5-250ma-dsa-checks-20261127t144555z-941e",
+      "e5-250ma-fan-e5-20261127t113934z-d446",
+      "e5-250ma-k1-kernel-20261127t021838z-a788",
+      "e5-250ma-k1-kernel-20261127t022803z-5c77",
+      "e5-250ma-kernel-20261126t133842z-dfb1",
+      "e5-250ma-kernel-20261126t134722z-5b90",
+      "e5-250ma-software-checks-20261127t100527z-b08f",
+      "er701-kernel-20261126t125006z-3fed",
+      "e5-250ma-medmcu-compile-20261127t150859z-d1f7",
+      "e5-250ma-lifecycle-checks-20261127t162325z-1af2",
+      "er701-common-kernel-20261127t164746z-1aa9",
+      "e5-250ma-software-checks-20261127t171309z-14a9",
+      "e5-250ma-common-variant-20261127t171309z-719a",
+      "y5-210mu-common-variant-20261127t171310z-c5ec",
+      "e5-250ma-ppe-resources-compile-20261127t211530z-c216",
+      "er701-ppe-resources-compile-20261127t211532z-5c9e",
+      "e5-250ma-ppe-resources-compile-20261127t211859z-6a37",
+      "er701-ppe-resources-compile-20261127t211900z-5d6d",
+      "e5-250ma-ppe-mdma-tx-checks-20261127t220503z-670f",
+      "y5-210mu-native-macs-compile-20261127t223249z-72f0",
+      "y5-210mu-native-kernel-20261127t230459z-614a",
+      "e5-250ma-ppe-initial-checks-20261127t235717z-d004",
+      "er701-wireless-config-20261127t232511z-6442",
+      "e5-250ma-ppe-initial-compile-20261128t000628z-981b",
+      "er701-ppe-initial-compile-20261128t000750z-a947",
+      "e5-250ma-ppe-initial-compile-20261128t015402z-49cb",
+      "e5-250ma-ppe-med-owner-compile-20261128t022039z-d5cd",
+      "er701-ppe-med-owner-compile-20261128t022042z-087a",
+      "e5-250ma-ppe-med-owner-compile-20261128t022352z-772a",
+      "er701-ppe-med-owner-compile-20261128t022355z-1f23",
+      "er701-rtl8189es-compile-20261128t043448z-e8d5",
+      "e5-250ma-wed-firmware-compile-20261128t122449z-e20e",
+      "y5-210mu-storage-kernel-20261129t033438z-398c",
+      "y5-210mu-storage-kernel-20261129t033458z-4bcc",
+      "e5-250ma-combined-kernel-20261130t143924z-f78e",
+      "e5-250ma-ppe-eth-host-compile-20261130t204212z-3939",
+      "er701-ppe-eth-host-compile-20261130t204216z-6796",
+      "e5-250ma-ppe-eth-host-checks-20261130t204219z-e1af",
+      "openwrt-25.12.6-apks-e5-20261130t205830z-3c65",
+      "openwrt-25.12.6-apks-e5-20261130t210221z-b990",
+      "openwrt-25.12.6-apks-e5-20261130t211058z-bb29"
+    ],
+    "release-evidence": [
+      "qualification/kernel/evidence/kernel-workspace-cleanup-20261129.json",
+      "qualification/kernel/evidence/gdma-compiler-cache-release-20261130.json",
+      "qualification/kernel/evidence/vm-capacity-cleanup-20261201.json",
+      "qualification/kernel/evidence/workspace-retention-review-20261201.json"
+    ],
+    "releases-20261201": [
+      {
+        "job": "e5-250ma-ppe-eth-host-compile-20261201t005810z-538c",
+        "owner": "Codex / SC-KERNEL",
+        "observed-status": "failed",
+        "failure": "Owned-source hash refusal before compilation; corrected native gates pass",
+        "retention-requested": false,
+        "reclamation-authorised": true,
+        "authorisation": "Standing owner VM reclamation authority; complete preservation and named-job review,1 Dec2026",
+        "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T014011Z",
+        "preservation-proof-sha256": "6903b50eff6ea5f2d4ab9a889d5130641221a6fb82336c6e3d8bf2968ac2eaf9",
+        "all-file-contents-mode-owner-mtime-preserved": true,
+        "independent-NAS-readback-identical": true,
+        "workspace-reclaimed": true
+      },
+      {
+        "job": "er701-ppe-eth-host-compile-20261201t005827z-3711",
+        "owner": "Codex / SC-KERNEL",
+        "observed-status": "failed",
+        "failure": "Owned-source hash refusal before compilation; corrected native gates pass",
+        "retention-requested": false,
+        "reclamation-authorised": true,
+        "authorisation": "Standing owner VM reclamation authority; complete preservation and named-job review,1 Dec2026",
+        "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T014011Z",
+        "preservation-proof-sha256": "a1ea8be4ec6e4793321410b58ead14509cfc791f16f392a3f5ab3ba84d99d42d",
+        "all-file-contents-mode-owner-mtime-preserved": true,
+        "independent-NAS-readback-identical": true,
+        "workspace-reclaimed": true
+      },
+      {
+        "job": "openwrt-25.12.6-distribution-e5-dev-20261201t014505z-6b65",
+        "owner": "Codex / SC-BUILD",
+        "observed-status": "failed",
+        "failure": "Product selected combined.5 but outer input still combined.4; existing kernel lock refused before compilation. Corrected outer pins at eab6e35 reuse product snapshot0b6947c.",
+        "retention-requested": false,
+        "reclamation-authorised": true,
+        "authorisation": "Standing owner VM reclamation authority; complete preservation and named-job review,1 Dec2026",
+        "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T014623Z",
+        "preservation-proof-sha256": "f81515686d0f5d178968cc6fd58369f3ec908eb5f1919422777c18468dea94ca",
+        "all-file-contents-mode-owner-mtime-preserved": true,
+        "independent-NAS-readback-identical": true,
+        "workspace-reclaimed": false
+      }
+    ]
+  },
+  "successful-unarchived-workspaces": {
+    "policy": "Keep until independently archived/verified and any unique state reviewed; not eligible merely because status is succeeded.",
+    "observed-jobs": [
+      "er701-kernel-20261126t124714z-1ac6",
+      "er701-kernel-20261126t124845z-27b2"
+    ]
+  },
+  "other-successful-kernel-workspaces": "No additional manual state known from this session. Regenerable sources/recipes are pinned in CAS/Git, and release outputs are independently archived. Controller still must independently verify each archive before any reclamation.",
+  "host-and-nas-evidence": "Private hardware/identity captures, input CAS, immutable releases and host scratch evidence are outside job-workspace reclamation scope; never infer cleanup authority for them.",
+  "inspection-limit": "Observed controller records and known engineering use, not a complete filesystem-content audit. No manual guest-source modifications were made in this session.",
+  "current-retention-review": "qualification/kernel/evidence/workspace-retention-review-20261201.json"
+}

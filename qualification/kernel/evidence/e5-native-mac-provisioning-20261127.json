@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "date": "2026-11-27",
+  "classification": "observed owner-authorized individual development-unit trial",
+  "scope": "existing running E5 kernel; native OpenWrt network configuration only",
+  "authorization": "Owner approved native OpenWrt network configuration and controlled timed rollback for this individual E5 development unit",
+  "unit-values": "private; absent from common source, profile and firmware",
+  "changed-files": [
+    "/etc/config/network"
+  ],
+  "preimage-sha256": "df145dbe8d2f4aad9f20b4391bf5fdb2319990642864dbcc2f909cfa670052c9",
+  "confirmed-sha256": "30b1f7e1ab28e6883ca8f0f7d42a7e3d70a3db5b1783d41ab97a829c74ab8665",
+  "native-transaction": {
+    "mechanism": "rpcd UCI isolated network apply/confirm",
+    "rollback-seconds": 180,
+    "uart-shell-verified-before-apply": true,
+    "ssh-interrupted-during-apply": true,
+    "fresh-ssh-and-uart-readback-before-confirm": true,
+    "confirmation-succeeded": true,
+    "session-destroyed": true,
+    "rollback-snapshots-removed": true,
+    "forced-rollback-tested": false
+  },
+  "readback": {
+    "bridge-and-two-physical-identities-match-approved-allocation": true,
+    "addr-assign-type": 3,
+    "lan-address-unchanged": true,
+    "ccmni-identities-unchanged": 21,
+    "nvcfg-hash-unchanged": true,
+    "eeprom-hashes-unchanged": 3,
+    "configuration-synced": true,
+    "uptime-increased-without-reboot": true
+  },
+  "persistence": "existing rootfs_A UBIFS overlay; no reboot durability trial",
+  "new-cohort-deployed": false,
+  "common-image-provisioning-qualified": false,
+  "raw-partition-write": false,
+  "reservation-released": true,
+  "private-evidence": "scratch/e5-mac-provisioning-proposal-20261127 and e5-approved-provision-final.private.txt; private host records, not release inputs",
+  "follow-up": "SC-OWRT preserve/import per-unit native configuration and validate identities in common Platform Alpha assembly/upgrade; no board-specific SuperConsole script"
+}

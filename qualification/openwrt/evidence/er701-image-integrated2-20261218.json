@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B qualification of the integrated.2 product image (B-KRN-20)",
+ "date": "2026-12-18",
+ "session": "nsmith1979 / ER701, nsmith1979/er701-bringup (nsmith1979's Claude)",
+ "authorisation": "nsmith1979 authorised the slot B write (boot_b 4ffe7f11..., rootfs_b 31d99133...) on 18 Dec; written from slot A by slot-a-trial-write",
+ "image": {
+  "distribution-job": "er701-amd64-tutolxjc (branch 5f06e00a, kit KIT.json listing er701-6.18.44-sc-integrated.2 17e62adf); exit 0; 149 packages, 33 modules, 2 firmware files, 0 rootfs findings; every module byte-identical to the admitted cohort",
+  "trial": "/build/trial/20261218T114734Z-integrated2 (vm-trial-integrated2): 14/14 checks; kernel section = cohort Image.gz 93e4d483...; rootfs = job SquashFS unchanged; board DT from the repository contract",
+  "boot_b-unsigned": "7610368 B 2c339b9aa031e972...",
+  "boot_b-signed": "7614117 B 4ffe7f1108913fc0610b74955f3e7958afe93ccb4afcb76942de01250d663651 (stock and heritage replay True)",
+  "rootfs_b": "8847364 B 31d99133dbdf8bc6...",
+  "scope": "local development image: placeholder Y5/MC7510 helper binaries, local LK image signing; not a release"
+ },
+ "observed": {
+  "boot": "slot B, uname -r 6.18.44-sc-mt6990.6, /proc/version gcc (Alpine 15.2.0) 15.2.0, GNU ld 2.45.1; 33/33 modules loaded; taint 512 from the known RTL8189ES phy_chk_ch_setting_consistency warning (also on 7 Dec); mt6361 device-link lines as before; boot-fallback differs-disarmed (nothing written)",
+  "router-mode-ppe": "product-ppe-watch 12:13: eth0 tx ~600-630 Mbit/s down, ~55-80 Mbit/s up; ccmni2 rx 0, softirq 0%; PPE ~320-350k packets/5 s down; nsmith1979 speed test 582/75 Mbit/s",
+  "passthrough-ppe": "product-ppe-watch 12:17 (RB5009 downstream): eth0 tx ~540-640 Mbit/s down, ~55 up; ccmni1 0, softirq 0%; nsmith1979 speed test 558/53 Mbit/s",
+  "engine": "native_ppe ready/enabled 1, hw_faults 0, med_timeouts 0, med_faulted 0, med_dropped 6 (= modem RX drop count), revokes 31, engine accepted 547 / refused 789 (refusal categories already tracked)",
+  "functional (nsmith1979, 12:30)": [
+   "band change in passthrough recovers",
+   "cell lock",
+   "SIM swap",
+   "SMS delete",
+   "Wi-Fi"
+  ]
+ },
+ "not-run": [
+  "Independent integrated.2 reproduction (scheduled)",
+  "long-duration soak",
+  "power-cut cold start on this image"
+ ],
+ "hardware-qualified": "for the observed checks above only",
+ "deployment-authorised": false
+}

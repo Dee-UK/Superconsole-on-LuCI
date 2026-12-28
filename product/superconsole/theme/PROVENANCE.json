@@ -1,0 +1,73 @@
+{
+ "schema": 1,
+ "package": "luci-theme-superconsole",
+ "upstream": {
+  "name": "luci-theme-footstrap",
+  "version": "0.14.2-r1",
+  "licence": "Apache-2.0",
+  "source": "https://github.com/VizzleTF/luci-theme-footstrap",
+  "maintainer": "VizzleTF",
+  "accepted_payload": "footstrap-0.14.2.ipk (Y5 accepted theme baseline)",
+  "accepted_payload_sha256": "c96a5dd23111c171a855158cac963a03fcccbe26a77b794a34241f6415936065",
+  "cas": "luci-theme-footstrap-0.14.2-ipk"
+ },
+ "changes": [
+  {
+   "file": "htdocs/luci-static/resources/fs-overview.js",
+   "why": "Overview route guard (Y5 live correction, 2 Nov 2026): the helper required view.status.index unconditionally, which constructs the legacy Status view over the graphical Overview; it now loads only on the legacy template/view routes."
+  },
+  {
+   "file": "root/etc/config/footstrap",
+   "why": "sidebar layout by default (the Y5/MC7510 presentation)"
+  },
+  {
+   "file": "root/usr/lib/lua/luci/i18n/*.lmo",
+   "why": "omitted (ru/es translations of the upstream package; not used)"
+  },
+  {
+   "file": "root/etc/uci-defaults/31_superconsole_theme_default",
+   "why": "select the theme in place of the stock Bootstrap default (luci.mk registers the theme first, so the upstream script never selects it); a user choice is kept"
+  }
+ ],
+ "not_taken": [
+  "Y5 header.ut LuCI cache-version suffix: specific to its 24.x payload; native 25.12 packages carry their own versions"
+ ],
+ "files": {
+  "htdocs/luci-static/footstrap/app-icon-512.png": "11acd7ad94a7b98b7c05eb9b0a44b3448047c4cfacb9953a2e838c7c925b9061",
+  "htdocs/luci-static/footstrap/cascade.css": "bc796f79ae6a9d0a54c6673d94283de13169c360436e814f953537b147eabac1",
+  "htdocs/luci-static/footstrap/logo.svg": "9ec5d141f3cc3bfee9ace10214368efdceae12f9b7bf827a6ecda18108e9d52b",
+  "htdocs/luci-static/footstrap/logo_48.png": "30db61dff9e3884f2ce7d2b264e7ce0cde7e05b71441fa84a120428526f7b190",
+  "htdocs/luci-static/footstrap/manifest.json": "15662f1eae076d8954a339e31c1857bb9e9a895a5b355df3a4c2c02d012faa4f",
+  "htdocs/luci-static/resources/fs-appearance.js": "0eace1599865fd0c4cc0991b089cded9ecad5e21ab9618c2dbdbb66ab7eca751",
+  "htdocs/luci-static/resources/fs-chrome.js": "708acd825e72a9f0ab03d55406713c87f4c63892d97b191cfdf93f9fbce483a3",
+  "htdocs/luci-static/resources/fs-fit.js": "9150dbc561ae349ec71f6d1b26eb1541de578b073b24a9c96fe803cc7fd0ce09",
+  "htdocs/luci-static/resources/fs-menutree.js": "93cd46c5955cdc49db177edf44924622dd279d2ba2791d6ba3bfd3876ff11f80",
+  "htdocs/luci-static/resources/fs-overview.js": "0b6fbde14fb94ac86bd13f50b29bb4ac8a8aa6d55cb22d36d84b36dc5ae78cd6",
+  "htdocs/luci-static/resources/fs-prefs.js": "0249daefd07ed491e0b5f3e7d10de6ca0d48dc701a60b985a2264da10b31299e",
+  "htdocs/luci-static/resources/fs-router.js": "0c6b8192fbf7b2e0392023e18218942318a576cc3522a5b114a49125791b4fb0",
+  "htdocs/luci-static/resources/fs-search.js": "22507161138cce888fc27ea54d728fdb449a5a5b73a3f095fdbc71447ccd6a74",
+  "htdocs/luci-static/resources/fs-select.js": "db828616e01a69ddb943ef06c94a6a64249de9daa4b2cffb13968315254a7805",
+  "htdocs/luci-static/resources/fs-sheets.js": "4bf9ed12fcdc4299bec06fbd8be61e4ccef3a53c6199499c2eb7b10756fe401a",
+  "htdocs/luci-static/resources/fs-version.js": "554039b6f3975db53b894cc00d8a66c3c8249cabf81e5012d5d490e02b9d7b56",
+  "htdocs/luci-static/resources/fs-widgets.js": "3ecd31e13192f5195bea40098ae02019ca14b6e9df0d028e27d9e2a104160477",
+  "htdocs/luci-static/resources/menu-footstrap-common.js": "7978e2660bce6325b3252dd016cf2033919e2417aa3461382b565d662c12690a",
+  "htdocs/luci-static/resources/menu-footstrap.js": "ef880528197f3786d546a1c97ca04bd173a9ea10f30e39da5a5cccbab29e40fd",
+  "root/etc/config/footstrap": "c6724b2d4b8d6a08def002ca68f9ea6179a5f5209c4657f86d825357a39a029c",
+  "root/etc/uci-defaults/30_luci-theme-footstrap": "8cb6bae89804576bc3ee6a3206a0f614b5f7c0f9b93fc7a0f91395da1b43f988",
+  "root/etc/uci-defaults/31_superconsole_theme_default": "c85916ab8cf89b602acb21b14db575cf587be861d3f95e96924de6c46e95384e",
+  "root/lib/upgrade/keep.d/luci-theme-footstrap": "6a0407627ae1dbbf890e34f12e1f9c8ac1d263768e7dd949189230333b25db5f",
+  "root/usr/share/rpcd/acl.d/luci-theme-footstrap.json": "ab1837f611b00cdf3e73314e7c478c52e2f087765abae47bce3480fad9672523",
+  "root/usr/share/ucode/luci/template/themes/footstrap/footer.ut": "059cb06a4aff2260e416cc70b6f8f17600bf6048129bff1ea5a64ecc5b27015f",
+  "root/usr/share/ucode/luci/template/themes/footstrap/header.ut": "596393593e95923a4c89a4e8ecefb7b75b1b34002f84deffaebf57c655692d82",
+  "root/usr/share/ucode/luci/template/themes/footstrap/partials/brand.ut": "f5bfe5831ff0077152f515fa0c1f40aa87760e48d4981218b0fdb724c3e1a3d4",
+  "root/usr/share/ucode/luci/template/themes/footstrap/partials/footer.ut": "c5468634aadaa90a0a26a51614ef1081a3302987dafb09b7e16f01a905337e35",
+  "root/usr/share/ucode/luci/template/themes/footstrap/partials/head.ut": "f852acc97c793551e64351515f6e7de0b1b99e83bf02f74cab3f1c8a306b07af",
+  "root/usr/share/ucode/luci/template/themes/footstrap/partials/icon.ut": "3642af0a09a17d7f8ac68042e6fea38b3ba6242457ea10b53f88cad0169ce65d",
+  "root/usr/share/ucode/luci/template/themes/footstrap/partials/logout.ut": "f94ab132844bea627a312c5fb52d6fe8e75b7a0c9a7d539408e8e451c60cfaa0",
+  "root/usr/share/ucode/luci/template/themes/footstrap/partials/notice.ut": "a375e38ce9262f6aa818f43ea4abf7cffec064fc8343fde14521f16506a9713b",
+  "root/usr/share/ucode/luci/template/themes/footstrap/partials/notices.ut": "2d9e25bbe03723499da1f0a0eec15f681b08af553747eb0d7bdda5a7d883d8d8",
+  "root/usr/share/ucode/luci/template/themes/footstrap/partials/search.ut": "608d9a859b845bd5f2a272b01a75c611cd83564c2cfefd941185e267387850bf",
+  "root/usr/share/ucode/luci/template/themes/footstrap/sysauth.ut": "30733c58405de206e8d93cc88817e996b5c6e7eb4b7bbe57dc967c151e722507"
+ },
+ "layout": "Git holds only the SuperConsole overlay (overlay/). The distribution compose unpacks the accepted upstream package from CAS (www -> htdocs, etc/usr/lib -> root, i18n .lmo omitted), applies the overlay and verifies every resulting file against \"files\". Upstream files stay out of Git: binary icons, and copyright notices with contact details, which are kept unchanged as the Apache License requires."
+}

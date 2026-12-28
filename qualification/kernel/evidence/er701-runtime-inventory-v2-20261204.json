@@ -1,0 +1,40 @@
+{
+ "version": 1,
+ "observed-date": "2026-12-04",
+ "work-packet": "B-KRN-20 input 4 continuation (adds to er701-runtime-inventory-20261204.json)",
+ "session": "nsmith1979 / ER701 \u2014 nsmith1979/er701-bringup (Claude session)",
+ "procedure": {
+  "tool": "devices/er701/tools/read-runtime-inventory.sh v2",
+  "tool-commit": "1273497",
+  "summary-sha256": "b8c23165c00a94ecdebd5b8c82892255736f89c7d89dbc165205ece4d94a642e",
+  "run-on": "nsmith1979's unit, heritage slot B, read-only; file copies reviewed offline by this session, nothing executed"
+ },
+ "observed": {
+  "recovery-misc": "/lib/firmware/er701/recovery-misc.sha256 = 5552d1c631cabd574bbe8794a829e66fde1887940ba75c55a6bbcfdb09af92e3, identical to the current misc partition hash recorded in er701-startup-recovery-20261203.json",
+  "boot-control-device-json": {
+   "path": "/etc/er701-boot-control/device.json",
+   "sha256": "f0b91b72af21c6bf0c30f16439f6f668b0c7064c5a6428a24dc91132974dc87a",
+   "fields": "schema 1; eMMC CID (unit identity, not reproduced); sha256 pins for boot_a, root_a, boot_b, prefix_b, lk_a, lk_b, tee_a, tee_b and misc_template",
+   "pin-matches": "boot_a db80a633\u2026 and boot_b 56594198\u2026 equal the captured partitions; lk_a f483ab3e\u2026, lk_b 75fd8d1f\u2026, tee_a 5f75f313\u2026, tee_b abd9da86\u2026 equal er701-firmware-slots-20261203.json; root_a 761727e5\u2026, prefix_b a357c109\u2026 and misc_template 60588419\u2026 have no earlier record"
+  },
+  "reboot-ui": "LuCI page before-boot.js calls ubus er701.boot status/prepare/confirm/reboot/cancel with a nonce and a 2-minute confirmation; choice 'B \u2014 OpenWrt' or 'A \u2014 Original firmware'; B restart is disabled until B is accepted; page text: 'Normal restarts stay on B. A is the recovery path after a crash, failed startup or abrupt power loss.'",
+  "normal-operation-layer": {
+   "update": "/etc/er701-normal-operation/update, static aarch64, sha256 fdc6a3db\u2026, run as 'update early' (S07) and 'update watch' (S99)",
+   "state": "state.json cohort er701-normal-operation-20261115-v1, phase active, with stage/activation/validation/verified boot ids and pre-update hashes of the replaced files",
+   "before-files": "before-cellular-control, before-control-at (musl, NEEDED libc.so), before-control-read, before-modem-private, and LuCI before-*.js / cellular ACL = the pre-update versions"
+  },
+  "vendor-binaries": "ccci_* daemons and private-root libraries under /opt are not detected as ELF by the v2 byte check; their format is unverified (pending a first-16-byte readback)",
+  "tune": "/etc/er701-tune.sh (hotplug on cellular_diag ifup) sets MED RX IRQ 184 affinity to CPU3 and ccmni RPS to CPU1-2"
+ },
+ "inference": [
+  "The heritage design (stated in its own UI text and engine messages) is: planned restarts stay on B after B is accepted; a crash, failed startup or abrupt power loss falls back to stock A. This is design intent read from source, not an observed fallback test.",
+  "er701-boot pins every boot-critical image by hash and refuses boot controls if the A fallback does not verify, so a SuperConsole image written to boot_b/rootfs_b would invalidate the heritage pins; the product needs its own fallback contract rather than reusing heritage device.json."
+ ],
+ "unverified": [
+  "Actual LK behaviour on crash or power loss (not tested)",
+  "How the unit returns from A to B (stock A has no heritage reboot page)",
+  "Vendor modem binary format and NEEDED"
+ ],
+ "private": "device.json eMMC CID and modem NV contents are unit identity and are not reproduced",
+ "not-done": "no execution, no modem command, no partition or sysfs write, no slot change or reboot"
+}

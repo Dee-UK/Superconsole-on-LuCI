@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "packet": "B-UI-01",
+  "native-overview-APK": {
+    "version": "0.3.1-r1",
+    "architecture": "aarch64_generic",
+    "job": "openwrt-25.12.6-apks-e5-20261130t211926z-e824",
+    "runtime-dependencies": [
+      "libc",
+      "libubus-lua>=0",
+      "libuci-lua>=0",
+      "lua>=0",
+      "luci-base>=0",
+      "luci-lib-jsonc>=0",
+      "luci-lib-nixio>=0",
+      "luci-lua-runtime>=0"
+    ],
+    "NAS-readback": {
+      "job": "openwrt-25.12.6-apks-e5-20261130t211926z-e824",
+      "manifest-sha256": "61f49b587808489c2171441dc555dcda48ca2e04cfcba7d947dd75d3982639ae",
+      "all-native-artifacts-and-manifest-independently-NAS-read-back-and-hashed": true,
+      "archive-SHA256SUMS-independently-compared": true,
+      "native-APK-generated-SHA256SUMS-exactly-matches-declared-APK": true,
+      "generated-nested-sidecar-sha256": "2cdad97b9308a890972eaf89ed5be9c490f6638df347fcd0e5f8b547dcf8f123",
+      "artifact-sums": {
+        "apks/luci-app-superconsole-heritage-0.3.1-r1.adbdump.txt": "8d47b686e06080b7567997b8b7180ad074234ebe8f5a1d5cbd06a9d95ecf796b",
+        "apks/luci-app-superconsole-heritage-0.3.1-r1.apk": "5ef15b40cc6938eebf29a6885a44535079d12ef77295d490f6f7b11bb46ad618",
+        "feeds-install.log": "3ea30bcff0bb1e728a21981771d726f318c3411abb74d9f4a057f8c37823d3ca",
+        "feeds-update.log": "b0bcf81262a0d18fddd47a98414c4f51c7c9770235fae40a83a39b542af07327",
+        "luci-app-superconsole-heritage.log.gz": "f1e8b689afc1847b519e21767aaf9246deae38ac6f38136c1a49a85fce197c1d",
+        "sdk.config": "726f618522c2cdb19647e3d0ed3139eb5409580b218af5d21e14da28a5c3fae0"
+      }
+    },
+    "qualification": "Native build and actual package metadata only; no installation/browser acceptance"
+  },
+  "common-LuCI-cache-correction": {
+    "version": 1,
+    "observed-date": "2026-11-30",
+    "scope": "Actual patched LuCI runtime cache-key statements executed with existing native OpenWrt ucode/digest/fs in isolated read-only image fixture; no device/browser operation",
+    "full-runtime-native-module-compilation": "PASS",
+    "pinned-source-matches-installed-runtime": true,
+    "patch-applies-with-zero-fuzz": true,
+    "old-mtime-collision-native-observed": [
+      "1792282260",
+      "1792282260"
+    ],
+    "same-size-distinct-database-contents-distinct-keys": true,
+    "identical-content-key-independent-of-mtime": true,
+    "opkg-fallback-and-missing-database-policy": "PASS",
+    "APK-database-precedence": "PASS",
+    "results": {
+      "pkg-a": "6955d68b92a420d761da67b0164e7a50eee79dc1a82443c659bd728226b04932",
+      "pkg-b": "65e1d47b60377ac76f8c62a4e85a0b7c9625f6f7042ba9995cafc1eef889db0a",
+      "pkg-a-touch": "6955d68b92a420d761da67b0164e7a50eee79dc1a82443c659bd728226b04932",
+      "opkg-fallback": "65e1d47b60377ac76f8c62a4e85a0b7c9625f6f7042ba9995cafc1eef889db0a",
+      "missing-db": "0",
+      "APK-precedence": "6955d68b92a420d761da67b0164e7a50eee79dc1a82443c659bd728226b04932"
+    },
+    "patch-sha256": "02fb2b6c253b6b021f447f85076d54fe8b71c02ecd2ed3c292df454e158bb270",
+    "owner-browser-RF-rendering-qualified": false
+  },
+  "source-qualified-overview": [
+    "Data volume absent/RAM/read-only semantics follow native mount evidence; unknown root mount inventory remains unavailable",
+    "Device and firmware include cards use common grid; full technical filesystem inventory remains available in collapsible details"
+  ],
+  "local-common-UI-checks": 242,
+  "hardware-browser-qualified": false
+}

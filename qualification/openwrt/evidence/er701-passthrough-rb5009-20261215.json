@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: IPv4 passthrough to a MikroTik RB5009UPr (trial overlay, release 10 handlers) after a power cycle",
+ "recorded": "2026-12-15",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "authority": "nsmith1979, 15 Dec 16:09 (reinstall the passthrough overlay for use); nsmith1979 ran every router step and configured the RB5009 himself",
+ "inputs": {
+  "overlay": "product-passthrough-install with passthrough-files-r10.tar sha256 e4df91725362fd17... and radiod 2721dadc (as trial 3); capture files now bounded in RAM (state about 6,000 lines, log 4,000 lines)",
+  "image": "slot B image 8166ef59 (er701-amd64-4jpd1ubk), diagnostic kernel 6.18.44-sc-mt6990.5",
+  "downstream": "RB5009UPr, PoE-out on ether1 powering the ER701; ether1 is its WAN (DHCP client, NAT list WAN); its LAN renumbered off 192.168.88.0/24; static route to the ER701 management /32 via ether1; ether1 MTU 1380; TCP SYN MSS clamp to PMTU out of ether1"
+ },
+ "observed": {
+  "power_cycle": "moving the PoE source cut power; the unit started slot A as designed; reboot-slot-b (one-time B attempt) returned it to slot B; the overlay survived. The slot A boot-slot-B button was not used.",
+  "check_16_32": "uptime 498 s; wan scpassthrough up on ccmni2, session t830:cid1; handoff address public, gateway in the same /24; client MAC bound; MTU 1380 for session, option 26 and the modem link; one lease on the handoff address; bridge table and 4 fw4 handoff rules present; router internet up; core mode passthrough; native PPE enabled (394 flows accepted)",
+  "renewal": "the RB5009 renewed the 2 m lease about every 55 s with DHCPACK each time (16:29:55, 16:30:48, 16:31:43)",
+  "management": "nsmith1979 reached the ER701 at its management address from behind the RB5009 while in passthrough (the check ran over that path)"
+ },
+ "not_observed": ["a long soak", "a carrier loss or redial with the RB5009 attached", "the slot A boot-slot-B button with the current image"]
+}

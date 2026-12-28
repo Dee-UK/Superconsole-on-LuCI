@@ -1,0 +1,87 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://superconsole.invalid/api/cellular-session/v1/request.schema.json",
+ "title": "Cellular session request (v1)",
+ "description": "Asks the connection owner (superconsole-radiod) for one data session. Vendor-independent: no command, executable, output format or session semantics of any modem appears here.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "auth"
+ ],
+ "properties": {
+  "schema": {
+   "const": 1
+  },
+  "apn": {
+   "type": "string"
+  },
+  "attach_apn": {
+   "type": "string"
+  },
+  "ip_family": {
+   "enum": [
+    "ipv4",
+    "ipv6",
+    "ipv4v6"
+   ]
+  },
+  "context_id": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 255
+  },
+  "auth": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "method"
+   ],
+   "properties": {
+    "method": {
+     "enum": [
+      "none",
+      "pap",
+      "chap",
+      "pap-chap"
+     ]
+    },
+    "username": {
+     "type": "string"
+    },
+    "password": {
+     "type": "string"
+    }
+   }
+  },
+  "mode": {
+   "enum": [
+    "routed",
+    "passthrough"
+   ]
+  }
+ },
+ "if": {
+  "required": [
+   "mode"
+  ],
+  "properties": {
+   "mode": {
+    "const": "passthrough"
+   }
+  }
+ },
+ "then": {
+  "properties": {
+   "ip_family": {
+    "const": "ipv4"
+   },
+   "context_id": {
+    "maximum": 1
+   }
+  },
+  "required": [
+   "ip_family"
+  ]
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "record": "ER701 boot image signature chain (public certificate facts)",
+ "recorded": "2026-12-06",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "classification": "observed offline from nsmith1979's private captures; only public certificate hashes recorded",
+ "tool": "run.ps1 boot-tail / boot-cert (parser: distribution/openwrt/targets/mt6890/sign-lk-boot.py)",
+ "stock_boot_a": {
+  "unsigned_bytes": 6514688,
+  "chain_end": "0x6376a5",
+  "cert1_sha256": "cfdad283285cd8a6eb362b9beaf2e10de1cbd89d0541c470d9779b74015fa143",
+  "cert1_bytes": 2256,
+  "cert2_header_sha256": "268380924b51275adf0d0a6a4298b0751b41ddbc65e1ab3f5d5a74c04dea8074",
+  "cert2_der_bytes": 981,
+  "signature_bytes": 256,
+  "cert2_holds_image_hashes": true,
+  "cert2_tbs_with_image_hashes_zeroed_sha256": "1fc5c099ef0ddd2644169aac25a678f897275be6e7fb7cbe893d2936b08c4fbb"
+ },
+ "heritage_boot_b": {
+  "unsigned_bytes": 13942784,
+  "chain_end": "0xd4cea5",
+  "cert1_sha256": "cfdad283285cd8a6eb362b9beaf2e10de1cbd89d0541c470d9779b74015fa143",
+  "cert2_header_sha256": "268380924b51275adf0d0a6a4298b0751b41ddbc65e1ab3f5d5a74c04dea8074",
+  "cert2_holds_image_hashes": true,
+  "cert2_tbs_with_image_hashes_zeroed_sha256": "1fc5c099ef0ddd2644169aac25a678f897275be6e7fb7cbe893d2936b08c4fbb"
+ },
+ "certificate_strings": "issuer/subject 'Mediatek', 'Some-State', validity 2015-06-04 to 2035-06-04 (consistent with MediaTek's default HSM test certificates)",
+ "trial_images": "both trial boot_b images (e005e699, 3e3f9fa5) carry no chain; LK did not boot either",
+ "inference": "ER701 LK verifies boot_b with the same scheme as E5. The heritage build re-signed its own kernel with the board image key. If ER701's cert1 equals E5's stock cert1, the existing E5 signer key applies.",
+ "unverified": "LK acceptance of the signed candidate (pending the slot B trial)",
+ "signing_20261206": {
+  "observed": "nsmith1979's build VM, 13:41; run.ps1 vm-sign (sign-lk-boot.py with the board-sign-lk.sh checks)",
+  "key": "MediaTek HSM test RSA2048 IMAGE key from the sign_master tree nsmith1979 supplied (kept private on nsmith1979's PC; the VM copy was deleted after signing); not recorded",
+  "replay": {
+   "stock_boot_a": true,
+   "heritage_boot_b": true
+  },
+  "result": "The key is the ER701 image key: re-signing each reference's unsigned image reproduces its signed contents, and the reference signatures verify.",
+  "candidate": {
+   "unsigned_sha256": "3e3f9fa57af1052489a9728fea447981276ce06e444a6c1e0ad235d88dba4be6",
+   "signed_bytes": 7610021,
+   "signed_sha256": "c5e6609d43800a4c82e411f929c691ad301b5bc7085ca9d94de792c32d83c5ba",
+   "signed_contents_prefix": "6fd0e313be7a05f7",
+   "checks": "unsigned prefix identical; signed contents identical across two signings; only the signature differs; signatures randomised; cert1 stock; fits boot_b"
+  }
+ }
+}

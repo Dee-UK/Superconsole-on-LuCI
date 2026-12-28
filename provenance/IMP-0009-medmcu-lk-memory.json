@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "import": "IMP-0009",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "9bf82cd0833300342f9e3eaae27d86da01082897",
+  "byte_identical": false,
+  "purpose": "Reuse reviewed LK MED-v1 descriptor validation as an explicitly selectable common MT6890 kernel feature; no stock data or vendor source imported",
+  "files": [
+    {
+      "source_path": "device/y5-kernel-baseline/y5-medmcu-reserved.h",
+      "source_blob": "eb6f5e87382b22eff5523bb23c9eeaedf6d69e4e",
+      "source_sha256": "84954de1faa88530b47e8960722f3f6b9dbe8f725703b444b864783f51e0f558",
+      "dest_path": "platform/kernel/mt6890/drivers/mt6890-medmcu-lk-memory.h",
+      "sha256": "475e69915ba2a6c795341c568e8c58bb4c6809fa36bf364a6e03ee34fe914bcc",
+      "mode": "100644",
+      "transformation": "Native unaligned API; common names; remove board-name predicate in favour of Kconfig selection; bound to retained provider remap aperture and require exact Linux reserved-region match"
+    }
+  ]
+}

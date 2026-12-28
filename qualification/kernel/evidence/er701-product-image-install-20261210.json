@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "record": "ER701 slot B: first install of the composed product image (product files as APKs) and its state restore",
+  "recorded": "2026-12-10",
+  "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+  "kernel": "image build er701-amd64-q6kegsa4 (kernel 6.18.44-sc-mt6990.5), local image branch with 7 empty placeholders for absent Y5/MC7510 radio helpers; not release-qualified",
+  "method": "vm-build-image, vm-trial-product1, vm-sign, product-state-save, slot-a-trial-write (boot_b and rootfs_b), reboot-slot-b, product-state-restore, product-runtime-fix; pages and acceleration read through LuCI's ubus in nsmith1979's browser session",
+  "classification": {
+    "observed_in_router_output": {
+      "build": "exit 0; 146 packages, 33 modules, 2 firmware files, 0 findings",
+      "trial": "vm-trial-product1 05:22: 12 checks PASS, 9 product files present, product_image true",
+      "write": "slot-a-trial-write 05:32: boot_b (signed, sha256 7f3c5ae8...) and rootfs_b (sha256 372d8869...) written and verified",
+      "restore": "product-state-restore 05:39: island (139 MB) and settings restored; modem ready after 4 s; wan up on ccmni1 after 12 s; the immediate ping failed; package list from the image (luci-app-superconsole r3, modem-runtime-t830 r19, native-ppe-rearm r1, native-ppe-status r1, superconsole-cellular-netifd r7, superconsole-core r16, superconsole-device-er701 r1, superconsole-mipc-scan r30, superconsole-radiod r30); no overlay copies of image files",
+      "after_restore_fault": "superconsole.radio get_status: 'The T830 serving read was unavailable'; bandLock and cellLock temporarily_unavailable (integration_pending)",
+      "runtime_fix": "product-runtime-fix 05:51: link /opt/modem-t830 -> sc-t830 made; change gate restored (mode, bands, cells); /etc/superconsole/t830/ added to sysupgrade.conf; radio-read serving exit 0; radio status ok true; mode, bandLock, cellLock, scan, caWhitelist, sms all supported",
+      "pages": "05:53: Radio Status shows registration, carriers (B7 PCC, B20 SCC, N78 PSCell) and signal; Modes & Locks shows mode, band lists and both lock forms; Messages in the menu; previous band 3 cell list lock no longer in force (no lock shown, serving B7)",
+      "acceleration": "05:58: native-ppe on eth0 state active, enabled, hardware and software offload configured, 22 active flows (11 up, 11 down), accepted 550, refused 622, hardware faults 0, revocations 27 since boot"
+    },
+    "reported_by_nsmith1979": [
+      "after the runtime fix, 'done' to the check list (a scan pick fills the single cell lock; PPE active under traffic)"
+    ],
+    "inference": [
+      "the serving read failed because the image's reader declaration names /opt/modem-t830 (the vendor runtime location) while this unit's island is staged at /opt/sc-t830; the old install had pointed its declaration there by hand",
+      "the change gate was lost because /etc/superconsole/t830 was not in sysupgrade's keep list (fixed for the next image by modem-runtime-t830 r20, 4d931d53)",
+      "the revocations are from the restore and fix restarting the network and radiod"
+    ],
+    "not_claimed": [
+      "a 24-hour run on this image (started at about 05:42 boot, to be read later)",
+      "a cold boot or power cycle into this image",
+      "release qualification"
+    ]
+  }
+}

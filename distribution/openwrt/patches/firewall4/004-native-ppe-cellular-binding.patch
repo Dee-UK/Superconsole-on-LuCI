@@ -1,0 +1,56 @@
+--- a/package/network/config/firewall4/Makefile
++++ b/package/network/config/firewall4/Makefile
+@@ -8 +8 @@
+-PKG_RELEASE:=7
++PKG_RELEASE:=9
+--- /dev/null
++++ b/package/network/config/firewall4/patches/004-native-ppe-cellular-binding.patch
+@@ -0,0 +1,48 @@
++--- a/root/usr/share/ucode/fw4.uc
+++++ b/root/usr/share/ucode/fw4.uc
++@@ -477,1 +477,25 @@
++-function nft_try_hw_offload(devices) {
+++// Native PPE binds on Ethernet and resolves the modem endpoint per flow.
+++// Only retry a rejected mixed probe for an active, parentless cellular L3.
+++function native_ppe_ready() {
+++	let helper = "/usr/libexec/native-ppe/status";
+++
+++	if (!fs.access(helper, "x"))
+++		return false;
+++
+++	let proc = fs.popen(helper + " status", "r");
+++	if (!proc)
+++		return false;
+++
+++	let status;
+++	try {
+++		status = json(proc.read("all"));
+++	}
+++	catch (e) {
+++		status = null;
+++	}
+++
+++	return proc.close() == 0 && status?.engine == "native-ppe" &&
+++		status.ready === true && (status.state == "active" || status.state == "standby");
+++}
+++
+++function nft_try_hw_offload(devices) {
++@@ -530,2 +554,14 @@
++ 		if (!nft_try_hw_offload(devices)) {
+++			// Some kernels reject a hardware table if even one member
+++			// has no hardware callback. Keep all software hooks intact.
+++			let cellular = [];
+++			for (let name, net in this.state.networks)
+++				if (net.cellular_l3 && net.physdev)
+++					push(cellular, net.physdev);
+++
+++			let ports = filter(devices, dev => index(cellular, dev) < 0);
+++			if (length(ports) && length(ports) < length(devices) &&
+++			    native_ppe_ready() && nft_try_hw_offload(ports))
+++				return ports;
+++
++ 			this.warn('Hardware flow offloading unavailable, falling back to software offloading');
++@@ -624,2 +660,3 @@
++ 					physdev: ifc.device ?? ifc.l3_device,
+++					cellular_l3: ifc.up && ifc.proto == "cellular" && !ifc.device,
++ 					zone: ifc.data?.zone

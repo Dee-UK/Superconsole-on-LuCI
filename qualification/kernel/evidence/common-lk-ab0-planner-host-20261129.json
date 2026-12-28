@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "work-packet": "B-PLAT-02 / SC-KERNEL KR-11",
+  "source-sha256": {
+    "lk-ab0.c": "74c0ce2336a135ade4c1aa7cfb6ddb939f89341dea0caa4eef1ef11c67007b1b",
+    "lk-ab0.h": "79672c95248c634508c5f6efefe17df8c853d32314bf5bbf8d3e4579f288f104",
+    "plan-model.c": "71070723196651f6311c0b0d93ac51988b4ff9e3b19f7b64e09b0e86fb9cebc3"
+  },
+  "actual-planner-cases": 9416,
+  "unsafe-controls-rejected": 6,
+  "sanitizers": true,
+  "scope": "Read-only record planning and ordinary-memory erase/program-prefix invariant",
+  "other-slot-and-opaque-record-bytes-preserved": true,
+  "one-known-valid-record-survives-every-modeled-erase-prefix": true,
+  "NAND-ECC-OOB-or-actual-power-loss-qualified": false,
+  "native-write-transport-implemented": false,
+  "hardware-accessed": false,
+  "frozen-cohort-changed": false,
+  "deployment-authorised": false
+}

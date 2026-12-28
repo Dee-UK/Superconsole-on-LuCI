@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "classification": "Observed manufacturer document and preserved software; no physical controller identification",
+  "manufacturer-document": {
+    "url": "https://xonstorage.z8.web.core.windows.net/pdf/titanmicro_tm1646qsop24_apr22_xonlink.pdf",
+    "sha256": "18ba6786da1b51e5debfd6b23906a9afe60d313e3b59db47ae8697c671ad8325",
+    "bytes": 789607,
+    "version": "V1.0",
+    "visually-inspected-pages": [
+      8,
+      9
+    ],
+    "ram-addresses": [
+      192,
+      209
+    ],
+    "max-data-bytes-per-packet": 16,
+    "stock-prefix-0x40-documented": false,
+    "stock-brightness-0x8c-compatible": true
+  },
+  "stock-software-evidence": "qualification/kernel/evidence/y5-display-patterns.json",
+  "driver-source": "platform/kernel/common/display/tm1646",
+  "board-binding-selected": false,
+  "hardware-qualified": false
+}

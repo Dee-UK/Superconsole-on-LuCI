@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+root="$(git rev-parse --show-toplevel)"
+python3 -I "$root/tools/check-architecture.py"
+# Git provides the exact source object of each proposed update on stdin.
+# Scan their union once; the existing checker covers every complete ancestry,
+# including non-HEAD refs, without repeating shared blobs for branch/main pushes.
+set --
+while read -r source_ref source_object destination_ref destination_object; do
+    case "$source_object" in
+        0000000000000000000000000000000000000000) continue ;;
+    esac
+    set -- "$@" --revision "$source_object"
+done
+if [ "$#" -gt 0 ]; then
+    python3 -I "$root/tools/check-publication.py" "$@"
+fi
+# Regression belongs to focused development and explicit integration/release runs.
+# Do not infer a whole-product regression requirement from a Git push.

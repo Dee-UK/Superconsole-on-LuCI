@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "job": "e5-250ma-dsa-e5-20261127t184137z-8f16",
+  "entries": 107132,
+  "all-archive-members-verified": true,
+  "guest-state-unchanged-after-cache": true,
+  "scope": "Exact engineering source/debug state, not a product/firmware input",
+  "files": {
+    "e5-dsa4-engineering.json": {
+      "sha256": "cdbe9ba7cebef9990e1f5553b58790fde1f2eefab4d1b900bad1a06624e98962",
+      "bytes": 18366241
+    },
+    "e5-dsa4-engineering.tar.zst": {
+      "sha256": "3fd8180c2deff63b7501f176906b1552b98fd2808f1377e79a23880fe4c561c4",
+      "bytes": 330581459
+    }
+  },
+  "observed-date": "2026-11-28",
+  "independent-NAS-retrieval-and-sha256-verification": true,
+  "cache-cas-id": "e5-dsa4-engineering-state-v1",
+  "inventory-cas-id": "e5-dsa4-engineering-inventory-v1",
+  "omitted-generated-link": "output/source -> /work/source/linux",
+  "accepted-or-frozen-cohorts-changed": false,
+  "failed-or-active-workspaces-affected": false,
+  "release-condition": "Official successful-workspace unpin only after this verified preservation record is committed and pushed; automatic controller NAS admission remains mandatory.",
+  "preserved-paths": [
+    "work/source/linux",
+    "work/output",
+    "work/product-bootstrap.cpio"
+  ],
+  "remaining-workspace-coverage": "Other immutable recipe/source/board inputs remain pinned by exact job CAS identities; independently verified release artifacts remain archived."
+}

@@ -1,0 +1,64 @@
+{
+ "schema": 1,
+ "record": "ER701 successor kernel cohort er701-6.18.44-sc-integrated.2: local native-compiler build and integrated.1 equivalence (B-KRN-20)",
+ "date": "2026-12-18",
+ "session": "nsmith1979 / ER701, nsmith1979/er701-bringup (nsmith1979's Claude)",
+ "owner-approvals": {
+  "qemu-user emulation on the existing build VM (rule 13)": "nsmith1979, 17 Dec 2026 07:44",
+  "cloud ARM64 runner": "dee_uk approved 17 Dec; not used (local build finished first)",
+  "working-tree deletions": "nsmith1979, 18 Dec 06:48; receipt /build/deletion-receipts/20261218T064913Z-worktrees.txt on the build VM"
+ },
+ "observed": {
+  "environment": {
+   "worker": "alpine-3.24-gcc15 built offline on the x86_64 build VM as scbuild-guest env_build_alpine, run in podman under qemu-aarch64 10.0.13 (binfmt flag F); read-only root, tmpfs /tmp, no network, hostname scbuild",
+   "installed-inventory": "packages.lock plus 17 declared substitutions (helper revisions replaced on the 3.24 mirror); gcc 15.2.0-r5, binutils 2.45.1-r1, musl as pinned; uname -m aarch64, gcc -dumpfullversion 15.2.0",
+   "rootfs-sha256": "1e275727faaf4fe7e9c77d9276c4aef2bb12146aa8e51be5ae1aa70d4d31b202",
+   "catalogue-rootfs-sha256": "f1f92776c7de568b40c1429026ab314a49cee5a0735e08ed39cbc3edaad40c7a (differs)"
+  },
+  "base-config": {
+   "id": "er701-kernel3-original-config-v1",
+   "sha256": "7dc203381674814c246f3775e03b897b40cea094865df28b9e901ec12ed2aff5",
+   "source": "dee_uk, private release er701-local-build-kit-v1 asset, 17 Dec 10:26",
+   "note": "A reconstruction from the accepted integrated.1 config and integrated-transition-evidence.json (6252e5fc) had 0 effective settings different from it; not used"
+  },
+  "integrated-1-equivalence": {
+   "job": "check1, 17 Dec 10:39:58-20:11:20 UTC, exit 0",
+   "inputs": "recipe f3a05fd, recomposed integrated-source-v1, base config 7dc20338",
+   "identical-to-accepted": [
+    "Image.gz",
+    "Module.symvers",
+    "System.map",
+    "kernel.config",
+    "module-cohort.json",
+    "features.json",
+    "compiler.txt",
+    "linker.txt"
+   ],
+   "modules.tar.gz": "differed only in tar header mode bits (0644 vs 0664: podman umask 0022 vs scbuild 0002); every .ko byte-identical; the recipe archive command over the same modules at 0664 gives 7415df60bb6bf31b53b38b496a57d070e0913831b794c54a3d7e2a1b8aec46c3 exactly. Later jobs run with umask 0002."
+  },
+  "integrated-2-build": {
+   "job": "er701-integrated-2-local-20261217t205719z, 17 Dec 20:57:19 - 18 Dec 06:29:55 UTC, exit 0",
+   "recipe": "804947db build-platform/recipes/mt6990-integrated-2-kernel.sh",
+   "source": "mt6990-integrated-source-v2 7e4d0207de55eb97355d0d3d0a504c1cc7ec04581b2ed6bba6021093a7a69094 (inventory c70dd189, admitted by verify-integrated-source-v2.py)",
+   "kernel-release": "6.18.44-sc-mt6990.6",
+   "compiler": "gcc (Alpine 15.2.0) 15.2.0",
+   "modules": 103,
+   "versioned-imports-matching": 4107,
+   "Image.gz": "93e4d48393f745e0...",
+   "Module.symvers": "8a64624bbb3b26be... (identical to integrated.1)",
+   "record": "platform/kernel/mt6990/cohorts/er701-integrated-2.json (ecf8616b), canonical SHA256SUMS 3cda32e3"
+  },
+  "packaging": {
+   "tool": "platform/kernel/common/tools/package-cohort.py",
+   "output": "er701-6.18.44-sc-integrated.2.tar 19261440 B sha256 17e62adf5205dea03c74ce9e83dec3baf474e1ccaba74c8ea32b69835eec1b28 (two runs, identical)",
+   "verify-artifacts": "OK on the extracted package",
+   "kit": "KIT.json lists integrated.2 in place of integrated.1; original kept as KIT.json.integrated-1; the integrated.1 tar is unchanged"
+  }
+ },
+ "unverified": [
+  "Independent reproduction of integrated.2 (planned; same environment)",
+  "Image build, signed boot_b and any hardware behaviour of this kernel"
+ ],
+ "hardware-qualified": false,
+ "deployment-authorised": false
+}

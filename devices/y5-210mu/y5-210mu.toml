@@ -1,0 +1,389 @@
+schema = 1
+
+[device]
+id = "y5-210mu"
+name = "Y5-210MU"
+soc = "MT6890"
+soc_family = "mt6890"
+arch = "aarch64"
+
+[kernel]
+version = "6.12.112"
+release = "6.12.112"
+
+[openwrt]
+version = "25.12.6"
+
+[acceleration]
+provider = "native-ppe"
+status = "not-qualified"
+
+[signing]
+required = false
+
+[firmware]
+bootable = false
+
+# Independent board/source proof, not a firmware or live-LK admission.
+[build.lk-root-board]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-y5-lk-board.sh"
+hostname = "y5-lk-root-board"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "y5-6.12.112-sc-power.1", dest = "baseline", unpack = "tar" },
+    { id = "mt6890-native-board-tools-v1", dest = "native", unpack = "tar" },
+    { id = "mt6890-lk-handoff-reference-v1", dest = "lk", unpack = "tar" },
+    { id = "kernel-y5-lk-board-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.lk-root-board.resources]
+disk_gb = 0.5
+mem_mb = 768
+max_jobs = 1
+retain_workspace = false
+
+# Common selectable eMMC implementation; native object gate, no frozen replacement.
+[build.mmc-native-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-mmc-native-compile.sh"
+hostname = "mt6890-mmc-api"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "mt6880-stock-mmc-reference-v1", dest = "stock", name = "mtk-sd.private.c", unpack = "none" },
+    { id = "kernel-mt6890-mmc-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.mmc-native-compile.resources]
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = false
+
+# Independent full common-kernel candidate; no previous cohort or kind is relabelled.
+[build.emmc-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-memory-hardened-kernel.sh"
+hostname = "mt6890-y5-native"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_VARIANT = "y5-210mu", SC_KERNEL_NATIVE_MMC = "1" }
+inputs = [
+    { id = "kernel-common-memory-tools-v1", dest = "memory", unpack = "tar" },
+    { id = "kernel-mt6890-mmc-tools-v2", dest = "mmc", unpack = "tar" },
+    { id = "mt6880-stock-mmc-reference-v1", dest = "stock", name = "mtk-sd.private.c", unpack = "none" },
+    { id = "mt6890-lk-handoff-reference-v1", dest = "lk", unpack = "tar" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "kernel-y5-native-tools-v2", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+    { id = "y5-installed-board-20261127", dest = "board", name = "y5-reference.dtb", unpack = "none" },
+]
+[build.emmc-kernel.resources]
+retain_workspace = true
+disk_gb = 8
+mem_mb = 2000
+max_jobs = 3
+
+[qualification]
+scope = "Common MT6890 source compiler variant; empty diagnostic initramfs; independent Y5 board/firmware qualification pending"
+
+[deployment]
+authorised = false
+
+[build.common-variant]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-y5-kernel.sh"
+hostname = "mt6890-y5-build"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "superconsole-kernel-tools-v20", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+]
+[build.common-variant.resources]
+retain_workspace = true
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 3
+
+# Common static topology implementation proof; no kernel/cohort replacement.
+[build.native-macs-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-static-macs-compile.sh"
+hostname = "native-mac-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "common-native-macs-tools-v2", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+]
+# Prior native object attempt measured 3.5 GB including complete source staging.
+# 5 GB retains >40% headroom; no controller disk/reserve policy changes.
+[build.native-macs-compile.resources]
+disk_gb = 5
+mem_mb = 1024
+max_jobs = 2
+
+[build.native-macs-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-static-macs-checks.sh"
+hostname = "native-mac-sanitizers"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [{ id = "common-native-macs-tools-v2", dest = "recipe", unpack = "tar" }]
+[build.native-macs-checks.resources]
+disk_gb = 1
+mem_mb = 512
+max_jobs = 1
+
+# Independent subsequent software cohort; accepted services and E5 Alpha fixed.
+[build.native-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-y5-native-kernel.sh"
+hostname = "mt6890-y5-native"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "kernel-y5-native-tools-v2", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+    { id = "y5-installed-board-20261127", dest = "board", name = "y5-reference.dtb", unpack = "none" },
+]
+[build.native-kernel.resources]
+retain_workspace = true
+# Prior full Y5 variant is 4.0 GB; retain 4 GB for link/staging/DT temporaries.
+disk_gb = 8
+mem_mb = 2000
+max_jobs = 3
+
+# Common SSPM safety correction; raw-DT/module stage only, live Y5 unchanged.
+[build.sspm-native]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-y5-sspm-kernel.sh"
+hostname = "mt6890-y5-native"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "kernel-y5-sspm-tools-v1", dest = "qualification", unpack = "tar" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "kernel-y5-native-tools-v2", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+    { id = "y5-installed-board-20261127", dest = "board", name = "y5-reference.dtb", unpack = "none" },
+]
+[build.sspm-native.resources]
+retain_workspace = true
+# Prior full Y5 variant is 4.0 GB; retain 4 GB for link/staging/DT temporaries.
+disk_gb = 8
+mem_mb = 2000
+max_jobs = 3
+
+# Independently versioned subsequent memory-hardening candidate; frozen kinds unchanged.
+[build.memory-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-memory-hardened-kernel.sh"
+hostname = "mt6890-y5-native"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_VARIANT = "y5-210mu" }
+inputs = [
+    { id = "kernel-common-memory-tools-v1", dest = "memory", unpack = "tar" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "kernel-y5-native-tools-v2", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+    { id = "y5-installed-board-20261127", dest = "board", name = "y5-reference.dtb", unpack = "none" },
+]
+[build.memory-kernel.resources]
+retain_workspace = true
+disk_gb = 8
+mem_mb = 2000
+max_jobs = 3
+
+# External DT-only successor; frozen kernels/modules and firmware paths unchanged.
+[build.power-board]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-y5-power-board.sh"
+hostname = "y5-board-power"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "y5-6.12.112-sc-memory.1", dest = "baseline", unpack = "tar" },
+    { id = "mt6890-native-board-tools-v1", dest = "native", unpack = "tar" },
+    { id = "kernel-y5-power-board-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.power-board.resources]
+disk_gb = 0.5
+mem_mb = 512
+max_jobs = 1
+retain_workspace = false
+
+# Common native genpd API proof; no device/cohort selection from this object gate.
+[build.domain-retention-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/kernel-domain-retention-compile.sh"
+hostname = "native-genpd-api"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_SOC = "mt6890" }
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "kernel-domain-retention-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.domain-retention-compile.resources]
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = false
+
+# Explicit native MMC + MSDC lifetime candidate; all prior build kinds unchanged.
+[build.storage-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-memory-hardened-kernel.sh"
+hostname = "mt6890-y5-native"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_VARIANT = "y5-210mu", SC_KERNEL_NATIVE_MMC = "1", SC_KERNEL_DOMAIN_RETENTION = "1" }
+inputs = [
+    { id = "kernel-y5-storage-tools-v2", dest = "power", unpack = "tar" },
+    { id = "kernel-common-memory-tools-v1", dest = "memory", unpack = "tar" },
+    { id = "kernel-mt6890-mmc-tools-v2", dest = "mmc", unpack = "tar" },
+    { id = "mt6880-stock-mmc-reference-v1", dest = "stock", name = "mtk-sd.private.c", unpack = "none" },
+    { id = "mt6890-lk-handoff-reference-v1", dest = "lk", unpack = "tar" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "kernel-y5-native-tools-v2", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+    { id = "y5-installed-board-20261127", dest = "board", name = "y5-reference.dtb", unpack = "none" },
+]
+[build.storage-kernel.resources]
+retain_workspace = true
+disk_gb = 8
+mem_mb = 2000
+max_jobs = 3
+
+
+# Principal common-kernel successor producer; device image/repair ownership remains Y5.
+[build.product-bsp-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-memory-hardened-kernel.sh"
+hostname = "mt6890-product-bsp"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_VARIANT = "y5-210mu", SC_KERNEL_NATIVE_MMC = "1", SC_KERNEL_DOMAIN_RETENTION = "1", SC_KERNEL_MMC_RUNTIME_VCORE = "1", SC_KERNEL_NATIVE_PPE = "1", SC_KERNEL_BOARD_POST_CONTRACT = "/work/recipe/src/platform/kernel/mt6890/dts/y5-native-phy-board.contract.json", SC_KERNEL_PHY_BINDING_CONTRACT = "/work/recipe/src/platform/kernel/mt6890/dts/y5-native-phy.binding.json" }
+inputs = [
+    { id = "kernel-y5-storage-tools-v2", dest = "power", unpack = "tar" },
+    { id = "kernel-common-memory-tools-v1", dest = "memory", unpack = "tar" },
+    { id = "kernel-mt6890-mmc-tools-v2", dest = "mmc", unpack = "tar" },
+    { id = "mt6880-stock-mmc-reference-v1", dest = "stock", name = "mtk-sd.private.c", unpack = "none" },
+    { id = "mt6890-lk-handoff-reference-v1", dest = "lk", unpack = "tar" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "common-kernel-product-tools-8f6a3ca3-v6", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+    { id = "y5-installed-board-20261127", dest = "board", name = "y5-reference.dtb", unpack = "none" },
+    { id = "mt6890-msdc-runtime-tools-v2", dest = "mmc-runtime", unpack = "tar" },
+]
+[build.product-bsp-kernel.resources]
+disk_gb = 15
+mem_mb = 2000
+max_jobs = 3
+
+
+# Reuse the complete product kernel; correct only the native MDIO board transport.
+[build.product-phy-board]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-y5-phy-board.sh"
+hostname = "y5-native-phy-board"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_BASE_MANIFEST = "/work/recipe/src/platform/kernel/mt6890/cohorts/y5-product-bsp-1.json", SC_KERNEL_BOARD_POST_CONTRACT = "/work/recipe/src/platform/kernel/mt6890/dts/y5-native-phy-board.contract.json", SC_KERNEL_PHY_BINDING_CONTRACT = "/work/recipe/src/platform/kernel/mt6890/dts/y5-native-phy.binding.json" }
+inputs = [
+    { id = "y5-6.12.112-sc-product-bsp.1", dest = "baseline", unpack = "tar" },
+    { id = "y5-product-bsp1-native-debug-v1", dest = "debug", unpack = "tar.zst" },
+    { id = "mt6890-native-board-tools-v1", dest = "native", unpack = "tar" },
+    { id = "mt6890-lk-handoff-reference-v1", dest = "lk", unpack = "tar" },
+    { id = "common-kernel-product-tools-8f6a3ca3-v6", dest = "recipe", unpack = "tar" },
+]
+[build.product-phy-board.resources]
+disk_gb = 0.5
+mem_mb = 512
+max_jobs = 1
+
+
+# Candidate-scoped baseline CPU transport; historical kinds and inputs unchanged.
+[build.product-software-rx-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-memory-hardened-kernel.sh"
+hostname = "mt6890-product-bsp"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_NATIVE_PPE_SOFTWARE_RX = "1", SC_KERNEL_VARIANT = "y5-210mu", SC_KERNEL_NATIVE_MMC = "1", SC_KERNEL_DOMAIN_RETENTION = "1", SC_KERNEL_MMC_RUNTIME_VCORE = "1", SC_KERNEL_NATIVE_PPE = "1", SC_KERNEL_BOARD_POST_CONTRACT = "/work/recipe/src/platform/kernel/mt6890/dts/y5-native-phy-board.contract.json", SC_KERNEL_PHY_BINDING_CONTRACT = "/work/recipe/src/platform/kernel/mt6890/dts/y5-native-phy.binding.json" }
+inputs = [
+    { id = "kernel-y5-storage-tools-v2", dest = "power", unpack = "tar" },
+    { id = "kernel-common-memory-tools-v1", dest = "memory", unpack = "tar" },
+    { id = "kernel-mt6890-mmc-tools-v2", dest = "mmc", unpack = "tar" },
+    { id = "mt6880-stock-mmc-reference-v1", dest = "stock", name = "mtk-sd.private.c", unpack = "none" },
+    { id = "mt6890-lk-handoff-reference-v1", dest = "lk", unpack = "tar" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "common-mt6890-kernel-65c0370dff98", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+    { id = "y5-installed-board-20261127", dest = "board", name = "y5-reference.dtb", unpack = "none" },
+    { id = "mt6890-msdc-runtime-tools-v2", dest = "mmc-runtime", unpack = "tar" },
+]
+[build.product-software-rx-kernel.resources]
+disk_gb = 15
+mem_mb = 2000
+max_jobs = 3
+
+# Isolated kernel build. Existing release and fallback profiles are unchanged.
+[build.linux618-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-618.sh"
+hostname = "mt6890-linux618"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_VARIANT = "y5-210mu", SC_KERNEL_LOCALVERSION = "-sc-mt6890.6" }
+inputs = [
+    { id = "kernel-ccci-control-4c7a092f", dest = "ccci", name = "ccci-control.py", unpack = "none" },
+    { id = "y5-6.12.112-sc-product-rx.2", dest = "board", name = "baseline.tar", unpack = "none" },
+    { id = "linux-6.18.44-upstream", dest = "inputs", name = "linux.tar.xz", unpack = "none" },
+    { id = "kernel-y5-storage-tools-v2", dest = "power", unpack = "tar" },
+    { id = "kernel-common-memory-tools-v1", dest = "memory", unpack = "tar" },
+    { id = "kernel-mt6890-mmc-tools-v2", dest = "mmc", unpack = "tar" },
+    { id = "mt6880-stock-mmc-reference-v1", dest = "stock", name = "mtk-sd.private.c", unpack = "none" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "common-mt6890-kernel-65c0370dff98", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "mt6890-msdc-runtime-tools-v2", dest = "mmc-runtime", unpack = "tar" },
+]
+[build.linux618-kernel.resources]
+disk_gb = 24
+mem_mb = 2800
+max_jobs = 3

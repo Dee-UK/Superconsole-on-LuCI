@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "observed-offline-admission-only",
+  "target": "mc7510",
+  "build_id": "mc7510-userspace-root-admission-20261205t014433z-7f78",
+  "build_source": "a65adb65",
+  "composition_source": "27aca5e59d220b84ae0781a24ababfa2f8737ab7",
+  "manifest_sha256": "19790cc5fbf90d2d047c3f71a414e28d30265612ef179e3aa3b70806d6cf52ed",
+  "reconciliation": {
+    "schema": 1,
+    "source": "27aca5e59d220b84ae0781a24ababfa2f8737ab7",
+    "base_image_sha256": "3e795693187628d8675c759030f55bb0b0607f2ece21802262a2dbcc56ef912f",
+    "image_sha256": "e0b8473979c114d00da9519678a22f57aed98a539350e73ae2e01101e48c91cf",
+    "changed_paths": [
+      "ow25/bootstrap/authority.json",
+      "ow25/consolidated/PROFILE.json"
+    ],
+    "nodes": 8831,
+    "complete_image_readback": true,
+    "runner_unchanged": true,
+    "app_unchanged": true,
+    "owner_unchanged": true,
+    "private_signing_key_input": false,
+    "device_accessed": false
+  },
+  "publication_artifacts": 7,
+  "publication_full_readback": true,
+  "capsule_sha256": "bfbd405735e850a13896a1383b4772973b07a26b38f921a82fb008ba0ebdbe8d",
+  "root_version": "0.6.2",
+  "publisher": "35cb2e659758a53f1b78b5b150f0f96b973a8a7c2eca39945dc0ae399d2d1a80",
+  "publisher_use": "development",
+  "bootstrap_preflight": "passed",
+  "tests": {
+    "bootstrap_prepare": 9,
+    "root_metadata": 3
+  },
+  "live_root_write": false,
+  "hardware_qualification": false,
+  "retained_kernel": "5.4.238"
+}

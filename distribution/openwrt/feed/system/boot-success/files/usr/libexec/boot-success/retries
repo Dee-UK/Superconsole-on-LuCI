@@ -1,0 +1,48 @@
+#!/bin/sh
+# LK AB0 retry count. Inspect only the read-only MTD node. The boot-success
+# service owns health checks and the kernel owns the sole acknowledgement write.
+R=${BOOT_SUCCESS_ROOT:-}
+BOARD=${BOOT_SUCCESS_BOARD:-/lib/boot-success/board.conf}
+fail() { printf '{"error":"%s"}\n' "$1"; exit 0; }
+[ -r "$BOARD" ] && . "$BOARD"
+[ "$PROVIDER_COMPATIBLE" = mediatek,lk-ab0-nandx ] || fail "Unsupported boot counter"
+slot=$(awk '{for(i=1;i<=NF;i++) if ($i ~ /^bootslot=/) print substr($i,10)}' "$R/proc/cmdline")
+case "$slot" in a|b) ;; *) fail "Unknown running slot";; esac
+mtd=$(awk '$1 ~ /^mtd[0-9]+:$/ && $2=="00100000" && $3=="00040000" && $4=="\"misc\"" {print $1}' "$R/proc/mtd")
+case "$mtd" in mtd*: ) ;; *) fail "Boot records unavailable";; esac
+index=${mtd#mtd}; index=${index%:}
+case "$index" in ''|*[!0-9]*) fail "Ambiguous boot partition";; esac
+device="$R/dev/mtd${index}ro"
+
+read_count() {
+	local record first= offset pos
+	for offset in 2048 264192 526336 788480; do
+		record=$(hexdump -v -s "$offset" -n 16 -e '16/1 "%02x"' "$device") || return 1
+		[ -z "$first" ] || [ "$first" = "$record" ] || return 1
+		first=$record
+	done
+	# Both slots must be confirmed and free of upgrade flags, with the
+	# running slot preferred. Disagreement or an incomplete update is unsafe.
+	case "$slot:$first" in
+	a:00414230ffffffff0f??01000e000100) pos=19 ;;
+	b:00414230ffffffff0e0001000f??0100) pos=27 ;;
+	*) return 1 ;;
+	esac
+	byte=$(printf '%s' "$first" | cut -c "$pos-$((pos + 1))")
+	case "$byte" in [0-9a-f][0-9a-f]) count=$((0x$byte));; *) return 1;; esac
+}
+
+read_count || fail "Boot records unavailable or inconsistent"
+enabled=false
+[ "${BOOT_SUCCESS_ARMED:-$(uci -q get boot_success.main.armed)}" = 1 ] && enabled=true
+case "$1" in
+status) ;;
+reset)
+	[ "$enabled" = true ] || fail "Boot acknowledgement is disabled"
+	if [ "$count" -ne 0 ]; then
+		BOOT_SUCCESS_WAIT=0 "${0%/*}/check" >/dev/null || fail "Boot checks failed. Check system health before retrying."
+		read_count && [ "$count" = 0 ] || fail "Could not verify the reset"
+	fi ;;
+*) fail "Unknown counter operation" ;;
+esac
+printf '{"current":"%s","count":%d,"reset_enabled":%s}\n' "$slot" "$count" "$enabled"

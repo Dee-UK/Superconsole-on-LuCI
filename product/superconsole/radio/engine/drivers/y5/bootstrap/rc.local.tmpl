@@ -1,0 +1,177 @@
+#!/bin/sh
+
+# Temporary y5ctl "Add modem access" bootstrap (restored via LuCI backup).
+# Installs Dropbear (key-only, LAN-only) and optionally sftp-server, then
+# restores the stock /etc/rc.local. Payloads are bundled in the restore
+# archive. BASE provides optional progress reports and a download fallback.
+
+BASE={{.Base}}
+WITH_SFTP={{.WithSFTP}}
+MARK=/etc/dropbear-y5/.bootstrap-done
+LOG=/tmp/y5-ssh-bootstrap.log
+STAGE=/etc/y5ctl-bootstrap
+
+log() {
+	echo "$(date -Iseconds 2>/dev/null || date) $*" >> "$LOG"
+}
+
+report() {
+	wget -T 5 -q -O /dev/null "$BASE/report?s=$1" 2>/dev/null || true
+}
+
+# Always preserve the vendor rc.local side effects.
+run_stock() {
+	if [ -f /etc/init.d/update_rawdata.sh ]; then
+		/etc/init.d/update_rawdata.sh
+	fi
+	if [ -s /etc/config/system ]; then
+		chmod o+rw /etc/config/system
+	fi
+	if [ -s /sbin/sysupgrade ]; then
+		chmod o-x /sbin/sysupgrade
+	fi
+}
+
+fetch() {
+	# usage: fetch <url> <dest> <min_bytes>
+	_url=$1
+	_dest=$2
+	_min=$3
+	_tmp="${_dest}.part"
+	rm -f "$_tmp"
+	_name=${_url##*/}
+	if [ -f "$STAGE/$_name" ]; then
+		cp "$STAGE/$_name" "$_tmp" || return 1
+	elif ! wget -T 15 -O "$_tmp" "$_url"; then
+		log "download failed: $_name"
+		rm -f "$_tmp"
+		return 1
+	fi
+	_sz=$(wc -c < "$_tmp" 2>/dev/null || echo 0)
+	if [ -z "$_sz" ] || [ "$_sz" -lt "$_min" ]; then
+		log "too small ($_sz < $_min): $_url"
+		rm -f "$_tmp"
+		return 1
+	fi
+	mv "$_tmp" "$_dest"
+	return 0
+}
+
+write_stock_rc_local() {
+	cat > /etc/rc.local <<'STOCK'
+# Put your custom commands here that should be executed once
+# the system init finished. By default this file does nothing.
+
+# update rawdata
+if [ -f /etc/init.d/update_rawdata.sh ];then
+    /etc/init.d/update_rawdata.sh
+fi
+
+# add read & write permissions for non-root user.
+if [ -s /etc/config/system ]; then
+    chmod o+rw /etc/config/system
+fi
+
+# remove non-root user executable permission from sysupgrade
+if [ -s /sbin/sysupgrade ]; then
+    chmod o-x /sbin/sysupgrade
+fi
+
+exit 0
+STOCK
+	chmod 755 /etc/rc.local
+}
+
+install_sftp() {
+	[ "$WITH_SFTP" = 1 ] || return 0
+	if [ -x /usr/libexec/sftp-server ]; then
+		log "sftp-server already present"
+		return 0
+	fi
+	_free=$(df -k /overlay 2>/dev/null | awk 'NR==2 {print $4}')
+	if [ -n "$_free" ] && [ "$_free" -lt 700 ]; then
+		log "skipping sftp-server: only ${_free}KB free on /overlay"
+		report sftp-skipped-space
+		return 0
+	fi
+	mkdir -p /usr/libexec
+	if fetch "$BASE/sftp-server" /usr/libexec/sftp-server 200000; then
+		chmod 755 /usr/libexec/sftp-server
+		log "installed sftp-server"
+	else
+		log "sftp-server download failed (SSH still installed)"
+		report sftp-failed
+	fi
+	return 0
+}
+
+bootstrap_ssh() {
+	: > "$LOG"
+	log "bootstrap start BASE=$BASE"
+	report start
+
+	mkdir -p /etc/dropbear-y5 /root/.ssh
+	chmod 700 /etc/dropbear-y5 /root/.ssh
+
+	fetch "$BASE/dropbear" /usr/sbin/dropbear-y5 100000 || return 1
+	fetch "$BASE/dropbearkey" /tmp/dropbearkey-y5 50000 || return 1
+	fetch "$BASE/y5-ssh.init" /etc/init.d/y5-ssh 200 || return 1
+	fetch "$BASE/authorized_keys" /root/.ssh/authorized_keys.y5ctl 50 || return 1
+
+	chmod 755 /usr/sbin/dropbear-y5
+	chmod 700 /tmp/dropbearkey-y5
+	chmod 755 /etc/init.d/y5-ssh
+	# Add the key without dropping any key already authorised.
+	touch /root/.ssh/authorized_keys
+	if ! grep -qxF "$(cat /root/.ssh/authorized_keys.y5ctl)" /root/.ssh/authorized_keys; then
+		cat /root/.ssh/authorized_keys.y5ctl >> /root/.ssh/authorized_keys
+	fi
+	rm -f /root/.ssh/authorized_keys.y5ctl
+	chmod 600 /root/.ssh/authorized_keys
+
+	if [ ! -s /etc/dropbear-y5/dropbear_ed25519_host_key ]; then
+		/tmp/dropbearkey-y5 -t ed25519 \
+			-f /etc/dropbear-y5/dropbear_ed25519_host_key || return 1
+		chmod 600 /etc/dropbear-y5/dropbear_ed25519_host_key
+		log "generated host key"
+	else
+		log "kept existing host key"
+	fi
+	rm -f /tmp/dropbearkey-y5
+
+	install_sftp
+
+	/etc/init.d/y5-ssh enable || return 1
+	/etc/init.d/y5-ssh restart || /etc/init.d/y5-ssh start || return 1
+
+	# Confirm a listener before declaring success.
+	sleep 1
+	if ! netstat -lnt 2>/dev/null | grep -q '{{.ListenRe}}'; then
+		if ! ss -lnt 2>/dev/null | grep -q '{{.ListenRe}}'; then
+			log "no listener on {{.Listen}}"
+			return 1
+		fi
+	fi
+
+	date > "$MARK"
+	chmod 600 "$MARK"
+	log "bootstrap ok"
+	write_stock_rc_local
+	# Remove only our known staged files after successful installation.
+	for f in dropbear dropbearkey y5-ssh.init authorized_keys sftp-server; do
+		rm -f "$STAGE/$f"
+	done
+	rmdir "$STAGE" 2>/dev/null || true
+	report ok
+	return 0
+}
+
+if bootstrap_ssh; then
+	run_stock
+	exit 0
+fi
+
+log "bootstrap failed; leaving temporary rc.local in place"
+report fail
+run_stock
+exit 0

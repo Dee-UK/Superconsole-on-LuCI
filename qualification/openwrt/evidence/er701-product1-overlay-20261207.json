@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: first trial built only from repository inputs (job rootfs, contract board DT) boots with Ethernet and a persistent ext4 overlay",
+ "recorded": "2026-12-07",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "authority": "dee_uk, issue #5, 7 Dec 01:25 (local build of mt6990-native-ppe-source-v1, diagnostic on this branch only; signing custody unchanged). Slot B attempts run by nsmith1979.",
+ "classification": {
+  "observed": "vm-trial-product1 receipt (all_pass); product-look over 192.168.1.1 on the third slot-B boot of this image",
+  "reported_by_nsmith1979": "hostname changed to ER701-B in the web UI on the first boot, still present after the second and third boots; laptop DHCP and web UI on each boot",
+  "not_claimed": ["no release image", "no hardware qualification", "the kernel is the local GCC 14.3.0 diagnostic build, not the integrated.1 cohort", "no soak, throughput or upgrade test"]
+ },
+ "trial": {
+  "branch": "440284b43 (nsmith1979/er701-bringup)",
+  "distribution_job": "er701-amd64-b8cdug40 (local VM, exit 0; features router storage-emmc management superconsole boot-fallback wifi-intree-rtl8189es)",
+  "board_dt": "devices/er701/board/er701-board.contract.json e12240c5 (er701.toml pin) applied to the private stock boot_a DT by prepare-board-dt.py; no hand edits",
+  "kernel": "local 6.18.44-sc-mt6990.5 (er701-local-kernel-boot-20261207.json)",
+  "rootfs": "job SquashFS with the 32 cohort modules replaced by the local build's (CRC mismatch; 8189es kept, not loadable); no trial logger",
+  "boot_b-unsigned_sha256_prefix": "57dc4647b9de062b",
+  "rootfs_b_bytes": 4784132
+ },
+ "observed_after": [
+  "/dev/loop0 /overlay ext4 rw,noatime; overlayfs:/overlay on / (upperdir=/overlay/upper); 229.7 MiB, 213.0 MiB free",
+  "logread: 'mount_root: switching to ext4 overlay'",
+  "uci system hostname ER701-B; kernel hostname ER701-B; bootslot=b",
+  "the dropbear host key generated on the first boot was presented unchanged on the second and third boots",
+  "boot-fallback: 'differs-disarmed' (control block differs from the recovery selection; nothing written)"
+ ],
+ "fix_confirmed": "storage-emmc feature (440284b4): e2fsprogs gives fstools mkfs.ext4; earlier trials logged 'mkfs.ext4: not found' and stayed on tmpfs",
+ "still_open": [
+  "RTL8189ES Wi-Fi (module not built by the local kernel; cohort module CRCs do not match)",
+  "PCIe link down on all three controllers",
+  "cohort rebuild (root initramfs, GCC 15.2.0) so the shared cohort carries these results and its own modules load",
+  "system clock not set (no WAN/NTP in this setup)"
+ ],
+ "privacy": "MACs, IPv6 addresses, host key fingerprints and identifiers are not reproduced"
+}

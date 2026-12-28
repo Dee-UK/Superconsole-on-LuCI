@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "record": "er701-product1-nr-bands-20261208",
+  "device": "ER701 (nsmith1979's unit), slot B product image, SIM slot 2 active, no cell lock",
+  "branch": "nsmith1979/er701-bringup",
+  "commits": ["0850601d"],
+  "radiod_sha256_prefix": "f6bb4d76f7650b94",
+  "packages": {"superconsole-radiod": 18, "modem-runtime-t830": 8},
+  "status": "observed",
+  "observed": {
+    "date": "2026-12-08T10:14Z",
+    "path": "ubus superconsole.radio plan_config + apply_config (kind config, data nr) -> control engine job -> radio-control set-nr-bands (AT+EPBSEH, other three masks kept as read) -> readback -> reconnect",
+    "before": {"nr_bands": "n28, n78", "in_use": "B7, B1, B20 + n78"},
+    "changes": [
+      {"change": "5G bands without n28", "job": "verified", "nr_mask_after": "n78 only; GSM/UMTS/LTE masks unchanged", "in_use_after": "B1 + n78", "internet": true},
+      {"change": "5G bands restored", "job": "verified", "nr_mask_after": "n28, n78", "in_use_after": "B7, B1, B20 + n78", "internet": true}
+    ],
+    "sa_only_attempt": {
+      "change": "mode 5G SA only (ERAT 15)",
+      "job": "failed",
+      "detail": "The modem did not answer mode, and does not show it. The previous settings are still in place.",
+      "mode_after": "4G/5G (19), unchanged",
+      "internet": true
+    }
+  },
+  "inference": "The EPBSEH set form with four quoted masks is accepted and takes effect without a radio restart. Why ERAT 15 was not confirmed is unknown (refusal, slow reply or no SA service); unknown is not a hardware limit.",
+  "not_qualified": [
+    "5G SA only mode",
+    "5G NR cell lock",
+    "persistence across modem or router restart",
+    "APK packaging (bring-up overlay install)"
+  ]
+}

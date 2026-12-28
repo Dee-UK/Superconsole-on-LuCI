@@ -1,0 +1,55 @@
+#!/bin/sh
+# Board parameters (/lib/boot-fallback/<board_name>.conf):
+#   BF_PARTITION    GPT label of the loader control partition
+#   BF_OFFSET       byte offset of the control block
+#   BF_RECOVERY     the exact recovery selection, lower-case hex (whole block)
+#   BF_PRODUCT_SLOT cmdline bootslot value of the product slot (anchor runs only there)
+# Never writes outside BF_OFFSET..+len, never writes when disarmed, reads back after writing.
+# Tests: BOOT_FALLBACK_CONF, BOOT_FALLBACK_PART_DIR (label-named files), BOOT_FALLBACK_CMDLINE,
+# BOOT_FALLBACK_ARMED, BOOT_FALLBACK_STATUS.
+STATUS=${BOOT_FALLBACK_STATUS:-/var/run/boot-fallback.json}
+
+record() {	# $1 state, $2 detail
+	mkdir -p "$(dirname "$STATUS")"
+	printf '{"schema":1,"state":"%s","detail":"%s"}\n' "$1" "$2" > "$STATUS"
+	logger -t boot-fallback "$1${2:+: $2}" 2>/dev/null || echo "boot-fallback: $1 $2" >&2
+}
+
+if [ -n "$BOOT_FALLBACK_CONF" ]; then conf=$BOOT_FALLBACK_CONF
+else . /lib/functions.sh; conf=/lib/boot-fallback/$(board_name).conf; fi
+[ -r "$conf" ] || { record not-declared "no recovery selection for this board"; exit 0; }
+. "$conf"
+# A kernel-managed selection persists until explicitly changed.
+[ -z "$BF_SELECTOR" ] || exit 0
+case "$BF_RECOVERY" in ''|*[!0-9a-f]*) record invalid "recovery selection malformed"; exit 0;; esac
+len=$((${#BF_RECOVERY} / 2))
+[ $((len * 2)) = ${#BF_RECOVERY} ] && [ "$len" -gt 0 ] && [ "$len" -le 512 ] || { record invalid "recovery selection length"; exit 0; }
+case "$BF_OFFSET" in ''|*[!0-9]*) record invalid "offset malformed"; exit 0;; esac
+
+cmdline=${BOOT_FALLBACK_CMDLINE:-$(cat /proc/cmdline)}
+case " $cmdline " in *" bootslot=$BF_PRODUCT_SLOT "*) ;; *) record not-product-slot "booted outside $BF_PRODUCT_SLOT"; exit 0;; esac
+
+dev=
+if [ -n "$BOOT_FALLBACK_PART_DIR" ]; then
+	[ -f "$BOOT_FALLBACK_PART_DIR/$BF_PARTITION" ] && dev=$BOOT_FALLBACK_PART_DIR/$BF_PARTITION
+else
+	for u in /sys/class/block/*/uevent; do
+		grep -qx "PARTNAME=$BF_PARTITION" "$u" 2>/dev/null || continue
+		d=${u%/uevent}; [ -b "/dev/${d##*/}" ] && dev=/dev/${d##*/}
+	done
+fi
+[ -n "$dev" ] || { record unavailable "partition $BF_PARTITION not found"; exit 0; }
+
+current() { dd if="$dev" bs=1 skip="$BF_OFFSET" count="$len" 2>/dev/null | hexdump -v -e '1/1 "%02x"'; }
+now=$(current)
+[ "${#now}" = ${#BF_RECOVERY} ] || { record unavailable "control block unreadable"; exit 0; }
+[ "$now" = "$BF_RECOVERY" ] && { record anchored "recovery selection already in place"; exit 0; }
+
+armed=${BOOT_FALLBACK_ARMED:-$(uci -q get boot_fallback.main.armed)}
+[ "$armed" = 1 ] || { record differs-disarmed "control block differs from the recovery selection; disarmed, nothing written"; exit 0; }
+
+esc=$(echo "$BF_RECOVERY" | sed 's/../& /g' | while read -r l; do for b in $l; do printf '\\%03o' $((0x$b)); done; done)
+printf "$esc" | dd of="$dev" bs=1 seek="$BF_OFFSET" count="$len" conv=notrunc 2>/dev/null
+sync
+[ "$(current)" = "$BF_RECOVERY" ] || { record write-failed "read-back differs"; exit 1; }
+record restored "recovery selection written and verified"

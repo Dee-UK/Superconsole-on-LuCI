@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "observed-date": "2026-12-01",
+  "cohort-id": "e5-6.12.112-sc-combined.6",
+  "source-cohort": "e5-6.12.112-sc-combined-native.6",
+  "original-job": "e5-250ma-combined-kernel-20261201t150242z-4a61",
+  "baseline-cohort": "e5-6.12.112-sc-combined.5",
+  "preserved-native-artifacts": [
+    "Module.symvers",
+    "bootstrap.json",
+    "cellular-rx-regression.json",
+    "cellular-rx-source.json",
+    "cooling-binding-model.json",
+    "cooling-failsafe-source.json",
+    "cooling-fault-floor-model.json",
+    "cooling-resume-model.json",
+    "dsa-dt.json",
+    "kernel.config",
+    "module-cohort.json",
+    "modules.builtin",
+    "modules.builtin.modinfo",
+    "modules.order",
+    "modules.tar.gz",
+    "sspm-source.json"
+  ],
+  "module-count": 58,
+  "CRC-imports": 3247,
+  "compiler-warnings": {
+    "schema": 1,
+    "profile": "e5-250ma-swconfig",
+    "observed-warning-count": 442,
+    "observed-signature-count": 432,
+    "new-or-increased": [],
+    "removed-or-decreased": [
+      {
+        "path": "drivers/misc/mediatek/eccci/fsm/ccci_fsm_ioctl.c",
+        "message": "suggest braces around empty body in an 'else' statement [-Wempty-body]",
+        "source-origin": "pinned MT6890 BSP overlay",
+        "classification": "inherited diagnostic; remediation tracked separately",
+        "warning-option": "-Wempty-body",
+        "source-review": "CCCI_IOC_DL_TRAFFIC_CONTROL currently no-op, returns success and does not propagate copy fault. Not a supported queue-control capability; B-KRN-02 UAPI gap.",
+        "count": 1
+      }
+    ],
+    "passed": true,
+    "scope": "compiler diagnostics only; inherited warnings are not correctness acceptance"
+  },
+  "sha256": "246c3c5be9a34484f24093d8365cf2fdf040a3a8c8183545ac69598aa3646752",
+  "bytes": 22241280,
+  "release-artifacts": 90,
+  "software-assembly-admitted": true,
+  "OpenWrt-consumer-findings": [],
+  "second-full-build-performed": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "frozen-existing-E5-cohorts-changed": false,
+  "WED-resumed": false,
+  "canonical-NAS-verification": {
+    "version": 1,
+    "observed-date": "2026-12-01",
+    "CAS-id": "e5-6.12.112-sc-combined.6",
+    "sha256": "246c3c5be9a34484f24093d8365cf2fdf040a3a8c8183545ac69598aa3646752",
+    "bytes": 22241280,
+    "all-artifacts-independently-NAS-read-back-and-hashed": 90,
+    "hardware-accessed": false
+  },
+  "debug-and-reproduction-preservation": {
+    "version": 1,
+    "observed-date": "2026-12-01",
+    "CAS-id": "e5-combined-6-publication-evidence-20261201",
+    "sha256": "d86a7895743264fe5cc993b463b50d6ff6be7888bcf5748a9efa6b5565af2010",
+    "bytes": 44185600,
+    "independent-NAS-readback-verified": true,
+    "scope": "Native ELF/bootstrap, three source files and reproduction/publication inputs only; no full workspace or device capture"
+  },
+  "native-sanitizer-gate": "qualification/kernel/evidence/e5-dsa-ingress-native-gate-20261201.json"
+}

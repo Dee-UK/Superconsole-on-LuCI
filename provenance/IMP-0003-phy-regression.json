@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "import": "IMP-0003",
+  "purpose": "Reuse owned stateful PHY fixture on pinned E5 source; omit unavailable candidate76 comparison; no device operations",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_branch": "codex/mt6890-e5-reconcile",
+  "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+  "byte_identical": false,
+  "transformations": [
+    "Extract template literal before old main from Y5 fixture",
+    "Adapt checker paths for this repository",
+    "Remove unavailable candidate76 input and its sole historical comparison case; report it false"
+  ],
+  "files": [
+    {
+      "source_path": "device/e5-kernel612/source_tools.py",
+      "source_blob": "25418cff4eae8a23362743c2683501afbd68c1b6",
+      "source_sha256": "26b8760a412c1345b91e2103504085f2d75d27fb6e211ba0959c2f8150f95da6",
+      "dest_path": "platform/kernel/mt6890/tests/source_tools.py",
+      "sha256": "26b8760a412c1345b91e2103504085f2d75d27fb6e211ba0959c2f8150f95da6",
+      "mode": "100644",
+      "byte_identical": true
+    },
+    {
+      "source_path": "device/y5-kernel-baseline/test-rtl8221-startup.py",
+      "source_blob": "1588675091994e0cb02783d9d473ab463bf76b80",
+      "source_sha256": "dc9cac5b72e1d21d997755398b0ee4d879a4e6642f101d9efd010d01da5575a3",
+      "dest_path": "platform/kernel/mt6890/tests/rtl8221-boundary.c.in",
+      "sha256": "3dcc7904826c9fcccfe409b05b6c9d7e4fff4e70b289041524994565c92e927b",
+      "mode": "100644",
+      "byte_identical": false
+    },
+    {
+      "source_path": "device/mt6890-common/check_e5_y5_phy.py",
+      "source_blob": "1aa2cbfde3ec31d4aba480a297cd63f01457be15",
+      "source_sha256": "ccf1b1eb183b15d71bbb45c737398e32db105946807091cdc0b48e1c24cbeb5e",
+      "dest_path": "platform/kernel/mt6890/tests/check_ethernet_phy.py",
+      "sha256": "f0508d343e23a939dcba8528837584f6682dad9e636fd30ae8227cd15eb57ba1",
+      "mode": "100644",
+      "byte_identical": false
+    }
+  ]
+}

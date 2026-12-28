@@ -1,0 +1,84 @@
+{
+  "version": 2,
+  "work-packets": [
+    "B-PPE-02",
+    "B-PPE-05"
+  ],
+  "scope": "Full IPv4 TCP staging and a common DMA/MMIO backend candidate; source/host models qualify software only, native backend compilation and flow/host/MED integration remain required",
+  "private-reference": {
+    "cas": "mt6990-hnat-reference-source-v1",
+    "sha256": "42bf89f44c195d5b8ef598b75b31c4e5497e924c6f7771bf831f103a877d79f2",
+    "root": "mt6990-hwnat/src",
+    "files": {
+      "hw_nat/foe_fdb.h": "4c9101287082cd52f9b7a8b6f4bb8b17c2cfeb951d85dc9092e3668b0f0b3ce8",
+      "hw_nat/foe_fdb.c": "8101545777de3b466fa4f5cebb61d8e8a54698c8b831a8dfb528abd64de1eb55",
+      "hw_nat/hnat_common.c": "a7b39b142d8824bb837dbf2070ff905bc8bce7bd91b691fb0aafbf0b64cc3bbb",
+      "hw_nat/frame_engine.h": "7c520492d8d096243dee1083b178b3b8a895009226b413f0333c118d72497382"
+    }
+  },
+  "native-mt6890-source": {
+    "cas": "e5-kernel94-inputs",
+    "files": {
+      "drivers/misc/mediatek/ethernet/mtk_eth_soc.h": "f5b9272cdbe5d26212c7e68c4e29c1b613593c5723f4614a302c81c9c1488655",
+      "drivers/misc/mediatek/ethernet/mtk_eth_soc.c": "49c75ae374886b9f860a8e6c1298845eb2fcaf686df6ae65de6cd360d938f09d",
+      "drivers/misc/mediatek/ppe/mtk_ppe.c": "90815056644bbe8d16537406d42276fe347083ea596348ff38fca281747cf5c8",
+      "drivers/misc/mediatek/ppe/mtk_ppe_regs.h": "11c3e64b094cb201fb07d8159e70c23802756eaa7ea45f6b52ada65f7411015b"
+    }
+  },
+  "facts": {
+    "entry-bytes": 96,
+    "mib-entry-bytes": 16,
+    "hash-ways": 4,
+    "table-entries-candidate": 16384,
+    "entry-80b": false,
+    "v1-bound-timestamp-bits": 14,
+    "v2-bound-timestamp-bits": 8,
+    "v1-counter-bits": {
+      "bytes": 48,
+      "packets": 40
+    },
+    "v2-counter-bits": {
+      "bytes": 64,
+      "packets": 64
+    },
+    "ppe-only-reset": {
+      "register": "0x34",
+      "mask": "0x80000000"
+    },
+    "layout-offsets": {
+      "original-source-ip": 4,
+      "original-dest-ip": 8,
+      "original-dport": 12,
+      "original-sport": 14,
+      "ib2": 16,
+      "translated-source-ip": 20,
+      "translated-dest-ip": 24,
+      "translated-dport": 28,
+      "translated-sport": 30,
+      "vlan1": 44,
+      "etype": 46,
+      "dest-mac-high": 48,
+      "dest-mac-low": 54,
+      "source-mac-high": 56,
+      "source-mac-low": 62,
+      "minfo": 64,
+      "winfo": 66
+    }
+  },
+  "source-discrepancies": [
+    "Older Ethernet PPE code is an 80-byte/two-way implementation and is not an extended native backend for this platform",
+    "Retained optional native PPE source uses four-way hashing but V1 timestamp bits0..14; actual retained HNAT bf_info_blk1 gives only bits0..13. Candidate follows the source C declaration, not the inconsistent older macro",
+    "Vendor get_hash_ipv4 at the retained 32K policy is reduced by the candidate 16K table mask, matching the native four-way algorithm parameterisation; physical bucket behavior still requires the hardware trial",
+    "MED host-info ring entries are 8 bytes and put reason at bit16 of word0; they are distinct from 32-byte MDMA RX descriptors with INFO5 reason at bit18. Never apply the earlier descriptor decoder directly to this ring"
+  ],
+  "owned": {
+    "mtk_ppe_profile.h": "7619f3caca5dbdeefc823c41023be50dda652684efe8696e77dbaea37444c8c0",
+    "mtk_ppe_ipv4.h": "b9fba362aa1f3fad1f0fad1826019b375a08214c02e51ca924a266fe98d6b12f",
+    "mtk_ppe_native_hw.c": "d9790f5d16d55a8f81fcee318e7832015755f3923af30602c7b2f59eb6144254",
+    "mtk_ppe_native_hw.h": "8cfb484013bfe75e38b0225ac51281a29348da5862999d56db5e27fd4a246480"
+  },
+  "hardware-qualified": false,
+  "native-compiler-qualified": false,
+  "active-provider": false,
+  "baseline-software-transport": "Explicit native host ownership, empty tables and CPU-only misses; no FT flow grant implied"
+}

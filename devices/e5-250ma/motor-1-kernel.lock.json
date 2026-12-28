@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "status": "frozen",
+  "integration-target": "platform-alpha",
+  "cohort-id": "e5-6.12.112-sc-motor.1",
+  "manifest": "platform/kernel/mt6890/cohorts/e5-motor-1.json",
+  "manifest-sha256": "63e72ac29211c21a3c11344b93a5a7b87f30dbb632eb3d0beac2da55cc72e642",
+  "cas": {
+    "id": "e5-6.12.112-sc-motor.1",
+    "sha256": "48c00bc90694f1bc3dfc244adbd87256f233ad34a9815de7db2b73dbabeb6572",
+    "bytes": 33843200,
+    "format": "tar",
+    "private": true,
+    "release-directory": "cohort"
+  },
+  "contract-version": 3,
+  "admission-stage": "kernel-input",
+  "qualification-target": "platform-alpha",
+  "verifier-source-commit": "d2d0338d9176e722136c236d5c70d9c8be23ff59",
+  "binary-source-cohort": "e5-6.12.112-sc-motor-native.1",
+  "compiler-source-commit": "f09ca94b3756e74daeef7536818488dc310df8ad",
+  "original-scbuild-job": "e5-250ma-native-motor-kernel-20261203t203122z-ce34",
+  "kernel-release": "6.12.112",
+  "kernel-image-sha256": "76f153474cd108c91a0befb14e3a96614ad9560c0ea3c10c517d1e6413ed2f09",
+  "module-cohort-sha256": "f43fd7cd1edea2221a5c84d15ee787c1ddd8cf8dbe5a7a1efd09aa890660eced",
+  "device-tree-artifacts": [
+    "kernel-runtime-calibration.dtb",
+    "kernel-runtime-calibration.dtimg"
+  ],
+  "runtime-kernel-notes-sha256": "4e47245e54e03c2011a519b2a5b1095eae2b35961a3656a65f248c3711d631f0",
+  "consumer-contracts": {
+    "hardware-identity": "1363a54c238a559c40adf37f9e00e53d3c49fb72d58567e27cf182c100377f61",
+    "wireless-calibration": "fd6708b081ecd9a75b8256592436d511cb83614bf52f3739e762f178de272def",
+    "wireless-firmware": "2984d8d08f2ba5a5076b40c1e4f820c762c61f0c2d03313774f1e6909374052e",
+    "ethernet-switch": "ba1d1573d66dd5928c4cc1372cd42a2c7f86004990730a5f6d48e45dc214e712"
+  },
+  "runtime-image-admission-required": true,
+  "change-policy": "Independent optional phase-stepper bench cohort on reconciled common MT6890; newly rebuilt exact matching modules. All earlier locks/cohorts and WED unchanged. No GPIO, deployment or motion authority inferred.",
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "assembly-version": 3,
+  "hardware-identity-version": 2,
+  "runtime-image-version": 2,
+  "required-runtime-checks": [
+    "calibration-chip-and-factory-mac",
+    "calibration-exact-size",
+    "calibration-missing-invalid-refused",
+    "calibration-precal-policy",
+    "factory-read-only",
+    "identity-collisions-observable",
+    "identity-existing-uci-preserved",
+    "identity-stable-physical-roles",
+    "kernel-notes-consumer-checked",
+    "native-fstools-contract-checked",
+    "switch-dsa-native-topology",
+    "switch-dsa-physical-identity",
+    "virtual-cellular-unchanged"
+  ],
+  "runtime-consumer-file-roles-required": 6,
+  "qualification-scope": "Native source/ELF/bootstrap/DT/module/firmware/consumer admission only. Hardware initialization and motor electrical/mechanical trial pending."
+}

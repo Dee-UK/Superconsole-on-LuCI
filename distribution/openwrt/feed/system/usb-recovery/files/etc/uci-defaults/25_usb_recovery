@@ -1,0 +1,52 @@
+#!/bin/sh
+# First-boot defaults for the USB recovery link (only on boards that declare one): isolated
+# zone, one DHCP lease, SSH and DHCP accepted, no forwarding, gateway or DNS; serial console
+# login on ttyGS0. Existing sections are never overwritten.
+. /lib/functions.sh
+[ -r "/lib/usb-recovery/$(board_name).conf" ] || exit 0
+uci -q get network.usb_recovery >/dev/null || {
+	uci batch <<-'UCI'
+	set network.usb_recovery=interface
+	set network.usb_recovery.proto=static
+	set network.usb_recovery.device=usb0
+	set network.usb_recovery.ipaddr=192.168.87.1
+	set network.usb_recovery.netmask=255.255.255.252
+	set network.usb_recovery.defaultroute=0
+	set network.usb_recovery.delegate=0
+	set network.usb_recovery.ipv6=0
+	set network.usb_recovery.force_link=1
+	set firewall.usb_recovery=zone
+	set firewall.usb_recovery.name=usbrec
+	add_list firewall.usb_recovery.network=usb_recovery
+	set firewall.usb_recovery.input=REJECT
+	set firewall.usb_recovery.output=ACCEPT
+	set firewall.usb_recovery.forward=REJECT
+	set firewall.usb_recovery_dhcp=rule
+	set firewall.usb_recovery_dhcp.name=USB-recovery-DHCP
+	set firewall.usb_recovery_dhcp.src=usbrec
+	set firewall.usb_recovery_dhcp.family=ipv4
+	set firewall.usb_recovery_dhcp.proto=udp
+	set firewall.usb_recovery_dhcp.dest_port=67
+	set firewall.usb_recovery_dhcp.target=ACCEPT
+	set firewall.usb_recovery_ssh=rule
+	set firewall.usb_recovery_ssh.name=USB-recovery-SSH
+	set firewall.usb_recovery_ssh.src=usbrec
+	set firewall.usb_recovery_ssh.family=ipv4
+	set firewall.usb_recovery_ssh.proto=tcp
+	set firewall.usb_recovery_ssh.dest_port=22
+	set firewall.usb_recovery_ssh.target=ACCEPT
+	set dhcp.usb_recovery=dhcp
+	set dhcp.usb_recovery.interface=usb_recovery
+	set dhcp.usb_recovery.start=2
+	set dhcp.usb_recovery.limit=1
+	set dhcp.usb_recovery.leasetime=1h
+	set dhcp.usb_recovery.force=1
+	set dhcp.usb_recovery.dhcpv6=disabled
+	set dhcp.usb_recovery.ra=disabled
+	add_list dhcp.usb_recovery.dhcp_option=3
+	add_list dhcp.usb_recovery.dhcp_option=6
+	UCI
+	uci commit network; uci commit firewall; uci commit dhcp
+}
+grep -q '^ttyGS0::' /etc/inittab || echo 'ttyGS0::askfirst:/usr/libexec/login.sh' >> /etc/inittab
+exit 0

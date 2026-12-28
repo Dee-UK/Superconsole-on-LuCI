@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "upstream-source-cas-id": "linux-5.4.238-legacy-nft-reference-v1",
+  "source-file": "include/net/netfilter/nft_fib.h",
+  "source-before-sha256": "2305d608eabe4b2b4f6d79c143982db2441272d234b9c0d288ca05f312e23362",
+  "source-after-sha256": "f0ece2337b062a7460533001152edf6164b7f48ba649e193cac6ca9c86135a47",
+  "device-view-sha256": "f009410fd79b9550ac2f1a13f8a73952c7ebe66d7d01c557d18cc6623df1db32",
+  "scope": "Single FIB loopback flags consumer through existing explicit device view; not a whole-ABI or module admission"
+}

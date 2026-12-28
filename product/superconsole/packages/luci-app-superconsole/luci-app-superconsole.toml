@@ -1,0 +1,98 @@
+schema = 1
+[component]
+id = "luci-app-superconsole"
+name = "SuperConsole common LuCI views"
+version = "0.6.3"
+arch = "all"
+[deployment]
+authorised = false
+
+# Native SDK APK with LuCI's luci.mk; installed-content check with dependency fixtures.
+[build.package]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apks.sh"
+hostname = "sc-luci-app-superconsole"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk-common-c9a0", dest = "sdk", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-reconcile-app-8e46d5ab", dest = "product", unpack = "tar" },
+]
+[build.package.env_vars]
+SC_PACKAGES = "luci-app-superconsole"
+SOURCE_DATE_EPOCH = "1792282260"
+[build.package.resources]
+disk_gb = 7
+mem_mb = 1536
+max_jobs = 4
+
+[build.native-update-check]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-native-update-check.sh"
+hostname = "product-update-check"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+  { id = "e5-c55-rootfs-squashfs", dest = "baseline", name = "rootfs.squashfs", unpack = "none" },
+  { id = "e5-c55-native-packages", dest = "baseline-packages", name = "packages.tar.zst", unpack = "none" },
+  { id = "luci-app-superconsole-0.6.3-r2-apk", dest = "updates", name = "luci-app-superconsole-0.6.3-r2.apk", unpack = "none" },
+  { id = "luci-app-superconsole-heritage-0.3.2-r1-apk", dest = "updates", name = "luci-app-superconsole-heritage-0.3.2-r1.apk", unpack = "none" },
+  { id = "superconsole-t750-backend-e5-1.0.0-r9-apk", dest = "updates", name = "superconsole-t750-backend-e5-1.0.0-r9.apk", unpack = "none" },
+  { id = "common-product-upgrade-tools-v4", dest = "recipe", unpack = "tar" },
+]
+[build.native-update-check.env_vars]
+SC_UPDATE_MANIFEST = "devices/e5-250ma/product-update.1.json"
+[build.native-update-check.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Same native fixture, final indicator/profile update against unchanged RGB.1.
+[build.indicator-update-check]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-native-update-check.sh"
+hostname = "indicator-update-check"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+  { id = "e5-rgb-1-rootfs-squashfs", dest = "baseline", name = "rootfs.squashfs", unpack = "none" },
+  { id = "e5-rgb-1-native-packages", dest = "baseline-packages", name = "packages.tar.zst", unpack = "none" },
+  { id = "superconsole-indicators-0.1.0-r2-apk", dest = "updates", name = "superconsole-indicators-0.1.0-r2.apk", unpack = "none" },
+  { id = "superconsole-device-e5-250ma-1.0.0-r5-apk", dest = "updates", name = "superconsole-device-e5-250ma-1.0.0-r5.apk", unpack = "none" },
+  { id = "luci-app-superconsole-heritage-0.3.2-r2-apk", dest = "updates", name = "luci-app-superconsole-heritage-0.3.2-r2.apk", unpack = "none" },
+  { id = "common-product-indicator-upgrade-tools-v3", dest = "recipe", unpack = "tar" },
+]
+[build.indicator-update-check.env_vars]
+SC_UPDATE_MANIFEST = "devices/e5-250ma/indicator-update.1.json"
+SC_POST_UPGRADE_CHECK = "product/superconsole/packages/tests/indicators_runtime.lua"
+[build.indicator-update-check.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Reuse the existing native APK transaction fixture against preserved RGB.1.
+[build.radio-resilience-update-check]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-native-update-check.sh"
+hostname = "radio-update-check"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+  { id = "e5-rgb-1-rootfs-squashfs", dest = "baseline", name = "rootfs.squashfs", unpack = "none" },
+  { id = "e5-rgb-1-native-packages", dest = "baseline-packages", name = "packages.tar.zst", unpack = "none" },
+  { id = "t750-runtime-correction-devsigned-repository-v1", dest = "updates", unpack = "tar" },
+  { id = "t750-runtime-update-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.radio-resilience-update-check.env_vars]
+SC_UPDATE_MANIFEST = "devices/e5-250ma/radio-resilience-update.2.json"
+SC_PRIME_UPDATE_MANIFEST = "devices/e5-250ma/radio-resilience-update.1.json"
+SC_POST_UPGRADE_CHECK = "product/superconsole/packages/tests/radio_runtime.lua"
+[build.radio-resilience-update-check.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1

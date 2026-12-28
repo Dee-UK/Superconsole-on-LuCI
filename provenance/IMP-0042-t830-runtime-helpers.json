@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "import": "IMP-0042",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+  "byte_identical": true,
+  "purpose": "Owned T830 MIPC worker sources and synthetic tests, excluding the old initializer, namespace/admission wrappers, UI, vendor inputs and per-unit state",
+  "files": [
+    {
+      "source_path": "device/er701-modem-observer/main.c",
+      "source_blob": "acc87f693cd631a60ecd66e7a26c2713acd4edc9",
+      "source_sha256": "28a0767110dbec9b73ef5b3a7b016daf842b6e05580237899336cd44acd18cb7",
+      "dest_path": "distribution/openwrt/feed/modem-runtime/superconsole-t830-helpers/src/observer/main.c",
+      "sha256": "28a0767110dbec9b73ef5b3a7b016daf842b6e05580237899336cd44acd18cb7",
+      "mode": "100644"
+    },
+    {
+      "source_path": "device/er701-modem-observer/observer.c",
+      "source_blob": "0eb871f94ef6d540626b8497bd0ba8582d5b8b81",
+      "source_sha256": "3ddfe836849e5cdeee11bed85282cadf6cd605549114ce9deab6f7238adf5c86",
+      "dest_path": "distribution/openwrt/feed/modem-runtime/superconsole-t830-helpers/src/observer/observer.c",
+      "sha256": "3ddfe836849e5cdeee11bed85282cadf6cd605549114ce9deab6f7238adf5c86",
+      "mode": "100644"
+    },
+    {
+      "source_path": "device/er701-modem-observer/observer.h",
+      "source_blob": "6b0f5dfd275c8b9dc8f7f441558b3b0fdfe0862d",
+      "source_sha256": "5b5017133a35bf64abc5cea35a5a2ec30f603c7a0a2e8a7fc48b3000667f418a",
+      "dest_path": "distribution/openwrt/feed/modem-runtime/superconsole-t830-helpers/src/observer/observer.h",
+      "sha256": "5b5017133a35bf64abc5cea35a5a2ec30f603c7a0a2e8a7fc48b3000667f418a",
+      "mode": "100644"
+    },
+    {
+      "source_path": "device/er701-modem-observer/tests/fake_mipc.c",
+      "source_blob": "d2fb58b674b3f883c64d826c180348b9b558bbfb",
+      "source_sha256": "2639af80555c8b599c09e017c1a08d534f14a9bb373dfbe18d4bfa84cc0759f2",
+      "dest_path": "distribution/openwrt/feed/modem-runtime/superconsole-t830-helpers/src/observer/tests/fake_mipc.c",
+      "sha256": "2639af80555c8b599c09e017c1a08d534f14a9bb373dfbe18d4bfa84cc0759f2",
+      "mode": "100644"
+    },
+    {
+      "source_path": "device/er701-modem-observer/tests/test_observer.py",
+      "source_blob": "6c9159f38c1cfdd036d8346c1fcd9f4acfdde1e5",
+      "source_sha256": "a8cf679057edfd352120725c40787431233cc3e317114de19f2bd75453e4940b",
+      "dest_path": "distribution/openwrt/feed/modem-runtime/superconsole-t830-helpers/src/observer/tests/test_observer.py",
+      "sha256": "a8cf679057edfd352120725c40787431233cc3e317114de19f2bd75453e4940b",
+      "mode": "100644"
+    },
+    {
+      "source_path": "device/er701-modem-session/main.c",
+      "source_blob": "9e93f09f455b7ec162b45fae88782a4c9194e06e",
+      "source_sha256": "5ab032e811d7d06314895ae3a13efb41c146867507a1a31d207ee5fbe661eec5",
+      "dest_path": "distribution/openwrt/feed/modem-runtime/superconsole-t830-helpers/src/session/main.c",
+      "sha256": "5ab032e811d7d06314895ae3a13efb41c146867507a1a31d207ee5fbe661eec5",
+      "mode": "100644"
+    },
+    {
+      "source_path": "device/er701-modem-session/session.c",
+      "source_blob": "83561af6a588d0eb01a406b7749a6f288d0d8ebf",
+      "source_sha256": "513c71045967c8156199afc579f41d66797796222317b685b21eae5f8e3b952f",
+      "dest_path": "distribution/openwrt/feed/modem-runtime/superconsole-t830-helpers/src/session/session.c",
+      "sha256": "513c71045967c8156199afc579f41d66797796222317b685b21eae5f8e3b952f",
+      "mode": "100644"
+    },
+    {
+      "source_path": "device/er701-modem-session/session.h",
+      "source_blob": "3a53d62f38bc297b46177fe974d5ec0d9c0ebde6",
+      "source_sha256": "06390fb7828221960af7ee65a494d682b8816db3cb21c69ad1d0d4b0d3dddec0",
+      "dest_path": "distribution/openwrt/feed/modem-runtime/superconsole-t830-helpers/src/session/session.h",
+      "sha256": "06390fb7828221960af7ee65a494d682b8816db3cb21c69ad1d0d4b0d3dddec0",
+      "mode": "100644"
+    },
+    {
+      "source_path": "device/er701-modem-session/tests/fake_mipc.c",
+      "source_blob": "be52d44be9c69feb77d76f08f081f3dd05eb2407",
+      "source_sha256": "5c6bdc22e42da725af2a131ee2475a1f560cd12f88a4851c39b17fec2006f76b",
+      "dest_path": "distribution/openwrt/feed/modem-runtime/superconsole-t830-helpers/src/session/tests/fake_mipc.c",
+      "sha256": "5c6bdc22e42da725af2a131ee2475a1f560cd12f88a4851c39b17fec2006f76b",
+      "mode": "100644"
+    },
+    {
+      "source_path": "device/er701-modem-session/tests/test_session.py",
+      "source_blob": "bfe90f0e6b7615cf0a57745e3e2fe777b2b70745",
+      "source_sha256": "43ccb381685a71deac8f6bf67b486fd48699361e6ba66e736c6ff8a04711e2db",
+      "dest_path": "distribution/openwrt/feed/modem-runtime/superconsole-t830-helpers/src/session/tests/test_session.py",
+      "sha256": "43ccb381685a71deac8f6bf67b486fd48699361e6ba66e736c6ff8a04711e2db",
+      "mode": "100644"
+    },
+    {
+      "source_path": "device/er701-radio/at-worker.c",
+      "source_blob": "a7a7694700e4ffca93eec597495ad1c5f9000b62",
+      "source_sha256": "27d434e2233b62fe2906865fbc708e637ffbd2bc5124b577db9f89650e8b5f9d",
+      "dest_path": "distribution/openwrt/feed/modem-runtime/superconsole-t830-helpers/src/radio/at-worker.c",
+      "sha256": "27d434e2233b62fe2906865fbc708e637ffbd2bc5124b577db9f89650e8b5f9d",
+      "mode": "100644"
+    },
+    {
+      "source_path": "device/er701-radio/measurements.c",
+      "source_blob": "fc676ca9165f729c983326e677e544b39434de61",
+      "source_sha256": "b12593fbae42969b535a932537c2bdf69c981356e10f03118165eb9b2e532aa7",
+      "dest_path": "distribution/openwrt/feed/modem-runtime/superconsole-t830-helpers/src/radio/measurements.c",
+      "sha256": "b12593fbae42969b535a932537c2bdf69c981356e10f03118165eb9b2e532aa7",
+      "mode": "100644"
+    },
+    {
+      "source_path": "device/er701-radio/tests/fake-mipc.c",
+      "source_blob": "8b363bd4cc720bb09e735fa4d5c243a8cc59daf0",
+      "source_sha256": "33c9c7feed7bc8ade655be8a0c611328f0f42932847989b2cf17bf27f0684922",
+      "dest_path": "distribution/openwrt/feed/modem-runtime/superconsole-t830-helpers/src/radio/tests/fake-mipc.c",
+      "sha256": "33c9c7feed7bc8ade655be8a0c611328f0f42932847989b2cf17bf27f0684922",
+      "mode": "100644"
+    }
+  ]
+}

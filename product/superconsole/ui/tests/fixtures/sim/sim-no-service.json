@@ -1,0 +1,15 @@
+{
+ "observed_at": 1795700000,
+ "rat_mode": "none",
+ "connection": "no_service",
+ "serving": [],
+ "carriers": [],
+ "aggregation": {
+  "configured_count": 0,
+  "contributing_count": 0,
+  "useful_aggregation": false,
+  "basis": [],
+  "rf_validated_count": 0
+ },
+ "phy_sampled": false
+}

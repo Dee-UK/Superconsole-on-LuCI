@@ -1,0 +1,110 @@
+{
+  "schema": 2,
+  "kind": "application-only-development-update",
+  "architecture": "aarch64_generic",
+  "baseline": {
+    "candidate": "E5 RGB.1 native root",
+    "kernel-cohort": "e5-6.12.112-sc-rgb.1",
+    "rootfs-sha256": "9dbd05da90573df029401c9fb698bf306608fc6de5623a0d3608351234aa51a2",
+    "packages-sha256": "509c716db8a762f68993e0b8cdf8b2044fd297bef40804144c9ef065a11e1cb1"
+  },
+  "configuration-preserved": [
+    "etc/config/network",
+    "etc/config/firewall",
+    "etc/config/boot_success",
+    "etc/config/wireless",
+    "etc/config/superconsole_cellular",
+    "etc/superconsole/device.json"
+  ],
+  "deployment-authorised": false,
+  "boot-success-armed": false,
+  "PPE-default-enabled": false,
+  "WED-selected": false,
+  "work-packets": [
+    "B-RAD-04",
+    "B-RAD-09",
+    "B-PLAT-01"
+  ],
+  "packages": [
+    {
+      "name": "superconsole-radiod",
+      "before": {
+        "version": "0.2.0-r6",
+        "file": "superconsole-radiod-0.2.0-r6.apk",
+        "sha256": "614ae65b6c65662caf68c07f01100a4986b6c0a97acd229cef18f147d0b1e239"
+      },
+      "after": {
+        "version": "0.2.0-r9",
+        "file": "superconsole-radiod-0.2.0-r9.apk",
+        "sha256": "05a848bdbbf2810b6f7399aba7f6a8383ba67a690284f4b50f7ab9a191dcf1fe"
+      }
+    },
+    {
+      "name": "superconsole-core",
+      "before": {
+        "version": "0.2.0-r9",
+        "file": "superconsole-core-0.2.0-r9.apk",
+        "sha256": "2df6b62f072837c56276c22abfe4848f31fec1cdbb01cc672f725578207f96e1"
+      },
+      "after": {
+        "version": "0.2.0-r11",
+        "file": "superconsole-core-0.2.0-r11.apk",
+        "sha256": "4006021593a78a28d5b6bedcf38c33afc44b42bd349c2a53ef79e29286866016"
+      }
+    },
+    {
+      "name": "superconsole-cellular-netifd",
+      "before": {
+        "version": "1.2.0-r1",
+        "file": "superconsole-cellular-netifd-1.2.0-r1.apk",
+        "sha256": "2e0523ea9171b524b7230b2e2c756fa8f9ee5d56f48183bee73988626cf4d0ef"
+      },
+      "after": {
+        "version": "1.2.0-r5",
+        "file": "superconsole-cellular-netifd-1.2.0-r5.apk",
+        "sha256": "e38bba1f51eb6f499693ec542755ced11b3a6f2bed3dbac29f40eb45e59191b8"
+      }
+    },
+    {
+      "name": "modem-runtime-rg500l",
+      "before": {
+        "version": "1.0.0-r3",
+        "file": "modem-runtime-rg500l-1.0.0-r3.apk",
+        "sha256": "2a21f62db3c51f29fa9788581ba8027a71cde2c9073eedd69963bc6091043e5b"
+      },
+      "after": {
+        "version": "1.0.0-r4",
+        "file": "modem-runtime-rg500l-1.0.0-r4.apk",
+        "sha256": "ee2076e669edfb03f480c626f3decb0e0878b0fd1d28e4e89114f2ca2f3fbb9e"
+      }
+    },
+    {
+      "name": "ip-full",
+      "before": null,
+      "after": {
+        "version": "6.18.0-r2",
+        "file": "ip-full-6.18.0-r2.apk",
+        "sha256": "6972b2e650735b3e5d99cdb7575f41edc93b7af603595206707b9d3e62501bff"
+      }
+    },
+    {
+      "name": "libbpf1",
+      "before": null,
+      "after": {
+        "version": "1.6.2-r1",
+        "file": "libbpf1-1.6.2-r1.apk",
+        "sha256": "db014aa9077b0b743f34d6b26aaf4b9fbf8bb97768426511fda5710e1b850d0e"
+      }
+    },
+    {
+      "name": "libelf1",
+      "before": null,
+      "after": {
+        "version": "0.192-r1",
+        "file": "libelf1-0.192-r1.apk",
+        "sha256": "8ba8e319f442946e4837ccfcaa72062399a2c82929b179e1faf74a4b0cf87524"
+      }
+    }
+  ],
+  "qualification": "Application update against preserved RGB.1 package baseline; native APK add/upgrade/rollback, configuration and payload checks. No device operation."
+}

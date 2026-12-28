@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "soc-family": "mt6990",
+  "format": "v2",
+  "selector": "MTK_PPE_MDMA_TX_V2",
+  "implementation": "platform/kernel/common/ppe/mdma/mtk_ppe_mdma_tx.h",
+  "contract-version": 1,
+  "source-lock": "platform/kernel/common/ppe/mdma/tx-format.lock.json",
+  "state": "source implementation candidate; no active provider or hardware qualification",
+  "subset": {
+    "ntype": 0,
+    "dma-ring": 0,
+    "channel-upper-bound-exclusive": 32
+  },
+  "placement-in-foe-qualified": false,
+  "activation-qualified": false,
+  "kernel-cohort-selection": "Not selected by any accepted product cohort",
+  "source-staging-placement-qualified": true,
+  "hardware-table-placement-qualified": false,
+  "entry-staging-implementation": "platform/kernel/common/ppe/mdma/mtk_ppe_mdma_entry.h",
+  "entry-layout-lock": "platform/kernel/common/ppe/mdma/entry-layout.lock.json",
+  "entry-staging-contract-version": 1,
+  "qualification-evidence": "qualification/kernel/evidence/common-ppe-staging-entry-20261127.json"
+}

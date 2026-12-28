@@ -1,0 +1,16 @@
+#!/bin/sh /etc/rc.common
+# Early in every boot, before the services: restore the declared recovery slot selection.
+# On a clean shutdown (procd runs the K scripts with 'shutdown'): an ordinary restart from the
+# product slot stays on the product slot (boot-fallback/slots restart). Power loss, a watchdog
+# reset or a forced reboot do not run this and start the recovery slot.
+START=11
+STOP=90
+
+start() {
+	/usr/libexec/boot-fallback/anchor
+}
+
+shutdown() {
+	/usr/libexec/boot-fallback/slots restart >/dev/null 2>&1
+	return 0
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "status": "frozen",
+  "integration-target": "platform-alpha",
+  "cohort-id": "e5-6.12.112-sc-combined.4",
+  "manifest": "platform/kernel/mt6890/cohorts/e5-combined-4.json",
+  "manifest-sha256": "bbffd7e24eb4061d1cedf09ae5bd55127d8195c9cff32776bfbea7b64597122c",
+  "cas": {
+    "id": "e5-6.12.112-sc-combined.4",
+    "sha256": "1bdd6e5ca2370becfd72065033ff812462bb5a87660b8703756dc45dcee675d3",
+    "bytes": 22241280,
+    "format": "tar",
+    "private": true,
+    "release-directory": "cohort"
+  },
+  "contract-version": 3,
+  "admission-stage": "kernel-input",
+  "qualification-target": "platform-alpha",
+  "verifier-source-commit": "0e3c5f97b8f519658544021509d107e98ba35fa1",
+  "binary-source-cohort": "e5-6.12.112-sc-combined-native.4",
+  "compiler-source-commit": "8a7d02ba98676d78ffd569f1511f5f58119a8652",
+  "original-scbuild-job": "e5-250ma-combined-kernel-20261130t204736z-0075",
+  "kernel-release": "6.12.112",
+  "kernel-image-sha256": "6d84a6c3ac6679f38fc3f22531de65f13432961774cece457ce182946628ec90",
+  "module-cohort-sha256": "72d5d064805941d560cef54b9f9502d5866846e92a3e8f4209dda9f8a522b146",
+  "device-tree-artifacts": [
+    "kernel-runtime-calibration.dtb",
+    "kernel-runtime-calibration.dtimg"
+  ],
+  "runtime-kernel-notes-sha256": "51cb7d2bc45cd928c964be0280b6d33d57fd8fb9c66c2b8a93b9f4c1739f0acd",
+  "consumer-contracts": {
+    "hardware-identity": "1363a54c238a559c40adf37f9e00e53d3c49fb72d58567e27cf182c100377f61",
+    "wireless-calibration": "fd6708b081ecd9a75b8256592436d511cb83614bf52f3739e762f178de272def",
+    "wireless-firmware": "2984d8d08f2ba5a5076b40c1e4f820c762c61f0c2d03313774f1e6909374052e",
+    "ethernet-switch": "ba1d1573d66dd5928c4cc1372cd42a2c7f86004990730a5f6d48e45dc214e712"
+  },
+  "runtime-image-admission-required": true,
+  "change-policy": "Separate common native GDMA compound-argument correction after candidate5.2 first-admission fault; typed bank/alignment checks precede lock/MMIO. Config, DT, bootstrap, modules/ABI and all other combined.3 features retained. Software-qualified only; new firmware/runtime checks and explicit deployment/trial approval required. Boot-success disarmed and PPE off initially. All prior frozen cohorts unchanged.",
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "reproduction-scbuild-job": "e5-250ma-combined-kernel-20261130t204939z-23fb",
+  "assembly-version": 3,
+  "hardware-identity-version": 2,
+  "runtime-image-version": 2,
+  "required-runtime-checks": [
+    "calibration-chip-and-factory-mac",
+    "calibration-exact-size",
+    "calibration-missing-invalid-refused",
+    "calibration-precal-policy",
+    "factory-read-only",
+    "identity-collisions-observable",
+    "identity-existing-uci-preserved",
+    "identity-stable-physical-roles",
+    "kernel-notes-consumer-checked",
+    "native-fstools-contract-checked",
+    "switch-dsa-native-topology",
+    "switch-dsa-physical-identity",
+    "virtual-cellular-unchanged"
+  ],
+  "runtime-consumer-file-roles-required": 6
+}

@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-27",
+  "work-packet": "B-KRN-20",
+  "job": "er701-composed-kernel-20261127t214102z-8ffd",
+  "source": {
+    "branch": "codex/post-alpha-publication",
+    "commit": "4667513eb2b5e63e6e4a6850ca941fbeb776efc0",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-b-krn-01"
+    },
+    "tree": "9af443bda497bada3ecfe7b91509237ab8b35b8b"
+  },
+  "worker": "alpine-3.24-gcc15",
+  "worker-definition-sha256": "f1f92776c7de568b40c1429026ab314a49cee5a0735e08ed39cbc3edaad40c7a",
+  "recipe-sha256": "72de26281ff710e4ed4129b29ecf9b34145a63f12533b0f4f589c1f578f7cc6d",
+  "archive-manifest-sha256": "16eaad1d4d2ca7a58d73fdaab1b4c232354e7ebce9368e4331084f4465399377",
+  "all-retrieved-artifacts-hash-verified": true,
+  "independent-nas-verification": true,
+  "comparison": {
+    "version": 1,
+    "target": "er701-6.18.44-sc-crc.1",
+    "complete-source-unchanged": true,
+    "compiler-warning-count": 0,
+    "composed-source-inventory": "a2772fd3970a8574ab9a8f417a2870821ca73f6b868e223bc0ddd56551fbbc41",
+    "identical-artifacts": [
+      "BUILD-STATUS.txt",
+      "Image.gz",
+      "Module.symvers",
+      "System.map",
+      "bootstrap.json",
+      "compiler.txt",
+      "config-transition-evidence.json",
+      "config-transition.json",
+      "features.json",
+      "kernel.config",
+      "kernel.release",
+      "linker.txt",
+      "module-cohort.json",
+      "modules.builtin",
+      "modules.builtin.modinfo",
+      "modules.order",
+      "modules.tar.gz",
+      "regdb-certificates.json",
+      "regdb-sforshee.der",
+      "regdb-wens.der"
+    ],
+    "different-artifacts": [],
+    "bit-identical": true,
+    "accepted-cohort-modified": false,
+    "hardware-qualified": false
+  },
+  "module-cohort": {
+    "modules": 110,
+    "matching-versioned-imports": 4464,
+    "kernel-release": "6.18.44-sc-mt6990.1"
+  },
+  "new-cohort": "er701-6.18.44-sc-source.1",
+  "original-cohort-unchanged": true,
+  "semantic-reconciliation-complete": false,
+  "firmware-ready": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "compiler-artifact-count": 24,
+  "published-artifact-count": 25,
+  "publisher-sidecar": {
+    "path": "SHA256SUMS",
+    "source": "Deterministic list of the 24 individually retrieved and hash-verified compiler artifacts; excludes itself"
+  },
+  "producer-verifier": {
+    "artifacts": 25,
+    "scope": "module-packaging",
+    "passed": true
+  },
+  "distribution-consumer": {
+    "features": [
+      "base",
+      "router",
+      "pppoe"
+    ],
+    "findings": 0,
+    "firmware-assembly-refused": "feature requirements unresolved"
+  },
+  "cohort-cas": {
+    "id": "er701-source-1-cohort",
+    "sha256": "fa9278ec0724c56988ba7fcc8c1cedf3dc2521e777c3d7e94ca2a6f2d1ea263a",
+    "independent-nas-hash-verified": true
+  }
+}

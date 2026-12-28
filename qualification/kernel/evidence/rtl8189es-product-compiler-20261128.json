@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packet": "B-KRN-20",
+  "evidence-class": "Observed native product compiler gate and independent NAS/source/provider-closure verification; no hardware acceptance",
+  "job": "er701-rtl8189es-product-20261128t085007z-7e0b",
+  "source": {
+    "branch": "codex/rtl8189es-regulatory",
+    "commit": "0f84d41bf24e88891d9c06170ee0cc8c34dbc5e3",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+    },
+    "tree": "09abb4aa352e08e81dbe64effd860b45f94d2aa3"
+  },
+  "archive": {
+    "artifacts": {
+      "8189es.ko": "65e73252ff3b0e6f7aa2fbf35934439bf79e00da49b27eef8bd3b5df9f7ad6b5",
+      "BUILD-STATUS.txt": "6d401eea8ecf8b3e7edb7f3eb12f3a7d27b4d882e10ca8d6bf63758b0975f9d5",
+      "Module.symvers": "efe43864746cee8013da042dd452c55de71d82024408c2f871d5fe8ea1c6cbeb",
+      "kernel.config": "1beb4fd618bad66ce8e3cb214e91d148a6e431d858fab9a57aa1e8ad2db5a1c5",
+      "module-cache-admission.json": "9a042a5008c91bd1d6510245f56cc923b85913c95fbc2d1d065b0b60ee848d55",
+      "native-cohort-admission.json": "18572690ca4efd20226d7d3b4f4a0016507b7c4d8caf03c4063961ed2043c3a4",
+      "rtl-calibration-source.json": "7c3431d2f545d4ecf86df374a0c86ecab711003bbc6d81e92c1b5052a342fbc5",
+      "rtl-calibration-test-policy.json": "36ba72ed73c9b4daeb26c0eeb0cd33d2719b645d966f4be4bde5fb6a0107a37a",
+      "rtl-calibration-tests.txt": "e5cf0ffe970d7d3a2a166ecd59ad34f695c35be9494ad6af53f1fa190bf580c4",
+      "rtl-compile-scope.json": "c28f252e2db9be3b481091bd4f69cc0cabd96c1e646a46ea8e8ec67d0bd057b9",
+      "rtl-complete-module-cohort.json": "64c3ce8aa29e17b3b2134415231f84a92a67856452dd3f631d3205f0e691ba19",
+      "rtl-identity-model.json": "cccb3ba26a01fed920855c15d7ea1e85b2c7f4f13bcac1990bd0c3465589793c",
+      "rtl-lifecycle-model.json": "cde6b04aab275a496b0910fa137e7cc67eaf577464b25458724e33fe3f6393ee",
+      "rtl-native-compile.log": "991246a6b8acd24da82e0b0f35e111e18b7f41cc00288b6cdc78446a3a76f6f0",
+      "rtl-native-stack-source.json": "3dd32b03e4b3d083b0116a73cfbded9bfe2f003464297709d4964a00000c368c",
+      "rtl-product-source.json": "bc1fb03add00bacd11dc0b10c08d2ac5a7e320da30a6b6a792b5465fe480e0e2",
+      "rtl-regulatory-model.json": "0a9f902929a0a70b4859a4e0fe9a56ab878fc88fbb95c8a0ac9a7dd2d4620f64",
+      "rtl-source-test-policy.json": "28928f1d06cd2156e08b7df708de1e14d51c7651e8f1773bafdf19ae217b29ca",
+      "rtl-source-tests.txt": "d30a7376acf8ef7e1079e4114e304a8a87f6572192c2a0c99b100b4978e757b4",
+      "rtl-source.json": "2de84ff657c8b205e6972f166e51e84e92826ddaa3cc11bd2696e798f66de9a5",
+      "rtl-station-model.json": "b2c7cad55712b8ad428f467151d12c7f14c98b66ebf686aface38f3d360cb147"
+    },
+    "build_id": "er701-rtl8189es-product-20261128t085007z-7e0b",
+    "bytes": 3866177,
+    "manifest_sha256": "6e5c0a43882dff0348f8c1ddaf78f86c94ef7870593427a8c0a5546b54de4c0f",
+    "nas_host": "sc-archive",
+    "nas_path": "/srv/superconsole/releases/er701/er701-rtl8189es-product-20261128t085007z-7e0b",
+    "schema": 1,
+    "target": "er701",
+    "transfer_mb_s": 2.5,
+    "transfer_seconds": 1.5,
+    "verified_at": 1795855936.515875,
+    "verified_by": "NAS sha256sum -c of every artifact plus manifest digest"
+  },
+  "native-compiler": {
+    "version": 1,
+    "scope": "Exact native CRC/source/compiler and complete provider-closure gate only; external module is not selected in base kernel features",
+    "kernel-release": "6.18.44-sc-mt6990.1",
+    "complete-provider-modules": 111,
+    "crc-imports": 4655,
+    "source-inventory-unchanged-through-compilation": true,
+    "accepted-native-config-and-symvers-unchanged": true,
+    "calibration-source-hooks": true,
+    "native-stack-source-hooks": true,
+    "native-regulatory-product-hooks": true,
+    "warning-lines": [],
+    "firmware-assembly-admitted": false,
+    "hardware-qualified": false,
+    "deployment-authorised": false
+  },
+  "driver-module": {
+    "path": "extra/8189es.ko",
+    "name": "8189es",
+    "sha256": "65e73252ff3b0e6f7aa2fbf35934439bf79e00da49b27eef8bd3b5df9f7ad6b5",
+    "versioned_imports": 191,
+    "vermagic": "6.18.44-sc-mt6990.1 SMP mod_unload modversions aarch64",
+    "depends": [
+      "cfg80211"
+    ],
+    "firmware": [],
+    "import_owners": [
+      "net/wireless/cfg80211",
+      "vmlinux"
+    ]
+  },
+  "native-artifacts-independently-NAS-retrieved": 21,
+  "complete-source-files": 547,
+  "source-output-inventory-sha256": "9295c9ff4d28d4db99096e0d87bc115717a24bea1ff09f782e1cb2c656603618",
+  "host-sanitizer-and-native-model-facts-agree": true,
+  "raw-original-evidence": {
+    "id": "rtl8189es-product-raw-qualification-v1",
+    "sha256": "a3dc1c392562cc024c5a2b7ca1163e7e992b3766cac0e71920ce5231a2a90305"
+  },
+  "known-failed-protected-job": "er701-rtl8189es-product-20261128t084757z-3535",
+  "firmware-assembly-admitted": false,
+  "hardware-qualified": false,
+  "frozen-E5-cohorts-changed": false
+}

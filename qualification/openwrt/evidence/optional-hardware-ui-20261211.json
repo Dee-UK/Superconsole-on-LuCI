@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-11",
+  "source": "9531557c plus4aaf7241 cache invalidation; final tests5d543e50",
+  "PR": 75,
+  "scope": "Wi-Fi navigation and DSL Overview capability gating",
+  "checks": {
+    "focused_overview": 79,
+    "native_LuCI_fs_gate": "absent/empty hidden, registered hardware retained",
+    "DSL": "absent hidden; supported visible; read error unavailable; recovery to absent hidden",
+    "browser_cache": "one-time native menu cache invalidation"
+  },
+  "payload_delta": {
+    "changed_files": [
+      "usr/share/luci/menu.d/zzzzzzz-ow25-wifi.json",
+      "www/luci-static/resources/view/status/superconsole-overview-v0_3_42_2.js"
+    ],
+    "diagnostic_helper_byte_identical": true
+  },
+  "native_jobs": [
+    {
+      "job": "superconsole-radiod-heritage-apk-20261211t095655z-2b00",
+      "manifest_sha256": "5fa1e663722eee173100654579a5d8db99d9523881bf9598fa85e405723ea651",
+      "NAS_readback": true
+    },
+    {
+      "job": "superconsole-apk-publication-heritage-20261211t100012z-48c6",
+      "manifest_sha256": "7547747f46cfa5f61499e612da59cb027ac7bba3d0c88f471c030fcab2217e77",
+      "NAS_readback": true
+    }
+  ],
+  "Y5": {
+    "package": "luci-app-superconsole-heritage0.3.2-r12",
+    "only_two_UI_assets_changed": true,
+    "diagnostic_helper_byte_identical": true,
+    "native_menu_wifi_and_children_satisfied": false,
+    "installed_UI_hashes_match": true,
+    "DSL_absent_supported_error_recovery_checks": "passed",
+    "boot_kernel_radio_unchanged": true,
+    "no_restarts": true,
+    "WAN": "2/2",
+    "staging_removed": true
+  },
+  "MC7510": {
+    "release": "sc25-0.9.0-27-f219d052dc4a",
+    "known_good": true,
+    "previous_and_automatic_rollback": "sc25-0.9.0-26-bb636daf7170",
+    "native_menu_wifi_and_children_satisfied": false,
+    "installed_UI_and_radio_hashes_match": true,
+    "retained_view_Lua_and_HTTP_checks": "passed",
+    "kernel_boot_root_unchanged": true,
+    "network_restart": false,
+    "WAN_after_activation_and_completion": "2/2 each",
+    "reservation_released": true,
+    "evidence": "MC7510 device session acceptance handoff, 2026-12-11",
+    "visual_browser_inspection": false
+  }
+}

@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "observed-date": "2026-12-03",
+ "work-packet": "B-KRN-20 (input 4 of ER701-ENGINEERING-START.md: startup and recovery inventory)",
+ "session": "nsmith1979 / ER701 \u2014 nsmith1979/er701-bringup (Claude session)",
+ "procedure": {
+  "tool": "devices/er701/tools/read-startup-recovery.sh",
+  "tool-commit": "b011064",
+  "run-on": "nsmith1979's unit, heritage slot B, over Ethernet with USB unplugged; read-only",
+  "summary-sha256": "9aa870b199d914ab9627f5d0211bb4a9ee7fb0f885c5406cb6bfe6a1bcf25208"
+ },
+ "evidence-basis": "observed by nsmith1979 running the read-only tool; this record transcribes his redacted SUMMARY.tsv. The private folder (script copies, misc/boot_para copies, full gpio and dmesg views) stays with nsmith1979.",
+ "observed": {
+  "running": {
+   "kernel": "6.18.44-er701-openwrt3",
+   "slot": "b",
+   "uptime-s": 5281,
+   "openwrt": "25.12.6 r33311-981c978eff, target armsr/armv8",
+   "cmdline-keys": "rdinit=/init panic=5 bootslot=b er701.openwrt=1 er701.diag_usb=1 er701.recovery=1 er701.mmc=b fstools_overlay_fstype=ext4"
+  },
+  "startup-chain": {
+   "init": "standard OpenWrt procd inittab and preinit (00..99 hooks, stock names)",
+   "heritage-services-enabled": [
+    "S18 er701-boot-anchor",
+    "S18 er701-ca-resume",
+    "S19 er701-modem",
+    "S90 er701-usb-recovery",
+    "S98 er701-wifi",
+    "S99 er701-boot-policy (also K05)"
+   ],
+   "heritage-services-disabled": [
+    "er701-boot-reboot",
+    "er701-ca-qualification",
+    "er701-passthrough"
+   ],
+   "rc.d-entries-without-init.d-symlink-target": [
+    "S07er701-normal-update",
+    "S18er701-ca-resume",
+    "S99er701-normal-verify"
+   ],
+   "module-autoload": "only standard netfilter/ppp lists plus er701 nf_conntrack_netlink and tun; no Wi-Fi, PMIC or SPMI module in modules.d",
+   "wifi-start": "/usr/libexec/er701-start-native-wifi: requires bootslot=b and root on mmcblk[01]p39, checks md1:4 in /sys/kernel/ccci/boot, then loads spmi-mt6990, mt6361, mt6361-regulator, 8189es in that order",
+   "other-slot-gates": "er701-modem, er701-modem-provision(-firmware), er701-usb-hardware refuse unless bootslot=b (usb-hardware also requires PARTNAME=rootfs_b)",
+   "gpio-userspace": "gpio_switch (S94) can export pins from UCI; no GPIO is exported in /sys/class/gpio"
+  },
+  "gpio": {
+   "chip": "pinctrl_paris (10004000.pinctrl), 236 lines, global base 512",
+   "gpio153": "requested by a kernel consumer labelled 'power', output, high; pinmux: GPIO claimed by pinctrl_paris:665 (=512+153); not exported to userspace",
+   "gpio102": "unclaimed (MUX UNCLAIMED, GPIO UNCLAIMED) while the eMMC runs"
+  },
+  "mmc": {
+   "mmc0:0001": "SDIO 024c:8179 (RTL8189ES)",
+   "mmc1:0001": "MMC MT3204, manfid 0x70, rev 0x8 (eMMC)",
+   "boot0-boot1": "2 MiB each, SHA-256 b3294d3f\u2026aeb0d8 identical, force_ro=1, ro_lock=0"
+  },
+  "recovery": {
+   "misc": {
+    "sha256": "5552d1c631cabd574bbe8794a829e66fde1887940ba75c55a6bbcfdb09af92e3",
+    "bytes": 524288,
+    "offset-0x0-64": "all zero (no bootloader_message command)",
+    "offset-0x800-32": "00 00 00 00 42 43 41 42 01 02 00 00 0f 02 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "other-nonzero": "none in the whole partition"
+   },
+   "boot_para": {
+    "sha256": "08609bb65338e9b8a7f8e2eba3d2543f764aa2e4ac49fa906f94952ad3f09001",
+    "bytes": 2097152,
+    "printable-strings": "none"
+   },
+   "watchdog": "watchdog0 mtk-wdt active, timeout 30 s, nowayout=1, bootstatus 0, status 0x8000",
+   "panic": "panic=3 (cmdline panic=5 overridden at runtime), panic_on_oops=1",
+   "pstore": [
+    "console-ramoops-0 262132 bytes",
+    "dmesg-ramoops-0 6767 bytes"
+   ],
+   "tools": "standard /sbin/sysupgrade only; no fw_printenv/bootctrl tool"
+  }
+ },
+ "inference": [
+  "GPIO153 is held by the running kernel's MSDC1 legacy power-gpio consumer ('power'), not by heritage userspace. The late SDIO card detection (about 40 s) fits MSDC1 deferring until the vqmmc provider (mt6361-regulator, LDO28 vmc) is loaded by er701-start-native-wifi from S98; this closes the userspace-GPIO question but the deferral cause itself is not directly observed.",
+  "GPIO102 (stock eMMC active-low power-gpio) is not driven by Linux on the working heritage system, so eMMC power is left as LK/hardware set it. The board draft should therefore not drive GPIO102: an always-on fixed eMMC vmmc regulator without a GPIO matches observed behaviour.",
+  "misc holds an AOSP-style bootloader_control at 0x800 (magic BCAB, version 1, nb_slot 2, recovery tries 0) with a zero CRC field. Slot bytes 0f 02 / 01 00 decode as A priority 15 and B priority 1 with no successful_boot flag under the current AOSP layout, or A priority 7/tries 1 and B priority 1 under the older 3-bit layout; neither explains booting B by itself. The MediaTek LK's actual layout, CRC rule and how bootslot=b is chosen are unverified.",
+  "The preloader copies in the eMMC boot areas are identical and write-protected by the kernel's force_ro default.",
+  "With nowayout=1 and a 30 s timeout, any product image must keep the watchdog serviced from early boot (procd does this in standard OpenWrt).",
+  "dmesg-ramoops-0 is most likely the record from the earlier USB-console HANGDET panic, since the later reboot was a plain reboot; unverified until read."
+ ],
+ "unverified": [
+  "LK slot-selection and fallback behaviour after failed boots",
+  "The A/B control layout and CRC",
+  "The download-agent recovery path",
+  "Contents of the dangling rc.d entries",
+  "What er701-boot-anchor, er701-boot-policy and er701-usb-recovery do (script bodies are private copies)"
+ ],
+ "not-done": "no partition or sysfs write, no watchdog open, no debugfs mount, no module load, no modem command, no slot change, no reboot"
+}

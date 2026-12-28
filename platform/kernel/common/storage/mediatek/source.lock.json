@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "source": "drivers/mmc/host/mtk-sd.c",
+  "before": "37f8a6cb89e7946c2852d9e0902993e96447915e4813c635c7e7ef62e8cfa27c",
+  "after": "fd75a415d4e805631f1606f1fa00b3d349fa9a5894cbcdafb04c1ec0df95dd87",
+  "profile-sha256": "0c3532d84e479951b711e6907517e3ebb9dcc569dcdd1b09775e14b2beaf47f6",
+  "resource-helper-sha256": "8117ebd8bd384055a433ca8557f29783a9d355f07c8ce7801a19f9e96784c069",
+  "scope": "Opt-in common MT6890 native MMC source stage; frozen cohorts unchanged",
+  "binding": {
+    "source": "Documentation/devicetree/bindings/mmc/mtk-sd.yaml",
+    "before": "e719d38fddec1e8e1063115294673ba37acf9670b691ee8306d0ab85e6692e50",
+    "after": "a179957f9610cdc89890139e088d301ade2eba8b81b72f795a69854468726057",
+    "owned-snippets": {
+      "binding-properties.inc": "a161c3268d8e5ceef9ef2bc77b90a8efd9544f4b0a623bff0f31b95ca3ae3ed8",
+      "binding-conditions.inc": "6c4f37ac7be7833cfac65e7778d2ec72205ac48a1f54e356c3f4e7398129d6ed"
+    }
+  }
+}

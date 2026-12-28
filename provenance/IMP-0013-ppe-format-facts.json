@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "import": "IMP-0013",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "7fc2b929904fb7f9ec72ff6e7252afe4dfd0be75",
+  "byte_identical": false,
+  "purpose": "Hash facts only from accepted Y5 HNAT source-input metadata; no vendor C/header content imported",
+  "files": [
+    {
+      "source_path": "device/y5-hnat/source-inputs.json",
+      "source_blob": "4e45f80d9a4b77b71d1591d9ad0d1db0769d6090",
+      "source_sha256": "4593ea8797cce4be1623f3e9ad0487beed942991282718dcc85d89e61127494c",
+      "dest_path": "platform/kernel/common/ppe/mdma/tx-format.lock.json",
+      "sha256": "b33b9aeaed75d4e8f168279199f07c14c7b60f42ecfeda617364bef171d953ad",
+      "mode": "100644",
+      "transformation": "Reviewed three matching source hashes and provenance of common HNAT field oracle; source remains private NAS CAS"
+    }
+  ]
+}

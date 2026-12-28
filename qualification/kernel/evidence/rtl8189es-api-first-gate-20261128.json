@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packet": "B-KRN-20",
+  "job": "er701-rtl8189es-compile-20261128t043448z-e8d5",
+  "job-status": "failed",
+  "compiler-source-commit": "8e2deef",
+  "failure": "Verification input contained the external module without its cfg80211 provider; strict provider-closure gate correctly refused admission",
+  "native-kernel-equivalence": {
+    "all-20-accepted-artifacts-identical": true,
+    "complete-source-unchanged": true,
+    "compiler-warning-count": 0
+  },
+  "driver-compiler-warning-count": 0,
+  "driver-compiled": true,
+  "full-provider-closure-independently-recomputed-after-failure": {
+    "module-count": 111,
+    "matching-crc-imports": 4654,
+    "rtl-imports": 190,
+    "rtl-module-sha256": "2907fec2c03b70934185367b50c16b18c5fde4b0f9f0225235e147addaba4b28",
+    "rtl-depends": [
+      "cfg80211"
+    ]
+  },
+  "protected-evidence": {
+    "cas": "rtl8189es-api-e8d5-failure-evidence-v1",
+    "sha256": "196b62eddf78d4ef771cb753c9ca4493dd8a36790409d14c52b53a84ab54b780",
+    "artifact-files": 29,
+    "original-source-test-stdout-preserved": true,
+    "independent-nas-retrieval-and-hash-verified": true,
+    "failed-workspace-reclamation-authorised": false
+  },
+  "native-generated-build-input": {
+    "origin": {
+      "job": "er701-composed-kernel-20261127t214102z-8ffd",
+      "status": "succeeded",
+      "clean-source": true,
+      "independently-archived": true,
+      "source-commit": "4667513eb2b5e63e6e4a6850ca941fbeb776efc0",
+      "worker-definition-sha256": "f1f92776c7de568b40c1429026ab314a49cee5a0735e08ed39cbc3edaad40c7a"
+    },
+    "input-files": 1711,
+    "bytes-before-tar-overhead": 4516681,
+    "source-inventory-sha256": "a2772fd3970a8574ab9a8f417a2870821ca73f6b868e223bc0ddd56551fbbc41",
+    "cas": "er701-source1-native-module-cache-v1",
+    "sha256": "f34653acc443ae38d259e9e17545aec78d64a553cd47bedd7af1f28d65905d68",
+    "origin-cas": "er701-source1-native-module-cache-origin-v1",
+    "origin-sha256": "415e90e12b6e79393ad1c8b52148d9461c8cbca0038a213a814abd0e996111af",
+    "original-config-symvers-and-image-match-accepted-cohort": true,
+    "original-workspace-modified": false,
+    "independently-nas-retrieved-and-hash-verified": true,
+    "new-vm-or-toolchain": false,
+    "ordinary-pinned-scbuild-inputs": true,
+    "new-module-admission": false
+  },
+  "cache-contract-regressions": 4,
+  "correction": "Verify the complete 111-module provider closure, never relax dependency/CRC checks. Subsequent compiler jobs use small pinned generated inputs with whole-source/config/symvers/origin verification instead of recompiling the unchanged kernel.",
+  "native-corrected-job-qualified": false,
+  "firmware-assembly-admitted": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

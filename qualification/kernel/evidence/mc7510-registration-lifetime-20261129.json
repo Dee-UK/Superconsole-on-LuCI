@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "work-packet": "B-PLAT-03 / SC-KERNEL",
+  "evidence-class": "observed-offline-execution-and-source-review",
+  "observed-date": "2026-11-29",
+  "module-source-build-id": "mc7510-nft-module-assembly-20261129t191234z-37f8",
+  "source-manifest-sha256": "4a264ad5757cab63528217dfffa071e9dc192be2ca524103588f7755064e7b8e",
+  "retained-helper-cases": {
+    "init": 12,
+    "exit": 5,
+    "mutex-init": 1,
+    "nonfinal-namespace-references": 8
+  },
+  "kernel-instructions-unchanged": true,
+  "native-allocator-scheduler-final-release-or-RCU-executed": false,
+  "source-review": "Existing full source locks; NFNL/pernet withdrawal, error unwind, mutex ownership, reference holding and set destruction reviewed",
+  "unload-defect": {
+    "evidence-class": "source-inference-and-modeled-counterexample",
+    "old-call": "cancel_work_sync",
+    "corrected-call": "flush_work",
+    "actual-exit-body-host-sanitizer-cases": 12,
+    "original-pending-work-leak-reproduced": true,
+    "target-runtime-failure-observed": false
+  },
+  "private-helper-evidence-CAS": {
+    "id": "mc7510-registration-lifetime-evidence-v1",
+    "sha256": "1720cf41287ab61fd14812ea958b1fe8645e44bc4152df7817bdfbeff6743de2",
+    "bytes": 17264640,
+    "independently-NAS-read-back-and-hashed": true
+  },
+  "native-corrected-module-build": "prepared, not observed",
+  "new-module-admission": false,
+  "full-fw4-qualified": false,
+  "hardware-accessed": false,
+  "WED-resumed": false,
+  "frozen-E5-cohorts-changed": false
+}

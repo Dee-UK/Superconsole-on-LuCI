@@ -1,0 +1,75 @@
+SuperConsole Installer 0.5.2   |   Private test build
+
+Use the same program for E5-250MA, GreenPacket Y5-210MU and ZTE MC7510.
+Choose the ZIP for your computer. Each contains all three installers.
+Private development firmware. Keep this test kit off GitHub.
+The desktop executable is unsigned. Use only on a development modem.
+ER701 support is limited to read-only inventory.
+
+1. Verify the ZIP's SHA-256 against the supplied SHA256SUMS. Extract the
+   files. Open a terminal or PowerShell in the extracted directory.
+
+2. Start with these commands. Enter the router address when asked.
+
+   Windows PowerShell
+     .\superconsole-installer.exe --verify
+     .\superconsole-installer.exe --check
+
+   Mac or Linux
+     ./superconsole-installer --verify
+     ./superconsole-installer --check
+
+   --verify checks all embedded packages offline. --check signs in to the
+   router and runs its model checks. No flashing or restart takes place.
+   On stock MC7510 the checks unpack a temporary helper in RAM and remove it.
+   Have root SSH access and a trusted SSH host fingerprint ready. Options
+   include --host ADDRESS, --port PORT, --user USER, --key FILE and
+   --fingerprint SHA256:VALUE. Verify the printed key before typing YES.
+
+   To preserve E5 stock B, use the --e5-keep-stock command in
+   E5-250MA.txt instead of the generic --check above. Start on B with
+   your Ed25519 SSH key. The installer checks 352 inputs on stock and
+   prepares the remaining two on the E5 after A boots. No additional
+   files are required. The original mode without this flag modifies B.
+
+   On supported Y5 firmware, --check verifies 36 inputs on the router.
+   It lists each failed file and the reason for each location tried.
+   The complete stock Y5 input set has not been verified on hardware.
+
+   For legacy E5 or Y5, to list required files and hashes without SSH,
+   run --inputs e5 or --inputs y5. Add --runtime-dir PATH to check a folder
+   containing the files under the listed paths or named by digest. A full
+   set also tests assembly offline. For a partial set, include the same
+   --runtime-dir PATH in both --check and the installation command. The
+   remaining files must match on the modem. Keep all inputs off GitHub.
+
+3. Read the included guide for the detected model. Stop on a mismatch.
+   Use a spare unit, wired Ethernet, stable power and verified recovery.
+   Only run without --check for an authorised installation. Confirm the
+   destination carefully. Installation erases the target system and
+   restarts the router. Never interrupt writes or run a vendor update.
+
+   E5 A-only     Use --e5-keep-stock on stock B. Keep the installer
+                 running through the reboot to complete radio setup.
+                 See E5-250MA.txt for --finish-e5 and slot switching.
+   E5 legacy     Stock A or B, factory 5.4.238. From A, PREPARE B adds
+                 persistent LAN-only SSH on B, port 22222. Existing
+                 authorised keys also have root access on this listener.
+                 Save the new encrypted key and passphrase. Verify access
+                 before INSTALL replaces A. See E5-250MA.txt first.
+   Y5-210MU      Stock 23.05.3, either slot. Read Y5-210MU.txt.
+                 Stock normally uses 192.168.0.1. Use the current LAN
+                 address if the router has been reconfigured.
+   MC7510        ZTE B05, either slot. Read MC7510.txt. Check the SSH
+                 fingerprint even when a previous installer used the unit.
+
+   ER701         Prototype for TP-Link ER701-5G-Outdoor. Use --check or
+                 --status only. A successful inventory reports the slot,
+                 layout and boot image match. It never permits installs.
+
+An installed OpenWrt side may stop the stock check with exit code 1.
+Leave it running if your goal is only to check. No automatic slot change
+takes place during --check.
+
+--status and --switch apply to installed E5 and Y5 systems. E5 also has
+--stock-app and --stock-b-host ADDRESS. MC7510 uses its Reboot page.

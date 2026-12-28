@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "scope": "Selected standard host API evidence; not a runtime capability or module admission",
+  "symbols": [
+    "__nf_conntrack_find_get",
+    "__nla_parse",
+    "cfg80211_register_wdev",
+    "module_layout",
+    "netlink_register_notifier",
+    "nf_conntrack_destroy",
+    "nf_conntrack_find_get",
+    "nf_conntrack_in",
+    "nf_ct_attach",
+    "nf_ct_nat_ext_add",
+    "nf_nat_packet",
+    "nf_register_net_hook",
+    "nf_unregister_net_hook",
+    "nfnetlink_subsys_register",
+    "nft_register_chain_type",
+    "nft_register_expr",
+    "nla_parse",
+    "printk",
+    "register_netdev",
+    "rtnl_link_register",
+    "unregister_netdev"
+  ]
+}

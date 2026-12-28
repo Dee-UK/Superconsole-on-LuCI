@@ -1,0 +1,10 @@
+id = "alpine-3.24-gcc15"
+builder = "alpine-apkset"
+arch = "aarch64"
+distribution = "alpine"
+release = "3.24"
+apkset = "alpine-3.24-gcc15-apkset"
+compiler = "gcc 15.2.0-r5"
+binutils = "2.45.1-r1"
+
+rootfs = "env-alpine-3.24-gcc15-rootfs"

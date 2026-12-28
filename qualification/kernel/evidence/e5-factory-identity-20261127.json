@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "observed-date": "2026-11-27",
+  "operation": "read-only",
+  "partitions": [
+    {
+      "partition": "proinfo",
+      "bytes": 1048576,
+      "stock-sha256": "f5fb04aa5b882706b9309e885f19477261336ef76a150c3b4d3489dfac3953ec",
+      "current-sha256": "f5fb04aa5b882706b9309e885f19477261336ef76a150c3b4d3489dfac3953ec",
+      "identical": true,
+      "changed-eraseblocks": 0,
+      "total-eraseblocks": 4,
+      "changed-byte-count": 0
+    },
+    {
+      "partition": "nvcfg",
+      "bytes": 33554432,
+      "stock-sha256": "3578981bbedb666dfb8886164aff8550c6182a0396a2124481146bb71e20567b",
+      "current-sha256": "bf550659cc3cb939116883e35b4c3c7f9dadb493ed5fdc51321b439ed0738c4d",
+      "identical": false,
+      "changed-eraseblocks": 75,
+      "total-eraseblocks": 128,
+      "changed-byte-count": 8367595
+    },
+    {
+      "partition": "nvram",
+      "bytes": 33554432,
+      "stock-sha256": "20020d3d2e4cce2b2e127b654a34e49b875a75e4c68c5143eac833e13ef727d9",
+      "current-sha256": "20020d3d2e4cce2b2e127b654a34e49b875a75e4c68c5143eac833e13ef727d9",
+      "identical": true,
+      "changed-eraseblocks": 0,
+      "total-eraseblocks": 128,
+      "changed-byte-count": 0
+    },
+    {
+      "partition": "qraw",
+      "bytes": 3145728,
+      "stock-sha256": "caa21084198c08c19ee772979bb1aa59b75dc09ae0505804639c84bc9dfcb040",
+      "current-sha256": "caa21084198c08c19ee772979bb1aa59b75dc09ae0505804639c84bc9dfcb040",
+      "identical": true,
+      "item3-length": 12,
+      "item3-erased-in-both-populated-banks": true
+    }
+  ],
+  "factory-record-and-calibration": "factory_conf, e2p, e2p-2g, e2p-5g and agind_time candidate content identical; three EEPROM direct reads match",
+  "stock-kernel-image-sha256": "6ece1e2eecfa407ad3b045cd689b5e3d88bc741861e9085b80fb3743f8610cc8",
+  "unit-values-in-this-record": false,
+  "lost-ethernet-addresses-recovered": false,
+  "proinfo-newly-erased": false,
+  "nvcfg-filesystem-replay-qualified": false,
+  "hardware-changes-performed": false
+}

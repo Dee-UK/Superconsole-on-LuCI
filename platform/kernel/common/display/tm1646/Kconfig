@@ -1,0 +1,11 @@
+
+config AUXDISPLAY_TM1646
+	tristate "TM1646 serial GPIO segment display"
+	depends on GPIOLIB && LEDS_CLASS
+	select LINEDISP
+	help
+	  Native line-display and LED brightness interfaces for Titan Micro
+	  TM1646 serial segment displays. Board segment wiring and GPIOs are
+	  declared in firmware. All sleeping I/O runs in a workqueue.
+	  The driver implements controller RAM initialization and 8 brightness
+	  levels; message, scrolling and glyph maps use the line-display class.

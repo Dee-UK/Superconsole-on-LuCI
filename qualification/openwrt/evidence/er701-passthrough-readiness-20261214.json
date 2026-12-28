@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: read-only check that the running image has what the common IPv4 passthrough path needs",
+ "recorded": "2026-12-14",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "authority": "nsmith1979 ran the read-only step product-passthrough-look at 07:32; nothing was changed on the router (the nft probe is check-only).",
+ "classification": {
+  "observed": "product-passthrough-look output of 14 Dec 07:32 (slot B, router uptime 8658 s)",
+  "not_claimed": [
+   "no passthrough session was started",
+   "no DHCP handoff, firewall, management-isolation or rollback evidence",
+   "carrier addresses were classified on the router and never captured"
+  ]
+ },
+ "observed": {
+  "scpassthrough": "present (sha256 prefix 28fe36eabc9e86b2); cellular.sh present",
+  "dnsmasq": "package dnsmasq; apk capability superconsole-dnsmasq-handoff-v1 present (exit 0); init script has the sc_cellular_uplink pool hook",
+  "bridge_nftables": "nft -c accepted a bridge-family prerouting chain (exit 0)",
+  "config": "network.wan proto cellular, no handoff options; network.lan static on br-lan; dhcp.lan interface lan without sc_cellular_uplink; dhcp.wan ignored; br-lan proxy_arp 0; fw4 flow_offloading 1, flow_offloading_hw 1",
+  "declaration": "t830-session.json has no passthrough_ipv4 (routed only); radiod session capabilities: backend t830session, live_status, mtu_reported, no passthrough_ipv4",
+  "session": "wan up, proto cellular, l3 ccmni1, session t830:cid1; address class public, /32",
+  "helper_observe": "exit 0, state reported, cid 1, interface_id 1, mtu4 1380; one IPv4 (public); gateway4 reported, public, in the address's /24; fact keys include prefix4 and gateway4",
+  "core": "superconsole.cellular has no get_wan_mode/set_wan_mode (image predates e7c6b03)"
+ },
+ "inference": [
+  "The image's netifd, dnsmasq and nftables parts of the common passthrough path are present; what is missing is the declaration opt-in and an image with 0459d0a and e7c6b03.",
+  "The helper reports its own gateway4 and prefix4. t830session (0459d0a) derives the handoff gateway instead; whether the reported gateway4 equals the derived .1/.2 is unverified."
+ ]
+}

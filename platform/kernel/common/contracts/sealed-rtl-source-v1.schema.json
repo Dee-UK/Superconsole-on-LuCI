@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sealed common-source RTL composition receipt v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "source-seal",
+    "source-parent-conflicts",
+    "prospective-source-identity-verified",
+    "layer-lock",
+    "installation",
+    "full-kernel-link-qualified",
+    "firmware-admitted",
+    "hardware-qualified"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "source-seal": {
+      "type": "object",
+      "required": [
+        "source-inventory-sha256",
+        "source-entries"
+      ],
+      "properties": {
+        "source-inventory-sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source-entries": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "source-parent-conflicts": {
+      "const": false
+    },
+    "prospective-source-identity-verified": {
+      "const": true
+    },
+    "layer-lock": {
+      "type": "object",
+      "required": [
+        "linux-input-inventory-sha256",
+        "linux-output-inventory-sha256",
+        "driver-input-inventory-sha256",
+        "parents",
+        "selection-kconfig-sha256"
+      ]
+    },
+    "installation": {
+      "type": "object",
+      "required": [
+        "version",
+        "linux-input-inventory-sha256",
+        "linux-output-inventory-sha256",
+        "firmware-assembly-admitted",
+        "hardware-qualified"
+      ]
+    },
+    "full-kernel-link-qualified": {
+      "const": false
+    },
+    "firmware-admitted": {
+      "const": false
+    },
+    "hardware-qualified": {
+      "const": false
+    }
+  }
+}

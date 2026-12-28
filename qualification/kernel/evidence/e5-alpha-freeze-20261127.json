@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "classification": "Observed offboard software qualification; not hardware qualification",
+  "cohort-id": "e5-6.12.112-sc-alpha.1",
+  "manifest-sha256": "ec4c274286b385ca9993b9ca12f6369bb6bd8d8173415419939c896c6f9ed2c1",
+  "cas-id": "e5-6.12.112-sc-alpha.1",
+  "cas-sha256": "7e900607d35e6a51146f4ba48113d415758b8b9f776589d11b5c0d7e1ad4d706",
+  "cas-bytes": 21872640,
+  "nas-independent-hash-and-retrieval": true,
+  "producer-artifacts-verified": 55,
+  "producer-admission-stage": "kernel-input",
+  "native-distribution-consumer": {
+    "features": [
+      "base",
+      "router",
+      "pppoe",
+      "storage-nand-ubi",
+      "wifi-mt76"
+    ],
+    "required-dtb": true,
+    "findings": [],
+    "matching-modules": 52,
+    "matching-crc-imports": 3102
+  },
+  "bootstrap-and-kernel-identity": {
+    "version": 1,
+    "kernel-image-sha256": "a9e871748acb5b135e6631a65038e95bdbbb1c12b951501a5c91b05c244a734b",
+    "vmlinux-sha256": "a795f4ba15d4228a69945beffd6204c726886eeb713d4af2a7a0b78165f0b51a",
+    "gnu-build-id": "cd419fc5ab1e2e56a92399a960583712405aaabd",
+    "notes-sha256": "b24d36bfe4d28cb13437c66a505d5d26930e53b250e10b731bfa3d357186bc59",
+    "notes-bytes": 84,
+    "runtime-interface": "/sys/kernel/notes",
+    "runtime-check": "sha256sum of the complete notes file",
+    "bootstrap-sha256": "71a6bb554d94a80b577aca3eba2039495ab84a9b0080624b0c521f8682355e04",
+    "embedded-bootstrap-sha256": "e913ca93391e0e8a810d19a9b774644b060aff7f42a81d58d378dc3bb3d76395",
+    "bootstrap-compression": "zstd",
+    "bootstrap-exactly-carried-by-image": true,
+    "hardware-qualified": false,
+    "deployment-authorised": false
+  },
+  "boot-framing": {
+    "version": 1,
+    "observed": "Exact frozen kernel and DT container packed and parsed offline; deterministic native Android v2 framing, no signing or hardware operation",
+    "packer-source-sha256": "51ac1b3c3cdf9a4269a85b37907e946db738901172938f6315345ec2daf2c762",
+    "packer-source-commit": "b001cd1b641a955d44c9e1811744552334c26e6d",
+    "kernel-image-sha256": "a9e871748acb5b135e6631a65038e95bdbbb1c12b951501a5c91b05c244a734b",
+    "dt-image-sha256": "53a6693f175579872b6182e87ad2d17249aa36cab4ff2ef1a7b3971ccdb502f3",
+    "unsigned-container-sha256": "95b6a6c8d48c406de564886690d059175f4f6451d32354b9dcbe19a6cce5ba52",
+    "unsigned-bytes": 10192896,
+    "boot-partition-bytes": 33554432,
+    "page-bytes": 2048,
+    "roundtrip-byte-identical": true,
+    "kernel-and-dt-byte-identical": true,
+    "external-ramdisk-bytes": 0,
+    "hardware-qualified": false,
+    "deployment-authorised": false
+  },
+  "reproductions": [
+    {
+      "cohort-id": "e5-6.12.112-sc-runtime.1",
+      "original-job": "e5-250ma-common-variant-20261127t184135z-38c6",
+      "reproduction-job": "e5-250ma-common-variant-20261127t190430z-c18d",
+      "receipt-sha256": "4fb0d93d7e515ef629a768ddb8e835ef385daf8b7ca8647a7e1f489341f42e54",
+      "artifact-count": 46,
+      "bit-identical": true,
+      "different": [],
+      "missing": [],
+      "extra": [],
+      "nas-verification-observed": true,
+      "archive-manifest-sha256": "fe70c1bc102a0d019052262106c46c345740c5181b175eca7be0500ebf25bb34"
+    },
+    {
+      "cohort-id": "e5-6.12.112-sc-dsa.4",
+      "original-job": "e5-250ma-dsa-e5-20261127t184137z-8f16",
+      "reproduction-job": "e5-250ma-dsa-e5-20261127t190436z-1d01",
+      "receipt-sha256": "5c2a9bc076f04851e4c1ffd262e22b8a60aab1b37b3544e8d59cd7cfbe83ef31",
+      "artifact-count": 47,
+      "bit-identical": true,
+      "different": [],
+      "missing": [],
+      "extra": [],
+      "nas-verification-observed": true,
+      "archive-manifest-sha256": "bda7a01b597ef3d0256955aac1869f531102ab7fc7d2b684692f49e89ef76013"
+    },
+    {
+      "cohort-id": "y5-6.12.112-sc-services.1",
+      "original-job": "y5-210mu-common-variant-20261127t171542z-6611",
+      "reproduction-job": "y5-210mu-common-variant-20261127t190114z-cfa2",
+      "receipt-sha256": "de4c084d48bd571594f4d7bd3be11c0d390dea0f81609c8da3f5f657c29d2fed",
+      "artifact-count": 35,
+      "bit-identical": true,
+      "different": [],
+      "missing": [],
+      "extra": [],
+      "nas-verification-observed": true,
+      "archive-manifest-sha256": "c007fb4d3e59870590bab236db40f612430be45f58f086951b4d51916175af11"
+    }
+  ],
+  "full-release-default-refused": true,
+  "runtime-image-admission": "Pending native SC-OWRT calibration, identity, notes and fstools conformance, bound to actual installed files/rootfs artifact; no product image report was fabricated",
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

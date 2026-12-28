@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "record": "ER701 signed radiod r47 kit applied (er701-radiod-r47-f588cbd7, PR #101 via #104)",
+ "date": "2026-12-20",
+ "session": "nsmith1979 / ER701, nsmith1979/er701-bringup (nsmith1979's Claude)",
+ "kit": {
+  "file": "er701-radiod-r47-f588cbd7.tar",
+  "sha256": "c507e7cc8e0edd6ec8ee7717238a3db3c77df241535e008bec13d3b8511509d3",
+  "SHA256SUMS": "superconsole-mipc-scan-0.2.0-r47.apk, superconsole-radiod-0.2.0-r47.apk, installed.sha256 all OK",
+  "source": "#5 7877139751"
+ },
+ "authorisation": "nsmith1979, 20 Dec 04:27",
+ "observed": {
+  "dry-run": "apk add --simulate --no-network: both upgrade r46 -> r47, signatures and dependencies accepted",
+  "install": "apk add --no-network (no --allow-untrusted/--force): superconsole-mipc-scan and superconsole-radiod 0.2.0-r46 -> 0.2.0-r47, post-upgrade scripts ran; 149 packages",
+  "installed-files": "installed.sha256: 3 listed, 0 differ; the r47 trial executable (56aec5ba..., built locally on 19 Dec) is replaced by the programme-signed bytes",
+  "services": "superconsole-radiod, rpcd, uhttpd running; 8 superconsole ubus objects",
+  "nsmith1979 04:32": "WAN up, internet working; N78 Unknown while idle, Traffic under load"
+ },
+ "fallback": "/root/superconsole-radiod.r46 on the unit and the r46 kit on the build VM",
+ "trial-vs-programme": "trial binary 56aec5ba866b93a9 (19 Dec, local, placeholders) vs programme-signed r47 APKs from er701-radiod-r47-f588cbd7 (this record)",
+ "hardware-qualified": "for the observed checks only",
+ "deployment-authorised": false
+}

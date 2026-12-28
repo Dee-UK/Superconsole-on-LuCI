@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "reader": "/usr/libexec/modem-t830/radio-read",
+  "library": "/opt/sc-t830/root/usr/lib/libmipc_msg.so",
+  "library_sha256": "ee47cd64bc57d8d3f1a621f7d6ae5af0a182ebf7238281befedc5ff54502b534"
+}

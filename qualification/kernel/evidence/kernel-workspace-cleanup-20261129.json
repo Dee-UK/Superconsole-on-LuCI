@@ -1,0 +1,220 @@
+{
+  "recorded-date": "2026-11-29",
+  "scope": "Owner request to free VM space for Claude; exact independently preserved failed kernel workspaces only",
+  "classification": "observed",
+  "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T111800Z",
+  "preservation": [
+    {
+      "version": 1,
+      "job": "y5-210mu-storage-kernel-20261129t033438z-398c",
+      "observed-status": "failed",
+      "target": "y5-210mu",
+      "source": {
+        "branch": "codex/native-domain-retention",
+        "commit": "b968c38a58ff166095b8568ba5760ed5306bdde6",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-native-domain-retention"
+        },
+        "tree": "75f58b6e6b3c2d9d1b5d235bae7b1cd913ceec52"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 205117,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T111800Z",
+      "files": {
+        "y5-210mu-storage-kernel-20261129t033438z-398c-console.log": {
+          "sha256": "1265222f12d00937ebf755d19a70e07cfe489c1a9ee8c44c8d175276280f4907",
+          "bytes": 6149
+        },
+        "y5-210mu-storage-kernel-20261129t033438z-398c-controller.tar.zst": {
+          "sha256": "73ddde065ae1803bc0a757a15b4121f93de2ec475028c3895e6d8067397a6253",
+          "bytes": 6486
+        },
+        "y5-210mu-storage-kernel-20261129t033438z-398c-guest.tar.zst": {
+          "sha256": "f33eb62453999772a08c01f74eeacd9662ddf27396942a957c98e6b7aad8fe22",
+          "bytes": 575941200
+        },
+        "y5-210mu-storage-kernel-20261129t033438z-398c-inventory.json": {
+          "sha256": "920bd3ec7fadc3fcce59a62f7c9efb063a9b186b01971125e796f761b0a19185",
+          "bytes": 42148860
+        },
+        "y5-210mu-storage-kernel-20261129t033438z-398c-SHA256SUMS": {
+          "sha256": "01d38a3508f139693f2238aa817292a7aecd9e5918d6176f246a6b70153eed30",
+          "bytes": 508
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Owner request 29 November to free VM space for Claude; existing controller clean only after recorded preservation review"
+    },
+    {
+      "version": 1,
+      "job": "y5-210mu-storage-kernel-20261129t033458z-4bcc",
+      "observed-status": "failed",
+      "target": "y5-210mu",
+      "source": {
+        "branch": "codex/native-domain-retention",
+        "commit": "b968c38a58ff166095b8568ba5760ed5306bdde6",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-native-domain-retention"
+        },
+        "tree": "75f58b6e6b3c2d9d1b5d235bae7b1cd913ceec52"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 205117,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T111800Z",
+      "files": {
+        "y5-210mu-storage-kernel-20261129t033458z-4bcc-console.log": {
+          "sha256": "509b0f94ec418c22aa614423a2d37c7ed222fda7436bcc3940412b44a501f58a",
+          "bytes": 11694
+        },
+        "y5-210mu-storage-kernel-20261129t033458z-4bcc-controller.tar.zst": {
+          "sha256": "424bc6c9ca37980824c471806bbf2794521ceff6d9b9786fb84aec4589c6db2b",
+          "bytes": 6644
+        },
+        "y5-210mu-storage-kernel-20261129t033458z-4bcc-guest.tar.zst": {
+          "sha256": "8e8567aeef38e2200720848a772e218c9a935d3624f0da028829e88954dff4ef",
+          "bytes": 575828568
+        },
+        "y5-210mu-storage-kernel-20261129t033458z-4bcc-inventory.json": {
+          "sha256": "05960ab73b3b748fdb539927880bdf9deb116a215c654d6bfcc23aef46a54ddc",
+          "bytes": 42148860
+        },
+        "y5-210mu-storage-kernel-20261129t033458z-4bcc-SHA256SUMS": {
+          "sha256": "1d9bc6d706ca4d55147ab563595113ddb71fe82d5b7697a6f0b5baacf59a7985",
+          "bytes": 508
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Owner request 29 November to free VM space for Claude; existing controller clean only after recorded preservation review"
+    }
+  ],
+  "reclamation-authorised": true,
+  "reclamation-mechanism": "Existing scbuild clean --job exact-id --include-failed --evidence relative-NAS-directory; unpin only the named preserved jobs if necessary",
+  "excluded": [
+    "active or queued Claude jobs",
+    "frozen original E5 Alpha/PPE/DSA workspaces",
+    "current Y5 storage1863",
+    "failed integrated MT6990 ea8e diagnostic state",
+    "parked WED e20e and uncommitted host files",
+    "hardware/device data and host scratch"
+  ],
+  "reclamation-observed": [
+    "y5-210mu-storage-kernel-20261129t033438z-398c",
+    "y5-210mu-storage-kernel-20261129t033458z-4bcc"
+  ],
+  "remaining-failed-workspaces": {
+    "reclamation-authorised": false,
+    "state": "Protected and unchanged. Additional read-only archive batch was stopped after sufficient capacity was recovered.",
+    "partial-capture-job": "y5-210mu-native-kernel-20261127t230459z-614a",
+    "partial-capture-location": "/Users/dee_uk/SuperConsole/scratch/kernel-failure-preservation-20261129T111800Z",
+    "partial-capture-qualified": false,
+    "resume-requirement": "Use a fresh capture directory and independently complete all preservation checks; do not treat a partial tar as verified evidence."
+  },
+  "observed-capacity": {
+    "guest-free-GB": 44.9,
+    "active-build-jobs": [],
+    "Claude-job": "openwrt-25.12.6-distribution-e5-dev-20261129t110702z-17ee",
+    "Claude-job-status": "succeeded",
+    "device-lock-unchanged": true
+  },
+  "all-requested-cleanup-observed": [
+    {
+      "job": "y5-210mu-emmc-kernel-20261129t030937z-7284",
+      "workspace-bytes": 3982999552,
+      "cleaned": 1795950030.6498759,
+      "controller-reclaimed": {
+        "at": 1795950030.6498759,
+        "bytes": 3982999552,
+        "release_manifest_sha256": "eeac613465119779abdb73786788abf0969e516b765a1f2f172fdddd03d4aedb",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "y5-210mu-storage-kernel-20261129t102121z-ae35",
+      "workspace-bytes": 3990200320,
+      "cleaned": 1795950038.5166879,
+      "controller-reclaimed": {
+        "at": 1795950038.5166879,
+        "bytes": 3990200320,
+        "release_manifest_sha256": "faa6318a3284a1513f63c6a8b94a5d1f9d2bb41cdc700cdfdbb81db6046e537d",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "er701-rtl8189es-calibration-20261128t045720z-f31b",
+      "workspace-bytes": 1910145024,
+      "cleaned": 1795950706.383795,
+      "controller-reclaimed": {
+        "at": 1795950706.383795,
+        "bytes": 1910145024,
+        "release_manifest_sha256": "750a30e985882a97d42e48ffff1e7b32bbe2f091ba8e4aa2cb769b6051e2b500",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "er701-rtl8189es-product-20261128t085007z-7e0b",
+      "workspace-bytes": 1938153472,
+      "cleaned": 1795950723.210329,
+      "controller-reclaimed": {
+        "at": 1795950723.210329,
+        "bytes": 1938153472,
+        "release_manifest_sha256": "6e5c0a43882dff0348f8c1ddaf78f86c94ef7870593427a8c0a5546b54de4c0f",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "e5-250ma-memory-kernel-20261128t104553z-9354",
+      "workspace-bytes": 4016701440,
+      "cleaned": 1795951781.8383622,
+      "controller-reclaimed": {
+        "at": 1795951781.8383622,
+        "bytes": 4016701440,
+        "release_manifest_sha256": "a0153dd6f0c45c75bfa2e12e73d0aa266396d23ace18b283c19cd3562f6649ca",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "y5-210mu-memory-kernel-20261128t104601z-ba54",
+      "workspace-bytes": 3975929856,
+      "cleaned": 1795951787.2528992,
+      "controller-reclaimed": {
+        "at": 1795951787.2528992,
+        "bytes": 3975929856,
+        "release_manifest_sha256": "66f2af75b61573205f88d226d34a9e6da9069196d6728fb3e0892744870fb9ad",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "y5-210mu-storage-kernel-20261129t033438z-398c",
+      "workspace-bytes": 3989938176,
+      "cleaned": 1795951719.7699819,
+      "controller-reclaimed": {
+        "at": 1795951719.7699819,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261129T111800Z)"
+      }
+    },
+    {
+      "job": "y5-210mu-storage-kernel-20261129t033458z-4bcc",
+      "workspace-bytes": 3989938176,
+      "cleaned": 1795951819.303379,
+      "controller-reclaimed": {
+        "at": 1795951819.303379,
+        "why": "scbuild clean (failed, evidence evidence/kernel-workspace-cleanup/20261129T111800Z)"
+      }
+    }
+  ],
+  "total-kernel-workspace-bytes-reclaimed": 27794006016
+}

@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "observed-date": "2026-12-04",
+ "work-packet": "B-KRN-20 input 4 recovery route",
+ "session": "nsmith1979 / ER701 \u2014 nsmith1979/er701-bringup (Claude session)",
+ "evidence-basis": "owner-reported historical observation (nsmith1979, unit owner, in this session on 2026-12-04 16:14 UTC); not observed by this session and no new device action",
+ "reported": "After a power cut or a crash the unit restarts into slot A (stock TP-Link firmware).",
+ "consistent-with": [
+  "er701-runtime-inventory-v2-20261204.json: heritage reboot page text 'A is the recovery path after a crash, failed startup or abrupt power loss'",
+  "er701-startup-recovery-20261203.json: misc holds the heritage recovery selection (BCAB block) between planned boots"
+ ],
+ "open": [
+  "Which package/version of the SuperConsole UI runs on A and how it writes the B selection (A-side userland/overlay, not boot_a, which is byte-identical to stock)",
+  "Whether a watchdog reset behaves the same"
+ ],
+ "reported-return-route": "Slot A (stock TP-Link firmware) carries the SuperConsole UI, which offers a boot-to-slot-B option (owner report, 2026-12-04 16:15 UTC).",
+ "inference": [
+  "Stock A's boot image is unmodified (boot_a = historical stock), so the A-side SuperConsole UI lives in A's userland or overlay; 'stock A' is stock kernel/firmware with an added SuperConsole UI, not a pristine factory userland."
+ ]
+}

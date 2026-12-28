@@ -1,0 +1,230 @@
+{
+ "version": 1,
+ "observed-date": "2026-12-03",
+ "work-packet": "B-KRN-20 (input 3, step 1)",
+ "session": "nsmith1979 / ER701 — nsmith1979/er701-bringup (Claude session)",
+ "procedure": {
+  "record": "qualification/kernel/ER701-FACTORY-RECORDS.md",
+  "tool": "devices/er701/tools/read-factory-records.sh",
+  "tool-commit": "0c3b7e7",
+  "link": "Ethernet management link"
+ },
+ "evidence-basis": "observed by nsmith1979 on his unit at 2026-12-03T18:12:31Z (heritage slot B); transcribes the reviewed SUMMARY.tsv, which contains names, sizes, hashes and marker counts only. The Claude session did not contact the device.",
+ "observed": {
+  "partitions": {
+   "proinfo": {
+    "bytes": 3145728,
+    "sha256": "724ddedc4062c5a1717a8f2eb8eab3ce1bf8b05d3e2e586b7d7636b93ee45c8e",
+    "non-00-FF-bytes": 72,
+    "shape": "hex28-lines=0 colon-mac-like=0"
+   },
+   "oem_para": {
+    "bytes": 2097152,
+    "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+    "non-00-FF-bytes": 0
+   },
+   "oem_nv": {
+    "bytes": 33554432,
+    "sha256": "a2b13b2f794f6a5a94b5608202f2a238334c10ddda453eff3b6f3257667fddad",
+    "non-00-FF-bytes": 4335,
+    "shape": "hex28-lines=0 colon-mac-like=0"
+   },
+   "cust_para": {
+    "bytes": 33554432,
+    "sha256": "ffceff243aac81f8035d133e5ca1fc3b6850646ad8b1b92163f5bc4c9b86a10d",
+    "non-00-FF-bytes": 2227,
+    "shape": "hex28-lines=0 colon-mac-like=0"
+   },
+   "oem_data": {
+    "bytes": 10485760,
+    "sha256": "e5b844cc57f57094ea4585e235f36c78c1cd222262bb89d53c94dcb4d6b3e55d",
+    "non-00-FF-bytes": 0
+   },
+   "oem_info": {
+    "bytes": 20971520,
+    "sha256": "cd52d81e25f372e6fa4db2c0dfceb59862c1969cab17096da352b34950c973cc",
+    "non-00-FF-bytes": 0
+   },
+   "user_data": {
+    "bytes": 33554432,
+    "sha256": "83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302",
+    "non-00-FF-bytes": 0
+   },
+   "wlan_a": {
+    "bytes": 5242880,
+    "sha256": "e6e27d49664da099aa4bf25875f0b0934917fe8d6b0f532a08ae93a7c2cfe2a9",
+    "non-00-FF-bytes": 1230,
+    "shape": "hex28-lines=7 colon-mac-like=0"
+   },
+   "wlan_b": {
+    "bytes": 5242880,
+    "sha256": "0fd148ec2309db130d09ec2bc6115331b05146138f8b496ab5e56117f44f6d2e",
+    "non-00-FF-bytes": 1126,
+    "shape": "hex28-lines=7 colon-mac-like=0"
+   },
+   "tp_data": {
+    "bytes": 1048576,
+    "sha256": "e62466c535331a766cee6d97fd938939f69c057d6296f6b2915a8c8e47a5e34c",
+    "non-00-FF-bytes": 19953,
+    "shape": "hex28-lines=0 colon-mac-like=1"
+   },
+   "user-config": {
+    "bytes": 10485760,
+    "sha256": "a14db1ddb95aa773450364ab6c5dbb1c4942406765df987ad51f10706fcce962",
+    "non-00-FF-bytes": 3120706,
+    "markers": [
+     "wlanMac x1",
+     "xcap x10"
+    ],
+    "shape": "hex28-lines=0 colon-mac-like=57"
+   },
+   "nvcfg": {
+    "bytes": 10485760,
+    "sha256": "86ac9b3d9dbde771ab09604ca84f2944f6fe9e53bb757ccc8102b74231050cc8",
+    "non-00-FF-bytes": 3663,
+    "shape": "hex28-lines=0 colon-mac-like=0"
+   },
+   "lte-config": {
+    "bytes": 20971520,
+    "sha256": "a944ea0f5cfe90e567a123e32f4916c9472c10e8aef5a62cdb7e7102f7f24ab5",
+    "non-00-FF-bytes": 1522907,
+    "markers": [
+     "xcap x254"
+    ],
+    "shape": "hex28-lines=0 colon-mac-like=0"
+   },
+   "database": {
+    "bytes": 52428800,
+    "sha256": "8565a714dca840f8652c5bae9249ab05f5fb5a4f9f13fbe23304b10f68252da2",
+    "non-00-FF-bytes": 0
+   }
+  },
+  "heritage-filesystem-files-with-calibration-markers": {
+   "count": 2,
+   "top-level": {
+    "/lib": 1,
+    "/overlay": 1
+   },
+   "paths": "private"
+  },
+  "8189es-module-parameter-names": [
+   "if2name",
+   "ifname",
+   "rtw_FileMaskEfuse",
+   "rtw_GLNA_type",
+   "rtw_OffEfuseMask",
+   "rtw_RFE_type",
+   "rtw_TxBBSwing_2G",
+   "rtw_TxBBSwing_5G",
+   "rtw_adaptivity_en",
+   "rtw_adaptivity_mode",
+   "rtw_adaptivity_th_edcca_hl_diff",
+   "rtw_adaptivity_th_l2h_ini",
+   "rtw_ampdu_enable",
+   "rtw_amplifier_type_2g",
+   "rtw_amplifier_type_5g",
+   "rtw_antdiv_cfg",
+   "rtw_antdiv_type",
+   "rtw_busy_thresh",
+   "rtw_bw_mode",
+   "rtw_ch_switch_offload",
+   "rtw_channel",
+   "rtw_channel_plan",
+   "rtw_check_hw_status",
+   "rtw_chip_version",
+   "rtw_country_code",
+   "rtw_decrypt_phy_file",
+   "rtw_drv_ant_band_switch",
+   "rtw_drv_log_level",
+   "rtw_dynamic_agg_enable",
+   "rtw_enusbss",
+   "rtw_excl_chs",
+   "rtw_full_ch_in_p2p_handshake",
+   "rtw_fw_iol",
+   "rtw_halrf_ability",
+   "rtw_hiq_filter",
+   "rtw_ht_enable",
+   "rtw_hw_wps_pbc",
+   "rtw_hwpdn_mode",
+   "rtw_hwpwrp_detect",
+   "rtw_initmac",
+   "rtw_ips_mode",
+   "rtw_iqk_fw_offload",
+   "rtw_lbkmode",
+   "rtw_load_phy_file",
+   "rtw_low_power",
+   "rtw_lowrate_two_xmit",
+   "rtw_lps_chk_by_tp",
+   "rtw_lps_level",
+   "rtw_max_bss_cnt",
+   "rtw_max_roaming_times",
+   "rtw_mc2u_disable",
+   "rtw_mp_mode",
+   "rtw_network_mode",
+   "rtw_notch_filter",
+   "rtw_pci_dynamic_aspm_linkctrl",
+   "rtw_phy_file_path",
+   "rtw_phydm_ability",
+   "rtw_pll_ref_clk_sel",
+   "rtw_power_mgnt",
+   "rtw_powertracking_type",
+   "rtw_pwrtrim_enable",
+   "rtw_qos_opt_enable",
+   "rtw_rf_path",
+   "rtw_rfintfs",
+   "rtw_rx_ampdu_amsdu",
+   "rtw_rx_ampdu_sz_limit_1ss",
+   "rtw_rx_ampdu_sz_limit_2ss",
+   "rtw_rx_ampdu_sz_limit_3ss",
+   "rtw_rx_ampdu_sz_limit_4ss",
+   "rtw_rx_nss",
+   "rtw_rx_stbc",
+   "rtw_rxgain_offset_2g",
+   "rtw_rxgain_offset_5gh",
+   "rtw_rxgain_offset_5gl",
+   "rtw_rxgain_offset_5gm",
+   "rtw_sel_p2p_iface",
+   "rtw_single_ant_path",
+   "rtw_smart_ps",
+   "rtw_switch_usb_mode",
+   "rtw_target_tx_pwr_2g_a",
+   "rtw_target_tx_pwr_2g_b",
+   "rtw_target_tx_pwr_2g_c",
+   "rtw_target_tx_pwr_2g_d",
+   "rtw_tsf_update_pause_factor",
+   "rtw_tsf_update_restore_factor",
+   "rtw_tx_aclt_conf_ap_m2u",
+   "rtw_tx_aclt_conf_default",
+   "rtw_tx_aclt_flags",
+   "rtw_tx_ampdu_amsdu",
+   "rtw_tx_bw_mode",
+   "rtw_tx_nss",
+   "rtw_tx_pwr_by_rate",
+   "rtw_tx_pwr_lmt_enable",
+   "rtw_usb_rxagg_mode",
+   "rtw_vcs_type",
+   "rtw_vrtl_carrier_sense",
+   "rtw_wifi_spec",
+   "rtw_wireless_mode",
+   "rtw_wmm_enable",
+   "rtw_wowlan_sta_mix_mode"
+  ],
+  "module-parameter-values": "private"
+ },
+ "inference": [
+  "wlan_a and wlan_b each hold exactly seven 28-hex-digit lines, the stock factory channel-array shape; they are the expected primary/redundant Wi-Fi factory record pair. Their whole-partition hashes and non-blank byte counts differ (1,230 vs 1,126), so record agreement must be checked on the extracted records, not the partitions.",
+  "tp_data (TP-Link factory data, 19,953 non-blank bytes) holds one colon-format MAC-like string, the likely primary physical MAC source.",
+  "user-config holds a wlanMac key and ten xcap tokens among 57 MAC-like strings: TP-Link runtime configuration, a possible stored copy of stock RF settings but not the live stock driver readout the profile contract asks for.",
+  "lte-config's 254 xcap tokens are taken to be modem/LTE configuration, not Wi-Fi calibration (unverified).",
+  "The heritage build passes the MAC through the rtw_initmac module parameter and has two calibration-marker files (one under /lib, one in the overlay), presumably its generated profile and source copy."
+ ],
+ "unverified": [
+  "extracted record agreement between wlan_a and wlan_b",
+  "thermal/crystal scalar presence after the seven arrays",
+  "primary MAC agreement across tp_data, user-config and rtw_initmac",
+  "stock live RF settings (requirement 4)"
+ ],
+ "values-published": false,
+ "device-contacted-by-session": false,
+ "device-state-changed": false
+}

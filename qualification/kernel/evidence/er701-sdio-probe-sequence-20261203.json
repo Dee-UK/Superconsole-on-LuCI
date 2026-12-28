@@ -1,0 +1,67 @@
+{
+ "version": 1,
+ "observed-date": "2026-12-03",
+ "work-packet": "B-KRN-20 (input 2, SDIO probe sequence)",
+ "session": "nsmith1979 / ER701 — nsmith1979/er701-bringup (Claude session)",
+ "device-operation": {
+  "operation": "one plain reboot into the same slot B, followed by the read-only SDIO readback",
+  "authorised-by": "nsmith1979, as owner of the unit (2026-12-03 18:35); no slot change, flash or configuration change",
+  "post-reboot-check": "bootslot=b, er701.mmc=b, 6.18.44-er701-openwrt3 confirmed by nsmith1979 before the capture"
+ },
+ "procedure": {
+  "tool": "devices/er701/tools/read-sdio-wifi.sh",
+  "tool-commit": "55e899f",
+  "link": "Ethernet management link",
+  "uptime-at-capture-s": 65.48
+ },
+ "evidence-basis": "observed by nsmith1979; this record transcribes the reviewed SUMMARY.tsv and MAC-masked DMESG-REDACTED.txt (162 lines). Raw dmesg stays private. The Claude session did not contact the device.",
+ "observed": {
+  "mmc-hosts-this-boot": {
+   "mmc0": "11240000.mmc (SDIO)",
+   "mmc1": "11230000.mmc (eMMC, mmcblk1)"
+  },
+  "emmc-probe": "CQHCI at 2.28 s; HS400 card with Command Queue Engine at 2.47 s; boot0/boot1/rpmb partitions present",
+  "scpsys-note": "14.81 s: sync_state() pending due to disable_unused:disable-unused-pd-msdc",
+  "sdio-probe": {
+   "two-CMD52-errors-before-detection": [
+    "40.100787 cmd=52 arg=0x00000C00 host->error=0x2",
+    "40.110455 cmd=52 arg=0x80000C08 host->error=0x2"
+   ],
+   "card-detected": "40.141766 mmc0: new high speed SDIO card at address 0001",
+   "after": "36.82 s modem MTCMOS power-off and 35.23 s Ethernet PHY attach precede SDIO detection"
+  },
+  "rtl8189es-probe": {
+   "module-load": "40.82 s (out-of-tree, taints kernel)",
+   "driver": "rtl8189es v5.8.9_35085.20190919",
+   "sdio-card-info": {
+    "clock-hz": 50000000,
+    "timing": "sd high-speed",
+    "sd3-bus-mode": false,
+    "function": 1
+   },
+   "chip": "RTL8188E, CHIP_8188E_T4_1T1R_RomVer(0)",
+   "heritage-calibration": "ER701_FACTORY: validated RAM calibration and identity (40.90 s); exact per-channel power overlay applied (41.44 s)",
+   "efuse": "Boot from EFUSE, autoload OK; EEPROM ID 0x8129; physical map blank (0xFF) after a 16-byte header, so no MAC or calibration is held in efuse",
+   "chip-info-read-ms": 420,
+   "power-sequence": "_InitPowerOn_8188ES/_CardEnable, 8051 reset, efuse read, hal_poweroff_8188es",
+   "rf": "RF_1T1R, 1 path, tx_nss 1, rx_nss 1",
+   "interfaces": "wlan0/wlan1 registered at 41.57-41.60 s on wiphy phy0, removed again by userspace at 42.0-42.18 s (netifd recreation)",
+   "tx-power": "cfg80211_rtw_set_txpower FIX 1700 mbm (17 dBm) at 42.33 s",
+   "phy-files": "PHY_REG_PG.txt absent; power-by-rate loaded from the built-in HW image array"
+  },
+  "regulatory": "40.83 s cfg80211: loaded regulatory.db is malformed or signature is missing/invalid",
+  "regulators-and-interrupts": "unchanged from er701-sdio-wifi-readback-20261203.json (vmc 1.8 V enabled, MSDC1 IRQ 273/GIC 293)",
+  "private-manifest-sha256": "64cff016728223d6f357b09803347462ab559d81c0e29872888e66e35f242434"
+ },
+ "inference": [
+  "The SDIO card is not detected until about 40 s, after the eMMC (2.5 s), Ethernet (35 s) and modem power-off (37 s); on the heritage build, Wi-Fi power-up/rescan happens late, apparently triggered after early init rather than at MSDC1 probe. Whether GPIO153 is driven by the kernel MSDC power-gpio or by heritage userspace is unverified.",
+  "The two CMD52 errors at the CCCR I/O-abort register (0x06: read, then write 0x08) are the mmc core's SDIO card reset during initialisation and precede successful detection; they are expected rather than a fault.",
+  "The SDIO link runs at 50 MHz SD high-speed without UHS; the stock DT's UHS flags on MSDC1 are not exercised by this card.",
+  "The RTL8189ES efuse is blank apart from its header, so the external per-unit factory record (wlan_a/wlan_b plus tp_data MAC) is the only calibration and identity source, confirming why the common driver must refuse to probe without the profile.",
+  "Heritage cfg80211 rejects its regulatory.db; the native signed regulatory database required by RTL8189ES-QUALIFICATION.md step 4 is not present on heritage.",
+  "MMC host numbering swapped again across this reboot (SDIO=mmc0, eMMC=mmc1)."
+ ],
+ "device-state-changed": "reboot only (authorised by the unit owner); no slot, flash or configuration change",
+ "device-contacted-by-session": false,
+ "firmware-admitted": false
+}

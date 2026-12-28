@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "work-packets": [
+    "B-PLAT-02 / KR-11 common source API",
+    "B-HW-E5-01 / B-HW-E5-12 common native cooling",
+    "B-KRN-20 common MT6990 integration"
+  ],
+  "evidence-class": "observed-native-6.18-object-API-compilation",
+  "observed-date": "2026-11-29",
+  "results": {
+    "er701-boot-control-compile-20261129t182518z-63ac": {
+      "source-commit": "cd0051a3ba6c716b2799409ed543aa109829cbfa",
+      "clean-source-worktree": true,
+      "native-api-result": {
+        "version": 1,
+        "scope": "Native built-in object/API compilation only",
+        "objects": {
+          "lk-ab0.o": "2505af28a9c6803ef8fa941cd438cab9e6469cfada1fa5c060db185b7448b723",
+          "transaction.o": "b4d4d2e643b92acd6a1eb45fbef6bc219e1579bba9f2c6196414d77e83fa398a",
+          "control.o": "458667e8c0e16734ab97880cb20a6938518ac4f8c5469fd8305576f1d7324f42",
+          "native-nvmem.o": "729ecb14d077fe72ab607aaea70368bf70f297e2521b4aa789407c917760be5c",
+          "boot-control-api.o": "9156f6bbbd31c117accd85cbe28c70207a15616268e01f78ba87c5e9a6e68e6d"
+        },
+        "compiler-warnings": 0,
+        "internal-API-imports-resolved": true,
+        "native-NVMEM-registration-import-observed": true,
+        "full-kernel-link-qualified": false,
+        "NAND-transport-implemented": false,
+        "cohort-or-DT-activated": false,
+        "ordinary-MTD-protection-changed": false,
+        "hardware-accessed": false
+      },
+      "native-memory-model": {
+        "version": 1,
+        "work-packet": "B-PLAT-02 / SC-KERNEL KR-11",
+        "source-sha256": {
+          "control.c": "d93a2f1346292f1b3dbe802c56f749be02e97b9ca2785c636e9e6c807f5cf98c",
+          "control.h": "0ed16aeee1f61b610b607b5164a2a7c225ce70fadd179a006e48562f3f475a34",
+          "control-model.c": "bc2b4919c1e74c1b27ed6e0668c91bf9cb4f58ed75183230d408fcf0bf12dd54",
+          "native-nvmem.c": "17ed75a5c9a82ea13b09564623754badb4687faf434d46ed84b407963c5055ea",
+          "native-nvmem.h": "47d898f32a20c4e775bd28ab34258dfc4cfa0c1d9d00562d346a13c8d4c0b09d",
+          "Kconfig": "288f393517843fad18f5cae7ea0790e37cc89318a81831feba4094550cee34d0",
+          "Makefile": "a119c6bda475b1af598061595fcca75f9562da59485bfef031321e2785975da5"
+        },
+        "request-query-cases-per-error-sign": 1068,
+        "error-signs-tested": [
+          -1,
+          1
+        ],
+        "unsafe-controls-rejected": 6,
+        "sanitizers": false,
+        "one-byte-NVMEM-contract-version": 1,
+        "invalid-requests-touch-no-backend": true,
+        "query-calls-no-write-scope-or-media-writer": true,
+        "native-NVMEM-source-prepared": true,
+        "native-NVMEM-API-compiled": false,
+        "native-NAND-transport-implemented": false,
+        "profile-or-Kbuild-activated": false,
+        "ordinary-MTD-protection-changed": false,
+        "hardware-accessed": false,
+        "frozen-cohort-changed": false,
+        "deployment-authorised": false
+      },
+      "independent-NAS-verification": {
+        "job": "er701-boot-control-compile-20261129t182518z-63ac",
+        "manifest-sha256": "9decce670de7b3209dabb9360c4efb72f97be5387dc2241f041a3cbee3205d30",
+        "all-native-artifacts-and-manifest-independently-NAS-read-back-and-hashed": true,
+        "archive-SHA256SUMS-independently-compared": true,
+        "artifact-sums": {
+          "BUILD-STATUS.txt": "733b37c7ec3462999d2a24999181efe7d4c87330d9b41e5c51a3f4705c65c9e3",
+          "boot-control-api.o": "9156f6bbbd31c117accd85cbe28c70207a15616268e01f78ba87c5e9a6e68e6d",
+          "boot-control-request-model.json": "8f85881c3efdd5014588a788899a5ec7f7fa66fb9871ef09e0a783ec92bca787",
+          "boot-control-source.json": "08673ced83d6764a25d02c804d63d5f5389d561835026d001c41acc8dbb11ab7",
+          "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+          "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+          "control.log": "8fa74080ceab44f602b05df25778010e65183985e1fad8d687dd4aee9cf09a55",
+          "control.o": "458667e8c0e16734ab97880cb20a6938518ac4f8c5469fd8305576f1d7324f42",
+          "kernel.config": "c74e43278c2a86215fc0e896aace4591f2b839d6515b3a74d57d242f55716cca",
+          "lk-ab0.log": "2be70dae0d454ecfebfbcf4a3322abffda1c3ae6f7cba2de6c195c1b6eb7be97",
+          "lk-ab0.o": "2505af28a9c6803ef8fa941cd438cab9e6469cfada1fa5c060db185b7448b723",
+          "native-boot-control-api.json": "f53e84b0f7ed101ce7e1b3d586b6c877fd833a1ff04526e7c91f11e43eb01537",
+          "native-imports.txt": "2807318f00b7d0fafe599c7b8626176dfbb121ff551614958da6b87d4466d8b4",
+          "native-nvmem.log": "0f72e9d09a6d29d95fb708653f3a04b050e95ee1765b29f9927b1476babf9e09",
+          "native-nvmem.o": "729ecb14d077fe72ab607aaea70368bf70f297e2521b4aa789407c917760be5c",
+          "prepare.log": "07135aef96311ae55fb22fc192951fe8107f2a543c186f643b9b7b8c8735a2ec",
+          "request-model.log": "8ffbc22652ebcac2a27c5bda4588a4787bd5a24f36561e00d167e840d0304ea5",
+          "transaction.log": "ea0af45cae22af13403bcaea4b77c75d5118b2192d5a5e74a1c5b29f7bb65096",
+          "transaction.o": "b4d4d2e643b92acd6a1eb45fbef6bc219e1579bba9f2c6196414d77e83fa398a"
+        }
+      }
+    },
+    "er701-cooling-failsafe-compile-20261129t183114z-c79f": {
+      "source-commit": "8019ca0dbb5211aa5b3fe9041428c3e2a6ede349",
+      "clean-source-worktree": true,
+      "native-api-result": {
+        "version": 1,
+        "scope": "Optional native cooling core/PWM-fan API compilation only",
+        "objects": {
+          "enabled-thermal_core.o": "bb5b82cdd0c4d1b0256f432d7e0b303cb5fead9ed92fbc5258cb522dd23c33ad",
+          "enabled-thermal_helpers.o": "302bab6cedd879df89cd570da7b627db00e75d0d72cb458229cac5787be1feda",
+          "enabled-gov_step_wise.o": "5061a5af8f7fb1a41fe578618060e66936d9f6d0c8e88caff7188b26ac8f70a1",
+          "enabled-gov_power_allocator.o": "1384ade458f2fb4b83bebae3fbdef0b6849aa9d7e5770f54d19e5fd0fff9d6f9",
+          "enabled-pwm-fan.o": "06a827dc4a3db6b5cec8aba45ccb64642db36bb55ffe6c963fcda3d62333f664",
+          "disabled-thermal_core.o": "0c8afc0815ab2ba1e91f93a85f6d4e47b2d3779a4a44adfa5fc926b962d5203d",
+          "disabled-thermal_helpers.o": "171b7369cb7c30e9a8d3ade1c31b5997ac06a17fea43471ef09b4de4c11408db",
+          "disabled-gov_step_wise.o": "5061a5af8f7fb1a41fe578618060e66936d9f6d0c8e88caff7188b26ac8f70a1",
+          "disabled-gov_power_allocator.o": "1384ade458f2fb4b83bebae3fbdef0b6849aa9d7e5770f54d19e5fd0fff9d6f9",
+          "disabled-pwm-fan.o": "ef1dcb283560b5631a42868622f99a783fc000d113817eef3ce595ddd2b1f919"
+        },
+        "compiler-warnings": 0,
+        "selected-and-unselected-modes-compiled": true,
+        "normal-governor-sources-changed": false,
+        "full-kernel-linked": false,
+        "board-curve-or-DT-changed": false,
+        "cohort-activated": false,
+        "hardware-qualified": false
+      },
+      "native-memory-model": {
+        "version": 1,
+        "scope": "Actual optional thermal fault-floor/validity helper, ordinary-memory/lock oracle",
+        "cases-per-variant": 1369,
+        "passing-variants": [
+          "enabled-negative-errors",
+          "enabled-positive-errors",
+          "disabled"
+        ],
+        "unsafe-controls-rejected": 7,
+        "sanitizers": false,
+        "source-sha256": {
+          "floor.h": "f11a87a2dc23e6897620984209f4ce3a32e2539e13cfa9d12865654cea1f8baf",
+          "sensor-validity.inc": "2b1e189505ed0176ccdf571220738349ad350822f2e47d89406b4c9308a35610",
+          "model.c": "0d18d9d764278a7e2d8aedc159c1b3b066d286a691acaed022dba643b9bebba5"
+        },
+        "real-Linux-locking-or-cooling-device-qualified": false,
+        "temperature-curve-or-minimum-duty-qualified": false,
+        "profile-or-cohort-selected": false,
+        "hardware-accessed": false
+      },
+      "independent-NAS-verification": {
+        "job": "er701-cooling-failsafe-compile-20261129t183114z-c79f",
+        "manifest-sha256": "93fe491469c259418e0e8f3166beb3d5922920e11fed7901531d79fde4f8e25f",
+        "all-native-artifacts-and-manifest-independently-NAS-read-back-and-hashed": true,
+        "archive-SHA256SUMS-independently-compared": true,
+        "artifact-sums": {
+          "BUILD-STATUS.txt": "7740cc54b04dfcebbc5f24ba3ba4d756cff378b87b71cdfe4c18e8f70a95db7f",
+          "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+          "cooling-failsafe-source.json": "4ff0624020079f7ad5efddc5c5250eb536de37c863f397e02ddabd5a3ceffb98",
+          "cooling-fault-floor-model.json": "fdb391ede603097a58a3f1975a3c79cc9e9b589b263de8b0ff2fff222a5e327d",
+          "disabled-configure.log": "884b4bac50076346670389ceb2fbf4f2446bfb6adbdd7c09b67eccf0ffc08821",
+          "disabled-gov_power_allocator.log": "191df3a5adf031e4afe8dad9adfef31496bdc1a7f3b23667125c6ad0ed78adba",
+          "disabled-gov_power_allocator.o": "1384ade458f2fb4b83bebae3fbdef0b6849aa9d7e5770f54d19e5fd0fff9d6f9",
+          "disabled-gov_step_wise.log": "191df3a5adf031e4afe8dad9adfef31496bdc1a7f3b23667125c6ad0ed78adba",
+          "disabled-gov_step_wise.o": "5061a5af8f7fb1a41fe578618060e66936d9f6d0c8e88caff7188b26ac8f70a1",
+          "disabled-prepare.log": "e30bf4dfe0b7501f94feac653513844278b79e8e71cdf6537bab1b02153180e4",
+          "disabled-pwm-fan.log": "a1fbe9f5808877bca5f22f865ce7abe1094676d55b49796c7ef59ec98c798f28",
+          "disabled-pwm-fan.o": "ef1dcb283560b5631a42868622f99a783fc000d113817eef3ce595ddd2b1f919",
+          "disabled-thermal_core.log": "2298cd412dab312936a22f18d01a26f407c661f766714306ddec76bbf135e210",
+          "disabled-thermal_core.o": "0c8afc0815ab2ba1e91f93a85f6d4e47b2d3779a4a44adfa5fc926b962d5203d",
+          "disabled-thermal_helpers.log": "9644ea0c450d1058c28ed99fcbf851cac0b8fac3b2d9bd4940206df65fecce3c",
+          "disabled-thermal_helpers.o": "171b7369cb7c30e9a8d3ade1c31b5997ac06a17fea43471ef09b4de4c11408db",
+          "disabled.config": "1a75d01c1d617ab91b7841029e873f8b93c042c23bd5d5de414f979fa678275b",
+          "enabled-configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+          "enabled-gov_power_allocator.log": "5bc81a92363b1d60752652ca2c510cb854f172288f6b6549f33abe8951e04a17",
+          "enabled-gov_power_allocator.o": "1384ade458f2fb4b83bebae3fbdef0b6849aa9d7e5770f54d19e5fd0fff9d6f9",
+          "enabled-gov_step_wise.log": "95cfb7229f96c1177d8599cb1db0da0b079e18bdc774da7822ac1e8977c070f7",
+          "enabled-gov_step_wise.o": "5061a5af8f7fb1a41fe578618060e66936d9f6d0c8e88caff7188b26ac8f70a1",
+          "enabled-prepare.log": "b5a6da28be2848f4dc88b4f6c25c68d3b793a6add3cb61111e5d15a495de52d6",
+          "enabled-pwm-fan.log": "a1fbe9f5808877bca5f22f865ce7abe1094676d55b49796c7ef59ec98c798f28",
+          "enabled-pwm-fan.o": "06a827dc4a3db6b5cec8aba45ccb64642db36bb55ffe6c963fcda3d62333f664",
+          "enabled-thermal_core.log": "2298cd412dab312936a22f18d01a26f407c661f766714306ddec76bbf135e210",
+          "enabled-thermal_core.o": "bb5b82cdd0c4d1b0256f432d7e0b303cb5fead9ed92fbc5258cb522dd23c33ad",
+          "enabled-thermal_helpers.log": "9644ea0c450d1058c28ed99fcbf851cac0b8fac3b2d9bd4940206df65fecce3c",
+          "enabled-thermal_helpers.o": "302bab6cedd879df89cd570da7b627db00e75d0d72cb458229cac5787be1feda",
+          "enabled.config": "4ae425b22a65b6272370b65faf8797691494e955ff33183266dbc7a6ed28e494",
+          "model.log": "6a40bcd11c6ac38179072ee637653c6c5173108b8bcc9665a4352fcf040055cc",
+          "native-cooling-failsafe-api.json": "108086c3fe2b612a526026bb2e5eadd46e74f6249cd6d64eaa2d6f9e22d5d2dc"
+        }
+      }
+    }
+  },
+  "failed-attempt-preserved": {
+    "job": "er701-cooling-failsafe-compile-20261129t182633z-63d0",
+    "cause": "Native6.18 removed thermal_instance.tz; compile gate caught unsupported owner access before full-kernel or firmware assembly",
+    "private-evidence-CAS": {
+      "id": "kernel-cooling-failsafe-63d0-failed-evidence-v1",
+      "sha256": "8883348e0f7224860d59fa528eed3ea99dff94f7c9a60116ce1bc17277c1b55d",
+      "independently-NAS-read-back-and-hashed": true
+    },
+    "workspace-protected": true
+  },
+  "shared-floor-and-validity-C-implementation-unchanged-from-qualified-MT6890": true,
+  "all-six-MT6890-source-postimages-unchanged": true,
+  "6.18-adaptation": "Explicit private owner initialized before instance publication; native lifecycle lock changes and unconditional-update failure propagation",
+  "ER701-physical-fan-or-AB0-record-selected": false,
+  "full-kernel-cohort-or-DT-activated": false,
+  "ER701-firmware-admission": false,
+  "hardware-accessed": false,
+  "frozen-E5-cohorts-changed": false
+}

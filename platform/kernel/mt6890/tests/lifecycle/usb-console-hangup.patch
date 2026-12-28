@@ -1,0 +1,30 @@
+--- a/drivers/usb/gadget/function/u_serial.c
++++ b/drivers/usb/gadget/function/u_serial.c
+@@ -147,6 +147,7 @@
+ 	bool			suspended;	/* port suspended */
+ 	bool			start_delayed;	/* delay start when suspended */
+ 	unsigned int		open_close_failures; /* protected by tty_lock */
++	unsigned int		hangup_close_credits; /* protected by tty_lock */
+ 	struct async_icount	icount;
+ 
+ 	/* REVISIT this state ... */
+@@ -744,6 +745,19 @@
+ {
+ 	struct gs_port *port = tty->driver_data;
+ 	struct gserial	*gser;
++
++	/* The console hangup path calls ->close once for each normal file,
++	 * then tty_release calls ->close again when that hung-up file exits.
++	 * Account only those synthetic closes; a non-console hangup does not
++	 * call ->close and must retain normal final-release accounting.
++	 * Both callbacks run under tty_lock. Keep failed-open credits separate.
++	 */
++	if (test_bit(TTY_HUPPING, &tty->flags)) {
++		port->hangup_close_credits++;
++	} else if (tty_hung_up_p(file) && port->hangup_close_credits > 0) {
++		port->hangup_close_credits--;
++		return;
++	}
+ 
+ 	if (port->open_close_failures > 0) {
+ 		port->open_close_failures--;

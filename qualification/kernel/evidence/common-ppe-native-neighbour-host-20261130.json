@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-30",
+  "work-packets": [
+    "B-PPE-02",
+    "B-PPE-04",
+    "B-PPE-05"
+  ],
+  "evidence-class": "observed-native-source-constructors-in-host-boundary-model",
+  "named-gap": "Prior match-producer regression exercised DIRECT; standard MDMA terminal retains the native NEIGH transmit policy used by a cellular direction.",
+  "observed-prepared-E5-path-source": {
+    "path": "net/netfilter/nft_flow_offload.c",
+    "sha256": "a0f5cc1ccdd0be0887b9f571a8d74502abfa7774a26b646c95d4516a28740b05",
+    "matches-prepared-native-lock": true,
+    "finding": "MDMA terminal sets authenticated endpoints and returns without replacing native xmit policy."
+  },
+  "host-results": {
+    "mt6890": {
+      "version": 2,
+      "soc": "mt6890",
+      "scope": "Actual pinned native direct and neighbour match/dissector/IPv4 TCP NAT action/redirect construction into the unchanged PPE request parser; explicit lookup/locking/lifetime boundaries, no packets/MMIO/hardware",
+      "cases": 8670,
+      "native-neighbour-route-cases": 2072,
+      "native-NUD-declarations-used": true,
+      "native-key-enum-and-key-tuple-declarations": true,
+      "actual-native-match-constructor": true,
+      "actual-native-NAT-and-redirect-constructors": true,
+      "native-dissector-offsets-used-by-field-adapters": true,
+      "mutations-rejected": [
+        "ingress-mask",
+        "TCP-key",
+        "dissector-offset",
+        "redirect-index",
+        "VLAN-pop",
+        "unresolved-neighbour",
+        "neighbour-release",
+        "neighbour-destination"
+      ],
+      "native-inputs": {
+        "net/netfilter/nf_flow_table_offload.c": "989f070f32cef311be7c39c5ea434175a7f7d53e93e867c733c9ea9955d781c4",
+        "include/net/flow_offload.h": "0c0718246c1440d52886fb27289266a52fe83c734b882470cddc41d62eda352a",
+        "include/net/flow_dissector.h": "d32b0459acf41d630b755c6575f79a678041ab9b34c929a6dd3ae00e0b1ee73e",
+        "include/net/netfilter/nf_flow_table.h": "ca62abb1988bdb43a037dcd34b661729b5e061f6d74cc9554be11666991d94ae",
+        "include/net/neighbour.h": "61da9a8647fda0f0fc2bcc1e33457e3744698d9200d4a75876862bea6da2689e",
+        "include/uapi/linux/neighbour.h": "bee6113141fbab93740519935dfcb651a41d4d01b3354101908ad649b6dd4b66"
+      },
+      "owned-parser": {
+        "mtk_ppe_flow_rule.c": "4adca00601bd1c81497b9dfe9f4f87f51cc8fc9351ea01de4562c43c32f32b58",
+        "mtk_ppe_flow_rule.h": "c495dfc0d54bd3d5de295c67041b072f5347d4b9414091cbfe07a078e4f3edf2"
+      },
+      "sanitizers": true,
+      "hardware-qualified": false,
+      "frozen-cohorts-changed": false
+    },
+    "mt6990": {
+      "version": 2,
+      "soc": "mt6990",
+      "scope": "Actual pinned native direct and neighbour match/dissector/IPv4 TCP NAT action/redirect construction into the unchanged PPE request parser; explicit lookup/locking/lifetime boundaries, no packets/MMIO/hardware",
+      "cases": 8670,
+      "native-neighbour-route-cases": 2072,
+      "native-NUD-declarations-used": true,
+      "native-key-enum-and-key-tuple-declarations": true,
+      "actual-native-match-constructor": true,
+      "actual-native-NAT-and-redirect-constructors": true,
+      "native-dissector-offsets-used-by-field-adapters": true,
+      "mutations-rejected": [
+        "ingress-mask",
+        "TCP-key",
+        "dissector-offset",
+        "redirect-index",
+        "VLAN-pop",
+        "unresolved-neighbour",
+        "neighbour-release",
+        "neighbour-destination"
+      ],
+      "native-inputs": {
+        "net/netfilter/nf_flow_table_offload.c": "20c33ea7a4cc7fac9c927da28963780ad96c9d0ef5a6b49f4aec24900c9f79f8",
+        "include/net/flow_offload.h": "4d58526f329e0f3c694792c6db7536a5cfb1bfec572d3ce2dfa75a106e19312e",
+        "include/net/flow_dissector.h": "d32b0459acf41d630b755c6575f79a678041ab9b34c929a6dd3ae00e0b1ee73e",
+        "include/net/netfilter/nf_flow_table.h": "8a7b21b8c252437cf761cedff6a7cedd0f7206d1b357f14bb1dca43fdd6d2194",
+        "include/net/neighbour.h": "21768f082160013de1fad0eed982acf7179e1eab8a5be2925ad97dd3a9550a5f",
+        "include/uapi/linux/neighbour.h": "a977f66a5fdb78e575d0ad7aceb172257a32daa6583bd24c906049ff090809ef"
+      },
+      "owned-parser": {
+        "mtk_ppe_flow_rule.c": "4adca00601bd1c81497b9dfe9f4f87f51cc8fc9351ea01de4562c43c32f32b58",
+        "mtk_ppe_flow_rule.h": "c495dfc0d54bd3d5de295c67041b072f5347d4b9414091cbfe07a078e4f3edf2"
+      },
+      "sanitizers": true,
+      "hardware-qualified": false,
+      "frozen-cohorts-changed": false
+    }
+  },
+  "reference-header-provenance": {
+    "mt6890": {
+      "source-job": "e5-250ma-native-cooling-kernel-20261130t002646z-4adb",
+      "source-commit": "21b0391e02509721ee494dc1b8b6878e945e3ee2",
+      "files": {
+        "include/net/neighbour.h": "61da9a8647fda0f0fc2bcc1e33457e3744698d9200d4a75876862bea6da2689e",
+        "include/uapi/linux/neighbour.h": "bee6113141fbab93740519935dfcb651a41d4d01b3354101908ad649b6dd4b66"
+      }
+    },
+    "mt6990": {
+      "source-job": "er701-integrated-kernel-20261129t114832z-5b81",
+      "source-commit": "f3a05fd152def82a9ff0ab6a7d3fbbedc1ca8a00",
+      "files": {
+        "include/net/neighbour.h": "21768f082160013de1fad0eed982acf7179e1eab8a5be2925ad97dd3a9550a5f",
+        "include/uapi/linux/neighbour.h": "a977f66a5fdb78e575d0ad7aceb172257a32daa6583bd24c906049ff090809ef"
+      }
+    }
+  },
+  "reference-CAS": {
+    "id": "ppe-native-match-reference-v2",
+    "sha256": "242f80c72b56102cbdef5d9a2bbbd47451daa763d4e759a63143f7e10818a06d",
+    "bytes": 225280,
+    "format": "tar",
+    "private": true
+  },
+  "reference-archive-independent-NAS-readback": true,
+  "native-controller-run-observed": false,
+  "limits": [
+    "Neighbour resolution/creation, real netdev and neighbour lifetime/locking, ARP and packet processing are modeled or unexecuted.",
+    "A valid NOARP branch does not prove actual CCMNI neighbour availability or physical forwarding.",
+    "No kernel, parser, module, DT or existing frozen artifact was changed.",
+    "Native controller execution follows; hardware trial still requires exact assembled firmware and explicit owner approval."
+  ],
+  "hardware-accessed": false,
+  "deployment-authorised": false,
+  "frozen-cohorts-changed": false,
+  "WED-resumed": false
+}

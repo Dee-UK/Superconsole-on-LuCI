@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "device": "e5-250ma",
+  "status": "software-admitted; awaiting explicit installation/GPIO/motion approval",
+  "cohort": "e5-6.12.112-sc-motor.1",
+  "kernel-notes-sha256": "4e47245e54e03c2011a519b2a5b1095eae2b35961a3656a65f248c3711d631f0",
+  "kernel-build": "e5-250ma-native-motor-kernel-20261203t203122z-ce34",
+  "source-provenance": {
+    "compiled-product-commit": "164d6dc1ac28966ac12432a0a2355996f85305b9",
+    "original-native-job": "openwrt-25.12.6-distribution-e5-motor-dev-20261203t205247z-e4ba",
+    "original-job-status": "failed final source binding after successful compilation and13 native checks; never relabelled succeeded",
+    "corrected-input": "superconsole-e5-motor-distribution-v3",
+    "correction": "Only required SOURCE_COMMIT marker added; all3392 original source members and compiled root/boot unchanged",
+    "assembly": "openwrt-25.12.6-assemble-e5-motor-20261203t210932z-7a49",
+    "assembly-manifest-sha256": "e57006916c9410d46306122ebacc788ef5d6006079437a4bafdfa6ab1503768b",
+    "compiled-root-reused-without-recompilation": true,
+    "UBI-change": "Only EC image-sequence and header CRC differ from native build container; static root/layout identical",
+    "future-source-inputs": "Use existing build-platform/tools/pin-source.sh; recipes now refuse missing marker before expensive work"
+  },
+  "software-admission": {
+    "module-cohort": 58,
+    "versioned-imports": 3247,
+    "modules-in-image": 16,
+    "installed-packages": 169,
+    "firmware-files": 5,
+    "container-findings": [],
+    "native-runtime-checks": 13,
+    "installed-public-key-sha256": "319e22fc74f35bb089b5f947237ca303f1bad36278e73d76182a12107200a6e4",
+    "critical-scripts-and-profile-match-reviewed-source": true,
+    "image-radiod-versus-SDK": "All bytes identical except GNU and Go build-id notes; source, Go version/settings, code/data identical; no whole-ELF byte-equivalence claim",
+    "flow-offloading-default": false,
+    "hardware-flow-offloading-default": false,
+    "WED-config-selected": false
+  },
+  "versions": {
+    "modem-runtime-rg500l": "1.0.0-r5",
+    "superconsole-cellular-netifd": "1.2.0-r5",
+    "superconsole-core": "0.2.0-r11",
+    "superconsole-device-e5-250ma": "1.0.0-r7",
+    "superconsole-indicators": "0.1.0-r3",
+    "superconsole-keyring": "0.1.0-r1",
+    "superconsole-radiod": "0.2.0-r11"
+  },
+  "artifacts": {
+    "boot-full": {
+      "cas": "e5-motor-1-signed-boot-full",
+      "bytes": 33554432,
+      "sha256": "14d9628481a699ddec813f7d5ebb6656642dc86fabbb5c4189c1dd66764629d0",
+      "padding": "Signed prefix unchanged, remaining partition bytes0xff as established installer requires"
+    },
+    "rootfs-ubi": {
+      "cas": "e5-motor-1-rootfs-ubi",
+      "bytes": 12845056,
+      "sha256": "f098c59ea3ad081ef3bbaabd5da16d0d94a6a7dd13b2d4e42c8ab242e72f368f",
+      "static-bytes": 11706368,
+      "static-sha256": "131936747f0a672afbc0aa04866117bd30f33666bc19991c79ae0847b0bde2bc"
+    },
+    "rootfs-squashfs": {
+      "cas": "e5-motor-1-compiled-rootfs",
+      "sha256": "2cbd3746695d4cde52d9aed0367688187a90733adb104e8073dcbc2b34012572"
+    },
+    "operator": {
+      "cas": "common-stepper-bench-v1-arm64",
+      "sha256": "3a404f692aeaffc09699a278a5c3290d2a9486457f0ac0cec1db4c119022ea92",
+      "deployment": "temporary RAM diagnostic only; not a product daemon or firmware file"
+    }
+  },
+  "LK-signing": {
+    "job": "openwrt-25.12.6-sign-e5-motor-20261203t210934z-4048",
+    "manifest-sha256": "51b99246c52489bf62d68f4b712ab41a95906af2877a18ba67ce87dbaf103912",
+    "stock-replay": true,
+    "double-signatures-verified": true,
+    "unsigned-prefix-preserved": true,
+    "cert1-stock": true,
+    "independent-NAS-readback": true
+  },
+  "planned-hardware-scope": {
+    "approval": "pending; no operation authority inferred",
+    "device-reservation": "e5 / codex; acquire immediately before operations",
+    "write-set": [
+      "rootfs_a",
+      "boot_a",
+      "existing redundant misc LK preference/retry records only"
+    ],
+    "protected": [
+      "stock boot_b and rootfs_b",
+      "factory/calibration/modem provisioning",
+      "other partitions",
+      "frozen historical artifacts",
+      "parked WED"
+    ],
+    "backup-and-control": "Fresh exact identity and data-only/boot/root/misc backups, with authoritative quiesced root capture in the existing stock-B control shell. Reuse qualified E5 USB/control/recovery procedure; no new recovery method. Restore approved data only, excluding old APK DB/modules/programs.",
+    "power": "Up to two supervised PSU+USB power cycles for control entry and cold candidate boot; keep Ethernet/SIM fixed. Existing rollback only if needed, with further physical assistance requested when ready.",
+    "startup": "One native modem startup; stop on assertion/repeated attempt/critical child failure. Confirm fan before traffic or motion. Validate kernel/boot/root, SSH/management, FSD/SIM/registration/WAN and truthful live telemetry. Keep software/hardware offload disabled.",
+    "initial-actuator": "Inspect pinmux/claims and inactive phase state, then root-only INFO/version/limits/idle. No motion before electrical/ownership admission.",
+    "maximum-requested-electrical-steps": 1,
+    "motion": "At most one positive electrical half-step at10000us under owner observation, then idle/close/all-off. If no clear visible reference or effect, stop rather than increasing. No measured position, mechanical restoration, direction or angle is inferred.",
+    "stop-test": "A multi-step STOP/reversal test requires a subsequent observed safe window and explicit scope; not authorised by this plan.",
+    "excluded": [
+      "No automatic search/homing/full sweep/absolute angle",
+      "No front long-press motor action",
+      "No WED/PPE activation or Wi-Fi transmit trial",
+      "No fault injection, unbind or suspend during motion"
+    ],
+    "rollback": "On failed boot/critical runtime/unsafe actuator observation, stop and use the established control/USB recovery to restore exact captured working RGB.1 A images and boot-control state; B and factory/provisioning remain untouched."
+  },
+  "mechanical-state": {
+    "owner-report": "Motor/mechanism not identified or visible; lower shroud removed and owner hopes to observe movement",
+    "direction-travel-endstops": "unverified",
+    "fitted-power-stage-and-actual-motion": "unverified"
+  },
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "motor-moved": false,
+  "frozen-cohorts-changed": false,
+  "WED-resumed": false
+}

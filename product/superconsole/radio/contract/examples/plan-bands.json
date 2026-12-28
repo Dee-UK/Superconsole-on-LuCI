@@ -1,0 +1,8 @@
+{
+  "id": "plan-1",
+  "kind": "config",
+  "summary": ["5G NSA: block N1"],
+  "changes": [{ "key": "nr_nsa", "from": "1,3,28,78", "to": "3,28,78" }],
+  "disrupts": true,
+  "state_hash": "0000000000000000"
+}

@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "scope": "Preserved cfg80211 lock/physical-radio lifetime, native VIF/physical identity and station/channel telemetry repairs; generic chip-family names",
+  "operations": [
+    {
+      "stage": "lifecycle",
+      "path": "Makefile",
+      "before": "ccflags-y += -O1\n",
+      "after": "ccflags-y += -O1\nccflags-y += -DRTW_SINGLE_WIPHY\n"
+    },
+    {
+      "stage": "lifecycle",
+      "path": "os_dep/linux/os_intfs.c",
+      "before": "\t\tret = (register_netdevice(ndev) == 0) ? _SUCCESS : _FAIL;",
+      "after": "\t\tret = (cfg80211_register_netdevice(ndev) == 0) ? _SUCCESS : _FAIL;"
+    },
+    {
+      "stage": "lifecycle",
+      "path": "os_dep/linux/os_intfs.c",
+      "before": "\t\t\tunregister_netdevice(netdev);",
+      "after": "\t\t\tcfg80211_unregister_netdevice(netdev);"
+    },
+    {
+      "stage": "identity",
+      "path": "os_dep/linux/ioctl_cfg80211.c",
+      "before": "#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 6, 0))\nstatic struct wireless_dev *\n#elif (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 38)) || defined(COMPAT_KERNEL_RELEASE)\nstatic struct net_device *\n#else\nstatic int\n#endif\n\tcfg80211_rtw_add_virtual_intf(",
+      "after": "/* Native nl80211 supplies a requested MAC at interface creation. */\nstatic int rtl8189es_cfg80211_vif_mac(_adapter *adapter, struct vif_params *params)\n{\n\tif (!params || is_zero_ether_addr(params->macaddr))\n\t\treturn 0;\n\tif (!is_valid_ether_addr(params->macaddr))\n\t\treturn -EINVAL;\n\t_rtw_memcpy(adapter_mac_addr(adapter), params->macaddr, ETH_ALEN);\n\treturn 0;\n}\n\n#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 6, 0))\nstatic struct wireless_dev *\n#elif (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 38)) || defined(COMPAT_KERNEL_RELEASE)\nstatic struct net_device *\n#else\nstatic int\n#endif\n\tcfg80211_rtw_add_virtual_intf("
+    },
+    {
+      "stage": "identity",
+      "path": "os_dep/linux/ioctl_cfg80211.c",
+      "before": "\t\tif (rtw_os_ndev_init(padapter, name) != _SUCCESS) {",
+      "after": "\t\tret = rtl8189es_cfg80211_vif_mac(padapter, params);\n\t\tif (ret)\n\t\t\tbreak;\n\n\t\tif (rtw_os_ndev_init(padapter, name) != _SUCCESS) {"
+    },
+    {
+      "stage": "identity",
+      "path": "os_dep/linux/ioctl_cfg80211.c",
+      "before": "\t/* copy mac_addr to wiphy */\n\t_rtw_memcpy(wiphy->perm_addr, adapter_mac_addr(padapter), ETH_ALEN);",
+      "after": "\t/* Shared wiphy identifies the physical radio, never a secondary VIF. */\n#ifdef RTW_SINGLE_WIPHY\n\t_rtw_memcpy(wiphy->perm_addr, adapter_mac_addr(dvobj_get_primary_adapter(adapter_to_dvobj(padapter))), ETH_ALEN);\n#else\n\t_rtw_memcpy(wiphy->perm_addr, adapter_mac_addr(padapter), ETH_ALEN);\n#endif"
+    },
+    {
+      "stage": "identity",
+      "path": "os_dep/linux/ioctl_cfg80211.c",
+      "before": "#if defined(RTW_SINGLE_WIPHY)\n\tif (rtw_wiphy_register(dvobj_to_wiphy(dvobj)) != 0)",
+      "after": "#if defined(RTW_SINGLE_WIPHY)\n\t/* HAL RF capability and calibration are ready before registration. */\n\trtw_cfg80211_init_wiphy(dvobj_get_primary_adapter(dvobj));\n\tif (rtw_wiphy_register(dvobj_to_wiphy(dvobj)) != 0)"
+    },
+    {
+      "stage": "telemetry",
+      "path": "os_dep/linux/ioctl_cfg80211.c",
+      "before": "#include <drv_types.h>",
+      "after": "#include <drv_types.h>\n#include <rtl8189es_station.h>"
+    },
+    {
+      "stage": "telemetry",
+      "path": "core/rtw_recv.c",
+      "before": "#include <drv_types.h>",
+      "after": "#include <drv_types.h>\n#include <rtl8189es_station.h>"
+    },
+    {
+      "stage": "telemetry",
+      "path": "include/sta_info.h",
+      "before": "\tu8 curr_rx_rate;",
+      "after": "\tu8 curr_rx_rate;\n\tu8 rtl8189es_rx_rate, rtl8189es_rx_bw, rtl8189es_rx_sgi, rtl8189es_rx_valid;"
+    },
+    {
+      "stage": "telemetry",
+      "path": "core/rtw_recv.c",
+      "before": "\tif (pattrib->bw == CHANNEL_WIDTH_MAX)\n\t\tpattrib->bw = p_phy_info->band_width;",
+      "after": "\tif (pattrib->bw == CHANNEL_WIDTH_MAX)\n\t\tpattrib->bw = p_phy_info->band_width;\n\tif (psta && IsFrameTypeData(wlanhdr) && !is_ra_bmc &&\n\t    !pattrib->crc_err && !pattrib->icv_err)\n\t\trtl8189es_record_rx_rate(psta, pattrib->data_rate, pattrib->bw, pattrib->sgi);"
+    },
+    {
+      "stage": "telemetry",
+      "path": "os_dep/linux/ioctl_cfg80211.c",
+      "before": "\t\tsinfo->tx_failed = psta->sta_stats.tx_fail_cnt;",
+      "after": "\t\tsinfo->tx_failed = psta->sta_stats.tx_fail_cnt;\n\t\trtl8189es_station_stats(padapter, psta, sinfo);"
+    },
+    {
+      "stage": "telemetry",
+      "path": "os_dep/linux/ioctl_cfg80211.c",
+      "scope-after": "static int\tcfg80211_rtw_dump_station(",
+      "before": "\t\tsinfo->inactive_time = rtw_get_passing_time_ms(psta->sta_stats.last_rx_time);",
+      "after": "\t\tsinfo->inactive_time = rtw_get_passing_time_ms(psta->sta_stats.last_rx_time);\n\t\trtl8189es_station_stats(padapter, psta, sinfo);"
+    },
+    {
+      "stage": "telemetry",
+      "path": "os_dep/linux/ioctl_cfg80211.c",
+      "before": "static struct cfg80211_ops rtw_cfg80211_ops = {",
+      "after": "static int rtl8189es_cfg80211_get_channel(struct wiphy *wiphy,\n\tstruct wireless_dev *wdev, unsigned int link_id, struct cfg80211_chan_def *chandef)\n{\n\t_adapter *adapter;\n\tif (link_id || !wdev || !wdev->netdev)\n\t\treturn -ENODATA;\n\tadapter = rtw_netdev_priv(wdev->netdev);\n\treturn rtw_chbw_to_cfg80211_chan_def(wiphy, chandef,\n\t\tadapter->mlmeextpriv.cur_channel, adapter->mlmeextpriv.cur_bwmode,\n\t\tadapter->mlmeextpriv.cur_ch_offset, adapter->mlmepriv.htpriv.ht_option)\n\t\t== _SUCCESS ? 0 : -ENODATA;\n}\n\nstatic struct cfg80211_ops rtw_cfg80211_ops = {\n\t.get_channel = rtl8189es_cfg80211_get_channel,"
+    }
+  ]
+}

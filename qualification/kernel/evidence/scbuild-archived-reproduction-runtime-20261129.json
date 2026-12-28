@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-29",
+  "deployment": {
+    "version": 1,
+    "source-main-commit": "b634a44",
+    "bounded-source-fix-commit": "d036a7b",
+    "primary-CLI-before-sha256": "10facf419aef488c0c594c3f1a9913afdb51df3262fb8df7a8c883e6b48bd9c3",
+    "primary-CLI-after-sha256": "63b01421b2146a947d03de71dc95052c9ac0165a2dd3a0c3a5b2c8ec3d3aeea0",
+    "clean-preimage-checked-against-Git": true,
+    "atomic-replacement": true,
+    "full-Linux-tests-passed": 54,
+    "active-jobs-interrupted": false,
+    "controller-authority-scheduler-lifecycle-worker-configuration-changed": false,
+    "primary-checkout-or-pending-catalogue-reset": false
+  },
+  "installed-controller-end-to-end-reproduction": {
+    "bit_identical": false,
+    "different": [
+      "prepare.log"
+    ],
+    "extra": [],
+    "identical": [
+      "BUILD-STATUS.txt",
+      "boot-control-api.o",
+      "boot-control-request-model.json",
+      "boot-control-source.json",
+      "compiler.txt",
+      "configure.log",
+      "control.log",
+      "control.o",
+      "kernel.config",
+      "lifetime.log",
+      "lk-ab0.log",
+      "lk-ab0.o",
+      "native-boot-control-api.json",
+      "native-imports.txt",
+      "native-nvmem.log",
+      "native-nvmem.o",
+      "provider-lifetime.json",
+      "request-model.log",
+      "transaction.log",
+      "transaction.o"
+    ],
+    "missing": [],
+    "original": "e5-250ma-boot-control-compile-20261129t215155z-0998",
+    "reproduction": "e5-250ma-boot-control-compile-20261129t223527z-6c5b",
+    "status": "succeeded",
+    "verification": null
+  },
+  "prepare-log-line-multiset-equal": true,
+  "scope": "Twenty objects/configuration/reports byte-identical. Only parallel prepare UPD/WRAP log order differs; whole artifact set is explicitly not bit-identical. Both immutable archives independently NAS read back.",
+  "hardware-accessed": false,
+  "active-jobs-interrupted": false
+}

@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: WAN mode switch test, router -> IPv4 passthrough -> router through the product UI (handler release 10 content)",
+ "recorded": "2026-12-14",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "authority": "nsmith1979, 14 Dec 12:55, under the 4 Dec ER701 completion delegation; nsmith1979 ran every router step himself.",
+ "inputs": {
+  "overlay": "passthrough-files-r10.tar sha256 e4df91725362fd17... (as trial 3); radiod 2721dadc1c5349cf; image 8166ef59 unchanged",
+  "client": "laptop kept on a fixed 192.168.88.x address throughout (no passthrough lease taken); multi-cell lock off",
+  "capture": "logread -f through a shell redirect plus a 5 s state sample (netifd wan status, handoff state directory, radiod session status every 15 s), both started detached with pid files"
+ },
+ "observed": {
+  "install_12_59": "12 files installed and hash-checked; router mode, internet up; capture running (log and state lines both > 0)",
+  "router_to_passthrough": "13:01:16 wan cellular on ccmni1 -> 13:01:21 wan scpassthrough up on ccmni2 with the full handoff state; radiod session connected throughout 13:01:21-13:03:03",
+  "passthrough_to_router": "mode switched back on Telephony > Cellular WAN at about 13:03:05; 13:03:06 wan ifdown and fw4 reload; 13:03:08 wan setting up; 13:03:09 'wan up on ccmni1 (session t830:cid1)'; by 13:03:13 handoff state empty and radiod session routed/connected; no reboot",
+  "undo_13_05": "run detached with the client on the management subnet: trial capture stopped; image files restored; no network reload (wan already cellular); radiod and rpcd restarted; internet up, proto cellular at 13:05:20"
+ },
+ "findings": [
+  "The product's own switch back to router mode, with handler release 10 content, restored the routed WAN in about 3 s without a reboot and left no handoff state.",
+  "The two earlier reboot recoveries followed trial procedures rather than the product path: trial 1 (rejected bridge rule, since fixed) and trial 3 (radiod restart followed by a network reload in a half-restored state). The cause of the trial 3 stall is not diagnosed."
+ ],
+ "not_observed": ["a passthrough client lease in this test (covered by trial 3)", "repeated switching", "the L2 netns fixture"]
+}

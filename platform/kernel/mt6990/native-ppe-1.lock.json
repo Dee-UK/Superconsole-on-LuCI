@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "status": "software-qualified",
+  "integration-target": "module-packaging",
+  "cohort-id": "er701-6.18.44-sc-native-ppe.1",
+  "manifest": "platform/kernel/mt6990/cohorts/er701-native-ppe-1.json",
+  "manifest-sha256": "d631e11942567349e8b1fe6a9d116fe608ed63e7feb713773f48afd0f2f1a7c9",
+  "cas": {
+    "id": "er701-6.18.44-sc-native-ppe.1",
+    "sha256": "a0226b1293922b543ec07883c3443991ebfc49a078ca52864e3b76f9f8c0e0b9",
+    "bytes": 18472960,
+    "format": "tar",
+    "private": true,
+    "release-directory": "cohort"
+  },
+  "contract-version": 2,
+  "compiler-source-commit": "d3f582140a4ce6770240e4c4724d7db7b11ce736",
+  "compiler-jobs": [
+    "er701-ppe-trial-20261128t115811z-da04",
+    "er701-ppe-trial-20261128t115826z-d445"
+  ],
+  "kernel-release": "6.18.44-sc-mt6990.4",
+  "kernel-image-sha256": "d524beae99df63eac5d05aecab0458161ecaa3dd55b58c1dd561a0819d06b9f5",
+  "module-cohort-sha256": "a8de5fa6c28bee03e531749d4206173b9b2b2e3aec3606c35459fb46172ca601",
+  "features-sha256": "7541a329f39e56b78dc20244de5d4d12c1774573cf09377efe06b7e692cf3392",
+  "feature": "native-ppe",
+  "scope": "Initial IPv4 TCP routed direct Ethernet MAC to one fixed IP-mode cellular session, bidirectional NAT; no HNAT/XT/WED",
+  "firmware-assembly-admitted": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

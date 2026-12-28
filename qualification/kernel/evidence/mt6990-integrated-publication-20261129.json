@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "cohort-id": "er701-6.18.44-sc-integrated.1",
+  "cas-sha256": "bf1e0fe08a94bef245051ded29b7b2d63ba709f9aeedf5ff59c3d281bca676ba",
+  "bytes": 19261440,
+  "independent-NAS-readback-identical": true,
+  "all-artifacts-verified": 30,
+  "base-router-pppoe-consumer-passed": true,
+  "firmware-assembly-platform-alpha-admitted": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "work-packets": [
+    "B-KRN-20",
+    "B-PPE-04"
+  ],
+  "observed-date": "2026-11-29",
+  "source-commit": "f3a05fd152def82a9ff0ab6a7d3fbbedc1ca8a00",
+  "jobs": [
+    "er701-integrated-kernel-20261129t114832z-5b81",
+    "er701-integrated-kernel-20261129t120812z-961b"
+  ],
+  "all-29-deterministic-artifacts-and-complete-archive-reproduced": true,
+  "native-artifact-sums": {
+    "BUILD-STATUS.txt": "4a9061f762167ea708f0652440a01a2dbe2413743cc9720e824d32db8f09d9fc",
+    "Image.gz": "287d12179581a3425216856ec88f877b085f16d3e05383c9f92ac437fa3d7592",
+    "Module.symvers": "8a64624bbb3b26bed4609671588de52c6ef0b4f9e0ebbad2202868c8ace0ba15",
+    "System.map": "f37fdb2855dec8dc64504f26a70fe4493b65e56581c726b6fd6e264de2fb64ac",
+    "bootstrap.json": "285e2d86ce6b94deaccd792639ad23fd2d27134f0eabe56c77c8b94191749c57",
+    "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+    "config-transition-evidence.json": "c0141d08a8bfda37dfd9088f1d9f7438f8acca0f34d490a4e89be5ec8510277e",
+    "config-transition.json": "a7ffc62f0f88adf9393d757322e2839b4082191273da01dddbb3dfac21f6abb6",
+    "features.json": "ba4279eb16ff346223cacc7e5282a4bbe1684b822706d451f26708a9d03b445c",
+    "integrated-compiler-proof.json": "c8849939275a8f7c11fa5002df515d5b212bafaf879eb6b82869b0c1d677e729",
+    "integrated-compiler-test-policy.json": "df0c3bcfdbe58dd1b06474fdf7a69811840b6a865ecebd7853dad41d56c25d6d",
+    "integrated-compiler-tests.txt": "d30a7376acf8ef7e1079e4114e304a8a87f6572192c2a0c99b100b4978e757b4",
+    "integrated-policy.config": "c2584723920adef51241af8c55508ee1bcdbfa1ee4ec99b6dfc7ac6c3be28962",
+    "integrated-source-input.json": "c8ded53c170c5ee9e05c93b38fd764d9bdfa77ea810d53b37bdf1e95332e43ae",
+    "kernel.config": "5b62e382dfb64cb9acc27058407f381c20346c5da0703757520d8b051133b580",
+    "kernel.release": "217fc185cb599beacb3f61c13f2555c3a920f1eb12953700cc3c681442ebe3b2",
+    "linker.txt": "bc46e26517e389bde2a1358f89d6daf0bf073147d763ded7989018b100565157",
+    "module-cohort.json": "7148fe74289c9f671b067163426fcd1f2d532161c14f7766845bedae79a53270",
+    "modules.builtin": "0abf0305d986333efe155ec9c3bb88b9ce10fbb5d351149ee1fd2ebe236cb4e2",
+    "modules.builtin.modinfo": "f637a5da01c9fc0ff0f5127c4c88c71fb8b7771f76ef6dad92999182a06e0e97",
+    "modules.order": "d918e34f15c55136f95bb01bc320cdd91e5218a38ff99150116e9d2dfc38c30a",
+    "modules.tar.gz": "7415df60bb6bf31b53b38b496a57d070e0913831b794c54a3d7e2a1b8aec46c3",
+    "native-ppe-link-proof.json": "abf584dd3118cb0d2bef9d5477ed6da0faccef5da445737e96503ad5e98a95a0",
+    "native-ppe-source-before-compile.json": "cd1d297bebd90613fed4f1ceae9630cc4c8b6b7b466a984913139fda4b3560d5",
+    "regdb-certificates.json": "32a1d8f852f79101ceb586b7694585296d8355919d1f7043d70fb036002004fa",
+    "regdb-sforshee.der": "cad3ddc5f274b8213c9956e2611a415252fd3619ca6700dc8ed396ed23acf6b0",
+    "regdb-wens.der": "eeb049594eb3a83e50bfb6782e7fdf9e96fbd5c2954a0bbb0931cd55321d0bcf",
+    "resource-builtin-sections.txt": "98aaf16bc4e82662c404f769d1b3c5b22be069f99f4d858ca91d0c674dd1b19d",
+    "wireless-calibration-source.json": "1e1d99ae4beb1e073bdd85b1c884f070a4d32a0b800fa54604c543b7f36f261e"
+  },
+  "postcompiler-states": [
+    {
+      "version": 1,
+      "job": "er701-integrated-kernel-20261129t114832z-5b81",
+      "source-entries": 92313,
+      "source-inventory-sha256": "2ed84f32c10479a8ccec5a9c0bed904d7736f1233142642468d687f86df1365c",
+      "vmlinux-sha256": "c9ab884d81b692b4d801b210e4e0a028c762dac3d912e954eb22b51cdb76d98f",
+      "vmlinux-bytes": 94006360,
+      "ELF64-AArch64": true
+    },
+    {
+      "version": 1,
+      "job": "er701-integrated-kernel-20261129t120812z-961b",
+      "source-entries": 92313,
+      "source-inventory-sha256": "2ed84f32c10479a8ccec5a9c0bed904d7736f1233142642468d687f86df1365c",
+      "vmlinux-sha256": "c9ab884d81b692b4d801b210e4e0a028c762dac3d912e954eb22b51cdb76d98f",
+      "vmlinux-bytes": 94006360,
+      "ELF64-AArch64": true
+    }
+  ],
+  "debug-preservation": {
+    "id": "mt6990-integrated1-native-debug-v1",
+    "sha256": "687dfc97b91a60037e486d0611c875f592753a17c8c23f215f14ba8c15929e20",
+    "bytes": 109701120,
+    "private": true,
+    "independent-NAS-readback-identical": true,
+    "scope": "Complete unstripped ELF and full source inventory; source CAS and original pinned workspace remain authoritative"
+  },
+  "native-link-proof": {
+    "version": 1,
+    "soc": "mt6990",
+    "scope": "Initial IPv4 TCP Ethernet/cellular native PPE full compiler/link only; no board/firmware/hardware admission",
+    "native-provider-full-kernel-link": true,
+    "source-inventory-sha256": "2ed84f32c10479a8ccec5a9c0bed904d7736f1233142642468d687f86df1365c",
+    "native-source-unchanged": true,
+    "legacy-hnat-xt-wed-excluded": true,
+    "host-stat-layout-version": 1,
+    "resource-builtin-initcall": "4s",
+    "linked-initcall-order": {
+      "network": {
+        "address": "0xffffffc080eca020",
+        "symbol": "__initcall__kmod_dev__1895_13240_net_dev_init4"
+      },
+      "resources": {
+        "address": "0xffffffc080eca05c",
+        "symbol": "__initcall__kmod_mtk_ppe_resources__963_328_mtk_ppe_resources_init4s"
+      },
+      "ethernet": {
+        "address": "0xffffffc080eca41c",
+        "symbol": "__initcall__kmod_mtk_eth__1901_6641_mtk_driver_init6"
+      }
+    },
+    "compiler-warning-count": 0,
+    "hardware-qualified": false,
+    "deployment-authorised": false
+  },
+  "module-count": 103,
+  "CRC-imports": 4107,
+  "compiler-warning-count": 0,
+  "raw-logs": "Complete unmodified logs preserved in both independently verified native NAS releases; parallel ordering differs; fixed first log excluded only from canonical release",
+  "limits": [
+    "No ER701 board DT, installed boot policy, firmware assembly, calibration/RF or hardware qualification",
+    "No E5 frozen cohort or WED changes"
+  ]
+}

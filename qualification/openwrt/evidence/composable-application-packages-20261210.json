@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "observed independent application package build; no hardware qualification",
+  "job": "superconsole-radiod-ui-core-apks-20261210t154425z-d6c5",
+  "manifest_sha256": "26c3a6403ab6ece99843ccd3631962336c524160498728e7bce3f2995cc365ad",
+  "artifacts": {
+    "apks/luci-app-superconsole-0.6.3-r7.apk": "1784b444f0a0887c8338458b2b27b3dc35b024d2bad34583998b45a0cff801ab",
+    "apks/superconsole-core-0.2.0-r19.apk": "001e8d5b7eea34c822661ee44d431fa2f826e31665348440acab33c791e83094"
+  },
+  "NAS_readback_verified": true,
+  "selected_packages": [
+    "superconsole-core 0.2.0-r19",
+    "luci-app-superconsole 0.6.3-r7"
+  ],
+  "compatibility": {
+    "interface": "superconsole-core-api-v1",
+    "current_core_UI_install": "passed",
+    "actual_previous_core_r18": "UI install refused for missing interface capability",
+    "installed_UI_source_equal": true,
+    "external_OS_dependencies": "fixtures, not full runtime closure"
+  },
+  "unneeded_inputs_absent": [
+    "kernel cohort",
+    "device firmware",
+    "T750 backend",
+    "private radio engine",
+    "vendor SDK or runtime",
+    "upstream theme package",
+    "Go bootstrap configuration"
+  ],
+  "source_composition_checks": "2 actual composer tests with unrelated source trees absent",
+  "hardware_actions": false,
+  "standard_Go_cleanup": {
+    "removed_unused_modules": [
+      "github.com/webview/webview_go",
+      "github.com/gorilla/websocket"
+    ],
+    "release_and_operator_import_closures_unchanged": true,
+    "ARM64_release_build": "passed",
+    "native_package_job": "superconsole-radiod-package-20261210t161324z-ef63",
+    "manifest_sha256": "3f28a5bd7a7124e90a5eda2a758ab47497ff3b3608b2d64e95aa8d8d156e2a37",
+    "targeted_native_Go_cases": 82,
+    "native_APK_install": "passed",
+    "target_musl_simulator_and_v3": "passed",
+    "unknown_provider": "refused",
+    "NAS_readback_verified": true,
+    "APKs": {
+      "apks/superconsole-mipc-scan-0.2.0-r34.apk": "60fdd9fe167f6e1d3d873a2849137a3e46dae972372dbc2c2bc7afb933ee700c",
+      "apks/superconsole-radiod-0.2.0-r34.apk": "73471f35aa34b9702ab67572c97ca58e7a41116f4d2eaf99f99c2814e3ac1005"
+    }
+  }
+}

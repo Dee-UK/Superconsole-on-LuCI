@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "import": "IMP-0008",
+ "purpose": "Quectel QL data-call session backend of the vendor-independent cellular-session contract, translated from the accepted E5 e5cell handler; no vendor code; no device operations",
+ "source_repository": "Dee-UK/luci-superconsole",
+ "source_branch": "codex/mt6890-e5-reconcile",
+ "source_commit": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+ "byte_identical": false,
+ "transformations": [
+  "Session sequence (APN provisioning from SIM, readiness, radio and SIM waits, check_ia, check_nw_status, deactivate, activate with five retries and -1013 recovery, CCMNI interface and IPv4 checks) translated from shell to Go behind session.Backend",
+  "Runtime client path and readiness markers read from the runtime package's runtime.json",
+  "netifd application of the result moved to the common cellular protocol (superconsole-cellular-netifd), which names no vendor",
+  "Accepted WAN uci-defaults not carried: the board declares wan proto cellular"
+ ],
+ "files": [
+  {
+   "source_path": "device/e5-radio/files/lib/netifd/proto/e5cell.sh",
+   "source_blob": "d0034973f7cdf658494cd432d415c5d9f8c563a4",
+   "source_sha256": "5690e289919a8dfa6ba8ae317141e175f810b7dd3c2324074394a431554b62bd",
+   "dest_path": "product/superconsole/radio/engine/session/qldatacall/qldatacall.go",
+   "sha256": "44ba9878b87f46f34e8b5e4e9289091260c93634badc5a7add663190d7cad323",
+   "mode": "100644",
+   "byte_identical": false
+  }
+ ]
+}

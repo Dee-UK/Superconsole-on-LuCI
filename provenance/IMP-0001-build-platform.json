@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "import": "IMP-0001",
+  "purpose": "Initial controlled import: governing architecture documents and the common build platform",
+  "source_repository": "Dee-UK/luci-superconsole (local heritage clone ~/Documents/ChatGPT/LuCi SuperConsole)",
+  "source_branch": "claude/build-platform",
+  "source_commit": "ece505f70ae3ef5f9ad076bf53467c4740fa2309",
+  "byte_identical": false,
+  "files": [
+    {
+      "source_path": "device/build-platform/catalogue.json",
+      "source_blob": "6ceb8a4d8ccfab0ff97098c49ad5006be7fd58b1",
+      "mode": "100644",
+      "dest_path": "build-platform/catalogue.json",
+      "sha256": "62417f4002d00580b1ef9b9642ee14c9815b089e625dd9f827b5cbf1f4ffff82"
+    },
+    {
+      "source_path": "device/build-platform/environments/alpine-3.24-gcc15/environment.toml",
+      "source_blob": "649e49165f9e701f64c23debba84583099dbb7ed",
+      "mode": "100644",
+      "dest_path": "build-platform/environments/alpine-3.24-gcc15/environment.toml",
+      "sha256": "2e5e8ea51efdd7f91432285012694673169a77e1d4497d75f85b2823fa9adc91"
+    },
+    {
+      "source_path": "device/build-platform/environments/alpine-3.24-gcc15/packages.lock",
+      "source_blob": "b143d40305ecae9780029151d310eb2f515faf68",
+      "mode": "100644",
+      "dest_path": "build-platform/environments/alpine-3.24-gcc15/packages.lock",
+      "sha256": "d8eebc4727ccfc7a19b77436cbb1919e58e9ad4c87e4b225dac58fc30ff64591"
+    },
+    {
+      "source_path": "device/build-platform/environments/alpine-3.24-gcc15/packages.txt",
+      "source_blob": "5cf559d848c45b0a125637578041e625ad7d7dd5",
+      "mode": "100644",
+      "dest_path": "build-platform/environments/alpine-3.24-gcc15/packages.txt",
+      "sha256": "8cbffa066971bf4ee7c8797b3172bbf47e2b9537ad7db72b5e0a5a0ba40b9603"
+    },
+    {
+      "source_path": "device/build-platform/guest/scbuild-guest.py",
+      "source_blob": "11451fb891c91f4e0129ab0a507a9a3e0da423b8",
+      "mode": "100755",
+      "dest_path": "build-platform/guest/scbuild-guest.py",
+      "sha256": "686e5ed5b6a40ca9198914b7788c7bd9d4c7ce301a4f8d8f3ffeb8f7a22f035e"
+    },
+    {
+      "source_path": "device/build-platform/lima/scbuild.yaml",
+      "source_blob": "16cb27df5f6985e356f1db7b96bab27145fac5ec",
+      "mode": "100644",
+      "dest_path": "build-platform/lima/scbuild.yaml",
+      "sha256": "dcb216bacd5f3cd64ec0421a19f4a4c6d8b8df3a647938d2500f90376f8bef08"
+    },
+    {
+      "source_path": "device/build-platform/recipes/e5-kernel.sh",
+      "source_blob": "6eb4cdf16c5f9c6d30c20f7bab51500575a0a4b9",
+      "mode": "100755",
+      "dest_path": "build-platform/recipes/e5-kernel.sh",
+      "sha256": "c66b8ec85a561ef943808579e711c0e33b427708e621beb39a0eb45e745a5bdc"
+    },
+    {
+      "source_path": "device/build-platform/recipes/er701-kernel.sh",
+      "source_blob": "34283067d6f64fcc6751f405fd59f038f505e708",
+      "mode": "100755",
+      "dest_path": "build-platform/recipes/er701-kernel.sh",
+      "sha256": "4c7e47ea32b2268806614e63f85ba80bed420645bab7be4e276ee9ccba729d3f"
+    },
+    {
+      "source_path": "device/build-platform/scbuild.py",
+      "source_blob": "b1273857b060ab2a72df14750c00db05e8b1a4af",
+      "mode": "100755",
+      "dest_path": "build-platform/scbuild.py",
+      "sha256": "ed9e589923d6481427f51bf9714646932ed355589879631b237636ac585d6286"
+    },
+    {
+      "source_path": "device/build-platform/scbuild/__init__.py",
+      "source_blob": "d3f1753e23700008037e4b03e0d3e8dfd8fd7939",
+      "mode": "100644",
+      "dest_path": "build-platform/scbuild/__init__.py",
+      "sha256": "315302da70943b35f79ff4e9add3275574f3cddc0a9605ab814493fc134fe389"
+    },
+    {
+      "source_path": "device/build-platform/scbuild/backends.py",
+      "source_blob": "c4eadb86080ebe133e1cadf12268783eb625bcf3",
+      "mode": "100644",
+      "dest_path": "build-platform/scbuild/backends.py",
+      "sha256": "f1500fbd4c53cae581707a06c4bbee69bd1a98034226059e5ab2a8daaa69c086"
+    },
+    {
+      "source_path": "device/build-platform/scbuild/cli.py",
+      "source_blob": "deffc4b25814525abec6e118c357b037cb750660",
+      "mode": "100644",
+      "dest_path": "build-platform/scbuild/cli.py",
+      "sha256": "6f46440fa3b4d992873e3e11b86e0364fc9675d78183159c77f4173787375383"
+    },
+    {
+      "source_path": "device/build-platform/scbuild/core.py",
+      "source_blob": "a3b6851d2b0fd8035d89c0ac8b4c20c993c82cc4",
+      "mode": "100644",
+      "dest_path": "build-platform/scbuild/core.py",
+      "sha256": "dad3e6ca5ce80b612b1a32baad8a3b3c6341953522217c31f4f4db4194fcfc4b"
+    },
+    {
+      "source_path": "device/profiles/e5-250ma.toml",
+      "source_blob": "e270ae9486ea79b4118c97a4f569cd73b4141169",
+      "mode": "100644",
+      "dest_path": "devices/e5-250ma/e5-250ma.toml",
+      "sha256": "5ea8ada29c1c271a00af9c9f41c83d9015ea8b3e3a3ea4b1c549cad607274dd9"
+    },
+    {
+      "source_path": "device/profiles/er701.toml",
+      "source_blob": "b19c163da8b39ff57440b6cc5fb75a2d57d9fa4d",
+      "mode": "100644",
+      "dest_path": "devices/er701/er701.toml",
+      "sha256": "97b2bbd7bee674abb5ad85ab6408a50d7e447cf1c1763de690b6c1f60ae0e20b"
+    },
+    {
+      "source_path": "docs/architecture/BUILD-PLATFORM-CHECKPOINT-20261126.md",
+      "source_blob": "f3768d71adc30f2d6f0d43dec9f5c881675a8463",
+      "mode": "100644",
+      "dest_path": "docs/architecture/BUILD-PLATFORM-CHECKPOINT-20261126.md",
+      "sha256": "97033bb688c577a507c5b400a1ce6e505cc966806ce0d8a2ff08b59d2fd0ff44",
+      "original_sha256": "097ada55175249ced970c9ccd74719e3682985a18f17f8f8695af2b087af1f6f",
+      "revision": "ADR-0034. Private storage locations replaced by portable aliases."
+    },
+    {
+      "source_path": "docs/architecture/SuperConsole-Architecture-Blueprint.md",
+      "source_blob": "9e2571f44c0e509207dcb341335372f2c4844ef8",
+      "mode": "100644",
+      "dest_path": "docs/architecture/SuperConsole-Architecture-Blueprint.md",
+      "sha256": "c7a1b0d96f4c239ba30e260a41d3a6f4bc1372e87a4d9b088116435cdd18b211"
+    },
+    {
+      "source_path": "scripts/scbuild",
+      "source_blob": "6054b1791b70cd325f081732969063f86896f4fa",
+      "mode": "100755",
+      "dest_path": "scripts/scbuild",
+      "sha256": "2b17dccd939a62662f8a9af16c8cde3397ebe9c2e538063c32a0da596314adbf"
+    }
+  ],
+  "excluded": [
+    "device/build-platform/scbuild/__pycache__ (generated)",
+    "device/build-platform/tests (empty directory at source commit)",
+    ".githooks/pre-push (depends on heritage scripts/check-push.py; replaced by a native hook)"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "version": 1,
+  "scope": "Optional copied MDMA forward-path metadata only; no active provider, MMIO, ring or flow binding",
+  "sources": {
+    "mt6890": {
+      "before": "3e7ed30cbe89045591b6dee31b5dc0f6307b997eaeeac985b8d2fd5d02e279e5",
+      "after": "26f7c6d7292674ed9baf80f34d39b1db87e622279ce9bb52e921425708321b6d"
+    },
+    "mt6990": {
+      "before": "3158ebd974c2993b3ff81c9a77d27e581c0d17bae184b358fe8d713b624ce88f",
+      "after": "d624ec7cc6335ef935ed418b44a7d3c4fc5840f69fdf4d3415777ccece849939"
+    }
+  },
+  "native-compilation-and-cohort-rebuild-required": true
+}

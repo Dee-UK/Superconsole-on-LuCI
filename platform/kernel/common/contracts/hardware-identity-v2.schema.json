@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hardware identity v2: explicit physical and nonphysical native network roles",
+  "type": "object",
+  "required": [
+    "version",
+    "software-provisioning-complete",
+    "native-interface-roles"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "software-provisioning-complete": {
+      "type": "boolean"
+    },
+    "native-interface-roles": {
+      "type": "object",
+      "required": [
+        "version",
+        "physical",
+        "conduits"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "physical": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,15}$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "kind",
+              "provisioned-role"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "mac",
+                  "dsa-user"
+                ]
+              },
+              "provisioned-role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "conduit": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_.:-]{1,15}$"
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "kind": {
+                      "const": "dsa-user"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "conduit"
+                  ]
+                },
+                "else": {
+                  "not": {
+                    "required": [
+                      "conduit"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "conduits": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,15}$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "physical",
+              "provisioned-role"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "physical": {
+                "const": false
+              },
+              "provisioned-role": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$comment": "Existing factory source/format and kernel/userspace requirements remain explicit. The offline verifier checks cross-role allocation uniqueness and user/conduit references; assembly v3 requires native runtime-image v2 evidence."
+}

@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packet": "B-KRN-20",
+  "evidence-class": "Observed complete source preparation and actual owned-C sanitizer boundary replay; native compiler and hardware remain separate",
+  "source-receipt": {
+    "version": 1,
+    "scope": "Native policy preservation and explicit production diagnostic source preparation",
+    "input-inventory-sha256": "18c3343b9162dcb835a76c5819a4eb68b6fb6824d952a8feb93ee27423d203a3",
+    "output-inventory-sha256": "911f161ae047b6150894a7fbc7aaba4e946fa45066ed0a65427a7a77fbcc5d4d",
+    "files": {
+      "Makefile": {
+        "before": "0301d74d727654989a327ced392a38c49a91fd6e9f5681dce3065e7d02ff2552",
+        "after": "80f5ce1049e3db8f65675a62713196e8c81016593d2bf2c27c25e9d39c7e6e8f"
+      },
+      "os_dep/linux/wifi_regd.c": {
+        "before": "40a92d0b474a0376bc05ce29ae97f71729bb6c8ca6b84c3a0b270cd9ee32388a",
+        "after": "c3db4813341c3dc01a3adccb6ba80a2942be2d1ab65c7fac47df39ff9920a52d"
+      },
+      "include/rtw_wifi_regd.h": {
+        "before": "ce0e72fbf3ca6d5106fe769ca82e5affee08af72e1ddbfdf33ce7f35d1963a82",
+        "after": "3e47f6d720464f9840f317ab5c6619962483e4b8bebfb8c1a04204d092b39fa9"
+      },
+      "os_dep/linux/ioctl_cfg80211.c": {
+        "before": "fd5f027b09b7a299a98200c9bd995f84ffcc495899b6432d01f0b9129ec986aa",
+        "after": "c086f711d25c51d19598f44b9897fad9f30dd0aaaf338cab1611ba54bb4676a3"
+      },
+      "core/rtw_mlme_ext.c": {
+        "before": "9e9a7a68f39f7f2fd8fc4a49353eae7320a8d2ce81a45ff6806478742705f8e0",
+        "after": "a5aa4e87a620542b1cfc090e92045eb6ecd92f28e3776bd07b5b8fa2fddbf36e"
+      },
+      "hal/hal_com_phycfg.c": {
+        "before": "43818e866540d5058b4dcb1e1247259843e27fe7e5794b344c4cff4a5f5e44c6",
+        "after": "fa6259fdd515b0d895a651339ef12ee8a51999ee2fe71cc6365e71151d72c0a2"
+      }
+    },
+    "policy": {
+      "manufacturing-mode": "disabled",
+      "country-forwarding": "enabled",
+      "native-regulatory-flags": "preserved, hardware constraints may only add",
+      "negative-power": "unqualified; refuse channel/user request"
+    },
+    "native-compiler-qualified": false,
+    "firmware-assembly-admitted": false,
+    "hardware-qualified": false,
+    "deployment-authorised": false
+  },
+  "actual-source-model": {
+    "version": 1,
+    "status": "ACTUAL_NATIVE_REGULATORY_POWER_BOUNDARY_PASS",
+    "source-sha256": "c3db4813341c3dc01a3adccb6ba80a2942be2d1ab65c7fac47df39ff9920a52d",
+    "sanitizers": true,
+    "boundary-cases": 1206,
+    "restriction-loss-and-missing-power-cap-mutations-rejected": true,
+    "kernel-and-HAL-boundary-simulated": true,
+    "physical-RF-qualified": false
+  },
+  "complete-source-files": 547,
+  "changed-files": 6,
+  "findings": [
+    "Inherited callback cleared native channel restrictions and installed a private world domain.",
+    "Inherited country forwarding was conditional on an unselected platform flag.",
+    "Inherited native power getter omitted cfg80211 channel limits; product candidate feeds them into the existing HAL minimum.",
+    "Inherited default enabled manufacturing diagnostics; product candidate disables them."
+  ],
+  "policy": "cfg80211 retains regulatory authority; the hardware channel plan may add restrictions only. Indicator, association and country policy remain native userspace responsibilities.",
+  "limitations": [
+    "Kernel/HAL boundaries are simulated in host models.",
+    "Negative power channels and requests are conservatively refused pending physical qualification.",
+    "Physical emission, regulatory transition/disconnect and board power timing need hardware qualification.",
+    "External compiler gate is not a selected complete kernel cohort or firmware assembly admission."
+  ],
+  "frozen-E5-cohorts-changed": false,
+  "native-compiler-qualified": false,
+  "firmware-assembly-admitted": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

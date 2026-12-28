@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "namespace-source-lock-sha256": "42f0e5a812e5f56da79f75370adb3984e12e63a945da053033bd413bba61cc93",
+  "files": {
+    "net/netfilter/nf_tables_api.c": {
+      "before": "55db0ad4f76b04d6fb143f9843f6fbc9c053d6b4eafda2bb4f8078990eea81f5",
+      "after": "a1b609d527e11f17a8580fb07d1ff7a88308567633385004bcfe14785459bdfd"
+    },
+    "net/netfilter/nf_tables_offload.c": {
+      "before": "dc2fac8241665090b6e3234c6998764e34b3cdc977f7a9eb31e5dd59cbce2705",
+      "after": "c14266a7adedfb2722056908a17498c77dec161914482340f07477b4abf2e67b"
+    },
+    "net/netfilter/nf_tables_trace.c": {
+      "before": "0e50f5cbdf9cc8870e722a18a2e5f7d9567fe0482ce4a46a063b706aa9f92389",
+      "after": "bd4117acf991a4f7e94819d8ec0602cd91a351b6d6948f9c86b16678bedd604e"
+    },
+    "net/netfilter/nft_chain_filter.c": {
+      "before": "8e448425319290d0e1b8c1751094ed2649e1e463b46b59436cc96bbcd70647f0",
+      "after": "a0dfb359217030b371036cea72321c8c95a30d291cb6787b3d5d89cad9f17658"
+    },
+    "net/netfilter/nft_meta.c": {
+      "before": "d11410f931fd4777ca477e06dd5a8ccda2de4cff53911381064808a742d331f4",
+      "after": "e128f069f08f0d4e426debb438d732f1c43078eaeadb1c796caa436f4f6bb962"
+    }
+  },
+  "headers": {
+    "device_view54.h": "f009410fd79b9550ac2f1a13f8a73952c7ebe66d7d01c557d18cc6623df1db32",
+    "owner_view54.h": "efdfa6620e9a0ca8aa929366edf3e63db2b2c7281f3dc3e1380768c43175924a"
+  },
+  "retained-field-profile": {
+    "device-type": 564,
+    "device-namespace-owner": 1248,
+    "status": "Historical field-specific fixture evidence; native compiler proof is separate from target execution/ABI admission"
+  }
+}

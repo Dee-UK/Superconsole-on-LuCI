@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "cohort-id": "e5-6.12.112-sc-dsa.5",
+  "original-job": "e5-250ma-sspm-dsa-20261128t011026z-7a29",
+  "reproduction-job": "e5-250ma-sspm-dsa-20261128t012814z-54fe",
+  "native-artifacts-byte-identical": 49,
+  "spec-comparison": "All fields identical except omitted versus explicit false no_archive; both independently archived and verified",
+  "changed-original-artifacts": [
+    "Image.gz",
+    "System.map"
+  ],
+  "published-artifacts": 50,
+  "module-count": 58,
+  "crc-imports": 3247,
+  "compiler-warnings": {
+    "schema": 1,
+    "profile": "e5-250ma-dsa",
+    "observed-warning-count": 442,
+    "observed-signature-count": 432,
+    "new-or-increased": [],
+    "removed-or-decreased": [
+      {
+        "path": "drivers/misc/mediatek/eccci/fsm/ccci_fsm_ioctl.c",
+        "message": "suggest braces around empty body in an 'else' statement [-Wempty-body]",
+        "source-origin": "pinned MT6890 BSP overlay",
+        "classification": "inherited diagnostic; remediation tracked separately",
+        "warning-option": "-Wempty-body",
+        "source-review": "CCCI_IOC_DL_TRAFFIC_CONTROL currently no-op, returns success and does not propagate copy fault. Not a supported queue-control capability; B-KRN-02 UAPI gap.",
+        "count": 1
+      },
+      {
+        "path": "drivers/misc/mediatek/eccci/hif/ccci_hif_dpmaif.c",
+        "message": "unused variable 'ppe_result' [-Wunused-variable]",
+        "source-origin": "pinned MT6890 BSP overlay",
+        "classification": "inherited diagnostic; remediation tracked separately",
+        "warning-option": "-Wunused-variable",
+        "count": 1
+      }
+    ],
+    "passed": true,
+    "scope": "compiler diagnostics only; inherited warnings are not correctness acceptance"
+  },
+  "boot-memory-qualified": true,
+  "integration-scope": "module-packaging",
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "observed-date": "2026-11-28",
+  "work-packet": "B-KRN-08",
+  "stage": "Reusable software implementation; hardware migration remains separate",
+  "cohort-manifest": "platform/kernel/mt6890/cohorts/e5-dsa-5.json",
+  "cohort-cas-id": "e5-6.12.112-sc-dsa.5",
+  "cohort-cas-sha256": "b3ac34501270c4a9f639445a2ceab6d302a5ba4f48044609ec3a47482347ecf1",
+  "cohort-cas-bytes": 16322560,
+  "cas-independently-retrieved-and-all-declared-artifacts-verified": 50,
+  "derived-boot-memory-reproduced": true,
+  "mutated-compiler-source-rejected": true,
+  "native-distribution-admission": {
+    "features": [
+      "base",
+      "router",
+      "pppoe",
+      "storage-nand-ubi",
+      "wifi-mt76"
+    ],
+    "findings": [],
+    "report-sha256": "b09bacbf7a7a21f0f5c5eef939eb17a1a8f6792820939e5cf613453ea48023a8"
+  },
+  "unchanged": [
+    "Frozen Alpha.1",
+    "Corrective Alpha.2",
+    "integration.4 swconfig reference",
+    "DSA.4 evidence"
+  ],
+  "retention": "Original 7a29 debug source/objects/ELF retained. Duplicate 54fe may be officially unpinned after this publication; all 49 native artifacts and the derived memory evidence reproduce."
+}

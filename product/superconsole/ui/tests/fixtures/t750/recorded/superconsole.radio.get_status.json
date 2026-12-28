@@ -1,0 +1,70 @@
+{
+ "error": null,
+ "observed_at": 1796002331,
+ "ok": true,
+ "provider": "mediatek-t750",
+ "value": {
+  "bandwidth": {
+   "configured_mhz": 10,
+   "scheduled_mhz": 0
+  },
+  "carriers": [
+   {
+    "activation": {
+     "source": "serving cell",
+     "state": "primary"
+    },
+    "band": "N28",
+    "bandwidth_mhz": 10,
+    "channel": 152690,
+    "pci": 585,
+    "phy": {
+     "paths": [
+      {
+       "rsrp": -96,
+       "rssi": -84,
+       "rx": 0
+      },
+      {
+       "rsrp": -100,
+       "rssi": -80,
+       "rx": 1
+      }
+     ]
+    },
+    "rat": "NR",
+    "role": "NR PCC",
+    "rsrp": -93,
+    "rsrq": -11,
+    "scheduling": {
+     "state": "not_observed"
+    },
+    "sinr": 13
+   }
+  ],
+  "carriers_available": true,
+  "connection": "registered",
+  "contract": 2,
+  "gnb": 24424,
+  "mast_plmn": "23410",
+  "mode": "5G SA",
+  "observed_at": 1796002330,
+  "operator": {
+   "plmn": "23410"
+  },
+  "phy_sampled": false,
+  "serving": [
+   {
+    "band": "N28",
+    "channel": 152690,
+    "pci": 585,
+    "rat": "NR",
+    "rsrp": -93,
+    "rsrq": -11,
+    "sinr": 13
+   }
+  ],
+  "warnings": []
+ },
+ "version": 3
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "status": "frozen",
+  "integration-target": "platform-alpha",
+  "cohort-id": "e5-6.12.112-sc-combined.5",
+  "manifest": "platform/kernel/mt6890/cohorts/e5-combined-5.json",
+  "manifest-sha256": "1f739f419a4b4f72950ae9a3baa9069c911bc34cb3ea82fc0214274ffd620cc5",
+  "cas": {
+    "id": "e5-6.12.112-sc-combined.5",
+    "sha256": "5fdb073def125e36b7b702aeda3439f3fee91cc52e8a2d9173bcc10b0bb36faf",
+    "bytes": 22241280,
+    "format": "tar",
+    "private": true,
+    "release-directory": "cohort"
+  },
+  "contract-version": 3,
+  "admission-stage": "kernel-input",
+  "qualification-target": "platform-alpha",
+  "verifier-source-commit": "66f7dc687377f3b609340dd72b3b65478f516db6",
+  "binary-source-cohort": "e5-6.12.112-sc-combined-native.5",
+  "compiler-source-commit": "f73da8a6c96577773d38a06486a2ddfe960e454b",
+  "original-scbuild-job": "e5-250ma-combined-kernel-20261201t010319z-9647",
+  "kernel-release": "6.12.112",
+  "kernel-image-sha256": "00ab9e9d62edee4885fc71bc665d3347fc12f91e5ae0dd1067f984b083533e25",
+  "module-cohort-sha256": "72d5d064805941d560cef54b9f9502d5866846e92a3e8f4209dda9f8a522b146",
+  "device-tree-artifacts": [
+    "kernel-runtime-calibration.dtb",
+    "kernel-runtime-calibration.dtimg"
+  ],
+  "runtime-kernel-notes-sha256": "169b90e04d99375402a46821207360938f9406a9a60ec5d9515cbea328daf706",
+  "consumer-contracts": {
+    "hardware-identity": "1363a54c238a559c40adf37f9e00e53d3c49fb72d58567e27cf182c100377f61",
+    "wireless-calibration": "fd6708b081ecd9a75b8256592436d511cb83614bf52f3739e762f178de272def",
+    "wireless-firmware": "2984d8d08f2ba5a5076b40c1e4f820c762c61f0c2d03313774f1e6909374052e",
+    "ethernet-switch": "ba1d1573d66dd5928c4cc1372cd42a2c7f86004990730a5f6d48e45dc214e712"
+  },
+  "runtime-image-admission-required": true,
+  "change-policy": "Separate native PPE both-unicast GDMA selector correction after candidate5.3 return-only hardware counts. Config, DT, bootstrap,58 matching modules/ABI, cellular, thermal and protected boot-success retained byte-identically. Both native family object gates and independent full kernel/reproduction pass. New firmware and explicit deployment/trial approval required; previous frozen cohorts unchanged.",
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "reproduction-scbuild-job": "e5-250ma-combined-kernel-20261201t010357z-9908",
+  "assembly-version": 3,
+  "hardware-identity-version": 2,
+  "runtime-image-version": 2,
+  "required-runtime-checks": [
+    "calibration-chip-and-factory-mac",
+    "calibration-exact-size",
+    "calibration-missing-invalid-refused",
+    "calibration-precal-policy",
+    "factory-read-only",
+    "identity-collisions-observable",
+    "identity-existing-uci-preserved",
+    "identity-stable-physical-roles",
+    "kernel-notes-consumer-checked",
+    "native-fstools-contract-checked",
+    "switch-dsa-native-topology",
+    "switch-dsa-physical-identity",
+    "virtual-cellular-unchanged"
+  ],
+  "runtime-consumer-file-roles-required": 6
+}

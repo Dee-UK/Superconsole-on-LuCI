@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-29",
+  "preceding-integrated-preservation-decision": "f30bce1",
+  "scope": "Four exact successful superseded workspaces; full file/inventory/controller provenance independently NAS preserved",
+  "controller-receipts": [
+    {
+      "job": "mc7510-nft-device-compile-20261129t130818z-5800",
+      "reclaimed": {
+        "at": 1795965096.4228952,
+        "bytes": 1130692608,
+        "release_manifest_sha256": "ef32e7e8f8630f19f01fb6236e3214861d0c12c7374bffb89054508f19c96ca3",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "mc7510-nft-set-compile-20261129t131855z-a5dd",
+      "reclaimed": {
+        "at": 1795965099.3031511,
+        "bytes": 1131499520,
+        "release_manifest_sha256": "acf8cbb6dc52400e8f47add8972dbf694962c0073650222c8ef38c78e65fe836",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "mc7510-nft-compat-compile-20261129t132303z-044a",
+      "reclaimed": {
+        "at": 1795965101.998982,
+        "bytes": 1175445504,
+        "release_manifest_sha256": "b35b284bde792492b3941eccfc5ef343ea325e929073503784953e9c20664468",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "mc7510-nft-route-compile-20261129t133611z-c8bd",
+      "reclaimed": {
+        "at": 1795965104.988541,
+        "bytes": 1215344640,
+        "release_manifest_sha256": "fbf9f7128073238c8568a9aaebe2613e7aa67db6a6d227f08353cc54af5acdf1",
+        "why": "scbuild clean"
+      }
+    }
+  ],
+  "reclaimed-bytes": 4652982272,
+  "VM-free-space-after-cleanup": "20 GiB (df -h /build)",
+  "current-active-failed-workspaces-unchanged": true,
+  "private-CAS-releases-and-frozen-cohorts-unchanged": true,
+  "raw-deletion-used": false
+}

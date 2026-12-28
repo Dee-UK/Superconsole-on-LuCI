@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "base-profile-sha256": "6d95018aef8dbfc654fb23b9e9c3e8fa0f02ccbd6ddf8f61d0c6b73f65f40e58",
+  "features": {
+    "wireless-mt7996": {
+      "selection": "selected",
+      "alpha-required": true,
+      "reason": "Independent MT6990 software compiler candidate for the in-tree driver family; fitted PCI/radio identity, firmware hashes and per-unit calibration remain required before firmware assembly."
+    }
+  }
+}

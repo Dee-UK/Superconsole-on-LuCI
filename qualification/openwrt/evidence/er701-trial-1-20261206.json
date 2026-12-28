@@ -1,0 +1,88 @@
+{
+ "schema": 1,
+ "record": "ER701 first product boot trial on slot B (trial 1)",
+ "recorded": "2026-12-06",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "authorised_by": "nsmith1979 (unit owner), 6 Dec 2026 00:50 and 01:06 (B attempt bypassing the slot A qualified-image guard)",
+ "classification": "observed on nsmith1979's unit; nsmith1979 ran the steps, this session read the saved outputs",
+ "preparation": {
+  "heritage_slot_b_copied": "boot_b 56594198\u2026 (identical to 3 Dec capture) and rootfs_b b950a246\u2026, verified against the router; private",
+  "written": {
+   "boot_b": "e005e699\u2026 7606272 B",
+   "rootfs_b": "12e25462\u2026 5439492 B"
+  },
+  "write_verification": "read back from the partitions; both match"
+ },
+ "slot_selection": {
+  "web_control": "refused: 'qualified boot_b image differs' (heritage guard)",
+  "manual_b_attempt": "misc+0x800 bytes 12-19 written as the web control writes them (0e 02 01 00 00 0f 01 00), read back",
+  "web_reboot": "refused: 'pending selection or unexpected B retry state'",
+  "start": "power cycle"
+ },
+ "observed_outcome": [
+  "no ping on 192.168.1.1",
+  "unit running slot A again; slot A booted about 01:12:24 (uptime)",
+  "misc+0x800 back to the exact at-rest bytes (A 15/2/successful, B 0)",
+  "watchdog bootstatus 0",
+  "no new pstore record (newest console-ramoops from 29 Nov)",
+  "expdb holds no recognisable LK slot decision text"
+ ],
+ "not_established": "whether LK started the slot B kernel at all, or what restored misc (LK fallback or slot A startup)",
+ "inference": "The header used the stock kernel address 0x80080000. A Linux 6.18 arm64 Image (text_offset 0) needs a 2 MiB-aligned load address, and the heritage 6.18 boot_b that LK boots uses 0x80000000. A misaligned kernel stops before any console output, which matches the missing pstore record.",
+ "follow_up": "kernel offset 0 in devices/er701/image.toml and image/Makefile; reassemble boot_b (rootfs_b unchanged); retry with the same B attempt",
+ "not_claimed": [
+  "no product boot observed",
+  "LK retry/fallback semantics still unverified"
+ ],
+ "trial_2": {
+  "recorded": "2026-12-06 01:25",
+  "change": "boot_b reassembled with kernel at 0x80000000 (1a6a5485): 3e3f9fa57af1052489a9728fea447981276ce06e444a6c1e0ad235d88dba4be6; rootfs_b unchanged",
+  "observed": [
+   "all ten contract checks passed; boot_b and rootfs_b written and read back from the partitions",
+   "B attempt bytes written and read back; start by power cycle",
+   "unit came back on slot A again (reported by nsmith1979)"
+  ],
+  "inference": "Two attempts with different kernel addresses produced no kernel trace. LK may be refusing boot_b before it starts a kernel. The slot A guard's 'qualified boot_b image' check points the same way. There are no vbmeta partitions, but the boot partition can carry verification data after the image. Only the first 7.6 MB of boot_b was rewritten; the rest still holds heritage bytes.",
+  "next": "offline: compare the tails of stock boot_a, heritage boot_b and the trial image for signatures or an AVB footer (run.ps1 boot-tail)",
+  "state_at_close": "unit on slot A, misc at rest; slot B holds the trial images; heritage slot B copies verified and private on nsmith1979's PC"
+ },
+ "afternoon_20261206": {
+  "slot_switch": {
+   "finding": "A power cut always starts slot A (nsmith1979). LK honours the one-time B attempt only on a warm reset; trials 1-3 were started by power cuts and probably never tried B.",
+   "warm_reboot_method": "misc+0x800 bytes 12-19 written as the web control writes them, then 'reboot -f' from slot A (no shutdown scripts)",
+   "control": "heritage boot_b/rootfs_b restored from nsmith1979's verified copies (byte-identical readback). The same switch booted heritage on slot B (observed 14:17). The switch method is proven."
+  },
+  "signed_trials": [
+   {
+    "image": "cohort Image.gz + stock-derived board DT table, image.toml cmdline; signed c5e6609d",
+    "start": "warm reboot 13:55:11",
+    "result": "slot A at 13:56:52; deadc0de marker intact; no product pstore record"
+   },
+   {
+    "image": "cohort Image.gz + heritage boot_b DT section (d7b7ab1e, 129176 B) + cmdline with earlycon/loglevel/panic=5; signed 51aaf61f",
+    "start": "warm reboot 14:26:52",
+    "result": "slot A at 14:28:25; deadc0de intact; the only console-ramoops record is the heritage kernel's"
+   }
+  ],
+  "excluded": [
+   "unsigned image (both refused; signing with the proven key added)",
+   "load-address overlap: cohort kernel image_size 16.7 MiB ends 0x810b0000, heritage 22.6 MiB ends 0x816a0000, DT at 0x81f00000, modem reserve from 0x82000000",
+   "board DT: the heritage DT section also fails",
+   "cohort config: PSTORE_RAM/PSTORE_CONSOLE, SERIAL_8250_MT6577 + EARLYCON, MMC_MTK, EFI_PARTITION, SQUASHFS, EXT4, DEVTMPFS all =y"
+  ],
+  "observed_heritage": {
+   "kernel": "6.18.44-er701-openwrt3, built separately; no kexec",
+   "cmdline_from_LK": "LK appends earlycon/console, mtk_printk_ctrl, ramoops.* and bootslot to the header cmdline",
+   "pstore": "console-ramoops at 0x9c100000 via LK ramoops parameters"
+  },
+  "inference": "The cohort kernel (6.18.44-sc-mt6990.5, integrated.1) stops before pstore init or is not started by LK, on a path where the heritage 6.18 kernel boots. Each failed attempt reached slot A about 95 s after the warm reset. A serial console (UART 0x11002000) is needed to see more.",
+  "state": "slot B holds the hybrid diagnostic image; slot A in use; misc at rest; heritage copies verified and private",
+  "timing": {
+   "warm_reboot_A_to_A": "reboot 14:42:26 (PC/router clock), slot A kernel up about 14:42:41: about 15 s (observed; uptime 110.49 s at 14:44:31)",
+   "B_attempts": "about 95 s from warm reset to the slot A kernel (13:55:11 to 13:56:52; 14:26:52 to 14:28:25)",
+   "inference": "The cohort kernel is started by LK and hangs about 60-80 s, before pstore (postcore) and before the watchdog driver, until the hardware watchdog resets the board; LK then falls back to A. LK refusing the image is ruled out."
+  },
+  "config_vs_heritage": "integrated.1 differs from heritage kernel3 (6.18.44-er701-openwrt3) by 22 config changes (config/integrated-transition-evidence.json): native PPE built in (MTK_PPE_RESOURCE_CORE, _NATIVE_ETH, _NATIVE_MED, _MDMA), HW_NAT and WED off, netfilter built in, MODVERSIONS, RTL8189ES=m, initramfs product-bootstrap.cpio. The record states hardware-qualified false and full-kernel-link-qualified false.",
+  "boot_container": "Header fields, gzip wrapper (method 8, no flags, single member) and DT table magic match stock and heritage; the header id is mkbootimg-style (stock boot_a is reproduced byte-exact). Heritage's header cmdline holds only bootopt; its console/rdinit/ramoops arguments come from its DT chosen/bootargs plus LK."
+ }
+}

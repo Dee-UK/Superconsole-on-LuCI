@@ -1,0 +1,44 @@
+#!/bin/sh
+# Per-unit wireless calibration from the read-only factory partition (SC-KERNEL contract
+# board-contracts.wireless-calibration v1). The driver requests a declared firmware name;
+# this serves exactly the unit's own calibration through OpenWrt's native caldata sysfs
+# loader, after validating chip id, pre-calibration flag, length and the radio MAC against
+# the factory identity. On any failure nothing is served: the driver then refuses, rather
+# than falling back to a generic EEPROM or random identity.
+[ "$ACTION" = add ] || exit 0
+. /lib/unit-identity/factory.sh
+ui_load_conf || exit 0
+entry=
+for e in $CALIBRATION; do	# firmware|factory-file|offset|length|factory-mac-field
+	[ "${e%%|*}" = "$FIRMWARE" ] && { entry=$e; break; }
+done
+[ -n "$entry" ] || exit 0
+set -- $(echo "$entry" | tr '|' ' ')
+fw=$1 file=$2 off=$3 len=$4 macfield=$5
+status=/var/run/unit-calibration
+mkdir -p "$status"
+fail() {
+	ui_log "calibration $fw refused: $*"
+	echo "refused: $*" > "$status/$(basename "$fw").state"
+	# Abort the request so the driver fails now instead of waiting for the loader timeout.
+	[ -n "$UNIT_IDENTITY_DRY_RUN" ] || { [ -w "/sys/$DEVPATH/loading" ] && echo -1 > "/sys/$DEVPATH/loading"; }
+	exit 0
+}
+ui_factory_open || fail "factory partition unavailable"
+trap ui_factory_close EXIT
+src=$UI_FACTORY/$file
+[ -f "$src" ] || fail "factory file $file missing"
+[ "$(wc -c < "$src")" -ge $((off + len)) ] || fail "factory file $file too short"
+[ "$(ui_hex "$src" "$off" 2)" = "$CAL_CHIP_ID_LE" ] || fail "chip id mismatch"
+[ "$(ui_hex "$src" $((off + CAL_PRECAL_OFFSET)) 1)" = 00 ] || fail "pre-calibration flag set (external pre-calibration not supported)"
+want=$(ui_norm_mac "$(ui_field "$UI_FACTORY/$FACTORY_FILE" "$macfield")")
+got=$(ui_norm_mac "$(ui_hex "$src" $((off + CAL_MAC_OFFSET)) 6 | sed 's/../&:/g; s/:$//')")
+[ -n "$want" ] && [ "$want" = "$got" ] || fail "calibration MAC does not match the factory identity"
+if [ -n "$UNIT_IDENTITY_DRY_RUN" ]; then
+	echo "load $fw $file $off $len"
+else
+	. /lib/functions/caldata.sh
+	caldata_sysfsload_from_file "$src" "$off" "$len"
+fi
+echo "loaded: $file" > "$status/$(basename "$fw").state"
+ui_log "calibration $fw loaded from factory $file"

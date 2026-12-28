@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "soc": "mt6890",
+  "native-fields": {
+    "clk_div_bits": 12,
+    "recheck_sdio_irq": false,
+    "hs400_tune": false,
+    "pad_tune_reg": "MSDC_PAD_TUNE0",
+    "async_fifo": true,
+    "data_tune": true,
+    "busy_check": true,
+    "stop_clk_fix": true,
+    "enhance_rx": true,
+    "support_64g": true,
+    "use_internal_cd": false,
+    "needs_top_base": true
+  },
+  "hardware-proof": "Stock SDK MT6880 descriptor; native declaration preserves the captured second TOP resource; additional modern fields are explicit defaults",
+  "source-stock-sdk-cas": "fg360-release-sdk",
+  "source-stock-mmc-sha256": "edbcf9afb6a5421389d3a30057e23a5f25b1e68ef3fe6167d50a105cfaaeea2a",
+  "pad-tune-register-offset": 240,
+  "hardware-qualified": false,
+  "native-compatibles": [
+    "mediatek,mt6880-mmc",
+    "mediatek,mt6890-mmc"
+  ]
+}

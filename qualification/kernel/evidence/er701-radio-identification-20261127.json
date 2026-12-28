@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "work-packet": "B-KRN-20",
+  "source-repository": "Dee-UK/luci-superconsole",
+  "source-commit": "6415809ab2ccacf22e5583065226fc13ba2d7519",
+  "evidence-class": "Historical hardware acceptance records re-read, not a new hardware trial",
+  "supersedes-current-unknown": "er701-radio-fitment-20261127.json",
+  "radio": {
+    "chip-family": "Realtek RTL8188E / RTL8189ES",
+    "bus": "SDIO",
+    "vendor-id": "0x024c",
+    "device-id": "0x8179",
+    "clock-hz": 50000000,
+    "physical-radios": 1,
+    "rf-paths": 1,
+    "spatial-streams": "1x1",
+    "bands-ghz": [
+      2.4
+    ],
+    "protocols": [
+      "802.11b",
+      "802.11g",
+      "802.11n"
+    ],
+    "driver": "rtl8189es v5.8.9_35085.20190919"
+  },
+  "source": {
+    "repository": "https://github.com/jwrdegoede/rtl8189ES_linux",
+    "commit": "81e7b8939cf2b4ba0a80da6786055ba0dc740362",
+    "linux-6.18-port-patch-sha256": "2fdf0179367a3e9cc33960905760732291bffbb820e108686a50807fab5d0068"
+  },
+  "historical-acceptance": {
+    "date": "2026-11-09",
+    "kernel": "6.18.44-er701-openwrt3 #7",
+    "driver-factory-version": "0.1.0-r4",
+    "secured-clients-and-dhcp": true,
+    "native-ht20-station-rates-and-channel": true,
+    "private-factory-calibration-and-primary-mac": true,
+    "cfg80211-lifecycle-repair": true,
+    "extended-throughput-ht40-and-physical-cold-start": "Unqualified"
+  },
+  "factory-contract": {
+    "stock-format": "Seven 14-byte hexadecimal channel arrays plus two decimal thermal/crystal scalars",
+    "driver-ram-profile-bytes": 128,
+    "shadow-only": true,
+    "otp-write": false,
+    "native-userspace-policy": "OpenWrt regulatory and wireless mechanisms; preserve exact channel boundary and primary MAC/lifecycle/telemetry fixes"
+  },
+  "board-bindings": {
+    "sdio-host-reg": "0x11240000",
+    "power-gpio": 153,
+    "signalling-supply": "MT6361 VMC, fixed 1.8 V",
+    "provider-chain": [
+      "PMIF/SPMI",
+      "MT6361 MFD",
+      "MT6361 regulator",
+      "RTL8189ES"
+    ]
+  },
+  "current-standardisation": {
+    "software-qualified-for-current-cohort": false,
+    "no-historical-module-reuse": true,
+    "common-driver-feature-required": true,
+    "mt7996-selected-for-er701": false,
+    "pending": "Recover/pin source and all accepted repairs, rebuild against exact common kernel cohort, standardize calibration and board/provider contract",
+    "owner-priority": "E5 native PPE trial; MT7996 full compiler submission deferred"
+  },
+  "sources": [
+    {
+      "path": "device/er701-wifi/README.md",
+      "blob": "2e30fc934ce4024eb2d5a3921030c31db2ba2cb0",
+      "sha256": "2de664aae346e0aca334c32f94916bc5c1d7189beb991b67adb09fbd7a005564"
+    },
+    {
+      "path": "docs/ER701-WIFI-KERNEL-TRIAL.json",
+      "blob": "16c40b987584ccd6baf5d9bfc07a8e24a65565d6",
+      "sha256": "6faf5d9107223a7b449204681e4636eeed0acd0b268fb8f8ec55a2cff81bc386"
+    },
+    {
+      "path": "docs/ER701-WIFI-CALIBRATION.json",
+      "blob": "89c79fe9c7cde0bf0bbc22676e8495336df76871",
+      "sha256": "c57c4f9fd2a519839f0fe94a3586b3c7045c97af0913d78096bfd4c91380755f"
+    },
+    {
+      "path": "docs/ER701-WIFI-CLIENT-ACCEPTANCE.json",
+      "blob": "d18d76069cb45571b682282912c12511e42be58d",
+      "sha256": "ed3f19f733932cc68b954f780de6d8c852d70b06dd7bfdccb2d5edd6930c3cb5"
+    },
+    {
+      "path": "device/er701-wifi/rtl8189es-port.json",
+      "blob": "f2278a57e78f5b816d3b7ef68428085c0843b845",
+      "sha256": "22b381e48579a7c864bef76e0934f9a36faa8b53e313f695e9f796288924873b"
+    }
+  ],
+  "hardware-accessed": false,
+  "deployment-authorised": false
+}

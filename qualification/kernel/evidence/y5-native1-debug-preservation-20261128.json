@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "job": "y5-210mu-native-kernel-20261127t232416z-8ca0",
+  "entries": 106556,
+  "all-archive-members-verified": true,
+  "guest-state-unchanged-after-cache": true,
+  "scope": "Exact engineering source/debug state, not a product/firmware input",
+  "files": {
+    "y5-native1-engineering.json": {
+      "sha256": "da8f69e552f7acbd2510b3037f508436d0cde17d1a8522f66635c99625382c37",
+      "bytes": 18273518
+    },
+    "y5-native1-engineering.tar.zst": {
+      "sha256": "8387220eb038e5226af74afd0ca808171624a26c6bc62b46befe146a9b0d797d",
+      "bytes": 313002670
+    }
+  },
+  "observed-date": "2026-11-28",
+  "independent-NAS-retrieval-and-sha256-verification": true,
+  "cache-cas-id": "y5-native1-engineering-state-v1",
+  "inventory-cas-id": "y5-native1-engineering-inventory-v1",
+  "omitted-generated-link": "output/source -> /work/source/linux",
+  "accepted-or-frozen-cohorts-changed": false,
+  "failed-or-active-workspaces-affected": false,
+  "release-condition": "Official successful-workspace unpin only after this verified preservation record is committed and pushed; automatic controller NAS admission remains mandatory.",
+  "preserved-paths": [
+    "work/source/linux",
+    "work/output",
+    "work/product-bootstrap.cpio"
+  ],
+  "remaining-workspace-coverage": "Other immutable recipe/source/board inputs remain pinned by exact job CAS identities; independently verified release artifacts remain archived."
+}

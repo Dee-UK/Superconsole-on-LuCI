@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "scope": "Independent collection of completed source-verified native compiler outputs; original job remains failed at capability metadata publication",
+  "compiler-job": "er701-rtl8189es-kernel-20261128t085510z-4ce5",
+  "original-job-status": "failed",
+  "compiler-source-commit": "7c2c3a0df891c529e7b9608586b16270645c3080",
+  "compiler-worker-definition-sha256": "f1f92776c7de568b40c1429026ab314a49cee5a0735e08ed39cbc3edaad40c7a",
+  "kernel-release": "6.18.44-sc-mt6990.3",
+  "complete-native-source-inventory-sha256": "9f7e6ca8405ccbdab7018fc05031588e5a40748c10c65427dfb0e8a6d765d376",
+  "module-count": 111,
+  "crc-imports": 4655,
+  "files": {
+    "artifacts/kernel.release": {
+      "sha256": "910483fa3ab6ca11b3e5621d7774a715be46d80c7a33095cd08d378f1ea1a0fa",
+      "bytes": 20
+    },
+    "artifacts/bootstrap.json": {
+      "sha256": "285e2d86ce6b94deaccd792639ad23fd2d27134f0eabe56c77c8b94191749c57",
+      "bytes": 279
+    },
+    "artifacts/config-transition-evidence.json": {
+      "sha256": "6d027858ad8521b1fee301977be8ad41739be85f7097b616ac2ba6b1003e92fe",
+      "bytes": 874
+    },
+    "artifacts/linker.txt": {
+      "sha256": "bc46e26517e389bde2a1358f89d6daf0bf073147d763ded7989018b100565157",
+      "bytes": 272
+    },
+    "artifacts/rtl-product-source.json": {
+      "sha256": "bc1fb03add00bacd11dc0b10c08d2ac5a7e320da30a6b6a792b5465fe480e0e2",
+      "bytes": 2123
+    },
+    "artifacts/rtl-native-stack-source.json": {
+      "sha256": "3dd32b03e4b3d083b0116a73cfbded9bfe2f003464297709d4964a00000c368c",
+      "bytes": 2315
+    },
+    "artifacts/native-compile.log": {
+      "sha256": "ae64c8c17f46b567dfcff8a2870a2c4457082084d9d9ef07e424e07b64431653",
+      "bytes": 142586
+    },
+    "artifacts/rtl-lifecycle-model.json": {
+      "sha256": "cde6b04aab275a496b0910fa137e7cc67eaf577464b25458724e33fe3f6393ee",
+      "bytes": 452
+    },
+    "artifacts/rtl-identity-model.json": {
+      "sha256": "cccb3ba26a01fed920855c15d7ea1e85b2c7f4f13bcac1990bd0c3465589793c",
+      "bytes": 300
+    },
+    "artifacts/rtl-calibration-source.json": {
+      "sha256": "7c3431d2f545d4ecf86df374a0c86ecab711003bbc6d81e92c1b5052a342fbc5",
+      "bytes": 1974
+    },
+    "artifacts/compiler.txt": {
+      "sha256": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+      "bytes": 229
+    },
+    "artifacts/modules.builtin": {
+      "sha256": "6e7fabee422224e109add0f4b91c45459470e341ea449aa09898e1c3e5d15dfb",
+      "bytes": 10966
+    },
+    "artifacts/wireless-calibration-source.json": {
+      "sha256": "1e1d99ae4beb1e073bdd85b1c884f070a4d32a0b800fa54604c543b7f36f261e",
+      "bytes": 961
+    },
+    "artifacts/module-cohort.json": {
+      "sha256": "fcb1db76f4dc8872202596ba2aeb668c36817ccd089a2fe5a1c37525584048df",
+      "bytes": 48737
+    },
+    "artifacts/rtl-regulatory-model.json": {
+      "sha256": "0a9f902929a0a70b4859a4e0fe9a56ab878fc88fbb95c8a0ac9a7dd2d4620f64",
+      "bytes": 363
+    },
+    "artifacts/rtl-source.json": {
+      "sha256": "2de84ff657c8b205e6972f166e51e84e92826ddaa3cc11bd2696e798f66de9a5",
+      "bytes": 9723
+    },
+    "artifacts/Image.gz": {
+      "sha256": "77af8d5bf6a0960dd84e4ca56cae73eae33db71b450dd51a4eb14a065f0c23bf",
+      "bytes": 7305277
+    },
+    "artifacts/rtl-station-model.json": {
+      "sha256": "b2c7cad55712b8ad428f467151d12c7f14c98b66ebf686aface38f3d360cb147",
+      "bytes": 354
+    },
+    "artifacts/modules.order": {
+      "sha256": "ec7eaf57a5d059102b77c244f899903d3e83a69495ff35170dbe0035a16d8c2a",
+      "bytes": 2873
+    },
+    "artifacts/rtl-linux-source.json": {
+      "sha256": "f55046f82aac0bcc85ee3ea95436641b8680690cf45deac44bef99ac6ee99391",
+      "bytes": 1393
+    },
+    "artifacts/config-transition.json": {
+      "sha256": "db4ac769a35b4aef6cefc8ed41ab393ba70c61b364d80f229382f759261e94a8",
+      "bytes": 1624
+    },
+    "artifacts/modules.builtin.modinfo": {
+      "sha256": "a0e83914a2d35224e9a3007cf744c87c2f1a8d63418884f300c6a9733fc8d4e2",
+      "bytes": 74157
+    },
+    "artifacts/modules.tar.gz": {
+      "sha256": "6bb5dd5b343b2434319b99027c25a1bd8921ba5cfadee1c61e579e0c49c8ab7d",
+      "bytes": 9384064
+    },
+    "artifacts/kernel.config": {
+      "sha256": "a7b3ff514f83e1ac0022dfa00d4351a97ef98dba0ce778d5c1522655b6d4b4b7",
+      "bytes": 165465
+    },
+    "artifacts/Module.symvers": {
+      "sha256": "2ee6a47bcc3db404db6d95475bbd86666511d67112d1f52c356b4251f71a01e5",
+      "bytes": 623819
+    },
+    "artifacts/System.map": {
+      "sha256": "aafe539d0da040ad3af80f2aca391ff7ca2d31b88d67d6cfc15db0f4d564d9c9",
+      "bytes": 2723261
+    },
+    "artifacts/candidate-policy.config": {
+      "sha256": "70d57ae5c8dd281b362cba313c5aaaa7353eec0d8565146c6c7707851684aaa2",
+      "bytes": 297
+    },
+    "work/output/vmlinux": {
+      "sha256": "f657a1ddda205803d8a808ccefd8d4ec3dac3d577343fd61156c41cc4883ac90",
+      "bytes": 91830240
+    },
+    "source/net/wireless/certs/sforshee.hex": {
+      "sha256": "ca3dd4d10995168507e0b7b44621917c7e1e77e73e882f85afa92df86daae77a",
+      "bytes": 4119
+    },
+    "source/net/wireless/certs/wens.hex": {
+      "sha256": "6485f5ddecbecbf73113dc669fe23da07f1a5ab60fb1ad932b0062f9d7fe8753",
+      "bytes": 4137
+    },
+    "context.json": {
+      "sha256": "e14753115f0762704e0e6110be9eeaa0e9b7211fe8abfb382281cafca1a4547b",
+      "bytes": 36006
+    },
+    "certificate-source.json": {
+      "sha256": "d6c87b182cd78e97d1a6137cb184e9a3610473fe79fe9b091555ee443c555967",
+      "bytes": 433
+    }
+  },
+  "recompilation": false,
+  "firmware-assembly-admitted": false,
+  "hardware-qualified": false
+}

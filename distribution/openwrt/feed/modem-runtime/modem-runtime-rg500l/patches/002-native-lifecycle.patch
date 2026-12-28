@@ -1,0 +1,48 @@
+--- a/usr/libexec/e5-radio/run
++++ b/usr/libexec/e5-radio/run
+@@ -14,13 +14,34 @@
+ RT=/tmp/e5-radio
+ umask 077
+ mkdir -p "$RT/log" "$RT/pid"
+-state() { printf '%s %s\n' "$(cut -d' ' -f1 /proc/uptime)" "$1" >>"$RT/state"; logger -t e5-radio "$1"; }
++state() {
++ printf '%s %s\n' "$(cut -d' ' -f1 /proc/uptime)" "$1" >>"$RT/state"
++ logger -t e5-radio "$1"
++ case "$1" in
++  "starting") phase=starting; reason=runtime_start ;;
++  "radio services up:"*) phase=ready; reason=runtime_ready ;;
++  "stopping") phase=disabled; reason=administrative_stop ;;
++  "child "*" exited;"*) phase=fault; reason=supervisor_child_exit ;;
++  "refused:"*) phase=fault; reason=start_refused ;;
++  *) return 0 ;;
++ esac
++ /usr/sbin/superconsole-radiod runtime-mark "$RT/lifecycle.json" "$phase" "$reason"
++}
++state starting
++# Retain ordinary procd ownership; record failure for the one recovery policy.
++trap 'result=$?; if [ "$result" != 0 ]; then /usr/sbin/superconsole-radiod runtime-mark "$RT/lifecycle.json" fault supervisor_exit || true; fi' EXIT
+ [ ! -e "$RT/thermal-stopped" ] || { state "refused: stopped by thermal guard this boot"; exit 1; }
+ for tool in nvram_daemon ccci_fsd ccci_mdinit ql_ril_service atcid ql_netd mtk_netagent; do
+ 	if pidof "$tool" >/dev/null; then state "refused: $tool already running"; exit 1; fi
+ done
+ grep -q '^tmpfs /tmp tmpfs ' /proc/mounts
+-grep -q 'md1:0' /sys/kernel/ccci/boot || { state "refused: modem not powered off ($(cat /sys/kernel/ccci/boot))"; exit 1; }
++# Pinned MT6890 MD_STATE: INVALID=0 (cold), GATED=1 (ordinary stopped).
++# Native vendor start accepts GATED; neither permits competing children.
++boot_state=$(cat /sys/kernel/ccci/boot)
++case "${boot_state%% *}" in
++ md1:0|md1:1) ;;
++ *) state "refused: modem is not in a native startable state"; exit 1 ;;
++esac
+ unset LD_LIBRARY_PATH LD_PRELOAD
+ 
+ # Qualified order: MEDMCU firmware ready, then the modem. The heritage 5.4 stack also loaded
+--- a/etc/init.d/e5-radio
++++ b/etc/init.d/e5-radio
+@@ -14,5 +14,6 @@
+ }
+ 
+ stop_service() {
++	/usr/sbin/superconsole-radiod runtime-mark /tmp/e5-radio/lifecycle.json disabled administrative_stop
+ 	rm -f /tmp/e5-radio/ready
+ }

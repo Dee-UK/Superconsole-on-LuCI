@@ -1,0 +1,32 @@
+{
+  "observed_at": 1793400000,
+  "mode": "LTE",
+  "connection": "registered",
+  "operator": { "plmn": "23420", "name": "3" },
+  "serving": [
+    { "rat": "LTE", "band": "B1", "channel": 200, "pci": 100, "rsrp": -86, "rsrq": -7, "sinr": 23 }
+  ],
+  "carriers": [
+    {
+      "role": "LTE PCC", "rat": "LTE", "band": "B1", "channel": 200, "pci": 100, "bandwidth_mhz": 15,
+      "rsrp": -86, "rsrq": -7, "sinr": 23,
+      "activation": { "state": "primary", "code": null, "source": "EDMFAPP 6,4" },
+      "scheduling": { "state": "not_observed", "downlink_tbs": 0, "uplink_tbs": 0, "dl_mbps": null, "ul_mbps": null }
+    },
+    {
+      "role": "LTE SCC 1", "rat": "LTE", "band": "B32", "channel": 10000, "pci": 101, "bandwidth_mhz": 20,
+      "rsrp": -86, "rsrq": -11, "sinr": 19,
+      "activation": { "state": "reported", "code": 1, "source": "EDMFAPP 6,4" },
+      "scheduling": { "state": "observed", "downlink_tbs": 25, "uplink_tbs": null, "dl_mbps": 0.2, "ul_mbps": null },
+      "phy": { "layers_dl": 2, "layers_ul": null, "mod_dl": "64QAM", "mod_ul": "", "prb_dl": 16, "prb_ul": null, "mcs_dl": 14, "mcs_ul": null }
+    },
+    {
+      "role": "LTE SCC 2", "rat": "LTE", "band": "B3", "channel": 1300, "pci": 102, "bandwidth_mhz": 20,
+      "rsrp": -82, "rsrq": -13, "sinr": 20,
+      "activation": { "state": "reported", "code": 2, "source": "EDMFAPP 6,4" },
+      "scheduling": { "state": "not_observed", "downlink_tbs": 0, "uplink_tbs": null, "dl_mbps": null, "ul_mbps": null }
+    }
+  ],
+  "phy_sampled": true,
+  "bandwidth": { "configured_mhz": 55, "scheduled_mhz": 20 }
+}

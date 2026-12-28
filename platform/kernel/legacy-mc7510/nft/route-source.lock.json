@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "source": "net/ipv4/netfilter/nft_fib_ipv4.c",
+  "source-before-sha256": "d9c1f5397d2baa3ac08ecba394b334423f7b40dfa36217c3c72d98ddfc9dcd44",
+  "source-after-sha256": "0c8b4c6813b35fcb05e2f86ce2da337a068d664a4ac164d9abecf04055515bb6",
+  "header-sha256": "a6fbaaaf4b149ba33805017ff62c45e26cb5f21dc2df880a08021b0a9e1aae19",
+  "required-config": [
+    "CONFIG_IP_ADVANCED_ROUTER=y",
+    "CONFIG_IP_MULTIPLE_TABLES=y"
+  ],
+  "scope": "IPv4 exported NOREF consumer source only; preserve native rules behavior; flow/result and IPv6 layouts remain unqualified"
+}

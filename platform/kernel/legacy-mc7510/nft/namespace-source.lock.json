@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "upstream-source-cas-id": "linux-5.4.238-legacy-nft-reference-v1",
+  "upstream-source-archive-sha256": "70a2b2da85598eba6a73cdc0749e441cbdf3011d9babcb7028a46aa8d98aa91f",
+  "retained-kernel-image-sha256": "7887dc8ee7d423085672f55d349c0b698462b4224be31620e5d0b819e1fa50f7",
+  "scope": "Module-only source reconstruction; not matching whole vendor generated headers, runtime ABI admission or a replacement kernel",
+  "files": {
+    "include/net/net_namespace.h": {
+      "before": "3d2d16fcf76b3e6e36e240871df0d117e41ce4e5106bdd87c0e3c708ac6568c6",
+      "after": "ba2a6b887d30034f8d830e13905149fa175f5db5e47d5b1d954749d7a3039c20"
+    },
+    "include/net/netfilter/nf_tables.h": {
+      "before": "150d96f04288ccfaedd7e857bbd9428464d018510395a7cf52c1816f02ccfcdc",
+      "after": "defb6b040387a2f61b9a979d1bb3fe83a7ee89bec5ab18be057d92932551ecac"
+    },
+    "include/net/netns/generic.h": {
+      "before": "5d7d11b3f1db3610beb21ed61dea38b2fe942477c1538921ddf7b28fcda6486e",
+      "after": "8df6fe0af0f13aeab8f68f15bb67a53f1e4637be912624464affec8afa3dc485"
+    },
+    "net/netfilter/nf_tables_api.c": {
+      "before": "808d2cceab0a70b9c276ba2b955d23bc6f44c538f11a60ba1e076a17404dabba",
+      "after": "55db0ad4f76b04d6fb143f9843f6fbc9c053d6b4eafda2bb4f8078990eea81f5"
+    },
+    "net/netfilter/nf_tables_core.c": {
+      "before": "c020875ea8bf45983a11ac6e162bd5fd4deb00873a2b7e9f00e699a6824c7677",
+      "after": "7f078880510b14d95a04280bba2c2e327ea89a00b24d69519859eb1f3962fdd6"
+    },
+    "net/netfilter/nf_tables_offload.c": {
+      "before": "4797b869243ece42ae90b42a2d14eda602caea8ac7435b99e8aa87a8d49778cb",
+      "after": "dc2fac8241665090b6e3234c6998764e34b3cdc977f7a9eb31e5dd59cbce2705"
+    },
+    "net/netfilter/nft_chain_filter.c": {
+      "before": "4995e0eeec31452f00d7d555ac8500cb7847ab7cc0619543866a48629277fc3e",
+      "after": "8e448425319290d0e1b8c1751094ed2649e1e463b46b59436cc96bbcd70647f0"
+    },
+    "net/netfilter/nft_dynset.c": {
+      "before": "95c6c110b53babf484ad739e73f480b21ebf18a2edb8869cbf33666142d2865f",
+      "after": "fea4c373d0fb0218477d029473b8159d1875e0d30b4f91f7803fc6d2b3189e94"
+    }
+  }
+}

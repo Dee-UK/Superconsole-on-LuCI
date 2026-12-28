@@ -1,0 +1,199 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://superconsole.invalid/api/v3/capabilities.schema.json",
+ "title": "SuperConsole contract v3 capabilities",
+ "description": "What this installation offers. The UI renders a control only for state supported. Device names never appear here as a switch for behaviour.",
+ "type": "object",
+ "required": [
+  "contract",
+  "provider",
+  "features"
+ ],
+ "properties": {
+  "contract": {
+   "const": 3
+  },
+  "provider": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9.-]*$"
+  },
+  "provider_version": {
+   "type": "string"
+  },
+  "model": {
+   "type": "string",
+   "description": "Informational only; never used for behaviour"
+  },
+  "firmware": {
+   "type": "string"
+  },
+  "features": {
+   "type": "object",
+   "propertyNames": {
+    "enum": [
+     "status",
+     "carriers",
+     "neighbours",
+     "scan",
+     "bandLock",
+     "cellLock",
+     "caWhitelist",
+     "antenna",
+     "mode",
+     "sms",
+     "sim.pin",
+     "sim.operatorSelect",
+     "sim.slot",
+     "sms.delete",
+     "at.console",
+     "passthrough",
+     "routerMode",
+     "telemetry",
+     "bootSlots",
+     "recoveryAccess",
+     "settingsRestore",
+     "tlsLifecycle",
+     "acceleration",
+     "exploration"
+    ]
+   },
+   "additionalProperties": {
+    "$ref": "#/$defs/feature"
+   }
+  },
+  "measurements": {
+   "type": "object",
+   "description": "Measurement availability by RAT and operating mode. A field absent here is unsupported.",
+   "propertyNames": {
+    "enum": [
+     "LTE",
+     "NR_NSA",
+     "NR_SA"
+    ]
+   },
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": {
+     "$ref": "#/$defs/state"
+    },
+    "propertyNames": {
+     "enum": [
+      "rsrp",
+      "rsrq",
+      "sinr",
+      "rssi",
+      "tx_power",
+      "rx_paths",
+      "bandwidth_dl",
+      "bandwidth_ul",
+      "scheduling",
+      "traffic",
+      "mimo_configured",
+      "mimo_negotiated",
+      "mcs",
+      "cqi",
+      "bler",
+      "carrier_plmn",
+      "carrier_cell_id",
+      "duplex"
+     ]
+    }
+   }
+  },
+  "modem_platform": {
+   "type": "string",
+   "description": "Informational platform family; never used for UI behaviour."
+  }
+ },
+ "$defs": {
+  "state": {
+   "enum": [
+    "supported",
+    "temporarily_unavailable",
+    "unsupported"
+   ]
+  },
+  "feature": {
+   "type": "object",
+   "required": [
+    "state"
+   ],
+   "properties": {
+    "state": {
+     "$ref": "#/$defs/state"
+    },
+    "reason": {
+     "type": "string",
+     "description": "Required when temporarily_unavailable"
+    },
+    "modes": {
+     "type": "object",
+     "propertyNames": {
+      "enum": [
+       "LTE",
+       "NSA",
+       "SA"
+      ]
+     },
+     "additionalProperties": {
+      "$ref": "#/$defs/state"
+     }
+    },
+    "groups": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "kinds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "slots": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "retry_counter": {
+     "type": "boolean"
+    },
+    "readback": {
+     "type": "boolean"
+    },
+    "max_slots": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "write": {
+     "enum": [
+      "none",
+      "classified",
+      "unrestricted"
+     ]
+    },
+    "formats": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "if": {
+    "properties": {
+     "state": {
+      "const": "temporarily_unavailable"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "state",
+     "reason"
+    ]
+   }
+  }
+ }
+}

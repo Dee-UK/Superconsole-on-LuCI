@@ -1,0 +1,14 @@
+
+#define NANDX_PERFORMANCE_TRACE 0
+enum nandx_op_mode {NANDX_IDLE,NANDX_READ,NANDX_WRITE,NANDX_ERASE};
+#define div_up(v,a) (((v)+(a)-1)/(a))
+#define div_down(v,a) ((v)/(a))
+static bool is_page_align(u64 v){return v%4096==0;}
+static bool is_block_align(u64 v){return v%262144==0;}
+static bool is_upper_oob_align(u64 v){return v%64==0;}
+static int backend;
+static int write_pages(u8 *d,u8 *o,u64 a,size_t n){backend++;return 0;}
+static int operation_multi(enum nandx_op_mode m,u8 *d,u8 *o,u64 a,size_t n){backend++;return 0;}
+static int operation_sequent(enum nandx_op_mode m,u8 *d,u8 *o,u64 a,size_t n){backend++;return 0;}
+static void fresh(void){backend=0;state.ecc_en=true;state.multi_en=false;
+ state.min_write_pages=1;chip.block_size=262144;}

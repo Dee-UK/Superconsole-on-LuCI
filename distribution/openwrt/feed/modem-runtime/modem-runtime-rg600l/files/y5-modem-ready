@@ -1,0 +1,57 @@
+#!/bin/sh
+set -eu
+state=/var/run/y5-modem
+radio=/etc/init.d/y5-modem-radio
+radio_started=0
+
+cleanup() {
+    rm -f "$state/ready"
+    if [ "$radio_started" = 1 ]; then "$radio" stop || :; fi
+}
+
+ccci_ready() {
+    grep -Eq '^md1:4([[:space:]]|$)' /sys/kernel/ccci/boot 2>/dev/null
+}
+
+transport_ready() {
+    local status name
+    [ -c /dev/ttyCMIPC2 ] && [ -c /dev/ttyCMIPC3 ] && [ -c /dev/ttyCMIPC10 ] &&
+        [ -c /dev/ttyCMIPC11 ] && [ -S /dev/atci-service ] || return 1
+    status=$(ubus -t 1 call service list '{"name":"y5-modem"}') || return 1
+    [ "$(jsonfilter -s "$status" -e "@['y5-modem'].instances.ccci_fsd.running")" = true ] ||
+        return 1
+    status=$(ubus -t 1 call service list '{"name":"y5-modem-radio"}') || return 1
+    for name in eif_confirm ql_netd ql_ril_service atci_service atcid; do
+        [ "$(jsonfilter -s "$status" -e "@['y5-modem-radio'].instances.$name.running")" = true ] ||
+            return 1
+    done
+}
+
+trap cleanup EXIT
+trap 'exit 0' TERM INT
+mkdir -p "$state"
+rm -f "$state/ready"
+attempt=0
+while :; do
+    if ccci_ready; then
+        if [ "$radio_started" = 0 ]; then
+            if "$radio" start; then radio_started=1; fi
+        fi
+        if [ "$radio_started" = 1 ] && transport_ready && ccci_ready; then
+            [ -e "$state/ready" ] || touch "$state/ready"
+            attempt=0
+        else
+            rm -f "$state/ready"
+        fi
+    elif [ "$radio_started" = 1 ]; then
+        cleanup
+        radio_started=0
+    fi
+    if [ ! -e "$state/ready" ] && [ "$attempt" -lt 90 ]; then
+        attempt=$((attempt + 1))
+        if [ "$attempt" = 90 ]; then
+            logger -t y5-modem 'RG600L transport still unavailable after 90 checks'
+        fi
+    fi
+    sleep 2
+done

@@ -1,0 +1,7 @@
+# armed '0': the control block is read and compared, the outcome is recorded in
+# /var/run/boot-fallback.json, and nothing is written. Arming is an approved trial operation.
+# product_restart '1' (also when unset): an ordinary restart from the product slot stays on it;
+# '0' returns every restart to the recovery slot.
+config boot_fallback 'main'
+	option armed '0'
+	option product_restart '1'

@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packet": "B-KRN-20",
+  "evidence-class": "Observed exact fresh source preparation, actual owned loader C sanitizer boundary replay and real pinned caller review; no hardware operation",
+  "provenance": "provenance/IMP-0017-rtl8189es-calibration-hooks.json",
+  "source-receipt": {
+    "version": 1,
+    "scope": "Mandatory native per-unit calibration source preparation only",
+    "input-inventory-sha256": "d05c1093578fbbb1eccfdb6ddfc15342bd25c9cf46137dba58df08c06613cdeb",
+    "output-inventory-sha256": "4e89677a2cc60bc2f8fbd56f88282842a5b97cbb587f306f36cc761a058070ff",
+    "operations-sha256": "fdbb1fe34cf312af975a01176ae4afc10dce7b588574862b150a526b43d74c68",
+    "files": {
+      "include/hal_data.h": {
+        "before": "07413313f179b07fcb5d06b94e2f51742cfa9965cf51deaa8ddbc582c564f7a2",
+        "after": "f4a966ae55444fef4df19a5f85e2137a7cc5b4a5fe9334928b4a1daac32e16e5"
+      },
+      "hal/hal_intf.c": {
+        "before": "fbb2e4e4124822c037ae3218b590642321256996a8bb96c32131a379095207cb",
+        "after": "17b89c9e960c7a37e5de13c2fc78586b5d9114202fc3f67f4e482ff539c345b4"
+      },
+      "hal/rtl8188e/rtl8188e_hal_init.c": {
+        "before": "d0619d3af00235f7f36af5733b9e77f0f6a07b0940ebaf2498835d086d1640c6",
+        "after": "90b20f8ef67edac51a63a145569b3372939ea772521a39e8224c68258ea166b4"
+      },
+      "hal/hal_com_phycfg.c": {
+        "before": "62f7c9d231ed3f2ad78684a205350e2abc5278cc50b9dc0c2650e33fbddebc57",
+        "after": "43818e866540d5058b4dcb1e1247259843e27fe7e5794b344c4cff4a5f5e44c6"
+      },
+      "include/rtl8189es_factory.h": {
+        "after": "e3b22b00bfbae80327b920372cd0404010ca06ab9e788fd1830ef40cb2500d81"
+      },
+      "include/rtl8189es_factory_adapter.h": {
+        "after": "10a06e600d2cb3b31059f82f6ae492d6bad9e82d4c21fb9824b549ed8efe50cf"
+      }
+    },
+    "calibration-contract-sha256": "a64ce3715b2e7dfa52c51f3da5ed7803bf0399287c67e3ac55640636b1b61dea",
+    "native-property": "realtek,calibration-firmware",
+    "property-device": "Actual native SDIO function device; matching board binding still required",
+    "missing-or-invalid-input": "Refuse before adapter registration; no efuse/OTP writer or default profile",
+    "native-compiler-qualified": false,
+    "firmware-assembly-admitted": false,
+    "hardware-qualified": false,
+    "deployment-authorised": false
+  },
+  "owned-operation-count": 8,
+  "changed-or-added-files": 6,
+  "complete-input-files": 544,
+  "complete-output-files": 546,
+  "source-preparation-regressions": 3,
+  "actual-loader-cases": [
+    "missing native SDIO function property",
+    "firmware request failure",
+    "short profile",
+    "invalid profile magic",
+    "successful profile and physical identity"
+  ],
+  "asan-ubsan": true,
+  "missing-data-success-mutation-rejected": true,
+  "native-caller-review": {
+    "path": "os_dep/linux/sdio_intf.c",
+    "sha256": "a24ed6269db9269d791c9e43404b195e1e5ff2e79235af0caa1d62966fd93546",
+    "observed": "rtw_hal_read_chip_info failure jumps to free_hal_data before rtw_init_drv_sw; primary adapter init failure precedes rtw_os_ndevs_init"
+  },
+  "no-board-filename-or-individual-unit-data": true,
+  "active-api-compiler-input-modified": false,
+  "native-compiler-qualified": false,
+  "board-binding-qualified": false,
+  "firmware-assembly-admitted": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

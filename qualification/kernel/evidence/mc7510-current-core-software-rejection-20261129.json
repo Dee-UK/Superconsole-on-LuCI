@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "scope": "Observed software-kernel export mismatch before current core module entry",
+  "software-Image-sha256": "8b7646a59af00d79ccb745c05a4f226757f2809927bf254c6df83a503fb53cf0",
+  "initramfs-sha256": "2705a7773849450ebd54c2d45d3b04543d92caaadb035ac497b440840fbaabb9",
+  "original-initramfs-members-verified": 40,
+  "recorded-source-postimages-aligned": 18,
+  "alignment-exceptions": [
+    "One namespace comment only",
+    "External instead of in-tree NAT bridge build entry"
+  ],
+  "whole-current-source-tree-equivalence-claimed": false,
+  "newly-compiled-target-objects-loaded": false,
+  "physical-target-accessed": false,
+  "reference-id": "mc7510-current-core-native-software-replay.1",
+  "source-build-id": "mc7510-nft-core-lifetime-compile-20261129t200843z-8c54",
+  "source-manifest-sha256": "34dc22285feec4fa2a1c070eef55010f5e9a8f1a12033c63104df62ebc1dddc9",
+  "current-core-sha256": "62a804bca4b5f5fb3b5f23135a532d1287b61283102e45b9d005c372002da3ed",
+  "original-core-sha256": "ea27750a98a1b641e537eaec33a336a28446be2a77658ccd86b72dd1f2f5cc8b",
+  "staged-initramfs-sha256": "bc9a982e338fc3dd54b7151a0df2b5d1a2f191bf9632f620ea3dc7bd01d07d8b",
+  "only-replaced-member": "modules/nf_tables.ko",
+  "all-other-fixture-members-modes-and-original-inputs-preserved": true,
+  "original-fault-injection-set-and-init-retained": true,
+  "module-vermagic-and-dependencies-equal-original": true,
+  "candidate-module-staged": true,
+  "loading-scope": "Existing isolated software Linux fixture only; no signed target operation",
+  "missing-software-kernel-imports": [
+    "__stack_chk_fail",
+    "from_kgid_munged",
+    "from_kuid_munged",
+    "security_secctx_to_secid",
+    "security_secmark_refcount_dec",
+    "security_secmark_refcount_inc",
+    "security_secmark_relabel_packet",
+    "static_key_slow_dec",
+    "static_key_slow_inc"
+  ],
+  "guest-log-sha256": "5e03da28fff0826c321558dd3cfd32b9ada2badc7de04f3f118453c211798132",
+  "current-core-module-entry-executed": false,
+  "no-force-loading-or-feature-removal": true,
+  "original-signed-MC7510-kernel-and-current-core-cohort-unchanged": true,
+  "hardware-accessed": false,
+  "full-fw4-qualified": false,
+  "observed-date": "2026-11-29",
+  "work-packet": "B-PLAT-03 / current core lifetime software admission",
+  "evidence-class": "observed-rejected-software-fixture-load-not-a-target-failure",
+  "software-Linux-booted": true,
+  "current-core-load-rejected-before-entry": true,
+  "historical-acceptance": "Existing original fixture16-marker lifecycle/fault sweep accepted; native current core8c54 zero-warning compile/123 accounted target imports accepted separately",
+  "inference": "Minimal archived software kernel configuration does not supply these nine candidate-required exports; equal vermagic is insufficient for runtime compatibility",
+  "current-core-candidate-source-and-protections-unchanged": true,
+  "private-evidence-CAS": {
+    "id": "mc7510-offline-abi-continuation-v1",
+    "sha256": "517a1a74502843bcfe7a8d52ef56dc10f5eac556d6999e35f05c937facb145a8",
+    "bytes": 20264960,
+    "independently-NAS-read-back-and-hashed": true
+  },
+  "new-build-environment-created": false,
+  "frozen-E5-cohorts-changed": false,
+  "WED-resumed": false,
+  "original-default-replay-after-optional-staging-extension": {
+    "observed": "PASS",
+    "pass-markers": 16,
+    "fault-counts": [
+      "failures=71 optional_successes=0 finalize_allocations=0"
+    ],
+    "local-receipt": "/Users/dee_uk/SuperConsole/scratch/mc7510-existing-original-replay-after-staging-20261129/software-guest-replay.json",
+    "receipt-sha256": "d6d2aafb819742c8cabe1c999a2e7cd2e2fdf35db4df86c1da3c46cac3697928",
+    "new-default-replay-log-NAS-archived": false,
+    "historical-original-input-and-replay-CAS-retained": true
+  }
+}

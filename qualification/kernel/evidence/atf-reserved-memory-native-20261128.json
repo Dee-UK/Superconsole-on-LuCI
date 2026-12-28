@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packet": "B-HRD-01",
+  "evidence-class": "Observed native AArch64 object/API compilation; independently retrieved archive, ELF, diagnostic and caller model verification; full product cohorts not qualified",
+  "job": "e5-250ma-atf-memory-compile-20261128t103951z-90fa",
+  "source": {
+    "branch": "codex/rtl8189es-regulatory",
+    "commit": "0635f19407d97c91f20f8312d5e1ebc07c06997b",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+    },
+    "tree": "addaf7840c0da261cfb8486e7029cc7a0c3fbcb6"
+  },
+  "worker-definition-sha256": "f1f92776c7de568b40c1429026ab314a49cee5a0735e08ed39cbc3edaad40c7a",
+  "recipe-sha256": "3567f3bc9ff20fd5d7b97bc16df5df7092e3d824ce9eedc61a005533b2692d5b",
+  "archive": {
+    "artifacts": {
+      "BUILD-STATUS.txt": "96387ba11b9b92fdf6ff93413485b014a245de7d4f1061daecd0e7865c6286b9",
+      "atf-caller-model.json": "999592701a63c1b4ee2eb65464d3708f40e85680576dd2b28277711ad9e65d6c",
+      "atf-model.log": "def678c190b6cb35f6bb700e63ce43e497841b301a63f971169e204f81b20d3a",
+      "atf-native-qualification.json": "33212d64eca2dab081e054616a92071f2d3d8340e348f468706d7f3e352f284c",
+      "atf-source.json": "910f49dff4293520ae174e09a54d9b714875306baf7f70cdbfc7b8e90325842d",
+      "baseline-builtin.log": "afe5625d7ed03a014d5866605b185e7badc30d09a4a964470243d24c7d634a86",
+      "baseline-builtin.o": "45e83911b723467884b2bdc3a10eea0fd270b42fefba03a10090091df3fe006e",
+      "baseline-module.log": "ae52e2d009e97cb7de4380f13acfc6e24ca6c43c0a8412fd16b18a48c858ea41",
+      "baseline-module.o": "3f572286cc006f708f116fa02240a6fa46bb41a3f138fc36172fd9ed8d3d128d",
+      "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+      "kernel.config": "5b6a0a1189ea15b94eaf21559eb9e8476b62ee8569dc866f9fe76a40dde6edd3",
+      "native-builtin.log": "1c0bab0e2dc3052f43804f164a5a7633ec116ad08cdfb2548ba04bd7ce3f8f2f",
+      "native-builtin.o": "b66dd16a9323c91d54fe19629cbbb6379becee804eccfa745edeb430d099059d",
+      "native-module.log": "ae52e2d009e97cb7de4380f13acfc6e24ca6c43c0a8412fd16b18a48c858ea41",
+      "native-module.o": "75836e01b094545633b07a28d9ac84f8026a92f3b2605ed89fa1a3d326589c5d",
+      "prepare.log": "76cbf1b1f003c33d30d5b30205f74c08c5f71fb82ab80e081f2af940cfa6a113"
+    },
+    "build_id": "e5-250ma-atf-memory-compile-20261128t103951z-90fa",
+    "bytes": 332017,
+    "manifest_sha256": "33d3009c3beb72bbca1cc180ed784893a390e0f13952d381e56ef0925179708e",
+    "nas_host": "sc-archive",
+    "nas_path": "/srv/superconsole/releases/e5-250ma/e5-250ma-atf-memory-compile-20261128t103951z-90fa",
+    "schema": 1,
+    "target": "e5-250ma",
+    "transfer_mb_s": 0.2,
+    "transfer_seconds": 1.4,
+    "verified_at": 1795862426.058465,
+    "verified_by": "NAS sha256sum -c of every artifact plus manifest digest"
+  },
+  "artifacts-independently-retrieved": 16,
+  "qualification": {
+    "version": 1,
+    "scope": "MT6890 reference-context native ATF object/API gate; no complete E5/Y5 cohort or firmware qualification",
+    "source": "drivers/misc/mediatek/atf/atf_logger.c",
+    "before-sha256": "66917630d24f8f07fdc4cd78157d1d471bc931ae934bb9500d45df92f3a53cee",
+    "after-sha256": "585a3cf35cd8a01b6fd2c815a4f2f085bb482da445fa78d333590c3992471c0b",
+    "compiler-modes": {
+      "builtin": {
+        "baseline-warning-count": 0,
+        "native-warning-count": 0,
+        "new-or-increased-warnings": []
+      },
+      "module": {
+        "baseline-warning-count": 0,
+        "native-warning-count": 0,
+        "new-or-increased-warnings": []
+      }
+    },
+    "module-mode": "Kbuild object compilation with explicit -DMODULE; not a loadable-module ABI admission",
+    "full-kernel-link-qualified": false,
+    "both-device-cohorts-qualified": false,
+    "hardware-qualified": false
+  },
+  "source-preparation": {
+    "version": 1,
+    "stage": "atf-checked-memory-lifecycle-v1",
+    "source": "drivers/misc/mediatek/atf/atf_logger.c",
+    "before-sha256": "66917630d24f8f07fdc4cd78157d1d471bc931ae934bb9500d45df92f3a53cee",
+    "after-sha256": "585a3cf35cd8a01b6fd2c815a4f2f085bb482da445fa78d333590c3992471c0b",
+    "kconfig": {
+      "source": "drivers/misc/mediatek/atf/Kconfig",
+      "before-sha256": "5cd3bd7ceb2a2b8dfa58c8e0a45e028477b858abe3759c3f6a3d59ba3c84061c",
+      "after-sha256": "fb89c2af89f532797403b06ad3cddfbaf2e45a4991ee4bb735573b8613f2eedf"
+    },
+    "scope": "Opt-in subsequent MT6890 source; no frozen cohort modification",
+    "native-compiler-qualified": false,
+    "hardware-qualified": false
+  },
+  "actual-caller-model": {
+    "version": 1,
+    "status": "ATF_MEMORY_LIFECYCLE_MODELS_PASS",
+    "bounds-cases": 2783,
+    "bounds-and-overflow-mutations-rejected": true,
+    "actual-driver-callers-tested": true,
+    "actual-ring-copy-cases": 34816,
+    "actual-reference-generation-and-unmap-mutations-rejected": true,
+    "unknown-and-reapplied-source-refused": true,
+    "kconfig-before-write-and-symlink-guards-tested": true,
+    "source-before-sha256": "66917630d24f8f07fdc4cd78157d1d471bc931ae934bb9500d45df92f3a53cee",
+    "source-after-sha256": "585a3cf35cd8a01b6fd2c815a4f2f085bb482da445fa78d333590c3992471c0b",
+    "sanitizers": false,
+    "kernel-publication-mapping-and-wait-boundaries-simulated": true,
+    "native-compiler-qualified": false,
+    "hardware-qualified": false
+  },
+  "four-ARM64-relocatable-objects-independently-checked": true,
+  "warning-deltas-independently-recomputed": true,
+  "native-and-host-sanitizer-source-facts-agree": true,
+  "successful-workspace-auto-reclaimed": {
+    "at": 1795862428.661133,
+    "bytes": 1736962048,
+    "release_manifest_sha256": "33d3009c3beb72bbca1cc180ed784893a390e0f13952d381e56ef0925179708e",
+    "why": "after archive"
+  },
+  "full-E5-or-Y5-cohorts-qualified": false,
+  "frozen-E5-cohorts-changed": false,
+  "hardware-qualified": false
+}

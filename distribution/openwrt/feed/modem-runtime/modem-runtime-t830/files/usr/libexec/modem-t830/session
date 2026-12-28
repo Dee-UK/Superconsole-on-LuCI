@@ -1,0 +1,37 @@
+#!/bin/sh
+# T830 session helper adapter: the platform side of radiod's t830session interface
+# (docs/design/CELLULAR-SESSION-CONTRACT.md). It maps one fixed operation onto the session
+# and observer programs inside the T830 island, adds the request generation and the
+# unit firmware's MIPC library, and passes their JSON reply and exit status through unchanged.
+#
+#   session radio | radio-on | connect (APN on stdin) | observe CID | disconnect CID
+#
+# The workers are the owned superconsole-t830-helpers programs, visible read-only inside
+# the runtime root; the MIPC library is the unit firmware's. They run in the supervisor's
+# private mount namespace (island.sh).
+
+. /usr/libexec/modem-t830/island.sh
+LIB=/usr/lib/libmipc_msg.so
+S=$T830_WORKERS/t830-session
+O=$T830_WORKERS/t830-observer
+[ -x "$S" ] && [ -x "$O" ] && [ -f "$T830_ROOT$LIB" ] || { echo "owned session workers or the unit MIPC library unavailable" >&2; exit 1; }
+island_ready || exit 1
+
+# 40-99 characters of [0-9a-f:-]: boot id (32 hex) and 8 hex unique within the boot.
+gen() {
+	local up
+	up=$(cut -d' ' -f1 /proc/uptime | tr -d .)
+	printf '%s%04x%04x' "$(tr -d '-' < /proc/sys/kernel/random/boot_id)" $(($$ & 0xffff)) $((up & 0xffff))
+}
+
+cid() { case "$1" in [0-7]) echo "$1" ;; *) echo "invalid context" >&2; exit 2 ;; esac; }
+
+isl() { island_exec "$@"; }
+
+case "$1" in
+	radio|radio-on) [ $# = 1 ] || exit 2; isl "$S" --library "$LIB" --operation "$1" --generation "$(gen)" < /dev/null ;;
+	connect) [ $# = 1 ] || exit 2; isl "$S" --library "$LIB" --operation connect --generation "$(gen)" ;;
+	observe) [ $# = 2 ] || exit 2; c=$(cid "$2") || exit 2; isl "$O" --library "$LIB" --cid "$c" --timeout-ms 5000 < /dev/null ;;
+	disconnect) [ $# = 2 ] || exit 2; c=$(cid "$2") || exit 2; isl "$S" --library "$LIB" --operation disconnect --generation "$(gen)" --cid "$c" < /dev/null ;;
+	*) echo "usage: $0 radio|radio-on|connect|observe CID|disconnect CID" >&2; exit 2 ;;
+esac

@@ -1,0 +1,79 @@
+{
+ "schema": 1,
+ "record": "ER701 local distribution build receipt",
+ "recorded": "2026-12-06",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "classification": "observed (read from the build VM in this session); local development build, not a controller release",
+ "build": {
+  "host": "nsmith1979's local amd64 build VM (local kit er701-local-build-kit-v1 wrapper)",
+  "job": "er701-amd64-zrewezqc",
+  "source_commit": "a3b6d38e1e393d4bd9511d41359ec3f9c82d4987",
+  "spec_source_commit": "a3b6d38e1e393d4bd9511d41359ec3f9c82d4987",
+  "product_snapshot_sha256": "7cb200e808a7c882d204ffde8160ebed7b84d70ed894c4e802170562dd462372",
+  "recipe_sha256": "25c2737d04f2c78f2ca55038c0fbda179ecb1da4881d836112e38e0244b63545",
+  "host_image_id": "5816dfc6ab6970fa5574f26cbf8391fc31fa31d86ae33ca748a848e12f84c00e",
+  "exit_code": 0,
+  "profile": "devices/er701/distribution.toml",
+  "kernel_cohort": "er701-6.18.44-sc-integrated.1",
+  "module_release": "6.18.44-sc-mt6990.5"
+ },
+ "observed_checks": {
+  "capability_closure": "admitted (wifi and ui complete; 33 image modules, 307 built in)",
+  "image_manifest": "126 packages, 33 modules, 2 firmware files, 0 findings; modules byte-identical to the cohort",
+  "rootfs_nonroot_owners": "none",
+  "payload_provenance": "luci-theme-superconsole: 35 files, 0 differ"
+ },
+ "build_status": [
+  "Distribution mt6990/tplink_er701 built: root filesystem, packages, ImageBuilder, manifest",
+  "Every kernel module in the image is byte-identical to the admitted cohort; all files root-owned",
+  "No board container (cohort scope does not permit firmware assembly)",
+  "No hardware qualification; deployment not authorised"
+ ],
+ "artifacts": {
+  "openwrt-mt6990-generic-tplink_er701-squashfs-rootfs.squashfs": {
+   "sha256": "9dead083f51838196ab25880cbc05cd61f5b1c7c0ae3c32e7d2810f01e9d7a46",
+   "bytes": 5435952
+  },
+  "openwrt-mt6990-generic-tplink_er701.manifest": {
+   "sha256": "a0a94cade55396956277e26ce41b70cdd598b578bb1630d2ebdc7a89b607f3da",
+   "bytes": 4083
+  },
+  "packages.tar.zst": {
+   "sha256": "a4bd773b25328a0d7f77a2d038f6eb89f97da87ff463ace6a2233f663eec9544",
+   "bytes": 7063393
+  },
+  "openwrt-imagebuilder-mt6990-generic.Linux-x86_64.tar.zst": {
+   "sha256": "d643cb81b0f74dd5029f7a4bbde1715e9c75b58b4a3c74abce4ddb26a7a81371",
+   "bytes": 42964867
+  },
+  "image-manifest.json": {
+   "sha256": "9a388d0a1b5aa15bc269a9ba5c70aa8edc7e7a717c991b2c04356ca745cf8a4d"
+  },
+  "capability-closure.json": {
+   "sha256": "ad6a2ac5560f741113b42600fe3dfe6c105a57580679bfbb26df46ed159fae68"
+  },
+  "kernel-cohort-admission.json": {
+   "sha256": "8fd96f6a6b8334f4ac08af3d39ee0f201faf1a6bf8ad1fdbc313a7af10403b69"
+  },
+  "hardware-capabilities.json": {
+   "sha256": "a9d4bf74e2ee0c9cf3ef777918790232a6b50051d03e2c0271d7bc0f3fa6bbda"
+  },
+  "locks.json": {
+   "sha256": "066cb7bddde94213c6be41b7d96bbe4fe47def66d14dd5f05276f66435a9ddb9"
+  },
+  "openwrt.config": {
+   "sha256": "af5f8f0a7efe9489672a947d6b71a2ea9ee6bf531a53135697145239c2109212"
+  },
+  "toolchain-identity.txt": {
+   "sha256": "7387a00081bc8f7e9e90b52e6dffe5fcd7b658a3d43d532411f3edfaaa3f2c14"
+  },
+  "BUILD-STATUS.txt": {
+   "sha256": "a22dc081b7a19ec1c1b65ed5ae8bde94cc71936ad961eef6f9272598d3e7bbfd"
+  }
+ },
+ "artifacts_location": "build VM job artifacts directory; not published",
+ "not_claimed": [
+  "no boot image: firmware assembly not permitted for this cohort (native DSA firmware input requires cohort v3 runtime admission)",
+  "no hardware qualification; nothing flashed or booted; deployment not authorised"
+ ]
+}

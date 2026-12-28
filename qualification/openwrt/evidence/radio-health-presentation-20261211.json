@@ -1,0 +1,183 @@
+{
+ "schema": 1,
+ "date": "2026-12-11",
+ "scope": "Common presentation-only qualified radio health interpretation",
+ "source": "b2ea1b79, PR71 merged as 79e36165b0e3fab1c51ba6b4439e3434311fc0da",
+ "common_policy": "docs/design/07-PRODUCT-AND-RADIO-ARCHITECTURE.md#common-radio-health-interpretation--11-december-2026",
+ "observed_software": {
+  "focused_health_tests": "passed: thresholds, minimum sample, reset, boot/configuration, stale/future/unverifiable times, 64-bit deltas, missing data and partial coverage",
+  "existing_UI_checks": 289,
+  "architecture_findings": 0,
+  "no_new_RPC_service_or_polling": true
+ },
+ "native_builds": [
+  {
+   "job": "superconsole-radiod-package-20261210t235748z-321a",
+   "manifest_sha256": "5b2ccb90bc894c7f4d8da1105a41337e4675efc3221d65f099adff0cbfc740d2",
+   "independent_NAS_readback": true
+  },
+  {
+   "job": "luci-app-superconsole-package-20261211t000544z-d167",
+   "manifest_sha256": "7ef4e334474eec4f28713584b734b8632a81c6c3ccaca28337b1c97cea796622",
+   "independent_NAS_readback": true
+  },
+  {
+   "job": "superconsole-radiod-t750-y5-apk-20261211t000546z-add3",
+   "manifest_sha256": "772aae3724a940defc47df57829c06c64d556b2b09a389a17d5c21b0121d17c5",
+   "independent_NAS_readback": true
+  },
+  {
+   "job": "superconsole-apk-publication-sign-20261211t000916z-8885",
+   "manifest_sha256": "7b4b9751a6e31ec6222083429fbb4ee93361aca8ba74f8b79b347b0de0a5be22",
+   "independent_NAS_readback": true
+  }
+ ],
+ "Y5_observed": {
+  "packages": {
+   "UI": "0.6.3-r12",
+   "radiod_scan": "0.2.0-r38",
+   "backend_y5": "1.0.0-r13",
+   "core_unchanged": "0.2.0-r21"
+  },
+  "acceptance": {
+   "capabilities": {
+    "ok": true,
+    "platform": "MediaTek T750"
+   },
+   "sim": {
+    "ok": true,
+    "status": "READY",
+    "iccid_masked": true,
+    "imsi_masked": true
+   },
+   "connection": {
+    "ok": true,
+    "active_apn_reported": true,
+    "network_apn_reported": false,
+    "saved_apn_reported": false,
+    "authentication_reported": true,
+    "configured_protocol": null
+   },
+   "radio": {
+    "ok": true
+   },
+   "performance": {
+    "ok": true,
+    "reports": 4,
+    "unavailable": []
+   },
+   "health": {
+    "ok": true,
+    "reports": 9,
+    "unavailable": []
+   },
+   "wan": {
+    "up": true,
+    "device": "ccmni1",
+    "probe": "2/2"
+   },
+   "modem_ready": true,
+   "kernel_and_boot_unchanged": true,
+   "installed_shared_assets_match": true
+  },
+  "render": {
+   "actual_live_RPC_rendered": true,
+   "first_sample_neutral": true,
+   "plain_English_and_exact_details": true,
+   "no_background_polling": true,
+   "sim_masked": true,
+   "connection_active_APN_label": true
+  },
+  "interval": {
+   "seconds": 82,
+   "overall": "Overall radio health not yet established",
+   "tone": "neutral",
+   "explanation": "Radio configuration changed or is uncertain; start a new interval.",
+   "actual_configuration_change_refused": true,
+   "checks": [
+    {
+     "name": "LTE network access",
+     "tone": "neutral",
+     "label": "Not assessed"
+    },
+    {
+     "name": "NR network access",
+     "tone": "neutral",
+     "label": "Not assessed"
+    },
+    {
+     "name": "LTE handovers",
+     "tone": "neutral",
+     "label": "Not assessed"
+    },
+    {
+     "name": "NR handovers",
+     "tone": "neutral",
+     "label": "Not assessed"
+    },
+    {
+     "name": "LTE connection setup",
+     "tone": "neutral",
+     "label": "Not assessed"
+    },
+    {
+     "name": "NR connection setup",
+     "tone": "neutral",
+     "label": "Not assessed"
+    },
+    {
+     "name": "5G secondary group changes",
+     "tone": "neutral",
+     "label": "Not assessed"
+    },
+    {
+     "name": "LTE radio link stability",
+     "tone": "neutral",
+     "label": "Not assessed"
+    },
+    {
+     "name": "NR radio link stability",
+     "tone": "neutral",
+     "label": "Not assessed"
+    },
+    {
+     "name": "5G secondary connection stability",
+     "tone": "neutral",
+     "label": "Not assessed"
+    }
+   ],
+   "stale_policy_unit_verified": true
+  },
+  "no_browser_visual_claim": true,
+  "reservation_released": true,
+  "temporary_package_staging_removed": true,
+  "issue_receipt": "https://github.com/Dee-UK/superconsole/issues/3#issuecomment-7604999134"
+ },
+ "limits": [
+  "Initial product heuristics, not formal industry standards or statistical confidence guarantees",
+  "Unknown-lifetime counters and BLER remain neutral engineering data",
+  "Counter resets that overtake prior totals cannot be detected without a modem generation token",
+  "RAG does not rate throughput, modulation, carrier count or MIMO layers",
+  "No kernel, root, provisioning, WED or frozen cohort change"
+ ],
+ "MC7510_session_observed": {
+  "receipt": "https://github.com/Dee-UK/superconsole/issues/4#issuecomment-7605014887",
+  "release": "sc25-0.9.0-23-1bec19e1c0c7",
+  "known_good": true,
+  "previous_and_automatic_rollback": "r22",
+  "kernel_boot_root_unchanged": true,
+  "WAN_checks": "2/2 in both post-activation checks",
+  "health_reports": 9,
+  "performance_reports": 4,
+  "first_sample_neutral": true,
+  "second_interval_seconds": 80,
+  "qualified_checks_without_issues": 3,
+  "total_checks": 10,
+  "overall_neutral_for_incomplete_coverage": true,
+  "exact_counters_rendered": true,
+  "effective_signed_UI_and_radio_bytes_match": true,
+  "reservation_released": true,
+  "production_sealed_archive_sha256": "d95d3f5266923963b831e40ab7571771f863c454fa0284c72c4b040401f90f77",
+  "principal_independent_signature_and_NAS_readback": true
+ }
+}

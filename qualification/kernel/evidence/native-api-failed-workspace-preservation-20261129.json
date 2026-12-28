@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-29",
+  "evidence-class": "observed-complete-failed-workspace-preservation-before-named-release",
+  "proofs": {
+    "e5-250ma-cooling-failsafe-compile-20261129t181656z-e245": {
+      "version": 1,
+      "job": "e5-250ma-cooling-failsafe-compile-20261129t181656z-e245",
+      "observed-status": "failed",
+      "target": "e5-250ma",
+      "source": {
+        "branch": "codex/e5-ppe-dsa-readiness",
+        "commit": "a12dbaa13eb918fb06bf2c39f388cdd54b0a6c61",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+        },
+        "tree": "5f6662071980ede5242673ecde32dae78a668ad5"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 96053,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T215500Z",
+      "files": {
+        "e5-250ma-cooling-failsafe-compile-20261129t181656z-e245-console.log": {
+          "sha256": "4baebf499dcc48ca4d009032bbf0507026d0d60588e110a66e57bdfcb27b42d5",
+          "bytes": 994
+        },
+        "e5-250ma-cooling-failsafe-compile-20261129t181656z-e245-controller.tar.zst": {
+          "sha256": "f9317618506c45f9261f88d9a447000eff887a0a80af3d61c65404a3c1845e04",
+          "bytes": 8522
+        },
+        "e5-250ma-cooling-failsafe-compile-20261129t181656z-e245-guest.tar.zst": {
+          "sha256": "0cfd328f1412b4ed04b57c79a601befeceaa8d7ef0a972257f32a04d4b9e203e",
+          "bytes": 245624549
+        },
+        "e5-250ma-cooling-failsafe-compile-20261129t181656z-e245-inventory.json": {
+          "sha256": "ed4ffe756d1bf4e83ec68ec95c9f9ece4a11007e961a0cc5a8bf397f6012216e",
+          "bytes": 19565188
+        },
+        "e5-250ma-cooling-failsafe-compile-20261129t181656z-e245-SHA256SUMS": {
+          "sha256": "970a4a74de9a0ff8c419cffa6df71ac87e33ba5e04c1c3adbed65e27c938e1fc",
+          "bytes": 548
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Owner request 29 November to free VM space for Claude; existing controller clean only after recorded preservation review"
+    },
+    "er701-cooling-failsafe-compile-20261129t182633z-63d0": {
+      "version": 1,
+      "job": "er701-cooling-failsafe-compile-20261129t182633z-63d0",
+      "observed-status": "failed",
+      "target": "er701",
+      "source": {
+        "branch": "codex/e5-ppe-dsa-readiness",
+        "commit": "cd0051a3ba6c716b2799409ed543aa109829cbfa",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+        },
+        "tree": "fa68f89fa105ebe7501a23f052df111c420a546b"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 100240,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T215500Z",
+      "files": {
+        "er701-cooling-failsafe-compile-20261129t182633z-63d0-console.log": {
+          "sha256": "1be329943eb1a8eb417c5e08de41fcf05bcd6d2c2ec658678787635354445c11",
+          "bytes": 966
+        },
+        "er701-cooling-failsafe-compile-20261129t182633z-63d0-controller.tar.zst": {
+          "sha256": "229e5c0ad7b05a411bcf236463503560f5e5ddb87d8a86b77b39e684e1303edd",
+          "bytes": 6260
+        },
+        "er701-cooling-failsafe-compile-20261129t182633z-63d0-guest.tar.zst": {
+          "sha256": "22e5d2a26ed7830cf71437df912d6c65b5f32be767258fff952118ef5f250fe2",
+          "bytes": 240207318
+        },
+        "er701-cooling-failsafe-compile-20261129t182633z-63d0-inventory.json": {
+          "sha256": "d7a99fab8095e88ce31193567d7a5ffbeb1ab9ea1bcbe5ebb04ab96cbb2e24b4",
+          "bytes": 20464799
+        },
+        "er701-cooling-failsafe-compile-20261129t182633z-63d0-SHA256SUMS": {
+          "sha256": "90346e26c4d13cef42158d0278002994de5c41c33d09d87f800059740ef56053",
+          "bytes": 536
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Owner request 29 November to free VM space for Claude; existing controller clean only after recorded preservation review"
+    },
+    "mc7510-nft-module-assembly-20261129t191018z-ac45": {
+      "version": 1,
+      "job": "mc7510-nft-module-assembly-20261129t191018z-ac45",
+      "observed-status": "failed",
+      "target": "mc7510",
+      "source": {
+        "branch": "codex/e5-ppe-dsa-readiness",
+        "commit": "87438fcfe009ab0c7e74bb7ae471deb501542f69",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+        },
+        "tree": "0d5c5f0190247837960a624582b92ffb74610626"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 73664,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261129T215500Z",
+      "files": {
+        "mc7510-nft-module-assembly-20261129t191018z-ac45-console.log": {
+          "sha256": "09473fdc9e4d0ee130a6ac0e0455c9ab83b8d5ce4b8bfb20c877ab0a0d0cf565",
+          "bytes": 2396
+        },
+        "mc7510-nft-module-assembly-20261129t191018z-ac45-controller.tar.zst": {
+          "sha256": "585070a7740b0403ad5af9ef2aaf484fcf67ec7524d0b3641c1723e8a2ea854b",
+          "bytes": 4662
+        },
+        "mc7510-nft-module-assembly-20261129t191018z-ac45-guest.tar.zst": {
+          "sha256": "a0df4c0804521ac7f0f1f1272edc5eed9e2eed10564c5d4ca396d265ad2d5251",
+          "bytes": 217056229
+        },
+        "mc7510-nft-module-assembly-20261129t191018z-ac45-inventory.json": {
+          "sha256": "e390b75d2c32bfbf974fc6bf3afff63b2e13432edb3f12ebc807015264c66c03",
+          "bytes": 16748063
+        },
+        "mc7510-nft-module-assembly-20261129t191018z-ac45-SHA256SUMS": {
+          "sha256": "61ed8387836300743f7949bcb607fb2ccbe94ce1aaee54bce984674e29004df7",
+          "bytes": 520
+        }
+      },
+      "workspace-reclaimed": false,
+      "reclaim-authority": "Owner request 29 November to free VM space for Claude; existing controller clean only after recorded preservation review"
+    }
+  },
+  "release-decision": "Named normal controller cleanup authorized for these three superseded Codex diagnostic workspaces; all other failed, active, pinned, WED and frozen evidence unchanged",
+  "reason": "Unblock Claude firmware job2756, waiting for disk; cooling successors6cfb/c79f and normal MC7510 Kbuild8c54 qualified, unique failed contexts completely preserved",
+  "raw-device-or-frozen-artifacts-removed": false
+}

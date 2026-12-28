@@ -1,0 +1,83 @@
+
+#include <assert.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdbool.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <errno.h>
+#ifndef EUCLEAN
+#define EUCLEAN 117
+#endif
+typedef uint8_t u8; typedef uint32_t u32; typedef uint64_t u64;
+#define TEST_FIRST_ROW (0x229c0000U / 4096)
+struct nfi {int sector_spare_size;};
+struct nfi_base {struct nfi nfi; bool ecc_en,bad_mark_swap_en,randomize_en;
+ bool (*is_page_empty)(struct nfi_base *,u8 *,u8 *,int);};
+struct nand_base {struct nfi *nfi;};
+struct nand_ops {u32 row,col,len;u8 *data,*oob;int status;};
+struct nand_chip {void *nand;u32 page_size,sector_size,sector_spare_size,oob_size;
+ int (*read_page)(struct nand_chip *,struct nand_ops *,int);
+ int (*write_page)(struct nand_chip *,struct nand_ops *,int);u32 block_size;};
+struct nandx_desc {struct nand_chip *chip;bool ecc_en,multi_en;
+ int min_write_pages,ops_len,ops_current,mode;
+ struct {u64 total_size;int ecc_strength;} info;};
+#define nfi_to_base(p) ((struct nfi_base *)((char *)(p)-offsetof(struct nfi_base,nfi)))
+static struct nandx_desc state,*g_nandx=&state;
+static struct nfi_base nb;static struct nand_base nand;
+static struct nand_chip chip;
+static u8 cells[64][4352],data[64][4096],fdm[64][64];
+static struct nand_ops ops[64];
+static int reads,writes,allocs,alloc_fail,read_error,read_status_error,partial_read;
+static int write_error,write_status_error,write_fail_at;
+static bool original_filter(struct nfi_base *n,u8 *d,u8 *o,int s) {return true;}
+static void *test_alloc(size_t n) {if(alloc_fail)return NULL;void *p=malloc(n);if(p)allocs++;return p;}
+static void test_free(void *p) {if(p)allocs--;free(p);}
+#define mem_alloc(n,s) test_alloc((n)*(s))
+#define mem_free(p) test_free(p)
+static void *memchr_inv(const void *v,int c,size_t n) {
+ const u8 *b=v;for(size_t i=0;i<n;i++)if(b[i]!=(u8)c)return (void *)(b+i);return NULL;
+}
+static void queued_intact(void) {assert(state.ops_current==9&&state.mode==77);}
+static int readpage(struct nand_chip *c,struct nand_ops *o,int count) {
+ reads++;queued_intact();assert(count==1&&o->row>=TEST_FIRST_ROW&&o->row<TEST_FIRST_ROW+64&&o->len==4096&&o->oob==NULL);
+ assert(!state.ecc_en&&!nb.ecc_en&&!nb.bad_mark_swap_en);
+ assert(!nb.is_page_empty(&nb,o->data,NULL,8));
+ if(read_error)return read_error;
+ if(read_status_error){o->status=read_status_error;return 0;}
+ memcpy(o->data,cells[o->row-TEST_FIRST_ROW],partial_read?16:4352);return 0;
+}
+/* The model programs main/FDM/parity with bitwise AND, like physical NAND.
+ * Payload parity below is a test tag, not a BCH implementation. The real all-FF
+ * BCH mask is retained; byte-exact BCH is verified separately on hardware.
+ */
+static int writepage(struct nand_chip *c,struct nand_ops *o,int count) {
+ static const u8 pff[21]={0x4d,0x0c,0xc1,0xc3,0xfc,0x8e,0xf8,0xa9,0x7a,0x7b,0x34,
+  0x3c,0x5e,0x61,0x35,0x89,0xbc,0xa8,0x2e,0x07,0xe1};
+ writes++;queued_intact();assert(count==1&&o->row>=TEST_FIRST_ROW&&o->row<TEST_FIRST_ROW+64);
+ assert(state.ecc_en&&nb.ecc_en&&nb.bad_mark_swap_en&&nb.is_page_empty==original_filter);
+ if(writes==write_fail_at){o->status=write_status_error;return write_error;}
+ int row=o->row-TEST_FIRST_ROW;
+ for(int s=0;s<8;s++) {
+  bool blank=true;unsigned sum=0;
+  for(int i=0;i<512;i++){u8 v=o->data[s*512+i];blank&=v==255;sum+=v;cells[row][s*544+i]&=v;}
+  for(int i=0;i<8;i++){u8 v=o->oob[s*8+i];blank&=v==255;sum+=v;cells[row][s*544+512+i]&=v;}
+  for(int i=0;i<21;i++)cells[row][s*544+520+i]&=blank?pff[i]:(u8)(sum+s+i*17+0xa5);
+ }
+ o->status=0xe0;return 0;
+}
+static void reset_fixture(void) {
+ assert(allocs==0);memset(cells,255,sizeof(cells));memset(data,255,sizeof(data));memset(fdm,255,sizeof(fdm));
+ reads=writes=alloc_fail=read_error=read_status_error=partial_read=0;
+ write_error=write_status_error=write_fail_at=0;
+ nb=(struct nfi_base){.nfi={32},.ecc_en=true,.bad_mark_swap_en=true,.is_page_empty=original_filter};
+ nand.nfi=&nb.nfi;chip=(struct nand_chip){&nand,4096,512,32,64,readpage,writepage};
+ state=(struct nandx_desc){.chip=&chip,.ecc_en=true,.min_write_pages=1,.ops_len=64,
+  .ops_current=9,.mode=77,.info={1024ULL*1024*1024,12}};
+ for(int i=0;i<64;i++)ops[i]=(struct nand_ops){TEST_FIRST_ROW+i,0,4096,data[i],fdm[i],0};
+}
+static bool restored(void) {
+ return state.ecc_en&&nb.ecc_en&&nb.bad_mark_swap_en&&nb.is_page_empty==original_filter&&
+  state.ops_current==9&&state.mode==77&&allocs==0;
+}

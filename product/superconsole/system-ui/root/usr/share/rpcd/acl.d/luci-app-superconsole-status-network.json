@@ -1,0 +1,15 @@
+{
+  "luci-app-superconsole-status-network-read": {
+    "description": "Read live native network and public DHCP status",
+    "read": {
+      "ubus": {
+        "superconsole.overview": [
+          "get_status"
+        ],
+        "network.interface": [
+          "dump"
+        ]
+      }
+    }
+  }
+}

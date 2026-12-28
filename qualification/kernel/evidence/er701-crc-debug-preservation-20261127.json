@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "job": "er701-common-kernel-20261127t165547z-4e45",
+  "entries": 111451,
+  "all-archive-members-verified": true,
+  "guest-state-unchanged-after-cache": true,
+  "scope": "Exact engineering source/debug state, not a product/firmware input",
+  "files": {
+    "er701-crc-engineering.json": {
+      "sha256": "5eebff95a8a234957e6c3e0b0366f0d4f63ae0a8e79a14f14bc4283bd49ca342",
+      "bytes": 19153169
+    },
+    "er701-crc-engineering.tar.zst": {
+      "sha256": "1892149d1e6625f5d91ec51d5043212ca07391fd5b394b098a4c489127bfa5bc",
+      "bytes": 470734733
+    }
+  },
+  "observed-date": "2026-11-27",
+  "source-commit": "2dc464b3731abc7587c2bed0644a2f752160a3ad",
+  "independent-nas-sha256-verification": true,
+  "cache-cas-id": "er701-crc-engineering-state-v1",
+  "inventory-cas-id": "er701-crc-engineering-inventory-v1",
+  "preserved-paths": [
+    "work/source/linux",
+    "work/output",
+    "work/product-bootstrap.cpio"
+  ],
+  "omitted-generated-link": "output/source -> /work/source/linux",
+  "remaining-workspace-coverage": "Other inputs pinned in immutable job CAS and release outputs independently archived; current common-source compiler original retained",
+  "release-condition": "Official unpin after this repository commit; controller independent NAS re-verification remains authoritative",
+  "failed-or-active-workspaces-affected": false
+}

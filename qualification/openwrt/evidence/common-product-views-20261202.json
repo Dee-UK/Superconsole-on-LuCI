@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "observed-date": "2026-12-02",
+  "packet": "B-UI-01 / B-UI-02",
+  "package": "luci-app-superconsole-heritage",
+  "version": "0.3.2-r1",
+  "architecture": "aarch64_generic",
+  "implementation-commit": "18400fe",
+  "build-definition-commit": "5e2e82869e4ec7d4a387ae21280f514a4db9f2a2",
+  "job": "openwrt-25.12.6-apks-e5-20261202t011241z-3a83",
+  "source-input": {
+    "id": "superconsole-package-source-18400fe",
+    "sha256": "affe8c5543cda41e28ed69bd56eed5c1402fe09130e2477f026b999210401c32",
+    "tracked-composition-files": 437
+  },
+  "ui-tests": {
+    "shared-overview": 58,
+    "existing-ui": 247,
+    "desktop-pixels": 1440,
+    "mobile-pixels": 600,
+    "synthetic-browser-layout": "PASS; visually inspected"
+  },
+  "native-APK": {
+    "sha256": "55fcf6be3fcaebf6fe75d1876599f62eed164134f9b5510a5c383b7e32a72abf",
+    "runtime-dependencies": [
+      "libc",
+      "libubus-lua>=0",
+      "libuci-lua>=0",
+      "lua>=0",
+      "luci-base>=0",
+      "luci-lib-jsonc>=0",
+      "luci-lib-nixio>=0",
+      "luci-lua-runtime>=0"
+    ],
+    "changed-source-module-hashes-exact": 5
+  },
+  "NAS-readback": {
+    "manifest-sha256": "589ae78e9184f19954d78cb12bb5ead5b4b3eaf0f9ed25b5d2b975b67e59da31",
+    "all-artifacts-independently-read-and-hashed": true,
+    "root-and-native-generated-nested-sums-verified": true,
+    "artifacts": {
+      "apks/luci-app-superconsole-heritage-0.3.2-r1.adbdump.txt": "2a545bef8fe69b067cb4cc0817be285b805e49242b699f039797ab0adfe1dad4",
+      "apks/luci-app-superconsole-heritage-0.3.2-r1.apk": "55fcf6be3fcaebf6fe75d1876599f62eed164134f9b5510a5c383b7e32a72abf",
+      "feeds-install.log": "a6f73c2f981f01ce5409fc9acd78526e17799cd8799efa1017b7975d49b4178f",
+      "feeds-update.log": "34f805844c26daaccf620b65bc08c77bdebae964a657ae5f6dab147fba1b2087",
+      "luci-app-superconsole-heritage.log.gz": "808df8f827ff93b13ac68cae3b5b26a592997aa69db817fdd8275c08ffcf50d6",
+      "sdk.config": "acccfdfa0bc961a8283f529b92c6cd131d9a78b9ef6454901a1ca2490d2e76aa"
+    }
+  },
+  "workspace": {
+    "reclaimed": true,
+    "bytes": 4302262272,
+    "reason": "after archive"
+  },
+  "qualification": "Source, native compilation/metadata and synthetic browser fixture only; no installation, package transaction or live device/browser qualification",
+  "frozen-cohorts": "unchanged",
+  "WED": "parked"
+}

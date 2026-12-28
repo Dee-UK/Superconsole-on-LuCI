@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "observed-date": "2026-12-02",
+  "job": "e5-250ma-native-rgb-kernel-20261202t140130z-e477",
+  "status": "succeeded",
+  "native-artifacts-independently-NAS-readback": 77,
+  "canonical-artifacts-independently-NAS-readback": 91,
+  "selected-unique-debug": {
+    "id": "e5-rgb1-selected-native-debug-20261202",
+    "sha256": "85e7fef9431f68bcb63883635fb95a2395fde286b6dd10301e47883933e827a2",
+    "bytes": 18842139,
+    "independent-full-NAS-readback": true,
+    "complete-compiler-tree-archived": false
+  },
+  "reason": "Exact native ELF/bootstrap/source proofs and pinned reproduction inputs preserved; no unpreserved or incremental compiler state",
+  "controller-reclamation": {
+    "cleaned": 1796222280.09637,
+    "reclaimed": {
+      "at": 1796222280.09637,
+      "bytes": 4031336448,
+      "release_manifest_sha256": "b9d4946ed90c88bb760d5bbb91187dade05f978d7ba081c365b795d15efe88af",
+      "why": "scbuild clean"
+    }
+  },
+  "complete-compiler-tree-archived": false,
+  "shared-caches-active-jobs-frozen-releases-and-WED-unchanged": true
+}

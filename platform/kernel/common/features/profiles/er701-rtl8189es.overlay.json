@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "base-profile-sha256": "6d95018aef8dbfc654fb23b9e9c3e8fa0f02ccbd6ddf8f61d0c6b73f65f40e58",
+  "features": {
+    "wireless-rtl8189es": {
+      "selection": "selected",
+      "alpha-required": true,
+      "reason": "Independent native SDIO software candidate for historically identified 2.4-GHz 1x1 RTL8188E/RTL8189ES; actual board and RF qualification remain separate."
+    }
+  }
+}

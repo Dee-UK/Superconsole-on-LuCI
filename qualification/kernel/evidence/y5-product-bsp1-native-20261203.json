@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "observed-date": "2026-12-03",
+  "job": "y5-210mu-product-bsp-kernel-20261203t122039z-f406",
+  "source-commit": "a70657f1e6beff695f4aa6e83d4337c414927de7",
+  "common-source-main-integration": "a092dc0ff2280aaf6fc1fa5641fcede605d887c3",
+  "archive-manifest-sha256": "01a523aa25531eaa15200bca83157172902eca8503a15de76223b3f985b4dbbf",
+  "native-artifacts": 100,
+  "independent-native-NAS-readback": true,
+  "cohort": {
+    "cohort": "y5-6.12.112-sc-product-bsp.1",
+    "sha256": "55156f63521d2e28c6740dde4aa29f246d047f0bebbab31090370ddbda47b813",
+    "bytes": 14807040,
+    "canonical-artifacts": 103,
+    "independent-NAS-readback": true
+  },
+  "debug": {
+    "id": "y5-product-bsp1-native-debug-v1",
+    "sha256": "f4bf98efb1962fff66c527d616f09be4e11f10bef9b8fc5476101d8beae8ebf6",
+    "bytes": 10284114,
+    "format": "tar.zst",
+    "private": true,
+    "job": "y5-210mu-product-bsp-kernel-20261203t122039z-f406",
+    "full-ELF-member": "vmlinux",
+    "full-ELF-sha256": "a386b12d73a3c4a0fbc30548407d7aa60bab0c3f3f6a4c7f325c360b1ddf4845",
+    "bootstrap-member": "product-bootstrap.cpio",
+    "embedded-bootstrap-member": "initramfs_inc_data",
+    "independently-NAS-verified": true
+  },
+  "module-count": 50,
+  "CRC-imports-matching": 2267,
+  "compiler-diagnostics": {
+    "schema": 1,
+    "profile": "y5-210mu",
+    "observed-warning-count": 414,
+    "observed-signature-count": 406,
+    "new-or-increased": [],
+    "removed-or-decreased": [],
+    "passed": true,
+    "scope": "compiler diagnostics only; inherited warnings are not correctness acceptance"
+  },
+  "kernel-identity": {
+    "version": 1,
+    "kernel-image-sha256": "eb504fdb053ef7ea174352874a2e42121a130a766eb09e3dcb27959104ebe518",
+    "vmlinux-sha256": "a386b12d73a3c4a0fbc30548407d7aa60bab0c3f3f6a4c7f325c360b1ddf4845",
+    "gnu-build-id": "5fa81c2680bd5cf620d28f790da0dbba5a12a33b",
+    "notes-sha256": "0695915ac01a40e1c70f7fcd68550fe3c9b7714d38ee88829d239a75c23ef562",
+    "notes-bytes": 84,
+    "runtime-interface": "/sys/kernel/notes",
+    "runtime-check": "sha256sum of the complete notes file",
+    "bootstrap-sha256": "077d8af5a17b09109961c2cb1f9d95c8ded90f44eefe84dd68c479b63cd92cb8",
+    "embedded-bootstrap-sha256": "19518be2a2d3afe110fb3220b183b67a903ee5c4176fa9feb06c88161070f17e",
+    "bootstrap-compression": "zstd",
+    "bootstrap-exactly-carried-by-image": true,
+    "hardware-qualified": false,
+    "deployment-authorised": false
+  },
+  "source-product-initialization-postimages": 17,
+  "minimum-MMC-runtime-postimage": "d6ee7bdab3746bfc2828dc0aca9625548748b228034bc97b9328a44ca9e022ce",
+  "final-DT-sha256": "9492ba5bf64f0200d6b8613f2348772a670c57d4dd072605ec14466abb592f07",
+  "bootargs-append-linked-string-count": 1,
+  "early-root-layout": "Native dev, console character5:1 and root; root-owned, 0755/0600/0700; no init",
+  "native-PPE": {
+    "version": 1,
+    "native-provider-full-kernel-link": true,
+    "source-variant": "composed-common-static-direct-phy",
+    "host-stat-layout-version": 1,
+    "legacy-hnat-xt-wed-excluded": true,
+    "resource-builtin-initcall": "4s",
+    "linked-initcall-order": {
+      "network": {
+        "address": "0xffffffc08115366c",
+        "symbol": "__initcall__kmod_dev__1589_12428_net_dev_init4"
+      },
+      "resources": {
+        "address": "0xffffffc0811536a0",
+        "symbol": "__initcall__kmod_mtk_ppe_resources__683_328_mtk_ppe_resources_init4s"
+      },
+      "ethernet": {
+        "address": "0xffffffc0811539ac",
+        "symbol": "__initcall__kmod_mtk_eth_soc__1045_7115_mtk_driver_init6"
+      }
+    },
+    "hardware-qualified": false,
+    "deployment-authorised": false
+  },
+  "prior-failed-or-cancelled-workspaces-compactly-preserved-and-reclaimed": true,
+  "frozen-cohorts-changed": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

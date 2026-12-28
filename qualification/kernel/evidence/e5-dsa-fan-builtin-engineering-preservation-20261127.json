@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "job": "e5-250ma-dsa-e5-20261127t182209z-7153",
+  "entries": 107121,
+  "all-archive-members-verified": true,
+  "guest-state-unchanged-after-cache": true,
+  "scope": "Exact engineering source/debug state, not a product/firmware input",
+  "files": {
+    "e5-dsa-fan-builtin-engineering.json": {
+      "sha256": "12a64dcc0b61f58303a0a337707742f12c8708ba25d2593267dbd25cae92db06",
+      "bytes": 18364312
+    },
+    "e5-dsa-fan-builtin-engineering.tar.zst": {
+      "sha256": "a9a0535fa36f81a71ce9d300fa8a87daae349de4bee794f82fce196978963996",
+      "bytes": 330876667
+    }
+  },
+  "observed-date": "2026-11-27",
+  "source-commit": "0f6e80deb875266b2d2f7d4e09e7703566991f67",
+  "independent-nas-sha256-verification": true,
+  "cache-cas-id": "e5-dsa-fan-builtin-engineering-state-v1",
+  "inventory-cas-id": "e5-dsa-fan-builtin-engineering-inventory-v1",
+  "preserved-paths": [
+    "work/source/linux",
+    "work/output",
+    "work/product-bootstrap.cpio"
+  ],
+  "omitted-generated-link": "output/source -> /work/source/linux",
+  "remaining-workspace-coverage": "All other inputs in immutable job CAS; native release artifacts/DT/receipts remain archived; current Alpha and DSA.4 source/debug originals stay pinned",
+  "release-condition": "Official controller unpin after this repository record; independent archive re-verification mandatory",
+  "failed-or-active-workspaces-affected": false
+}

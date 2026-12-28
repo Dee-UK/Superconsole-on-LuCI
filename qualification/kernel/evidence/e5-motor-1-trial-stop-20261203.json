@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "device": "e5-250ma",
+  "cohort": "e5-6.12.112-sc-motor.1",
+  "date": "2026-12-03",
+  "status": "hardware-trial-stopped-on-modem-exception; no motion qualified",
+  "authority": "Owner approved bounded motor.1 installation/two supervised power cycles and at most one positive electrical half-step at10000us; stop on assertion or unobservable movement",
+  "observed": {
+    "installation": "Existing agent/control/installer; admitted rootfs_a and boot_a read back exactly; four LK records verified; stock boot_b unchanged",
+    "kernel-notes-sha256": "4e47245e54e03c2011a519b2a5b1095eae2b35961a3656a65f248c3711d631f0",
+    "persistent-overlay": "UBIFS mounted; basic management available",
+    "motor-probe": "native gpio-phase-stepper bound; root-owned0600 misc node",
+    "pins": "controller offsets81/82/4/5 claimed as phase outputs, GPIO mode0, output0; no conflicting mux owner observed",
+    "fan": "pwm77 observed; owner confirms fans fine",
+    "native-start-count": 1,
+    "ready-uptime-seconds": 50.532443,
+    "exception-uptime-seconds": 164.499022,
+    "exception-signature": "modem L1/RF ucnt assertion, line798; distinct from previous filesystem assertion",
+    "observer-stop": "native_exception; existing runtime stop returned0; final administrative_stop, vendor runtime absent",
+    "motor-phases-after-stop": "all four output low",
+    "motion-commands-issued": 0,
+    "operator-INFO-ioctl-exercised": false,
+    "WAN-qualified": false,
+    "SSH": "First-boot public host key differed from restored expectation; exact kernel and public key independently read over trusted UART before strict SSH pin update; cause unresolved"
+  },
+  "owner-reported": {
+    "lights": "ring red; front button static red",
+    "fan-policy": "Fan operation confirmed; do not request routine physical reconfirmation absent a telemetry or observed-behaviour concern"
+  },
+  "inference": {
+    "red-indication": "consistent with administratively stopped radio; does not diagnose motor hardware",
+    "assertion-cause": "not established; no claim of motor causality"
+  },
+  "unverified": [
+    "fitted power stage",
+    "physical movement",
+    "mechanical direction",
+    "travel/end stops",
+    "measured position",
+    "motor timing under load",
+    "modem assertion cause",
+    "SIM/registration/WAN on this cold boot"
+  ],
+  "stop-disposition": "Radio held stopped; no retry/reset or motion. Candidate A remains installed and management available; agreed RGB.1 fallback retained. Existing rollback available, not yet performed.",
+  "backup-policy": "No additional full-root backup; use existing verified RGB.1 boot/root and signed working runtime. Superseded backups deleted under owner PR32; candidate not promoted to high water mark.",
+  "frozen-cohorts-changed": false,
+  "WED-resumed": false,
+  "PPE-or-WiFi-traffic-tested": false,
+  "historical-reference": "e5-motor-1-freeze-20261203.json",
+  "raw-evidence": "Private operator receipt/logs retained outside Git; no raw device data or proprietary input published"
+}

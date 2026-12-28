@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: T830 downlink no longer stalls; 5-minute watch with speed tests held (about 2.77 million received packets, about 3.7 GB) after the native MED owner include was brought to the current branch version",
+ "recorded": "2026-12-07",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "supersedes_inference_in": "qualification/kernel/evidence/er701-product1-t830-rx-stall-20261207.json (that record's 'receive buffers not returned' inference was wrong; the AP buffer path was fully drained)",
+ "classification": {
+  "observed": "slot-B trip 20:56-21:04: product-modem-stage, -start, -connect, product-ppe-look, product-modem-watch, product-modem-status outputs; local diagnostic kernel 6.18.44-sc-mt6990.5 built from b2212668 with receipt med-owner-update.json",
+  "inference": "the stall was the MED SSR1 host-info ring filling: the sealed 28 Nov MT6990 source embedded the native owner include from 818c9095 (zero-offset register bank, corrected for both families in 3059493e on 30 Nov) and that include also withheld the slot when the owner could not read a hint; with the corrected bank and slot return the ring no longer fills",
+  "not_claimed": ["which of the two changes (bank correction or slot return) is sufficient on its own", "hardware offload (no PPE instance is initialised in this kernel; no flowtable configured)", "release or cohort qualification (GCC 14.3.0 diagnostic kernel)", "the laptop speed-test figures (not recorded by the router)"]
+ },
+ "source": {
+  "branch_commit": "b2212668",
+  "sealed_medmcu_helper_c": {"before": "fcfc2024c4e2dc906cdf583daacea04c12cd8fd77b3d6d601b3845673e96ab11", "after": "acb8c9b11d00fdbb942002f08b95c4a24705ac86c409a0263bedecf3e77021b7", "replaced_include_from": "818c9095", "owner_include": "ce10778dd558a3451ac88737e6ab4d89329e49668536d2a0220907cf8738d508"},
+  "owner_checks": "check_med_owner.py --soc mt6990 against the sealed tree: PASS (VM, 7 Dec 20:03)"
+ },
+ "observed": {
+  "watch": "15 samples over 318 s: ping, HTTP fetch and DNS ok in every sample; largest sample ccmni1 rx +580680 KiB in about 21 s (about 230 Mbit/s averaged over the interval); 'WATCH: link held for 5 minutes'",
+  "kernel_counters_after": "ER701_RX_COUNTS msg=pd=2774702, software=2774696, drop=6, hook=0, nohook=0, dispatch_err=0; DL q0 pit rd/wr/rel equal and advancing (wrapped many times)",
+  "previous_limit": "5,749 packets in each of two earlier trips with the 818c9095 include",
+  "unaffected": "md1:4, vendor daemons running, session reported by the modem (cid 1, interface 1), fw4 trial rules present, ping via ccmni1 0% loss",
+  "ppe": "no PPE debugfs entries and no PPE kernel log lines; flowtables empty"
+ },
+ "open": ["lock: mt6990 transformed medmcu_helper.c 'after' hash in med-owner-source.lock.json; mt6890 hashes need the principal's reference tree", "PPE instance initialisation in the MT6990 ethernet driver before any offload trial", "modem runtime as a supervised package; T830 radio provider"]
+}

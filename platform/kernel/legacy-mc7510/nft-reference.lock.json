@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "kernel-image-sha256": "7887dc8ee7d423085672f55d349c0b698462b4224be31620e5d0b819e1fa50f7",
+  "vermagic": "5.4.238 SMP mod_unload aarch64",
+  "core": {
+    "name": "nf_tables",
+    "sha256": "ef9d76077f3e30ab5f39738b23de84579ae61d09d72557a9a193be953db87b32",
+    "bytes": 6401408,
+    "depends": "nfnetlink",
+    "historical-acceptance": "15 November: exact empty-core load/ordinary unload and separate dormant table/regular-chain transactions; no rules, packet hooks, NAT or fw4 activation"
+  },
+  "provider": {
+    "name": "nfnetlink",
+    "sha256": "996ac19a546a16c75c66624cbeae1d371e852137efb4c2d295ef19eab15f4121",
+    "depends": "",
+    "bytes": 13312
+  },
+  "new-module-admission": false,
+  "full-fw4-qualified": false,
+  "kernel-replacement": false,
+  "hardware-access-authorised": false
+}

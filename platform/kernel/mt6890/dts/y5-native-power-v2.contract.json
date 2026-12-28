@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "input-sha256": "59bb60e998b254ea20bc8898e57792cf39c26abe70b2a54acca95f8b4ec07c25",
+  "require": [
+    {
+      "node": "/clkao/bring-up-pd-sgmii_1_top",
+      "property": "power-domains",
+      "value-hex": "000000100000000a"
+    },
+    {
+      "node": "/clkao/bring-up-pd-sgmii_1_top",
+      "property": "compatible",
+      "value-hex": "6d6564696174656b2c7363707379732d6272696e672d757000"
+    }
+  ],
+  "delete": [],
+  "set": [
+    {
+      "node": "/clkao/bring-up-pd-sgmii_1_top",
+      "property": "power-domains",
+      "value-hex": "0000001000000010"
+    }
+  ],
+  "forbid-embedded-unit-identity": true,
+  "create-nodes": [
+    {
+      "node": "/clkao/bring-up-pd-msdc",
+      "properties": [
+        {
+          "property": "compatible",
+          "value-hex": "6d6564696174656b2c7363707379732d6272696e672d757000"
+        },
+        {
+          "property": "power-domains",
+          "value-hex": "000000100000000a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "scope": "Additional exact successful compiler duplicates only; original cleanup receipt remains unchanged",
+  "released-after-pushed-record": "f0e4dc9",
+  "jobs": [
+    {
+      "job": "er701-rtl8189es-kernel-20261128t104907z-975d",
+      "reclaimed": {
+        "at": 1795865935.478026,
+        "bytes": 2892890112,
+        "release_manifest_sha256": "8ea877e16a138638876b8e934bb355d5ac4a8b77938a8b4fc944bc5eb5e6aabc",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "e5-250ma-memory-kernel-20261128t110231z-c230",
+      "reclaimed": {
+        "at": 1795865948.3129768,
+        "bytes": 4016701440,
+        "release_manifest_sha256": "b84b7e54e05ee89e30fae4be5a42ffd91a288814a77a4d7ae5891f0839f38ed4",
+        "why": "scbuild clean"
+      }
+    },
+    {
+      "job": "y5-210mu-memory-kernel-20261128t110242z-b1f3",
+      "reclaimed": {
+        "at": 1795865961.8239691,
+        "bytes": 3975925760,
+        "release_manifest_sha256": "f1a4e359b1ddf95b8e1e73d9ca30f6923732da15e01fb553ba8921236afaf6f6",
+        "why": "scbuild clean"
+      }
+    }
+  ],
+  "additional-bytes-reclaimed": 10885517312,
+  "earlier-ten-workspaces-bytes": 36768342016,
+  "total-explicit-successful-kernel-cleanup-bytes": 47653859328
+}

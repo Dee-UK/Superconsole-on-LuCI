@@ -1,0 +1,27 @@
+#!/bin/sh
+# Retained vendor HNAT. Only the bound-entry count leaves this process.
+# No settings or firewall operations, and no inference about bytes or direction.
+available() { command -v hwnat >/dev/null && [ -c /dev/hwnat0 ]; }
+case "$1" in
+capabilities)
+	if available; then
+		echo '{"features":{"acceleration":{"state":"supported"}}}'
+	else
+		echo '{"features":{"acceleration":{"state":"temporarily_unavailable","reason":"hnat_unavailable"}}}'
+	fi ;;
+status)
+	# The vendor lists one row per direction. Require a complete, successful
+	# listing before treating an empty table as a measured zero.
+	count=$(available && { hwnat -g 2>/dev/null || echo FAILED; } | awk '
+		/^IPv[46]_[A-Z0-9_]+=\([0-9]+\)[0-9]+ :/ { rows++ }
+		/^Total Entry Count = [0-9]+[[:space:]]*$/ { total=$5; totals++ }
+		/^FAILED$/ { failed=1 }
+		END { if (!failed && totals==1 && total+0==rows+0) print rows+0 }')
+	case "$count" in
+		'') echo '{"error":"Hardware flow count unavailable"}'; exit 0 ;;
+		0) state=idle ;;
+		*) state=bound ;;
+	esac
+	printf '{"engine":"legacy-hnat","state":"%s","flows":{"active":%s}}\n' "$state" "$count" ;;
+*) exit 2 ;;
+esac

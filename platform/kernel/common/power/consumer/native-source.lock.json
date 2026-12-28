@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "owned-source": {
+    "native-prefix.inc": "8fa83ac10fe40f45065af1f8e7064639416799040045829458399fa2d4e1d96a",
+    "lifecycle.inc": "08b87d6d5f68c59736214c128e186fe7d0689ac7db91ee9bc81459b631162442",
+    "native-suffix.inc": "4314c6a8957eefc2ce2a9d829c06cf8bff2212483b5af47b4a722bb7869f5f49"
+  },
+  "generated-source-sha256": "4f9005a5e2b3d40ed7a61ec57ea9fda044e9cca3a838ac531c9ee66ee95dab48",
+  "families": {
+    "mt6890": {
+      "drivers/pmdomain/mediatek/Makefile": "9300a4da6379df7b9bc01c6f47d38c54208b63bf72a8864256063987998517dd",
+      "drivers/pmdomain/mediatek/Kconfig": "e98bbd6234119733c7f8cf78ac6a47dcbdb1b1752e64714f912d273a4dd5e93a"
+    },
+    "mt6990": {
+      "drivers/pmdomain/mediatek/Makefile": "99be02b94c35fd04b30826877b94a6fd5a3a910a9729a7c0d4c313f87701429f",
+      "drivers/pmdomain/mediatek/Kconfig": "a2595596d4922d40b42b9efadf6a35f907eaa1c7646dc7f6c873cdb374c221f9"
+    }
+  },
+  "scope": "One owned native Linux genpd consumer and common lifecycle for both modern kernels; no board policy or raw register ownership"
+}

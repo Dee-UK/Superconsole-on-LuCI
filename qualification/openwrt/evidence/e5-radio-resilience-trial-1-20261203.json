@@ -1,0 +1,88 @@
+{
+  "same-kernel-and-boot": true,
+  "protected-configuration-and-trust-unchanged": true,
+  "protected-files": 9,
+  "seven-selected-versions-installed": true,
+  "actual-native-starts": 3,
+  "native-start-lines": [
+    "[91681.379519] [ccci1/fsm]md_state change from 1 to 2",
+    "[91704.114799] [ccci1/fsm]md_state change from 1 to 2",
+    "[91747.469747] [ccci1/fsm]md_state change from 1 to 2"
+  ],
+  "recovery-result": "failed to reach READY; stopped existing runtime at owner limit",
+  "final-runtime": "disabled",
+  "final-SIM-observation": "unknown; runtime never READY",
+  "supervisor-starts": 1,
+  "radiod-automatic-recovery-attempts": 0,
+  "kernel-or-router-reboot": false,
+  "motor-operation": false,
+  "schema": 1,
+  "observed-date": "2026-12-03",
+  "owner-approved-operations": "Exact signed update, normal service restarts and recovery with at most three attempts",
+  "signed-update-manifest": "devices/e5-250ma/radio-resilience-update.1.json",
+  "signing-job": "superconsole-apk-publication-sign-20261203t150341z-5004",
+  "native-package-signatures-verified-on-device": true,
+  "transaction": {
+    "before-package-count": 166,
+    "after-package-count": 169,
+    "upgraded": {
+      "superconsole-radiod": "0.2.0-r9",
+      "superconsole-core": "0.2.0-r11",
+      "superconsole-cellular-netifd": "1.2.0-r5",
+      "modem-runtime-rg500l": "1.0.0-r4"
+    },
+    "added": {
+      "ip-full": "6.18.0-r2",
+      "libbpf1": "1.6.2-r1",
+      "libelf1": "0.192-r1"
+    },
+    "normal-scripts-executed": true,
+    "ip-alternative-native": true
+  },
+  "new-exception": {
+    "file": "mcu/service/hif/ncccisrv/ccci_fs/src/ccci_fs.c",
+    "line": 1307,
+    "parameters": [
+      "0xffff100e",
+      "0xffff1001",
+      "0x00000000"
+    ],
+    "first-failure-trigger": "unestablished; distinct from prior LTE-scheduler assertion"
+  },
+  "subsequent-lifecycle": {
+    "FS-status-thread-exited-on-MD_STOP": true,
+    "FS-port-close-uptime": 91704.092768,
+    "vendor-MD-restart-uptime": 91704.114799,
+    "supervisor-waited-for-READY-without-critical-child-check": true,
+    "later-handshake-failure-causality": "missing FSD is observed and a dependency gap; does not explain first FS assertion"
+  },
+  "post-stop": {
+    "native-and-RPC-health": "disabled / administrative_stop, attempts0, SIM unknown",
+    "radio-status": "temporarily_unavailable; no SDK state manufactured",
+    "ring-pixels-off": 27,
+    "front-indicator": "native red timer1000/1000ms; white off",
+    "fan-PWM": 77,
+    "overlay-free-KiB": 14588,
+    "same-kernel-and-boot": true,
+    "existing-WAN-error": "pre-update blocked NO_APN retained; no successful bearer claimed"
+  },
+  "SIM-inventory": "Owner reports phone SIM in E5; Y5 retains its separate SIM. E5 SDK SIM state remains unknown because runtime never READY.",
+  "private-evidence": {
+    "cas-id": "e5-radio-resilience-trial-1-private-evidence",
+    "sha256": "8de42d4dc4526a039b479b0dced41bec4a5c2c1b099bc92541f484cc12f99056",
+    "bytes": 1443840,
+    "raw-logs-in-Git": false,
+    "credential-backup": "owner-only local; excluded from NAS evidence"
+  },
+  "WED-parked": true,
+  "frozen-cohorts-changed": false,
+  "hardware-qualification": {
+    "signed-update": "pass",
+    "native-GATED-start-admission": "pass; reached HS1/HS2",
+    "runtime-recovery": "fail; never READY",
+    "radiod-automatic-recovery": "not exercised; vendor internal starts consumed trial limit",
+    "SIM-hotplug-session-restoration": "not qualified",
+    "cellular-traffic": "not run"
+  },
+  "next-work": "Owner-directed joint complete T750 runtime reconciliation against E5 persistent94 and Y5 r43; no speculative kernel build or further device start."
+}

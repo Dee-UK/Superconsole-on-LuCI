@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "record": "er701-product1-sim-slot-switch-20261208",
+  "device": "ER701 (nsmith1979's unit), slot B product image",
+  "branch": "nsmith1979/er701-bringup",
+  "commits": [
+    "57ab1792",
+    "8d821c31",
+    "2ca07cf7",
+    "be5e877e",
+    "4f9aaac7",
+    "95eb7812",
+    "4ed947bb"
+  ],
+  "radiod_sha256_prefix": "b532ee9ec35b3695",
+  "status": "observed",
+  "observed": {
+    "date": "2026-12-08T06:15Z",
+    "path": "ubus superconsole.sim set_slot (the Cellular WAN page's Use SIM button) -> core releases wan -> provider mediatek-t830 set_sim_slot via radio-control (AT+ESIMMAP) -> verified readback -> per-slot APN profile applied, netifd reloaded -> wan up",
+    "sim2": {
+      "set_slot": "verified",
+      "wan_up_after_s": 5,
+      "internet": true,
+      "helper_input": "profile-v2 with PAP login (password masked in the record)",
+      "profile_validation": "all true"
+    },
+    "sim1_return": {
+      "set_slot": "verified",
+      "internet_back_after_s": 5
+    }
+  },
+  "defects_found_and_fixed": [
+    "ucode regex literal containing \\x00 raised a syntax error at call time (profile save failed, ubus code 9)",
+    "t830session sent only the APN and advertised no authentication",
+    "a 0.0.0.0 DNS server from Vodafone UK was passed on (now dropped)",
+    "failure reason was discarded (helper error word and diagnostic now kept and logged)",
+    "BusyBox tr has no [:print:] class (log sanitising)",
+    "netifd connected with its loaded configuration after the profile was committed (now reloaded)"
+  ],
+  "not_qualified": [
+    "persistence across reboot of the selected slot",
+    "SIM switch while roaming",
+    "CHAP-only networks",
+    "APK packaging (bring-up overlay install)"
+  ],
+  "inference": "releasing the interface before the switch is kept as good practice; the decisive fix was the netifd reload"
+}

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "observed-date": "2026-12-03",
+  "job": "y5-210mu-product-phy-board-20261203t125715z-442f",
+  "source-commit": "898f61fb56dde7733555d6268bc13c67457fb1fd",
+  "archive-manifest-sha256": "78461293a24ce716b5437a78037c6477eff99014bb08167b24acb3af09ab07e0",
+  "native-artifacts": 15,
+  "all-independent-NAS-readback": true,
+  "canonical-cohort": {
+    "cohort": "y5-6.12.112-sc-product-bsp.2",
+    "sha256": "ff32ad72718a26adf01db325138d5d8dbd0eaff16dd7badf291bbf71ce75b98f",
+    "bytes": 15042560,
+    "canonical-artifacts": 117,
+    "independent-NAS-readback": true
+  },
+  "compiled-origin-job": "y5-210mu-product-bsp-kernel-20261203t122039z-f406",
+  "full-kernel-rebuilt": false,
+  "compiled-payloads-byte-identical": [
+    "Image.gz",
+    "kernel.config",
+    "kernel.release",
+    "Module.symvers",
+    "modules.tar.gz",
+    "module-cohort.json",
+    "modules.builtin",
+    "modules.builtin.modinfo",
+    "modules.order",
+    "System.map",
+    "kernel.notes",
+    "bootstrap.cpio",
+    "bootstrap.embedded"
+  ],
+  "old-C22-DT-rejected": true,
+  "native-mdio-prerequisites": {
+    "version": 1,
+    "mac": "/ethernet@15100000/mac@0",
+    "phy": "/ethernet@15100000/mdio-bus/eth-phy@1",
+    "interface": "2500base-x",
+    "transport": "c45",
+    "mdio-address": 1,
+    "linked-provider-prerequisites": [
+      "e5_rtl8221_match_driver",
+      "e5_rtl8221_probe",
+      "rtl822x_c45_get_features"
+    ],
+    "scope": "Declared transport/topology and compiled prerequisites; actual MDIO IDs, driver selection and advertisement require hardware",
+    "runtime-binding-proven": false,
+    "hardware-qualified": false,
+    "dtb-sha256": "7763d9b6d9837046d27d28a0eaafef76690bc57b73f3ee7ad0739a1cc0326869",
+    "contract-sha256": "a96a280d5a0c2ad56e39aab1b93477bd07e65f8a6da9c64c4d2a47fc35ec75ed",
+    "config-sha256": "3d11fb68250a82b150e5af2b1a0d1188aa30be413c2b2dc841e5a64f21d2a01c",
+    "system-map-sha256": "51ac1940ba2d57c6a2ae8b83fbdd788d51e03a35e5fa7ed24c6bef104526c5ff"
+  },
+  "board-change": {
+    "version": 1,
+    "input-sha256": "9492ba5bf64f0200d6b8613f2348772a670c57d4dd072605ec14466abb592f07",
+    "contract-sha256": "9f1f1b9666c3b33f6a0bd0a2197037c9f9d4601b63c591915de4caa9d3fb9d3e",
+    "dtc-sha256": "42fc034f79d926b9a054db43bff19c53a4aa70db5ae15ad447f3b080ab808511",
+    "output-sha256": "7763d9b6d9837046d27d28a0eaafef76690bc57b73f3ee7ad0739a1cc0326869",
+    "semantic-check": "Only declarative property operations; all other properties, nodes and reservation entries preserved",
+    "embedded-unit-macs-serials-eeprom": false,
+    "firmware-ready": false,
+    "hardware-qualified": false,
+    "deployment-authorised": false
+  },
+  "preserved-read-only-software-gates": [
+    "Native power links",
+    "Linked native MMC OF table",
+    "LK exact root seed and early config",
+    "SSPM framed memory",
+    "Kernel/notes/embedded bootstrap identity"
+  ],
+  "workspace-auto-reclaimed": true,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

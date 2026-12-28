@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+umask 077
+sdk=usr/lib/e5-radio/e5-modem-compat/lib
+cd /
+sha256sum -c usr/share/superconsole/FILES.sha256 >/dev/null
+d=/etc/superconsole
+mkdir -p "$d" /data/superconsole-radio
+chmod 700 "$d" /data/superconsole-radio
+tmp=$(mktemp "$d/radio.XXXXXX")
+printf 'SUPERCONSOLE_RADIO_V1\nenabled=1\nlibrary_validated=1\nhardware_accepted=1\nabi=e5-qlril-c751236f\nlibrary_sha256=%s\nworker_sha256=%s\n' \
+    "$(sha256sum "$sdk/libqlril.so" | cut -d' ' -f1)" \
+    "$(sha256sum usr/libexec/superconsole/radio-snapshot | cut -d' ' -f1)" > "$tmp"
+mv "$tmp" "$d/radio-capability"
+rm -f /tmp/luci-indexcache /tmp/luci-indexcache.*.json
+/etc/init.d/rpcd reload

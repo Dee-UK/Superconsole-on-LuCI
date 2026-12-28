@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "import": "IMP-0031",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "90f2b7efb36dc09915b825044436cfbfb2b066a1",
+  "byte_identical": false,
+  "purpose": "Recover/replay the existing software-only Linux fixture and bound source-stage alignment without new target kernel, modules, VM or build environment",
+  "files": [
+    {
+      "source_path": "device/mc7510-nft-compat/run_namespace54.py",
+      "source_blob": "3bdbad7b0602adfae32ec57329b6f2b240e673f3",
+      "source_sha256": "850dad7d7e5d37cb0ae3511b860ca3a2f37f235c1b2c51affcf3cff1f798899c",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/packet/software-guest.lock.json",
+      "sha256": "9e1f8464b7ee92eed6690e2112d5d31852912d697c0af9028f7df16360a447fa",
+      "mode": "100644",
+      "transformation": "Recover exact unchanged guest parameters, source pins and sixteen pass/fault markers; no build or device operations imported."
+    },
+    {
+      "source_path": "device/mc7510-nft-compat/private-namespace54.patch",
+      "source_blob": "4cf76f8d72f9a873369d7a130f5adc385632e4a7",
+      "source_sha256": "f2d5f62c278e7d4dbc429c43822f7a1cd2662b26f316b5ddc85e415fed26a291",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/packet/software-guest.py",
+      "sha256": "5659ee3bcb300e4a0c428934a7ed5074f7c21e59b18a105143856bb9776b04ef",
+      "mode": "100644",
+      "transformation": "Recover only exact namespace comment and in-tree bridge Makefile entry for bounded representation comparisons; no generic source stripping."
+    },
+    {
+      "source_path": "device/mc7510-nft-compat/nft54_guest.c",
+      "source_blob": "871c74502e74de8f0677c16360470d110e8879aa",
+      "source_sha256": "b02da61fa5fa17c1d7b76dd62757a5b96d62cf51c2bfb4773452e0d1d3e5ce16",
+      "dest_path": "platform/kernel/legacy-mc7510/nft/packet/software-guest.lock.json",
+      "sha256": "9e1f8464b7ee92eed6690e2112d5d31852912d697c0af9028f7df16360a447fa",
+      "mode": "100644",
+      "transformation": "Pin reviewed original test init source identity for archived guest provenance; no source or compiled init is substituted."
+    }
+  ]
+}

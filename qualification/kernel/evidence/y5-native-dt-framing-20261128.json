@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "scope": "Supplemental framing/source/layout verification of unchanged native.2 payloads; old cohort remains unchanged and not admitted for firmware assembly",
+  "source-cohort": "y5-6.12.112-sc-native.2",
+  "source-cohort-cas-sha256": "184fd6032fbc8b8d86c59caa3176db429533e952d67b355dd4ca9eb2ec76009e",
+  "native-DT-sha256": "59bb60e998b254ea20bc8898e57792cf39c26abe70b2a54acca95f8b4ec07c25",
+  "native-DT-table-sha256": "b5b9855d263fead54eb50219a1c74d117068f8d13f31be02c739c91a70477c11",
+  "native-DT-payload-preserved-exactly": true,
+  "framed-SSPM-and-all-reservation-geometry-pass": true,
+  "producer-tool-sha256": "585001b9fb3194a04c3a68ede7611e0ca10d7ef76a5a22270ff7332beeb1de58",
+  "independently-observed-installed-framing": "y5-build8-boot-framing-20261128.json",
+  "old-cohort-or-frozen-E5-modified": false,
+  "boot-image-assembled": false,
+  "signature-verified": false,
+  "firmware-assembly-admitted": false,
+  "hardware-qualified": false
+}

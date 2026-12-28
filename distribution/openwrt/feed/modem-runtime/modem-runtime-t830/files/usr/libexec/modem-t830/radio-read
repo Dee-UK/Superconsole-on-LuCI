@@ -1,0 +1,28 @@
+#!/bin/sh
+# T830 radio reader adapter: the platform side of the mediatek-t830 radio provider's
+# reader interface (providers/t830/README.md, B-RAD-02). One query name per call; the
+# frame goes to stdout unchanged, diagnostics to stderr, nonzero exit invalidates it.
+# Reads are serialised (one modem request at a time) and run in the runtime root inside
+# the supervisor's namespace, through the owned workers (superconsole-t830-helpers).
+#
+#   radio-read serving|channels|carriers|measurements|paths|operator|observe_*
+#   (observe_*: the provider's fixed Performance and Health & Events reads, served by the
+#   same owned AT worker; the names are the worker's own fixed table.)
+
+. /usr/libexec/modem-t830/island.sh
+[ $# = 1 ] || { echo "usage: $0 QUERY" >&2; exit 2; }
+case "$1" in
+	serving|channels|carriers|paths|operator) P=$T830_WORKERS/t830-radio-at; A=$1 ;;
+	observe_lte_rate|observe_nr_rate|observe_rlc|observe_grants|\
+	observe_lte_rach|observe_nr_rach|observe_lte_handover|observe_nr_handover|\
+	observe_lte_rrc|observe_nr_rrc|observe_scg|observe_lte_bler|observe_nr_bler)
+		P=$T830_WORKERS/t830-radio-at; A=$1 ;;
+	measurements) P=$T830_WORKERS/t830-measurements; A= ;;
+	*) echo "unknown query" >&2; exit 2 ;;
+esac
+[ -x "$P" ] || { echo "owned radio worker not installed" >&2; exit 1; }
+island_ready || exit 1
+exec 9>"$RT/radio-read.lock"
+# BusyBox flock has no timeout option; the provider's 6-s deadline bounds the wait.
+flock 9 || { echo "read lock unavailable" >&2; exit 1; }
+island_exec "$P" $A < /dev/null

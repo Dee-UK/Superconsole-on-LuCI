@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "id": "ql:1",
+ "state": "connected",
+ "interface": "ccmni0",
+ "ipv4": {
+  "address": "198.51.100.2",
+  "prefix_length": 28,
+  "gateway": "198.51.100.1"
+ },
+ "dns": [
+  "192.0.2.53"
+ ],
+ "apn": "internet",
+ "apn_from_sim": true,
+ "status_source": "cached"
+}

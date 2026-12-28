@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packet": "B-KRN-20",
+  "evidence-class": "Observed owned source import/renaming and actual C sanitizer/encoder tests; no new hardware acceptance",
+  "provenance": "provenance/IMP-0016-rtl8189es-calibration-core.json",
+  "wire-format-version": 1,
+  "historical-wire-magic-preserved": "ER701CAL",
+  "profile-bytes": 128,
+  "physical-rf-paths": 1,
+  "channel-table-entries": 14,
+  "actual-c-decoder-hal-tests": 2,
+  "asan-ubsan": true,
+  "additional-admission-contract-tests": 3,
+  "duplicate-rf-field-ambiguity-refused": true,
+  "individual-unit-data-in-git": false,
+  "partition-or-otp-writer": false,
+  "native-driver-hook-integrated": false,
+  "firmware-assembly-admitted": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

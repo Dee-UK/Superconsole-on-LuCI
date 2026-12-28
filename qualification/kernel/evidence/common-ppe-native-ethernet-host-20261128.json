@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "work-packets": [
+    "B-PPE-02",
+    "B-PPE-04",
+    "B-PPE-05"
+  ],
+  "observed": [
+    {
+      "job": "e5-250ma-ppe-eth-host-compile-20261128t030710z-707b",
+      "source": {
+        "branch": "codex/e5-native-ppe",
+        "commit": "6b23a5a7d35b3f677b0fa25838fccc391adc98d3",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "a8de5c40a70f16b126127875a165dd5f3c0f02a7"
+      },
+      "inputs": [
+        {
+          "dest": "source",
+          "id": "e5-kernel94-inputs",
+          "sha256": "344f0ae78d044307050a6fb4a2964086fbab4670df9f076b35ce447b9d027afb",
+          "size": 331702456,
+          "unpack": "tar.gz"
+        },
+        {
+          "dest": "recipe",
+          "id": "kernel-ppe-native-eth-tools-v1",
+          "sha256": "5ba24f4ca2ed19f455744208bb519531dad513ab65f0af86bcf4dbfffe1e441a",
+          "size": 8826880,
+          "unpack": "tar"
+        }
+      ],
+      "artifact-count": 48,
+      "archive-manifest-sha256": "b57485d09ecc09e54d2572198c6fcb9957c16dba26387bea72a38d316df7a0e3",
+      "independently-retrieved-and-hashed": true,
+      "compiler-proof": {
+        "version": 1,
+        "contract": "native-ethernet-host-v1",
+        "native-ethernet-host-and-core-objects": true,
+        "baseline-warning-count": 15,
+        "native-warning-count": 15,
+        "new-or-increased-warnings": [],
+        "built-in-resource-initcall": "4s",
+        "built-in-host-owner": true,
+        "native-ft-entrypoint-relocation": true,
+        "lifecycle-relocations": true,
+        "legacy-hnat-xt-wed-excluded": true,
+        "full-kernel-link-qualified": false,
+        "hardware-qualified": false
+      },
+      "diagnostics-contract-present": false
+    },
+    {
+      "job": "er701-ppe-eth-host-compile-20261128t030943z-e3b0",
+      "source": {
+        "branch": "codex/e5-native-ppe",
+        "commit": "b42a2c83bc10a7ea3695b809a2328ecac4f1ac72",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "f96173405e2593331e4c7b3b5b9049d461dd774a"
+      },
+      "inputs": [
+        {
+          "dest": "source",
+          "id": "mt6990-common-source-v1",
+          "sha256": "ffc28b2cd9f95d972f03e48d2143395cde534637fe5b3f7168dce56c13d7b084",
+          "size": 191288970,
+          "unpack": "tar.zst"
+        },
+        {
+          "dest": "source/artifacts/verified-kernel3",
+          "id": "er701-kernel3-original-config-v1",
+          "name": "kernel.config",
+          "sha256": "7dc203381674814c246f3775e03b897b40cea094865df28b9e901ec12ed2aff5",
+          "size": 165351,
+          "unpack": "none"
+        },
+        {
+          "dest": "recipe",
+          "id": "kernel-ppe-native-eth-tools-v2",
+          "sha256": "08974faadb2357524964e5a0d476880811bf1a4f7cb7017f9331bbf1a2a51a67",
+          "size": 8826880,
+          "unpack": "tar"
+        }
+      ],
+      "artifact-count": 48,
+      "archive-manifest-sha256": "e6e69156392392f8d71c51f3cbaa0ea5ab1c88173cf65a102644134c46840603",
+      "independently-retrieved-and-hashed": true,
+      "compiler-proof": {
+        "version": 1,
+        "contract": "native-ethernet-host-v1",
+        "native-ethernet-host-and-core-objects": true,
+        "baseline-warning-count": 0,
+        "native-warning-count": 0,
+        "new-or-increased-warnings": [],
+        "built-in-resource-initcall": "4s",
+        "built-in-host-owner": true,
+        "native-ft-entrypoint-relocation": true,
+        "lifecycle-relocations": true,
+        "legacy-hnat-xt-wed-excluded": true,
+        "full-kernel-link-qualified": false,
+        "hardware-qualified": false
+      },
+      "diagnostics-contract-present": false
+    },
+    {
+      "job": "e5-250ma-ppe-eth-host-compile-20261128t031510z-5783",
+      "source": {
+        "branch": "codex/e5-native-ppe",
+        "commit": "bd888647e3accb92f74f7875095fe9d5aed60137",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "6b7ce20fedff1a13947db3b9108afbe6de3846cb"
+      },
+      "inputs": [
+        {
+          "dest": "source",
+          "id": "e5-kernel94-inputs",
+          "sha256": "344f0ae78d044307050a6fb4a2964086fbab4670df9f076b35ce447b9d027afb",
+          "size": 331702456,
+          "unpack": "tar.gz"
+        },
+        {
+          "dest": "recipe",
+          "id": "kernel-ppe-native-eth-tools-v3",
+          "sha256": "5f10d7d095e1ad1992fc9943a46cd665eefaefaac3d2374f762b6bc90a06c63a",
+          "size": 8857600,
+          "unpack": "tar"
+        }
+      ],
+      "artifact-count": 48,
+      "archive-manifest-sha256": "094e05378965384d9d1e1080dc5141ae87c14c9ceecdd81e1491da5ace0d65ff",
+      "independently-retrieved-and-hashed": true,
+      "compiler-proof": {
+        "version": 1,
+        "contract": "native-ethernet-host-v1",
+        "native-ethernet-host-and-core-objects": true,
+        "baseline-warning-count": 15,
+        "native-warning-count": 15,
+        "new-or-increased-warnings": [],
+        "built-in-resource-initcall": "4s",
+        "built-in-host-owner": true,
+        "native-ft-entrypoint-relocation": true,
+        "lifecycle-relocations": true,
+        "legacy-hnat-xt-wed-excluded": true,
+        "full-kernel-link-qualified": false,
+        "hardware-qualified": false
+      },
+      "diagnostics-contract-present": true
+    },
+    {
+      "job": "er701-ppe-eth-host-compile-20261128t031518z-0702",
+      "source": {
+        "branch": "codex/e5-native-ppe",
+        "commit": "bd888647e3accb92f74f7875095fe9d5aed60137",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "6b7ce20fedff1a13947db3b9108afbe6de3846cb"
+      },
+      "inputs": [
+        {
+          "dest": "source",
+          "id": "mt6990-common-source-v1",
+          "sha256": "ffc28b2cd9f95d972f03e48d2143395cde534637fe5b3f7168dce56c13d7b084",
+          "size": 191288970,
+          "unpack": "tar.zst"
+        },
+        {
+          "dest": "source/artifacts/verified-kernel3",
+          "id": "er701-kernel3-original-config-v1",
+          "name": "kernel.config",
+          "sha256": "7dc203381674814c246f3775e03b897b40cea094865df28b9e901ec12ed2aff5",
+          "size": 165351,
+          "unpack": "none"
+        },
+        {
+          "dest": "recipe",
+          "id": "kernel-ppe-native-eth-tools-v3",
+          "sha256": "5f10d7d095e1ad1992fc9943a46cd665eefaefaac3d2374f762b6bc90a06c63a",
+          "size": 8857600,
+          "unpack": "tar"
+        }
+      ],
+      "artifact-count": 48,
+      "archive-manifest-sha256": "600ec70742e0ccfc3efdcad7c054bba487c8da7fb629c2ab9a65aa00d0fe8e5c",
+      "independently-retrieved-and-hashed": true,
+      "compiler-proof": {
+        "version": 1,
+        "contract": "native-ethernet-host-v1",
+        "native-ethernet-host-and-core-objects": true,
+        "baseline-warning-count": 0,
+        "native-warning-count": 0,
+        "new-or-increased-warnings": [],
+        "built-in-resource-initcall": "4s",
+        "built-in-host-owner": true,
+        "native-ft-entrypoint-relocation": true,
+        "lifecycle-relocations": true,
+        "legacy-hnat-xt-wed-excluded": true,
+        "full-kernel-link-qualified": false,
+        "hardware-qualified": false
+      },
+      "diagnostics-contract-present": true
+    },
+    {
+      "job": "e5-250ma-ppe-eth-host-checks-20261128t031521z-af41",
+      "source": {
+        "branch": "codex/e5-native-ppe",
+        "commit": "bd888647e3accb92f74f7875095fe9d5aed60137",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "6b7ce20fedff1a13947db3b9108afbe6de3846cb"
+      },
+      "inputs": [
+        {
+          "dest": "reference",
+          "id": "e5-kernel94-inputs",
+          "sha256": "344f0ae78d044307050a6fb4a2964086fbab4670df9f076b35ce447b9d027afb",
+          "size": 331702456,
+          "unpack": "tar.gz"
+        },
+        {
+          "dest": "recipe",
+          "id": "kernel-ppe-native-eth-tools-v3",
+          "sha256": "5f10d7d095e1ad1992fc9943a46cd665eefaefaac3d2374f762b6bc90a06c63a",
+          "size": 8857600,
+          "unpack": "tar"
+        }
+      ],
+      "artifact-count": 6,
+      "archive-manifest-sha256": "95a7f333c8c4faabee078bd45fdbfb1c3923090399add52045f6a2ce2e721346",
+      "independently-retrieved-and-hashed": true,
+      "actual-source-output": {
+        "native-ethernet-adapter-tests.txt": [
+          "PASS: 3190 actual native Ethernet adapter scenarios; SoC host layout 0; explicit register/driver models, no hardware",
+          "PASS: 3190 actual native Ethernet adapter scenarios; SoC host layout 1; explicit register/driver models, no hardware"
+        ],
+        "native-ethernet-manager-tests.txt": [
+          "PASS: 44 actual native Ethernet manager scenarios; registration unwind, withdrawal/revocation, cached diagnostics and stop/put; explicit boundary models, no hardware",
+          "PASS: lost retained-endpoint identity, hardware-TC bypass and listener-drain lock mutations rejected"
+        ],
+        "native-flow-status-tests.txt": [
+          "PASS: 580 actual flow-engine/parser scenarios; both profiles, native NAT requests, leases/refs, duplicate/block/session refusal, counters, limit, pause and permanent quarantine; boundary models, no hardware",
+          "PASS: lost lease lifetime, omitted invalidation and omitted quarantine mutations rejected"
+        ],
+        "native-ft-status-tests.txt": [
+          "PASS: 32 actual native-FT frontend scenarios, native block helpers, grant revocation and pthread callback drain; engine boundary model, no hardware",
+          "PASS: stale grants, missing release revocation, wrong native setup type and omitted callback drain mutations rejected"
+        ],
+        "native-resource-tests.txt": [
+          "PASS: 1146 cases; actual resource manager, callback/host ownership, module/device refs, allocation failures, netdev flush, pthread drain/exclusive quiesce and built-in permanent quarantine; ASan/UBSan model, no hardware",
+          "PASS: 1146 cases; actual resource manager, callback/host ownership, module/device refs, allocation failures, netdev flush, pthread drain/exclusive quiesce and built-in permanent quarantine; ASan/UBSan model, no hardware",
+          "PASS: negative control rejects skipped unregister flush during provider draining",
+          "PASS: lost quarantine exclusivity and late owner-callback mutations rejected",
+          "PASS: late built-in initialization and pre-notifier reservation mutations rejected"
+        ]
+      }
+    }
+  ],
+  "failed-protected-workspaces": [
+    {
+      "job": "er701-ppe-eth-host-compile-20261128t030717z-0203",
+      "cause": "Kconfig admission: baseline invisible WED def_bool remained y and modular NF_CONNTRACK constrained flowtable; corrected by selectable WED with same default plus explicit built-in conntrack/NAT dependencies",
+      "no-cleanup-authorised": true
+    }
+  ],
+  "product-source-preparation": {
+    "observed": "All six exact native preparation stages passed against a read-only copy of 21 dependency files from preserved Alpha.2 source workspace 1743",
+    "variant": "composed-common-swconfig",
+    "private-fixture": "ppe-product-prepare",
+    "reference-workspace-modified": false
+  },
+  "full-kernel-build": {
+    "job": "e5-250ma-ppe-trial-20261128t031920z-39a7",
+    "status-at-recording": "running",
+    "not-yet-qualified": true
+  },
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "frozen-alpha-cohorts-changed": false
+}

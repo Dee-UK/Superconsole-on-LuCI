@@ -1,0 +1,61 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://superconsole.invalid/api/v3/device-profile.schema.json",
+ "title": "SuperConsole device profile (/etc/superconsole/device.json)",
+ "description": "Declarative configuration installed by superconsole-device-<id>. Selects exactly one radio provider compiled into superconsole-radiod. Contains no executable logic.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "provider"
+ ],
+ "properties": {
+  "schema": {
+   "const": 1
+  },
+  "provider": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9.-]*$",
+   "description": "Provider identifier. superconsole-radiod refuses a provider it does not contain; the common contract names no device or vendor."
+  },
+  "platform": {
+   "type": "string",
+   "pattern": "^[a-z0-9-]+$"
+  },
+  "description": {
+   "type": "string"
+  },
+  "connection": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9.-]*$",
+   "description": "Cellular connection backend compiled into superconsole-radiod (cellular-session v1). Optional; absent means the device has no cellular data session managed by radiod. Additive in schema 1."
+  },
+  "antenna": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "steps_per_degree",
+    "wind_back_degrees",
+    "sweep_degrees"
+   ],
+   "description": "Motorised antenna moved through the kernel stepper driver. Degrees are commanded, not measured; there is no position sensor. Optional; absent means the device has none. Additive in schema 1.",
+   "properties": {
+    "steps_per_degree": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 1000
+    },
+    "wind_back_degrees": {
+     "type": "integer",
+     "minimum": 30,
+     "maximum": 360
+    },
+    "sweep_degrees": {
+     "type": "integer",
+     "minimum": 30,
+     "maximum": 360
+    }
+   }
+  }
+ }
+}

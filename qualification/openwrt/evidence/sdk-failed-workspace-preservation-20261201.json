@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "observed-date": "2026-12-01",
+  "evidence-class": "observed-complete-failed-SDK-workspace-private-NAS-preservation",
+  "owner-authorisation": "Owner explicitly approved private NAS backup after earlier automatic approval review rejection; scope is these two full failed SDK workspaces and their associated records.",
+  "proofs": {
+    "openwrt-25.12.6-apks-e5-20261201t021851z-ef6c": {
+      "version": 1,
+      "job": "openwrt-25.12.6-apks-e5-20261201t021851z-ef6c",
+      "observed-status": "failed",
+      "target": "openwrt-25.12.6",
+      "source": {
+        "branch": "codex/e5-ppe-dsa-readiness",
+        "commit": "056ea0a99a6836e4bd806d2c30b6302996879b33",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+        },
+        "tree": "7cd82ad7ed5a4f806be1e84862b0d06f48b5c3b2"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 123991,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T114715Z",
+      "files": {
+        "openwrt-25.12.6-apks-e5-20261201t021851z-ef6c-console.log": {
+          "sha256": "14ca0dd42ba3decaeacc98dd158f82830ba57740bd37a0a14e07082398215793",
+          "bytes": 626813
+        },
+        "openwrt-25.12.6-apks-e5-20261201t021851z-ef6c-controller.tar.zst": {
+          "sha256": "d109b0e7ef09948442b8c4145c6ffa002bac520aa34af40914910605e783f4d7",
+          "bytes": 7826
+        },
+        "openwrt-25.12.6-apks-e5-20261201t021851z-ef6c-guest.tar.zst": {
+          "sha256": "3473369e1a580b69bda6d776a27f64d01ba5c56425578cc33155b7afad782bc2",
+          "bytes": 3329885925
+        },
+        "openwrt-25.12.6-apks-e5-20261201t021851z-ef6c-inventory.json": {
+          "sha256": "e4ff8b2a177034652eb1d56bb5bee384f30c3893b58008adad7b7ee361f0a339",
+          "bytes": 32767035
+        },
+        "openwrt-25.12.6-apks-e5-20261201t021851z-ef6c-SHA256SUMS": {
+          "sha256": "30b6fcd47be04d8965165db87564148ddc7d0538725d997f406f2333d8dd089e",
+          "bytes": 508
+        }
+      },
+      "workspace-reclaimed": false
+    },
+    "openwrt-25.12.6-apks-e5-20261201t022733z-01f1": {
+      "version": 1,
+      "job": "openwrt-25.12.6-apks-e5-20261201t022733z-01f1",
+      "observed-status": "failed",
+      "target": "openwrt-25.12.6",
+      "source": {
+        "branch": "codex/e5-ppe-dsa-readiness",
+        "commit": "526abe7d6e6131254a9911ac7c88c026bc15870e",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-e5-ppe-dsa-readiness"
+        },
+        "tree": "24062f39fa24d2956a5f3b6d78a63bbf50070114"
+      },
+      "controller-and-console-preserved": true,
+      "complete-guest-members-verified": 95912,
+      "all-file-contents-mode-owner-and-mtime-verified": true,
+      "guest-state-unchanged-after-capture": true,
+      "NAS-all-checksums-verified": true,
+      "independent-NAS-readback-identical": true,
+      "NAS-evidence-directory": "evidence/kernel-workspace-cleanup/20261201T114715Z",
+      "files": {
+        "openwrt-25.12.6-apks-e5-20261201t022733z-01f1-console.log": {
+          "sha256": "29c551ccd19e673a5c31e6a0f3deb5a672ede9d79039757fe4102be468f7e285",
+          "bytes": 625414
+        },
+        "openwrt-25.12.6-apks-e5-20261201t022733z-01f1-controller.tar.zst": {
+          "sha256": "382b5b7912c9069f7a942949d77e6b168a050786f47d7c6660c9d14797d317c7",
+          "bytes": 7869
+        },
+        "openwrt-25.12.6-apks-e5-20261201t022733z-01f1-guest.tar.zst": {
+          "sha256": "cb1c38bac8b3fb03f824cf4416e45fc18bc39fdafa47cf47053af2956b8b7886",
+          "bytes": 3075660474
+        },
+        "openwrt-25.12.6-apks-e5-20261201t022733z-01f1-inventory.json": {
+          "sha256": "ec6a3778da154ffd236427d9a099f00a895fce4374bb1714b73a4b4f52116f83",
+          "bytes": 24329909
+        },
+        "openwrt-25.12.6-apks-e5-20261201t022733z-01f1-SHA256SUMS": {
+          "sha256": "757378b3e78688496590c57069ab08d050b3c925569fd1a6dbf915ece1860436",
+          "bytes": 508
+        }
+      },
+      "workspace-reclaimed": false
+    }
+  },
+  "workspace-reclamation": "Not performed; failed-workspace protection retained. Any later reclamation uses the existing controller and a recorded named release.",
+  "raw-content-in-Git": false,
+  "device-or-frozen-cohort-changes": false
+}

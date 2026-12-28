@@ -1,0 +1,42 @@
+{
+ "contract": 3,
+ "provider": "mediatek-t830",
+ "provider_version": "1.0.0",
+ "features": {
+  "status": {
+   "state": "supported"
+  },
+  "sms": {
+   "state": "supported",
+   "write": "classified"
+  },
+  "sms.delete": {
+   "state": "supported",
+   "readback": true,
+   "write": "classified"
+  }
+ },
+ "measurements": {
+  "LTE": {
+   "rsrp": "supported",
+   "rx_paths": "supported",
+   "bandwidth_ul": "supported",
+   "scheduling": "supported",
+   "traffic": "supported",
+   "mimo_negotiated": "supported",
+   "carrier_plmn": "supported",
+   "duplex": "supported"
+  },
+  "NR_NSA": {
+   "rsrp": "temporarily_unavailable",
+   "scheduling": "unsupported",
+   "traffic": "supported"
+  },
+  "NR_SA": {
+   "rsrp": "supported",
+   "rx_paths": "supported",
+   "mimo_configured": "supported",
+   "mimo_negotiated": "supported"
+  }
+ }
+}

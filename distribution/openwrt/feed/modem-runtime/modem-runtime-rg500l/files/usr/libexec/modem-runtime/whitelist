@@ -1,0 +1,94 @@
+#!/bin/sh
+# RG500L has read-only factory NV and disposable overlays. Retain one operator
+# package and its modem-written mirrored SBP record, never a whole NV tree.
+set -eu
+umask 077
+saved=/data/superconsole-radio/whitelist.tar
+factory=/mnt/e5-nv-readonly
+live=/mnt/vendor
+nv=nvdata/md/NVRAM/NVD_DATA
+a=$nv/SP80A998
+b=$nv/SP80B998
+case "$1:$#" in
+ restore:1) [ -f "$saved" ] || exit 0 ;;
+ save:3) ;;
+ *) exit 2 ;;
+esac
+
+# Restore only through the runtime's RAM overlays, before any modem reader.
+for part in mdota2 nvdata; do
+    grep -F " $factory/$part " /proc/mounts | grep -q ' ro,'
+    grep -F " $live/$part overlay rw," /proc/mounts |
+        grep -Fq "lowerdir=$factory/$part,upperdir=/tmp/e5-radio/nv-overlay/$part/upper,"
+done
+work=$(mktemp -d /tmp/e5-radio/whitelist.XXXXXX)
+trap 'rm -rf "$work"' EXIT
+cd "$work"
+digest() { sha256sum < "$1" | cut -d' ' -f1; }
+profile() {
+    case "$1" in ''|*[!0-9]*) return 1 ;; esac
+    [ "$1" -le 65535 ] || return 1
+    package=mdota2/MTK_OPOTA_SBPID_$1.mcfopota
+}
+# Bind the package and both modem records to this factory baseline.
+inventory() {
+    sha256sum profile package record "$factory/$package" "$factory/$a" "$factory/$b"
+}
+
+if [ "$1" = save ]; then
+    profile "$2"
+    printf '%s\n' "$2" > profile
+    cp "$live/$package" package
+    [ "$(digest package)" = "$3" ]
+    # The AT acknowledgement can precede the modem's filesystem writes.
+    stable=no
+    for try in 1 2 3 4 5; do
+        sleep 1
+        cp "$live/$a" record
+        [ "$(wc -c < record)" -eq 272 ] && cmp -s record "$live/$b" || continue
+        sleep 1
+        if cmp -s record "$live/$a" && cmp -s record "$live/$b"; then stable=yes; break; fi
+    done
+    [ "$stable" = yes ]
+    cmp -s package "$live/$package"
+    inventory > hashes
+    # Commit one generation. Failed writes leave the previous one intact.
+    tmp=$(mktemp "$saved.XXXXXX")
+    trap 'rm -f "$tmp"; rm -rf "$work"' EXIT
+    tar -cf "$tmp" profile package record hashes
+    for f in profile package record hashes; do
+        tar -xOf "$tmp" "$f" > check
+        cmp -s "$f" check
+    done
+    sync
+    mv -f "$tmp" "$saved"
+    sync
+    exit 0
+fi
+
+# Extract only named data streams. No paths or permissions come from the tar.
+valid_saved() {
+    for f in profile package record hashes; do
+        tar -xOf "$saved" "$f" > "$f" || return 1
+    done
+    profile "$(cat profile)" && inventory > actual &&
+        cmp -s actual hashes && [ "$(wc -c < record)" -eq 272 ]
+}
+if ! valid_saved; then
+    logger -t e5-radio "Ignoring incompatible saved whitelist"
+    exit 0
+fi
+install_ram() {
+    dest=$live/$2
+    [ -f "$dest" ] && [ ! -L "$dest" ]
+    tmp=$(mktemp "$dest.XXXXXX")
+    cat "$1" > "$tmp"
+    chown "$3" "$tmp"
+    chmod "$4" "$tmp"
+    mv -f "$tmp" "$dest"
+    cmp -s "$1" "$dest"
+}
+install_ram package "$package" 1000:1000 644
+install_ram record "$a" 0:0 660
+install_ram record "$b" 0:0 660
+logger -t e5-radio "Restored staged whitelist to RAM"

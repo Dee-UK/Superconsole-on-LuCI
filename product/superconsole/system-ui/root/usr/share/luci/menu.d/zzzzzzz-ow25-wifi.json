@@ -1,0 +1,18 @@
+{
+  "admin/status/wifi": {
+    "title": "Wi-Fi",
+    "order": 9,
+    "action": {
+      "type": "view",
+      "path": "wifi/overview"
+    },
+    "depends": {
+      "acl": [
+        "luci-app-ow25-wifi"
+      ],
+      "fs": {
+        "/sys/class/ieee80211": "directory"
+      }
+    }
+  }
+}

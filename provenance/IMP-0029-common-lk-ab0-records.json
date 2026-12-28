@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "import": "IMP-0029",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "75fdbbf77d208efc5acbe066c91b3205d6169993",
+  "byte_identical": false,
+  "purpose": "KR-11 common native boot-control record engineering; no device changes or writable interface",
+  "files": [
+    {
+      "source_path": "device/mt6890-common/e5-misc-a-success.c",
+      "source_blob": "0f50cad6b7d37ee6e634aade6992f7294a37fa4a",
+      "source_sha256": "3ea52b63172611d185360c24d9cf6b98d8229da51dd59013d00690cd5d97b8d9",
+      "dest_path": "platform/kernel/common/boot-control/lk-ab0.c",
+      "sha256": "74c0ce2336a135ade4c1aa7cfb6ddb939f89341dea0caa4eef1ef11c67007b1b",
+      "mode": "100644",
+      "transformation": "Recover format/geometry/validation facts only. Reconstruct reusable read-only byte-record planner with declarative geometry and permitted slots, all opaque bytes retained, erased replicas ordered first to protect a sole remaining valid copy. Import no hardcoded device node, raw NAND writer, debugfs arm or unit data."
+    },
+    {
+      "source_path": "device/mt6890-common/e5-misc-a-success.c",
+      "source_blob": "0f50cad6b7d37ee6e634aade6992f7294a37fa4a",
+      "source_sha256": "3ea52b63172611d185360c24d9cf6b98d8229da51dd59013d00690cd5d97b8d9",
+      "dest_path": "platform/kernel/common/boot-control/lk-ab0-evidence-v1.json",
+      "sha256": "ae29f81c63044301d2199c296b129cb6143f849df41b2d557493be6e8ab01c6a",
+      "mode": "100644",
+      "transformation": "Recover format/geometry/validation facts only. Reconstruct reusable read-only byte-record planner with declarative geometry and permitted slots, all opaque bytes retained, erased replicas ordered first to protect a sole remaining valid copy. Import no hardcoded device node, raw NAND writer, debugfs arm or unit data."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+#!/bin/sh
+. /lib/functions.sh
+
+case "$(board_name)" in
+	mediatek,evb6890v1_64_cpe|evb6890v1_64_cpe) ;;
+	*) exit 0 ;;
+esac
+
+# Both E5 MT7915s advertise both bands. mac80211 prefers 5 GHz on both.
+# Match the PCIe path wired to e2p-2g, independent of PHY discovery order.
+set_2g_default() {
+	local dev="$1" ap="default_$1" path iface
+	config_get path "$dev" path
+	case "$path" in
+		11288000.pcie/*) ;;
+		*) return 0 ;;
+	esac
+
+	# Only adjust the disabled OpenWrt template. Leave configured APs alone.
+	[ "$(config_get "$ap" device)" = "$dev" ] &&
+	[ "$(config_get "$ap" disabled)" = 1 ] &&
+	[ "$(config_get "$ap" ssid)" = OpenWrt ] &&
+	[ "$(config_get "$ap" encryption)" = none ] &&
+	[ "$(config_get "$dev" band)" = 5g ] &&
+	[ "$(config_get "$dev" channel)" = 36 ] &&
+	[ "$(config_get "$dev" htmode)" = HE80 ] || return 0
+
+	# A second interface can use the radio even with the template disabled.
+	for iface in $CONFIG_SECTIONS; do
+		[ "$iface" = "$ap" ] && continue
+		[ "$(config_get "$iface" device)" != "$dev" ] || return 0
+	done
+
+	uci set "wireless.$dev.band=2g"
+	uci set "wireless.$dev.channel=1"
+	uci set "wireless.$dev.htmode=HE20"
+}
+
+config_load wireless && config_foreach set_2g_default wifi-device

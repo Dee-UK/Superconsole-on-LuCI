@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "work-packet": "B-PLAT-03 / SC-KERNEL",
+  "evidence-class": "observed-offline-execution",
+  "observed-date": "2026-11-29",
+  "result": {
+    "version": 1,
+    "reference-id": "mc7510-retained-nonfinal-drop.1",
+    "scope": "Unchanged retained instructions, synthetic packets and non-final references only",
+    "image-sha256": "7887dc8ee7d423085672f55d349c0b698462b4224be31620e5d0b819e1fa50f7",
+    "fixture-elf-sha256": "05df146ad977c18a0e53e2d8ffa0d335005f1f4afce74465f04caa674239054c",
+    "kernel-instructions-unchanged": true,
+    "drop-cases": 855,
+    "OTHERHOST-cases": 256,
+    "IPv4-hook-state-cases": 225,
+    "IPv4-hook-wrapper-offset": 6889408,
+    "compiler-hook-state-reference-sha256": "4599b188bbd1dd09700bd550a9dcb1543f1cc18abe37c6ab90d263f163d30c90",
+    "observed-hook-state-fields": {
+      "hook": 0,
+      "pf": 4,
+      "in": 8,
+      "out": 16,
+      "sk": 24,
+      "net": 32,
+      "okfn": 40
+    },
+    "out-and-sk-values-only-null-in-this-wrapper": true,
+    "IPv6-output-nonnull-sk-or-registration-objects-qualified": false,
+    "DROP-error-encodings": [
+      0,
+      13,
+      32767
+    ],
+    "skb-users-offset": 212,
+    "skb-pkt_type-byte": 128,
+    "skb-pkt_type-mask": 7,
+    "PACKET_OTHERHOST": 3,
+    "reference-counts-exercised": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "final-reference-or-destructor-executed": false,
+    "NF_QUEUE-exercised": false,
+    "atomic-path": "Original unpatched LL/SC branch, one synthetic CPU",
+    "source-sha256": {
+      "drop-fixture.c": "55a925d7e7a95aad99a2b3013a3aca9af151248d8a2572cc560796ba7dd8b86e",
+      "fixture-start.S": "4002b90fd8ca9e1f9b4f17baaec6138e56128d70cb78061167c1ecdeb4f2b30b",
+      "check-packet-drop.py": "05a0fb3166c5aa50a25a2a4d69ff9c6c31bfdc77179a6ed95614b190e7b64181",
+      "check-index-hooks.py": "8055e45b262dd63caf5b178be55d75b7ce19a9128ac3e4c0f31d82df344543cc"
+    },
+    "compiler-sha256": "cbc6cd13b42bf6e749e37a77ecb231d17211bc399f33c784afea2562d142daa4",
+    "launcher-sha256": "10fa8b779929def89f8d0eced5eb659b4e87dee136c0a03f3fd1d0ced172fb32",
+    "guest-log-sha256": "84977a71ba0f6f7ba19f2ce0400319fb0436f79d7f23bbed2cbdb8936ccb21c1",
+    "markers": [
+      "RETAINED_DROP_855_CASES_PASS",
+      "RETAINED_OTHERHOST_256_CASES_PASS",
+      "RETAINED_IPV4_HOOK_STATE_225_CASES_PASS",
+      "PACKET_DROP_ALL_PASS"
+    ],
+    "nf_trace-or-ignore_df-bit-layout-qualified": false,
+    "normal-IP-receive-path-qualified": false,
+    "native-build-capacity-used": false,
+    "kernel-or-target-module-built": false,
+    "Linux-booted": false,
+    "hardware-accessed": false,
+    "new-module-admission": false,
+    "full-fw4-qualified": false,
+    "frozen-E5-cohorts-changed": false,
+    "WED-resumed": false
+  },
+  "fw4-source-observation": {
+    "evidence-class": "observed-read-only-source-inspection",
+    "origin": "Preserved host candidate2/rb; not a claim of current candidate4 runtime or package equivalence",
+    "files": {
+      "sbin/fw4": "c240b413a4cf80617ac1a71f601d2e0edae46b0493e3c00fbe883b2446e4a1a6",
+      "usr/share/ucode/fw4.uc": "148ded17db6a8984e97875c8e60ed7e4ab4c475fbd84a31bba6b543190b4e524",
+      "usr/share/firewall4/main.uc": "b1c8d293b16e6103ee279026fd06fcc5876b4629741080912420fb073b4f9848",
+      "usr/share/firewall4/templates/mangle-rule.uc": "1f5711f31399c1dee8d84c3faaa2a107ab4c3da50110af26db9cec381a9f9a6a",
+      "usr/share/firewall4/templates/redirect.uc": "a4a27d3549f8969ef0e12c03556ba88e7ed7180b8642697d3a7224d665b599c7",
+      "usr/share/firewall4/templates/rule.uc": "9c5bbd3970135fe150730bbbf37db6584a554f755c9b520e118e9cbf347a3402",
+      "usr/share/firewall4/templates/ruleset.uc": "3c67659a861500b4bcc3fbc058790c7b40adf5ff861ff9c87584813fb325805b",
+      "usr/share/firewall4/templates/zone-drop-invalid.uc": "3aa2d0a2b89cd2b2d32f2fd6753d045bf9eba89adeb3c44330326f8e75f23523",
+      "usr/share/firewall4/templates/zone-jump.uc": "77e8b804213ded857d1628896b5de05c1267cb2f4d4aa252ba24d9668d1f8777",
+      "usr/share/firewall4/templates/zone-masq.uc": "0260f037b1c2ec33389a3764ac63bcb63ddc32751bd3cb65f6a43546d1a9cb8d",
+      "usr/share/firewall4/templates/zone-match.uc": "8bd891b14a94b6b32c5373d9caa467e54880d722683bdf7d84fb173c1fb0bacb",
+      "usr/share/firewall4/templates/zone-mssfix.uc": "3d40bfbc00735a037602e80f2536fa2ece1b70f49cc8a61bc4d84391f4293359",
+      "usr/share/firewall4/templates/zone-notrack.uc": "7678213f9be65832e405de34ae116e6898df74d653c976a03e81ecc8b5751e54",
+      "usr/share/firewall4/templates/zone-verdict.uc": "ada10cefe077ad3a060f008d245515573ff26bfd93ccc6287cfe695b4fb2b0e7"
+    },
+    "generator-executed": false,
+    "generated-ruleset-validated": false
+  },
+  "regression-test-groups-total": 10,
+  "earlier-index-hook-witness-rerun-after-runner-refactoring": "355 cases pass",
+  "private-evidence-CAS": {
+    "id": "mc7510-retained-drop-state-evidence-v1",
+    "sha256": "3d3939bbd20a76b20ffc771accb3c762cf5b9ca80893581d9a268049de94f5b9",
+    "size": 17346560,
+    "independently-NAS-read-back-and-hashed": true
+  },
+  "new-module-admission": false,
+  "hardware-accessed": false
+}

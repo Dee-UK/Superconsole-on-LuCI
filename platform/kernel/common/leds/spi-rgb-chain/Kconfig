@@ -1,0 +1,8 @@
+config LEDS_SPI_RGB_CHAIN
+	tristate "SPI encoded RGB LED chains"
+	depends on SPI && LEDS_CLASS_MULTICOLOR
+	help
+	  Native per-pixel multicolor LED class for three-bit WS2812B encoding
+	  and the evidenced four-bit 3.3-MHz serial RGB transport. Device tree
+	  describes the pixel indices and channel ordering. Requires a SPI
+	  controller capable of a continuous complete frame; no animation policy.

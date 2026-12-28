@@ -1,0 +1,65 @@
+# E5-250MA board image contract (ADR-0015 decision 5). Board-specific; not part of the
+# common distribution. Values are the persistent94 boot contract (heritage
+# codex/mt6890-e5-reconcile f59ac8ce6, device/mt6890-common/e5-persistent-init.sh),
+# historical acceptance unless stated. Nothing here authorises a flash.
+schema = 1
+device = "e5-250ma"
+status = "board container stage implemented (Platform Alpha, cohort e5-6.18.44-sc-mt6890.3); offline admission by distribution/openwrt/tools/check-firmware-image.py"
+
+[boot]
+loader = "MediaTek LK (stock)"
+container = "Android boot image framing as stock boot_a, cert1 signature (heritage build-unsigned-boot-candidate.py, verify-public-boot.py)"
+partition = "boot_a"
+partition_bytes = 33554432
+kernel = "cohort Image.gz, unchanged"
+device_tree = "cohort MediaTek DT image (manifest device-tree .dtimg) unchanged in the v2 dtb section; bootargs from the bootloader (CONFIG_CMDLINE_FROM_BOOTLOADER)"
+initramfs = "owned static-UBI CRC bootstrap embedded in the cohort kernel by SC-KERNEL; no Linux ramdisk"
+signing = "per board, owner-held (OD-06); not the SuperConsole APK key"
+certificate_reserve = 65536        # room kept in boot_a for the cert1/cert2 trailer (checked again after signing)
+
+# Android boot image v2 header as LK reads it (persistent94 boot_a, reproduced byte for byte).
+[boot.header]
+board = "mt6890"
+cmdline = "bootopt=64S3,32N2,64N2"
+os_version = 0x20000
+page = 2048
+base = 0x40000000
+offsets = { kernel = 0x80000, ramdisk = 0x1000000, second = 0xf00000, tags = 0x2f00000, dtb = 0x1f00000 }
+
+[root]
+identity = "mt76"
+medium = "nand-ubi"
+mtd_name = "rootfs_a"
+mtd_index = 29
+offset = 325058560
+size = 67108864
+erase_block = 262144
+page = 4096
+ubi_device = 0
+max_root_bytes = 35045376          # 138 LEBs of 253952 bytes, the accepted volume size
+# The static rootfs volume is the SquashFS padded with zeros to static_alignment (the NAND
+# page; SquashFS's default padding; persistent94's root alignment). ubiblock exposes a volume
+# in whole block_sector units only, so an unpadded -nopad SquashFS loses its tail and does
+# not mount (candidate 2 hardware trial, 29 Nov).
+static_alignment = 4096
+block_sector = 512
+# UBI bad-PEB reserve the cohort kernel keeps: CONFIG_MTD_UBI_BEB_LIMIT (20 per 1024) over the
+# NAND device of nand_device_bytes = 80 PEBs, as persistent94 kept. The image fixes the layout
+# (no autoresize), because the stock control kernel that installs it reserves only 8 and would
+# hand the rest to rootfs_data at its first read-write attach (candidate 2, 29 Nov).
+nand_device_bytes = 1072693248      # NAND visible to the download agent and Linux (heritage DA geometry)
+ubi_bad_peb_reserve = 80
+ubi_internal_pebs = 4               # layout volume x2, wear-levelling reserve, EBA reserve (no fastmap)
+volumes = [
+  { id = 0, name = "rootfs", type = "static", content = "distribution SquashFS root" },
+  { id = 1, name = "rootfs_data", type = "dynamic", content = "UBIFS overlay, OpenWrt fstools; every PEB not taken by rootfs, UBI internal volumes or the bad-PEB reserve", autoresize = false },
+]
+write_protection = "NAND driver admits writes only to rootfs_a after e5-ubi-a-arm and to boot_a after its own arm, which only sysupgrade uses; every other partition is refused"
+
+[slots]
+scheme = "A/B with LK misc control; stock B retained"
+hazard = "LK A-retry counter rises every boot; reset through the control round before 3 (memory: E5 LK retry hazard)"
+rollback = "return listener restores the previous boot_a (heritage); product rollback policy not yet defined"
+
+[upgrade]
+sysupgrade = "rootfs_a, and boot_a when the image has another signed kernel (base-files/lib/upgrade/rootfs_a.sh); the root part first ran on hardware 19 Dec 2026, the boot_a part has not; QUALIFICATION.md 3a"

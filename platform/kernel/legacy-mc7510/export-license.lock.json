@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "scope": "Exact retained Image search-array relocation and native GPL predicate witnesses; no whole C/loader ABI assertion",
+  "search-record-bytes": 32,
+  "array-offset": 10008800,
+  "array-base-instructions-offset": 647088,
+  "first-array-record-addend": 320,
+  "relative-relocations-offset": 14616368,
+  "linked-virtual-base": "0xffffffc010080000",
+  "instruction-witnesses": {
+    "0x9dfb0": ["0xd0004773", "0x911e8273"],
+    "0x9dfc0": ["0x91050260"],
+    "0x9dfcc": ["0x97fffcaa"],
+    "0x9dfdc": ["0x91058260"],
+    "0x9dfe4": ["0x97fffca4"],
+    "0x9dff4": ["0x91060260"],
+    "0x9dffc": ["0x97fffc9e"],
+    "0x9d2cc": ["0x39402280"],
+    "0x9d2dc": ["0xb9401aa1", "0x7100043f", "0x54000240"]
+  }
+}

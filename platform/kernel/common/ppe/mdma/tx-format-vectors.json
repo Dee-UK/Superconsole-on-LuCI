@@ -1,0 +1,407 @@
+{
+  "version": 1,
+  "scope": "Reviewed scalar values derived from exact private source functions/declarations; no board/unit data",
+  "source-lock-sha256": "b33b9aeaed75d4e8f168279199f07c14c7b60f42ecfeda617364bef171d953ad",
+  "vectors": [
+    {
+      "format": 1,
+      "seed": 0,
+      "channel": 0,
+      "ib2": 2768960,
+      "minfo": 32768,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 0,
+      "channel": 7,
+      "ib2": 2768960,
+      "minfo": 32880,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 0,
+      "channel": 14,
+      "ib2": 2768960,
+      "minfo": 32992,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 0,
+      "channel": 21,
+      "ib2": 2768960,
+      "minfo": 33104,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 0,
+      "channel": 28,
+      "ib2": 2768960,
+      "minfo": 33216,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 4294967295,
+      "channel": 0,
+      "ib2": 4280974431,
+      "minfo": 32768,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 4294967295,
+      "channel": 7,
+      "ib2": 4280974431,
+      "minfo": 32880,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 4294967295,
+      "channel": 14,
+      "ib2": 4280974431,
+      "minfo": 32992,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 4294967295,
+      "channel": 21,
+      "ib2": 4280974431,
+      "minfo": 33104,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 4294967295,
+      "channel": 28,
+      "ib2": 4280974431,
+      "minfo": 33216,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 16909060,
+      "channel": 0,
+      "ib2": 19546180,
+      "minfo": 32768,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 16909060,
+      "channel": 7,
+      "ib2": 19546180,
+      "minfo": 32880,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 16909060,
+      "channel": 14,
+      "ib2": 19546180,
+      "minfo": 32992,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 16909060,
+      "channel": 21,
+      "ib2": 19546180,
+      "minfo": 33104,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 16909060,
+      "channel": 28,
+      "ib2": 19546180,
+      "minfo": 33216,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 2147483648,
+      "channel": 0,
+      "ib2": 2150252608,
+      "minfo": 32768,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 2147483648,
+      "channel": 7,
+      "ib2": 2150252608,
+      "minfo": 32880,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 2147483648,
+      "channel": 14,
+      "ib2": 2150252608,
+      "minfo": 32992,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 2147483648,
+      "channel": 21,
+      "ib2": 2150252608,
+      "minfo": 33104,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 2147483648,
+      "channel": 28,
+      "ib2": 2150252608,
+      "minfo": 33216,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 65536,
+      "channel": 0,
+      "ib2": 2768960,
+      "minfo": 32768,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 65536,
+      "channel": 7,
+      "ib2": 2768960,
+      "minfo": 32880,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 65536,
+      "channel": 14,
+      "ib2": 2768960,
+      "minfo": 32992,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 65536,
+      "channel": 21,
+      "ib2": 2768960,
+      "minfo": 33104,
+      "winfo": 0
+    },
+    {
+      "format": 1,
+      "seed": 65536,
+      "channel": 28,
+      "ib2": 2768960,
+      "minfo": 33216,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 0,
+      "channel": 0,
+      "ib2": 11015168,
+      "minfo": 32768,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 0,
+      "channel": 7,
+      "ib2": 11015168,
+      "minfo": 32880,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 0,
+      "channel": 14,
+      "ib2": 11015168,
+      "minfo": 32992,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 0,
+      "channel": 21,
+      "ib2": 11015168,
+      "minfo": 33104,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 0,
+      "channel": 28,
+      "ib2": 11015168,
+      "minfo": 33216,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 4294967295,
+      "channel": 0,
+      "ib2": 4289304063,
+      "minfo": 32768,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 4294967295,
+      "channel": 7,
+      "ib2": 4289304063,
+      "minfo": 32880,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 4294967295,
+      "channel": 14,
+      "ib2": 4289304063,
+      "minfo": 32992,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 4294967295,
+      "channel": 21,
+      "ib2": 4289304063,
+      "minfo": 33104,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 4294967295,
+      "channel": 28,
+      "ib2": 4289304063,
+      "minfo": 33216,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 16909060,
+      "channel": 0,
+      "ib2": 27792644,
+      "minfo": 32768,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 16909060,
+      "channel": 7,
+      "ib2": 27792644,
+      "minfo": 32880,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 16909060,
+      "channel": 14,
+      "ib2": 27792644,
+      "minfo": 32992,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 16909060,
+      "channel": 21,
+      "ib2": 27792644,
+      "minfo": 33104,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 16909060,
+      "channel": 28,
+      "ib2": 27792644,
+      "minfo": 33216,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 2147483648,
+      "channel": 0,
+      "ib2": 2158498816,
+      "minfo": 32768,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 2147483648,
+      "channel": 7,
+      "ib2": 2158498816,
+      "minfo": 32880,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 2147483648,
+      "channel": 14,
+      "ib2": 2158498816,
+      "minfo": 32992,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 2147483648,
+      "channel": 21,
+      "ib2": 2158498816,
+      "minfo": 33104,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 2147483648,
+      "channel": 28,
+      "ib2": 2158498816,
+      "minfo": 33216,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 65536,
+      "channel": 0,
+      "ib2": 11080704,
+      "minfo": 32768,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 65536,
+      "channel": 7,
+      "ib2": 11080704,
+      "minfo": 32880,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 65536,
+      "channel": 14,
+      "ib2": 11080704,
+      "minfo": 32992,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 65536,
+      "channel": 21,
+      "ib2": 11080704,
+      "minfo": 33104,
+      "winfo": 0
+    },
+    {
+      "format": 2,
+      "seed": 65536,
+      "channel": 28,
+      "ib2": 11080704,
+      "minfo": 33216,
+      "winfo": 0
+    }
+  ]
+}

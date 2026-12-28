@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-only
+config MTK_PPE_RESOURCE_CORE
+	tristate "Common native MediaTek PPE resource lifetime"
+	depends on NETDEVICES && MTK_PPE_MDMA
+	depends on !HW_NAT && !NETFILTER_XT_TARGET_FLOWOFFLOAD
+	help
+	  Single native provider reservation, independently validated modem endpoint
+	  leases and drain-before-removal semantics. Does not enable a PPE profile,
+	  touch MMIO/DMA or authorize a hardware flow bind. Default is not selected.

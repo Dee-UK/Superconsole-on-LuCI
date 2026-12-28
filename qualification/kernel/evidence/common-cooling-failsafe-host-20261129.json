@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "scope": "Actual optional thermal fault-floor/validity helper, ordinary-memory/lock oracle",
+  "cases-per-variant": 1369,
+  "passing-variants": [
+    "enabled-negative-errors",
+    "enabled-positive-errors",
+    "disabled"
+  ],
+  "unsafe-controls-rejected": 7,
+  "sanitizers": true,
+  "source-sha256": {
+    "floor.h": "f11a87a2dc23e6897620984209f4ce3a32e2539e13cfa9d12865654cea1f8baf",
+    "sensor-validity.inc": "2b1e189505ed0176ccdf571220738349ad350822f2e47d89406b4c9308a35610",
+    "model.c": "0d18d9d764278a7e2d8aedc159c1b3b066d286a691acaed022dba643b9bebba5"
+  },
+  "real-Linux-locking-or-cooling-device-qualified": false,
+  "temperature-curve-or-minimum-duty-qualified": false,
+  "profile-or-cohort-selected": false,
+  "hardware-accessed": false,
+  "work-packet": "B-HW-E5-01 / B-HW-E5-12 reusable native cooling",
+  "evidence-class": "observed-host-code-execution-and-strict-source-preparation",
+  "observed-date": "2026-11-29",
+  "preparation-I-O-guard-groups": 4,
+  "full-six-file-source-transformation-observed": true,
+  "native-API-compilation-observed": false,
+  "source-origin-job": "e5-250ma-cellular-fallback-20261129t121736z-5046"
+}

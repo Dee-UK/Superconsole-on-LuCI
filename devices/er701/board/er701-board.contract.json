@@ -1,0 +1,548 @@
+{
+ "version": 3,
+ "input-sha256": "7263eef8c798833c2083dab1a06f7c78b8ef059b845af7f8f6f44d6ebe7541b2",
+ "require": [
+  {
+   "node": "/",
+   "property": "compatible",
+   "value-hex": "6d6564696174656b2c657662363939305f6370655f6d74373939305f656d6d63006d6564696174656b2c6d743639393000"
+  },
+  {
+   "node": "/mmc@11230000",
+   "property": "compatible",
+   "value-hex": "6d6564696174656b2c6d74363939302d6d6d6300"
+  },
+  {
+   "node": "/mmc@11230000",
+   "property": "reg",
+   "value-hex": "000000001123000000000000000010000000000011f000000000000000001000"
+  },
+  {
+   "node": "/mmc@11230000",
+   "property": "power-gpio",
+   "value-hex": "000000050000006600000001"
+  },
+  {
+   "node": "/mmc@11240000",
+   "property": "compatible",
+   "value-hex": "6d6564696174656b2c6d74363939302d6d6d6300"
+  },
+  {
+   "node": "/mmc@11240000",
+   "property": "reg",
+   "value-hex": "000000001124000000000000000010000000000011d600000000000000001000"
+  },
+  {
+   "node": "/mmc@11240000",
+   "property": "power-gpio",
+   "value-hex": "000000050000009900000000"
+  },
+  {
+   "node": "/mmc@11240000",
+   "property": "only-1_8v",
+   "value-hex": ""
+  },
+  {
+   "node": "/mmc@11240000",
+   "property": "cd-gpios",
+   "value-hex": "000000050000006300000001"
+  },
+  {
+   "node": "/mmc@11240000",
+   "property": "vqmmc-supply",
+   "value-hex": "00000077"
+  },
+  {
+   "node": "/spmi@12804000/mt6361@4/regulator/LDO28",
+   "property": "regulator-name",
+   "value-hex": "766d6300"
+  },
+  {
+   "node": "/spmi@12804000/mt6361@4/regulator/LDO28",
+   "property": "regulator-min-microvolt",
+   "value-hex": "00124f80"
+  },
+  {
+   "node": "/spmi@12804000/mt6361@4/regulator/LDO28",
+   "property": "regulator-max-microvolt",
+   "value-hex": "0036ee80"
+  },
+  {
+   "node": "/cpuhvfs",
+   "property": "proc1-supply",
+   "value-hex": "00000065"
+  },
+  {
+   "node": "/cpuhvfs",
+   "property": "proc2-supply",
+   "value-hex": "00000065"
+  },
+  {
+   "node": "/dvfsrc@1200F000/dvfsrc-helper",
+   "property": "vcore-supply",
+   "value-hex": "00000052"
+  },
+  {
+   "node": "/usb@11201000",
+   "property": "vusb33-supply",
+   "value-hex": "0000006c"
+  },
+  {
+   "node": "/",
+   "property": "model",
+   "value-hex": "4d6564696154656b20657662363939305f6370655f6d74373939305f656d6d6300"
+  },
+  {
+   "node": "/chosen",
+   "property": "bootargs",
+   "value-hex": "636f6e736f6c653d74747953302c3131353230306e31200909696e69743d2f6574632f707265696e697420726f6f743d2f6465762f6d6d63626c6b3070323420726f6f74776169742009096c6f676c6576656c3d38200909616e64726f6964626f6f742e73656c696e75783d7065726d69737369766520616e64726f6964626f6f742e68617264776172653d6d7436393930200909696e697463616c6c5f64656275673d3120706167655f6f776e65723d6f6e2009096d746b5f7072696e746b5f6374726c2e64697361626c655f756172743d30200909636c6b5f69676e6f72655f756e757365642009097063693d706369655f6275735f73616665200909706167655f6f776e65723d6f6e00"
+  },
+  {
+   "node": "/mmc@11230000",
+   "property": "clock-names",
+   "value-hex": "736f757263650068636c6b006178695f636c6b006168625f636c6b00"
+  },
+  {
+   "node": "/netsys@15100000",
+   "property": "compatible",
+   "value-hex": "6d6564696174656b2c6d74363939302d6e657473797300"
+  },
+  {
+   "node": "/sgmiisys@11304000",
+   "property": "compatible",
+   "value-hex": "6d6564696174656b2c636f6c67696e2d73676d69697379735f3000737973636f6e00"
+  },
+  {
+   "node": "/sgmiiphy@11E50000",
+   "property": "compatible",
+   "value-hex": "6d6564696174656b2c636f6c67696e2d73676d69697379735f7068795f3000737973636f6e00"
+  },
+  {
+   "node": "/pcie@11280000",
+   "property": "status",
+   "value-hex": "6f6b617900"
+  },
+  {
+   "node": "/pcie@11288000",
+   "property": "status",
+   "value-hex": "6f6b617900"
+  },
+  {
+   "node": "/pcie@11290000",
+   "property": "status",
+   "value-hex": "6f6b617900"
+  },
+  {
+   "node": "/phy0@11310000",
+   "property": "status",
+   "value-hex": "6f6b617900"
+  },
+  {
+   "node": "/phy1@0x11e00000",
+   "property": "status",
+   "value-hex": "6f6b617900"
+  },
+  {
+   "node": "/phy2@0x11e20000",
+   "property": "status",
+   "value-hex": "6f6b617900"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000",
+   "property": "compatible",
+   "value-hex": "6d6564696174656b2c6d74363939302d31306765746800737973636f6e00"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000",
+   "property": "mediatek,sgmiisys",
+   "value-hex": "000000790000007a"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000",
+   "property": "pinctrl-0",
+   "value-hex": "00000080"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000",
+   "property": "pinctrl-names",
+   "value-hex": "6574685f6770696f5f64656661756c74006574685f736d695f6d64696f5f70696e63746c006574685f736d695f6d64635f70696e63746c00"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000/mac@3",
+   "property": "phy-mode",
+   "value-hex": "73676d696900"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000/mdio-bus/phy@1",
+   "property": "compatible",
+   "value-hex": "65746865726e65742d7068792d696565653830322e332d63323200"
+  }
+ ],
+ "delete": [
+  {
+   "node": "/mmc@11230000",
+   "property": "power-gpio"
+  },
+  {
+   "node": "/mmc@11240000",
+   "property": "power-gpio"
+  },
+  {
+   "node": "/mmc@11240000",
+   "property": "only-1_8v"
+  },
+  {
+   "node": "/mmc@11240000",
+   "property": "cd-gpios"
+  },
+  {
+   "node": "/cpuhvfs",
+   "property": "proc1-supply"
+  },
+  {
+   "node": "/cpuhvfs",
+   "property": "proc2-supply"
+  },
+  {
+   "node": "/dvfsrc@1200F000/dvfsrc-helper",
+   "property": "vcore-supply"
+  },
+  {
+   "node": "/mmc@11240000",
+   "property": "vqmmc-supply"
+  },
+  {
+   "node": "/usb@11201000",
+   "property": "vusb33-supply"
+  }
+ ],
+ "set": [
+  {
+   "node": "/",
+   "property": "compatible",
+   "value-hex": "74706c696e6b2c65723730312d35672d6f7574646f6f72006d6564696174656b2c6d743639393000"
+  },
+  {
+   "node": "/",
+   "property": "model",
+   "value-hex": "54502d4c696e6b20455237303100"
+  },
+  {
+   "node": "/mmc@11230000",
+   "property": "vmmc-supply",
+   "value-hex": "000000cc"
+  },
+  {
+   "node": "/mmc@11240000",
+   "property": "vmmc-supply",
+   "value-hex": "000000cd"
+  },
+  {
+   "node": "/mmc@11240000",
+   "property": "#address-cells",
+   "value-hex": "00000001"
+  },
+  {
+   "node": "/mmc@11240000",
+   "property": "#size-cells",
+   "value-hex": "00000000"
+  },
+  {
+   "node": "/spmi@12804000/mt6361@4/regulator/LDO28",
+   "property": "regulator-min-microvolt",
+   "value-hex": "001b7740"
+  },
+  {
+   "node": "/spmi@12804000/mt6361@4/regulator/LDO28",
+   "property": "regulator-max-microvolt",
+   "value-hex": "001b7740"
+  },
+  {
+   "node": "/chosen",
+   "property": "bootargs",
+   "value-hex": "636f6e736f6c653d74747953302c3131353230306e31206561726c79636f6e3d75617274383235302c6d6d696f33322c3078313130303230303020726f6f743d504152544c4142454c3d726f6f7466735f6220726f6f746673747970653d737175617368667320726f6f747761697420726f206673746f6f6c735f6f7665726c61795f6673747970653d6578743420636c6b5f69676e6f72655f756e75736564206c6f676c6576656c3d382069676e6f72655f6c6f676c6576656c207072696e746b2e74696d653d312070616e69633d3500"
+  },
+  {
+   "node": "/syscon@10000000",
+   "property": "mediatek,hardware-voter",
+   "value-hex": "0000002f"
+  },
+  {
+   "node": "/mmc@11230000",
+   "property": "clock-names",
+   "value-hex": "736f757263650068636c6b006178695f6367006168625f636700"
+  },
+  {
+   "node": "/netsys@15100000",
+   "property": "compatible",
+   "value-hex": "6d6564696174656b2c6d74363939302d6e65747379730073696d706c652d62757300"
+  },
+  {
+   "node": "/netsys@15100000",
+   "property": "#address-cells",
+   "value-hex": "00000002"
+  },
+  {
+   "node": "/netsys@15100000",
+   "property": "#size-cells",
+   "value-hex": "00000002"
+  },
+  {
+   "node": "/sgmiisys@11304000",
+   "property": "compatible",
+   "value-hex": "6d6564696174656b2c6d74363939302d73676d696973797300737973636f6e00"
+  },
+  {
+   "node": "/sgmiisys@11304000",
+   "property": "phys",
+   "value-hex": "0000007b"
+  },
+  {
+   "node": "/sgmiiphy@11E50000",
+   "property": "compatible",
+   "value-hex": "6d6564696174656b2c6d74363939302d73676d69692d70687900"
+  },
+  {
+   "node": "/sgmiiphy@11E50000",
+   "property": "#phy-cells",
+   "value-hex": "00000000"
+  },
+  {
+   "node": "/sgmiiphy@11E50000",
+   "property": "mediatek,sgmii-pll",
+   "value-hex": "0000007f"
+  },
+  {
+   "node": "/sgmiiphy@11E50000",
+   "property": "mediatek,spm",
+   "value-hex": "000000a8"
+  },
+  {
+   "node": "/sgmiiphy@11E50000",
+   "property": "mediatek,sgmii-id",
+   "value-hex": "00000000"
+  },
+  {
+   "node": "/sgmiiphy@11E50000",
+   "property": "status",
+   "value-hex": "6f6b617900"
+  },
+  {
+   "node": "/pcie@11280000",
+   "property": "status",
+   "value-hex": "64697361626c656400"
+  },
+  {
+   "node": "/pcie@11288000",
+   "property": "status",
+   "value-hex": "64697361626c656400"
+  },
+  {
+   "node": "/pcie@11290000",
+   "property": "status",
+   "value-hex": "64697361626c656400"
+  },
+  {
+   "node": "/phy0@11310000",
+   "property": "status",
+   "value-hex": "64697361626c656400"
+  },
+  {
+   "node": "/phy1@0x11e00000",
+   "property": "status",
+   "value-hex": "64697361626c656400"
+  },
+  {
+   "node": "/phy2@0x11e20000",
+   "property": "status",
+   "value-hex": "64697361626c656400"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000",
+   "property": "compatible",
+   "value-hex": "6d6564696174656b2c6d74363939302d65746800"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000",
+   "property": "mediatek,sgmiisys",
+   "value-hex": "00000079"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000",
+   "property": "pinctrl-0",
+   "value-hex": "0000008100000082"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000",
+   "property": "pinctrl-names",
+   "value-hex": "64656661756c7400"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000",
+   "property": "power-domains",
+   "value-hex": "0000002300000009"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000/mac@0",
+   "property": "status",
+   "value-hex": "64697361626c656400"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000/mac@1",
+   "property": "status",
+   "value-hex": "64697361626c656400"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000/mac@3",
+   "property": "phy-mode",
+   "value-hex": "32353030626173652d7800"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000/mac@3",
+   "property": "status",
+   "value-hex": "6f6b617900"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000/mac@4",
+   "property": "status",
+   "value-hex": "64697361626c656400"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000/mac@5",
+   "property": "status",
+   "value-hex": "64697361626c656400"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000/mac@6",
+   "property": "status",
+   "value-hex": "64697361626c656400"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000/mac@7",
+   "property": "status",
+   "value-hex": "64697361626c656400"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000/mac@8",
+   "property": "status",
+   "value-hex": "64697361626c656400"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000/mac@9",
+   "property": "status",
+   "value-hex": "64697361626c656400"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000/mac@10",
+   "property": "status",
+   "value-hex": "64697361626c656400"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000/mac@11",
+   "property": "status",
+   "value-hex": "64697361626c656400"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000/mac@12",
+   "property": "status",
+   "value-hex": "64697361626c656400"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000/mdio-bus/phy@1",
+   "property": "compatible",
+   "value-hex": "65746865726e65742d7068792d696565653830322e332d63343500"
+  },
+  {
+   "node": "/netsys@15100000/ethernet@15100000/mdio-bus",
+   "property": "mediatek,er701-phy-reset",
+   "value-hex": ""
+  },
+  {
+   "node": "/usb@11201000",
+   "property": "mediatek,original-qmu-gpd",
+   "value-hex": ""
+  }
+ ],
+ "forbid-embedded-unit-identity": true,
+ "create-nodes": [
+  {
+   "node": "/regulator-emmc-vmmc",
+   "properties": [
+    {
+     "property": "compatible",
+     "value-hex": "726567756c61746f722d666978656400"
+    },
+    {
+     "property": "regulator-name",
+     "value-hex": "656d6d632d766d6d6300"
+    },
+    {
+     "property": "regulator-min-microvolt",
+     "value-hex": "00325aa0"
+    },
+    {
+     "property": "regulator-max-microvolt",
+     "value-hex": "00325aa0"
+    },
+    {
+     "property": "regulator-boot-on",
+     "value-hex": ""
+    },
+    {
+     "property": "regulator-always-on",
+     "value-hex": ""
+    },
+    {
+     "property": "phandle",
+     "value-hex": "000000cc"
+    }
+   ]
+  },
+  {
+   "node": "/regulator-wifi-vmmc",
+   "properties": [
+    {
+     "property": "compatible",
+     "value-hex": "726567756c61746f722d666978656400"
+    },
+    {
+     "property": "regulator-name",
+     "value-hex": "776966692d766d6d6300"
+    },
+    {
+     "property": "regulator-min-microvolt",
+     "value-hex": "00325aa0"
+    },
+    {
+     "property": "regulator-max-microvolt",
+     "value-hex": "00325aa0"
+    },
+    {
+     "property": "gpio",
+     "value-hex": "000000050000009900000000"
+    },
+    {
+     "property": "enable-active-high",
+     "value-hex": ""
+    },
+    {
+     "property": "phandle",
+     "value-hex": "000000cd"
+    }
+   ]
+  },
+  {
+   "node": "/mmc@11240000/wifi@1",
+   "properties": [
+    {
+     "property": "reg",
+     "value-hex": "00000001"
+    },
+    {
+     "property": "realtek,calibration-firmware",
+     "value-hex": "65723730312f776966692d63616c6962726174696f6e2e62696e00"
+    }
+   ]
+  }
+ ]
+}

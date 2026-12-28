@@ -1,0 +1,34 @@
+{
+  "contract-version": 1,
+  "architecture-decision": "ADR-0006",
+  "kernel": {
+    "version": "5.4.238",
+    "policy": "Retain the signed vendor kernel; no kernel replacement",
+    "retained-image-sha256": "7887dc8ee7d423085672f55d349c0b698462b4224be31620e5d0b819e1fa50f7",
+    "retained-image-bytes": 17053704,
+    "identity-evidence": "Historical heritage ABI and loader records; raw Image not retrieved in this packet",
+    "matching-zte-generated-headers-available": false,
+    "modern-kernel-cohort-modules-compatible": false
+  },
+  "minimal-module": {
+    "name": "sc_mc7510_abi",
+    "sha256": "d982846e639e8f61595d593c356e0e26c8a450cc4347d321242be616522328bd",
+    "bytes": 3704,
+    "vermagic": "5.4.238 SMP mod_unload aarch64",
+    "imports": ["printk"],
+    "module-envelope-bytes": 640,
+    "module-name-offset": 24,
+    "historical-acceptance": {
+      "date": "2026-11-14",
+      "record": "Dee-UK/luci-superconsole:e163c77504f5ea5c44be5aad242f81dda412a271:docs/MC7510-MODULE-TRIAL-ACCEPTANCE.json",
+      "scope": "One owner-authorised guarded load and normal unload of these exact bytes on the retained UKL system; not a new trial or general module compatibility"
+    }
+  },
+  "limits": [
+    "Exact retained object inspection is not native Kbuild, a new ABI compatibility proof or firmware admission",
+    "Matching vermagic and metadata cannot establish networking or vendor structure compatibility",
+    "No symbol CRC validation claimed; no source/compiler equivalence or matching generated headers established",
+    "No modern MT6890/MT6990 module reuse; signed boot-kernel preservation and module-signature settings are separate mechanisms",
+    "No live device access, module load/unload, firmware change or deployment is authorised by this reference"
+  ]
+}

@@ -1,0 +1,39 @@
+#!/bin/sh /etc/rc.common
+# Start before stock's web application loads the index template.
+START=98
+USE_PROCD=1
+dir=/etc/openwrt-return
+state=/var/run/openwrt-return
+index=/etc/web/views/index.html
+config=/etc/web/conf/app.conf
+
+start_service() {
+	local ip dev
+	. /lib/functions/network.sh
+	network_get_device dev lan && [ "$dev" = br-lan ] && network_get_ipaddr ip lan || return 1
+	case "$ip" in ''|*[!0-9.]*|0.*|127.*) return 1;; esac
+	[ "$ip" = "$(cat "$dir/lan")" ] || return 1
+	mkdir -p -m 700 "$state" || return 1
+	# Stock defaults to same-origin connections. Permit only the extra
+	# HTTPS endpoint on this LAN address, preserving other directives.
+	if ! grep -q " $config " /proc/mounts; then
+		[ "$(sha256sum < "$config" | cut -d' ' -f1)" = e4bf545245f6b8ee9fdb0a39aa80e8ec9906adfc1a12f7a326f40cbb773bf139 ] || return 1
+		sed "/^Content-Security-Policy = /s|data:\"|data:; connect-src 'self' https://$ip:8444/cgi-bin/openwrt\"|" "$config" > "$state/app.conf" &&
+			chgrp web "$state/app.conf" && chmod 640 "$state/app.conf" && mount -o bind "$state/app.conf" "$config" || return 1
+	fi
+	if ! grep -q " $index " /proc/mounts; then
+		[ "$(sha256sum < "$index" | cut -d' ' -f1)" = 020785d63679cee005bd79ce85d072dddea38223cc097d13d2b01f38349bb2f2 ] || return 1
+		{
+			sed 's|</body></html>||' "$index" &&
+			echo '<script>' &&
+			sed "s/@LAN@/$ip/g" "$dir/button.js" &&
+			echo '</script></body></html>'
+		} > "$state/index.html" &&
+			chmod 644 "$state/index.html" && mount -o bind "$state/index.html" "$index" || return 1
+	fi
+	procd_open_instance
+	procd_set_param command /usr/sbin/uhttpd -f -s "$ip:8444" -C /etc/web/conf/server.crt -K /etc/web/conf/server.key \
+		-h "$dir/www" -c /dev/null -x /cgi-bin -D -S -R -n 1 -N 4 -t 30
+	procd_set_param respawn
+	procd_close_instance
+}

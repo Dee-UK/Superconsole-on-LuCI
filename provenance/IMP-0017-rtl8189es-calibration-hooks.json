@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "import": "IMP-0017",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "6415809ab2ccacf22e5583065226fc13ba2d7519",
+  "byte_identical": false,
+  "purpose": "Recover eight reviewed owned factory-hook transformations as a reusable driver preparation; replace historical board filename with declarative native property selection",
+  "files": [
+    {
+      "source_path": "device/er701-wifi/prepare-factory-driver.py",
+      "source_blob": "ffb2c41685f5031b4006b6e3a462312f247a115f",
+      "source_sha256": "9e3c7ef8a55d028c090b1f888dd1d158a6502c18a7cf7fcb4a69828318edeb6a",
+      "dest_path": "platform/kernel/common/wireless/rtl8189es/calibration-operations.json",
+      "sha256": "fdbb1fe34cf312af975a01176ae4afc10dce7b588574862b150a526b43d74c68",
+      "mode": "100644",
+      "transformation": "Retain eight exact edit operations, generic chip-family names, standard firmware-loader lookup selected by realtek,calibration-firmware property on native SDIO function. Remove historical environment guards, compilation and packaging from transformation data."
+    }
+  ]
+}

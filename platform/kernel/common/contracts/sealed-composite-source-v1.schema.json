@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sealed composite native source admission v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source-inventory-sha256",
+    "selected-RTL-subtree-sha256",
+    "native-PPE-reference-inventory-sha256",
+    "version",
+    "source-entries",
+    "selected-RTL-subtree-entries",
+    "all-composition-layers-reversed-exactly",
+    "undeclared-source-changes",
+    "full-kernel-link-qualified",
+    "firmware-admitted",
+    "hardware-qualified"
+  ],
+  "properties": {
+    "source-inventory-sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "selected-RTL-subtree-sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "native-PPE-reference-inventory-sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "version": {
+      "const": 1
+    },
+    "source-entries": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "selected-RTL-subtree-entries": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "all-composition-layers-reversed-exactly": {
+      "const": true
+    },
+    "undeclared-source-changes": {
+      "const": false
+    },
+    "full-kernel-link-qualified": {
+      "const": false
+    },
+    "firmware-admitted": {
+      "const": false
+    },
+    "hardware-qualified": {
+      "const": false
+    }
+  }
+}

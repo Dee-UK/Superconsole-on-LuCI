@@ -1,0 +1,336 @@
+{
+ "observed_at": 1795700000,
+ "rat_mode": "LTE",
+ "connection": "registered",
+ "operator": {
+  "plmn": "00101",
+  "name": "Test Network"
+ },
+ "serving_cell_id": {
+  "kind": "eNB",
+  "value": 123456
+ },
+ "serving": [
+  {
+   "role": "pcc",
+   "rat": "LTE",
+   "band": "B3",
+   "duplex": "FDD",
+   "identity": {
+    "plmn": {
+     "plmn": "00101"
+    },
+    "pci": 101
+   },
+   "channel": {
+    "dl": {
+     "kind": "EARFCN",
+     "value": 1300
+    },
+    "ul": {
+     "kind": "EARFCN",
+     "value": 19300
+    }
+   },
+   "bandwidth": {
+    "dl": {
+     "value": 20,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim config",
+     "method": "reported"
+    },
+    "ul": {
+     "value": 20,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim config",
+     "method": "reported"
+    }
+   },
+   "configuration": {
+    "state": "configured",
+    "source": "sim config"
+   },
+   "activation": {
+    "state": "primary",
+    "code": null,
+    "source": "sim"
+   },
+   "rf": {
+    "rsrp": {
+     "value": -95,
+     "unit": "dBm",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim rf",
+     "method": "reported"
+    },
+    "rsrq": {
+     "value": -11,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim rf",
+     "method": "reported"
+    },
+    "sinr": {
+     "value": 9.5,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim rf",
+     "method": "reported"
+    }
+   },
+   "scheduling": {
+    "state": "observed",
+    "downlink_tbs": {
+     "value": 4200,
+     "unit": "bytes_per_ms",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim phy",
+     "method": "reported"
+    },
+    "uplink_tbs": {
+     "value": 300,
+     "unit": "bytes_per_ms",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim phy",
+     "method": "reported"
+    },
+    "observed_at": 1795700000,
+    "source": "sim phy"
+   },
+   "traffic": {
+    "state": "unknown"
+   },
+   "contribution": {
+    "state": "evidenced",
+    "basis": [
+     "scheduling"
+    ]
+   }
+  }
+ ],
+ "carriers": [
+  {
+   "role": "pcc",
+   "rat": "LTE",
+   "band": "B3",
+   "duplex": "FDD",
+   "identity": {
+    "plmn": {
+     "plmn": "00101"
+    },
+    "pci": 101
+   },
+   "channel": {
+    "dl": {
+     "kind": "EARFCN",
+     "value": 1300
+    },
+    "ul": {
+     "kind": "EARFCN",
+     "value": 19300
+    }
+   },
+   "bandwidth": {
+    "dl": {
+     "value": 20,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim config",
+     "method": "reported"
+    },
+    "ul": {
+     "value": 20,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim config",
+     "method": "reported"
+    }
+   },
+   "configuration": {
+    "state": "configured",
+    "source": "sim config"
+   },
+   "activation": {
+    "state": "primary",
+    "code": null,
+    "source": "sim"
+   },
+   "rf": {
+    "rsrp": {
+     "value": -95,
+     "unit": "dBm",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim rf",
+     "method": "reported"
+    },
+    "rsrq": {
+     "value": -11,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim rf",
+     "method": "reported"
+    },
+    "sinr": {
+     "value": 9.5,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim rf",
+     "method": "reported"
+    }
+   },
+   "scheduling": {
+    "state": "observed",
+    "downlink_tbs": {
+     "value": 4200,
+     "unit": "bytes_per_ms",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim phy",
+     "method": "reported"
+    },
+    "uplink_tbs": {
+     "value": 300,
+     "unit": "bytes_per_ms",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim phy",
+     "method": "reported"
+    },
+    "observed_at": 1795700000,
+    "source": "sim phy"
+   },
+   "traffic": {
+    "state": "unknown"
+   },
+   "contribution": {
+    "state": "evidenced",
+    "basis": [
+     "scheduling"
+    ]
+   }
+  },
+  {
+   "role": "scc",
+   "index": 1,
+   "rat": "LTE",
+   "band": "B7",
+   "duplex": "FDD",
+   "identity": {
+    "plmn": {
+     "plmn": "00101"
+    },
+    "pci": 606
+   },
+   "channel": {
+    "dl": {
+     "kind": "EARFCN",
+     "value": 3050
+    },
+    "ul": {
+     "kind": "EARFCN",
+     "value": 21050
+    }
+   },
+   "bandwidth": {
+    "dl": {
+     "value": 20,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim config",
+     "method": "reported"
+    },
+    "ul": {
+     "value": 20,
+     "unit": "MHz",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim config",
+     "method": "reported"
+    }
+   },
+   "configuration": {
+    "state": "configured",
+    "source": "sim config"
+   },
+   "activation": {
+    "state": "reported",
+    "code": 1,
+    "source": "sim"
+   },
+   "rf": {
+    "rsrp": {
+     "value": -95,
+     "unit": "dBm",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim rf",
+     "method": "reported"
+    },
+    "rsrq": {
+     "value": -11,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim rf",
+     "method": "reported"
+    },
+    "sinr": {
+     "value": 9.5,
+     "unit": "dB",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim rf",
+     "method": "reported"
+    }
+   },
+   "scheduling": {
+    "state": "not_observed",
+    "observed_at": 1795700000,
+    "source": "sim phy"
+   },
+   "traffic": {
+    "state": "not_evidenced",
+    "dl_bytes": {
+     "value": 0,
+     "unit": "bytes",
+     "validity": "valid",
+     "observed_at": 1795700000,
+     "source": "sim counters",
+     "method": "reported"
+    },
+    "window_s": 10,
+    "source": "sim counters"
+   },
+   "contribution": {
+    "state": "not_evidenced",
+    "basis": []
+   }
+  }
+ ],
+ "aggregation": {
+  "configured_count": 2,
+  "contributing_count": 1,
+  "useful_aggregation": false,
+  "basis": [],
+  "rf_validated_count": 1
+ },
+ "phy_sampled": true,
+ "sources": [
+  "sim"
+ ]
+}

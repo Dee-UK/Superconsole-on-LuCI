@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "scope": "Separately prepared board/source input; not a new firmware-admitted kernel cohort",
+  "jobs": [
+    "y5-210mu-lk-root-board-20261129t023742z-f19e",
+    "y5-210mu-lk-root-board-20261129t023853z-bdf8"
+  ],
+  "source": {
+    "branch": "codex/y5-lk-readiness",
+    "commit": "dfed44daa734185ae187e92147c2f42d6143e63f",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-y5-lk-readiness"
+    },
+    "tree": "d4fe9b384776eecfa75d69c071e39e62c6dfefa9"
+  },
+  "observed": {
+    "artifacts-reproduced-and-independently-nas-verified": 14,
+    "artifact-sums": {
+      "BUILD-STATUS.txt": "b90b0f5da3462d07b6a5c506fdbccc9c9331e30e7861e1d3e80542580d68fa2d",
+      "baseline-admission.json": "b5d573442fc5ce2dbe9dbd5d4ddb21770acd1e5a220827e4e20c7755ca974b33",
+      "board-test-policy.json": "ad7f8439afdac7656419e2b270c76720c4679c91399d9a2f1c89146cb4330770",
+      "board-tests.txt": "8a526090dab9d3619bb527d56f5c79d7fb5625729c6145c4145d107d4dc2c0f9",
+      "kernel-lk-root-board.dtb": "95ed1aa1d904e24cdf0a5db0fc9d984e4f1a043c5cd329dea3feb40a5ca26c7f",
+      "kernel-lk-root-board.dtimg": "2fd2ae870438f0ff75f15566b335149eb043c81d5e45a159931a8af456cd5e67",
+      "lk-root-board-dt.json": "803811b28495c99d47a5a81dc88dc1692d4e5fd4e77c36134ac7333f1723dddb",
+      "lk-root-dt-table.json": "e8a2c7654b84966ce9038d9aa6f21d22c3bb60b2f818a49aeff64d2e6be937af",
+      "lk-root-handoff.json": "c88064403ca77df259fa2c9bc489c842550cf1cf99efe08d26d44d8c3c40f8ab",
+      "lk-root-test-policy.json": "c49c10c30558d6e9f4488e56c636218ce4ecff35d404da3e9593c1dfa4b70704",
+      "lk-root-tests.txt": "b369d8859283c291546ea6dff99cf48952cad5b2f6ee697e728b1a6bcf3e1c6c",
+      "native-lk-slot-hook.json": "54856acb554e39e84289dbe00a6ffe9ac295d0017185c9aa5359df69b9c3dacb",
+      "native-lk-slot-hook.txt": "99185acac55c157fb6fef48210f754575e15e6ecc537ce7b5796aa9e5af2f248",
+      "power-domain-links.json": "9ef5f3b5c4f24f440781a6299ca782d5bd53821b1669332f8dfb8c42c98bba29"
+    },
+    "host-sanitizer-slot-hook": {
+      "version": 1,
+      "native-bootctrl-versions": [
+        2,
+        3
+      ],
+      "cases": 32,
+      "mutations-refused": 4,
+      "sanitizers": true,
+      "source-derived-slot-hook-qualified": true,
+      "modeled-boundaries": [
+        "slot suffix",
+        "storage trap",
+        "queued kcmdline operations"
+      ],
+      "native-kcmdline-finalization-executed": false,
+      "security-verification-executed": false,
+      "matching-live-lk-binary-proven": false,
+      "firmware-admitted": false,
+      "hardware-qualified": false
+    },
+    "native-slot-hook": {
+      "version": 1,
+      "native-bootctrl-versions": [
+        2,
+        3
+      ],
+      "cases": 32,
+      "mutations-refused": 4,
+      "sanitizers": false,
+      "source-derived-slot-hook-qualified": true,
+      "modeled-boundaries": [
+        "slot suffix",
+        "storage trap",
+        "queued kcmdline operations"
+      ],
+      "native-kcmdline-finalization-executed": false,
+      "security-verification-executed": false,
+      "matching-live-lk-binary-proven": false,
+      "firmware-admitted": false,
+      "hardware-qualified": false
+    },
+    "native-input": {
+      "version": 1,
+      "strategy": "lk-exact-root-substitution",
+      "root-seed-present": true,
+      "early-kernel-storage-requirements-built-in": true,
+      "native-partition-mappings-checked": 6,
+      "slot-root-selectors": {
+        "a": "/dev/mmcblk0p28",
+        "b": "/dev/mmcblk0p41"
+      },
+      "source-derived-input-qualified": true,
+      "matching-live-lk-binary-proven": false,
+      "firmware-admitted": false,
+      "hardware-qualified": false,
+      "deployment-authorised": false,
+      "dtb-sha256": "95ed1aa1d904e24cdf0a5db0fc9d984e4f1a043c5cd329dea3feb40a5ca26c7f",
+      "config-sha256": "e8456e30aef746c6e079e647158e62b0c6ee5d969be2caa5c09f507534982925",
+      "inventory-sha256": "266e34d59b357bd859da552ec8844252cdba49ca8ef0e4f3da71175622616aac",
+      "contract-sha256": "342c317b6a5597d1d8775143fbd2915fbed181ac373670c72272f6a1e50ce6bd",
+      "native-header-sha256": "84a88038d1dc0df6c03e5c7c59041db87cc94d2a8a5b10aa4500501fbcf97aab"
+    },
+    "earlier-power1-board-missing-seed-refused": true,
+    "source-inputs-kept-private-in-cas": "mt6890-lk-handoff-reference-v1"
+  },
+  "historical-acceptance": {
+    "reference-cohort": "y5-6.12.112-sc-power.1",
+    "kernel-and-modules-unchanged": true
+  },
+  "inference": "Recovered SDK exact-string slot rewrite explains installed p32 to running p41/bootslot=b",
+  "unverified": [
+    "Matching installed LK binary/configuration and complete signature enforcement",
+    "Complete boot/root-signature/anti-rollback image and recovery contract",
+    "Stable physical identity and native storage-domain ownership"
+  ],
+  "failed-diagnostic-jobs-preserved": [
+    "y5-210mu-lk-root-board-20261129t023600z-97eb",
+    "y5-210mu-lk-root-board-20261129t023622z-def2"
+  ],
+  "failed-job-reason": "Pinned musl DTC was invoked in glibc environment; corrected to existing pinned Alpine without changing tool or bypassing validation",
+  "new-retention-pin-required": false,
+  "firmware-admitted": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false
+}

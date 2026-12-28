@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "import": "IMP-0012",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "7fc2b929904fb7f9ec72ff6e7252afe4dfd0be75",
+  "byte_identical": false,
+  "purpose": "Preserve reviewed numeric-display wiring/glyph facts as a stock oracle; no userspace GPIO helper, policy, unit identity or raw stock module is imported",
+  "files": [
+    {
+      "source_path": "device/y5-display/protocol.h",
+      "source_blob": "5a3895d28b5b21f4c29227c9410a1f486ae88866",
+      "source_sha256": "37bf35ee3848038bd969a018f4a225c876331cef4b253c5dbe32ffe070e81a64",
+      "dest_path": "qualification/kernel/evidence/y5-display-patterns.json",
+      "sha256": "c9547ab5d4f79df7e3cef7d75cab7c1973ab8f413aa2d0982ccb74994a3bd774",
+      "mode": "100644",
+      "transformation": "Extract ten masks for each digit; derive unique a..g RAM-bit permutation against canonical seg7 patterns; keep stock command sequence as evidence, never as an undocumented native-controller command"
+    }
+  ]
+}

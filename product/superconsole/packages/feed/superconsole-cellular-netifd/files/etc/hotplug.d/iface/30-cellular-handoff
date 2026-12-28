@@ -1,0 +1,20 @@
+#!/bin/sh
+# Translate netifd hotplug into a coalesced reload for the stock dnsmasq service.
+case "$ACTION" in ifup|ifdown|ifupdate) ;; *) exit 0 ;; esac
+case "$INTERFACE" in ''|*[!a-zA-Z0-9_]*) exit 0 ;; esac
+
+handoff_uses_interface() {
+	local cfg="$1" uplink lan
+	config_get uplink "$cfg" sc_cellular_uplink
+	[ -n "$uplink" ] || return 0
+	config_get lan "$cfg" interface
+	if [ "$uplink" = "$INTERFACE" ] || [ "$lan" = "$INTERFACE" ]; then
+		handoff_reload=1
+	fi
+}
+
+handoff_reload=0
+config_load dhcp
+config_foreach handoff_uses_interface dhcp
+[ "$handoff_reload" = 1 ] || exit 0
+ubus call service event "{\"type\":\"superconsole.handoff\",\"data\":{\"interface\":\"$INTERFACE\"}}" >/dev/null

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "import": "IMP-0019",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+  "byte_identical": true,
+  "purpose": "Reuse owned exact-retained-Image kallsyms and positive PREL32 inspector for legacy compatibility evidence; no vendor source, module admission or device action",
+  "files": [
+    {
+      "source_path": "device/mc7510-module-abi/kernel.py",
+      "source_blob": "f220166e9f80d6c147d303f1c122e976b8880bf6",
+      "source_sha256": "93d5ff60f98322b0d65b89d9b5232c4c275874ddb9fcedd4857d363e47e20c44",
+      "dest_path": "platform/kernel/legacy-mc7510/tools/retained-symbols.py",
+      "sha256": "93d5ff60f98322b0d65b89d9b5232c4c275874ddb9fcedd4857d363e47e20c44",
+      "mode": "100644",
+      "transformation": "None; exact hash-pinned legacy input only. New wrapper independently bounds image/config and corroborates explicit table entries; incomplete kallsyms absence is not unsupported capability."
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "observed": "Offline parse of preserved full persistent94 and exactly reproduced Alpha.1 unsigned boot container. No deployment.",
+  "source-binary-comparison": {
+    "reference": "4d1b3cb0a8dfe2f3cce9ff423d4bd2cf1bfdb536a943bacf19e7f9bcb7f7bddb",
+    "alpha1-unsigned": "95b6a6c8d48c406de564886690d059175f4f6451d32354b9dcbe19a6cce5ba52"
+  },
+  "containers": {
+    "persistent94": {
+      "board": "mt6890",
+      "cmdline": "bootopt=64S3,32N2,64N2",
+      "page": 2048,
+      "os_version": 131072,
+      "base": 1073741824,
+      "offsets": {
+        "kernel": 524288,
+        "ramdisk": 16777216,
+        "second": 15728640,
+        "tags": 49283072,
+        "dtb": 32505856
+      },
+      "unsigned_len": 10186752,
+      "dt-table-header": [
+        3619138334,
+        116750,
+        32,
+        32,
+        1,
+        32,
+        2048,
+        0
+      ],
+      "dt-entry": [
+        116686,
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dtb-sha256": "d825f5e7d551123f69943531dd8dc1915ad00c55f7c476e53dacaf5620e7185e",
+      "dt-container-sha256": "a6e9071a5036dac0e059c9589967970afaad4dbd7cdee9e5e2e9692651ef3e1b",
+      "external-ramdisk-bytes": 0,
+      "second-bytes": 0
+    },
+    "alpha1": {
+      "board": "mt6890",
+      "cmdline": "bootopt=64S3,32N2,64N2",
+      "page": 2048,
+      "os_version": 131072,
+      "base": 1073741824,
+      "offsets": {
+        "kernel": 524288,
+        "ramdisk": 16777216,
+        "second": 15728640,
+        "tags": 49283072,
+        "dtb": 32505856
+      },
+      "unsigned_len": 10192896,
+      "dt-table-header": [
+        3619138334,
+        110085,
+        32,
+        32,
+        1,
+        32,
+        2048,
+        0
+      ],
+      "dt-entry": [
+        110021,
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dtb-sha256": "db0a05ad84bfd09e657f5665db09add27714ca0ee6f4755d58de091bccaeef9f",
+      "dt-container-sha256": "53a6693f175579872b6182e87ad2d17249aa36cab4ff2ef1a7b3971ccdb502f3",
+      "external-ramdisk-bytes": 0,
+      "second-bytes": 0
+    }
+  },
+  "observed-persistent94-post-lk-changed-property-names": {
+    "/atag_rawdata_item": [
+      "atag,rawdata_item",
+      "compatible"
+    ],
+    "/chosen": [
+      "aee,enable",
+      "atag,boot",
+      "atag,chipid",
+      "atag,devinfo",
+      "bootargs",
+      "log_store",
+      "mode",
+      "mrdump,cblock",
+      "mrdump,ddr_rsv",
+      "mrdump,lk",
+      "ram_console",
+      "rootfs,hashvallist",
+      "rootfs,postdata",
+      "rootfs,predata",
+      "rootfs,pubk",
+      "rootfs,sigval"
+    ],
+    "/debug-kinfo": [
+      "compatible"
+    ],
+    "/dramc@10230000": [
+      "ch_cnt",
+      "dram_type",
+      "freq_cnt",
+      "freq_step",
+      "mr",
+      "mr_cnt",
+      "rk_cnt",
+      "rk_size",
+      "support_ch_cnt"
+    ],
+    "/emicen@10219000": [
+      "ch_cnt",
+      "rk_cnt",
+      "rk_size"
+    ],
+    "/emiisu": [
+      "buf_addr",
+      "buf_size",
+      "con_addr",
+      "ver_addr"
+    ],
+    "/emimpu@10226000": [
+      "dram_end",
+      "dram_start"
+    ],
+    "/mddriver": [
+      "ccci,modem_info_v2",
+      "md1_ccb_cap_gear",
+      "md1_ccb_gear_list",
+      "md_low_power_addr"
+    ],
+    "/memory": [
+      "mblock_info",
+      "reg"
+    ],
+    "/reserved-memory/mblock-1-dramc-rk0": [
+      "compatible",
+      "no-map",
+      "reg"
+    ],
+    "/reserved-memory/mblock-10-minirdump": [
+      "compatible",
+      "no-map",
+      "reg"
+    ],
+    "/reserved-memory/mblock-11-pl-drambuf": [
+      "compatible",
+      "reg"
+    ],
+    "/reserved-memory/mblock-12-pl-boottag": [
+      "compatible",
+      "reg"
+    ],
+    "/reserved-memory/mblock-13-aee_lk": [
+      "compatible",
+      "reg"
+    ],
+    "/reserved-memory/mblock-14-atf_ramdump": [
+      "compatible",
+      "no-map",
+      "reg"
+    ],
+    "/reserved-memory/mblock-15-ccci_tag_mem": [
+      "compatible",
+      "no-map",
+      "reg"
+    ],
+    "/reserved-memory/mblock-16-md_mem_usage": [
+      "compatible",
+      "reg"
+    ],
+    "/reserved-memory/mblock-17-md_mem_usage": [
+      "compatible",
+      "reg"
+    ],
+    "/reserved-memory/mblock-18-md_mem_usage": [
+      "compatible",
+      "reg"
+    ],
+    "/reserved-memory/mblock-19-md_mem_usage": [
+      "compatible",
+      "reg"
+    ],
+    "/reserved-memory/mblock-2-emi_mbist_buf": [
+      "compatible",
+      "no-map",
+      "reg"
+    ],
+    "/reserved-memory/mblock-20-md_mem_usage": [
+      "compatible",
+      "reg"
+    ],
+    "/reserved-memory/mblock-21-md_mem_usage": [
+      "compatible",
+      "reg"
+    ],
+    "/reserved-memory/mblock-22-ap_md_nc_smem": [
+      "compatible",
+      "no-map",
+      "reg"
+    ],
+    "/reserved-memory/mblock-23-ap_md_c_smem": [
+      "compatible",
+      "no-map",
+      "reg"
+    ],
+    "/reserved-memory/mblock-24-lk_medmcu_reserved": [
+      "compatible",
+      "no-map",
+      "reg"
+    ],
+    "/reserved-memory/mblock-3-emi_isu_buf": [
+      "compatible",
+      "no-map",
+      "reg"
+    ],
+    "/reserved-memory/mblock-4-log_store": [
+      "compatible",
+      "reg"
+    ],
+    "/reserved-memory/mblock-5-atf-reserved": [
+      "compatible",
+      "no-map",
+      "reg"
+    ],
+    "/reserved-memory/mblock-6-atf-log-reserved": [
+      "compatible",
+      "no-map",
+      "reg"
+    ],
+    "/reserved-memory/mblock-7-SSPM-reserved": [
+      "compatible",
+      "no-map",
+      "reg"
+    ],
+    "/reserved-memory/mblock-8-MCUPM-reserved": [
+      "compatible",
+      "no-map",
+      "reg"
+    ],
+    "/reserved-memory/mblock-9-pstore": [
+      "compatible",
+      "no-map",
+      "reg"
+    ],
+    "/sleep@10006000": [
+      "spmfw_version"
+    ]
+  },
+  "alpha-post-lk-raw-fdt-available": false,
+  "no-original-reservation-property-changed": true
+}

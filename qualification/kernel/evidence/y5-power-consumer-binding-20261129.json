@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "scope": "Supplement to Y5 power.1 software evidence; no payload alteration",
+  "observed": {
+    "retained-job": "y5-210mu-memory-kernel-20261128t104601z-ba54",
+    "makefile-sha256": "2c308ef4fadff273cae6656a4d35e519617a36ff4813bb6e0a434ba122ce3494",
+    "kconfig-sha256": "5e7c5bdf4dc912f7210b438c7f0d6b6973870f3bfc3072c616affdd8d7c3eed4",
+    "power-consumer-source-sha256": "8318a41564c70fe96ec089973ef7d991c54cf355c0d4f2c564789836fb099cc3",
+    "compiled-bringup-object-paths": [
+      "drivers/clk/mediatek/clk-bringup.o"
+    ],
+    "power-consumer-kbuild-selected": false,
+    "ambiguous-map-probe-does-not-prove-domain-consumer": true
+  },
+  "historical-acceptance": "Y5 power.1 board-byte/native-header validation and immutable artifact receipts retained; firmware admission was false",
+  "inference": "DT domain declarations preserve intent but cannot establish active holds without a selected, bound native driver",
+  "unverified": [
+    "Y5 functional MMC runtime-PM/domain ownership",
+    "Effect of bringing all inherited helper domains under runtime PM"
+  ],
+  "frozen-cohorts-changed": false,
+  "hardware-accessed": false
+}

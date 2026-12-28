@@ -1,0 +1,767 @@
+# Pinned OpenWrt release for the common distribution (design 09, B-PKG-01 / B-OWRT-01).
+schema = 1
+
+[component]
+id = "openwrt-25.12.6"
+name = "OpenWrt"
+version = "25.12.6"
+arch = "aarch64"
+aliases = ["openwrt"]
+
+[deployment]
+authorised = false
+
+# Network-permitted fetch: pinned tag object + commit (agreed by git.openwrt.org and the
+# GitHub mirror, 26 Nov 2026), tag signature checked against the pinned OpenWrt keyring,
+# feeds checked against feeds.conf.default, every download checked against PKG_HASH.
+# B-BLD-11 (27 Nov): download update for the effective configuration of each named device
+# profile, from the verified tree and previous dl snapshots (no re-clone). One native
+# parallel make download per profile plus one direct pass over the build/host closure.
+# New OpenWrt releases are acquired with build-platform/recipes/openwrt-fetch.sh in that
+# release's own profile (tag, signature and feed verification; receipts unchanged).
+[build.fetch]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/openwrt-dl-update.sh"
+hostname = "openwrt-fetch"
+network = true
+binds = [ { src = "work", dst = "/work" } ]
+inputs = [
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "cache", unpack = "tar.zst" },
+  { id = "superconsole-distribution-918a81272b71", dest = "product", unpack = "tar" },
+  # The composition checks the theme against its upstream package (as the distribution builds do).
+  { id = "luci-theme-footstrap-0.14.2-ipk", dest = "theme-upstream", name = "footstrap-0.14.2.ipk", unpack = "none" },
+]
+
+[build.fetch.env_vars]
+# Release identity pins (checked against source-lock.json by check-locks.py).
+OPENWRT_TAG = "v25.12.6"
+OPENWRT_TAG_OBJECT = "22dd0e28678a6cd6fbadea2d5aaded3a805ab8a4"
+OPENWRT_COMMIT = "64900e756efa667774214f9c6b17c113222e01f7"
+OPENWRT_REMOTE = "https://git.openwrt.org/openwrt/openwrt.git"
+KEYRING_REMOTE = "https://git.openwrt.org/keyring.git"
+KEYRING_COMMIT = "f0670054fd3aa9616bcd8d0d0357a1a15c65b758"
+SC_DEVICE_PROFILES = "devices/e5-250ma/distribution.toml"
+SOURCE_DATE_EPOCH = "1792282260"
+GO_BOOTSTRAP_FILE = "go1.22.12.linux-arm64.tar.gz"
+GO_BOOTSTRAP_SHA256 = "fd017e647ec28525e86ae8203236e0653242722a7436929b1f775744e26278e7"
+
+[build.fetch.resources]
+disk_gb = 20
+mem_mb = 2000
+max_jobs = 6
+
+# Offline SDK build for an aarch64 host from the verified fetch outputs above
+# (fetch job openwrt-25.12.6-fetch-20261127t021652z-bbfb).
+[build.sdk]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/openwrt-sdk.sh"
+hostname = "openwrt-sdk"
+binds = [ { src = "work", dst = "/work" } ]
+inputs = [
+    { id = "openwrt-25.12.6-tree", dest = "src", unpack = "tar.zst" },
+    { id = "openwrt-25.12.6-dl", dest = "src/openwrt", unpack = "tar.zst" },
+]
+
+[build.sdk.env_vars]
+OPENWRT_TAG = "v25.12.6"
+SOURCE_DATE_EPOCH = "1792282260"
+GO_BOOTSTRAP_FILE = "go1.22.12.linux-arm64.tar.gz"
+GO_BOOTSTRAP_SHA256 = "fd017e647ec28525e86ae8203236e0653242722a7436929b1f775744e26278e7"
+
+[build.sdk.resources]
+disk_gb = 45
+mem_mb = 3500
+max_jobs = 6
+
+# B-BLD-12: bounded ownership qualification using the existing native SDK/APK.
+[build.rootfs-check]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/openwrt-rootfs-check.sh"
+hostname = "rootfs-check"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+  { id = "superconsole-radiod-0.1.0-r1-apk", dest = "radio", name = "radiod.apk", unpack = "none" },
+]
+[build.rootfs-check.resources]
+disk_gb = 4
+mem_mb = 512
+max_jobs = 1
+
+[build.config-check]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/openwrt-config-check.sh"
+hostname = "distribution-check"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "superconsole-distribution-config-v1", dest = "product", unpack = "tar" },
+]
+[build.config-check.resources]
+disk_gb = 4
+mem_mb = 512
+max_jobs = 1
+
+# ADR-0015: stage the common SoC-family target and admit the kernel cohort; no compile.
+[build.target-check-e5]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/openwrt-target-check.sh"
+hostname = "distribution-check"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "superconsole-distribution-918a81272b71", dest = "product", unpack = "tar" },
+  { id = "e5-6.12.112-sc-combined.1", dest = "kernel", unpack = "tar" },
+]
+[build.target-check-e5.env_vars]
+SC_TARGET = "mt6890"
+SC_DEVICE = "greenpacket_e5-250ma"
+SC_FEATURES = "base,router,storage-nand-ubi,wifi-mt76,pppoe"
+[build.target-check-e5.resources]
+disk_gb = 4
+mem_mb = 768
+max_jobs = 2
+
+# ADR-0015: full distribution build for the E5 device profile (E5 Platform Alpha rootfs).
+[build.distribution-e5]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/openwrt-distribution.sh"
+hostname = "openwrt-distribution"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-distribution-5e08e878f206", dest = "product", unpack = "tar" },
+  { id = "e5-6.18.44-sc-mt6890.3", dest = "kernel", unpack = "tar" },
+  { id = "e5-radio-1-r5-apk-heritage", dest = "private", name = "e5-radio-1-r5.apk", unpack = "none" },
+  { id = "radio-engine-heritage-private-v1", dest = "private-engine", unpack = "tar" },
+  { id = "luci-theme-footstrap-0.14.2-ipk", dest = "theme-upstream", name = "footstrap-0.14.2.ipk", unpack = "none" },
+]
+[build.distribution-e5.env_vars]
+GO_BOOTSTRAP_FILE = "go1.22.12.linux-arm64.tar.gz"
+GO_BOOTSTRAP_SHA256 = "fd017e647ec28525e86ae8203236e0653242722a7436929b1f775744e26278e7"
+SC_DEVICE_PROFILE = "devices/e5-250ma/distribution.toml"
+SOURCE_DATE_EPOCH = "1792282260"
+[build.distribution-e5.resources]
+# Measured clean-build peak 15.5 GB (27 Nov, jobs 2499/c91c); B-BLD-13 raises this
+# automatically to the padded measured peak if that is higher.
+disk_gb = 18
+mem_mb = 3500
+max_jobs = 6
+
+# Development build: as distribution-e5, reusing an identity-verified tools/toolchain stage
+# (fails closed on any identity mismatch). Release qualification uses distribution-e5 (clean).
+[build.distribution-e5-dev]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/openwrt-distribution.sh"
+hostname = "openwrt-distribution"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-distribution-5e08e878f206", dest = "product", unpack = "tar" },
+  { id = "e5-6.18.44-sc-mt6890.3", dest = "kernel", unpack = "tar" },
+  { id = "e5-radio-1-r5-apk-heritage", dest = "private", name = "e5-radio-1-r5.apk", unpack = "none" },
+  { id = "radio-engine-heritage-private-v1", dest = "private-engine", unpack = "tar" },
+  { id = "luci-theme-footstrap-0.14.2-ipk", dest = "theme-upstream", name = "footstrap-0.14.2.ipk", unpack = "none" },
+  { id = "e5-618-toolchain-728c", dest = "toolchain-stage", name = "toolchain-stage.tar.zst", unpack = "none" },
+]
+[build.distribution-e5-dev.env_vars]
+GO_BOOTSTRAP_FILE = "go1.22.12.linux-arm64.tar.gz"
+GO_BOOTSTRAP_SHA256 = "fd017e647ec28525e86ae8203236e0653242722a7436929b1f775744e26278e7"
+SC_DEVICE_PROFILE = "devices/e5-250ma/distribution.toml"
+SOURCE_DATE_EPOCH = "1792282260"
+[build.distribution-e5-dev.resources]
+# Measured peak 15.3 GB (development builds, 27 Nov); B-BLD-13 raises this automatically if exceeded.
+disk_gb = 20
+mem_mb = 3500
+max_jobs = 6
+
+# Native APKs for application-only changes (owner, 30 Nov: avoid repeated distribution builds
+# when the kernel and base distribution are unchanged). The product feed is composed as images
+# compose it; the pinned SDK builds SC_PACKAGES (empty: every product package) offline.
+[build.apks-e5]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apks.sh"
+hostname = "sc-apks"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk-common-c9a0", dest = "sdk", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-boot-retries-118c4fd7", dest = "product", unpack = "tar" },
+]
+[build.apks-e5.env_vars]
+SC_PACKAGES = "superconsole-core luci-app-superconsole"
+SC_PLATFORM_PACKAGES = "boot-success"
+SOURCE_DATE_EPOCH = "1792282260"
+[build.apks-e5.resources]
+# Observed full-product SDK peak5.2 GB; retain conservative8 GB plus controller reserve.
+disk_gb = 8
+mem_mb = 3500
+max_jobs = 6
+
+# Board container assembly from an admitted release root (no compilation): rootfs_a.ubi with
+# the board recipe's shared definition, the release's own host tools, and every board-container
+# admission repeated. The root SquashFS and unsigned boot are the release's bytes (CAS).
+[build.assemble-e5]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/board-assemble-ubi.sh"
+hostname = "board-assemble"
+binds = [{ src = "work", dst = "/work" }]
+# Candidate 3 replay: source with the alpha.2 profile selection (the current profile selects
+# cellular.1 for candidate 4).
+inputs = [
+  { id = "superconsole-distribution-c6d5e107d13b", dest = "product", unpack = "tar" },
+  { id = "e5-6.12.112-sc-alpha.2", dest = "kernel", unpack = "tar" },
+  { id = "e5-platform-alpha-2-rootfs", dest = "root", name = "rootfs.squashfs", unpack = "none" },
+  { id = "e5-platform-alpha-2-boot-unsigned", dest = "boot", name = "boot_a-unsigned.img", unpack = "none" },
+  { id = "openwrt-25.12.6-toolchain-stage-ab61", dest = "stage", name = "toolchain-stage.tar.zst", unpack = "none" },
+]
+[build.assemble-e5.env_vars]
+SC_DEVICE_PROFILE = "devices/e5-250ma/distribution.toml"
+SOURCE_DATE_EPOCH = "1792282260"
+SC_RELEASE_JOB = "openwrt-25.12.6-distribution-e5-20261128t085332z-ab61"
+[build.assemble-e5.resources]
+disk_gb = 6
+mem_mb = 1024
+max_jobs = 1
+
+# Inventory of the accepted private E5 radio APK (source of the modem-runtime package).
+[build.inventory-e5-radio]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/apk-inventory.sh"
+hostname = "apk-inventory"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+  { id = "e5-radio-1-r5-apk-heritage", dest = "input", name = "e5-radio-1-r5.apk", unpack = "none" },
+]
+[build.inventory-e5-radio.resources]
+disk_gb = 3
+mem_mb = 512
+max_jobs = 1
+
+# Board signing proof for E5 (private inputs): re-signs the LK-accepted reference boot image
+# with the native signer and requires byte-identical signed contents. Candidate signing uses
+# the same recipe once a firmware-assembly build provides boot_a-unsigned.img.
+[build.sign-replay-e5]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/board-sign-lk.sh"
+hostname = "board-sign"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "superconsole-distribution-918a81272b71", dest = "product", unpack = "tar" },
+  { id = "fg370-security-signer-tree-1", dest = "signer", unpack = "tar" },
+  { id = "e5-reference-boot-a94", dest = "reference", name = "reference-boot.img", unpack = "none" },
+]
+[build.sign-replay-e5.env_vars]
+SC_BOARD = "e5-250ma"
+[build.sign-replay-e5.resources]
+disk_gb = 1
+mem_mb = 256
+max_jobs = 1
+
+# Board signing of the E5 Platform Alpha candidate (private): stock replay, then the
+# candidate signed twice (identical signed contents, randomised RSA-PSS signatures).
+[build.sign-e5]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/board-sign-lk.sh"
+hostname = "board-sign"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "superconsole-distribution-c6d5e107d13b", dest = "product", unpack = "tar" },
+  { id = "fg370-security-signer-tree-1", dest = "signer", unpack = "tar" },
+  { id = "e5-reference-boot-a94", dest = "reference", name = "reference-boot.img", unpack = "none" },
+  { id = "e5-platform-alpha-2-boot-unsigned", dest = "candidate", name = "boot_a-unsigned.img", unpack = "none" },
+]
+[build.sign-e5.env_vars]
+SC_BOARD = "e5-250ma"
+[build.sign-e5.resources]
+disk_gb = 1
+mem_mb = 256
+max_jobs = 1
+
+# Candidate 4 (29 Nov): boot_a from release ...distribution-e5-20261129t154941z-85a9, kernel cohort
+# e5-6.12.112-sc-cellular.1. sign-e5 keeps candidate 2/3's recorded input.
+[build.sign-e5-c4]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/board-sign-lk.sh"
+hostname = "board-sign"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "superconsole-distribution-918a81272b71", dest = "product", unpack = "tar" },
+  { id = "fg370-security-signer-tree-1", dest = "signer", unpack = "tar" },
+  { id = "e5-reference-boot-a94", dest = "reference", name = "reference-boot.img", unpack = "none" },
+  { id = "e5-cellular-1-c4-boot-unsigned", dest = "candidate", name = "boot_a-unsigned.img", unpack = "none" },
+]
+[build.sign-e5-c4.env_vars]
+SC_BOARD = "e5-250ma"
+[build.sign-e5-c4.resources]
+disk_gb = 1
+mem_mb = 256
+max_jobs = 1
+
+# Current independent RGB.1 trial: admitted boot_a from distribution-e5-dev ...142758z-4ec4,
+# frozen RGB.1,13 native runtime checks. Same common LK signer and input contract.
+[build.sign-e5-c5]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/board-sign-lk.sh"
+hostname = "board-sign"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "superconsole-distribution-918a81272b71", dest = "product", unpack = "tar" },
+  { id = "fg370-security-signer-tree-1", dest = "signer", unpack = "tar" },
+  { id = "e5-reference-boot-a94", dest = "reference", name = "reference-boot.img", unpack = "none" },
+  { id = "e5-rgb-1-boot-unsigned", dest = "candidate", name = "boot_a-unsigned.img", unpack = "none" },
+]
+[build.sign-e5-c5.env_vars]
+SC_BOARD = "e5-250ma"
+[build.sign-e5-c5.resources]
+disk_gb = 1
+mem_mb = 256
+max_jobs = 1
+
+# Produce only the separately selected platform runtime; reuse completed common APKs.
+[build.apks-e5-runtime]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apks.sh"
+hostname = "sc-apks"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-t750-runtime-reconciliation-src-v1", dest = "product", unpack = "tar" },
+  { id = "radio-engine-heritage-private-v1", dest = "private-engine", unpack = "tar" },
+  { id = "e5-radio-1-r5-apk-heritage", dest = "private-runtime", name = "e5-radio-1-r5.apk", unpack = "none" },
+  { id = "luci-theme-footstrap-0.14.2-ipk", dest = "theme-upstream", name = "footstrap-0.14.2.ipk", unpack = "none" },
+]
+[build.apks-e5-runtime.env_vars]
+# Common recovery policy and the existing separately packaged RG500L runtime.
+# Application-only APKs reuse RGB.1; no replacement kernel or base distribution.
+SC_PACKAGES = "superconsole-radiod"
+SC_PLATFORM_PACKAGES = "modem-runtime-rg500l"
+SC_RUNTIME_SUPERVISION_CHECK = "1"
+SOURCE_DATE_EPOCH = "1792282260"
+GO_BOOTSTRAP_FILE = "go1.22.12.linux-arm64.tar.gz"
+GO_BOOTSTRAP_SHA256 = "fd017e647ec28525e86ae8203236e0653242722a7436929b1f775744e26278e7"
+[build.apks-e5-runtime.resources]
+# Observed full-product SDK peak5.2 GB; retain conservative8 GB plus controller reserve.
+disk_gb = 8
+mem_mb = 3500
+max_jobs = 6
+
+
+# Common r11 radio parser and capability-driven indication update.
+[build.apks-radio-indicators]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apks.sh"
+hostname = "sc-apks"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-distribution-5e08e878f206", dest = "product", unpack = "tar" },
+  { id = "radio-engine-heritage-private-v1", dest = "private-engine", unpack = "tar" },
+  { id = "e5-radio-1-r5-apk-heritage", dest = "private-runtime", name = "e5-radio-1-r5.apk", unpack = "none" },
+  { id = "luci-theme-footstrap-0.14.2-ipk", dest = "theme-upstream", name = "footstrap-0.14.2.ipk", unpack = "none" },
+]
+[build.apks-radio-indicators.env_vars]
+# Common numeric mask and connection palette; native Lua5.1 worker fixtures.
+# Separate APK build changes no kernel, runtime or installed device state.
+SC_PACKAGES = "superconsole-radiod superconsole-indicators superconsole-device-e5-250ma"
+SC_PLATFORM_PACKAGES = ""
+SOURCE_DATE_EPOCH = "1792282260"
+GO_BOOTSTRAP_FILE = "go1.22.12.linux-arm64.tar.gz"
+GO_BOOTSTRAP_SHA256 = "fd017e647ec28525e86ae8203236e0653242722a7436929b1f775744e26278e7"
+[build.apks-radio-indicators.resources]
+# Observed full-product SDK peak5.2 GB; retain conservative8 GB plus controller reserve.
+disk_gb = 8
+mem_mb = 3500
+max_jobs = 6
+
+
+# Application-only display upgrade for the native numeric-display capability.
+# Keep the running core, kernel modules and modem software in place.
+[build.apks-y5-indicators]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apks.sh"
+hostname = "sc-apks"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-distribution-5e08e878f206", dest = "product", unpack = "tar" },
+  { id = "radio-engine-heritage-private-v1", dest = "private-engine", unpack = "tar" },
+  { id = "luci-theme-footstrap-0.14.2-ipk", dest = "theme-upstream", name = "footstrap-0.14.2.ipk", unpack = "none" },
+]
+[build.apks-y5-indicators.env_vars]
+# Common numeric mask and connection palette; native Lua5.1 worker fixtures.
+# Separate APK build changes no kernel, runtime or installed device state.
+SC_PACKAGES = "superconsole-indicators superconsole-y5-front-panel luci-app-superconsole-system"
+SC_PLATFORM_PACKAGES = ""
+SOURCE_DATE_EPOCH = "1792282260"
+GO_BOOTSTRAP_FILE = "go1.22.12.linux-arm64.tar.gz"
+GO_BOOTSTRAP_SHA256 = "fd017e647ec28525e86ae8203236e0653242722a7436929b1f775744e26278e7"
+[build.apks-y5-indicators.resources]
+# Observed full-product SDK peak5.2 GB; retain conservative8 GB plus controller reserve.
+disk_gb = 8
+mem_mb = 3500
+max_jobs = 6
+
+
+# Explicit matching motor.1 image; frozen RGB build inputs remain unchanged.
+[build.distribution-e5-motor-dev]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/openwrt-distribution.sh"
+hostname = "openwrt-distribution"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-e5-motor-distribution-v3", dest = "product", unpack = "tar" },
+  { id = "e5-6.12.112-sc-motor.1", dest = "kernel", unpack = "tar" },
+  { id = "e5-radio-1-r5-apk-heritage", dest = "private", name = "e5-radio-1-r5.apk", unpack = "none" },
+  { id = "radio-engine-heritage-private-v1", dest = "private-engine", unpack = "tar" },
+  { id = "luci-theme-footstrap-0.14.2-ipk", dest = "theme-upstream", name = "footstrap-0.14.2.ipk", unpack = "none" },
+  { id = "openwrt-25.12.6-toolchain-stage-aarch64-generic-c5", dest = "toolchain-stage", name = "toolchain-stage.tar.zst", unpack = "none" },
+]
+[build.distribution-e5-motor-dev.env_vars]
+GO_BOOTSTRAP_FILE = "go1.22.12.linux-arm64.tar.gz"
+GO_BOOTSTRAP_SHA256 = "fd017e647ec28525e86ae8203236e0653242722a7436929b1f775744e26278e7"
+SC_DEVICE_PROFILE = "devices/e5-250ma/distribution-motor.toml"
+SOURCE_DATE_EPOCH = "1792282260"
+[build.distribution-e5-motor-dev.resources]
+# Measured peak 15.3 GB (development builds, 27 Nov); B-BLD-13 raises this automatically if exceeded.
+disk_gb = 20
+mem_mb = 3500
+max_jobs = 6
+
+
+# Device profile r9 depends on the shared system UI and indicators r6 or newer.
+[build.apks-e5-device-profile]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apks.sh"
+hostname = "sc-apks"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk", dest = "sdk", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-distribution-5e08e878f206", dest = "product", unpack = "tar" },
+  { id = "radio-engine-heritage-private-v1", dest = "private-engine", unpack = "tar" },
+  { id = "e5-radio-1-r5-apk-heritage", dest = "private-runtime", name = "e5-radio-1-r5.apk", unpack = "none" },
+  { id = "luci-theme-footstrap-0.14.2-ipk", dest = "theme-upstream", name = "footstrap-0.14.2.ipk", unpack = "none" },
+]
+[build.apks-e5-device-profile.env_vars]
+# Common numeric mask and connection palette; native Lua5.1 worker fixtures.
+# Separate APK build changes no kernel, runtime or installed device state.
+SC_PACKAGES = "superconsole-device-e5-250ma"
+SC_PLATFORM_PACKAGES = ""
+SOURCE_DATE_EPOCH = "1792282260"
+GO_BOOTSTRAP_FILE = "go1.22.12.linux-arm64.tar.gz"
+GO_BOOTSTRAP_SHA256 = "fd017e647ec28525e86ae8203236e0653242722a7436929b1f775744e26278e7"
+[build.apks-e5-device-profile.resources]
+# Observed full-product SDK peak5.2 GB; retain conservative8 GB plus controller reserve.
+disk_gb = 8
+mem_mb = 3500
+max_jobs = 6
+
+# Matching motor.1 boot signing, existing stock replay and RSA-PSS verification.
+[build.sign-e5-motor]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/board-sign-lk.sh"
+hostname = "board-sign"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "superconsole-e5-motor-distribution-v3", dest = "product", unpack = "tar" },
+  { id = "fg370-security-signer-tree-1", dest = "signer", unpack = "tar" },
+  { id = "e5-reference-boot-a94", dest = "reference", name = "reference-boot.img", unpack = "none" },
+  { id = "e5-motor-1-boot-unsigned", dest = "candidate", name = "boot_a-unsigned.img", unpack = "none" },
+]
+[build.sign-e5-motor.env_vars]
+SC_BOARD = "e5-250ma"
+[build.sign-e5-motor.resources]
+disk_gb = 1
+mem_mb = 256
+max_jobs = 1
+
+# Reuse exact completed native root/boot; repeat all existing container/runtime
+# admission and package/module manifest checks with correct source provenance.
+[build.assemble-e5-motor]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/board-assemble-ubi.sh"
+hostname = "motor-image-assembly"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "superconsole-e5-motor-distribution-v3", dest = "product", unpack = "tar" },
+  { id = "e5-6.12.112-sc-motor.1", dest = "kernel", unpack = "tar" },
+  { id = "e5-motor-1-compiled-rootfs", dest = "root", name = "rootfs.squashfs", unpack = "none" },
+  { id = "e5-motor-1-boot-unsigned", dest = "boot", name = "boot_a-unsigned.img", unpack = "none" },
+  { id = "e5-motor-1-compiled-packages", dest = "packages", name = "packages.tar.zst", unpack = "none" },
+  { id = "openwrt-25.12.6-toolchain-stage-aarch64-generic-c5", dest = "stage", name = "toolchain-stage.tar.zst", unpack = "none" },
+]
+[build.assemble-e5-motor.env_vars]
+SC_DEVICE_PROFILE = "devices/e5-250ma/distribution-motor.toml"
+SOURCE_DATE_EPOCH = "1792282260"
+SC_RELEASE_JOB = "openwrt-25.12.6-distribution-e5-motor-dev-20261203t205247z-e4ba"
+SC_ASSEMBLY_PACKAGES = "1"
+[build.assemble-e5-motor.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Platform-only userspace APKs: no application, radio, kernel or private SDK input.
+[build.platform-apks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apks.sh"
+hostname = "sc-platform-apks"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk-common-c9a0", dest = "sdk", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-platform-only-source-v1", dest = "product", unpack = "tar" },
+]
+[build.platform-apks.env_vars]
+SC_PACKAGES = ""
+SC_PLATFORM_PACKAGES = "boot-fallback usb-recovery"
+SOURCE_DATE_EPOCH = "1792282260"
+[build.platform-apks.resources]
+disk_gb = 7
+mem_mb = 1536
+max_jobs = 4
+
+# Private RG600L payload only. Both stock runtimes use the same pinned APN file.
+[build.apks-rg600l]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/superconsole-apks.sh"
+hostname = "sc-apks"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-sdk-common-c9a0", dest = "sdk", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-reconcile-app-76431a48", dest = "product", unpack = "tar" },
+  { id = "y5-r43-rg600l-runtime-reference-v2", dest = "private-runtime", name = "y5-r43-runtime-reference.tar", unpack = "none" },
+  { id = "e5-radio-1-r5-apk-heritage", dest = "private-runtime", name = "e5-radio-1-r5.apk", unpack = "none" },
+]
+[build.apks-rg600l.env_vars]
+SC_PLATFORM_PACKAGES = "modem-runtime-rg600l"
+SOURCE_DATE_EPOCH = "1792282260"
+[build.apks-rg600l.resources]
+disk_gb = 7
+mem_mb = 1536
+max_jobs = 4
+
+# Private offline signing inputs for the E5 6.18 candidate.
+[build.sign-e5-618-a8c1]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/board-sign-lk.sh"
+hostname = "board-sign"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "mt6890-lk-tools-992ff411", dest = "product", unpack = "tar" },
+  { id = "fg370-security-signer-tree-1", dest = "signer", unpack = "tar" },
+  { id = "e5-reference-boot-a94", dest = "reference", name = "reference-boot.img", unpack = "none" },
+  { id = "e5-618-992ff411-a8c1-boot-unsigned", dest = "candidate", name = "boot_a-unsigned.img", unpack = "none" },
+]
+[build.sign-e5-618-a8c1.env_vars]
+SC_BOARD = "e5-250ma"
+[build.sign-e5-618-a8c1.resources]
+disk_gb = 1
+mem_mb = 256
+max_jobs = 1
+
+# Offline signing of the E5 6.18.44-sc-mt6890.1 release image.
+[build.sign-e5-618-1]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/board-sign-lk.sh"
+hostname = "board-sign"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "mt6890-lk-tools-992ff411", dest = "product", unpack = "tar" },
+  { id = "fg370-security-signer-tree-1", dest = "signer", unpack = "tar" },
+  { id = "e5-reference-boot-a94", dest = "reference", name = "reference-boot.img", unpack = "none" },
+  { id = "e5-618-1-boot-unsigned", dest = "candidate", name = "boot_a-unsigned.img", unpack = "none" },
+]
+[build.sign-e5-618-1.env_vars]
+SC_BOARD = "e5-250ma"
+[build.sign-e5-618-1.resources]
+disk_gb = 1
+mem_mb = 256
+max_jobs = 1
+
+# Offline signing of the E5 6.18.44-sc-mt6890.2 release image.
+[build.sign-e5-618-2]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/board-sign-lk.sh"
+hostname = "board-sign"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "mt6890-lk-tools-992ff411", dest = "product", unpack = "tar" },
+  { id = "fg370-security-signer-tree-1", dest = "signer", unpack = "tar" },
+  { id = "e5-reference-boot-a94", dest = "reference", name = "reference-boot.img", unpack = "none" },
+  { id = "e5-618-2-boot-unsigned", dest = "candidate", name = "boot_a-unsigned.img", unpack = "none" },
+]
+[build.sign-e5-618-2.env_vars]
+SC_BOARD = "e5-250ma"
+[build.sign-e5-618-2.resources]
+disk_gb = 1
+mem_mb = 256
+max_jobs = 1
+
+[build.sign-e5-618-3]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/board-sign-lk.sh"
+hostname = "board-sign"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "mt6890-lk-tools-992ff411", dest = "product", unpack = "tar" },
+  { id = "fg370-security-signer-tree-1", dest = "signer", unpack = "tar" },
+  { id = "e5-reference-boot-a94", dest = "reference", name = "reference-boot.img", unpack = "none" },
+  { id = "e5-618-3-boot-unsigned", dest = "candidate", name = "boot_a-unsigned.img", unpack = "none" },
+]
+[build.sign-e5-618-3.env_vars]
+SC_BOARD = "e5-250ma"
+[build.sign-e5-618-3.resources]
+disk_gb = 1
+mem_mb = 256
+max_jobs = 1
+
+# ER701 common distribution and independent LK reference replays.
+[build.distribution-er701]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/openwrt-distribution.sh"
+hostname = "openwrt-distribution"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "openwrt-25.12.6-tree", dest = "tree", unpack = "tar.zst" },
+  { id = "openwrt-25.12.6-dl-v4", dest = "tree/openwrt", unpack = "tar.zst" },
+  { id = "superconsole-distribution-210fa90980e2", dest = "product", unpack = "tar" },
+  { id = "er701-6.18.44-sc-integrated.2", dest = "kernel", unpack = "tar" },
+  { id = "t830-mipc-abi-headers-v1", dest = "private/t830-abi", unpack = "tar" },
+  { id = "luci-theme-footstrap-0.14.2-ipk", dest = "theme-upstream", name = "footstrap-0.14.2.ipk", unpack = "none" },
+  { id = "e5-618-toolchain-728c", dest = "toolchain-stage", name = "toolchain-stage.tar.zst", unpack = "none" },
+]
+[build.distribution-er701.env_vars]
+GO_BOOTSTRAP_FILE = "go1.22.12.linux-arm64.tar.gz"
+GO_BOOTSTRAP_SHA256 = "fd017e647ec28525e86ae8203236e0653242722a7436929b1f775744e26278e7"
+SC_DEVICE_PROFILE = "devices/er701/distribution.toml"
+SOURCE_DATE_EPOCH = "1792282260"
+[build.distribution-er701.resources]
+disk_gb = 20
+mem_mb = 3500
+max_jobs = 6
+
+[build.sign-replay-er701]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/board-sign-lk.sh"
+hostname = "board-sign"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "superconsole-distribution-eebf7731aaed", dest = "product", unpack = "tar" },
+  { id = "fg370-security-signer-tree-1", dest = "signer", unpack = "tar" },
+  { id = "er701-reference-boot-a-db80a633", dest = "reference", name = "reference-boot.img", unpack = "none" },
+]
+[build.sign-replay-er701.env_vars]
+SC_BOARD = "er701"
+[build.sign-replay-er701.resources]
+disk_gb = 1
+mem_mb = 256
+max_jobs = 1
+
+[build.sign-replay-er701-heritage]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/board-sign-lk.sh"
+hostname = "board-sign"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "superconsole-distribution-eebf7731aaed", dest = "product", unpack = "tar" },
+  { id = "fg370-security-signer-tree-1", dest = "signer", unpack = "tar" },
+  { id = "er701-reference-heritage-b-56594198", dest = "reference", name = "reference-boot.img", unpack = "none" },
+]
+[build.sign-replay-er701-heritage.env_vars]
+SC_BOARD = "er701"
+[build.sign-replay-er701-heritage.resources]
+disk_gb = 1
+mem_mb = 256
+max_jobs = 1
+
+# Reproduce the integrated.2 slot B trial for nsmith1979. The common release
+# qualification target is intentionally unchanged.
+[build.trial-er701]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/mt6990-er701-trial.sh"
+hostname = "er701-trial"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "superconsole-distribution-eebf7731aaed", dest = "product", unpack = "tar" },
+  { id = "er701-6.18.44-sc-integrated.2", dest = "kernel", unpack = "tar" },
+  { id = "er701-board-dt-bdb33e65", dest = "board", name = "kernel-native-board.dtimg", unpack = "none" },
+  { id = "e5-618-toolchain-728c", dest = "stage", name = "toolchain-stage.tar.zst", unpack = "none" },
+  { id = "er701-root-cd66", dest = "root", name = "rootfs.squashfs", unpack = "none" },
+  { id = "er701-manifest-cd66", dest = "root", name = "image-manifest.json", unpack = "none" },
+]
+[build.trial-er701.env_vars]
+# Pin the board stage for every trial. The boot pin requests exact historical replay.
+SC_TRIAL_DT_SHA256 = "bdb33e65efaacd4d708c39d2babfd4d0bcaae26d19693135f8752dde41904571"
+SC_TRIAL_BOOT_SHA256 = "2c339b9aa031e9726cab6f97afb4c581af25efd4ec7212e2ca136e5c62049d92"
+[build.trial-er701.resources]
+disk_gb = 5
+mem_mb = 1024
+max_jobs = 1
+
+[build.sign-er701-trial]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/board-sign-lk.sh"
+hostname = "board-sign"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "superconsole-distribution-eebf7731aaed", dest = "product", unpack = "tar" },
+  { id = "fg370-security-signer-tree-1", dest = "signer", unpack = "tar" },
+  { id = "er701-reference-boot-a-db80a633", dest = "reference", name = "reference-boot.img", unpack = "none" },
+  { id = "er701-trial-boot-2c339b9aa031", dest = "candidate", name = "boot_b-unsigned.img", unpack = "none" },
+]
+[build.sign-er701-trial.env_vars]
+SC_BOARD = "er701"
+[build.sign-er701-trial.resources]
+disk_gb = 1
+mem_mb = 256
+max_jobs = 1

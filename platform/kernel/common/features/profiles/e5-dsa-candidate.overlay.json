@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "base-profile-sha256": "608b6e2d292dc90a51fbafb2d7e1d5915cc44c91cce8472c4a04be84b4548d16",
+  "features": {
+    "ethernet-switch": {
+      "selection": "selected",
+      "implementation": "dsa-mt7530",
+      "reason": "B-KRN-08 stage 1 native DSA software candidate; product swconfig reference unchanged"
+    }
+  },
+  "board-contracts": {
+    "ethernet-switching": {
+      "version": 1,
+      "selected-implementation": "dsa-mt7530",
+      "strategic-preference": "dsa-mt7530",
+      "alpha-disposition": "independent software candidate; integration.4 swconfig remains the product reference until hardware qualification and explicit migration approval",
+      "dsa-migration-required-for-alpha": false,
+      "userspace-owner": "SC-OWRT native platform/device profile; no device-specific SuperConsole switching logic",
+      "universal-swconfig-dependency": false,
+      "cpu-port": 5,
+      "conduit-mac": 1,
+      "user-ports": {
+        "0": "lan1"
+      },
+      "mdio-address": 31,
+      "phy-mode": "2500base-x",
+      "host-link-mbps": 2500,
+      "hardware-qualified": false,
+      "datapath": "native tag_mtk, software checksum/segmentation/VLAN; no legacy HNAT, EDMA or hardware tag stripping",
+      "userspace-requirements": [
+        "Native OpenWrt switch-dsa feature and exact cohort modules including MT7530 MDIO and Lynxi PCS dependencies",
+        "Configure lan1 as a bridge member or routed interface with native netifd; eth1 is the DSA conduit, not an independently bridged user port",
+        "Use native bridge VLAN filtering and DSA isolation; do not translate the legacy lllwl portmap or impose swconfig dependencies",
+        "Preserve explicit unit identity, native direct-PHY eth0 configuration and unit calibration; no individual addresses in common firmware",
+        "Provision/validate fitted DSA user interface lan1 from the unit's preserved switch-side Ethernet allocation. Do not assume a late eth1 conduit address override updates an already-created DSA user address. Native UCI per-device MAC settings or standard per-port DT/NVMEM are the consumers; no hardcoded unit address or SuperConsole script."
+      ],
+      "reset-timing-us": {
+        "assert": 30000,
+        "deassert": 500000,
+        "origin": "preserved legacy MT753x reset sequence; native optional DT properties, bounded before I/O"
+      }
+    }
+  }
+}

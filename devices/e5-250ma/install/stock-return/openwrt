@@ -1,0 +1,65 @@
+#!/bin/sh
+# Stock's own maintenance permission is authoritative. Never log or persist
+# the bearer, include it in process arguments or forward it to a client URL.
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+umask 077
+state=/var/run/openwrt-return
+reply() {
+	printf 'Status: %s\r\nContent-Type: text/plain\r\nCache-Control: no-store\r\nContent-Length: %s\r\n\r\n%s' "$1" "${#2}" "$2"
+	exit 0
+}
+deny() { reply '403 Forbidden' 'Sign in to the stock interface again.'; }
+unavailable() { reply '409 Conflict' 'Could not verify the boot slots. No restart requested.'; }
+records() {
+	for offset in 2048 264192 526336 788480; do
+		value=$(hexdump -v -s "$offset" -n 16 -e '16/1 "%02x"' /dev/mtd3ro) || return 1
+		[ "$value" = "00414230ffffffff$1" ] || return 1
+	done
+}
+cd /etc/openwrt-return || unavailable
+read -r lan < lan || unavailable
+[ "$HTTPS" = on ] && [ "$SERVER_ADDR" = "$lan" ] && [ "$HTTP_HOST" = "$lan:8444" ] || deny
+[ "$SCRIPT_NAME" = /cgi-bin/openwrt ] && [ -z "$QUERY_STRING$PATH_INFO" ] || deny
+# A browser can check the TLS connection directly, without a session.
+[ "$REQUEST_METHOD" != GET ] || reply '200 OK' 'Connected. Return to stock Maintenance and refresh the page.'
+[ "$HTTP_ORIGIN" = "https://$lan" ] || deny
+printf 'Access-Control-Allow-Origin: https://%s\r\nVary: Origin\r\n' "$lan"
+case "$REQUEST_METHOD" in
+OPTIONS)
+	printf 'Access-Control-Allow-Methods: POST\r\nAccess-Control-Allow-Headers: Authorization, Content-Type\r\n'
+	reply '200 OK' '' ;;
+POST) ;;
+*) deny ;;
+esac
+[ "$CONTENT_TYPE" = text/plain ] || deny
+case "$CONTENT_LENGTH" in 5|6|56) ;; *) deny;; esac
+session=$HTTP_AUTHORIZATION
+unset HTTP_AUTHORIZATION HTTP_AUTH_USER HTTP_AUTH_PASS HTTP_COOKIE
+case "$session" in ''|*[![:print:]]*) deny;; esac
+[ "${#session}" -le 4096 ] || deny
+body=$(dd bs=1 count="$CONTENT_LENGTH" 2>/dev/null)
+# The same read as the stock System Maintenance screen. No redirects, no
+# configurable destination. Check again after confirmation, including logout.
+result=$(printf 'Authorization: %s\n' "$session" |
+	curl -q --noproxy '*' -fs --max-time 5 -H @- http://127.0.0.1:18080/web/v1/setting/system/maintenance/scheduledreboot/config |
+	jsonfilter -e '@.code' 2>/dev/null)
+[ "$result" = 200 ] || deny
+[ -d "$state" ] || unavailable
+[ "$body" = status ] && reply '200 OK' ready
+if [ "$body" = check ]; then
+	nonce=$(openssl rand -hex 24) && [ "${#nonce}" = 48 ] || unavailable
+	printf '%s\n%s' "$nonce" "$session" | sha256sum > "$state/new" &&
+		mv "$state/new" "$state/nonce" || unavailable
+	reply '200 OK' "$nonce"
+fi
+nonce=${body#confirm=}
+case "$nonce" in *[!0-9a-f]*) deny;; esac
+[ "${#nonce}" = 48 ] && [ "$body" = "confirm=$nonce" ] && [ -s "$state/nonce" ] || deny
+proof=$(printf '%s\n%s' "$nonce" "$session" | sha256sum) || deny
+unset session
+[ "$proof" = "$(cat "$state/nonce")" ] && mv "$state/nonce" "$state/used" || deny
+grep -qw 'bootslot=b' /proc/cmdline && sha256sum -c approved.sha256 >/dev/null 2>&1 || unavailable
+records 0e0001000f000100 || unavailable
+/sbin/quec_bootctrl -F >/dev/null 2>&1 && sync && records 0f0001000e000100 || unavailable
+(sleep 4; /sbin/reboot) </dev/null >/dev/null 2>&1 &
+reply '200 OK' 'Restarting into OpenWrt'

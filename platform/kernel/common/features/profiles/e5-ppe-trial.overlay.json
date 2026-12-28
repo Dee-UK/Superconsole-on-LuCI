@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "base-profile-sha256": "608b6e2d292dc90a51fbafb2d7e1d5915cc44c91cce8472c4a04be84b4548d16",
+  "features": {
+    "native-ppe": {
+      "selection": "selected",
+      "alpha-required": false,
+      "reason": "Independent first IPv4 TCP native PPE hardware-trial candidate; frozen Platform Alpha swconfig cohorts unchanged; no hardware qualification or deployment authority"
+    }
+  }
+}

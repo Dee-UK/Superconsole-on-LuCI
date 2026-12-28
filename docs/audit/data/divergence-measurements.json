@@ -1,0 +1,838 @@
+{
+ "commits": {
+  "e5": "f59ac8ce6da9d65c808df8f5a02789ebf17f6666",
+  "main": "a64834cb22fc2dc0cb65c8c7ff8f39a7e6c821e3",
+  "y5": "7fc2b929904fb7f9ec72ff6e7252afe4dfd0be75"
+ },
+ "package": {
+  "y5_vs_e5": {
+   "content_overlap": 166,
+   "differ": 10,
+   "differing_paths": [
+    "control/postinst",
+    "htdocs/luci-static/resources/superconsole/model.js",
+    "htdocs/luci-static/resources/superconsole/native-radio.js",
+    "root/usr/lib/lua/superconsole/cellular.lua",
+    "root/usr/lib/lua/superconsole/cellular_activate.lua",
+    "root/usr/lib/lua/superconsole/cellular_profiles.lua",
+    "root/usr/lib/lua/superconsole/radio.lua",
+    "root/usr/lib/lua/superconsole/radio_detail.lua",
+    "root/usr/lib/lua/superconsole/radio_runtime.lua",
+    "root/usr/lib/lua/superconsole/radio_status.lua"
+   ],
+   "files_a": 176,
+   "files_b": 177,
+   "identical": 166,
+   "only_a": 0,
+   "only_b": 1,
+   "shared_paths": 176
+  },
+  "y5_vs_main": {
+   "content_overlap": 100,
+   "differ": 33,
+   "differing_paths": [
+    "htdocs/luci-static/resources/status/superconsole-overview-leases.js",
+    "htdocs/luci-static/resources/status/superconsole-overview-resources.js",
+    "htdocs/luci-static/resources/status/superconsole-overview-wan.js",
+    "htdocs/luci-static/resources/superconsole/controls.js",
+    "htdocs/luci-static/resources/superconsole/model.js",
+    "htdocs/luci-static/resources/superconsole/native-controls.js",
+    "htdocs/luci-static/resources/superconsole/native-radio.js",
+    "htdocs/luci-static/resources/superconsole/radio-native.css",
+    "htdocs/luci-static/resources/view/status/superconsole-overview.js",
+    "htdocs/luci-static/resources/view/superconsole/at.js",
+    "htdocs/luci-static/resources/view/superconsole/diagnostics.js",
+    "htdocs/luci-static/resources/view/superconsole/y5-diagnostics.js",
+    "htdocs/luci-static/resources/view/system/superconsole-recovery.js",
+    "htdocs/luci-static/resources/view/system/superconsole-usb.js",
+    "htdocs/luci-static/resources/view/telephony/superconsole-cellular.js",
+    "htdocs/luci-static/resources/view/telephony/superconsole-messages.js",
+    "root/usr/lib/lua/superconsole/cellular.lua",
+    "root/usr/lib/lua/superconsole/cellular_activate.lua",
+    "root/usr/lib/lua/superconsole/cellular_profiles.lua",
+    "root/usr/lib/lua/superconsole/handoff_observer.lua",
+    "root/usr/lib/lua/superconsole/messages.lua",
+    "root/usr/lib/lua/superconsole/messages_write.lua",
+    "root/usr/lib/lua/superconsole/modem_init.lua",
+    "root/usr/lib/lua/superconsole/overview.lua",
+    "root/usr/lib/lua/superconsole/overview_owner.lua",
+    "root/usr/lib/lua/superconsole/radio_control.lua",
+    "root/usr/lib/lua/superconsole/radio_detail.lua",
+    "root/usr/lib/lua/superconsole/radio_status.lua",
+    "root/usr/lib/lua/superconsole/recovery_checkpoint.lua",
+    "root/usr/lib/lua/superconsole/status_pages.lua",
+    "root/usr/libexec/superconsole/handoff-observer",
+    "root/usr/libexec/superconsole/overview-owner",
+    "root/usr/share/luci/menu.d/luci-app-superconsole-trial.json"
+   ],
+   "files_a": 176,
+   "files_b": 137,
+   "identical": 100,
+   "only_a": 43,
+   "only_b": 4,
+   "shared_paths": 133
+  },
+  "y5_vs_mc7510_sc25": {
+   "content_overlap": 0,
+   "differ": 0,
+   "differing_paths": [],
+   "files_a": 176,
+   "files_b": 162,
+   "identical": 0,
+   "only_a": 176,
+   "only_b": 162,
+   "shared_paths": 0
+  }
+ },
+ "radio_engine": {
+  "e5_vs_main": {
+   "content_overlap": 222,
+   "differ": 39,
+   "differing_paths": [
+    "cellular-ia.c",
+    "cellular-roaming.c",
+    "cellular-sdk.c",
+    "engine/cmd/sc-radio-mc7510/firmware_test.go",
+    "engine/cmd/sc-radio-mc7510/live.go",
+    "engine/cmd/sc-radio-mc7510/main.go",
+    "engine/cmd/sc-radio-mc7510/simmodem.go",
+    "engine/cmd/superconsole-radio/main.go",
+    "engine/contract/contract.go",
+    "engine/drivers/mc7510/client.go",
+    "engine/drivers/mc7510/driver.go",
+    "engine/drivers/mc7510/testdata.lock.json",
+    "engine/drivers/y5/at.go",
+    "engine/drivers/y5/cell-list-lock.aarch64",
+    "engine/drivers/y5/cell_list_lock.go",
+    "engine/drivers/y5/modem/cell-list-lock.c",
+    "engine/drivers/y5/modem/network-scan.c",
+    "engine/drivers/y5/network-scan.aarch64",
+    "engine/drivers/y5/network_scan.go",
+    "engine/drivers/y5/network_scan_survey_test.go",
+    "engine/mc7510/control/control.go",
+    "engine/mc7510/control/sim/zte.go",
+    "engine/mc7510/modem/modem.go",
+    "engine/mc7510/modem/modem_test.go",
+    "engine/mc7510/read/controls.go",
+    "engine/mc7510/read/controls_test.go",
+    "engine/mc7510/read/status.go",
+    "engine/mc7510/read/status_test.go",
+    "engine/mc7510/scan/scan.go",
+    "engine/mc7510/scan/scan_test.go",
+    "engine/mc7510/whitelist/package.go",
+    "engine/mc7510/whitelist/whitelist.go",
+    "engine/mc7510/whitelist/whitelist_test.go",
+    "engine/mc7510/write/plan.go",
+    "engine/mc7510/write/write.go",
+    "radio-config.c",
+    "radio-snapshot.c",
+    "sms-read-gate.h",
+    "sms-receive.c"
+   ],
+   "files_a": 271,
+   "files_b": 280,
+   "identical": 227,
+   "only_a": 5,
+   "only_b": 14,
+   "shared_paths": 266
+  },
+  "y5_vs_main": {
+   "content_overlap": 235,
+   "differ": 26,
+   "differing_paths": [
+    "engine/cmd/sc-radio-mc7510/firmware_test.go",
+    "engine/cmd/sc-radio-mc7510/live.go",
+    "engine/cmd/sc-radio-mc7510/main.go",
+    "engine/cmd/sc-radio-mc7510/simmodem.go",
+    "engine/cmd/superconsole-radio/main.go",
+    "engine/contract/contract.go",
+    "engine/drivers/mc7510/client.go",
+    "engine/drivers/mc7510/driver.go",
+    "engine/drivers/mc7510/testdata.lock.json",
+    "engine/drivers/y5/at.go",
+    "engine/mc7510/control/control.go",
+    "engine/mc7510/control/sim/zte.go",
+    "engine/mc7510/modem/modem.go",
+    "engine/mc7510/modem/modem_test.go",
+    "engine/mc7510/read/controls.go",
+    "engine/mc7510/read/controls_test.go",
+    "engine/mc7510/read/status.go",
+    "engine/mc7510/read/status_test.go",
+    "engine/mc7510/scan/scan.go",
+    "engine/mc7510/scan/scan_test.go",
+    "engine/mc7510/whitelist/package.go",
+    "engine/mc7510/whitelist/whitelist.go",
+    "engine/mc7510/whitelist/whitelist_test.go",
+    "engine/mc7510/write/plan.go",
+    "engine/mc7510/write/write.go",
+    "sms-receive.c"
+   ],
+   "files_a": 269,
+   "files_b": 280,
+   "identical": 240,
+   "only_a": 3,
+   "only_b": 14,
+   "shared_paths": 266
+  }
+ },
+ "refs": {
+  "e5": "codex/mt6890-e5-reconcile",
+  "main": "main",
+  "y5": "claude/y5-connectivity"
+ },
+ "rpc_overlap": {
+  "e5_er701": {
+   "shared": [],
+   "union": 77
+  },
+  "e5_mc7510": {
+   "shared": [
+    "superconsole.access.get_status",
+    "superconsole.cellular.get_profiles",
+    "superconsole.cellular.get_status",
+    "superconsole.cellular.save_profiles",
+    "superconsole.diagnostics.run",
+    "superconsole.messages.get_status",
+    "superconsole.messages.list_messages",
+    "superconsole.radio.get_state",
+    "superconsole.usb.get_status"
+   ],
+   "union": 77
+  },
+  "e5_y5": {
+   "shared": [
+    "superconsole.access.get_status",
+    "superconsole.at.classify",
+    "superconsole.at.read",
+    "superconsole.at.write",
+    "superconsole.cellular.activate_profile",
+    "superconsole.cellular.get_activation",
+    "superconsole.cellular.get_profiles",
+    "superconsole.cellular.get_roaming",
+    "superconsole.cellular.get_status",
+    "superconsole.cellular.restore_activation",
+    "superconsole.cellular.save_profiles",
+    "superconsole.cellular.set_roaming",
+    "superconsole.diagnostics.capabilities",
+    "superconsole.diagnostics.run",
+    "superconsole.messages.get_status",
+    "superconsole.messages.list_messages",
+    "superconsole.messages.list_native_messages",
+    "superconsole.messages.list_submissions",
+    "superconsole.messages.send_message",
+    "superconsole.messages.set_smsc",
+    "superconsole.openwrt.get_radio",
+    "superconsole.openwrt.get_system",
+    "superconsole.overview.get_status",
+    "superconsole.radio.at_classify",
+    "superconsole.radio.at_read",
+    "superconsole.radio.at_write",
+    "superconsole.radio.get_state",
+    "superconsole.recovery.get_firmware_status",
+    "superconsole.recovery.get_status",
+    "superconsole.recovery.prepare_checkpoint",
+    "superconsole.rescue.get_status",
+    "superconsole.rescue.set_settings",
+    "superconsole.ssh.get_keys",
+    "superconsole.ssh.replace_keys",
+    "superconsole.system-settings.get_status",
+    "superconsole.usb.get_status",
+    "superconsole.usb.set_enabled"
+   ],
+   "union": 41
+  },
+  "er701_mc7510": {
+   "shared": [],
+   "union": 85
+  },
+  "er701_y5": {
+   "shared": [],
+   "union": 77
+  },
+  "mc7510_y5": {
+   "shared": [
+    "superconsole.access.get_status",
+    "superconsole.cellular.get_profiles",
+    "superconsole.cellular.get_status",
+    "superconsole.cellular.save_profiles",
+    "superconsole.diagnostics.run",
+    "superconsole.messages.get_status",
+    "superconsole.messages.list_messages",
+    "superconsole.radio.get_state",
+    "superconsole.usb.get_status"
+   ],
+   "union": 77
+  }
+ },
+ "schema": 1,
+ "ui": {
+  "e5": {
+   "device_literal_hits": 23,
+   "files_with_device_literals": 15,
+   "js_files": 62,
+   "product_methods": [
+    "iwinfo.freqlist",
+    "iwinfo.info",
+    "superconsole.access.get_status",
+    "superconsole.at.classify",
+    "superconsole.at.read",
+    "superconsole.at.write",
+    "superconsole.cellular.activate_profile",
+    "superconsole.cellular.get_activation",
+    "superconsole.cellular.get_profiles",
+    "superconsole.cellular.get_roaming",
+    "superconsole.cellular.get_status",
+    "superconsole.cellular.restore_activation",
+    "superconsole.cellular.save_profiles",
+    "superconsole.cellular.set_roaming",
+    "superconsole.diagnostics.capabilities",
+    "superconsole.diagnostics.run",
+    "superconsole.messages.get_status",
+    "superconsole.messages.list_messages",
+    "superconsole.messages.list_native_messages",
+    "superconsole.messages.list_submissions",
+    "superconsole.messages.send_message",
+    "superconsole.messages.set_smsc",
+    "superconsole.openwrt.get_radio",
+    "superconsole.openwrt.get_system",
+    "superconsole.overview.get_status",
+    "superconsole.radio.at_classify",
+    "superconsole.radio.at_read",
+    "superconsole.radio.at_write",
+    "superconsole.radio.get_state",
+    "superconsole.recovery.get_firmware_status",
+    "superconsole.recovery.get_status",
+    "superconsole.recovery.prepare_checkpoint",
+    "superconsole.rescue.get_status",
+    "superconsole.rescue.set_settings",
+    "superconsole.ssh.get_keys",
+    "superconsole.ssh.replace_keys",
+    "superconsole.system-settings.get_status",
+    "superconsole.usb.get_status",
+    "superconsole.usb.set_enabled"
+   ],
+   "rpc_objects": {
+    "file": [
+     "exec"
+    ],
+    "iwinfo": [
+     "freqlist",
+     "info"
+    ],
+    "log": [
+     "read"
+    ],
+    "luci": [
+     "getInitList",
+     "getLEDs",
+     "getMountPoints",
+     "getProcessList",
+     "getTimezones",
+     "getUnixtime",
+     "setInitAction",
+     "setLocaltime"
+    ],
+    "luci.pbr": [
+     "getInitStatus",
+     "getInterfaces",
+     "getPlatformSupport",
+     "setInitAction"
+    ],
+    "network.interface": [
+     "dump"
+    ],
+    "rc": [
+     "init",
+     "list"
+    ],
+    "service": [
+     "list"
+    ],
+    "session": [
+     "access"
+    ],
+    "superconsole.access": [
+     "get_status"
+    ],
+    "superconsole.at": [
+     "classify",
+     "read",
+     "write"
+    ],
+    "superconsole.cellular": [
+     "activate_profile",
+     "get_activation",
+     "get_profiles",
+     "get_roaming",
+     "get_status",
+     "restore_activation",
+     "save_profiles",
+     "set_roaming"
+    ],
+    "superconsole.diagnostics": [
+     "capabilities",
+     "run"
+    ],
+    "superconsole.messages": [
+     "get_status",
+     "list_messages",
+     "list_native_messages",
+     "list_submissions",
+     "send_message",
+     "set_smsc"
+    ],
+    "superconsole.openwrt": [
+     "get_radio",
+     "get_system"
+    ],
+    "superconsole.overview": [
+     "get_status"
+    ],
+    "superconsole.radio": [
+     "at_classify",
+     "at_read",
+     "at_write",
+     "get_state"
+    ],
+    "superconsole.recovery": [
+     "get_firmware_status",
+     "get_status",
+     "prepare_checkpoint"
+    ],
+    "superconsole.rescue": [
+     "get_status",
+     "set_settings"
+    ],
+    "superconsole.ssh": [
+     "get_keys",
+     "replace_keys"
+    ],
+    "superconsole.system-settings": [
+     "get_status"
+    ],
+    "superconsole.usb": [
+     "get_status",
+     "set_enabled"
+    ],
+    "system": [
+     "board",
+     "info"
+    ],
+    "uci": [
+     "get"
+    ]
+   }
+  },
+  "er701": {
+   "device_literal_hits": 68,
+   "files_with_device_literals": 16,
+   "js_files": 27,
+   "product_methods": [
+    "er701.boot.cancel",
+    "er701.boot.confirm",
+    "er701.boot.prepare",
+    "er701.boot.reboot",
+    "er701.boot.status",
+    "er701.cellular.at_classify",
+    "er701.cellular.at_write",
+    "er701.cellular.ca_build",
+    "er701.cellular.ca_delete",
+    "er701.cellular.ca_packages",
+    "er701.cellular.ca_preview",
+    "er701.cellular.ca_status",
+    "er701.cellular.ca_validate",
+    "er701.cellular.cancel_scan",
+    "er701.cellular.get_controls",
+    "er701.cellular.get_job",
+    "er701.cellular.get_scan",
+    "er701.cellular.multi_get",
+    "er701.cellular.multi_start",
+    "er701.cellular.query",
+    "er701.cellular.start_job",
+    "er701.cellular.start_scan",
+    "er701.cellular.wan_activate_profile",
+    "er701.cellular.wan_get_activation",
+    "er701.cellular.wan_get_profiles",
+    "er701.cellular.wan_get_roaming",
+    "er701.cellular.wan_get_status",
+    "er701.cellular.wan_restore_activation",
+    "er701.cellular.wan_save_profiles",
+    "er701.cellular.wan_set_roaming",
+    "er701.messages.get_job",
+    "er701.messages.get_status",
+    "er701.messages.list_messages",
+    "er701.messages.prepare_message",
+    "er701.messages.submit_message",
+    "er701.passthrough.get_status",
+    "er701.system.get_resources",
+    "superconsole.er701.get_radio"
+   ],
+   "rpc_objects": {
+    "er701.boot": [
+     "cancel",
+     "confirm",
+     "prepare",
+     "reboot",
+     "status"
+    ],
+    "er701.cellular": [
+     "at_classify",
+     "at_write",
+     "ca_build",
+     "ca_delete",
+     "ca_packages",
+     "ca_preview",
+     "ca_status",
+     "ca_validate",
+     "cancel_scan",
+     "get_controls",
+     "get_job",
+     "get_scan",
+     "multi_get",
+     "multi_start",
+     "query",
+     "start_job",
+     "start_scan",
+     "wan_activate_profile",
+     "wan_get_activation",
+     "wan_get_profiles",
+     "wan_get_roaming",
+     "wan_get_status",
+     "wan_restore_activation",
+     "wan_save_profiles",
+     "wan_set_roaming"
+    ],
+    "er701.messages": [
+     "get_job",
+     "get_status",
+     "list_messages",
+     "prepare_message",
+     "submit_message"
+    ],
+    "er701.passthrough": [
+     "get_status"
+    ],
+    "er701.system": [
+     "get_resources"
+    ],
+    "file": [
+     "exec",
+     "read"
+    ],
+    "luci-rpc": [
+     "getDHCPLeases"
+    ],
+    "network.interface": [
+     "dump"
+    ],
+    "service": [
+     "list"
+    ],
+    "session": [
+     "access"
+    ],
+    "superconsole.er701": [
+     "get_radio"
+    ]
+   }
+  },
+  "mc7510": {
+   "device_literal_hits": 34,
+   "files_with_device_literals": 24,
+   "js_files": 40,
+   "product_methods": [
+    "superconsole.access.apply",
+    "superconsole.access.get_status",
+    "superconsole.access.plan",
+    "superconsole.access.set_password",
+    "superconsole.cellular.get_ims_status",
+    "superconsole.cellular.get_profiles",
+    "superconsole.cellular.get_status",
+    "superconsole.cellular.save_profiles",
+    "superconsole.diagnostics.get_capabilities",
+    "superconsole.diagnostics.get_latency",
+    "superconsole.diagnostics.run",
+    "superconsole.maintenance.apply_restore",
+    "superconsole.maintenance.confirm_restore",
+    "superconsole.maintenance.export_settings",
+    "superconsole.maintenance.get_configuration",
+    "superconsole.maintenance.get_restore_status",
+    "superconsole.maintenance.get_software",
+    "superconsole.maintenance.inspect_settings",
+    "superconsole.maintenance.plan_restore",
+    "superconsole.maintenance.rollback_restore",
+    "superconsole.messages.get_job",
+    "superconsole.messages.get_status",
+    "superconsole.messages.list_messages",
+    "superconsole.messages.prepare_message",
+    "superconsole.messages.submit_message",
+    "superconsole.network.status",
+    "superconsole.publisher.apply",
+    "superconsole.publisher.plan",
+    "superconsole.radio.get_state",
+    "superconsole.radio.plan_config",
+    "superconsole.radio.submit",
+    "superconsole.schedules.apply",
+    "superconsole.schedules.get_status",
+    "superconsole.schedules.plan",
+    "superconsole.startup.list",
+    "superconsole.status.get_firewall",
+    "superconsole.status.get_kernel_log",
+    "superconsole.status.get_leds",
+    "superconsole.status.get_resources",
+    "superconsole.status.get_storage",
+    "superconsole.tls.activate",
+    "superconsole.tls.apply",
+    "superconsole.tls.confirm",
+    "superconsole.tls.get_status",
+    "superconsole.tls.plan",
+    "superconsole.tls.rollback",
+    "superconsole.usb.get_status"
+   ],
+   "rpc_objects": {
+    "log": [
+     "read"
+    ],
+    "luci": [
+     "getProcessList"
+    ],
+    "session": [
+     "access"
+    ],
+    "superconsole.access": [
+     "apply",
+     "get_status",
+     "plan",
+     "set_password"
+    ],
+    "superconsole.cellular": [
+     "get_ims_status",
+     "get_profiles",
+     "get_status",
+     "save_profiles"
+    ],
+    "superconsole.diagnostics": [
+     "get_capabilities",
+     "get_latency",
+     "run"
+    ],
+    "superconsole.maintenance": [
+     "apply_restore",
+     "confirm_restore",
+     "export_settings",
+     "get_configuration",
+     "get_restore_status",
+     "get_software",
+     "inspect_settings",
+     "plan_restore",
+     "rollback_restore"
+    ],
+    "superconsole.messages": [
+     "get_job",
+     "get_status",
+     "list_messages",
+     "prepare_message",
+     "submit_message"
+    ],
+    "superconsole.network": [
+     "status"
+    ],
+    "superconsole.publisher": [
+     "apply",
+     "plan"
+    ],
+    "superconsole.radio": [
+     "get_state",
+     "plan_config",
+     "submit"
+    ],
+    "superconsole.schedules": [
+     "apply",
+     "get_status",
+     "plan"
+    ],
+    "superconsole.startup": [
+     "list"
+    ],
+    "superconsole.status": [
+     "get_firewall",
+     "get_kernel_log",
+     "get_leds",
+     "get_resources",
+     "get_storage"
+    ],
+    "superconsole.tls": [
+     "activate",
+     "apply",
+     "confirm",
+     "get_status",
+     "plan",
+     "rollback"
+    ],
+    "superconsole.usb": [
+     "get_status"
+    ],
+    "system": [
+     "board"
+    ]
+   }
+  },
+  "y5": {
+   "device_literal_hits": 24,
+   "files_with_device_literals": 16,
+   "js_files": 69,
+   "product_methods": [
+    "superconsole.access.get_status",
+    "superconsole.at.classify",
+    "superconsole.at.read",
+    "superconsole.at.write",
+    "superconsole.cellular.activate_profile",
+    "superconsole.cellular.get_activation",
+    "superconsole.cellular.get_profiles",
+    "superconsole.cellular.get_roaming",
+    "superconsole.cellular.get_status",
+    "superconsole.cellular.restore_activation",
+    "superconsole.cellular.save_profiles",
+    "superconsole.cellular.set_roaming",
+    "superconsole.diagnostics.capabilities",
+    "superconsole.diagnostics.run",
+    "superconsole.messages.get_status",
+    "superconsole.messages.list_messages",
+    "superconsole.messages.list_native_messages",
+    "superconsole.messages.list_submissions",
+    "superconsole.messages.send_message",
+    "superconsole.messages.set_smsc",
+    "superconsole.openwrt.get_radio",
+    "superconsole.openwrt.get_system",
+    "superconsole.overview.get_status",
+    "superconsole.radio.at_classify",
+    "superconsole.radio.at_read",
+    "superconsole.radio.at_write",
+    "superconsole.radio.get_state",
+    "superconsole.recovery.get_firmware_status",
+    "superconsole.recovery.get_status",
+    "superconsole.recovery.prepare_checkpoint",
+    "superconsole.rescue.get_status",
+    "superconsole.rescue.set_settings",
+    "superconsole.ssh.get_keys",
+    "superconsole.ssh.replace_keys",
+    "superconsole.system-settings.get_status",
+    "superconsole.ui_read.get_firewall",
+    "superconsole.ui_read.get_ssh",
+    "superconsole.usb.get_status",
+    "superconsole.usb.set_enabled"
+   ],
+   "rpc_objects": {
+    "file": [
+     "exec"
+    ],
+    "log": [
+     "read"
+    ],
+    "luci": [
+     "getInitList",
+     "getLEDs",
+     "getMountPoints",
+     "getProcessList",
+     "getTimezones",
+     "getUnixtime",
+     "setInitAction",
+     "setLocaltime"
+    ],
+    "luci.pbr": [
+     "getInitStatus",
+     "getInterfaces",
+     "getPlatformSupport",
+     "setInitAction"
+    ],
+    "network.interface": [
+     "dump"
+    ],
+    "rc": [
+     "init",
+     "list"
+    ],
+    "service": [
+     "list"
+    ],
+    "session": [
+     "access"
+    ],
+    "superconsole.access": [
+     "get_status"
+    ],
+    "superconsole.at": [
+     "classify",
+     "read",
+     "write"
+    ],
+    "superconsole.cellular": [
+     "activate_profile",
+     "get_activation",
+     "get_profiles",
+     "get_roaming",
+     "get_status",
+     "restore_activation",
+     "save_profiles",
+     "set_roaming"
+    ],
+    "superconsole.diagnostics": [
+     "capabilities",
+     "run"
+    ],
+    "superconsole.messages": [
+     "get_status",
+     "list_messages",
+     "list_native_messages",
+     "list_submissions",
+     "send_message",
+     "set_smsc"
+    ],
+    "superconsole.openwrt": [
+     "get_radio",
+     "get_system"
+    ],
+    "superconsole.overview": [
+     "get_status"
+    ],
+    "superconsole.radio": [
+     "at_classify",
+     "at_read",
+     "at_write",
+     "get_state"
+    ],
+    "superconsole.recovery": [
+     "get_firmware_status",
+     "get_status",
+     "prepare_checkpoint"
+    ],
+    "superconsole.rescue": [
+     "get_status",
+     "set_settings"
+    ],
+    "superconsole.ssh": [
+     "get_keys",
+     "replace_keys"
+    ],
+    "superconsole.system-settings": [
+     "get_status"
+    ],
+    "superconsole.ui_read": [
+     "get_firewall",
+     "get_ssh"
+    ],
+    "superconsole.usb": [
+     "get_status",
+     "set_enabled"
+    ],
+    "system": [
+     "board",
+     "info"
+    ],
+    "uci": [
+     "get"
+    ]
+   }
+  }
+ }
+}

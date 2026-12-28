@@ -1,0 +1,36 @@
+#!/bin/sh
+# RTL8188E/RTL8189ES per-unit RAM calibration (calibration contract v1). The driver requests
+# the name its SDIO function declares (realtek,calibration-firmware); this serves the profile
+# built from the unit's own read-only factory records through the native firmware loader.
+# On any failure nothing is served: the driver refuses instead of using a generic profile.
+# Board parameters: RTL8189ES_CALIBRATION="firmware|primary|redundant|offset|mac-partition".
+[ "$ACTION" = add ] || exit 0
+. /lib/unit-identity/factory.sh
+. /lib/unit-identity/rtl8189es.sh
+ui_load_conf || exit 0
+entry=
+for e in $RTL8189ES_CALIBRATION; do
+	[ "${e%%|*}" = "$FIRMWARE" ] && { entry=$e; break; }
+done
+[ -n "$entry" ] || exit 0
+set -- $(echo "$entry" | tr '|' ' ')
+fw=$1
+status=/var/run/unit-calibration
+mkdir -p "$status"
+tmp=$(mktemp /tmp/rtl8189es-cal.XXXXXX)
+trap 'rm -f "$tmp"' EXIT
+if ! ui_rtl8189es_profile "$2" "$3" "$4" "$5" "$tmp"; then
+	ui_log "calibration $fw refused: $UI_RTL_REASON"
+	echo "refused: $UI_RTL_REASON" > "$status/$(basename "$fw").state"
+	[ -n "$UNIT_IDENTITY_DRY_RUN" ] || { [ -w "/sys/$DEVPATH/loading" ] && echo -1 > "/sys/$DEVPATH/loading"; }
+	exit 0
+fi
+if [ -n "$UNIT_IDENTITY_DRY_RUN" ]; then
+	cat "$tmp"
+else
+	echo 1 > "/sys/$DEVPATH/loading"
+	cat "$tmp" > "/sys/$DEVPATH/data"
+	echo 0 > "/sys/$DEVPATH/loading"
+fi
+echo "loaded: $2/$3" > "$status/$(basename "$fw").state"
+ui_log "calibration $fw loaded from factory $2/$3"

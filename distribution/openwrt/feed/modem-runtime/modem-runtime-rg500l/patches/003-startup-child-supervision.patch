@@ -1,0 +1,88 @@
+--- a/usr/libexec/e5-radio/run
++++ b/usr/libexec/e5-radio/run
+@@ -14,6 +14,8 @@
+ RT=/tmp/e5-radio
+ umask 077
+ mkdir -p "$RT/log" "$RT/pid"
++reported_fault=0
++. /usr/libexec/e5-radio/supervise.sh
+ state() {
+  printf '%s %s\n' "$(cut -d' ' -f1 /proc/uptime)" "$1" >>"$RT/state"
+  logger -t e5-radio "$1"
+@@ -25,11 +27,12 @@
+   "refused:"*) phase=fault; reason=start_refused ;;
+   *) return 0 ;;
+  esac
++ [ "$phase" != fault ] || reported_fault=1
+  /usr/sbin/superconsole-radiod runtime-mark "$RT/lifecycle.json" "$phase" "$reason"
+ }
+ state starting
+ # Retain ordinary procd ownership; record failure for the one recovery policy.
+-trap 'result=$?; if [ "$result" != 0 ]; then /usr/sbin/superconsole-radiod runtime-mark "$RT/lifecycle.json" fault supervisor_exit || true; fi' EXIT
++trap supervisor_exit EXIT
+ [ ! -e "$RT/thermal-stopped" ] || { state "refused: stopped by thermal guard this boot"; exit 1; }
+ for tool in nvram_daemon ccci_fsd ccci_mdinit ql_ril_service atcid ql_netd mtk_netagent; do
+ 	if pidof "$tool" >/dev/null; then state "refused: $tool already running"; exit 1; fi
+@@ -81,9 +84,11 @@
+ 
+ children=
+ stop_all() {
++	rm -f "$RT/ready"
+ 	for p in $children; do kill "$p" 2>/dev/null || true; done
+ 	sleep 1
+ 	for p in $children; do kill -KILL "$p" 2>/dev/null || true; done
++	children=
+ }
+ trap 'state "stopping"; stop_all; exit 0' TERM INT
+ 
+@@ -105,7 +110,8 @@
+ start() { # root tool args...
+ 	r=$1; tool=$2; shift 2
+ 	"$r/bin/$tool" "$@" >"$RT/log/$tool.log" 2>&1 </dev/null &
+-	pid=$!; echo "$pid" >"$RT/pid/$tool"
++	pid=$!; children="$children $pid"
++	echo "$pid" >"$RT/pid/$tool"
+ 	sleep 1
+ 	kill -0 "$pid" 2>/dev/null && [ "$(cat "/proc/$pid/comm")" = "$tool" ]
+ }
+@@ -118,12 +124,13 @@
+ done
+ wait "$np" || { state "nvram_daemon failed"; exit 1; }
+ start "$M" ccci_fsd 0 2 0 || { state "ccci_fsd failed"; exit 1; }
+-children="$(cat "$RT/pid/ccci_fsd")"
++check_children
+ start "$M" ccci_mdinit 0 || { state "ccci_mdinit failed"; stop_all; exit 1; }
+-children="$children $(cat "$RT/pid/ccci_mdinit")"
+ 
+ n=0
+-until grep -q 'md1:4' /sys/kernel/ccci/boot; do
++while :; do
++	check_children
++	grep -Eq '(^|[[:space:]])md1:4([[:space:]]|$)' /sys/kernel/ccci/boot && break
+ 	n=$((n+1)); [ "$n" -le 120 ] || { state "modem not READY in 120 s ($(cat /sys/kernel/ccci/boot))"; stop_all; exit 1; }
+ 	sleep 1
+ done
+@@ -131,19 +138,17 @@
+ 
+ for i in $(seq 0 20); do sysctl -q -w "net.ipv6.conf.ccmni$i.accept_ra=2" 2>/dev/null || true; done
+ for t in "$M ql_ril_service" "$M atcid" "$R ql_netd" "$R mtk_netagent"; do
++	check_children
+ 	set -- $t
+ 	start "$1" "$2" || { state "$2 failed"; stop_all; exit 1; }
+-	children="$children $(cat "$RT/pid/$2")"
+ done
++check_children
++grep -Eq '(^|[[:space:]])md1:4([[:space:]]|$)' /sys/kernel/ccci/boot || { state "refused: modem left READY during service startup"; stop_all; exit 1; }
+ state "radio services up: $children"
+ : >"$RT/ready"
+ 
+ # Supervise: the first child to exit stops the stack.
+ while :; do
+-	for p in $children; do
+-		if ! kill -0 "$p" 2>/dev/null; then
+-			rm -f "$RT/ready"; state "child $p exited; stopping radio stack"; stop_all; exit 1
+-		fi
+-	done
++	check_children
+ 	sleep 5
+ done

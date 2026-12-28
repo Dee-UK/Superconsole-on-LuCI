@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "import": "IMP-0018",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "6415809ab2ccacf22e5583065226fc13ba2d7519",
+  "byte_identical": false,
+  "purpose": "Recover reviewed owned native wireless repairs and actual-source regression models without vendor source, unit data or hardware operations",
+  "files": [
+    {
+      "source_path": "device/er701-wifi/prepare-lifecycle-driver.py",
+      "source_blob": "db7aa38a58879e894800d87243932acb3054efbd",
+      "source_sha256": "0ea7b97bfea0b5f2dd374b90cc1ba49fd4c671d17f0c4e0b078583b58d405494",
+      "dest_path": "platform/kernel/common/wireless/rtl8189es/native-operations.json",
+      "sha256": "a0ce4d0b0237aefe9228ed30edc0ef682d2319ca67f78c59040c2b9a0a4ad128",
+      "mode": "100644",
+      "transformation": "Recover only 14 ordered reviewed source transformations; one exact dump-station scope retained. Generic chip-family identifiers; no build/environment/package/device operations."
+    },
+    {
+      "source_path": "device/er701-wifi/prepare-identity-driver.py",
+      "source_blob": "1889a7c4de23e44d2802ce8d2b2ec3a03eb1718b",
+      "source_sha256": "45b980ec0652bfb201b6eaf0d2ddb1abda56ddad2f10aa2e8856f11b873b1e56",
+      "dest_path": "platform/kernel/common/wireless/rtl8189es/native-operations.json",
+      "sha256": "a0ce4d0b0237aefe9228ed30edc0ef682d2319ca67f78c59040c2b9a0a4ad128",
+      "mode": "100644",
+      "transformation": "Recover only 14 ordered reviewed source transformations; one exact dump-station scope retained. Generic chip-family identifiers; no build/environment/package/device operations."
+    },
+    {
+      "source_path": "device/er701-wifi/prepare-telemetry-driver.py",
+      "source_blob": "4efc46638510c692228cbd02545b83f5889577fa",
+      "source_sha256": "e4e70dc147c5a414e542f9ac322f092e4b5f4d5b36ac7d9b67fa9c3293799c39",
+      "dest_path": "platform/kernel/common/wireless/rtl8189es/native-operations.json",
+      "sha256": "a0ce4d0b0237aefe9228ed30edc0ef682d2319ca67f78c59040c2b9a0a4ad128",
+      "mode": "100644",
+      "transformation": "Recover only 14 ordered reviewed source transformations; one exact dump-station scope retained. Generic chip-family identifiers; no build/environment/package/device operations."
+    },
+    {
+      "source_path": "device/er701-wifi/er701_station.h",
+      "source_blob": "b305cb420d738ee03c4a318098edfb50dfd10ea7",
+      "source_sha256": "87fefb1c5dabea02e299b3901aec230162d75dc9b1a952e3452f38d3e06e3cf2",
+      "dest_path": "platform/kernel/common/wireless/rtl8189es/native/rtl8189es_station.h",
+      "sha256": "f2be68a9250c89ebd52cc3dc5c32fbc3d3efacbd0c5e3eac6405be0ffda26e76",
+      "mode": "100644",
+      "transformation": "Preserve actual-source native boundary models/telemetry algorithms with generic chip-family identifiers; isolated Python imports and explicit optional no-sanitizer mode for the existing native environment. Default remains ASan/UBSan."
+    },
+    {
+      "source_path": "device/er701-wifi/test_lifecycle.py",
+      "source_blob": "699d741bd86e04b63487fe9d934af061dba10390",
+      "source_sha256": "b4b0165eb486dd566a92f363fde99336ae7d9a9cee88c13dee51398c27873ef8",
+      "dest_path": "platform/kernel/common/wireless/rtl8189es/native/test_lifecycle.py",
+      "sha256": "58a593b761db9c3a90299d31221afd31375d4b158a62dd0a6ef02710049fa67b",
+      "mode": "100644",
+      "transformation": "Preserve actual-source native boundary models/telemetry algorithms with generic chip-family identifiers; isolated Python imports and explicit optional no-sanitizer mode for the existing native environment. Default remains ASan/UBSan. Output explicitly records whether sanitizers were enabled."
+    },
+    {
+      "source_path": "device/er701-wifi/test_identity.py",
+      "source_blob": "af15ee9359d8700e88a45e76990a641c2c566f0b",
+      "source_sha256": "365b8b8eb6bc9de21c93b5118e78a1a03fbbd30f811afa075f7d68781ab7e853",
+      "dest_path": "platform/kernel/common/wireless/rtl8189es/native/test_identity.py",
+      "sha256": "d7edddd25b4d539707c51e0943d9fd217318e3c2535c7b72bd05caec042e8d84",
+      "mode": "100644",
+      "transformation": "Preserve actual-source native boundary models/telemetry algorithms with generic chip-family identifiers; isolated Python imports and explicit optional no-sanitizer mode for the existing native environment. Default remains ASan/UBSan. Output explicitly records whether sanitizers were enabled."
+    },
+    {
+      "source_path": "device/er701-wifi/test_station.py",
+      "source_blob": "8b9f220f94e3630498b81e21ea61ded72dbe4524",
+      "source_sha256": "7668ef60869f49787cd7cf84ee0207321ad5c72e9b055bca6d22a2794c567486",
+      "dest_path": "platform/kernel/common/wireless/rtl8189es/native/test_station.py",
+      "sha256": "379d990feab2a8d1b7f4fe240aa2898ac2053eb0f57e8b12a78986e4ef4ea78f",
+      "mode": "100644",
+      "transformation": "Preserve actual-source native boundary models/telemetry algorithms with generic chip-family identifiers; isolated Python imports and explicit optional no-sanitizer mode for the existing native environment. Default remains ASan/UBSan. Output explicitly records whether sanitizers were enabled."
+    }
+  ]
+}

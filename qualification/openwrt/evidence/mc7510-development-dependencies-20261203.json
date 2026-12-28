@@ -1,0 +1,288 @@
+{
+  "schema": 1,
+  "observed-date": "2026-12-03",
+  "scope": "Native signing of exact existing dependencies; MC7510 session retains native ABI and full-stack qualification ownership",
+  "input-archive": {
+    "id": "mc7510-common-stack-signing-inputs-v1",
+    "sha256": "150fa5a5831a3c4140b58f4cdc0de707db51818f43d54cf93fe9b57ee6a08cc6",
+    "packages": {
+      "liblua5.1.5-5.1.5-r11.apk": "3e46c5db416841f374e0402175f0dba25dde6ac01d5b39f9799b53c316e31686",
+      "liblucihttp-lua-2023.03.15~9b5b683f-r1.apk": "92d900c41fe944acb5ab6b5467538ea67a851bce4d5805fc5204b08247a7fab8",
+      "libubus-lua-2026.06.28~24864e78-r2.apk": "cc66ea99bc6b6009b755044794916b89aa6a2982cfa4ad27be3f37fc3cdbab01",
+      "libuci-lua-2025.12.02~66127cd7-r1.apk": "446bd379b28d7cdb96a5fe6adb8bd39415dbe33578c433d97dee278174a9351a",
+      "lua-5.1.5-r11.apk": "195a872322fd03c2147c781b0fdca6f53beff1462ee6ac0cfe18a829ae5e282d",
+      "luci-lib-base-26.291.00660~5f05dd4.apk": "b2439e00cc033436f5625739ed15ccfe60d433818b26eae1481ca50c37b1163f",
+      "luci-lib-ip-26.291.00660~5f05dd4.apk": "ae5cbfbdee8e994e7c9efeb75bc9be43da1ad4f435ee9cbaf26a9dee6d934de0",
+      "luci-lib-jsonc-26.291.00660~5f05dd4.apk": "66e65ce6584ed2a08a7fb2fbb04306e47abc508cbce1d10c93a6761985bc5fa6",
+      "luci-lib-nixio-26.291.00660~5f05dd4.apk": "a4b9aacb33c20a66fd70a7b19f116b1371becfc5b235d9a39277a71727409d25",
+      "luci-lua-runtime-26.291.00660~5f05dd4.apk": "b6d457737f1f774d7a4083a1fb3fd890584fa60bf8cec9730e2710aa6cf1a49c",
+      "luci-theme-superconsole-0.14.2.2-r1.apk": "fc0b6f68bbc99c04968bcd52f3e861683f40fe91aa30a75f7b394c9c22bf64a5",
+      "superconsole-cellular-netifd-1.2.0-r1.apk": "2e0523ea9171b524b7230b2e2c756fa8f9ee5d56f48183bee73988626cf4d0ef",
+      "superconsole-core-0.2.0-r9.apk": "2df6b62f072837c56276c22abfe4848f31fec1cdbb01cc672f725578207f96e1",
+      "superconsole-radiod-0.2.0-r6.apk": "614ae65b6c65662caf68c07f01100a4986b6c0a97acd229cef18f147d0b1e239",
+      "ucode-mod-lua-1.apk": "635caef5cde062110dc2d5f37bfbe554abea3d7bb645393242ddcd7a344bb673",
+      "ucode-mod-socket-2026.01.16~85922056-r2.apk": "e72f7d7f5017e3f300f006da37027f19cb2157178b4e88f851afb2e48e1cc35e"
+    }
+  },
+  "bridge-source": {
+    "replacement-sha256": "00a82af415d70b7347458919ade3b78e12d02ce133b15d1436dfd412fc58b377",
+    "added": [
+      "src/platform/kernel/legacy-mc7510/nft/bridge-layout54.h"
+    ],
+    "changed": [
+      "src/platform/kernel/legacy-mc7510/nft/compile-core-lifetime.py"
+    ],
+    "removed": [],
+    "other-file-bytes-identical": true,
+    "changed-source-matches-commit": "c108f12"
+  },
+  "signing-job": "superconsole-apk-publication-sign-20261203t010743z-9d04",
+  "source": "f63e6f957be7746b825ae491be7e6ec6c17038b8",
+  "manifest-sha256": "1dc050922812f2a139f6e68dfbbcca7230fcac391a8601074997f7f620aa8b49",
+  "artifacts": {
+    "BUILD-STATUS.txt": "a8963b7e69b1555b86c9809a82f1ca389c555a2811b0d633a2b6c4a485057c8c",
+    "apks/liblua5.1.5-5.1.5-r11.apk": "296167f0475417a4e182020b551f9f5fd0f62d07760ee937b776842fb15a92ac",
+    "apks/liblucihttp-lua-2023.03.15~9b5b683f-r1.apk": "b2fa3d2670cbce818c7d1ebdb14af31689adf008009da4d610363bd1f603f1fb",
+    "apks/libubus-lua-2026.06.28~24864e78-r2.apk": "53f3124cd2281fc826c78dc1be64f019d5374a1d166bdc75cfbbbdeb8cea49e8",
+    "apks/libuci-lua-2025.12.02~66127cd7-r1.apk": "eb6815cdc0529beab78b5491c10ca46e6d4c2f62632b434f0d73f61e840f5f78",
+    "apks/lua-5.1.5-r11.apk": "7b524adb260c9c3b96eff8a0c2616c7f7b960a0ea4f1c7f4718281ee84414ede",
+    "apks/luci-lib-base-26.291.00660~5f05dd4.apk": "98efd53eae6f13d7760c96c83ecee6152b7514518e3a9856dfc6569402834e0b",
+    "apks/luci-lib-ip-26.291.00660~5f05dd4.apk": "39d9effdda6a396a05b117446598f479cb2c915db4a4ef4ced8e6a9c7d330b05",
+    "apks/luci-lib-jsonc-26.291.00660~5f05dd4.apk": "f9afe2cd2d2fa810b82bd65c1211ebb755376a28e5425ae60da606fa92d15c8b",
+    "apks/luci-lib-nixio-26.291.00660~5f05dd4.apk": "de60c917d5c5116845359e96b547f8fa1dcc3ae0b3594e133f050b74d8541389",
+    "apks/luci-lua-runtime-26.291.00660~5f05dd4.apk": "5b0a93dbffc422a100917c49b3b9fa8c58a1a16a60e6ad6e0d49c77edc9d4869",
+    "apks/luci-theme-superconsole-0.14.2.2-r1.apk": "642b962ec2a6fd8047063df97a182620dbb7b195d0a1be7efd4ad6c5839189c2",
+    "apks/packages.adb": "9b1896489725a8bb5003e88b7347d8ad512dbe8270e34fac7fa9bdaf3d9a1696",
+    "apks/superconsole-cellular-netifd-1.2.0-r1.apk": "5513921c67b333bc345698a4d687e2b5c18a68410b9d1d98329b90b6a47abb78",
+    "apks/superconsole-core-0.2.0-r9.apk": "1f5ec5619ee4ed8845c4562581b443c49b453a9e1acfefeca57e22d04b7ece21",
+    "apks/superconsole-radiod-0.2.0-r6.apk": "fb43bd54141bffd64f47ad573675fa944f44409c8d93464df0afef08f4c651e4",
+    "apks/ucode-mod-lua-1.apk": "761353402cd102e18e6ba61ef01b958e8d352e078344b9007ef148d9baa84167",
+    "apks/ucode-mod-socket-2026.01.16~85922056-r2.apk": "5d19123af0da6ab3b0830a28ca4620c5569e693db8980189167bc557587df23a",
+    "database-init.log": "f0b6599b61597357611803d49e9a12c7f51cb5bd3effa2960ea9cb705dddc4e7",
+    "empty-trust-rejection.log": "1a369353e4e3c56d9806799393267790b0cc39ae52a7f651d347a9a2d360c68c",
+    "index-generation.log": "982969c512cbed5ed0881824dad3d2eff131a32aaf97971105fbd32ce0444daa",
+    "index-verification.log": "69f1f670a79a0f60ac0624c5f9dc2a7688a7c46d99fb4b64828f5f941f83bfce",
+    "keys/superconsole-development.pem": "319e22fc74f35bb089b5f947237ca303f1bad36278e73d76182a12107200a6e4",
+    "metadata/liblua5.1.5-5.1.5-r11.adbdump.txt": "0f50a9addf9a6e9056e4f9d277c5df1076da66a347e84b9f4dc3c11d44925615",
+    "metadata/liblucihttp-lua-2023.03.15~9b5b683f-r1.adbdump.txt": "572693fd7ba130dcfabd5645c9785d03039577727d203ae6679b6e161daa3742",
+    "metadata/libubus-lua-2026.06.28~24864e78-r2.adbdump.txt": "870d692767c1b25ef4e8f7b506f059e0d6885c5619fbea8aec0841f0b13b1e9f",
+    "metadata/libuci-lua-2025.12.02~66127cd7-r1.adbdump.txt": "fd50bb610b9d6068ba17ddf00dbd030164b42f208a9840e031da07b0dbe9d8c2",
+    "metadata/lua-5.1.5-r11.adbdump.txt": "7e694c828979f584b694591546807e9703b77a390aa64c0aa7d56a063c12a21d",
+    "metadata/luci-lib-base-26.291.00660~5f05dd4.adbdump.txt": "fb79216cd2a558b4459cd3b6421b2200010ef3355edb5720eb56a12f9983fddb",
+    "metadata/luci-lib-ip-26.291.00660~5f05dd4.adbdump.txt": "001c9c8e802cc2d6df4a7b4450aa7d49cb364a9ebc6c8a443794ec103dd7be7f",
+    "metadata/luci-lib-jsonc-26.291.00660~5f05dd4.adbdump.txt": "36bce54dde8c0cebc69cbc39ed5d94255a7a0a463d120b68ec962fe6f3d3b24d",
+    "metadata/luci-lib-nixio-26.291.00660~5f05dd4.adbdump.txt": "28eb236c14a47b66fe2e78f008c5b70af9e685e8d9681f30f0f6b392dce4e66b",
+    "metadata/luci-lua-runtime-26.291.00660~5f05dd4.adbdump.txt": "d818851247442ff8ce02f74c52878814647b502f6610d8448416bfeff4dcd72f",
+    "metadata/luci-theme-superconsole-0.14.2.2-r1.adbdump.txt": "41dfe47b515afdd094472747acd920c5fb461ddbb77c6fbdcfd9f2c726767f3d",
+    "metadata/superconsole-cellular-netifd-1.2.0-r1.adbdump.txt": "c27c27a1e135326930362933f05350b166110289d1e2a4d366f148d08082ae70",
+    "metadata/superconsole-core-0.2.0-r9.adbdump.txt": "6de73b25c903aff22c2fbb5c7c4dc87cfe5007f4263ff1dcb30a8b6897555d6a",
+    "metadata/superconsole-radiod-0.2.0-r6.adbdump.txt": "801a633e68d83ec34767144557bdfb636f849a00ed3d2e0ee30b4415dce72ae3",
+    "metadata/ucode-mod-lua-1.adbdump.txt": "9c6c3a9c4a620b735661a46c16f7a32769926af377ac5249713012569cb54109",
+    "metadata/ucode-mod-socket-2026.01.16~85922056-r2.adbdump.txt": "ec637faddda40b4606652100f84f434d1700f5e6b843b437a203ab2a0c443bb8",
+    "signature-verification.log": "5fca0250c1e38aee068139d632f512a8c629bdf495b601c7ccab625a01beb823",
+    "signing.json": "881fe14b09b15f12e243e1e474d5075f56abe8435988d447c3ed57a961763aab",
+    "tamper-control.log": "ebc711205fc6c314961f478767e629bfe2f40041e8d81169c95a735b36d9df5f",
+    "tamper-mutation.log": "ce3a05775aa7cc8ba31c226e1dcc2bb3b84ccd266cc77eac37d935ccc2ff695c",
+    "tamper-rejection.log": "bd0328d2c5f99ff22ab8f025ea2b3e0d180b36fe0674e36f7bb36cbc54067ead"
+  },
+  "independent-NAS-readback": true,
+  "native-result": {
+    "schema": 1,
+    "identity": "superconsole-development-v1",
+    "purpose": "development only; separate production release identity required",
+    "public-spki-sha256": "9b12f89da32673f3a921bd9669d11c6d8c9ea6d118a8cb0a16205772ac7cd5fa",
+    "public-pem-sha256": "319e22fc74f35bb089b5f947237ca303f1bad36278e73d76182a12107200a6e4",
+    "packages": 16,
+    "package-payloads-and-metadata-unchanged": true,
+    "signatures-verified": true,
+    "signed-index-loaded": true,
+    "empty-trust-rejected": true,
+    "tampered-package-rejected": true,
+    "device-accessed": false,
+    "artifacts": {
+      "apks/liblua5.1.5-5.1.5-r11.apk": "296167f0475417a4e182020b551f9f5fd0f62d07760ee937b776842fb15a92ac",
+      "apks/liblucihttp-lua-2023.03.15~9b5b683f-r1.apk": "b2fa3d2670cbce818c7d1ebdb14af31689adf008009da4d610363bd1f603f1fb",
+      "apks/libubus-lua-2026.06.28~24864e78-r2.apk": "53f3124cd2281fc826c78dc1be64f019d5374a1d166bdc75cfbbbdeb8cea49e8",
+      "apks/libuci-lua-2025.12.02~66127cd7-r1.apk": "eb6815cdc0529beab78b5491c10ca46e6d4c2f62632b434f0d73f61e840f5f78",
+      "apks/lua-5.1.5-r11.apk": "7b524adb260c9c3b96eff8a0c2616c7f7b960a0ea4f1c7f4718281ee84414ede",
+      "apks/luci-lib-base-26.291.00660~5f05dd4.apk": "98efd53eae6f13d7760c96c83ecee6152b7514518e3a9856dfc6569402834e0b",
+      "apks/luci-lib-ip-26.291.00660~5f05dd4.apk": "39d9effdda6a396a05b117446598f479cb2c915db4a4ef4ced8e6a9c7d330b05",
+      "apks/luci-lib-jsonc-26.291.00660~5f05dd4.apk": "f9afe2cd2d2fa810b82bd65c1211ebb755376a28e5425ae60da606fa92d15c8b",
+      "apks/luci-lib-nixio-26.291.00660~5f05dd4.apk": "de60c917d5c5116845359e96b547f8fa1dcc3ae0b3594e133f050b74d8541389",
+      "apks/luci-lua-runtime-26.291.00660~5f05dd4.apk": "5b0a93dbffc422a100917c49b3b9fa8c58a1a16a60e6ad6e0d49c77edc9d4869",
+      "apks/luci-theme-superconsole-0.14.2.2-r1.apk": "642b962ec2a6fd8047063df97a182620dbb7b195d0a1be7efd4ad6c5839189c2",
+      "apks/packages.adb": "9b1896489725a8bb5003e88b7347d8ad512dbe8270e34fac7fa9bdaf3d9a1696",
+      "apks/superconsole-cellular-netifd-1.2.0-r1.apk": "5513921c67b333bc345698a4d687e2b5c18a68410b9d1d98329b90b6a47abb78",
+      "apks/superconsole-core-0.2.0-r9.apk": "1f5ec5619ee4ed8845c4562581b443c49b453a9e1acfefeca57e22d04b7ece21",
+      "apks/superconsole-radiod-0.2.0-r6.apk": "fb43bd54141bffd64f47ad573675fa944f44409c8d93464df0afef08f4c651e4",
+      "apks/ucode-mod-lua-1.apk": "761353402cd102e18e6ba61ef01b958e8d352e078344b9007ef148d9baa84167",
+      "apks/ucode-mod-socket-2026.01.16~85922056-r2.apk": "5d19123af0da6ab3b0830a28ca4620c5569e693db8980189167bc557587df23a",
+      "database-init.log": "f0b6599b61597357611803d49e9a12c7f51cb5bd3effa2960ea9cb705dddc4e7",
+      "empty-trust-rejection.log": "1a369353e4e3c56d9806799393267790b0cc39ae52a7f651d347a9a2d360c68c",
+      "index-generation.log": "982969c512cbed5ed0881824dad3d2eff131a32aaf97971105fbd32ce0444daa",
+      "index-verification.log": "69f1f670a79a0f60ac0624c5f9dc2a7688a7c46d99fb4b64828f5f941f83bfce",
+      "keys/superconsole-development.pem": "319e22fc74f35bb089b5f947237ca303f1bad36278e73d76182a12107200a6e4",
+      "metadata/liblua5.1.5-5.1.5-r11.adbdump.txt": "0f50a9addf9a6e9056e4f9d277c5df1076da66a347e84b9f4dc3c11d44925615",
+      "metadata/liblucihttp-lua-2023.03.15~9b5b683f-r1.adbdump.txt": "572693fd7ba130dcfabd5645c9785d03039577727d203ae6679b6e161daa3742",
+      "metadata/libubus-lua-2026.06.28~24864e78-r2.adbdump.txt": "870d692767c1b25ef4e8f7b506f059e0d6885c5619fbea8aec0841f0b13b1e9f",
+      "metadata/libuci-lua-2025.12.02~66127cd7-r1.adbdump.txt": "fd50bb610b9d6068ba17ddf00dbd030164b42f208a9840e031da07b0dbe9d8c2",
+      "metadata/lua-5.1.5-r11.adbdump.txt": "7e694c828979f584b694591546807e9703b77a390aa64c0aa7d56a063c12a21d",
+      "metadata/luci-lib-base-26.291.00660~5f05dd4.adbdump.txt": "fb79216cd2a558b4459cd3b6421b2200010ef3355edb5720eb56a12f9983fddb",
+      "metadata/luci-lib-ip-26.291.00660~5f05dd4.adbdump.txt": "001c9c8e802cc2d6df4a7b4450aa7d49cb364a9ebc6c8a443794ec103dd7be7f",
+      "metadata/luci-lib-jsonc-26.291.00660~5f05dd4.adbdump.txt": "36bce54dde8c0cebc69cbc39ed5d94255a7a0a463d120b68ec962fe6f3d3b24d",
+      "metadata/luci-lib-nixio-26.291.00660~5f05dd4.adbdump.txt": "28eb236c14a47b66fe2e78f008c5b70af9e685e8d9681f30f0f6b392dce4e66b",
+      "metadata/luci-lua-runtime-26.291.00660~5f05dd4.adbdump.txt": "d818851247442ff8ce02f74c52878814647b502f6610d8448416bfeff4dcd72f",
+      "metadata/luci-theme-superconsole-0.14.2.2-r1.adbdump.txt": "41dfe47b515afdd094472747acd920c5fb461ddbb77c6fbdcfd9f2c726767f3d",
+      "metadata/superconsole-cellular-netifd-1.2.0-r1.adbdump.txt": "c27c27a1e135326930362933f05350b166110289d1e2a4d366f148d08082ae70",
+      "metadata/superconsole-core-0.2.0-r9.adbdump.txt": "6de73b25c903aff22c2fbb5c7c4dc87cfe5007f4263ff1dcb30a8b6897555d6a",
+      "metadata/superconsole-radiod-0.2.0-r6.adbdump.txt": "801a633e68d83ec34767144557bdfb636f849a00ed3d2e0ee30b4415dce72ae3",
+      "metadata/ucode-mod-lua-1.adbdump.txt": "9c6c3a9c4a620b735661a46c16f7a32769926af377ac5249713012569cb54109",
+      "metadata/ucode-mod-socket-2026.01.16~85922056-r2.adbdump.txt": "ec637faddda40b4606652100f84f434d1700f5e6b843b437a203ab2a0c443bb8",
+      "signature-verification.log": "5fca0250c1e38aee068139d632f512a8c629bdf495b601c7ccab625a01beb823",
+      "tamper-control.log": "ebc711205fc6c314961f478767e629bfe2f40041e8d81169c95a735b36d9df5f",
+      "tamper-mutation.log": "ce3a05775aa7cc8ba31c226e1dcc2bb3b84ccd266cc77eac37d935ccc2ff695c",
+      "tamper-rejection.log": "bd0328d2c5f99ff22ab8f025ea2b3e0d180b36fe0674e36f7bb36cbc54067ead"
+    }
+  },
+  "published-inputs": [
+    {
+      "id": "liblua5.1.5-5.1.5-r11-devsigned-apk",
+      "sha256": "296167f0475417a4e182020b551f9f5fd0f62d07760ee937b776842fb15a92ac"
+    },
+    {
+      "id": "liblucihttp-lua-2023.03.15-9b5b683f-r1-devsigned-apk",
+      "sha256": "b2fa3d2670cbce818c7d1ebdb14af31689adf008009da4d610363bd1f603f1fb"
+    },
+    {
+      "id": "libubus-lua-2026.06.28-24864e78-r2-devsigned-apk",
+      "sha256": "53f3124cd2281fc826c78dc1be64f019d5374a1d166bdc75cfbbbdeb8cea49e8"
+    },
+    {
+      "id": "libuci-lua-2025.12.02-66127cd7-r1-devsigned-apk",
+      "sha256": "eb6815cdc0529beab78b5491c10ca46e6d4c2f62632b434f0d73f61e840f5f78"
+    },
+    {
+      "id": "lua-5.1.5-r11-devsigned-apk",
+      "sha256": "7b524adb260c9c3b96eff8a0c2616c7f7b960a0ea4f1c7f4718281ee84414ede"
+    },
+    {
+      "id": "luci-lib-base-26.291.00660-5f05dd4-devsigned-apk",
+      "sha256": "98efd53eae6f13d7760c96c83ecee6152b7514518e3a9856dfc6569402834e0b"
+    },
+    {
+      "id": "luci-lib-ip-26.291.00660-5f05dd4-devsigned-apk",
+      "sha256": "39d9effdda6a396a05b117446598f479cb2c915db4a4ef4ced8e6a9c7d330b05"
+    },
+    {
+      "id": "luci-lib-jsonc-26.291.00660-5f05dd4-devsigned-apk",
+      "sha256": "f9afe2cd2d2fa810b82bd65c1211ebb755376a28e5425ae60da606fa92d15c8b"
+    },
+    {
+      "id": "luci-lib-nixio-26.291.00660-5f05dd4-devsigned-apk",
+      "sha256": "de60c917d5c5116845359e96b547f8fa1dcc3ae0b3594e133f050b74d8541389"
+    },
+    {
+      "id": "luci-lua-runtime-26.291.00660-5f05dd4-devsigned-apk",
+      "sha256": "5b0a93dbffc422a100917c49b3b9fa8c58a1a16a60e6ad6e0d49c77edc9d4869"
+    },
+    {
+      "id": "luci-theme-superconsole-0.14.2.2-r1-devsigned-apk",
+      "sha256": "642b962ec2a6fd8047063df97a182620dbb7b195d0a1be7efd4ad6c5839189c2"
+    },
+    {
+      "id": "superconsole-cellular-netifd-1.2.0-r1-devsigned-apk",
+      "sha256": "5513921c67b333bc345698a4d687e2b5c18a68410b9d1d98329b90b6a47abb78"
+    },
+    {
+      "id": "superconsole-core-0.2.0-r9-devsigned-apk",
+      "sha256": "1f5ec5619ee4ed8845c4562581b443c49b453a9e1acfefeca57e22d04b7ece21"
+    },
+    {
+      "id": "superconsole-radiod-0.2.0-r6-devsigned-apk",
+      "sha256": "fb43bd54141bffd64f47ad573675fa944f44409c8d93464df0afef08f4c651e4"
+    },
+    {
+      "id": "ucode-mod-lua-1-devsigned-apk",
+      "sha256": "761353402cd102e18e6ba61ef01b958e8d352e078344b9007ef148d9baa84167"
+    },
+    {
+      "id": "ucode-mod-socket-2026.01.16-85922056-r2-devsigned-apk",
+      "sha256": "5d19123af0da6ab3b0830a28ca4620c5569e693db8980189167bc557587df23a"
+    },
+    {
+      "id": "mc7510-common-stack-development-index-20261203",
+      "sha256": "9b1896489725a8bb5003e88b7347d8ad512dbe8270e34fac7fa9bdaf3d9a1696"
+    },
+    {
+      "id": "mc7510-common-stack-devsigned-dependencies-v1",
+      "sha256": "0633cdc98e089975a74a2b38270dd88e04293d8a9b54b78d948c99607d138da9"
+    }
+  ],
+  "device-accessed": false,
+  "frozen-cohorts-changed": false,
+  "WED-selected": false,
+  "failed-controls": {
+    "schema": 1,
+    "jobs": [
+      {
+        "job": "superconsole-apk-publication-sign-20261203t010211z-badf",
+        "workspace-bytes": 766406656,
+        "evidence": {
+          "guest.tar.zst": {
+            "sha256": "e6508342a730f6b5e870254de7020bae0062f3e4244c90c5b0a38960667507f6",
+            "bytes": 3245577,
+            "independent-readback": true
+          },
+          "console.log": {
+            "sha256": "becf73f6879f422122113fe90da8fd6f62976d6e0bd4fe5fff4c14ad3d960cba",
+            "bytes": 1253,
+            "independent-readback": true
+          },
+          "controller.tar.zst": {
+            "sha256": "d30378ca915be79143e9a230613330d43e6fb2a99b962395f40caeccc5a24389",
+            "bytes": 10240,
+            "independent-readback": true
+          }
+        },
+        "staged-key-absent": true,
+        "reclaimed": true
+      },
+      {
+        "job": "superconsole-apk-publication-sign-20261203t010556z-e714",
+        "workspace-bytes": 766406656,
+        "evidence": {
+          "guest.tar.zst": {
+            "sha256": "c9053523f70f58198ce67c89cd62a135f259713f9ea1e527d610d4fbd1fe4002",
+            "bytes": 3246286,
+            "independent-readback": true
+          },
+          "console.log": {
+            "sha256": "dd46fc6eeb3d5ce4d41bc2e9b70283ed9312f603cb360cb0a9d3e8362dd54f27",
+            "bytes": 1262,
+            "independent-readback": true
+          },
+          "controller.tar.zst": {
+            "sha256": "e8bff398b5c04ed99ea4f3977837dc387b45fc224d09d07ea36f42780338ac8d",
+            "bytes": 10240,
+            "independent-readback": true
+          }
+        },
+        "staged-key-absent": true,
+        "reclaimed": true
+      }
+    ],
+    "no-complete-source-tree-archive": true
+  },
+  "control-corrections": [
+    "badf: compressed final-byte mutation changed only DEFLATE framing; decoded package bytes were identical",
+    "e714: pinned native adbsign preserved existing compression despite none request; uncompressed-control assertion refused publication",
+    "9d04: decoded unchanged ADB control verifies strictly, then authenticated metadata mutation is rejected"
+  ],
+  "catalogue-correction": "CAS writer now shares existing read-time metadata validation before persistence. Package ~ versions remain intact; CAS identifiers use valid dash spelling. Exactly one new unconsumed invalid identifier was repaired from an exact metadata/hash match with an original backup; all other entries and artifact bytes preserved.",
+  "private-key-material-published": false,
+  "host-controller-tests": {
+    "tests": 69,
+    "skipped": 12,
+    "passed": true
+  }
+}

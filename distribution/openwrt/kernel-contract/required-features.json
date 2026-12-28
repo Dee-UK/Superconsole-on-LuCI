@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "description": "Kernel options the common distribution needs, by distribution feature. 'y' means built in (needed before any module can load); 'ym' means built in or a module in the cohort.",
+  "features": {
+    "base": {
+      "DEVTMPFS": "y", "TMPFS": "y", "SQUASHFS": "y", "OVERLAY_FS": "y",
+      "UNIX": "y", "INET": "y", "PACKET": "y", "IPV6": "ym", "SECCOMP": "y",
+      "MODULES": "y", "MODVERSIONS": "y"
+    },
+    "router": {
+      "NF_TABLES": "ym", "NF_CONNTRACK": "ym", "NF_NAT": "ym", "NFT_NAT": "ym",
+      "NFT_CT": "ym", "NFT_FIB_INET": "ym", "NFT_REJECT_INET": "ym", "NFT_MASQ": "ym",
+      "NFT_REDIR": "ym", "NF_FLOW_TABLE": "ym", "NFT_FLOW_OFFLOAD": "ym",
+      "BRIDGE": "ym", "VLAN_8021Q": "ym", "IP_ADVANCED_ROUTER": "y", "IP_MULTIPLE_TABLES": "y"
+    },
+    "storage-nand-ubi": {
+      "MTD": "y", "MTD_UBI": "y", "MTD_UBI_BLOCK": "y", "UBIFS_FS": "y"
+    },
+    "wifi-mt76": {
+      "CFG80211": "ym", "MAC80211": "ym", "MT7915E": "ym"
+    },
+    "pppoe": {
+      "PPP": "ym", "PPPOE": "ym"
+    }
+  }
+}

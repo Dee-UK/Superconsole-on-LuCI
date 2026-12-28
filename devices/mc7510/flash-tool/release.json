@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "app": {
+    "name": "sc25-0.9.0-38-e258942b6455.tar",
+    "sha256": "ab116ce2441050283afda0a69e3970b14ebab5d8cbf43c9c907c6e4c66db2f2c"
+  },
+  "stock_app": {
+    "name": "mc7510-luci-host-0367cdc00822.tar",
+    "sha256": "29862efad8fd6fadf731bd0849266bf12ccbf8971ccb07658ef9c5cc7f7ba743"
+  },
+  "openwrt_runtime": {
+    "name": "mc7510-openwrt-runtime-0.8.11.tar",
+    "sha256": "730106a075c1201405d08ab10af820e002cb105dda3b4ed1d43cd9d2acf8e5b2"
+  },
+  "squashfs_tools": {
+    "name": "squashfs-tools-arm64.tar",
+    "sha256": "fa2b08fb05df712d1d2d9781c95f93e9fd2633c51e648308e557945098ff7f7f"
+  }
+}

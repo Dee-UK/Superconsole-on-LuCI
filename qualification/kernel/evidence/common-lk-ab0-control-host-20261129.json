@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "work-packet": "B-PLAT-02 / SC-KERNEL KR-11",
+  "source-sha256": {
+    "control.c": "d93a2f1346292f1b3dbe802c56f749be02e97b9ca2785c636e9e6c807f5cf98c",
+    "control.h": "0ed16aeee1f61b610b607b5164a2a7c225ce70fadd179a006e48562f3f475a34",
+    "control-model.c": "bc2b4919c1e74c1b27ed6e0668c91bf9cb4f58ed75183230d408fcf0bf12dd54",
+    "native-nvmem.c": "17ed75a5c9a82ea13b09564623754badb4687faf434d46ed84b407963c5055ea",
+    "native-nvmem.h": "47d898f32a20c4e775bd28ab34258dfc4cfa0c1d9d00562d346a13c8d4c0b09d",
+    "Kconfig": "288f393517843fad18f5cae7ea0790e37cc89318a81831feba4094550cee34d0",
+    "Makefile": "a119c6bda475b1af598061595fcca75f9562da59485bfef031321e2785975da5"
+  },
+  "request-query-cases-per-error-sign": 1068,
+  "error-signs-tested": [
+    -1,
+    1
+  ],
+  "unsafe-controls-rejected": 6,
+  "sanitizers": true,
+  "one-byte-NVMEM-contract-version": 1,
+  "invalid-requests-touch-no-backend": true,
+  "query-calls-no-write-scope-or-media-writer": true,
+  "native-NVMEM-source-prepared": true,
+  "native-NVMEM-API-compiled": false,
+  "native-NAND-transport-implemented": false,
+  "profile-or-Kbuild-activated": false,
+  "ordinary-MTD-protection-changed": false,
+  "hardware-accessed": false,
+  "frozen-cohort-changed": false,
+  "deployment-authorised": false,
+  "evidence-class": "observed-host-ASan-UBSan-and-source-preparation",
+  "observed-date": "2026-11-29",
+  "source-installer-guard-groups": 4,
+  "retained-API-declaration-source": {
+    "job": "e5-250ma-cellular-fallback-20261129t121736z-5046",
+    "read-only": true,
+    "files": {
+      "include/linux/nvmem-provider.h": "254a265fcf8eaffc0df579ccaccc96d07e4b4dca3ba873f3112ff7dadf0aaa5c",
+      "include/linux/init.h": "75fc25991992529da106658d1adcd77595698a737c5f4d32dfa61fd450bef012"
+    },
+    "declarations-are-not-native-compilation": true
+  }
+}

@@ -1,0 +1,22 @@
+# Native preinit hook: compare the running kernel's standard notes (/sys/kernel/notes)
+# with the admitted cohort's (SHA-256 recorded at image assembly). The outcome is recorded
+# in /tmp/kernel-identity.json and logged to the kernel log; a mismatch is reported, never
+# masked. Boot continues so that recovery and diagnosis stay reachable.
+kernel_identity_check() {
+	local want got state
+	local notes=${KERNEL_IDENTITY_NOTES:-/sys/kernel/notes}
+	local out=${KERNEL_IDENTITY_STATUS:-/tmp/kernel-identity.json}
+	want=$(cat "${KERNEL_IDENTITY_EXPECTED:-/lib/kernel-identity/notes.sha256}" 2>/dev/null)
+	got=$(sha256sum "$notes" 2>/dev/null | cut -d' ' -f1)
+	if [ -z "$want" ] || [ -z "$got" ]; then
+		state=unavailable
+	elif [ "$want" = "$got" ]; then
+		state=match
+	else
+		state=mismatch
+	fi
+	printf '{"schema":1,"state":"%s","expected":"%s","running":"%s"}\n' "$state" "$want" "$got" > "$out"
+	[ "$state" = match ] || echo "kernel-identity: ERROR running kernel notes $state (expected $want)" > "${KERNEL_IDENTITY_KMSG:-/dev/kmsg}"
+}
+
+boot_hook_add preinit_main kernel_identity_check

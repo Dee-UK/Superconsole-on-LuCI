@@ -1,0 +1,23 @@
+#!/usr/bin/lua
+local uci = require 'uci'
+local policy = require 'superconsole.indicator_policy'
+local p = require 'superconsole.platform.indicators'.load(uci.cursor())
+local action, delay = policy.button(p.buttons, arg[1], arg[2], tonumber(arg[3]))
+if not p.enabled then os.exit(0) end
+if action == 'wait' then os.exit(delay) end -- native procd button timeout
+local nx = require 'nixio'
+nx.openlog('superconsole-indicators', 'pid')
+if action == 'ring_toggle' then
+  local c = uci.cursor(nil, '/var/state')
+  local on = c:get('superconsole_indicators', 'main', 'ring_enabled') ~= '0'
+  assert(c:set('superconsole_indicators', 'main', 'ring_enabled', on and '0' or '1'))
+  assert(c:save('superconsole_indicators'))
+  nx.syslog('notice', on and 'button:ring_off' or 'button:ring_on')
+elseif action == 'antenna_search' then
+  -- Holding again stops a running search.
+  local code = os.execute('/usr/sbin/superconsole-radiod antenna toggle >/dev/null 2>&1')
+  local ok = code == 0 or code == true
+  nx.syslog(ok and 'notice' or 'warning', ok and 'button:antenna_search' or 'button:antenna_search_unavailable')
+elseif action == 'unsupported' then
+  nx.syslog('warning', 'button:antenna_alignment_unavailable; no motor action')
+end

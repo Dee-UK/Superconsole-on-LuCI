@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "soc": "mt6990",
+  "source-inventory-sha256": "2ed84f32c10479a8ccec5a9c0bed904d7736f1233142642468d687f86df1365c",
+  "source-entries": 92313,
+  "ppe": {
+    "source-inventory-sha256": "3c2074dfdb075bca6ad33fc5006ec97f454955a690a4606ccee8b8b7d8a1e4bb",
+    "source-entries": 91766,
+    "compiler-inventory-sha256": "23f1844edca04f6a1f3e26a139e1597409b9ef861d99011f25e84382d69f02c9"
+  },
+  "rtl": {
+    "prefix": "drivers/net/wireless/realtek/rtl8189es",
+    "selected-driver-inventory-sha256": "9798c6fab112e69b83ec624b5c295f3330414c4ac2e4c20d695be5a4036fec47",
+    "product-driver-input-inventory-sha256": "9295c9ff4d28d4db99096e0d87bc115717a24bea1ff09f782e1cb2c656603618",
+    "parents": {
+      "drivers/net/wireless/realtek/Kconfig": {
+        "before": "7ebd53c472d897076441e28f98a48abfda74e934829b8053fb539a821fe5d174",
+        "after": "68353e4f4b2850c4c763c38ca0677a56b9c097eab25996dbdb2506011e80586a",
+        "anchor": "endif # WLAN_VENDOR_REALTEK",
+        "replacement": "source \"drivers/net/wireless/realtek/rtl8189es/Kconfig\"\n\nendif # WLAN_VENDOR_REALTEK"
+      },
+      "drivers/net/wireless/realtek/Makefile": {
+        "before": "e8eb0b38a3470e9e14890db75124624741722e0dfca52734f00d742af5cf5bc1",
+        "after": "52b9eafd343720970e73378fe35f2cef4229cd6bfe1bb6a6ddb2d40ce3e633c2",
+        "anchor": "obj-$(CONFIG_RTW89)\t\t+= rtw89/",
+        "replacement": "obj-$(CONFIG_RTW89)\t\t+= rtw89/\nobj-$(CONFIG_RTL8189ES)\t\t+= rtl8189es/"
+      }
+    }
+  },
+  "mmc": {
+    "drivers/mmc/host/mtk-sd.c": {
+      "before": "49b6773d785f0c0a333389410b6f4366bd66fc66b03723057e86182d3be85b6a",
+      "after": "8727e5508ad625e9a488ea899d713fe222e7b41963aa112616c0c1a9b5766750"
+    },
+    "Documentation/devicetree/bindings/mmc/mtk-sd.yaml": {
+      "before": "2a8753dad64fb9e4a1dbf37446b4c007068604212a9627ca620aed7a9c507e99",
+      "after": "fb90f53a89968367e51531be25c078b7ef66954d9c36014e73ee7799ade89cf0"
+    }
+  },
+  "native-eeprom": {
+    "drivers/net/wireless/mediatek/mt76/eeprom.c": {
+      "before": "1f60ffc50512f7d8ba153499f39c62f0db9786f5b678b8016965b91b9d4cdd5a",
+      "after": "956bd3865477bf14e3a1e6dadc556c90db90b04cde0e077691edbf4c620a1aae"
+    },
+    "drivers/net/wireless/mediatek/mt76/mt7915/eeprom.c": {
+      "before": "606f67e8d2d65077363aa478da2e2953108cb0328fb6a89b905165b876c0eff8",
+      "after": "1f1da9a8965a49cd1bbe5812007ed2f6f63cc1dad4d599e8d343eec9c2fc3d07"
+    },
+    "Documentation/devicetree/bindings/net/wireless/mediatek,mt76.yaml": {
+      "before": "3cbae225c71cf2dfae89f8cf310fc27cb6af986c677f8e315e2cc18e08fba007",
+      "after": "1615d8e60c80544672e82d2b36a4737fe9ccfb270b0041fdb2f5a61fc12366d2"
+    }
+  },
+  "scope": "Separate future software compiler; no board/firmware/hardware admission. Source archive/reproduction references added after independent repeat verification.",
+  "source-cas": {
+    "id": "mt6990-integrated-source-v1",
+    "sha256": "e4b610a7b4b39502675a89e1c4a88b003c2280d6f286ce6a0dc926b906345312",
+    "size": 197645024,
+    "format": "tar.zst",
+    "private": true
+  },
+  "source-config-jobs": [
+    "er701-integrated-source-20261129t103758z-2b7b",
+    "er701-integrated-source-20261129t104047z-dc27"
+  ],
+  "all-source-config-artifacts-reproduced": 17,
+  "all-source-config-archives-independently-NAS-verified": true
+}

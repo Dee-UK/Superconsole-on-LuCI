@@ -1,0 +1,30 @@
+#!/bin/sh
+# Unit identity: the provisioned bridge address (native uci-defaults).
+#
+# 04_unit_identity records the provisioned set in board.json (network_device). netifd applies
+# those addresses to the physical ports it finds, but a bridge that netifd creates from UCI
+# takes its address only from its own UCI device section, which config_generate writes
+# without one: candidate 3 on the E5 (29 Nov) ran br-lan on a random address while eth0/eth1
+# had their provisioned ones. Setting network.lan.macaddr instead is not an option:
+# config_generate copies it onto every bridge port, replacing the distinct port identities.
+#
+# This sets the provisioned address on each bridge device section that has none. It runs on
+# first boot and after a configuration reset (after config_generate, from /etc/init.d/boot),
+# and on package upgrade (default_postinst), so a running unit is corrected without a
+# reflash. An address already set in UCI is never changed.
+BOARD=${UNIT_IDENTITY_BOARD:-/etc/board.json}
+[ -s "$BOARD" ] || exit 0
+changed=
+for s in $(uci -q show network | sed -n 's/^network\.\([^.=]*\)=device$/\1/p'); do
+	[ "$(uci -q get "network.$s.type")" = bridge ] || continue
+	[ -z "$(uci -q get "network.$s.macaddr")" ] || continue
+	name=$(uci -q get "network.$s.name")
+	[ -n "$name" ] || continue
+	mac=$(jsonfilter -i "$BOARD" -e "@.network_device['$name'].macaddr")
+	[ -n "$mac" ] || continue
+	uci set "network.$s.macaddr=$mac"
+	changed=1
+	logger -t unit-identity "bridge $name: provisioned address applied"
+done
+[ -z "$changed" ] || uci commit network
+exit 0

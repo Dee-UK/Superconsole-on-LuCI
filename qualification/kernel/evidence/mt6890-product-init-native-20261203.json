@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "work-packets": [
+    "B-KRN-01\u202607",
+    "B-KRN-20"
+  ],
+  "source-commit": "cedc9aa4aaf1",
+  "observed": {
+    "native-job": "e5-250ma-product-init-compile-20261203t113256z-4a71",
+    "manifest-sha256": "5a9a9eda3a22b93403806de287fead3f4c1da7098276be82066cbe0b837aba47",
+    "all-independent-NAS-readback": true,
+    "artifacts": 20,
+    "native-configurations": [
+      "product",
+      "diagnostics",
+      "deferred"
+    ],
+    "host-C-lifecycle-configurations": 16,
+    "failure-stages-per-configuration": 7,
+    "exact-input-output-files": 14,
+    "late-preimage-mismatch-refused-before-write": true,
+    "warning-comparison": {
+      "product": {
+        "e5-250ma-swconfig": {
+          "warnings": 51,
+          "new-or-increased": []
+        },
+        "y5-210mu": {
+          "warnings": 51,
+          "new-or-increased": []
+        },
+        "e5-250ma-dsa": {
+          "warnings": 51,
+          "new-or-increased": []
+        }
+      },
+      "diagnostics": {
+        "e5-250ma-swconfig": {
+          "warnings": 5,
+          "new-or-increased": []
+        },
+        "y5-210mu": {
+          "warnings": 5,
+          "new-or-increased": []
+        },
+        "e5-250ma-dsa": {
+          "warnings": 5,
+          "new-or-increased": []
+        }
+      },
+      "deferred": {
+        "e5-250ma-swconfig": {
+          "warnings": 5,
+          "new-or-increased": []
+        },
+        "y5-210mu": {
+          "warnings": 5,
+          "new-or-increased": []
+        },
+        "e5-250ma-dsa": {
+          "warnings": 5,
+          "new-or-increased": []
+        }
+      }
+    },
+    "workspace-reclaimed-after-archive": true,
+    "workspace-GB": 1.7
+  },
+  "classification": {
+    "mt6890-overlay-paths": 1208,
+    "mt6890-available-donor-files-compared": 1124,
+    "removed-startup-call-locators-reviewed": 13,
+    "E5-or-development-marker-files-reviewed": 35,
+    "mt6990-regular-reference-deltas-hash-verified": 1065,
+    "mt6990-declared-removals": 27
+  },
+  "historical-acceptance": {
+    "native-Y5-LPM-donor-sha256": "408d02f1e3e798a546523971f62dc59f0a13aff47f9a5ff81c601a7745b6da1e",
+    "E5-DVFSRC-control-commit": "23da0ae97"
+  },
+  "not-claimed": [
+    "hardware qualification",
+    "bootable new cohort",
+    "Ethernet root cause from LPM alone",
+    "complete semantic review of every BSP line"
+  ],
+  "device-contact": false,
+  "frozen-cohorts-changed": false,
+  "WED": "parked"
+}

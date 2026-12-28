@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "observed-date": "2026-12-02",
+  "work-packets": [
+    "B-PLAT-01",
+    "B-HW-E5-03",
+    "B-HW-E5-04",
+    "B-HW-E5-06",
+    "B-UI-02"
+  ],
+  "kind": "native application package qualification, not device deployment",
+  "kernel-cohort-reused": "e5-6.12.112-sc-rgb.1",
+  "kernel-rebuilt": false,
+  "packages": {
+    "superconsole-indicators": "0.1.0-r2",
+    "superconsole-device-e5-250ma": "1.0.0-r5",
+    "luci-app-superconsole-heritage": "0.3.2-r2"
+  },
+  "checks": {
+    "native-Lua51-policy-and-adapter-cases": 167,
+    "shared-indicator-view-cases": 18,
+    "existing-overview-cases": 58,
+    "existing-radio-UI-cases": 247,
+    "real-native-APK-add-upgrade-rollback-remove": [
+      {
+        "stage": "upgrade",
+        "package-versions": {
+          "superconsole-indicators": "0.1.0-r2",
+          "superconsole-device-e5-250ma": "1.0.0-r5",
+          "luci-app-superconsole-heritage": "0.3.2-r2"
+        },
+        "payloads-exact": true,
+        "non-product-files-unchanged": true,
+        "configuration-preserved": true,
+        "native-incoming-defaults": {}
+      },
+      {
+        "stage": "rollback",
+        "package-versions": {
+          "superconsole-indicators": null,
+          "superconsole-device-e5-250ma": "1.0.0-r3",
+          "luci-app-superconsole-heritage": "0.3.2-r1"
+        },
+        "payloads-exact": true,
+        "non-product-files-unchanged": true,
+        "configuration-preserved": true,
+        "native-incoming-defaults": {}
+      }
+    ],
+    "actual-installed-Lua-UCI-nixio-button-callback": true,
+    "button-hold-does-not-also-toggle": true,
+    "volatile-ring-state-no-flash-write": true,
+    "unrelated-files-and-config-preserved": true,
+    "native-init-service-script-executed": false,
+    "signatures-and-index-verified": true,
+    "wrong-trust-and-corruption-rejected": true,
+    "signing-preserves-all-metadata-scripts-and-payloads": true,
+    "backend-r9-byte-identical": true
+  },
+  "NAS-independent-readbacks": {
+    "sdk": {
+      "job": "openwrt-25.12.6-apks-e5-20261202t163438z-31a9",
+      "artifacts": 16,
+      "bytes": 1096110,
+      "manifest-sha256": "0b5735362589af566c8408d4686de1ca673e76e40fcd4e49990adf28ba5ef799",
+      "all-independent-NAS-readback": true
+    },
+    "signing": {
+      "job": "superconsole-apk-publication-sign-20261202t164218z-6131",
+      "artifacts": 20,
+      "bytes": 359759,
+      "manifest-sha256": "72bf98d196b03c0ca6f656762eee68555dbcab5b1f36c7b6563967e6803ca652",
+      "all-independent-NAS-readback": true
+    },
+    "native-transaction": {
+      "job": "luci-app-superconsole-indicator-update-check-20261202t164401z-b99c",
+      "artifacts": 7,
+      "bytes": 5900,
+      "manifest-sha256": "6fd95bdecf29c79df13bdf4cfd1eaa524691c8909bd4665244d80a189cbfc3fe",
+      "all-independent-NAS-readback": true
+    }
+  },
+  "published-native-artifacts": [
+    {
+      "id": "luci-app-superconsole-heritage-0.3.2-r1-rgb1-rollback-devsigned-apk",
+      "file": "luci-app-superconsole-heritage-0.3.2-r1.apk",
+      "sha256": "1fcbf0b98e7625fd3915394f6ddc35dde441598612522a8162e56efd5d85eac2",
+      "bytes": 134809
+    },
+    {
+      "id": "luci-app-superconsole-heritage-0.3.2-r2-devsigned-apk",
+      "file": "luci-app-superconsole-heritage-0.3.2-r2.apk",
+      "sha256": "f2dca4bd2a0d4635e8067d0949ef139f9363f3a9a1305cba50650bf69f7fcf09",
+      "bytes": 135144
+    },
+    {
+      "id": "superconsole-device-e5-250ma-1.0.0-r3-devsigned-apk",
+      "file": "superconsole-device-e5-250ma-1.0.0-r3.apk",
+      "sha256": "3d5141c3116d355e68e2323f385f0a1740ef2d374bef80e34dab8dc2c903b6ac",
+      "bytes": 1605
+    },
+    {
+      "id": "superconsole-device-e5-250ma-1.0.0-r5-devsigned-apk",
+      "file": "superconsole-device-e5-250ma-1.0.0-r5.apk",
+      "sha256": "e370f3a22cd863e056bd2d585bab19255c47e4ee5a6908a9de9b1256b4522dd8",
+      "bytes": 2766
+    },
+    {
+      "id": "superconsole-indicators-0.1.0-r2-devsigned-apk",
+      "file": "superconsole-indicators-0.1.0-r2.apk",
+      "sha256": "633ab8ca089464a6d2e61ea36866d69068f2924ee4c9aea09c4fa74adb970688",
+      "bytes": 6181
+    },
+    {
+      "id": "superconsole-development-indicators-index-20261202",
+      "file": "packages.adb",
+      "sha256": "bf99cb70fb730cf7a1e04d49e134021ea9e49f9ddfd05b2be07f4ec037ea0b7a",
+      "bytes": 1669
+    }
+  ],
+  "development-public-SPKI-sha256": "9b12f89da32673f3a921bd9669d11c6d8c9ea6d118a8cb0a16205772ac7cd5fa",
+  "reclamation": {
+    "schema": 1,
+    "jobs": [
+      {
+        "job": "luci-app-superconsole-indicator-update-check-20261202t164010z-75b6",
+        "workspace-bytes": 847712256,
+        "evidence": {
+          "guest.tar.zst": {
+            "sha256": "35bb7685759af4570fb8bc6979d3abd3bf3f5fba6c17c90da870fad39d287d71",
+            "bytes": 2767,
+            "independent-readback": true
+          },
+          "console.log": {
+            "sha256": "9be4144230336e2d1272ad2edca0a6d5480d8157cba8687c6c66401fdd0dd3f4",
+            "bytes": 3904,
+            "independent-readback": true
+          },
+          "controller.tar.zst": {
+            "sha256": "186a7abb57c657b765ff92fe0367e5166fb56826f49ff4c6a01416d6d4925ebf",
+            "bytes": 10240,
+            "independent-readback": true
+          }
+        },
+        "staged-key-absent": true,
+        "reclaimed": true
+      },
+      {
+        "job": "superconsole-apk-publication-sign-20261202t164014z-8234",
+        "workspace-bytes": 760463360,
+        "evidence": {
+          "guest.tar.zst": {
+            "sha256": "f9d9157669b1193bc60c9178f5fc6a0af7bee99a3bbd458768fbd98c77952cdb",
+            "bytes": 295924,
+            "independent-readback": true
+          },
+          "console.log": {
+            "sha256": "ee089185d2149c526ad71f14665050746f0c6d595df25fa058b0372831313ebc",
+            "bytes": 1450,
+            "independent-readback": true
+          },
+          "controller.tar.zst": {
+            "sha256": "1dc2aa7bb43f4fcba4eb698369a4e5dfc48cb0cbcd4be16c6da1d98ac219d76a",
+            "bytes": 10240,
+            "independent-readback": true
+          }
+        },
+        "staged-key-absent": true,
+        "reclaimed": true
+      },
+      {
+        "job": "luci-app-superconsole-indicator-update-check-20261202t164214z-02f0",
+        "workspace-bytes": 847695872,
+        "evidence": {
+          "guest.tar.zst": {
+            "sha256": "f3022f10e6232a7ce8d51fca0c06e205b86d8d8df18c6e68e48b3fb025b64c27",
+            "bytes": 2869,
+            "independent-readback": true
+          },
+          "console.log": {
+            "sha256": "9aaa1e98bd3d115e3821f655f4daf275242a5a2111113f2840fdf1b3f53f9cd6",
+            "bytes": 2463,
+            "independent-readback": true
+          },
+          "controller.tar.zst": {
+            "sha256": "fbe034b348c4cd9966a08ffc5c8dc1a9f58de9dc76d9fe6446304fc4e8b7dba8",
+            "bytes": 10240,
+            "independent-readback": true
+          }
+        },
+        "staged-key-absent": true,
+        "reclaimed": true
+      }
+    ],
+    "no-complete-source-tree-archive": true
+  },
+  "device-state": {
+    "front-short-press-observed-read-only": true,
+    "base-reset-not-pressed": true,
+    "E5-released-and-disconnected-for-Y5-recovery": true,
+    "native-policy-installed": false,
+    "radio-mode-changed-by-agent": false,
+    "motor-actuated": false
+  },
+  "remaining-hardware-scope": [
+    "Actual automatic colour transitions and short-toggle response after separately approved native APK installation",
+    "Base button physical mapping/recovery-safe test",
+    "Motor native source/binding/mechanical limits and radio-owner alignment before enabling stock5s action"
+  ],
+  "frozen-cohorts-unchanged": true,
+  "WED-parked": true
+}

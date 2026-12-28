@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Native power-domain retention selection v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "driver-compatibles",
+    "selected-nodes",
+    "disabled-nodes",
+    "native-parent-buses"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "driver-compatibles": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_,.-]+$"
+      }
+    },
+    "selected-nodes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^/"
+      }
+    },
+    "disabled-nodes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^/"
+      }
+    },
+    "native-parent-buses": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "record": "ER701 slot B: SMS delete (contract v3 revision 7, sms.delete) through the common Messages view, as a bring-up overlay",
+  "recorded": "2026-12-11",
+  "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+  "source": "96eb399 on nsmith1979/er701-bringup; trialled as local never-pushed diagnostic branch nsmith1979/er701-sms-trial df04f3a = image source 8166ef59 + only the delete change (capabilities.uc gets sms.delete, not main's exploration)",
+  "image": "er701-amd64-4jpd1ubk (kernel 6.18.44-sc-mt6990.5), modem-runtime-t830 r21 with the r25 radio-control overlaid; not release-qualified",
+  "method": "vm-sms-trial-build 12:04 (go1.26.9 -race: session, t830session, providers/t830, mtkphy, radiod ok; arm64 radiod sha256 66f26ba4...); product-sms-delete-install 12:08 (first attempt 12:07 stopped before any change: the image's core package has no superconsole-write.json, so that file was dropped from the overlay; overlay sms-files.tar sha256 a671165d...); nsmith1979 deleted messages from the Messages page; product-sms-look 12:10 (read-only). No message text or numbers recorded.",
+  "classification": {
+    "observed_in_router_output": {
+      "install": "radiod, radio-control, core rpc, capabilities.uc, LuCI ACL and messages.js installed; ucode plugin compiles; radiod and rpcd restarted; internet up",
+      "capability": "sms {supported, write classified}; sms.delete {supported, readback true, write classified}",
+      "before": "storage_used 3 of 100; received 3; ids m1-f852224b, m2-15c3e61d, m3-771925be",
+      "unconfirmed_delete": "delete_messages without confirmed returned confirmation_required; nothing deleted",
+      "after": "storage_used 1 of 100; received 1; id m1-f852224b (same id, so the same stored PDU)"
+    },
+    "reported_by_nsmith1979": [
+      "deleted from the Messages page; step reported done"
+    ],
+    "inference": [
+      "m2 and m3 were deleted by AT+CMGD through the product path and the readback confirmed them gone; the untouched m1 keeps its content-bound id"
+    ],
+    "not_observed": [
+      "the exact page notification text",
+      "a stale-id refusal on hardware (covered by unit tests only)",
+      "deleting a sent (submission) record on hardware",
+      "SMS delete from an image rather than an overlay"
+    ]
+  },
+  "undo": "product-sms-delete-undo restores the image's files from /rom",
+  "not_recorded": "message text, phone numbers, SIM identifiers"
+}

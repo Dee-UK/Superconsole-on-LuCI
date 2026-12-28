@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "work-packet": "B-PPE-05",
+  "cohort": "y5-6.12.112-sc-product-rx.1",
+  "status": "trial12-complete-reference-firmware-contract-discrepancy-under-review-no-candidate",
+  "operator": "Claude, sole Y5 device owner",
+  "operation": "One approved existing-image guarded boot; authority spent; no flash, APK update, provisioning change or raw register write",
+  "device-owner-report": "https://github.com/Dee-UK/superconsole/issues/3#issuecomment-7414261654",
+  "principal-observation": "Independent replay of private descriptors, source/config/binary comparisons and stable B-return receipt; no principal device contact",
+  "capture": {
+    "tar-sha256": "b187579fcd6b7dd07c59b9954afa008aa0802f06b57cd6bcf306ad652c4a1618",
+    "observer-c2-sha256": "edb02340a33844109e9df808a5855e9dcc14ac849520daa6b3bc892f54b8c698",
+    "parser-sha256": "6d1b0eb550511ed5f5aaa2e275bc81338825d3983e62db50c8648f34cc3b2134",
+    "observer-finished-s": 221.71,
+    "cleanup-s": 222.11,
+    "fault-or-repeated-start-observed": false
+  },
+  "changed-entries": {
+    "PIT": 42,
+    "TX_DESC": 0,
+    "RX_DESC": 0,
+    "HNAT_INFO": 0,
+    "HNAT_INFO_HOST": 0,
+    "PIT_NAT": 0,
+    "DRB0": 0,
+    "DRB1": 0
+  },
+  "original-PIT": {
+    "messages": 21,
+    "data-with-length": 21,
+    "message-error-drop-and-IG": "clear",
+    "data-buffer-ids": "1 through21, within native8192 pool",
+    "fragment-records": 0,
+    "probe-response-identity-proven": false
+  },
+  "protection": {
+    "A-and-B-whole-show-sha256-equal": true,
+    "complete-regions": "R0 through R24",
+    "relevant-R6-R7-equal": true,
+    "limits": "Later regions truncated; show omits enable/lock/overlap priority and does not validate firmware READ error returns",
+    "protection-change-justified": false
+  },
+  "MED-log": {
+    "before-and-after-sha256": "91517d1e217719f1852fd6e2eefc1543bf1219f372634eae4588d38d597f1d6a",
+    "reads-uptime-s": [202.68, 218.18],
+    "latest-firmware-timestamp-s": 30.9137,
+    "observed": "Logging enabled; both reads succeed and contain identical initialization-only records; no operational records",
+    "BAT-and-FBAT-capacity": 8192,
+    "BAT-and-FBAT-initial-read-index": 0,
+    "BAT-and-FBAT-printed-write-index": 14335,
+    "limits": "Silent log alone is not proof of MCU halt; exact installed code interpretation remains a separate gate"
+  },
+  "stored-MED-identity": {
+    "device-owner-report": "https://github.com/Dee-UK/superconsole/issues/3#issuecomment-7414342628",
+    "slot-partition-size-bytes": 1048576,
+    "whole-A-and-B-sha256": "0e5c80a0738478c101aee9808e3609055fade7fd57aab9e1172a5847e911a948",
+    "method": "Claude hashes both identified partitions in place on stable B; principal independently checks private receipt",
+    "prior-gap": "Earlier selected power/boot firmware hash set omitted MED",
+    "limits": "Equal stored partition bytes do not independently prove loaded execution state"
+  },
+  "host-contract": {
+    "working-r43-BAT-and-FBAT-entries": 16384,
+    "native-rx1-BAT-and-FBAT-entries": 8192,
+    "selection": "CONFIG_MTK_ECCCI_DPMAIF_SHRINK_MEM_FEATURE inherited from common reference config; BSP default off",
+    "exact-compiled-review": "Both allocators fill each distinct pool and startup adds size-minus-one credits once; no source-supported byte scaling or duplicate add explains the firmware print",
+    "E5-limit": "Accepted E5 reference/RGB/motor configs also select shrink; it is not universally invalid"
+  },
+  "reference-firmware-source": {
+    "input-id": "fg360-release-sdk",
+    "archive-sha256": "e50470103ca05d80093eb4b46125d25a8ab19c0a03d689c0346727367d68ec10",
+    "archive-size-bytes": 11577200640,
+    "readback": "Whole existing NAS CAS input hash and size verified; only21 MED C/H files,397956 bytes, extracted privately for analysis",
+    "source-receipt-sha256": "374c350e5210e20ea1557cd98abdd85d98cc0d08a52068c854f3d379782ea8bc",
+    "med_dl_drv.c-sha256": "c1a33c8f7d57ff0ed98dccecfea5083a440db0ed48ae8d66ec5e795beb2dcd5f",
+    "med.c-sha256": "a84c6e95eebf9a85617801c268ade7c5b1aa78d9b34bc209d9539cef53508ae3",
+    "med_internal.h-sha256": "a661ecde714abddad01002a81c1e234bcb6897058de6e29cb69d22d3fc98b7a5",
+    "observed-source": "Initialization reads hardware pool capacities but chooses initial write indices from firmware compile-time map limits. Immediately after the printed line, the map-fill loop increments a byte index modulo ceil(capacity/4) until it equals floor(initial-write-index/4). Parse-path enable and IRQ initialization follow this call.",
+    "inference": "For logged8192/14335, target3583 is unreachable modulo2048; for16384/14335 it is reachable modulo4096. This could explain the exact last-log boundary and missing MED output.",
+    "unverified": "Reference compile-time limit is8192; installed Y5 prints14335. Exact installed firmware code must confirm the same loop, operands and backing-map allocation before a correction is selected. A larger host pool makes the target reachable arithmetically, but is not proof of reference-array safety: the reference backing map is only2048 bytes."
+  },
+  "independent-child-review": {
+    "scope": "Offline reference source and bounded loop model; no device, build, tracked source or controller action",
+    "report-sha256": "aaead92389d07e137ee94dc2744ad8904c621a9f236989a198251ad2c200ddad",
+    "bounded-model-sha256": "e9a847e32eaa7000939c8a1cc511939068f1fa89851be0c7053b3b2cbcc69e22",
+    "incompatible-case": "8192/0/14335 repeats byte states0..2047 without reaching3583; later initialization is unreachable in the reviewed source",
+    "reference-positive-control": "8192/0/8191 terminates with the reference allocation",
+    "larger-pool-limit": "16384/0/14335 is arithmetically reachable only conditional on a backing array at least3584 bytes; not exact installed firmware proof"
+  },
+  "guard-and-return": {
+    "guard-s": 600,
+    "stable-B-receipt-uptime-s": 76.17,
+    "slot-root-kernel-selector-B-boot-immutable-root": "match protected r43 identities",
+    "A-image": "unchanged rx1",
+    "WAN": "up;3/3 pings",
+    "remaining-approved-A-operations": 0
+  },
+  "next-gate": "Verify the smallest exact installed MED code segment offline against the identified loop; no new A operation or kernel candidate",
+  "new-backup": false,
+  "new-kernel-candidate": false,
+  "frozen-cohorts-changed": false,
+  "WED": "parked"
+}

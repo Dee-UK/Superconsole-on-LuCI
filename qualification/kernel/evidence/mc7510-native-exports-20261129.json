@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "job": "mc7510-export-reference-20261129t024430z-5792",
+  "source": {
+    "branch": "codex/mc7510-export-compatibility",
+    "commit": "9b433f3657f7935dcfc6aa93eba5c296b49bbf03",
+    "dirty": false,
+    "repository": {
+      "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+      "origin": "https://github.com/Dee-UK/superconsole.git",
+      "path": "/Users/dee_uk/SuperConsole/worktrees/codex-mc7510-export-compatibility"
+    },
+    "tree": "6b7a96523b90d0becb07bd3ca978be148148e643"
+  },
+  "observed": {
+    "independently-nas-verified-artifacts": 5,
+    "artifact-sums": {
+      "BUILD-STATUS.txt": "93b5f3b39bfdd6673a8651d293bd907cd57541bed1248781a798d856ca6aca72",
+      "exact-reference-module.json": "f02790b96b9bd66e82473bcd54eabe69cdcab3859b802e82a9d13e92fc935091",
+      "export-test-policy.json": "a35d02b8c9f370a7bdae96f12723496fc43b8d010a3ded686b97d80ca175f75d",
+      "export-tests.txt": "0b04949e5b0341e99ef2862492086a806a19ec90cc3860f2f9983140d0409bd1",
+      "retained-host-exports.json": "5d71db258ad258a31a2a38ed8b69df55aefe921f6d9d9babcdf64f80f2b9e10f"
+    },
+    "host-native-inspection-byte-identical": true,
+    "kallsyms-entries": 47726,
+    "bounded-native-export-descriptors": 9897,
+    "selected-standard-api-positive-witnesses": 10,
+    "selected-standard-api-not-observed": 11,
+    "selected-api": {
+      "__nf_conntrack_find_get": {
+        "status": "not-observed-in-verified-native-tables",
+        "meaning": "No positive native export witness; runtime/external-module providers are not inventoried"
+      },
+      "__nla_parse": {
+        "entry-offset": 13012620,
+        "value-offset": 3214244,
+        "namespace": "",
+        "table": "native-table-0",
+        "status": "native-export-observed",
+        "kallsyms-value-corroborated": true,
+        "module-abi-qualification-claimed": false
+      },
+      "cfg80211_register_wdev": {
+        "status": "not-observed-in-verified-native-tables",
+        "meaning": "No positive native export witness; runtime/external-module providers are not inventoried"
+      },
+      "module_layout": {
+        "status": "not-observed-in-verified-native-tables",
+        "meaning": "No positive native export witness; runtime/external-module providers are not inventoried"
+      },
+      "netlink_register_notifier": {
+        "entry-offset": 13043592,
+        "value-offset": 6832596,
+        "namespace": "",
+        "table": "native-table-0",
+        "status": "native-export-observed",
+        "kallsyms-value-corroborated": true,
+        "module-abi-qualification-claimed": false
+      },
+      "nf_conntrack_destroy": {
+        "entry-offset": 13043652,
+        "value-offset": 6858036,
+        "namespace": "",
+        "table": "native-table-0",
+        "status": "native-export-observed",
+        "kallsyms-value-corroborated": true,
+        "module-abi-qualification-claimed": false
+      },
+      "nf_conntrack_find_get": {
+        "status": "not-observed-in-verified-native-tables",
+        "meaning": "No positive native export witness; runtime/external-module providers are not inventoried"
+      },
+      "nf_conntrack_in": {
+        "status": "not-observed-in-verified-native-tables",
+        "meaning": "No positive native export witness; runtime/external-module providers are not inventoried"
+      },
+      "nf_ct_attach": {
+        "entry-offset": 13043664,
+        "value-offset": 6857852,
+        "namespace": "",
+        "table": "native-table-0",
+        "status": "native-export-observed",
+        "kallsyms-value-corroborated": true,
+        "module-abi-qualification-claimed": false
+      },
+      "nf_ct_nat_ext_add": {
+        "status": "not-observed-in-verified-native-tables",
+        "meaning": "No positive native export witness; runtime/external-module providers are not inventoried"
+      },
+      "nf_nat_packet": {
+        "status": "not-observed-in-verified-native-tables",
+        "meaning": "No positive native export witness; runtime/external-module providers are not inventoried"
+      },
+      "nf_register_net_hook": {
+        "entry-offset": 13043844,
+        "value-offset": 6859588,
+        "namespace": "",
+        "table": "native-table-0",
+        "status": "native-export-observed",
+        "kallsyms-value-corroborated": true,
+        "module-abi-qualification-claimed": false
+      },
+      "nf_unregister_net_hook": {
+        "entry-offset": 13043916,
+        "value-offset": 6859432,
+        "namespace": "",
+        "table": "native-table-0",
+        "status": "native-export-observed",
+        "kallsyms-value-corroborated": true,
+        "module-abi-qualification-claimed": false
+      },
+      "nfnetlink_subsys_register": {
+        "status": "not-observed-in-verified-native-tables",
+        "meaning": "No positive native export witness; runtime/external-module providers are not inventoried"
+      },
+      "nft_register_chain_type": {
+        "status": "not-observed-in-verified-native-tables",
+        "meaning": "No positive native export witness; runtime/external-module providers are not inventoried"
+      },
+      "nft_register_expr": {
+        "status": "not-observed-in-verified-native-tables",
+        "meaning": "No positive native export witness; runtime/external-module providers are not inventoried"
+      },
+      "nla_parse": {
+        "status": "not-observed-in-verified-native-tables",
+        "meaning": "No positive native export witness; runtime/external-module providers are not inventoried"
+      },
+      "printk": {
+        "entry-offset": 13049988,
+        "value-offset": 7973868,
+        "namespace": "",
+        "table": "native-table-0",
+        "status": "native-export-observed",
+        "kallsyms-value-corroborated": true,
+        "module-abi-qualification-claimed": false
+      },
+      "register_netdev": {
+        "entry-offset": 13051848,
+        "value-offset": 6494512,
+        "namespace": "",
+        "table": "native-table-0",
+        "status": "native-export-observed",
+        "kallsyms-value-corroborated": true,
+        "module-abi-qualification-claimed": false
+      },
+      "rtnl_link_register": {
+        "entry-offset": 13111704,
+        "value-offset": 6545756,
+        "namespace": "",
+        "table": "native-table-1",
+        "status": "native-export-observed",
+        "kallsyms-value-corroborated": true,
+        "module-abi-qualification-claimed": false
+      },
+      "unregister_netdev": {
+        "entry-offset": 13065540,
+        "value-offset": 6472752,
+        "namespace": "",
+        "table": "native-table-0",
+        "status": "native-export-observed",
+        "kallsyms-value-corroborated": true,
+        "module-abi-qualification-claimed": false
+      }
+    },
+    "exact-historical-module-printk-witness": {
+      "sha256": "d982846e639e8f61595d593c356e0e26c8a450cc4347d321242be616522328bd",
+      "bytes": 3704,
+      "strong": [
+        "printk"
+      ],
+      "weak": [],
+      "imports": {
+        "printk": {
+          "entry-offset": 13049988,
+          "value-offset": 7973868,
+          "namespace": "",
+          "table": "native-table-0",
+          "status": "native-export-observed",
+          "kallsyms-value-corroborated": true,
+          "module-abi-qualification-claimed": false
+        }
+      },
+      "positive-symbol-resolution-is-not-module-abi-admission": true,
+      "new-module-admission": false
+    },
+    "type-layout-recovery-inputs": {
+      "CONFIG_DEBUG_INFO_BTF": "n",
+      "CONFIG_IKHEADERS": "n",
+      "CONFIG_KALLSYMS_ALL": "n"
+    },
+    "regression-tests": 5
+  },
+  "historical-acceptance": {
+    "module": "d982846e639e8f61595d593c356e0e26c8a450cc4347d321242be616522328bd",
+    "reference": "platform/kernel/legacy-mc7510/reference.lock.json",
+    "scope": "One exact logging module; not arbitrary external compatibility"
+  },
+  "inference": "Positive host API witnesses narrow compatibility dependencies; exports do not prove C type layouts or module load safety",
+  "unverified": [
+    "GPL table classification",
+    "Runtime/external-module export inventory",
+    "Exact generated vendor headers and per-module structure/loader qualification"
+  ],
+  "new-module-admission": false,
+  "kernel-replacement": false,
+  "hardware-accessed": false,
+  "deployment-authorised": false,
+  "new-retention-pin-required": false
+}

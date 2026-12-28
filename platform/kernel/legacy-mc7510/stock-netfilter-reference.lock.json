@@ -1,0 +1,2170 @@
+{
+  "version": 1,
+  "reference-id": "mc7510-stock-netfilter-v1",
+  "kernel-image-sha256": "7887dc8ee7d423085672f55d349c0b698462b4224be31620e5d0b819e1fa50f7",
+  "origin": "NAS Kernel-Archive/SuperConsole/work/mc7510-nft-assessment/20261114/stock-modules/lib/modules/5.4.238; read only",
+  "files": {
+    "ip6_tables.ko": {
+      "sha256": "d5a871b527e648b7824e6add06e1f3ae32423230a4337133bc4c0796f2567aaf",
+      "bytes": 31024,
+      "vermagic": [
+        "5.4.238 SMP mod_unload aarch64"
+      ],
+      "imports": [
+        "__arch_copy_from_user",
+        "__arch_copy_to_user",
+        "__check_object_size",
+        "__cpu_possible_mask",
+        "__kmalloc",
+        "__local_bh_enable_ip",
+        "__per_cpu_offset",
+        "__request_module",
+        "__stack_chk_fail",
+        "__sw_hweight32",
+        "__warn_printk",
+        "_cond_resched",
+        "arm64_const_caps_ready",
+        "cpu_hwcap_keys",
+        "cpu_hwcaps",
+        "cpu_number",
+        "cpumask_next",
+        "ipv6_find_hdr",
+        "kvfree",
+        "memcmp",
+        "memcpy",
+        "memset",
+        "module_put",
+        "net_ratelimit",
+        "nf_register_net_hooks",
+        "nf_register_sockopt",
+        "nf_skb_duplicated",
+        "nf_unregister_net_hooks",
+        "nf_unregister_sockopt",
+        "nr_cpu_ids",
+        "ns_capable",
+        "printk",
+        "register_pernet_subsys",
+        "skb_copy_bits",
+        "strcmp",
+        "strcpy",
+        "strncpy",
+        "unregister_pernet_subsys",
+        "vfree",
+        "vzalloc",
+        "xt_alloc_entry_offsets",
+        "xt_alloc_table_info",
+        "xt_check_entry_offsets",
+        "xt_check_match",
+        "xt_check_table_hooks",
+        "xt_check_target",
+        "xt_compat_add_offset",
+        "xt_compat_calc_jump",
+        "xt_compat_check_entry_offsets",
+        "xt_compat_flush_offsets",
+        "xt_compat_init_offsets",
+        "xt_compat_lock",
+        "xt_compat_match_from_user",
+        "xt_compat_match_offset",
+        "xt_compat_match_to_user",
+        "xt_compat_target_from_user",
+        "xt_compat_target_offset",
+        "xt_compat_target_to_user",
+        "xt_compat_unlock",
+        "xt_copy_counters_from_user",
+        "xt_counters_alloc",
+        "xt_find_jump_offset",
+        "xt_find_revision",
+        "xt_find_table_lock",
+        "xt_free_table_info",
+        "xt_match_to_user",
+        "xt_percpu_counter_alloc",
+        "xt_percpu_counter_free",
+        "xt_proto_fini",
+        "xt_proto_init",
+        "xt_recseq",
+        "xt_register_matches",
+        "xt_register_table",
+        "xt_register_targets",
+        "xt_replace_table",
+        "xt_request_find_match",
+        "xt_request_find_table_lock",
+        "xt_request_find_target",
+        "xt_table_unlock",
+        "xt_target_to_user",
+        "xt_tee_enabled",
+        "xt_unregister_matches",
+        "xt_unregister_table",
+        "xt_unregister_targets"
+      ],
+      "exports": {
+        "ip6t_do_table": {
+          "section": ".text",
+          "section-offset": 6216,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "ip6t_register_table": {
+          "section": ".text",
+          "section-offset": 8260,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "ip6t_unregister_table": {
+          "section": ".text",
+          "section-offset": 632,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "ip6t_alloc_initial_table": {
+          "section": ".text",
+          "section-offset": 2256,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        }
+      },
+      "depends": [
+        "x_tables"
+      ]
+    },
+    "ip_tables.ko": {
+      "sha256": "65d7653bb77bff777b96eb700926483352873897dc785aeb18449f757bee39ca",
+      "bytes": 31352,
+      "vermagic": [
+        "5.4.238 SMP mod_unload aarch64"
+      ],
+      "imports": [
+        "__arch_copy_from_user",
+        "__arch_copy_to_user",
+        "__check_object_size",
+        "__cpu_possible_mask",
+        "__kmalloc",
+        "__local_bh_enable_ip",
+        "__per_cpu_offset",
+        "__request_module",
+        "__stack_chk_fail",
+        "__sw_hweight32",
+        "__warn_printk",
+        "_cond_resched",
+        "arm64_const_caps_ready",
+        "cpu_hwcap_keys",
+        "cpu_hwcaps",
+        "cpu_number",
+        "cpumask_next",
+        "kvfree",
+        "memcmp",
+        "memcpy",
+        "memset",
+        "module_put",
+        "net_ratelimit",
+        "nf_register_net_hooks",
+        "nf_register_sockopt",
+        "nf_skb_duplicated",
+        "nf_unregister_net_hooks",
+        "nf_unregister_sockopt",
+        "nr_cpu_ids",
+        "ns_capable",
+        "printk",
+        "register_pernet_subsys",
+        "skb_copy_bits",
+        "strcmp",
+        "strcpy",
+        "strncpy",
+        "unregister_pernet_subsys",
+        "vfree",
+        "vzalloc",
+        "xt_alloc_entry_offsets",
+        "xt_alloc_table_info",
+        "xt_check_entry_offsets",
+        "xt_check_match",
+        "xt_check_table_hooks",
+        "xt_check_target",
+        "xt_compat_add_offset",
+        "xt_compat_calc_jump",
+        "xt_compat_check_entry_offsets",
+        "xt_compat_flush_offsets",
+        "xt_compat_init_offsets",
+        "xt_compat_lock",
+        "xt_compat_match_from_user",
+        "xt_compat_match_offset",
+        "xt_compat_match_to_user",
+        "xt_compat_target_from_user",
+        "xt_compat_target_offset",
+        "xt_compat_target_to_user",
+        "xt_compat_unlock",
+        "xt_copy_counters_from_user",
+        "xt_counters_alloc",
+        "xt_find_jump_offset",
+        "xt_find_revision",
+        "xt_find_table_lock",
+        "xt_free_table_info",
+        "xt_match_to_user",
+        "xt_percpu_counter_alloc",
+        "xt_percpu_counter_free",
+        "xt_proto_fini",
+        "xt_proto_init",
+        "xt_recseq",
+        "xt_register_matches",
+        "xt_register_table",
+        "xt_register_targets",
+        "xt_replace_table",
+        "xt_request_find_match",
+        "xt_request_find_table_lock",
+        "xt_request_find_target",
+        "xt_table_unlock",
+        "xt_target_to_user",
+        "xt_tee_enabled",
+        "xt_unregister_matches",
+        "xt_unregister_table",
+        "xt_unregister_targets"
+      ],
+      "exports": {
+        "ipt_do_table": {
+          "section": ".text",
+          "section-offset": 6428,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "ipt_register_table": {
+          "section": ".text",
+          "section-offset": 8564,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "ipt_unregister_table": {
+          "section": ".text",
+          "section-offset": 632,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "ipt_alloc_initial_table": {
+          "section": ".text",
+          "section-offset": 2436,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        }
+      },
+      "depends": [
+        "x_tables"
+      ]
+    },
+    "nf_conntrack.ko": {
+      "sha256": "45c67f85136aae9f68f8f3129178f4c199f20b90cdd2befdd7be464babbe5f05",
+      "bytes": 150424,
+      "vermagic": [
+        "5.4.238 SMP mod_unload aarch64"
+      ],
+      "imports": [
+        "__alloc_percpu",
+        "__arch_copy_to_user",
+        "__cpu_possible_mask",
+        "__do_once_done",
+        "__do_once_start",
+        "__ipv6_addr_type",
+        "__krealloc",
+        "__local_bh_enable_ip",
+        "__nla_parse",
+        "__per_cpu_offset",
+        "__request_module",
+        "__siphash_unaligned",
+        "__stack_chk_fail",
+        "__warn_printk",
+        "_cond_resched",
+        "_totalram_pages",
+        "add_timer",
+        "arm64_const_caps_ready",
+        "call_rcu",
+        "cancel_delayed_work_sync",
+        "cpu_hwcap_keys",
+        "cpu_hwcaps",
+        "cpu_number",
+        "cpumask_next",
+        "del_timer",
+        "delayed_work_timer_fn",
+        "dev_get_by_name",
+        "down_read",
+        "dst_release",
+        "free_percpu",
+        "get_random_bytes",
+        "hwnat_magic_tag_set_zero",
+        "in4_pton",
+        "in6_pton",
+        "inet_proto_csum_replace4",
+        "init_net",
+        "init_timer_key",
+        "init_user_ns",
+        "ip_ct_attach",
+        "ip_route_output_flow",
+        "ipv6_skip_exthdr",
+        "ipv6_stub",
+        "jiffies",
+        "kfree",
+        "kfree_call_rcu",
+        "kmalloc_caches",
+        "kmem_cache_alloc",
+        "kmem_cache_create",
+        "kmem_cache_destroy",
+        "kmem_cache_free",
+        "kmemdup",
+        "kstrtouint",
+        "ktime_get_with_offset",
+        "kvfree",
+        "kvmalloc_node",
+        "lock_sock_nested",
+        "make_kgid",
+        "make_kuid",
+        "memcmp",
+        "memcpy",
+        "memset",
+        "mod_delayed_work_on",
+        "module_put",
+        "mutex_lock",
+        "mutex_unlock",
+        "neigh_destroy",
+        "net_namespace_list",
+        "net_ns_barrier",
+        "net_ratelimit",
+        "net_rwsem",
+        "nf_checksum",
+        "nf_checksum_partial",
+        "nf_conntrack_destroy",
+        "nf_ct_hook",
+        "nf_ct_zone_dflt",
+        "nf_defrag_ipv4_enable",
+        "nf_defrag_ipv6_enable",
+        "nf_ip6_checksum",
+        "nf_ip_checksum",
+        "nf_log_packet",
+        "nf_nat_hook",
+        "nf_queue_nf_hook_drop",
+        "nf_register_net_hooks",
+        "nf_register_sockopt",
+        "nf_unregister_net_hooks",
+        "nf_unregister_sockopt",
+        "nla_policy_len",
+        "nla_put",
+        "nr_cpu_ids",
+        "param_get_uint",
+        "param_ops_bool",
+        "param_ops_uint",
+        "param_set_uint",
+        "ppe_get_conn_stats",
+        "printk",
+        "proc_create_net_data",
+        "proc_create_net_data_write",
+        "proc_dointvec",
+        "proc_dointvec_jiffies",
+        "proc_dointvec_minmax",
+        "proc_set_user",
+        "queue_delayed_work_on",
+        "queued_spin_lock_slowpath",
+        "rcu_barrier",
+        "refcount_warn_saturate",
+        "register_net_sysctl",
+        "register_pernet_subsys",
+        "release_sock",
+        "remove_proc_entry",
+        "schedule",
+        "seq_printf",
+        "seq_putc",
+        "seq_puts",
+        "siphash_4u64",
+        "skb_copy_bits",
+        "skb_ensure_writable",
+        "snprintf",
+        "strcmp",
+        "strlen",
+        "strnchr",
+        "synchronize_net",
+        "synchronize_rcu",
+        "sysctl_vals",
+        "system_power_efficient_wq",
+        "system_wq",
+        "try_module_get",
+        "unregister_net_sysctl_table",
+        "unregister_pernet_subsys",
+        "up_read"
+      ],
+      "exports": {
+        "nf_ct_ext_add": {
+          "section": ".text",
+          "section-offset": 39948,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_ext_destroy": {
+          "section": ".text",
+          "section-offset": 39864,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "__nf_conntrack_confirm": {
+          "section": ".text",
+          "section-offset": 4908,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "__nf_conntrack_helper_find": {
+          "section": ".text",
+          "section-offset": 24448,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "__nf_ct_expect_find": {
+          "section": ".text",
+          "section-offset": 20488,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "__nf_ct_refresh_acct": {
+          "section": ".text",
+          "section-offset": 1120,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "__nf_ct_try_assign_helper": {
+          "section": ".text",
+          "section-offset": 27620,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "convert_tuple": {
+          "section": ".text",
+          "section-offset": 14396,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "get_mac_address_ipv4": {
+          "section": ".text",
+          "section-offset": 16828,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "get_mac_address_ipv6": {
+          "section": ".text",
+          "section-offset": 17504,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_confirm": {
+          "section": ".text",
+          "section-offset": 29468,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_alloc": {
+          "section": ".text",
+          "section-offset": 10416,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_alter_reply": {
+          "section": ".text",
+          "section-offset": 4168,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_eventmask_report": {
+          "section": ".text",
+          "section-offset": 44264,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_expect_lock": {
+          "section": ".data..cacheline_aligned",
+          "section-offset": 0,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_find_get": {
+          "section": ".text",
+          "section-offset": 7868,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_free": {
+          "section": ".text",
+          "section-offset": 3968,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_hash": {
+          "section": ".data..read_mostly",
+          "section-offset": 0,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_hash_check_insert": {
+          "section": ".text",
+          "section-offset": 3524,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_helper_put": {
+          "section": ".text",
+          "section-offset": 26800,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_helper_register": {
+          "section": ".text",
+          "section-offset": 25544,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_helper_try_module_get": {
+          "section": ".text",
+          "section-offset": 26384,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_helper_unregister": {
+          "section": ".text",
+          "section-offset": 25224,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_helpers_register": {
+          "section": ".text",
+          "section-offset": 26044,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_helpers_unregister": {
+          "section": ".text",
+          "section-offset": 25364,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_htable_size": {
+          "section": ".data..read_mostly",
+          "section-offset": 32,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_in": {
+          "section": ".text",
+          "section-offset": 11152,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_lock": {
+          "section": ".text",
+          "section-offset": 2240,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_locks": {
+          "section": ".data..cacheline_aligned",
+          "section-offset": 64,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_max": {
+          "section": ".data..read_mostly",
+          "section-offset": 56,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_register_notifier": {
+          "section": ".text",
+          "section-offset": 43488,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_set_hashsize": {
+          "section": ".text",
+          "section-offset": 13180,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_tuple_taken": {
+          "section": ".text",
+          "section-offset": 8992,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_conntrack_unregister_notifier": {
+          "section": ".text",
+          "section-offset": 43680,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_alloc_hashtable": {
+          "section": ".text",
+          "section-offset": 1800,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_bridge_register": {
+          "section": ".text",
+          "section-offset": 28456,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_bridge_unregister": {
+          "section": ".text",
+          "section-offset": 28540,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_delete": {
+          "section": ".text",
+          "section-offset": 5752,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_deliver_cached_events": {
+          "section": ".text",
+          "section-offset": 44000,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_expect_alloc": {
+          "section": ".text",
+          "section-offset": 19604,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_expect_find_get": {
+          "section": ".text",
+          "section-offset": 20620,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_expect_hash": {
+          "section": ".data..read_mostly",
+          "section-offset": 96,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_expect_hsize": {
+          "section": ".data..read_mostly",
+          "section-offset": 88,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_expect_init": {
+          "section": ".text",
+          "section-offset": 19664,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_expect_iterate_destroy": {
+          "section": ".text",
+          "section-offset": 23192,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_expect_iterate_net": {
+          "section": ".text",
+          "section-offset": 23364,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_expect_put": {
+          "section": ".text",
+          "section-offset": 20984,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_expect_register_notifier": {
+          "section": ".text",
+          "section-offset": 43584,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_expect_related_report": {
+          "section": ".text",
+          "section-offset": 22072,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_expect_unregister_notifier": {
+          "section": ".text",
+          "section-offset": 43764,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_extend_register": {
+          "section": ".text",
+          "section-offset": 40220,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_extend_unregister": {
+          "section": ".text",
+          "section-offset": 40316,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_get_id": {
+          "section": ".text",
+          "section-offset": 728,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_get_tuplepr": {
+          "section": ".text",
+          "section-offset": 7348,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_gre_keymap_add": {
+          "section": ".text",
+          "section-offset": 45948,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_gre_keymap_destroy": {
+          "section": ".text",
+          "section-offset": 46200,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_helper_expectfn_find_by_name": {
+          "section": ".text",
+          "section-offset": 24692,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_helper_expectfn_find_by_symbol": {
+          "section": ".text",
+          "section-offset": 24396,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_helper_expectfn_register": {
+          "section": ".text",
+          "section-offset": 26916,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_helper_expectfn_unregister": {
+          "section": ".text",
+          "section-offset": 27176,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_helper_ext_add": {
+          "section": ".text",
+          "section-offset": 25024,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_helper_hash": {
+          "section": ".data..read_mostly",
+          "section-offset": 112,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_helper_hsize": {
+          "section": ".data..read_mostly",
+          "section-offset": 120,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_helper_init": {
+          "section": ".text",
+          "section-offset": 26160,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_helper_log": {
+          "section": ".text",
+          "section-offset": 27264,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_invert_tuple": {
+          "section": ".text",
+          "section-offset": 548,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_iterate_cleanup_net": {
+          "section": ".text",
+          "section-offset": 6336,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_iterate_destroy": {
+          "section": ".text",
+          "section-offset": 6400,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_kill_acct": {
+          "section": ".text",
+          "section-offset": 5972,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_l4proto_find": {
+          "section": ".text",
+          "section-offset": 28228,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_l4proto_log_invalid": {
+          "section": ".text.unlikely",
+          "section-offset": 152,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_netns_get": {
+          "section": ".text",
+          "section-offset": 31300,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_netns_put": {
+          "section": ".text",
+          "section-offset": 29392,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_port_nla_policy": {
+          "section": ".rodata",
+          "section-offset": 0,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_port_nlattr_to_tuple": {
+          "section": ".text",
+          "section-offset": 232,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_port_nlattr_tuple_size": {
+          "section": ".text",
+          "section-offset": 936,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_port_tuple_to_nlattr": {
+          "section": ".text",
+          "section-offset": 4064,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_remove_expect": {
+          "section": ".text",
+          "section-offset": 21892,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_remove_expectations": {
+          "section": ".text",
+          "section-offset": 21960,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_seq_adjust": {
+          "section": ".text",
+          "section-offset": 40948,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_seq_offset": {
+          "section": ".text",
+          "section-offset": 40764,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_seqadj_init": {
+          "section": ".text",
+          "section-offset": 40852,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_seqadj_set": {
+          "section": ".text",
+          "section-offset": 41740,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_tcp_seqadj_set": {
+          "section": ".text",
+          "section-offset": 41980,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_tmpl_alloc": {
+          "section": ".text",
+          "section-offset": 1708,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_tmpl_free": {
+          "section": ".text",
+          "section-offset": 4280,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_unconfirmed_destroy": {
+          "section": ".text",
+          "section-offset": 3148,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_unexpect_related": {
+          "section": ".text",
+          "section-offset": 22028,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_unlink_expect_report": {
+          "section": ".text",
+          "section-offset": 21652,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_l4proto_log_invalid": {
+          "section": ".text.unlikely",
+          "section-offset": 0,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_helper_put": {
+          "section": ".text",
+          "section-offset": 24804,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_helper_register": {
+          "section": ".text",
+          "section-offset": 25060,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_helper_try_module_get": {
+          "section": ".text",
+          "section-offset": 24848,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_helper_unregister": {
+          "section": ".text",
+          "section-offset": 25144,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "print_tuple": {
+          "section": ".text",
+          "section-offset": 14072,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        }
+      },
+      "depends": [
+        "nf_defrag_ipv6,nf_defrag_ipv4"
+      ]
+    },
+    "nf_conntrack_netlink.ko": {
+      "sha256": "ac2784884be71bdb6ab25717e875e0dcb0051de9ea71e760987cf051b81ca658",
+      "bytes": 41320,
+      "vermagic": [
+        "5.4.238 SMP mod_unload aarch64"
+      ],
+      "imports": [
+        "__alloc_skb",
+        "__cpu_possible_mask",
+        "__do_once_done",
+        "__do_once_start",
+        "__local_bh_enable_ip",
+        "__netlink_dump_start",
+        "__nf_conntrack_helper_find",
+        "__nf_ct_expect_find",
+        "__nf_ct_try_assign_helper",
+        "__nla_parse",
+        "__nla_validate",
+        "__nlmsg_put",
+        "__per_cpu_offset",
+        "__request_module",
+        "__siphash_unaligned",
+        "__stack_chk_fail",
+        "add_timer",
+        "arm64_const_caps_ready",
+        "convert_tuple",
+        "cpu_hwcap_keys",
+        "del_timer",
+        "get_random_bytes",
+        "jiffies",
+        "kfree",
+        "kfree_skb",
+        "kmalloc_caches",
+        "kmem_cache_alloc",
+        "netlink_unicast",
+        "nf_conntrack_alloc",
+        "nf_conntrack_destroy",
+        "nf_conntrack_eventmask_report",
+        "nf_conntrack_expect_lock",
+        "nf_conntrack_find_get",
+        "nf_conntrack_free",
+        "nf_conntrack_hash",
+        "nf_conntrack_hash_check_insert",
+        "nf_conntrack_htable_size",
+        "nf_conntrack_lock",
+        "nf_conntrack_locks",
+        "nf_conntrack_max",
+        "nf_conntrack_register_notifier",
+        "nf_conntrack_unregister_notifier",
+        "nf_ct_delete",
+        "nf_ct_expect_alloc",
+        "nf_ct_expect_find_get",
+        "nf_ct_expect_hash",
+        "nf_ct_expect_hsize",
+        "nf_ct_expect_iterate_net",
+        "nf_ct_expect_put",
+        "nf_ct_expect_register_notifier",
+        "nf_ct_expect_related_report",
+        "nf_ct_expect_unregister_notifier",
+        "nf_ct_ext_add",
+        "nf_ct_get_id",
+        "nf_ct_helper_expectfn_find_by_name",
+        "nf_ct_helper_expectfn_find_by_symbol",
+        "nf_ct_helper_ext_add",
+        "nf_ct_iterate_cleanup_net",
+        "nf_ct_l4proto_find",
+        "nf_ct_remove_expectations",
+        "nf_ct_unlink_expect_report",
+        "nf_nat_hook",
+        "nfnetlink_has_listeners",
+        "nfnetlink_send",
+        "nfnetlink_set_err",
+        "nfnetlink_subsys_register",
+        "nfnetlink_subsys_unregister",
+        "nfnl_lock",
+        "nfnl_unlock",
+        "nla_memcpy",
+        "nla_policy_len",
+        "nla_put",
+        "nla_put_64bit",
+        "nr_cpu_ids",
+        "ppe_get_conn_stats",
+        "printk",
+        "queued_spin_lock_slowpath",
+        "refcount_warn_saturate",
+        "register_pernet_subsys",
+        "siphash_4u64",
+        "skb_trim",
+        "strcmp",
+        "strlen",
+        "synchronize_rcu",
+        "unregister_pernet_subsys"
+      ],
+      "exports": {},
+      "depends": [
+        "nfnetlink,nf_conntrack"
+      ]
+    },
+    "nf_defrag_ipv4.ko": {
+      "sha256": "7481aef7d663f6a34c5a81a9ab42081c2a60160236fcd80086c62c3ba9de1785",
+      "bytes": 5736,
+      "vermagic": [
+        "5.4.238 SMP mod_unload aarch64"
+      ],
+      "imports": [
+        "__local_bh_enable_ip",
+        "ip_defrag",
+        "mutex_lock",
+        "mutex_unlock",
+        "nf_register_net_hooks",
+        "nf_unregister_net_hooks",
+        "register_pernet_subsys",
+        "unregister_pernet_subsys"
+      ],
+      "exports": {
+        "nf_defrag_ipv4_enable": {
+          "section": ".text",
+          "section-offset": 0,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        }
+      },
+      "depends": [
+        ""
+      ]
+    },
+    "nf_defrag_ipv6.ko": {
+      "sha256": "3afd719e290cc4bc4049ecdafe15482006021c1be91a42a1184be0542c15116f",
+      "bytes": 15552,
+      "vermagic": [
+        "5.4.238 SMP mod_unload aarch64"
+      ],
+      "imports": [
+        "__local_bh_enable_ip",
+        "__pskb_pull_tail",
+        "__stack_chk_fail",
+        "arm64_const_caps_ready",
+        "cpu_hwcap_keys",
+        "csum_partial",
+        "dev_get_by_index_rcu",
+        "dst_release",
+        "fqdir_exit",
+        "fqdir_init",
+        "icmp6_send",
+        "inet_frag_destroy",
+        "inet_frag_find",
+        "inet_frag_kill",
+        "inet_frag_pull_head",
+        "inet_frag_queue_insert",
+        "inet_frag_reasm_finish",
+        "inet_frag_reasm_prepare",
+        "inet_frags_fini",
+        "inet_frags_init",
+        "init_net",
+        "ip_frag_ecn_table",
+        "ipv6_ext_hdr",
+        "kfree",
+        "kfree_skb",
+        "kmemdup",
+        "memcmp",
+        "memmove",
+        "mutex_lock",
+        "mutex_unlock",
+        "nf_register_net_hooks",
+        "nf_unregister_net_hooks",
+        "printk",
+        "proc_dointvec_jiffies",
+        "proc_doulongvec_minmax",
+        "pskb_trim_rcsum_slow",
+        "queued_spin_lock_slowpath",
+        "refcount_warn_saturate",
+        "register_net_sysctl",
+        "register_pernet_subsys",
+        "skb_copy_bits",
+        "unregister_net_sysctl_table",
+        "unregister_pernet_subsys"
+      ],
+      "exports": {
+        "nf_ct_frag6_gather": {
+          "section": ".text",
+          "section-offset": 1784,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_defrag_ipv6_enable": {
+          "section": ".text",
+          "section-offset": 0,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        }
+      },
+      "depends": [
+        ""
+      ]
+    },
+    "nf_nat.ko": {
+      "sha256": "4cb35fc6c590911b6cbe1b0598ec254f02c37e4ce91867444f566f7b0a667507",
+      "bytes": 42608,
+      "vermagic": [
+        "5.4.238 SMP mod_unload aarch64"
+      ],
+      "imports": [
+        "__do_once_done",
+        "__do_once_start",
+        "__local_bh_enable_ip",
+        "__nla_parse",
+        "__put_net",
+        "__stack_chk_fail",
+        "__xfrm_decode_session",
+        "arm64_const_caps_ready",
+        "cpu_hwcap_keys",
+        "csum_ipv6_magic",
+        "csum_tcpudp_nofold",
+        "dst_release",
+        "get_random_bytes",
+        "inet_proto_csum_replace16",
+        "inet_proto_csum_replace4",
+        "inet_select_addr",
+        "ip6_route_me_harder",
+        "ip_route_me_harder",
+        "ip_send_check",
+        "ipv6_dev_get_saddr",
+        "ipv6_skip_exthdr",
+        "kfree",
+        "kfree_call_rcu",
+        "kmalloc_caches",
+        "kmem_cache_alloc",
+        "kmemdup",
+        "kvfree",
+        "memcmp",
+        "memcpy",
+        "memmove",
+        "module_put",
+        "mutex_lock",
+        "mutex_unlock",
+        "nf_conntrack_alter_reply",
+        "nf_conntrack_htable_size",
+        "nf_conntrack_tuple_taken",
+        "nf_ct_alloc_hashtable",
+        "nf_ct_ext_add",
+        "nf_ct_extend_register",
+        "nf_ct_extend_unregister",
+        "nf_ct_helper_expectfn_register",
+        "nf_ct_helper_expectfn_unregister",
+        "nf_ct_invert_tuple",
+        "nf_ct_iterate_cleanup_net",
+        "nf_ct_iterate_destroy",
+        "nf_ct_kill_acct",
+        "nf_ct_seqadj_set",
+        "nf_hook_entries_delete_raw",
+        "nf_hook_entries_insert_raw",
+        "nf_ip6_checksum",
+        "nf_ip_checksum",
+        "nf_nat_hook",
+        "nf_register_net_hooks",
+        "nf_unregister_net_hooks",
+        "nla_memcpy",
+        "prandom_u32",
+        "printk",
+        "pskb_expand_head",
+        "queue_work_on",
+        "queued_read_lock_slowpath",
+        "queued_spin_lock_slowpath",
+        "refcount_warn_saturate",
+        "register_inet6addr_notifier",
+        "register_inetaddr_notifier",
+        "register_netdevice_notifier",
+        "register_pernet_subsys",
+        "skb_checksum",
+        "skb_ensure_writable",
+        "skb_put",
+        "synchronize_net",
+        "system_wq",
+        "try_module_get",
+        "unregister_inet6addr_notifier",
+        "unregister_inetaddr_notifier",
+        "unregister_netdevice_notifier",
+        "unregister_pernet_subsys",
+        "xfrm_lookup"
+      ],
+      "exports": {
+        "__nf_nat_mangle_tcp_packet": {
+          "section": ".text",
+          "section-offset": 11372,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_follow_master": {
+          "section": ".text",
+          "section-offset": 11052,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_mangle_udp_packet": {
+          "section": ".text",
+          "section-offset": 11684,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_setup_info": {
+          "section": ".text",
+          "section-offset": 2828,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "nf_xfrm_me_harder": {
+          "section": ".text",
+          "section-offset": 1336,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "nf_ct_nat_ext_add": {
+          "section": ".text",
+          "section-offset": 1876,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_alloc_null_binding": {
+          "section": ".text",
+          "section-offset": 4764,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_icmp_reply_translation": {
+          "section": ".text",
+          "section-offset": 9040,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_icmpv6_reply_translation": {
+          "section": ".text",
+          "section-offset": 7456,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_inet_fn": {
+          "section": ".text",
+          "section-offset": 4976,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_ipv4_register_fn": {
+          "section": ".text",
+          "section-offset": 6472,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_ipv4_unregister_fn": {
+          "section": ".text",
+          "section-offset": 6556,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_ipv6_register_fn": {
+          "section": ".text",
+          "section-offset": 6512,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_ipv6_unregister_fn": {
+          "section": ".text",
+          "section-offset": 6588,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_masquerade_inet_register_notifiers": {
+          "section": ".text",
+          "section-offset": 13216,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_masquerade_inet_unregister_notifiers": {
+          "section": ".text",
+          "section-offset": 13408,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_masquerade_ipv4": {
+          "section": ".text",
+          "section-offset": 12656,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_masquerade_ipv6": {
+          "section": ".text",
+          "section-offset": 12968,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_packet": {
+          "section": ".text",
+          "section-offset": 516,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_redirect_ipv4": {
+          "section": ".text",
+          "section-offset": 11992,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_nat_redirect_ipv6": {
+          "section": ".text",
+          "section-offset": 12216,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        }
+      },
+      "depends": [
+        "nf_conntrack"
+      ]
+    },
+    "nf_reject_ipv4.ko": {
+      "sha256": "b4bbb4287d19cdab0dd5916ad72794e25d037dbad7655fd53df32a9f0e2784f1",
+      "bytes": 6048,
+      "vermagic": [
+        "5.4.238 SMP mod_unload aarch64"
+      ],
+      "imports": [
+        "__alloc_skb",
+        "__icmp_send",
+        "csum_tcpudp_nofold",
+        "dev_queue_xmit",
+        "ip_local_out",
+        "ip_route_me_harder",
+        "ip_send_check",
+        "kfree_skb",
+        "nf_ct_attach",
+        "nf_ip_checksum",
+        "skb_copy_bits",
+        "skb_put"
+      ],
+      "exports": {
+        "nf_reject_ip_tcphdr_get": {
+          "section": ".text",
+          "section-offset": 356,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_reject_ip_tcphdr_put": {
+          "section": ".text",
+          "section-offset": 560,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_reject_iphdr_put": {
+          "section": ".text",
+          "section-offset": 0,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_send_reset": {
+          "section": ".text",
+          "section-offset": 868,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_send_unreach": {
+          "section": ".text",
+          "section-offset": 128,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        }
+      },
+      "depends": [
+        ""
+      ]
+    },
+    "nf_reject_ipv6.ko": {
+      "sha256": "8a03d0b9b014b7dd4041ccc5b432b5bb3075eead594934709b08d800703f2358",
+      "bytes": 6736,
+      "vermagic": [
+        "5.4.238 SMP mod_unload aarch64"
+      ],
+      "imports": [
+        "__alloc_skb",
+        "__ipv6_addr_type",
+        "__stack_chk_fail",
+        "csum_ipv6_magic",
+        "csum_partial",
+        "dev_queue_xmit",
+        "dst_release",
+        "icmp6_send",
+        "ip6_dst_hoplimit",
+        "ip6_local_out",
+        "ip6_route_output_flags",
+        "ipv6_skip_exthdr",
+        "kfree_skb",
+        "nf_ct_attach",
+        "nf_ip6_checksum",
+        "skb_copy_bits",
+        "skb_put",
+        "xfrm_lookup"
+      ],
+      "exports": {
+        "nf_reject_ip6_tcphdr_get": {
+          "section": ".text",
+          "section-offset": 436,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_reject_ip6_tcphdr_put": {
+          "section": ".text",
+          "section-offset": 688,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_reject_ip6hdr_put": {
+          "section": ".text",
+          "section-offset": 0,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_send_reset6": {
+          "section": ".text",
+          "section-offset": 948,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nf_send_unreach6": {
+          "section": ".text",
+          "section-offset": 124,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        }
+      },
+      "depends": [
+        ""
+      ]
+    },
+    "nfnetlink.ko": {
+      "sha256": "996ac19a546a16c75c66624cbeae1d371e852137efb4c2d295ef19eab15f4121",
+      "bytes": 13312,
+      "vermagic": [
+        "5.4.238 SMP mod_unload aarch64"
+      ],
+      "imports": [
+        "__mutex_init",
+        "__netlink_kernel_create",
+        "__nla_parse",
+        "__request_module",
+        "__stack_chk_fail",
+        "kfree",
+        "kfree_skb",
+        "kmalloc_caches",
+        "kmem_cache_alloc",
+        "module_put",
+        "mutex_lock",
+        "mutex_unlock",
+        "netlink_ack",
+        "netlink_has_listeners",
+        "netlink_kernel_release",
+        "netlink_net_capable",
+        "netlink_rcv_skb",
+        "netlink_set_err",
+        "netlink_unicast",
+        "nlmsg_notify",
+        "register_pernet_subsys",
+        "skb_clone",
+        "skb_pull",
+        "synchronize_net",
+        "synchronize_rcu",
+        "try_module_get",
+        "unregister_pernet_subsys"
+      ],
+      "exports": {
+        "nfnetlink_has_listeners": {
+          "section": ".text",
+          "section-offset": 176,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nfnetlink_send": {
+          "section": ".text",
+          "section-offset": 200,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nfnetlink_set_err": {
+          "section": ".text",
+          "section-offset": 232,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nfnetlink_subsys_register": {
+          "section": ".text",
+          "section-offset": 412,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nfnetlink_subsys_unregister": {
+          "section": ".text",
+          "section-offset": 80,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nfnetlink_unicast": {
+          "section": ".text",
+          "section-offset": 256,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nfnl_lock": {
+          "section": ".text",
+          "section-offset": 0,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "nfnl_unlock": {
+          "section": ".text",
+          "section-offset": 40,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        }
+      },
+      "depends": [
+        ""
+      ]
+    },
+    "x_tables.ko": {
+      "sha256": "655e103b245ce367a91ce90957bd94113ee05aabfd06cf87760874ff487672c3",
+      "bytes": 48256,
+      "vermagic": [
+        "5.4.238 SMP mod_unload aarch64"
+      ],
+      "imports": [
+        "PDE_DATA",
+        "___ratelimit",
+        "__alloc_percpu",
+        "__arch_clear_user",
+        "__arch_copy_from_user",
+        "__arch_copy_to_user",
+        "__check_object_size",
+        "__cpu_possible_mask",
+        "__kmalloc",
+        "__local_bh_enable_ip",
+        "__mutex_init",
+        "__per_cpu_offset",
+        "__request_module",
+        "__stack_chk_fail",
+        "__sw_hweight32",
+        "__warn_printk",
+        "_cond_resched",
+        "arm64_const_caps_ready",
+        "audit_enabled",
+        "audit_log",
+        "cpu_hwcap_keys",
+        "cpu_hwcaps",
+        "cpumask_next",
+        "free_percpu",
+        "init_net",
+        "kfree",
+        "kmemdup",
+        "kvfree",
+        "kvmalloc_node",
+        "make_kgid",
+        "make_kuid",
+        "memcpy",
+        "memset",
+        "module_put",
+        "mutex_is_locked",
+        "mutex_lock",
+        "mutex_unlock",
+        "nr_cpu_ids",
+        "printk",
+        "proc_create_net_data",
+        "proc_create_seq_private",
+        "proc_set_user",
+        "register_pernet_subsys",
+        "remove_proc_entry",
+        "seq_list_next",
+        "seq_list_start",
+        "seq_printf",
+        "snprintf",
+        "strchr",
+        "strcmp",
+        "strlcat",
+        "strlcpy",
+        "strlen",
+        "strncpy",
+        "strnlen",
+        "try_module_get",
+        "unregister_pernet_subsys",
+        "vfree",
+        "vmalloc",
+        "vzalloc"
+      ],
+      "exports": {
+        "xt_alloc_entry_offsets": {
+          "section": ".text",
+          "section-offset": 10316,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "xt_alloc_table_info": {
+          "section": ".text",
+          "section-offset": 10368,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "xt_check_entry_offsets": {
+          "section": ".text",
+          "section-offset": 6596,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "xt_check_proc_name": {
+          "section": ".text",
+          "section-offset": 1496,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "xt_check_table_hooks": {
+          "section": ".text",
+          "section-offset": 1640,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "xt_compat_check_entry_offsets": {
+          "section": ".text",
+          "section-offset": 11952,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "xt_compat_init_offsets": {
+          "section": ".text",
+          "section-offset": 2176,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "xt_counters_alloc": {
+          "section": ".text",
+          "section-offset": 3364,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "xt_find_jump_offset": {
+          "section": ".text",
+          "section-offset": 332,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "xt_find_match": {
+          "section": ".text",
+          "section-offset": 5064,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "xt_free_table_info": {
+          "section": ".text",
+          "section-offset": 3240,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "xt_register_match": {
+          "section": ".text",
+          "section-offset": 632,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "xt_register_matches": {
+          "section": ".text",
+          "section-offset": 10912,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "xt_register_target": {
+          "section": ".text",
+          "section-offset": 532,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "xt_register_targets": {
+          "section": ".text",
+          "section-offset": 10632,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "xt_unregister_match": {
+          "section": ".text",
+          "section-offset": 10744,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "xt_unregister_matches": {
+          "section": ".text",
+          "section-offset": 10852,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "xt_unregister_target": {
+          "section": ".text",
+          "section-offset": 10464,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "xt_unregister_targets": {
+          "section": ".text",
+          "section-offset": 10572,
+          "namespace": "",
+          "GPL-only": false,
+          "native-relocations-checked": 2
+        },
+        "xt_check_match": {
+          "section": ".text",
+          "section-offset": 7612,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_check_target": {
+          "section": ".text",
+          "section-offset": 7024,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_compat_add_offset": {
+          "section": ".text",
+          "section-offset": 1896,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_compat_calc_jump": {
+          "section": ".text",
+          "section-offset": 160,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_compat_flush_offsets": {
+          "section": ".text",
+          "section-offset": 2076,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_compat_lock": {
+          "section": ".text",
+          "section-offset": 488,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_compat_match_from_user": {
+          "section": ".text",
+          "section-offset": 2728,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_compat_match_offset": {
+          "section": ".text",
+          "section-offset": 284,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_compat_match_to_user": {
+          "section": ".text",
+          "section-offset": 9428,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_compat_target_from_user": {
+          "section": ".text",
+          "section-offset": 2984,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_compat_target_offset": {
+          "section": ".text",
+          "section-offset": 404,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_compat_target_to_user": {
+          "section": ".text",
+          "section-offset": 9644,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_compat_unlock": {
+          "section": ".text",
+          "section-offset": 772,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_copy_counters_from_user": {
+          "section": ".text",
+          "section-offset": 9992,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_data_to_user": {
+          "section": ".text",
+          "section-offset": 8768,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_find_revision": {
+          "section": ".text",
+          "section-offset": 1296,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_find_table_lock": {
+          "section": ".text",
+          "section-offset": 2356,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_hook_ops_alloc": {
+          "section": ".text",
+          "section-offset": 8240,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_match_to_user": {
+          "section": ".text",
+          "section-offset": 9204,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_percpu_counter_alloc": {
+          "section": ".text",
+          "section-offset": 4808,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_percpu_counter_free": {
+          "section": ".text",
+          "section-offset": 4944,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_proto_fini": {
+          "section": ".text",
+          "section-offset": 4112,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_proto_init": {
+          "section": ".text",
+          "section-offset": 3552,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_recseq": {
+          "section": ".data..percpu",
+          "section-offset": 0,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_register_table": {
+          "section": ".text",
+          "section-offset": 11528,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_replace_table": {
+          "section": ".text",
+          "section-offset": 11024,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_request_find_match": {
+          "section": ".text",
+          "section-offset": 5592,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_request_find_table_lock": {
+          "section": ".text",
+          "section-offset": 5920,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_request_find_target": {
+          "section": ".text",
+          "section-offset": 5740,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_table_unlock": {
+          "section": ".text",
+          "section-offset": 732,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_target_to_user": {
+          "section": ".text",
+          "section-offset": 9316,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_tee_enabled": {
+          "section": ".data..read_mostly",
+          "section-offset": 0,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        },
+        "xt_unregister_table": {
+          "section": ".text",
+          "section-offset": 3428,
+          "namespace": "",
+          "GPL-only": true,
+          "native-relocations-checked": 2
+        }
+      },
+      "depends": [
+        ""
+      ]
+    }
+  },
+  "unclosed-provider-imports": [],
+  "scope": "Exact stock binary dependency reference only; C structure/loader/runtime qualification not granted",
+  "hardware-accessed": false,
+  "new-module-admission": false
+}

@@ -1,0 +1,101 @@
+{
+ "error": null,
+ "observed_at": 1796002233,
+ "ok": true,
+ "provider": "mediatek-t750",
+ "value": {
+  "contract": 3,
+  "features": {
+   "acceleration": {
+    "reason": "platform service unavailable",
+    "state": "temporarily_unavailable"
+   },
+   "antenna": {
+    "state": "unsupported"
+   },
+   "at.console": {
+    "state": "supported",
+    "write": "classified"
+   },
+   "bandLock": {
+    "state": "supported"
+   },
+   "bootSlots": {
+    "reason": "platform service unavailable",
+    "state": "temporarily_unavailable"
+   },
+   "caWhitelist": {
+    "state": "supported"
+   },
+   "carriers": {
+    "state": "supported"
+   },
+   "cellLock": {
+    "readback": true,
+    "state": "supported"
+   },
+   "mode": {
+    "state": "supported"
+   },
+   "neighbours": {
+    "state": "unsupported"
+   },
+   "passthrough": {
+    "state": "unsupported"
+   },
+   "recoveryAccess": {
+    "reason": "platform service unavailable",
+    "state": "temporarily_unavailable"
+   },
+   "routerMode": {
+    "state": "unsupported"
+   },
+   "scan": {
+    "state": "supported"
+   },
+   "settingsRestore": {
+    "state": "unsupported"
+   },
+   "sim.operatorSelect": {
+    "reason": "integration_pending",
+    "state": "temporarily_unavailable"
+   },
+   "sim.pin": {
+    "reason": "integration_pending",
+    "state": "temporarily_unavailable"
+   },
+   "sms": {
+    "reason": "integration_pending",
+    "state": "temporarily_unavailable"
+   },
+   "status": {
+    "state": "supported"
+   },
+   "telemetry": {
+    "state": "unsupported"
+   },
+   "tlsLifecycle": {
+    "state": "unsupported"
+   }
+  },
+  "measurements": {
+   "LTE": {
+    "rsrp": "supported",
+    "rsrq": "supported",
+    "rx_paths": "supported",
+    "scheduling": "supported",
+    "sinr": "supported"
+   },
+   "NR_SA": {
+    "rsrp": "supported",
+    "rsrq": "supported",
+    "rx_paths": "supported",
+    "scheduling": "supported",
+    "sinr": "supported"
+   }
+  },
+  "model": "MediaTek T750 (Quectel SDK)",
+  "provider": "mediatek-t750"
+ },
+ "version": 3
+}

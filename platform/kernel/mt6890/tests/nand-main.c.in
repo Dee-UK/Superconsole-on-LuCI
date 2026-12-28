@@ -1,0 +1,35 @@
+
+#define CHECK(v) do {checks++;if(!(v)){fprintf(stderr,"scope failure line%d: %s\n",__LINE__,#v);return 1;}}while(0)
+int main(void){
+ const u64 first=0x229c0000ULL,end=0x22a00000ULL;
+ int checks=0,allowed_write=0,allowed_erase=0;
+ reset_fixture();
+ for(u64 off=0;off<state.info.total_size;off+=262144){
+  fresh();int r=nandx_write(data[0],NULL,off,4096);
+  if(off==first){CHECK(r==0&&backend==1);allowed_write++;}
+  else CHECK(r==-EROFS&&backend==0);
+  fresh();r=nandx_erase(off,262144);
+  if(off==first){CHECK(r==0&&backend==1);allowed_erase++;}
+  else CHECK(r==-EROFS&&backend==0);
+ }
+ CHECK(allowed_write==1&&allowed_erase==1);
+ u64 starts[]={0,first-1,end,UINT64_MAX};
+ for(int i=0;i<4;i++){fresh();CHECK(nandx_write(data[0],NULL,starts[i],1)==-EROFS&&backend==0);}
+ fresh();CHECK(nandx_write(data[0],NULL,first,0)==-EINVAL&&backend==0);
+ fresh();CHECK(nandx_write(data[0],NULL,first,262144)==0&&backend==1);
+ fresh();CHECK(nandx_write(data[0],NULL,first,262145)==-EROFS&&backend==0);
+ fresh();CHECK(nandx_write(data[0],NULL,end-1,2)==-EROFS&&backend==0);
+ fresh();CHECK(nandx_write(data[0],NULL,end-1,1)==0&&backend==1);
+ fresh();CHECK(nandx_erase(first+4096,4096)==-EROFS&&backend==0);
+ fresh();CHECK(nandx_erase(first,4096)==-EROFS&&backend==0);
+ fresh();CHECK(nandx_write(NULL,NULL,first,4096)==-EINVAL&&backend==0);
+ fresh();CHECK(nandx_write(NULL,fdm[0],first,63)==-EINVAL&&backend==0);
+ for(int i=0;i<3;i++){
+  fresh();if(i==0)state.ecc_en=false;if(i==1)state.multi_en=true;if(i==2)state.min_write_pages=2;
+  CHECK(nandx_write(data[0],NULL,first,4096)==-EOPNOTSUPP&&backend==0);
+  CHECK(nandx_erase(first,262144)==-EOPNOTSUPP&&backend==0);
+ }
+ g_nandx=NULL;CHECK(nandx_write_raw_pages(NULL,UINT64_MAX,SIZE_MAX)==-EROFS);
+ printf("{\"checks\":%d,\"NAND_blocks_examined\":4096,\"allowed_blocks\":1,\"failures\":0}\n",checks);
+ return 0;
+}

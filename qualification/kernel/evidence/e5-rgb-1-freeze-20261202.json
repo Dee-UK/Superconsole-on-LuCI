@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "observed-date": "2026-12-02",
+  "cohort-id": "e5-6.12.112-sc-rgb.1",
+  "source-cohort": "e5-6.12.112-sc-rgb-native.1",
+  "original-job": "e5-250ma-native-rgb-kernel-20261202t140130z-e477",
+  "baseline-cohort": "e5-6.12.112-sc-combined.6",
+  "preserved-native-artifacts": [
+    "boot-success-source.json",
+    "bootstrap.json",
+    "cellular-rx-regression.json",
+    "cellular-rx-source.json",
+    "cooling-binding-model.json",
+    "cooling-failsafe-source.json",
+    "cooling-fault-floor-model.json",
+    "cooling-resume-model.json",
+    "dsa-dt.json",
+    "modules.order",
+    "modules.tar.gz",
+    "sspm-source.json"
+  ],
+  "module-count": 58,
+  "CRC-imports": 3247,
+  "compiler-warnings": {
+    "schema": 1,
+    "profile": "e5-250ma-swconfig",
+    "observed-warning-count": 442,
+    "observed-signature-count": 432,
+    "new-or-increased": [],
+    "removed-or-decreased": [
+      {
+        "path": "drivers/misc/mediatek/eccci/fsm/ccci_fsm_ioctl.c",
+        "message": "suggest braces around empty body in an 'else' statement [-Wempty-body]",
+        "source-origin": "pinned MT6890 BSP overlay",
+        "classification": "inherited diagnostic; remediation tracked separately",
+        "warning-option": "-Wempty-body",
+        "source-review": "CCCI_IOC_DL_TRAFFIC_CONTROL currently no-op, returns success and does not propagate copy fault. Not a supported queue-control capability; B-KRN-02 UAPI gap.",
+        "count": 1
+      }
+    ],
+    "passed": true,
+    "scope": "compiler diagnostics only; inherited warnings are not correctness acceptance"
+  },
+  "sha256": "e9d376f9801546d914ebc5770b5e12f444c7b95302df142b41ad58796f8ed92c",
+  "bytes": 22261760,
+  "release-artifacts": 91,
+  "software-assembly-admitted": true,
+  "OpenWrt-consumer-findings": [],
+  "second-full-build-performed": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "frozen-existing-E5-cohorts-changed": false,
+  "WED-resumed": false,
+  "baseline-comparison": {
+    "baseline-cohort": "e5-6.12.112-sc-combined.6",
+    "module-count": 58,
+    "all-module-payloads-byte-identical": true,
+    "config-changes": {
+      "CONFIG_LEDS_CLASS_MULTICOLOR": [
+        "n",
+        "y"
+      ],
+      "CONFIG_LEDS_SPI_RGB_CHAIN": [
+        "n",
+        "y"
+      ]
+    },
+    "preserved-native-receipts": {
+      "bootstrap.json": true,
+      "dsa-dt.json": true,
+      "cooling-failsafe-source.json": true,
+      "cooling-resume-model.json": true,
+      "cooling-fault-floor-model.json": true,
+      "cooling-binding-model.json": true,
+      "cellular-rx-source.json": true,
+      "cellular-rx-regression.json": true,
+      "sspm-source.json": true,
+      "boot-success-source.json": true
+    },
+    "all-prior-11974-exported-symbol-rows-exact": true,
+    "five-native-multicolor-exports-added": true,
+    "actual-final-DT-only-SPI-consumer-and27-children-changed": true,
+    "reserved-memory-byte-identical": true
+  },
+  "canonical-NAS-verification": {
+    "CAS": "e5-6.12.112-sc-rgb.1",
+    "sha256": "e9d376f9801546d914ebc5770b5e12f444c7b95302df142b41ad58796f8ed92c",
+    "bytes": 22261760,
+    "artifact-count": 91,
+    "all-artifacts-independently-NAS-readback": true
+  }
+}

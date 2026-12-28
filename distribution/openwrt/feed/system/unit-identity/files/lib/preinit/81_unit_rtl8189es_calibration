@@ -1,0 +1,56 @@
+# Native preinit hook (after 80_mount_root, before kmodloader autoloads modules in boot):
+# place each board's RTL8189ES per-unit calibration where the driver reads it. The driver
+# uses request_firmware_direct, which never raises the firmware hotplug event, so the
+# profile must exist before 8189es probes. Built on the unit from its own read-only factory
+# records each boot; on any doubt nothing is written and the driver refuses. Board
+# parameters: RTL8189ES_CALIBRATION in /lib/board-identity.
+#
+# The profile is per-unit data, so it is kept in RAM only: it is written under a tmpfs
+# directory and the firmware loader's custom search path (firmware_class.path, searched
+# before /lib/firmware) is pointed there. After mount_root /lib/firmware is the persistent
+# overlay, so any copy an earlier release left there is removed and none is written. If the
+# directory is not on tmpfs/ramfs, or the search path is unavailable or already names a
+# different directory, nothing is installed.
+UI_FW_RAM=${UI_FW_RAM:-/tmp/unit-firmware}
+UI_FW_PARAM=${UI_FW_PARAM:-/sys/module/firmware_class/parameters/path}
+UI_FW_LEGACY=${UI_FW_LEGACY:-/lib/firmware}
+UI_MOUNTS=${UI_MOUNTS:-/proc/mounts}
+
+# ui_fw_ram_backed DIR: the longest mount point containing DIR is tmpfs or ramfs.
+ui_fw_ram_backed() {
+	awk -v d="$1/" '{ m = ($2 == "/") ? "/" : $2 "/"
+		if (index(d, m) == 1 && length(m) > best) { best = length(m); t = $3 } }
+		END { exit !(t == "tmpfs" || t == "ramfs") }' "$UI_MOUNTS"
+}
+
+unit_rtl8189es_calibration() {
+	local e cur msg=
+	. /lib/unit-identity/factory.sh
+	. /lib/unit-identity/rtl8189es.sh
+	ui_load_conf 2>/dev/null || return 0
+	[ -n "$RTL8189ES_CALIBRATION" ] || return 0
+	for e in $RTL8189ES_CALIBRATION; do
+		rm -f "$UI_FW_LEGACY/${e%%|*}"
+	done
+	mkdir -p "$UI_FW_RAM"
+	if ! ui_fw_ram_backed "$UI_FW_RAM"; then
+		msg="$UI_FW_RAM is not RAM-backed"
+	elif [ ! -w "$UI_FW_PARAM" ]; then
+		msg="firmware search path parameter unavailable"
+	else
+		cur=$(cat "$UI_FW_PARAM" 2>/dev/null)
+		[ -z "$cur" ] || [ "$cur" = "$UI_FW_RAM" ] || msg="firmware search path already set to another directory"
+	fi
+	if [ -n "$msg" ]; then
+		for e in $RTL8189ES_CALIBRATION; do
+			mkdir -p "${UI_CAL_STATUS:-/tmp/unit-calibration}"
+			echo "refused: $msg" > "${UI_CAL_STATUS:-/tmp/unit-calibration}/$(basename "${e%%|*}").state"
+		done
+		if [ -n "$UNIT_IDENTITY_DRY_RUN" ]; then echo "log: calibration refused: $msg" >&2
+		else echo "unit-identity: calibration refused: $msg" > /dev/kmsg 2>/dev/null; fi
+		return 0
+	fi
+	ui_rtl8189es_install "$UI_FW_RAM"
+	printf '%s' "$UI_FW_RAM" > "$UI_FW_PARAM"
+}
+boot_hook_add preinit_main unit_rtl8189es_calibration

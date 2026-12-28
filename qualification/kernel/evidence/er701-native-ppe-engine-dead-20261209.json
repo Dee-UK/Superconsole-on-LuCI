@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: native PPE engine found dead after about 18 h of hardware forwarding, with no hardware fault recorded",
+ "recorded": "2026-12-09",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "kernel": "local diagnostic 6.18.44-sc-mt6990.5 from f55d2787 (native-ft-frontend-v3, native-nft-flow-engine-v3)",
+ "classification": {
+  "observed": [
+   "product-ppe-fault-look 9 Dec 11:26, uptime 64818 s: native_ppe_dead 1, quarantined 0, enabled 0, dma_safe 1, hw_faults 0, active flows 0",
+   "lifetime counters: engine_accepted 15931, engine_refused 12304, bytes_down 30774963732, bytes_up 1749408790, revokes 195, med_generation 3, med_dropped 4583, med_timeouts 0, med_faulted 0",
+   "wan up with uptime 17862 s (so it reconnected about 5 h before the read); flowtable ft present with ccmni1 and eth0, flags offload; internet up",
+   "the Hardware Offload page (02d44157) showed Fault",
+   "the kernel log ring held only the last ~13 minutes of periodic DPMAIF counters, so the moment and message of the failure were not available"
+  ],
+  "inference": [
+   "with hw_faults 0 and quarantined 0, the MIB timeout path and an unproven stop are excluded; of the remaining paths that set dead, the statistics poll is the one reachable in normal running: mtk_ppe_native_flow_stats marked the engine dead on any non-zero return, including -ENOENT, which mtk_ppe_native_hw_stats returns when an entry is no longer in the bound state or the slot is no longer in use",
+   "why an entry left the bound state is not established (hardware autonomous ageing is documented as disabled)"
+  ],
+  "not_claimed": [
+   "the exact trigger or time of the failure",
+   "that the v4 change (an unbound entry retires only that flow) prevents it; that needs a long run on the rebuilt kernel"
+  ]
+ },
+ "v4_install": {
+  "kernel": "local diagnostic 6.18.44-sc-mt6990.5 from 1201eaee (native-nft-flow-engine-v4)",
+  "observed": [
+   "vm-kernel-build 9 Dec 11:31 exit 0 with native PPE source updated (12 files); vm-trial-compare: same 33 modules as the 8 Dec v3 trial (the engine is built in)",
+   "slot-a-boot-write 9 Dec 12:08: boot_b 7511717 bytes, RAM copies and readback sha256 match the build receipt; the hash differs from the 8 Dec 17:25 v3 boot_b; rootfs_b untouched",
+   "product-ppe-fault-look 9 Dec 12:21, uptime 741 s on slot B: state active, ready 1, enabled 1, dead 0, quarantined 0, hw_faults 0, active flows 3 up and 3 down, accepted 165, refused 137, revokes 17, about 474 MB down in hardware; wan up, internet up"
+  ],
+  "not_claimed": [
+   "that the fault cannot recur; the long run is starting from this read"
+  ]
+ },
+ "v5_install": {
+  "kernel": "local diagnostic 6.18.44-sc-mt6990.5 from 830ef939 (native-nft-flow-engine-v5: refusal stages and retired counters; v4 behaviour unchanged)",
+  "observed": [
+   "12:44-13:15 vm-kernel-build exit 0; vm-trial-product1 all_pass; vm-sign all_pass; vm-trial-compare same 33 modules",
+   "slot-a-boot-write 13:22: boot_b 7513765 bytes, RAM and readback sha256 match the signed image; rootfs_b untouched",
+   "product-ppe-fault-look 13:24, uptime 69 s on slot B: state active, dead 0, quarantined 0, hw_faults 0, accepted 18, refused 2 (refused_rule 2, every other stage 0), retired 0; the eight new ethtool fields present; wan up, internet up",
+   "an earlier attempt at 12:48 signed the 12:04 v4 trial because vm-trial-product1 ran before the build finished; vm-sign now refuses a trial older than the latest kernel build or while one is running"
+  ],
+  "long_run_start": "9 Dec 13:23 (slot B boot on v5)",
+  "not_claimed": [
+   "that the 18 h engine fault cannot recur; the long run starts here"
+  ]
+ }
+}

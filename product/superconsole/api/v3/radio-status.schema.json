@@ -1,0 +1,675 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://superconsole.invalid/api/v3/radio-status.schema.json",
+ "title": "SuperConsole contract v3 radio status sample",
+ "description": "One coherent sample. Keeps apart five facts per carrier: modem configuration, modem-reported activation, RF measurements, observed scheduling and evidenced traffic contribution. None is inferred from another. Superset of contract v2 Status and of the existing MIPC-based provider replies.",
+ "type": "object",
+ "required": [
+  "observed_at",
+  "rat_mode",
+  "connection",
+  "serving",
+  "carriers",
+  "aggregation"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "observed_at": {
+   "type": "integer"
+  },
+  "rat_mode": {
+   "enum": [
+    "LTE",
+    "NSA",
+    "SA",
+    "none"
+   ]
+  },
+  "connection": {
+   "enum": [
+    "registered",
+    "searching",
+    "denied",
+    "no_service",
+    "unavailable"
+   ]
+  },
+  "registration": {
+   "type": "object",
+   "description": "Provider-native registration detail, preserved for diagnostics"
+  },
+  "endc_allowed": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "operator": {
+   "$ref": "#/$defs/plmn"
+  },
+  "serving_cell_id": {
+   "type": "object",
+   "required": [
+    "kind",
+    "value"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "eNB",
+      "gNB"
+     ]
+    },
+    "value": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "cell": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "nci_or_eci": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "gnb_id_bits": {
+     "type": "integer",
+     "minimum": 22,
+     "maximum": 32
+    }
+   }
+  },
+  "tac": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "serving": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/carrier"
+   }
+  },
+  "carriers": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/carrier"
+   }
+  },
+  "aggregation": {
+   "$ref": "#/$defs/aggregation"
+  },
+  "phy_sampled": {
+   "type": "boolean",
+   "description": "false when only a summary source was available"
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "warnings": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ },
+ "$defs": {
+  "plmn": {
+   "type": "object",
+   "required": [
+    "plmn"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "plmn": {
+     "type": "string",
+     "pattern": "^[0-9]{5,6}$"
+    },
+    "name": {
+     "type": "string"
+    },
+    "host_plmn": {
+     "type": "string",
+     "pattern": "^[0-9]{5,6}$"
+    }
+   }
+  },
+  "evidence_state": {
+   "enum": [
+    "evidenced",
+    "not_evidenced",
+    "unknown"
+   ]
+  },
+  "carrier": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "role",
+    "rat",
+    "band",
+    "duplex",
+    "configuration",
+    "activation",
+    "rf",
+    "scheduling",
+    "traffic",
+    "contribution"
+   ],
+   "properties": {
+    "role": {
+     "enum": [
+      "pcc",
+      "scc",
+      "pscell",
+      "nr_scc"
+     ]
+    },
+    "index": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "rat": {
+     "enum": [
+      "LTE",
+      "NR"
+     ]
+    },
+    "band": {
+     "type": "string",
+     "pattern": "^(B|n)[0-9]{1,3}$"
+    },
+    "duplex": {
+     "enum": [
+      "FDD",
+      "TDD",
+      "SDL",
+      "SUL",
+      "unknown"
+     ]
+    },
+    "identity": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "plmn": {
+       "$ref": "#/$defs/plmn"
+      },
+      "cell_id": {
+       "type": "object",
+       "required": [
+        "kind",
+        "value"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "kind": {
+         "enum": [
+          "eNB",
+          "gNB"
+         ]
+        },
+        "value": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "cell": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "nci_or_eci": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "gnb_id_bits": {
+         "type": "integer",
+         "minimum": 22,
+         "maximum": 32
+        }
+       }
+      },
+      "pci": {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "tac": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      }
+     }
+    },
+    "channel": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "dl": {
+       "type": "object",
+       "required": [
+        "kind",
+        "value"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "kind": {
+         "enum": [
+          "EARFCN",
+          "NR-ARFCN"
+         ]
+        },
+        "value": {
+         "type": "integer",
+         "minimum": 0
+        }
+       }
+      },
+      "ul": {
+       "oneOf": [
+        {
+         "type": "object",
+         "required": [
+          "kind",
+          "value"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "enum": [
+            "EARFCN",
+            "NR-ARFCN"
+           ]
+          },
+          "value": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     }
+    },
+    "bandwidth": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "dl": {
+       "$ref": "measurement.schema.json"
+      },
+      "ul": {
+       "$ref": "measurement.schema.json"
+      }
+     }
+    },
+    "configuration": {
+     "type": "object",
+     "required": [
+      "state"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "state": {
+       "enum": [
+        "configured",
+        "deconfigured",
+        "unknown"
+       ]
+      },
+      "source": {
+       "type": "string"
+      }
+     },
+     "description": "What the modem reports as configured for this carrier"
+    },
+    "activation": {
+     "type": "object",
+     "required": [
+      "state"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "state": {
+       "enum": [
+        "primary",
+        "reported",
+        "unknown"
+       ]
+      },
+      "code": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "source": {
+       "type": "string"
+      }
+     },
+     "description": "Contract v2 activation: modem-reported status code, meaning unresolved, never read as on/off"
+    },
+    "rf": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "rsrp": {
+       "$ref": "measurement.schema.json"
+      },
+      "rsrq": {
+       "$ref": "measurement.schema.json"
+      },
+      "sinr": {
+       "$ref": "measurement.schema.json"
+      },
+      "rssi": {
+       "$ref": "measurement.schema.json"
+      },
+      "tx_power": {
+       "$ref": "measurement.schema.json"
+      },
+      "rx_paths": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "rx"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "rx": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "rsrp": {
+          "$ref": "measurement.schema.json"
+         },
+         "rsrq": {
+          "$ref": "measurement.schema.json"
+         },
+         "rssi": {
+          "$ref": "measurement.schema.json"
+         },
+         "sinr": {
+          "$ref": "measurement.schema.json"
+         }
+        }
+       }
+      }
+     },
+     "description": "RF measurements; any may be invalid or unavailable without affecting the other facts"
+    },
+    "scheduling": {
+     "type": "object",
+     "required": [
+      "state"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "state": {
+       "enum": [
+        "observed",
+        "not_observed",
+        "unknown"
+       ]
+      },
+      "downlink_tbs": {
+       "$ref": "measurement.schema.json"
+      },
+      "uplink_tbs": {
+       "$ref": "measurement.schema.json"
+      },
+      "dl_mbps": {
+       "$ref": "measurement.schema.json"
+      },
+      "ul_mbps": {
+       "$ref": "measurement.schema.json"
+      },
+      "prb_dl": {
+       "$ref": "measurement.schema.json"
+      },
+      "prb_ul": {
+       "$ref": "measurement.schema.json"
+      },
+      "observed_at": {
+       "type": "integer"
+      },
+      "source": {
+       "type": "string"
+      }
+     },
+     "description": "Contract v2 scheduling from one PHY sample; not_observed never means inactive"
+    },
+    "traffic": {
+     "type": "object",
+     "required": [
+      "state"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "state": {
+       "$ref": "#/$defs/evidence_state"
+      },
+      "dl_bytes": {
+       "$ref": "measurement.schema.json"
+      },
+      "ul_bytes": {
+       "$ref": "measurement.schema.json"
+      },
+      "window_s": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "source": {
+       "type": "string"
+      }
+     },
+     "description": "Evidenced traffic contribution over a window (counters), independent of one PHY sample"
+    },
+    "contribution": {
+     "type": "object",
+     "required": [
+      "state",
+      "basis"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "state": {
+       "$ref": "#/$defs/evidence_state"
+      },
+      "basis": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "scheduling",
+         "traffic"
+        ]
+       }
+      }
+     },
+     "description": "evidenced if scheduling observed or traffic evidenced; RF validity is not an input"
+    },
+    "mimo": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "dl": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "configured_layers": {
+         "$ref": "measurement.schema.json"
+        },
+        "negotiated_layers": {
+         "$ref": "measurement.schema.json"
+        },
+        "rank": {
+         "$ref": "measurement.schema.json"
+        },
+        "antenna_ports": {
+         "$ref": "measurement.schema.json"
+        }
+       }
+      },
+      "ul": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "configured_layers": {
+         "$ref": "measurement.schema.json"
+        },
+        "negotiated_layers": {
+         "$ref": "measurement.schema.json"
+        },
+        "rank": {
+         "$ref": "measurement.schema.json"
+        },
+        "antenna_ports": {
+         "$ref": "measurement.schema.json"
+        }
+       }
+      }
+     }
+    },
+    "phy": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "Contract v2 PHY detail; values can persist from earlier scheduling and never imply current use",
+     "properties": {
+      "mod_dl": {
+       "type": "string"
+      },
+      "mod_ul": {
+       "type": "string"
+      },
+      "mcs_dl": {
+       "$ref": "measurement.schema.json"
+      },
+      "mcs_ul": {
+       "$ref": "measurement.schema.json"
+      },
+      "cqi": {
+       "$ref": "measurement.schema.json"
+      },
+      "bler_dl": {
+       "$ref": "measurement.schema.json"
+      },
+      "bler_ul": {
+       "$ref": "measurement.schema.json"
+      }
+     }
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "duplex": {
+        "const": "SDL"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "bandwidth": {
+        "properties": {
+         "ul": {
+          "properties": {
+           "validity": {
+            "const": "unsupported"
+           }
+          }
+         }
+        }
+       },
+       "channel": {
+        "properties": {
+         "ul": {
+          "type": "null"
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "aggregation": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "configured_count",
+    "contributing_count",
+    "useful_aggregation",
+    "basis",
+    "rf_validated_count"
+   ],
+   "properties": {
+    "configured_count": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "contributing_count": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "carriers whose contribution is evidenced"
+    },
+    "useful_aggregation": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "true when at least one non-primary carrier has evidenced contribution (scheduling or traffic), whatever its RF validity; false when every non-primary carrier is not_evidenced; null otherwise"
+    },
+    "basis": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "scheduling",
+       "traffic"
+      ]
+     }
+    },
+    "configured_mhz": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "dl": {
+       "$ref": "measurement.schema.json"
+      },
+      "ul": {
+       "$ref": "measurement.schema.json"
+      }
+     }
+    },
+    "contributing_mhz": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "dl": {
+       "$ref": "measurement.schema.json"
+      },
+      "ul": {
+       "$ref": "measurement.schema.json"
+      }
+     }
+    },
+    "rf_validated_count": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Non-primary carriers with at least one valid RF measurement (rsrp, rsrq or sinr). Reported separately so contribution is never presented as RF validation"
+    }
+   }
+  }
+ }
+}

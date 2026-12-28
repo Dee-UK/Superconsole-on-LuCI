@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "status": "offline-register-discrimination-no-new-candidate",
+  "source-base": "7e46f001",
+  "cohort": "y5-6.12.112-sc-product-rx.1",
+  "device-owner-receipt": "https://github.com/Dee-UK/superconsole/issues/3#issuecomment-7409654636",
+  "coordination": "https://github.com/Dee-UK/superconsole/issues/3#issuecomment-7409982715",
+  "observed-by-principal": "Offline source, exact retained module disassembly and saved capture comparison only; no device operation",
+  "historical-acceptance": "Claude reports actual guarded return to protected r43 B, matching pins and working routed WAN",
+  "private-input-identities": {
+    "working-r43-module": {
+      "sha256": "509716de771f4c09db4765ceaf4bf89fe2096882d2292089134567ba84d14b45",
+      "bytes": 346064
+    },
+    "working-r43-FE": {
+      "sha256": "1fdb571b655fa1a7ee52b764ebb26b996e03d816cfbe026cc983f650b3e47739",
+      "bytes": 69720
+    },
+    "trial10-capture": {
+      "sha256": "bf9a6968b29321e248722c9ec69be1b67de73e89d3db5a694dd58391d833b184",
+      "bytes": 653824
+    },
+    "vendor-frame-header": {
+      "sha256": "7c520492d8d096243dee1083b178b3b8a895009226b413f0333c118d72497382",
+      "bytes": 25271
+    },
+    "vendor-core": {
+      "sha256": "a7b39b142d8824bb837dbf2070ff905bc8bce7bd91b691fb0aafbf0b64cc3bbb",
+      "bytes": 175898
+    },
+    "vendor-ioctl": {
+      "sha256": "ef6846d762ae238d0287780110576ce44ba8ee13a640de2e7addb2eba96e7ee8",
+      "bytes": 41058
+    },
+    "BSP-MED-helper": {
+      "sha256": "c7251ce7b6fe2d7b391a1f8e1f0a230dd05b1bb4dc129b35d932996836c5d580",
+      "bytes": 101723
+    },
+    "native-reference-header": {
+      "sha256": "11c3e64b094cb201fb07d8159e70c23802756eaa7ea45f6b52ada65f7411015b",
+      "bytes": 5506
+    },
+    "cr_dump.private": {
+      "sha256": "24f428ee6649fd4959ce42269ab9dd2dfcc7b1a0ffdb63880849f1a27b6b85c5",
+      "bytes": 69720
+    },
+    "dmesg.private": {
+      "sha256": "d2142bf20a488c7bc001cc40a442d9f085298e2efca27fbd8418757951182328",
+      "bytes": 296675
+    }
+  },
+  "derived-private-disassembly-identities": {
+    "r43-ppe_start": {
+      "sha256": "617ed5343bda8b365b13e2ea6220aec4071a967388b902b74e49f19d3b4ca2ae",
+      "bytes": 1665
+    },
+    "r43-ppe_eng_init": {
+      "sha256": "b01f1d1b520e56f038ea2f9e1ce7181fed7c7149b04e0d60df1c4d1d42243625",
+      "bytes": 903
+    },
+    "r43-ppe_set_ip_prot": {
+      "sha256": "7ebcfc0fc9d28f857c45aee5bc32be7268222d6972cf256ba5a17bf6e8584e42",
+      "bytes": 1812
+    },
+    "r43-ppe_setfoe_ebl": {
+      "sha256": "5120075b9add962a16399a65b2a8c202324dd92ff7ebffe4ab187234c3c4b909",
+      "bytes": 2027
+    },
+    "r43-ppe_fe_dma_init": {
+      "sha256": "665c5e2fb8cd766ede43f98c23d6d7def05cca6bfffd9852af26cee097a4fa26",
+      "bytes": 261
+    },
+    "r43-ppe_tbl_clear": {
+      "sha256": "b3324d1e7cb1d29c39add0e20a749c38a669bf03649c95de7b0e2117060c18d8",
+      "bytes": 3787
+    },
+    "r43-pse_set_reserve_q": {
+      "sha256": "1351dd369c6f2d48e13bf28b203c5375de15906d78559dcb1e566782d2bb6c70",
+      "bytes": 5801
+    }
+  },
+  "owned-source": {
+    "platform/kernel/common/ppe/core/mtk_ppe_native_hw.c": "d9790f5d16d55a8f81fcee318e7832015755f3923af30602c7b2f59eb6144254",
+    "platform/kernel/common/ppe/core/mtk_ppe_profile.h": "7619f3caca5dbdeefc823c41023be50dda652684efe8696e77dbaea37444c8c0",
+    "platform/kernel/common/ppe/mdma/native-med-owner.inc": "bc25c7afc5cdd10a8347fefd313afa88dd94e08e0fc71165f9ed4571d829508a"
+  },
+  "comparison": {
+    "common-register-addresses": 4884,
+    "different-words": 302,
+    "raw-values-published": false,
+    "inference": "A initial and post-traffic producer observations show no progress at the sampled boundaries; no cause or full-path equivalence established"
+  },
+  "established-source-findings": [
+    "Exact retained r43 ppe_fe_dma_init returns without EDMA initialization; do not restore a second owner",
+    "Upper protocol-check half is IPv6; matching lower IPv4 half excludes that upper difference alone as the IPv4-loss explanation",
+    "Retained r43 ppe_setfoe_ebl preserves existing FLOW bits and adds protocol enables; native backend writes only IPv4 NAPT",
+    "CPU-only and CPU-plus-unbound-construction are distinct defined miss actions; r43 uses CPU-only temporarily during table clearing, not a demonstrated steady MED acceptance",
+    "Retained r43 PSE initializer changes MDMA input/output queue reservations as well as other ports",
+    "MDMA/FDMA producer and interrupt-status words are progress/state, not missing configuration constants",
+    "Native live DMA exposure explains dma_safe false; fault counters are a separate condition"
+  ],
+  "remaining-receive-sensitive-groups": [
+    "protocol/class admission and unsupported-protocol CPU fallback",
+    "steady MED/FDMA CPU-miss semantics",
+    "PSE queue admission/backpressure and MED startup/reset ownership"
+  ],
+  "not-established": [
+    "which remaining difference causes zero RX",
+    "that UDP replies reached the modem",
+    "that netdev TX proves correct network uplink",
+    "all firmware/runtime/resources equivalent to r43",
+    "hardware-accelerated forwarding"
+  ],
+  "next-gate": "Existing captures first; if insufficient, prepare separately authorised same-image paired protocol/progress diagnostic through Claude before a source correction or new kernel candidate",
+  "source-or-build-changed": false,
+  "principal-device-operation": false,
+  "new-backup": false,
+  "frozen-cohorts-changed": false,
+  "WED": "parked"
+}

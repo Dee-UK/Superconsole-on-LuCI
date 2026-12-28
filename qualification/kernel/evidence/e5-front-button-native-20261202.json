@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "work-packet": "B-HW-E5-03/06 / B-PLAT-01",
+  "observed-date": "2026-12-02",
+  "kind": "read-only GPIO input observation during owner brief front press",
+  "kernel-cohort": "e5-6.12.112-sc-rgb.1",
+  "observed": {
+    "owner-action": "brief illuminated FRONT button press/release, not the base reset",
+    "front-input": {
+      "controller-line": 6,
+      "polarity": "active-low",
+      "native-event": "BTN_8",
+      "linux-code": 264,
+      "DT-label": "reset",
+      "level-transition": "high -> low -> high"
+    },
+    "other-input": {
+      "controller-line": 7,
+      "native-event": "wps",
+      "linux-code": 529,
+      "level": "remained high"
+    },
+    "sampler": "installed native Lua/nixio timer, read-only existing debugfs GPIO observations; no exports/reconfiguration",
+    "handlers-modified": false,
+    "base-button-pressed": false,
+    "motor-written": false
+  },
+  "stock-evidence": {
+    "BTN_8-short": "<=1s release toggles band",
+    "BTN_8-long": "5s timeout starts signal_sniffer, red slow pulse, white off",
+    "signal_sniffer": "imports libmotor_init/libmotor_rotatemotor/libmotor_deinit; real motorised antenna search, not just indication",
+    "libmotor-interface": "/dev/stepmotor; separate stock 5.4.238 module exists",
+    "source-sha256": {
+      "usr/bin/signal_sniffer": "9bd60f4f299e1acd7d2bd77dd4274a834680d4f35d42aa8c5f81167de8261214",
+      "usr/lib/libmotor.so": "436b0627d5c4cefce8b7b55fb5b378532dba51731474a268a239b762ae88b21e",
+      "lib/modules/5.4.238/stepmotor.ko": "3abd86069a49be0fb4e2085be58436bfac9c1d284df0fb478df8065681827dcb"
+    }
+  },
+  "private-capture-sha256": {
+    "observe-front-button-native.private.log": "2981fc5833e6b61f644d9e75457fac830da7404e1c5d35d3037ca4f2b8f71152",
+    "indicator-active-buttons.private.txt": "21237cdb99303ece5e8fe20416246546b1a15f802f12b69c94c41557746af71b"
+  },
+  "unverified": [
+    "physical base-button input mapping",
+    "native antenna stepper driver/source/binding/mechanical limits",
+    "controlled effective automatic policy/button hardware qualification"
+  ],
+  "inference": "Legacy reset/WPS labels do not identify external physical roles. Bind the observed front BTN_8 event declaratively; do not infer a reset action."
+}

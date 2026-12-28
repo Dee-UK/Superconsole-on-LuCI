@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "record": "ER701 slot B: native PPE hardware flowtable accepted on eth0 + ccmni1; during a LAN-client speed test the download (modem to LAN) bypassed the CPU while the upload stayed in software",
+ "recorded": "2026-12-08",
+ "session": "nsmith1979's Claude, ER701, branch nsmith1979/er701-bringup",
+ "kernel": "local diagnostic 6.18.44-sc-mt6990.5 (integrated.1 profile: native PPE + RTL8189ES) built from b2212668, already on slot B since 7 Dec",
+ "live_change": "firewall4 defaults flow_offloading=1 and flow_offloading_hw=1 (run.ps1 product-ppe-on, run by nsmith1979 as device owner); undo is product-ppe-off. ethtool 6.15-r1 installed from the OpenWrt feed for the native diagnostics.",
+ "classification": {
+  "observed": [
+   "a throwaway nftables table accepted both a software and an offload flowtable on devices eth0 and ccmni1; firewall4 then generated flowtable ft { devices = { ccmni1, eth0 }; flags offload; counter } with 'meta l4proto { tcp, udp } flow add @ft' (product-ppe-on 12:11)",
+   "ethtool -S eth0: native_ppe_present 1, ready 1, enabled 1, med_ready 1, hw_faults 0, med_faulted 0; engine_accepted rose from 34 to 230 with 8 refused; conntrack showed 6-25 HW_OFFLOAD entries during traffic",
+   "speed test 12:15 (nsmith1979's LAN computer, reported 737 Mbit/s down, 89 Mbit/s up); 5-second samples (product-ppe-watch 12:15): download samples eth0 tx 232-788 Mbit/s with ccmni1 rx 0 Mbit/s and total CPU softirq 0-2%; the DPMAIF receive counter (ER701_RX_COUNTS msg) rose by about 400 packets over the whole run",
+   "upload samples: eth0 rx 77-97 Mbit/s and ccmni1 tx 76-96 Mbit/s, i.e. through the Linux cellular device (software); native_ppe_packets_up stayed 0",
+   "native_ppe_packets_down/bytes_down rose only by tens of packets / kB during the download",
+   "internet stayed up throughout"
+  ],
+  "inference": [
+   "the download was forwarded by hardware (modem MED to PPE1 to eth0): line-rate egress on eth0 with no matching ccmni1 receive, no matching DPMAIF receive and idle softirq",
+   "the 737 Mbit/s figure is now the radio/network limit rather than the CPU limit (software forwarding peaked at ~730-753 Mbit/s with one core saturated, 25 Nov)",
+   "the upload stays in software because this kernel's native Ethernet adapter selects PPE only for the MAC's own address; LAN clients address br-lan, whose address can differ (the GDMA other-unicast correction described in platform/kernel/common/ppe/host/NATIVE-ETHERNET.md is later than the sealed 28 Nov source in integrated.1)",
+   "the native down counters do not account for the hardware-forwarded bytes on MT6990 (MIB polling or PPE1 MIB layout); diagnostics gap, not a forwarding failure"
+  ],
+  "not_claimed": [
+   "upload hardware forwarding",
+   "exact payload integrity checks or the three-mode comparison of E5-PPE-FIRST-TRIAL.md",
+   "release/cohort qualification (diagnostic kernel)",
+   "the speed-test figures themselves (reported by nsmith1979, not measured by the router)",
+   "behaviour across restart, SIM switch or flow revocation"
+  ]
+ }
+}

@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-29",
+  "scope": "Four successful superseded early MC7510 source contexts and the superseded standalone ER701 PPE-only source context",
+  "reason": "Queued E5 distribution jobfc9d needs21.5GB plus5GB existing reserve; guest has20.6GB free",
+  "controller-or-job-resources-changed": false,
+  "all-five-complete-source-snapshots-file-mode-symlink-verified-and-independently-NAS-read-back": true,
+  "private-indices-CAS": {
+    "id": "kernel-capacity-preservation-indices-v1",
+    "sha256": "879d7f1e685ea5c97813ec5f91ad6bdabebd355ea19a3f71b57bd8c051e2431d",
+    "independently-NAS-verified": true
+  },
+  "jobs": [
+    {
+      "job": "er701-ppe-trial-20261128t115811z-da04",
+      "status": "succeeded",
+      "archive-entries": 110852,
+      "complete-workspace-gzip-sha256": "7079edf9725b9c21a144122afe377824bdee1c1420258c95b334c4fb735f9982",
+      "archive-bytes": 531503655,
+      "inventory-sha256": "6f7a06f3dc8ec110a1f2cd1d99eabe2cbe5042a1da707c703f4ba27eddeba742",
+      "all-file-contents-modes-and-symlink-targets-verified": true,
+      "NASHASHverified": true,
+      "source-workspace-modified": false,
+      "reclamation-authorised": false,
+      "private-CAS-id": "kernel-capacity-success-da04-workspace-v1",
+      "NAS-readback-sha256": "7079edf9725b9c21a144122afe377824bdee1c1420258c95b334c4fb735f9982"
+    },
+    {
+      "job": "mc7510-nft-device-compile-20261129t130119z-5709",
+      "status": "succeeded",
+      "archive-entries": 72983,
+      "complete-workspace-gzip-sha256": "a6b697bf2cbfb71f723c6f3394679316031806fec90de9cfcfd531648135e4ce",
+      "archive-bytes": 192702759,
+      "inventory-sha256": "07fe3075a2d7c663abc5b0a17175de3fe30ad5bcfc2980360407345f69855f9b",
+      "all-file-contents-modes-and-symlink-targets-verified": true,
+      "NASHASHverified": true,
+      "source-workspace-modified": false,
+      "reclamation-authorised": false,
+      "private-CAS-id": "kernel-capacity-success-5709-workspace-v1",
+      "NAS-readback-sha256": "a6b697bf2cbfb71f723c6f3394679316031806fec90de9cfcfd531648135e4ce"
+    },
+    {
+      "job": "mc7510-nft-device-compile-20261129t130409z-a248",
+      "status": "succeeded",
+      "archive-entries": 72987,
+      "complete-workspace-gzip-sha256": "0bf3dafd76f0549ac557c9f4b9f033a004ecefb280e3aa7cb57eeeb1ab4d5d12",
+      "archive-bytes": 196811051,
+      "inventory-sha256": "842864e9bcf89a11b04e9f873fd27292b998d1d6c90de0f48ad722f28c615396",
+      "all-file-contents-modes-and-symlink-targets-verified": true,
+      "NASHASHverified": true,
+      "source-workspace-modified": false,
+      "reclamation-authorised": false,
+      "private-CAS-id": "kernel-capacity-success-a248-workspace-v1",
+      "NAS-readback-sha256": "0bf3dafd76f0549ac557c9f4b9f033a004ecefb280e3aa7cb57eeeb1ab4d5d12"
+    },
+    {
+      "job": "mc7510-nft-set-compile-20261129t131325z-305f",
+      "status": "succeeded",
+      "archive-entries": 72985,
+      "complete-workspace-gzip-sha256": "fa2316dbd7b6978f7cfcedc1cf78825822f884c661b85812b60e5e14554e6e81",
+      "archive-bytes": 197482111,
+      "inventory-sha256": "4ad9fd3f5cc772ac9cefae34580e085c4b51c23644029cc4837d11c7818e2259",
+      "all-file-contents-modes-and-symlink-targets-verified": true,
+      "NASHASHverified": true,
+      "source-workspace-modified": false,
+      "reclamation-authorised": false,
+      "private-CAS-id": "kernel-capacity-success-305f-workspace-v1",
+      "NAS-readback-sha256": "fa2316dbd7b6978f7cfcedc1cf78825822f884c661b85812b60e5e14554e6e81"
+    },
+    {
+      "job": "mc7510-nft-source-compile-20261129t120507z-01ed",
+      "status": "succeeded",
+      "archive-entries": 72914,
+      "complete-workspace-gzip-sha256": "82095c1f40eb70fc624acf8f62a19e1c3454adeb92bbaf1561593589c7959f01",
+      "archive-bytes": 190702236,
+      "inventory-sha256": "5ec2ce99ebfb0cf0d3bf5557eb8928365497af991fa75b7509f7786d88b14e56",
+      "all-file-contents-modes-and-symlink-targets-verified": true,
+      "NASHASHverified": true,
+      "source-workspace-modified": false,
+      "reclamation-authorised": false,
+      "private-CAS-id": "kernel-capacity-success-01ed-workspace-v1",
+      "NAS-readback-sha256": "82095c1f40eb70fc624acf8f62a19e1c3454adeb92bbaf1561593589c7959f01"
+    }
+  ],
+  "release-authority": "Standing owner authority for routine kernel workspace cleanup; explicit Codex retention release recorded here before unpin. Normal named successful-job controller checks still mandatory.",
+  "release-authorized-after-this-record-committed": true,
+  "release-observed": false,
+  "current-integrated-MT6990-current-MC7510-and-E5-reference-workspaces-retained": true,
+  "active-failed-and-WED-workspaces-excluded": true,
+  "hardware-accessed": false,
+  "frozen-cohorts-changed": false
+}

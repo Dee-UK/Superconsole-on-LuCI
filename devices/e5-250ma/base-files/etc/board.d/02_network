@@ -1,0 +1,22 @@
+#!/bin/sh
+. /lib/functions.sh
+. /lib/functions/uci-defaults.sh
+
+board_config_update
+case "$(board_name)" in
+  mediatek,evb6890v1_64_cpe|evb6890v1_64_cpe)
+    # Native DSA (switch-dsa images): the MT7531 user port lan1 is the switch-side LAN port
+    # and eth1 is only its CPU conduit, never a bridge member. swconfig images keep eth1.
+    if [ -d /sys/class/net/lan1 ]; then
+      ucidef_set_interface_lan "eth0 lan1"
+    else
+      ucidef_set_interface_lan "eth0 eth1"
+    fi
+    # Cellular WAN: the common netifd protocol of cellular-session v1 (ADR-0016).
+    ucidef_set_interface "wan" protocol "cellular"
+    # Wi-Fi regulatory country for generated radios (UK deployment; RF policy keeps the
+    # generated access points disabled: no SSID defaults are set).
+    ucidef_set_country "GB"
+    ;;
+esac
+board_config_flush

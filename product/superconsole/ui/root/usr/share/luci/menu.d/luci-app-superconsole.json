@@ -1,0 +1,185 @@
+{
+	"admin/superconsole": {
+		"title": "Cellular",
+		"order": 5,
+		"action": {
+			"type": "firstchild"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-superconsole"
+			]
+		}
+	},
+	"admin/superconsole/status": {
+		"title": "Status",
+		"order": 1,
+		"action": {
+			"type": "view",
+			"path": "superconsole/status"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-superconsole"
+			]
+		}
+	},
+	"admin/superconsole/carriers": {
+		"title": "Carrier Detail",
+		"order": 2,
+		"action": {
+			"type": "view",
+			"path": "superconsole/carriers"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-superconsole"
+			]
+		}
+	},
+	"admin/superconsole/scan": {
+		"title": "Network Scan",
+		"order": 3,
+		"action": {
+			"type": "view",
+			"path": "superconsole/scan"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-superconsole"
+			]
+		}
+	},
+	"admin/superconsole/whitelist": {
+		"title": "CA Whitelist",
+		"order": 4,
+		"action": {
+			"type": "view",
+			"path": "superconsole/whitelist"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-superconsole"
+			]
+		}
+	},
+	"admin/superconsole/locks": {
+		"title": "Modes & Locks",
+		"order": 5,
+		"action": {
+			"type": "view",
+			"path": "superconsole/locks"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-superconsole"
+			]
+		}
+	},
+	"admin/superconsole/rf": {
+		"title": "RF Engineering",
+		"order": 6,
+		"action": {
+			"type": "view",
+			"path": "superconsole/rf"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-superconsole"
+			]
+		}
+	},
+	"admin/superconsole/at_prompt": {
+		"title": "AT Prompt",
+		"order": 7,
+		"action": {
+			"type": "view",
+			"path": "superconsole/at"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-superconsole"
+			]
+		}
+	},
+	"admin/status/cellular_wan": {
+		"title": "Cellular Network",
+		"order": 3,
+		"action": {
+			"type": "view",
+			"path": "superconsole/cellular-network"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-superconsole"
+			]
+		}
+	},
+	"admin/telephony": {
+		"title": "Telephony",
+		"order": 55,
+		"action": {
+			"type": "firstchild"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-superconsole"
+			]
+		}
+	},
+	"admin/telephony/cellular": {
+		"title": "Cellular WAN",
+		"order": 0,
+		"action": {
+			"type": "view",
+			"path": "superconsole/cellular-wan"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-superconsole"
+			]
+		}
+	},
+	"admin/telephony/messages": {
+		"title": "Messages",
+		"order": 10,
+		"action": {
+			"type": "view",
+			"path": "superconsole/messages"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-superconsole"
+			]
+		}
+	},
+	"admin/network/cellular": {
+		"action": {
+			"type": "alias",
+			"path": "admin/telephony/cellular"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-superconsole"
+			]
+		}
+	},
+	"admin/status/cellular": {
+		"action": {
+			"type": "alias",
+			"path": "admin/status/cellular_wan"
+		}
+	},
+	"admin/status/cellular/performance": {
+		"action": {
+			"type": "alias",
+			"path": "admin/status/cellular_wan"
+		}
+	},
+	"admin/status/cellular/health": {
+		"action": {
+			"type": "alias",
+			"path": "admin/status/cellular_wan"
+		}
+	}
+}

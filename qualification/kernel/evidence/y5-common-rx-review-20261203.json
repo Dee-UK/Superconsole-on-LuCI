@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "observed-date": "2026-12-03",
+  "work-packets": [
+    "B-KRN-02",
+    "B-PPE-02"
+  ],
+  "kind": "independent-Y5-common-kernel-RX-source-review",
+  "source-commit": "5198cd01c1c09134f022b0e0aaa4fb244e4dd3a0",
+  "cohort": "y5-6.12.112-sc-product-bsp.2",
+  "cohort-sha256": "ff32ad72718a26adf01db325138d5d8dbd0eaff16dd7badf291bbf71ce75b98f",
+  "observed": {
+    "actual-producer-config-sha256": "3d11fb68250a82b150e5af2b1a0d1188aa30be413c2b2dc841e5a64f21d2a01c",
+    "HW_NAT": false,
+    "XT_FLOWOFFLOAD": false,
+    "native-MED-owner": true,
+    "native-DPMAIF-postimage-reproduced-sha256": "21f0e4d29ab8f9687246bc35d5a335ca055d7c1076a48fad4758478fd26643e6",
+    "matches-published-producer-receipt": true,
+    "native-MED-error-return-gates-software-enqueue": false,
+    "legacy-hook-result-gate-compiled-out": true,
+    "software-queue-and-CCMNI-receive-path-present": true
+  },
+  "historical-reference": "qualification/kernel/E5-KR10-REVIEW.md",
+  "conclusion": "The cellular.1 NULL legacy HNAT hook defect is excluded by the actual Y5 configuration; no source correction or kernel rebuild justified by this symptom alone. End-to-end Y5 RX remains unqualified.",
+  "next-discriminator": [
+    "Distinguish DPMAIF data RX/PIT and queue activity from CLDMA control/filesystem RX.",
+    "Compare native MED owner consumed/unavailable/timeouts/fault counters with CCMNI RX and actual firmware/ring identity, using existing bounded read-only interfaces.",
+    "Claude independently traces modem-side post-activation exchange; no competing network owner."
+  ],
+  "hardware-contacted": false,
+  "hardware-qualified": false,
+  "kernel-built": false,
+  "coordination": "https://github.com/Dee-UK/superconsole/issues/3#issuecomment-7389763087"
+}

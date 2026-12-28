@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "observed-date": "2026-11-28",
+  "work-packets": [
+    "B-PPE-02",
+    "B-PPE-04",
+    "B-PPE-05"
+  ],
+  "scope": "Common built-in native flow engine and resource quarantine; actual native objects and source-constructor sanitizer qualification only",
+  "tools-id": "kernel-ppe-initial-trial-tools-v5",
+  "tools-sha256": "b05a9228c1ec04bd306d8603dafa6f4164c1a1a7c3f3e5b8600a5abf013778f3",
+  "jobs": [
+    {
+      "job": "e5-250ma-ppe-initial-compile-20261128t013545z-3f4f",
+      "source": {
+        "branch": "codex/e5-native-ppe",
+        "commit": "3939fe5bd853e6a98dbc5b9c265e5f97c7bf25c5",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "657efcbe7099e2b008bd05e84193d2fbefd83a43"
+      },
+      "archive-manifest-sha256": "6a8299b41b4ac9b81b5292c46678a542b3f666d6a4e9738beb11d4484ae87f2a",
+      "all-artifacts-independently-retrieved-and-verified": 24,
+      "artifact-hashes": {
+        "BUILD-STATUS.txt": "9557a5a379b4086c47f0703ab2bc0d17e690d0da22c8210d12247b645bbd89d3",
+        "baseline.config": "3e0734a7021db05ab1c2c42c739fd091741fa61985a00baa47c6e11baf6d3275",
+        "compile.log": "7f83cd68f43c09574fd3814f4f5ccc36b20312c60bc7ed24a44ddae9423d5676",
+        "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+        "config.diff": "e84763a6f1afaf94362ea41095173e1423892529803a20d913687b39e59bbd6b",
+        "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+        "flow-rule-source.json": "f04afa0f0fdbc9ec2bc31a319f5a1be9a3999ee4003b9f9542b5b6ed11e5005a",
+        "initial-trial-proof.json": "59d847b209a360e8a08c33c7912d8edf6d52a4cd10f9d8b5e243b86b873c075f",
+        "ipv4-compile.log": "92dc7f593799479ea191ee098288e092d1a6556427233533b54a6fe0a92194a7",
+        "ipv4-source.json": "94a288f64c0d76e333fecfc7b96f9d8242dcae72c3ba560a73c6c850769bb66a",
+        "kernel.config": "47f9c171eacf14a308a182e64e7f3c851070d3f5f1a1c0aa8dc5a310f9e24ed0",
+        "native-flow-engine.o": "f6fe5bba256d3845385b1b27244063e84a7e01792f3ebe24ac4eace3938ebf3c",
+        "native-flow-rule.o": "5a54afa9716b13ac49e2959342a6162dc747597c862c8be8f64f09d2d05798de",
+        "native-flow-source.json": "f066a7ec48bef95cc19090be95b8c395c6ed2e9fbb4d5dcebc1c3670315453bb",
+        "native-hardware-backend.o": "184e987abd2f876e8f4f2c9510a1414a07b9f46d3d40ec184de5a3369130a355",
+        "native-ipv4.o": "7ddf763960be7dda190ae871dd9e1fe0e7766fa9e75af89a4ac5f6b69c75ec60",
+        "native-path-source.json": "0e18fbb24b918734a98808acf7ea6c7c63e2cd644fcf22713a62b44604f8895c",
+        "native-proof.json": "c479f4247db8c41aaf2091fa28c0038a310f32dc1bf865b5c5b48a5a381d003a",
+        "native-resources.o": "e71963b279d6d6584b93a964a7eb2c211968b3f3d80a37d929f9809861fb8ed8",
+        "path-abi-source.json": "06dca4b4cdc7e296750ceedad62c85bc10177b8e62692dc6ff4ef1e2b9961619",
+        "prepare.log": "bb0f586c77cee37d1686426b1a29ccf6e0907df3063f60723ac59f040150d7d9",
+        "resource-modinfo.txt": "5905733c890882096673be9b5a1604e9d9483098a37caae1da79e25f06a4e7e3",
+        "resource-source.json": "d06c5f45a1d803e50ad43d37f59cd275d584394faa94c7e7e512de357ae75cac",
+        "resource-symbols.txt": "fc73cb46939a79a0480ad3ff0a29b4dc61d14cdb57d4787d22e6383358101b85"
+      },
+      "initial-trial-proof.json": {
+        "version": 1,
+        "resource-contract-version": 3,
+        "native-resource-ipv4-and-hardware-backend-objects": true,
+        "native-flow-rule-parser-object": true,
+        "native-flow-engine-object": true,
+        "compiler-warning-count": 0,
+        "legacy-hnat-excluded": true,
+        "active-provider": false,
+        "full-kernel-or-module-link-qualified": false,
+        "hardware-qualified": false
+      }
+    },
+    {
+      "job": "er701-ppe-initial-compile-20261128t013548z-d6f8",
+      "source": {
+        "branch": "codex/e5-native-ppe",
+        "commit": "3939fe5bd853e6a98dbc5b9c265e5f97c7bf25c5",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "657efcbe7099e2b008bd05e84193d2fbefd83a43"
+      },
+      "archive-manifest-sha256": "c3530fe12ef05b837cfde867ea0a771b075772910d218f3ec8aa33590d011776",
+      "all-artifacts-independently-retrieved-and-verified": 24,
+      "artifact-hashes": {
+        "BUILD-STATUS.txt": "9557a5a379b4086c47f0703ab2bc0d17e690d0da22c8210d12247b645bbd89d3",
+        "baseline.config": "7dc203381674814c246f3775e03b897b40cea094865df28b9e901ec12ed2aff5",
+        "compile.log": "7f83cd68f43c09574fd3814f4f5ccc36b20312c60bc7ed24a44ddae9423d5676",
+        "compiler.txt": "000687ebc7bb3b4db25651916236f58162385c0e9694330c1fac3ecde79519f7",
+        "config.diff": "b9a06ba3b504b26e70b8f51c59b29587057c876d609071099bced96e5b379399",
+        "configure.log": "9f1680d8f116cde8b6e12f3da9a8cef5c8ed7696a8ecd6cdc617dadc9f28460e",
+        "flow-rule-source.json": "46f40676a268b96adb65957d6c77858bdcbe4ad8945e0082cd3f3d64e76a3b38",
+        "initial-trial-proof.json": "59d847b209a360e8a08c33c7912d8edf6d52a4cd10f9d8b5e243b86b873c075f",
+        "ipv4-compile.log": "92dc7f593799479ea191ee098288e092d1a6556427233533b54a6fe0a92194a7",
+        "ipv4-source.json": "94a288f64c0d76e333fecfc7b96f9d8242dcae72c3ba560a73c6c850769bb66a",
+        "kernel.config": "ed527c6a15d9032d2e85ec4bc41f7ca62adb5aa0719d3f6cecb4821efe13b759",
+        "native-flow-engine.o": "241ebf41119863c42832a6b7a18bb95c3039f21e4d40069c73153cd9a0c29023",
+        "native-flow-rule.o": "1b7261a4d17ae81ef731523b177b89403cfd0065e9e450c9a51db5c154a0eedb",
+        "native-flow-source.json": "f066a7ec48bef95cc19090be95b8c395c6ed2e9fbb4d5dcebc1c3670315453bb",
+        "native-hardware-backend.o": "af40cfad5a49cd941b8be89ff448c72f9f7ff68a99e0d4c05632e0a65588ae31",
+        "native-ipv4.o": "53a45f13c1046fe6357d3880a9e5f8b0d871429e9673fca4434e89c9097ab666",
+        "native-path-source.json": "909220aab4e680c1572b341036b70ff1fed225002309641f659d923b35ff44a2",
+        "native-proof.json": "c479f4247db8c41aaf2091fa28c0038a310f32dc1bf865b5c5b48a5a381d003a",
+        "native-resources.o": "69ae9c739b6d547e3625c24db35d8a48b8fb963bb11f1768dc446f147ebcf57f",
+        "path-abi-source.json": "6a9f4964e28e4142db60bea99a2aece618956487765115b191dd3d72dd8d55e8",
+        "prepare.log": "748e0a7527f24f1da7e360bf56259e14b1fd35bab337f2d9cc3765ea9579c2a1",
+        "resource-modinfo.txt": "5905733c890882096673be9b5a1604e9d9483098a37caae1da79e25f06a4e7e3",
+        "resource-source.json": "12811270e62b5b2a9702f5c0004659b867a52652c88988b205347894e636f259",
+        "resource-symbols.txt": "3818414958035f71f8f57a4b20a9c13476423fd9390db55355a88dd21ca39aa5"
+      },
+      "initial-trial-proof.json": {
+        "version": 1,
+        "resource-contract-version": 3,
+        "native-resource-ipv4-and-hardware-backend-objects": true,
+        "native-flow-rule-parser-object": true,
+        "native-flow-engine-object": true,
+        "compiler-warning-count": 0,
+        "legacy-hnat-excluded": true,
+        "active-provider": false,
+        "full-kernel-or-module-link-qualified": false,
+        "hardware-qualified": false
+      }
+    },
+    {
+      "job": "e5-250ma-ppe-flow-rule-checks-20261128t013551z-3fb9",
+      "source": {
+        "branch": "codex/e5-native-ppe",
+        "commit": "3939fe5bd853e6a98dbc5b9c265e5f97c7bf25c5",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "657efcbe7099e2b008bd05e84193d2fbefd83a43"
+      },
+      "archive-manifest-sha256": "80b7910f68a07c3348ae12216353e9a9881cb43a185ed4322c93179456ba3e90",
+      "all-artifacts-independently-retrieved-and-verified": 3,
+      "artifact-hashes": {
+        "BUILD-STATUS.txt": "42a9c75d642012cd837deab58301f5b4dce30c5b9f641f9b89f014a1a7be9310",
+        "native-flow-engine-checks.txt": "045cd8f8ba9be4e39f4244cba449e4c50def1722b6fe90355fa61424b6bb2f3e",
+        "native-flow-rule-checks.txt": "e928cd0c0e0cb3bbf78fdd5d686bd9d95b9e642893693144e68c0de421e833b9"
+      },
+      "native-flow-rule-checks.txt": "PASS: 8582 actual native-constructor/parser scenarios; all NAT directions, byte order, exact masks, checksum/stats policy, unsupported refusal and unchanged failed output; no hardware\nPASS: permissive-mask, NAT endian and hw-stats-bit mutations rejected\n",
+      "native-flow-engine-checks.txt": "PASS: 570 actual flow-engine/parser scenarios; both profiles, native NAT requests, leases/refs, duplicate/block/session refusal, counters, limit, pause and permanent quarantine; boundary models, no hardware\nPASS: lost lease lifetime, omitted invalidation and omitted quarantine mutations rejected\n"
+    },
+    {
+      "job": "er701-ppe-flow-rule-checks-20261128t013553z-e4d4",
+      "source": {
+        "branch": "codex/e5-native-ppe",
+        "commit": "3939fe5bd853e6a98dbc5b9c265e5f97c7bf25c5",
+        "dirty": false,
+        "repository": {
+          "common_dir": "/Users/dee_uk/SuperConsole/superconsole/.git",
+          "origin": "https://github.com/Dee-UK/superconsole.git",
+          "path": "/Users/dee_uk/SuperConsole/worktrees/codex-ppe-resource-drain"
+        },
+        "tree": "657efcbe7099e2b008bd05e84193d2fbefd83a43"
+      },
+      "archive-manifest-sha256": "fb65f3476c6cf1b9dded86443904be992f446b7f6efecd4eed461738563b0c8e",
+      "all-artifacts-independently-retrieved-and-verified": 2,
+      "artifact-hashes": {
+        "BUILD-STATUS.txt": "42a9c75d642012cd837deab58301f5b4dce30c5b9f641f9b89f014a1a7be9310",
+        "native-flow-rule-checks.txt": "e928cd0c0e0cb3bbf78fdd5d686bd9d95b9e642893693144e68c0de421e833b9"
+      },
+      "native-flow-rule-checks.txt": "PASS: 8582 actual native-constructor/parser scenarios; all NAT directions, byte order, exact masks, checksum/stats policy, unsupported refusal and unchanged failed output; no hardware\nPASS: permissive-mask, NAT endian and hw-stats-bit mutations rejected\n"
+    }
+  ],
+  "parser-cases-per-kernel": 8582,
+  "engine-cases-both-profiles": 570,
+  "resource-contract-version": 3,
+  "native-object-new-warnings": 0,
+  "active-provider": false,
+  "full-kernel-link-or-host-MED-integration-qualified": false,
+  "hardware-qualified": false,
+  "deployment-authorised": false,
+  "frozen-alpha2-unchanged": true,
+  "next-required": "Actual native FT registration/drain and session grant revocation, authenticated host/MED integration, whole kernel link and separately versioned trial cohort"
+}

@@ -1,0 +1,10 @@
+{
+	"superconsole-read": {
+		"description": "T750 AT prompt: classify and read-list commands (heritage classified transport)",
+		"read": { "ubus": { "superconsole.at": [ "classify", "read" ] } }
+	},
+	"superconsole-write": {
+		"description": "T750 AT prompt: write commands, with the page's Allow switch and confirmation",
+		"write": { "ubus": { "superconsole.at": [ "write" ] } }
+	}
+}

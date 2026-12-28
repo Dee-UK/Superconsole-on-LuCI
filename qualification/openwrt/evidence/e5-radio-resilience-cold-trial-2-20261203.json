@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "observed-date": "2026-12-03",
+  "work-packet": "B-RAD-13",
+  "kind": "E5-approved-single-cold-start-after-held-userspace-upgrade",
+  "authorisation": "Owner explicitly approved signed radiod r10/runtime r5 held-script install, radiod restart and one supervised full PSU/USB cold cycle; stop on assertion or repeated startup; no provisioning edits.",
+  "source-and-software-admission": "qualification/openwrt/evidence/t750-runtime-correction-native-20261203.json",
+  "installed": {
+    "superconsole-radiod": "0.2.0-r10",
+    "modem-runtime-rg500l": "1.0.0-r5",
+    "native-signatures-verified": true,
+    "maintainer-scripts-held": true,
+    "existing-radiod-restarted": true,
+    "modem-stayed-administratively-stopped-before-cycle": true
+  },
+  "kernel": {
+    "unchanged-cohort": "E5 RGB.1",
+    "notes-sha256": "9ae063316d5942265b081c49cf67e4031598b78eb690e5663866ad12c4873308",
+    "kernel-or-firmware-installed": false
+  },
+  "observed": {
+    "new-boot-confirmed": true,
+    "owner-confirmed-fan": "full then low",
+    "native-starts": 1,
+    "native-FSM-sequence": [
+      "0 -> 2 at43.197036s",
+      "2 -> 3 at43.693835s",
+      "3 -> 4 at47.433876s"
+    ],
+    "READY-observation-seconds": 300,
+    "modem-assertions": 0,
+    "unexpected-repeated-starts": 0,
+    "ccci_fsd-and-required-vendor-children-running": true,
+    "supervisor-runtime": "ready",
+    "SIM": "ready",
+    "registration": "5G SA",
+    "cellular-netifd-WAN": "up on ccmni2",
+    "cellular-echo": "3/3, no loss, 49.265\u201370.263ms",
+    "cellular-RX-and-TX-counters-increased": true,
+    "DNS": "example.com resolved",
+    "TCP-TLS": "HTTPS example.com completed,577bytes",
+    "live-common-RPCs": [
+      "superconsole.radio.get_status",
+      "superconsole.radio.get_health",
+      "superconsole.cellular.get_status",
+      "superconsole.overview.get_status"
+    ],
+    "live-common-RPCs-ok": true,
+    "fresh-radio-health-observation-timestamps": true,
+    "browser-visual-inspection": false,
+    "operator-provisioning-edits": false
+  },
+  "comparison": {
+    "cold-start-restored-operation-where-prior-warm-trial-failed": true,
+    "warm-reference": "qualification/openwrt/evidence/e5-radio-resilience-trial-1-20261203.json",
+    "same-missing-md_nv_config-and-Ret1001-minus9-on-successful-cold-boot": true,
+    "causal-limit": "Missing-file response alone is insufficient to explain the earlier filesystem assertion. Initial assertion cause and native warm-reset/filesystem-service lifecycle gap remain unresolved. r5 supervisor correction and cold power loss both differ; do not attribute recovery solely to either."
+  },
+  "private-evidence": {
+    "cas-id": "e5-radio-resilience-cold-trial-2-private-evidence",
+    "sha256": "40c8ca95720c629054583fad0738036113acd8f01a1c9f9b64cc4e11cc86692f",
+    "bytes": 1239040,
+    "independent-NAS-stream-readback-verified": true,
+    "contains-raw-private-runtime-captures": true
+  },
+  "limits": [
+    "No additional modem reset/assertion experiment or second cycle.",
+    "No SIM removal/reinsertion test; hotplug restoration remains unqualified.",
+    "No PPE requalification, kernel change, motor movement, frozen-cohort change or WED work.",
+    "No claim that cold success fixes warm recovery or establishes long-term reliability."
+  ],
+  "left-running": "Modem READY and cellular WAN up; no rollback needed."
+}

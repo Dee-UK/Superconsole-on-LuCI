@@ -1,0 +1,1364 @@
+schema = 1
+
+[device]
+id = "e5-250ma"
+name = "E5-250MA"
+soc = "MT6890"
+soc_family = "mt6890"
+arch = "aarch64"
+aliases = ["e5"]
+
+[kernel]
+version = "6.12.112"
+release = "6.12.112"
+
+[openwrt]
+version = "25.12.6"
+
+[acceleration]
+provider = "native-ppe"
+status = "not-qualified"
+
+[firmware]
+bootable = false
+
+[signing]
+required = false
+
+[qualification]
+scope = "GCC15 toolchain migration from persistent94"
+
+[deployment]
+authorised = false
+
+[build.kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/e5-kernel.sh"
+hostname = "e5-scbuild"
+
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" }
+]
+
+binds = [
+    { src = "work", dst = "/work" }
+]
+
+[build.kernel.resources]
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 6
+
+# Common MT6890 K1 preparation. No device access or firmware assembly.
+[build.k1-prepare]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-k1-prepare.sh"
+hostname = "mt6890-k1"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6890-k1-tools-0710802", dest = "recipe", unpack = "tar" },
+    { id = "linux-6.12.112-upstream", dest = "inputs", name = "linux.tar.xz", unpack = "none" },
+    { id = "openwrt-25.12.6-k1-reference-tree", dest = "inputs", name = "openwrt.tar.zst", unpack = "none" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+]
+[build.k1-prepare.resources]
+disk_gb = 2.5
+mem_mb = 512
+max_jobs = 1
+
+# Foundation compiler gate, not the full E5 or Y5 board configuration.
+[build.k1-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-k1-kernel.sh"
+hostname = "mt6890-k1"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6890-k1-tools-closure-v3", dest = "recipe", unpack = "tar" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+]
+[build.k1-kernel.resources]
+disk_gb = 4
+mem_mb = 2000
+max_jobs = 3
+
+# Full E5 configuration integration of the common memory changes. The remaining
+# BSP is the preserved persistent94 reference, not a reconciled K2-K7 release.
+[build.k1-e5]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-k1-e5.sh"
+hostname = "e5-scbuild"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "mt6890-k1-tools-closure-v3", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-reference-recipe-v1", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+]
+[build.k1-e5.resources]
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 6
+
+# K2 full E5 compiler gate; no firmware deployment.
+[build.k2-e5]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-k2-e5.sh"
+hostname = "e5-scbuild"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "mt6890-k2-tools-v1", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-reference-recipe-v1", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+]
+[build.k2-e5.resources]
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 6
+
+# K3 power/clock and diagnostic compiler gate.
+[build.k3-e5]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-k3-e5.sh"
+hostname = "e5-scbuild"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "mt6890-k3-tools-v1", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-reference-recipe-v1", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+]
+[build.k3-e5.resources]
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 6
+
+# Full source composition from the generic baseline plus explicit BSP inputs.
+[build.composed-e5]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-composed-e5.sh"
+hostname = "e5-scbuild"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "mt6890-composition-tools-v1", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-reference-recipe-v1", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+]
+[build.composed-e5.resources]
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 6
+
+# Compiler/ABI qualification; not a hardware-qualified product.
+[build.qualified-e5]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-qualified-e5.sh"
+hostname = "e5-scbuild"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "mt6890-component-tools-v1", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-reproducible-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+]
+[build.qualified-e5.resources]
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 6
+
+# Offline ASan/UBSan models use the existing Debian worker's pinned sanitizers.
+[build.software-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/mt6890-software-checks.sh"
+hostname = "mt6890-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "superconsole-kernel-tools-v23", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+]
+[build.software-checks.resources]
+disk_gb = 4
+mem_mb = 512
+max_jobs = 1
+
+# Native cooling software candidate; fan consumer disabled pending GPIO binding.
+[build.fan-e5]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-fan-e5.sh"
+hostname = "e5-scbuild"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-reference-device-tree-v1", dest = "board", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "superconsole-kernel-tools-v20", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+]
+[build.fan-e5.resources]
+retain_workspace = true
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 6
+
+# Native Kconfig qualification of both board storage selections, no hardware I/O.
+[build.config-variants]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-config-variants.sh"
+hostname = "mt6890-config"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "common-mt6890-kernel-65c0370dff98", dest = "recipe", unpack = "tar" },
+]
+[build.config-variants.resources]
+disk_gb = 3
+mem_mb = 512
+max_jobs = 1
+
+# B-KRN-08 stage 1 software candidate; original fan-e5/swconfig reference unchanged.
+[build.dsa-e5]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-dsa-e5.sh"
+hostname = "e5-scbuild"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-native-fan-source-proof-v1", dest = "fan-proof", name = "fan-source-binding.json", unpack = "none" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-reference-device-tree-v1", dest = "board", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "superconsole-kernel-tools-v23", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+]
+[build.dsa-e5.resources]
+retain_workspace = true
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 4
+
+
+[build.dsa-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/mt6890-dsa-checks.sh"
+hostname = "mt6890-dsa-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "common-mt6890-kernel-65c0370dff98", dest = "recipe", unpack = "tar" },
+]
+[build.dsa-checks.resources]
+disk_gb = 3
+mem_mb = 512
+max_jobs = 1
+
+# Common B-KRN-02 software gate; no board image or hardware operation.
+[build.medmcu-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-medmcu-compile.sh"
+hostname = "mt6890-med-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "mt6890-medmcu-memory-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.medmcu-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 2
+
+# Common B-KRN-02 software gate; no board image or hardware operation.
+[build.medmcu-memory-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/mt6890-medmcu-checks.sh"
+hostname = "mt6890-med-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "mt6890-medmcu-memory-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.medmcu-memory-checks.resources]
+disk_gb = 3
+mem_mb = 512
+max_jobs = 1
+
+# Common MED-v1 source integration/compiler gate; accepted cohorts remain immutable.
+[build.common-variant]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-fan-e5.sh"
+hostname = "e5-scbuild"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-native-fan-source-proof-v1", dest = "fan-proof", name = "fan-source-binding.json", unpack = "none" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-reference-device-tree-v1", dest = "board", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "superconsole-kernel-tools-v23", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+]
+[build.common-variant.resources]
+retain_workspace = true
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 3
+
+# B-KRN-06 / B-HRD-01 native lifecycle object/sanitizer qualification, no firmware.
+[build.lifecycle-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/mt6890-lifecycle-checks.sh"
+hostname = "mt6890-lifecycle"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "mt6890-lifecycle-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.lifecycle-checks.resources]
+disk_gb = 3.5
+mem_mb = 512
+max_jobs = 1
+
+# Separate required native GCC15 object gate, paired with sanitizer checks.
+[build.lifecycle-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-lifecycle-compile.sh"
+hostname = "mt6890-lifecycle"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "mt6890-lifecycle-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.lifecycle-compile.resources]
+disk_gb = 3.5
+mem_mb = 512
+max_jobs = 1
+
+# Compile-only common PPE descriptor API; no product hooks or hardware operations.
+[build.ppe-mdma-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/kernel-ppe-mdma-compile.sh"
+hostname = "common-ppe-compile"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_PPE_SOC = "mt6890" }
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "common-ppe-mdma-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-mdma-compile.resources]
+disk_gb = 4
+mem_mb = 768
+max_jobs = 1
+
+[build.ppe-mdma-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-ppe-mdma-checks.sh"
+hostname = "common-ppe-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "mt6890", unpack = "tar.gz" },
+    { id = "er701-kernel3-inputs", dest = "mt6990", unpack = "tar.gz" },
+    { id = "common-ppe-mdma-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-mdma-checks.resources]
+disk_gb = 7
+mem_mb = 512
+max_jobs = 1
+
+# Bounded CCCI error-path object gate; published full cohorts remain immutable.
+[build.modem-uapi-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-modem-uapi-compile.sh"
+hostname = "mt6890-modem-uapi"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "superconsole-kernel-tools-v21", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+]
+[build.modem-uapi-compile.resources]
+disk_gb = 4
+mem_mb = 768
+max_jobs = 1
+
+# Read-only stock allocation proof; never boots stock code or touches the device.
+[build.fan-source-checks]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-fan-source-checks.sh"
+hostname = "mt6890-fan-source"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-fan-source-evidence-v1", dest = "evidence", unpack = "tar" },
+    { id = "superconsole-kernel-tools-v22", dest = "recipe", unpack = "tar" },
+]
+[build.fan-source-checks.resources]
+disk_gb = 1
+mem_mb = 256
+max_jobs = 1
+
+# Native kernel-side calibration object gate; no module cohort or hardware action.
+[build.wireless-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-wireless-eeprom-compile.sh"
+hostname = "wireless-native-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "common-wireless-eeprom-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.wireless-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+[build.wireless-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-wireless-eeprom-checks.sh"
+hostname = "wireless-source-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "mt6890", unpack = "tar.gz" },
+    { id = "er701-kernel3-inputs", dest = "mt6990", unpack = "tar.gz" },
+    { id = "common-wireless-eeprom-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.wireless-checks.resources]
+disk_gb = 5
+mem_mb = 512
+max_jobs = 1
+
+# Optional PPE path metadata ABI proof; not selected by product kernel builds.
+[build.ppe-path-abi-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-ppe-path-abi-compile.sh"
+hostname = "ppe-path-abi-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "common-ppe-path-abi-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-path-abi-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Independent native flowtable authority proof; frozen Alpha is unaffected.
+[build.ppe-flow-authority-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-ppe-flow-authority-compile.sh"
+hostname = "ppe-flow-authority-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "common-ppe-flow-authority-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-flow-authority-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+[build.ppe-flow-authority-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-ppe-flow-authority-checks.sh"
+hostname = "ppe-flow-authority-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "mt6890", unpack = "tar.gz" },
+    { id = "er701-kernel3-inputs", dest = "mt6990", unpack = "tar.gz" },
+    { id = "common-ppe-flow-authority-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-flow-authority-checks.resources]
+disk_gb = 5
+mem_mb = 512
+max_jobs = 1
+
+# Subsequent native cellular metadata candidate; frozen Alpha stays unchanged.
+[build.ppe-mdma-path-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-ppe-mdma-path-compile.sh"
+hostname = "ppe-native-path-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "common-ppe-mdma-path-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-mdma-path-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+[build.ppe-mdma-path-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-ppe-mdma-path-checks.sh"
+hostname = "ppe-native-path-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "mt6890", unpack = "tar.gz" },
+    { id = "er701-kernel3-inputs", dest = "mt6990", unpack = "tar.gz" },
+    { id = "common-ppe-mdma-path-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-mdma-path-checks.resources]
+disk_gb = 5
+mem_mb = 512
+max_jobs = 1
+
+# Reusable driver compiler probe; no board controller is bound or loaded.
+[build.native-display-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-native-display-compile.sh"
+hostname = "native-display-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "common-native-display-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.native-display-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+[build.native-display-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-native-display-checks.sh"
+hostname = "native-display-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "common-native-display-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.native-display-checks.resources]
+disk_gb = 1
+mem_mb = 512
+max_jobs = 1
+
+# Independent common PPE ownership/lifetime compiler gate; no active provider.
+[build.ppe-resources-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-ppe-resources-compile.sh"
+hostname = "ppe-resource-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "common-ppe-resource-tools-v4", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-resources-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+[build.ppe-resources-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-ppe-resources-checks.sh"
+hostname = "ppe-resource-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [{ id = "common-ppe-resource-tools-v4", dest = "recipe", unpack = "tar" }]
+[build.ppe-resources-checks.resources]
+disk_gb = 1
+mem_mb = 512
+max_jobs = 1
+
+# Scalar destination format API/compiler proof only; no provider or MMIO/DMA.
+[build.ppe-mdma-tx-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-ppe-mdma-tx-compile.sh"
+hostname = "ppe-destination-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "common-ppe-mdma-tx-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-mdma-tx-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+[build.ppe-mdma-tx-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-ppe-mdma-tx-checks.sh"
+hostname = "ppe-destination-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6990-hnat-reference-source-v1", dest = "reference", unpack = "tar.gz" },
+    { id = "common-ppe-mdma-tx-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-mdma-tx-checks.resources]
+disk_gb = 1
+mem_mb = 512
+max_jobs = 1
+
+[build.ppe-entry-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-ppe-entry-checks.sh"
+hostname = "ppe-staging-entry-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6990-hnat-reference-source-v1", dest = "reference", unpack = "tar.gz" },
+    { id = "common-ppe-entry-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-entry-checks.resources]
+disk_gb = 1
+mem_mb = 512
+max_jobs = 1
+
+[build.ppe-entry-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-ppe-entry-compile.sh"
+hostname = "ppe-staging-entry-compile"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "mt6990-hnat-reference-source-v1", dest = "reference", unpack = "tar.gz" },
+    { id = "common-ppe-entry-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-entry-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Initial IPv4 TCP trial preparation; object qualification, no active provider.
+[build.ppe-initial-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/kernel-ppe-initial-compile.sh"
+hostname = "ppe-ipv4-compile"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_SOC = "mt6890" }
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "kernel-ppe-initial-trial-tools-v7", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-initial-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+[build.ppe-initial-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-ppe-initial-checks.sh"
+hostname = "ppe-ipv4-sanitizers"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "mt6990-hnat-reference-source-v1", dest = "reference", unpack = "tar.gz" },
+    { id = "kernel-ppe-initial-trial-tools-v7", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-initial-checks.resources]
+disk_gb = 1
+mem_mb = 768
+max_jobs = 1
+
+# KR-08 corrective cohort: exact frozen Alpha.1 pipeline plus declared SSPM source fix.
+[build.sspm-alpha]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-sspm-alpha-e5.sh"
+hostname = "e5-scbuild"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "kernel-sspm-correction-tools-v1", dest = "correction", unpack = "tar" },
+    { id = "e5-native-fan-source-proof-v1", dest = "fan-proof", name = "fan-source-binding.json", unpack = "none" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-reference-device-tree-v1", dest = "board", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "superconsole-kernel-tools-v23", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+]
+[build.sspm-alpha.resources]
+retain_workspace = true
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 3
+
+
+# Actual native nftables constructor/parser sanitizer proof; no provider activation.
+[build.ppe-flow-rule-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-ppe-flow-rule-checks.sh"
+hostname = "ppe-native-rule-tests"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_SOC = "mt6890" }
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "kernel-ppe-reconciled-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-flow-rule-checks.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Independent DSA.5 continuation with the qualified common SSPM correction.
+[build.sspm-dsa]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-sspm-dsa-e5.sh"
+hostname = "e5-scbuild"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "kernel-sspm-correction-tools-v1", dest = "correction", unpack = "tar" },
+    { id = "e5-native-fan-source-proof-v1", dest = "fan-proof", name = "fan-source-binding.json", unpack = "none" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-reference-device-tree-v1", dest = "board", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "superconsole-kernel-tools-v23", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+]
+[build.sspm-dsa.resources]
+retain_workspace = true
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 3
+
+# Common native MED ownership; independent software qualification, no deployment.
+[build.ppe-med-owner-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/kernel-ppe-med-owner-compile.sh"
+hostname = "ppe-native-med"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_SOC = "mt6890" }
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "superconsole-kernel-tools-v32", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-med-owner-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Common native MED ownership; independent software qualification, no deployment.
+[build.ppe-med-owner-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-ppe-med-owner-checks.sh"
+hostname = "ppe-native-med"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_SOC = "mt6890" }
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "common-mt6890-kernel-65c0370dff98", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-med-owner-checks.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Native host object gate; separately versioned full trial cohort remains required.
+[build.ppe-eth-host-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/kernel-ppe-eth-host-compile.sh"
+hostname = "ppe-native-eth"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_SOC = "mt6890" }
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "superconsole-kernel-tools-v36", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-eth-host-compile.resources]
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 1
+
+# Common actual-source host/lifetime/diagnostic sanitizer models, no hardware.
+[build.ppe-eth-host-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-ppe-eth-host-checks.sh"
+hostname = "ppe-native-eth-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "superconsole-kernel-tools-v36", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-eth-host-checks.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Independent full native PPE trial; preserve Alpha.2 and its inputs.
+[build.ppe-trial]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-ppe-trial-e5.sh"
+hostname = "e5-scbuild"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "kernel-ppe-trial-tools-v1", dest = "ppe", unpack = "tar" },
+    { id = "kernel-sspm-correction-tools-v1", dest = "correction", unpack = "tar" },
+    { id = "e5-native-fan-source-proof-v1", dest = "fan-proof", name = "fan-source-binding.json", unpack = "none" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-reference-device-tree-v1", dest = "board", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "superconsole-kernel-tools-v23", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+]
+[build.ppe-trial.resources]
+retain_workspace = true
+disk_gb = 6
+mem_mb = 2000
+max_jobs = 3
+
+
+# Actual native nftables constructor/parser sanitizer proof; no provider activation.
+
+# B-HRD-01 common native driver object/API gate; no frozen cohort replacement.
+[build.mcupm-memory-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-mcupm-memory-compile.sh"
+hostname = "mcupm-memory-native"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "kernel-mcupm-memory-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.mcupm-memory-compile.resources]
+retain_workspace = false
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 2
+
+# Bounded subsequent ATF source/API qualification; no frozen kernel is changed.
+[build.atf-memory-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-atf-memory-compile.sh"
+hostname = "atf-memory-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "kernel-atf-memory-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.atf-memory-compile.resources]
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = false
+
+# Independently versioned subsequent memory-hardening candidate; frozen kinds unchanged.
+[build.memory-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-memory-hardened-kernel.sh"
+hostname = "e5-scbuild"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_VARIANT = "e5-250ma" }
+inputs = [
+    { id = "kernel-common-memory-tools-v1", dest = "memory", unpack = "tar" },
+    { id = "e5-native-fan-source-proof-v1", dest = "fan-proof", name = "fan-source-binding.json", unpack = "none" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-reference-device-tree-v1", dest = "board", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "superconsole-kernel-tools-v23", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+]
+[build.memory-kernel.resources]
+retain_workspace = true
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 3
+
+# B-HRD-01: opt-in parser leaf-object gate, no WED provider enablement or cohort.
+[build.wed-firmware-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-wed-firmware-compile.sh"
+hostname = "common-wed-parser"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "kernel-native-wed-parser-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.wed-firmware-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 2
+
+# Complete native flow producer compatibility; frozen PPE payload is unchanged.
+[build.ppe-native-match-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-ppe-native-match-checks.sh"
+hostname = "ppe-native-match-tests"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_SOC = "mt6890" }
+inputs = [
+    { id = "ppe-native-match-reference-v2", dest = "reference", unpack = "tar" },
+    { id = "kernel-ppe-native-match-tools-v3", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-native-match-checks.resources]
+disk_gb = 1
+mem_mb = 768
+max_jobs = 1
+retain_workspace = false
+
+# Unchanged common MT6890 native power-on routines, not a corrective cohort.
+[build.scpsys-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-scpsys-checks.sh"
+hostname = "scpsys-native-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "kernel-scpsys-test-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.scpsys-checks.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+retain_workspace = false
+
+# B-HRD-01: opt-in source/API proof only; frozen E5/Y5 untouched.
+[build.power-consumer-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-power-consumer-compile.sh"
+hostname = "power-consumer-api"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "kernel-power-consumer-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.power-consumer-compile.resources]
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = false
+
+
+# Independent missing-owner RX correction; frozen Alpha.2/PPE/DSA inputs remain immutable.
+[build.cellular-fallback]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-cellular-fallback-e5.sh"
+hostname = "e5-scbuild"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "kernel-cellular-software-fallback-tools-v1", dest = "cellular", unpack = "tar" },
+    { id = "kernel-sspm-correction-tools-v1", dest = "correction", unpack = "tar" },
+    { id = "e5-native-fan-source-proof-v1", dest = "fan-proof", name = "fan-source-binding.json", unpack = "none" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-reference-device-tree-v1", dest = "board", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "superconsole-kernel-tools-v23", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+]
+[build.cellular-fallback.resources]
+retain_workspace = true
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 3
+
+# Common pure-record engine; this target requests no hardware or kernel change.
+[build.boot-control-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-boot-control-checks.sh"
+hostname = "kernel-boot-control-tests"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "kernel-lk-ab0-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.boot-control-checks.resources]
+disk_gb = 0.2
+mem_mb = 256
+max_jobs = 1
+retain_workspace = false
+
+# KR-11 optional frontend/API proof; no native NAND writer or device selection.
+[build.boot-control-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/kernel-boot-control-compile.sh"
+hostname = "kernel-boot-control-api"
+env_vars = { SC_BOOT_CONTROL_TREE = "/work/source/linux-6.18.44", SC_BOOT_CONTROL_REFERENCE_CONFIG = "/work/kernel/cohort/kernel.config" }
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "linux-6.18.44-upstream", dest = "source", unpack = "tar.xz" },
+    { id = "e5-6.18.44-sc-mt6890.2", dest = "kernel", unpack = "tar" },
+    { id = "kernel-boot-slot-api-1ea16efa", dest = "recipe", unpack = "tar" },
+]
+[build.boot-control-compile.resources]
+disk_gb = 4
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = false
+
+# Independent native cooling-fault source candidate; no board curve/cohort change.
+[build.cooling-failsafe-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/kernel-cooling-failsafe-compile.sh"
+hostname = "kernel-cooling-failsafe-api"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "kernel-cooling-failsafe-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.cooling-failsafe-compile.resources]
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = false
+
+# Common NAND checked power acquisition/API proof; no cohort or partition change.
+[build.nandx-pm-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/kernel-nandx-pm-compile.sh"
+hostname = "kernel-nandx-pm-api"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "kernel-nandx-pm-tools-v3", dest = "recipe", unpack = "tar" },
+]
+[build.nandx-pm-compile.resources]
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = false
+
+# KR-11 read-only native media preflight; no writer/cohort/DT selection.
+[build.nandx-ab0-preflight-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/kernel-nandx-ab0-preflight-compile.sh"
+hostname = "kernel-nandx-ab0-api"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "kernel-nandx-ab0-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.nandx-ab0-preflight-compile.resources]
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = false
+
+[build.nandx-transport-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/kernel-nandx-transport-compile.sh"
+hostname = "kernel-nandx-transport"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "kernel-nandx-transport-tools-v1", dest = "recipe", unpack = "tar" },
+]
+[build.nandx-transport-compile.resources]
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 2
+retain_workspace = false
+
+
+# Independent KR-11 complete kernel/board software candidate; retain unique ELF until preserved.
+[build.boot-success-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-boot-control-e5.sh"
+hostname = "e5-scbuild"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-native-fan-source-proof-v1", dest = "fan-proof", name = "fan-source-binding.json", unpack = "none" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-reference-device-tree-v1", dest = "board", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "superconsole-kernel-tools-v24", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+]
+[build.boot-success-kernel.resources]
+retain_workspace = true
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 3
+
+# Independent whole-kernel thermal policy; prior frozen inputs unchanged.
+[build.native-cooling-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-native-cooling-e5.sh"
+hostname = "e5-scbuild"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-native-fan-source-proof-v1", dest = "fan-proof", name = "fan-source-binding.json", unpack = "none" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-reference-device-tree-v1", dest = "board", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "superconsole-kernel-tools-v26", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+]
+[build.native-cooling-kernel.resources]
+retain_workspace = true
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 3
+
+# Combined candidate5: existing cellular, boot-success, thermal, DSA and native PPE.
+[build.combined-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-combined-e5.sh"
+hostname = "e5-scbuild"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-native-fan-source-proof-v1", dest = "fan-proof", name = "fan-source-binding.json", unpack = "none" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-reference-device-tree-v1", dest = "board", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "superconsole-kernel-tools-v37", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+]
+[build.combined-kernel.resources]
+retain_workspace = true
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 3
+
+# Common native RGB API check only; no device binding, module load or frozen cohort change.
+[build.native-rgb-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-native-rgb-compile.sh"
+hostname = "native-rgb-check"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+  { id = "common-native-rgb-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.native-rgb-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+[build.native-rgb-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-native-rgb-checks.sh"
+hostname = "native-rgb-checks"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [{ id = "common-native-rgb-tools-v2", dest = "recipe", unpack = "tar" }]
+[build.native-rgb-checks.resources]
+disk_gb = 1
+mem_mb = 512
+max_jobs = 1
+
+# Owner-authorised independent native RGB cohort/trial; frozen combined selection retained.
+[build.native-rgb-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-native-rgb-e5.sh"
+hostname = "e5-scbuild"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-native-fan-source-proof-v1", dest = "fan-proof", name = "fan-source-binding.json", unpack = "none" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-reference-device-tree-v1", dest = "board", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "kernel-native-rgb-cohort-tools-v1", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+]
+[build.native-rgb-kernel.resources]
+retain_workspace = true
+disk_gb = 10
+mem_mb = 2000
+max_jobs = 3
+
+# Common offline driver/API gate only; no selected board binding or firmware.
+[build.native-stepper-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-native-stepper-compile.sh"
+hostname = "native-stepper-check"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+  { id = "common-native-stepper-tools-v3", dest = "recipe", unpack = "tar" },
+]
+[build.native-stepper-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+[build.native-stepper-checks]
+runner = "native-vm"
+env = "debian-13-openwrt"
+recipe = "build-platform/recipes/kernel-native-stepper-checks.sh"
+hostname = "native-stepper-checks"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [{ id = "common-native-stepper-tools-v3", dest = "recipe", unpack = "tar" }]
+[build.native-stepper-checks.resources]
+disk_gb = 1
+mem_mb = 512
+max_jobs = 1
+
+# New source qualification only; published cohorts retain their original source pins.
+[build.product-init-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-product-init-compile.sh"
+hostname = "product-init-check"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+  { id = "common-mt6890-kernel-65c0370dff98", dest = "recipe", unpack = "tar" },
+]
+[build.product-init-compile.resources]
+disk_gb = 4
+mem_mb = 1024
+max_jobs = 1
+
+[build.msdc-runtime-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-msdc-runtime-compile.sh"
+hostname = "msdc-runtime-check"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+  { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+  { id = "mt6890-msdc-runtime-tools-v2", dest = "recipe", unpack = "tar" },
+]
+[build.msdc-runtime-compile.resources]
+disk_gb = 3
+mem_mb = 768
+max_jobs = 1
+
+# Opt-in motor bench producer on the maintained common MT6890/RGB composition.
+# Compilation does not authorise deployment, GPIO claims or motor movement.
+[build.native-motor-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-native-motor-e5.sh"
+hostname = "e5-motor-bench"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [
+    { id = "e5-native-fan-source-proof-v1", dest = "fan-proof", name = "fan-source-binding.json", unpack = "none" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-reference-device-tree-v1", dest = "board", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "common-mt6890-kernel-65c0370dff98", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+    { id = "e5-gcc15-feature-recipe-v3", dest = "compiler", name = "e5-kernel.sh", unpack = "none" },
+]
+[build.native-motor-kernel.resources]
+disk_gb = 16
+mem_mb = 2000
+max_jobs = 3
+
+# Tiny operator client build in the existing native worker, no kernel workspace.
+[build.native-stepper-bench]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/native-stepper-bench.sh"
+hostname = "native-stepper-bench"
+binds = [{ src = "work", dst = "/work" }]
+inputs = [{ id = "common-stepper-bench-tools-v1", dest = "recipe", unpack = "tar" }]
+[build.native-stepper-bench.resources]
+disk_gb = 1
+mem_mb = 256
+max_jobs = 1
+
+
+# Candidate-scoped baseline CPU transport; historical kinds and inputs unchanged.
+[build.ppe-software-rx-compile]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/kernel-ppe-eth-host-compile.sh"
+hostname = "ppe-native-eth"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_NATIVE_PPE_SOFTWARE_RX = "1", SC_KERNEL_SOC = "mt6890" }
+inputs = [
+    { id = "e5-kernel94-inputs", dest = "source", unpack = "tar.gz" },
+    { id = "superconsole-distribution-64c34db48130", dest = "recipe", unpack = "tar" },
+]
+[build.ppe-software-rx-compile.resources]
+disk_gb = 3
+mem_mb = 1024
+max_jobs = 1
+
+# Isolated kernel build. Existing release and fallback profiles are unchanged.
+[build.linux618-kernel]
+runner = "native-vm"
+env = "alpine-3.24-gcc15"
+recipe = "build-platform/recipes/mt6890-618.sh"
+hostname = "mt6890-linux618"
+binds = [{ src = "work", dst = "/work" }]
+env_vars = { SC_KERNEL_VARIANT = "e5-250ma", SC_KERNEL_LOCALVERSION = "-sc-mt6890.5" }
+inputs = [
+    { id = "kernel-ccci-control-4c7a092f", dest = "ccci", name = "ccci-control.py", unpack = "none" },
+    { id = "openwrt-25.12.6-jffs2-lzma-530", dest = "codec", name = "jffs2-lzma.patch", unpack = "none" },
+    { id = "e5-6.12.112-sc-motor.1", dest = "board", name = "baseline.tar", unpack = "none" },
+    { id = "linux-6.18.44-upstream", dest = "inputs", name = "linux.tar.xz", unpack = "none" },
+    { id = "openwrt-gpio-buttons-25.12.6-source", dest = "buttons", unpack = "tar" },
+    { id = "e5-kernel94-inputs", dest = "reference", unpack = "tar.gz" },
+    { id = "mt6890-k1-generic-0101", dest = "source", unpack = "tar.zst" },
+    { id = "common-mt6890-kernel-a230f37b6f60", dest = "recipe", unpack = "tar" },
+    { id = "fg370-gem6xxx-files-5.15", dest = "donor", unpack = "tar" },
+]
+[build.linux618-kernel.resources]
+disk_gb = 24
+mem_mb = 2800
+max_jobs = 3

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "status": "observed-native-ifdown-regression-pass",
+  "predecessor": "qualification/openwrt/evidence/cellular-flowtable-native-20261204.json",
+  "scope-clarification": "The predecessor removed a down interface after an explicit firewall reload; it did not qualify the automatic ifdown trigger.",
+  "hardware-trial9-observations": {
+    "source": "Principal read of shared private trial9 captures; Claude verified r43 B pins and 3/3 WAN pings in issue3 comment7408012808",
+    "r3-strict-verification-and-installation": true,
+    "software-members": [
+      "br-lan",
+      "ccmni1"
+    ],
+    "hardware-flag-members": [
+      "eth1",
+      "ccmni1"
+    ],
+    "replacement-members": [
+      "eth1",
+      "ccmni2"
+    ],
+    "old-member-removed-on-reload": true,
+    "automatic-ifdown-reload": false,
+    "cellular-rx": "zero"
+  },
+  "correction": {
+    "patch": "distribution/openwrt/patches/firewall4/002-interface-down-reload.patch",
+    "rule": "Let the existing enabled-firewall/relevant-zone handler reload on ifdown as well as ifup/ifupdate",
+    "new-standard-package-release": 5,
+    "hotplug-script-sha256": "a6817295443895bd7410c1f10b6b0812cbcead06d2ef6668f252af2a724d0e79",
+    "new-service-or-modem-owner": false
+  },
+  "native-regression": {
+    "actual-netifd-firewall4-nftables": true,
+    "actual-packaged-ifdown-handler-invoked": true,
+    "test-issued-explicit-down-reload": false,
+    "down-member-removed": true,
+    "session-interface-replacement": true,
+    "explicit-parent-preference": true,
+    "log-sha256": "8a5c1dbbe590849c1ea67d97fbbb6c589c02da1abb7e887cce42ac01b68ec993"
+  },
+  "native-r5-package": {
+    "job": "superconsole-radiod-firewall4-apk-20261204t095026z-93b4",
+    "manifest-sha256": "4fb65dea63210a0675a8cfaace1c1173856df7df37097bbcd9d2cd65778a4326",
+    "apk-sha256-before-programme-signing": "21c32aa79aee2cd78d086fea35f82ebc658b661977b79a8866db5e9592f6cb1a",
+    "independently-read-back-artifacts": 6,
+    "both-package-files-match-native-regression": true,
+    "source-input": "superconsole-distribution-4a42004d6e15",
+    "publication-input-sha256": "da6b0e19f3640854729900beb8975ea4717d915659b4aa5b7ec8b6cbd8ac227b",
+    "programme-signing": "Job972d completed; superseded by clean r7 before device delivery"
+  },
+  "r5-device-installation": false,
+  "hardware-offload-qualified": false,
+  "cellular-rx-qualified": false,
+  "native-r7-package": {
+    "job": "superconsole-radiod-firewall4-apk-20261204t100820z-1e86",
+    "manifest-sha256": "b188515abc7f8b0efadfcb4ddcebc2f231e854040cc7e938579202ac2d22fca8",
+    "apk-sha256-before-programme-signing": "0ad69b3fd42ce472d52373f21c0343b2c13380a30cfd922eb9b4b3b58bb45865",
+    "independently-read-back-artifacts": 6,
+    "source-input": "superconsole-distribution-ed5a4237f1e6",
+    "no-orig-files-in-native-adbdump": true,
+    "publication-input-sha256": "b442c9712c6e9849410386520d49f20c975489ecfbccbddc46687e7f21457284",
+    "programme-signing": "passed",
+    "both-active-files-match-native-regression": true,
+    "programme-publication-job": "superconsole-apk-publication-firewall4-20261204t101355z-35c4",
+    "programme-manifest-sha256": "a677e1652898d61b292ce3faa5c6dfbd56dc25aea48384132eec41bc31953cab",
+    "signed-apk-sha256": "fa5366fc66dc2e350811419d176633615d6081c079503214a2c4b59074d300db",
+    "signed-index-sha256": "8ca6aa54720bbc9bca41469c923fb78e5c76297cba779011830162bbf06ed2fd",
+    "independently-read-back-publication-artifacts": 15,
+    "signature-and-index-verified": true,
+    "payload-and-metadata-preserved": true,
+    "empty-trust-and-tamper-rejected": true,
+    "strict-native-target-verifier": "passed with exact published public key in disposable fixture; no device or persistent trust change"
+  }
+}
