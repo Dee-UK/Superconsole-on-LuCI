@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "import": "IMP-0043",
+  "purpose": "Host-side MC7510 bundle signing and verification tools and tests",
+  "source_repository": "Dee-UK/luci-superconsole",
+  "source_commit": "789c97886da8afbf51840a38fa3de5ae4f2de20e",
+  "byte_identical": true,
+  "files": [
+    {
+      "source_path": "lib/releaseauth/auth.go",
+      "dest_path": "lib/releaseauth/auth.go",
+      "mode": "100644",
+      "source_blob": "e3ddff3cdbfa52187670decb82d1763fd0e7825b",
+      "sha256": "fe4ba204358604a6e72249e432b283886643f0ef9c6e3ceed24582fdbad09430"
+    },
+    {
+      "source_path": "lib/releaseauth/auth_test.go",
+      "dest_path": "lib/releaseauth/auth_test.go",
+      "mode": "100644",
+      "source_blob": "4becea1a46c0401127d361733eedc6d49590ac97",
+      "sha256": "de234ca5eb6a4a4308e27eef8d9e5699a612429163aa2a197ca7fb80eeafe6cc"
+    },
+    {
+      "source_path": "lib/releaseauth/cmd/sc-release-sign/main.go",
+      "dest_path": "lib/releaseauth/cmd/sc-release-sign/main.go",
+      "mode": "100644",
+      "source_blob": "b85d6a94b44b975d97d3ff7bb38c200ab2394553",
+      "sha256": "b7009791a5f815e102d66fc99b39e71b445ab3d80c4c41d97f620fcaa5ce5abe"
+    },
+    {
+      "source_path": "lib/releaseauth/cmd/sc-release-verify/main.go",
+      "dest_path": "lib/releaseauth/cmd/sc-release-verify/main.go",
+      "mode": "100644",
+      "source_blob": "127b9482463210581ddc167b0c204904dd437a67",
+      "sha256": "1a0372c11b2731d72a0f3576cd19b252b04d51f9681e2ec13a9b4867e3f09e4e"
+    },
+    {
+      "source_path": "lib/releaseauth/go.mod",
+      "dest_path": "lib/releaseauth/go.mod",
+      "mode": "100644",
+      "source_blob": "5c78bb63ead7271b51f2e001c31bde91f50c79e1",
+      "sha256": "118c87fdcea8fe6eeda9451341c8dc7bd3807569ea196f27b574a9e8358bf169"
+    },
+    {
+      "source_path": "lib/releaseauth/store_unix.go",
+      "dest_path": "lib/releaseauth/store_unix.go",
+      "mode": "100644",
+      "source_blob": "1f1bd2539f714048fc1df6e75754844e59cfa9a7",
+      "sha256": "390e58229087370a32965e2073a8d4c5bd2f114acaa539d0c78f50b7c0091549"
+    }
+  ]
+}

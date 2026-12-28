@@ -13,6 +13,7 @@ This is a **private engineering repository**. It starts with a single source sna
 | Build the installer | [Build inputs and verification](tools/installer/README.md#build-inputs) and [source pins](tools/installer/sources.sha256.json) |
 | Change LuCI or radio behaviour | [Product source](product/superconsole/), [radio engine](product/superconsole/radio/engine/) and [API contracts](product/superconsole/api/) |
 | Work on a device | [Device profiles](devices/), [kernel changes](platform/kernel/), [OpenWrt feed and targets](distribution/openwrt/) |
+| Verify or sign an MC7510 application bundle | [Release tools and key handling](lib/releaseauth/README.md) |
 | Build or test a change | [Build recipes](build-platform/recipes/), [tools](tools/) and [qualification records](qualification/) |
 | Understand design choices | [Architecture](docs/architecture/SuperConsole-Architecture-Blueprint.md), [design notes](docs/design/) and [decisions](docs/adr/README.md) |
 
