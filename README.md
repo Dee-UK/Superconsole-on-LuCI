@@ -14,6 +14,7 @@ This is a **private engineering repository**. It starts with a single source sna
 | Check a router over SSH | [Installer quick start](tools/installer/START-HERE.txt) and [E5 stock recovery mode](tools/installer/E5-KEEP-STOCK.txt) |
 | Build the installer | [Build inputs and verification](tools/installer/README.md#build-inputs) and [source pins](tools/installer/sources.sha256.json) |
 | Change LuCI or radio behaviour | [Product source](product/superconsole/), [radio engine](product/superconsole/radio/engine/) and [API contracts](product/superconsole/api/) |
+| Start MC7523 development | [Arrival notes and open questions](docs/design/MC7523-START.md) · preparation only |
 | Work on a device | [Device profiles](devices/), [kernel changes](platform/kernel/), [OpenWrt feed and targets](distribution/openwrt/) |
 | Verify or sign an MC7510 application bundle | [Release tools and key handling](lib/releaseauth/README.md) |
 | Build or test a change | [Build recipes](build-platform/recipes/), [tools](tools/) and [qualification records](qualification/) |
@@ -44,6 +45,8 @@ The table describes the **0.5.2 private test installer**. Obtain the matching ex
 | [GreenPacket Y5-210MU](devices/y5-210mu/) | Checks 36 inputs. Development hardware and simulations were tested. Stock installation and first boot remain unverified. |
 | [ZTE MC7510](devices/mc7510/) | The installer checks firmware and board compatibility. A prior installation was reported successful. |
 | [TP-Link ER701-5G-Outdoor](devices/er701/) | Inventory only. Supports `--check` and `--status`. |
+
+The prebuilt ZIP installs its packaged revision. It requires no SDK or signing key on the user’s computer. It does not fetch newer commits.
 
 From the directory containing the executable, replace `ROUTER` with the actual address. Run only the command for your model. Add `.exe` on Windows.
 
