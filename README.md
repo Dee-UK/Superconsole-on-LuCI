@@ -29,7 +29,7 @@ python3 -I tools/check-publication.py --all-refs
 SCBUILD_HOME="$(mktemp -d)" ./scripts/scbuild targets
 ```
 
-Use Python 3.11 or later. The last command lists targets using a temporary configuration. It does not submit a build. Configure a Git account alias and a private email address before committing. Read [AGENTS.md](AGENTS.md) for engineering rules.
+Use Python 3.11 or later. The last command lists targets using a temporary configuration. It does not submit a build. Configure a Git account alias and a private email address before committing. See [AGENTS.md](AGENTS.md) for contribution guidance. You can work from your own machine with or without AI assistance.
 
 ## Check a modem
 
@@ -68,4 +68,4 @@ sh tools/test-kernel-contracts.sh
 
 The full radio suite also needs [private inputs](product/superconsole/radio/PRIVATE-INPUTS.lock.json). On an authorised build host set `SCBUILD_NAS_HOST` and `SCBUILD_NAS_ROOT` to the private archive location, then run `python3 -I tools/restore-private-inputs.py radio-engine` and `./tools/test-engine.sh`. Storage names in historical records are aliases.
 
-Shared firmware builds require an authorised `scbuild` controller, registered worktree, matching SDK and archived inputs. This checkout does not take over the existing controller. Keep firmware, SDK material, private keys, device captures, compiled packages and build caches outside Git. Review the [licence notes](docs/audit/LICENCE-REVIEW.md) before any redistribution.
+For firmware builds, use your own configured `scbuild` environment or an authorised shared builder. Each environment manages its own registered worktrees, SDK and archived inputs. A fresh clone does not take over an existing builder. Keep firmware, SDK material, private keys, device captures, compiled packages and build caches outside Git. Review the [licence notes](docs/audit/LICENCE-REVIEW.md) before any redistribution.

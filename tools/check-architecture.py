@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mechanical architecture compliance checks (AGENTS.md rules 1, 2, 5, 6, 9, 11, 14).
+"""Mechanical architecture and source hygiene checks for this repository.
 
 Run from anywhere: python3 -I tools/check-architecture.py
 Exit status 1 on any finding. Checks are deliberately simple and conservative; a
