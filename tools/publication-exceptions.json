@@ -332,21 +332,21 @@
    "reason": "ADR-0030. Same public resolver ping target in the account-labelled trial record."
   },
   {
-   "path": "docs/modem-directory/data/records-01.js",
+   "path": "Modem Directory/data/records-01.js",
    "blob": "385be15093ad976ca745bc3cd5d0763502486a43",
    "kind": "e-mail",
    "value_sha256": "7b17fb0bd173f625b58636fb796407c22b3d16fc78302d79f0fd30c2fc2fc068",
    "reason": "ADR-0034. Reserved SIP sample identity."
   },
   {
-   "path": "docs/modem-directory/data/records-02.js",
+   "path": "Modem Directory/data/records-02.js",
    "blob": "dac0d97d8c47a5a677ec8c5e6ebb8824eef5c671",
    "kind": "public IPv4",
    "value_sha256": "5e61917070c7a8bcc2d11bf8167b73c4f0fea4a19bd75eee1bc0fb1b222247a7",
    "reason": "ADR-0034. 3GPP TS 36.213 table identifier."
   },
   {
-   "path": "docs/modem-directory/radio-panel.html",
+   "path": "Modem Directory/radio-panel.html",
    "blob": "2add17460f29fab194c90cdca766970039c44ccf",
    "kind": "IMEI/ICCID-like",
    "value_sha256": "74e9dcb214bb5e7c83cda53bd23e405aa9542bfeb2ae977b5201d84a14abd199",

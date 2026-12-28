@@ -1,6 +1,6 @@
 # Modem directory
 
-Open [Modem Directory.html](Modem%20Directory.html) from a local checkout. Keep its `data/` folder alongside it. The page searches 2,176 entries offline. No modem connection is needed.
+GitHub displays the HTML source. To use the interactive directory, clone the repository or download and extract its ZIP. Open [Modem Directory.html](Modem%20Directory.html) from a local checkout. Keep its `data/` folder alongside it. The page searches 2,176 entries offline. No modem connection is needed.
 
 This private reference summarises observations and technical research in the project’s own words. It draws on confidential material. Keep it private pending a separate distribution review. Raw captures, firmware, headers and the workstation research archive are excluded.
 
