@@ -351,6 +351,13 @@
    "kind": "IMEI/ICCID-like",
    "value_sha256": "74e9dcb214bb5e7c83cda53bd23e405aa9542bfeb2ae977b5201d84a14abd199",
    "reason": "ADR-0034. Maximum unsigned 48-bit tick count."
+  },
+  {
+   "blob": "b5ae5d370c7910d0b0e9146ddf99758dcffdf158",
+   "path": "Modem Directory/data/records-05.js",
+   "kind": "public IPv4",
+   "value_sha256": "ff0cc70df73b36be764ad0f981766a2f6d5cdcfc30da995e1da7e6b6349414d9",
+   "reason": "3GPP TS 24.501 clause number in the description of SBP feature 1095. A changed file is rescanned."
   }
  ]
 }

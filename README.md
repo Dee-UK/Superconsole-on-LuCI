@@ -4,13 +4,13 @@
 
 SuperConsole adds cellular controls and diagnostics to OpenWrt through LuCI. A common interface uses the features reported by each modem. The source includes the radio services, device support, OpenWrt packages, kernel changes, build recipes and a universal SSH installer.
 
-This is a **private engineering repository**. It starts with a single source snapshot. Old Git revisions, issues, draft releases and session notes remain in the original private project. Earlier commit IDs in technical records refer to that archive.
+This engineering repository starts with a single source snapshot. Old Git revisions, issues, draft releases and session notes remain in the original private project. Earlier commit IDs in technical records refer to that archive.
 
 ## Choose a starting point
 
 | I want to… | Start here |
 | --- | --- |
-| Look up a command or message | [Modem directory](Modem%20Directory/) with 2,176 searchable entries, field tables and offline previews |
+| Look up a command, message or SBP feature | [Modem directory](Modem%20Directory/) with 4,370 searchable entries, field tables and offline previews |
 | Check a router over SSH | [Installer quick start](tools/installer/START-HERE.txt) and [E5 stock recovery mode](tools/installer/E5-KEEP-STOCK.txt) |
 | Build the installer | [Build inputs and verification](tools/installer/README.md#build-inputs) and [source pins](tools/installer/sources.sha256.json) |
 | Change LuCI or radio behaviour | [Product source](product/superconsole/), [radio engine](product/superconsole/radio/engine/) and [API contracts](product/superconsole/api/) |
@@ -22,7 +22,7 @@ This is a **private engineering repository**. It starts with a single source sna
 
 ## Explore offline
 
-Clone the private repository with an authorised GitHub account. Open `Modem Directory/Modem Directory.html` in a browser and keep the adjacent `data/` folder in place. Try searching for `ECACOMB` or `MIPC-040F`. The directory and radio previews work without a connected modem.
+Clone the repository or download and extract the ZIP. Open `Modem Directory/Modem Directory.html` in a browser and keep `sbp.js` and the adjacent `data/` folder in place. Compare the MC7510 P35, Y5 P44 and E5 P39 under **SBP**. The E5 inventory comes from an offline backup. Try searching for `P35 990`, `Y5 1050`, `E5 1211`, `ECACOMB` or `MIPC-040F`. The directory and radio previews work without a connected modem.
 
 ```sh
 git clone https://github.com/Dee-UK/Superconsole-on-LuCI.git
