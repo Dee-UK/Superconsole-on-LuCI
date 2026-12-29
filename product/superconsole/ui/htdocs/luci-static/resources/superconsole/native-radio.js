@@ -31,7 +31,7 @@ function panel(title,subtitle,body){return h('section',{class:'cbi-section sc-ra
 function message(text,tone){return h('div',{class:'alert-message '+(tone==='error'?'warning':'notice')},text);}
 var stylePending;
 function loadStyle(){
-    if(!session.getLocalData('superconsole-native-radio-menu-v7')){ui.menu.flushCache();session.setLocalData('superconsole-native-radio-menu-v7',true);}
+    if(!session.getLocalData('superconsole-native-radio-menu-v8')){ui.menu.flushCache();session.setLocalData('superconsole-native-radio-menu-v8',true);}
     // Load before render, then keep the scoped sheet inside #view. Themes may
     // disable or deduplicate head styles while navigating between LuCI views.
     if(!stylePending)stylePending=request.get(L.resource('superconsole/radio-native.css')+'?v='+encodeURIComponent(L.env&&L.env.resource_version||'20261102-radio-ui'),{cache:true,timeout:10000}).then(function(res){

@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"modemctl/drivers/y5"
+	"modemctl/providers/mtkendc"
 )
 
 // Provider names this adapter in contract-v3 replies.
@@ -165,6 +166,12 @@ func scanKinds(native bool) []string {
 // capabilities is the contract-v3 capability document the core composes
 // (core/lib/capabilities.uc): the features this backend serves through v3 today.
 func capabilities() map[string]any {
+	ca := map[string]any{"state": "supported"}
+	worker, _ := os.ReadFile("/usr/libexec/superconsole/radio-job")
+	if strings.Contains(string(worker), mtkendc.Kind+"=") {
+		ca["kinds"] = []string{"opota", mtkendc.Capability, mtkendc.FallbackCapability}
+		ca["write"] = "classified"
+	}
 	ok := map[string]any{"state": "supported"}
 	pending := map[string]any{"state": "temporarily_unavailable", "reason": "integration_pending"}
 	return map[string]any{
@@ -172,7 +179,7 @@ func capabilities() map[string]any {
 		"features": map[string]any{"status": ok, "carriers": ok, "exploration": ok,
 			// Read through the heritage controls (radio_control.lua); writes follow via the registry.
 			"mode": ok, "bandLock": ok, "cellLock": map[string]any{"state": "supported", "readback": false},
-			"scan": map[string]any{"state": "supported", "kinds": scanKinds(y5.NativeScanAvailable())}, "caWhitelist": ok,
+			"scan": map[string]any{"state": "supported", "kinds": scanKinds(y5.NativeScanAvailable())}, "caWhitelist": ca,
 			// The heritage classified AT transport (superconsole.at, superconsole-t750-backend).
 			"at.console": map[string]any{"state": "supported", "write": "classified"},
 			// The modem offers these; this build has not integrated them yet (not a hardware gap).

@@ -5,7 +5,7 @@ local function read(p)local f=assert(io.open(p));local s=f:read(262145);f:close(
 local function put(p,v)local s=j.stringify(v);local f=assert(nx.open(p..'.new',nx.open_flags('wronly','creat','trunc'),'600'));assert(f:write(s)==#s);f:close();assert(fs.rename(p..'.new',p))end
 local job=assert(j.parse(read(B..'/operation.json')));assert(job.done==false and job.id:match('^%d+%-%d+$')and job.id==arg[1])
 local control=require'superconsole.radio_control';control.log_job(job,'started')
-local map={cells='cell_apply',scan='scan_run',wl_build='wl_build',wl_clear_build='wl_clear_build',wl_preview='wl_preview',wl_deploy='wl_deploy'}
+local map={cells='cell_apply',scan='scan_run',wl_endc='wl_endc',wl_build='wl_build',wl_clear_build='wl_clear_build',wl_preview='wl_preview',wl_deploy='wl_deploy'}
 local ok,result=pcall(function()
  local command
  if job.kind=='config'or job.kind=='restore_config'then local d=job.request;assert(type(d.expected_hex)=='string'and d.expected_hex:match('^[a-f0-9]+$')and #d.expected_hex==336);assert(type(d.target_hex)=='string'and d.target_hex:match('^[a-f0-9]+$')and #d.target_hex==336);assert(type(d.expected_mode)=='number'and type(d.mode)=='number'and type(d.expected_nr_policy)=='number'and type(d.nr_policy)=='number');command='/usr/libexec/superconsole/radio-config --apply '..d.expected_hex..' '..d.target_hex..' '..d.expected_mode..' '..d.mode..' '..d.expected_nr_policy..' '..d.nr_policy

@@ -13,6 +13,7 @@ import (
 	"io"
 	"modemctl/core"
 	"modemctl/drivers/y5"
+	"modemctl/providers/mtkendc"
 	"net/http"
 	"os"
 	"os/signal"
@@ -72,7 +73,7 @@ func Main() {
 	action := os.Args[1]
 	routes := map[string]string{"cell_state": "/api/x/cell-lock/state", "cell_apply": "/api/x/cell-lock/apply", "wl_state": "/api/x/wl/state", "wl_validate": "/api/x/wl/expand", "wl_build": "/api/x/wl/build", "wl_packages": "/api/x/wl/packages", "wl_clear_build": "/api/x/wl/clear-package", "wl_preview": "/api/x/wl/deploy", "wl_deploy": "/api/x/wl/deploy", "scan_saved": "/api/x/network-scan", "scan_run": "/api/x/network-scan/start"}
 	route, ok := routes[action]
-	if !ok {
+	if !ok && action != "wl_endc_read" && action != mtkendc.Kind {
 		os.Exit(2)
 	}
 	if e := os.MkdirAll(base, 0700); e != nil {
@@ -116,6 +117,20 @@ func Main() {
 	}
 	if len(input) == 0 {
 		input = []byte("{}")
+	}
+	if action == "wl_endc_read" || action == mtkendc.Kind {
+		x := y5.NativeEnforcement()
+		if action == "wl_endc_read" {
+			emit(x.Read())
+			return
+		}
+		var req map[string]any
+		if json.Unmarshal(input, &req) != nil {
+			emit(nil, errors.New("invalid enforcement request"))
+			return
+		}
+		emit(x.Apply(req), nil)
+		return
 	}
 	if action == "wl_preview" || action == "wl_deploy" {
 		var req map[string]any

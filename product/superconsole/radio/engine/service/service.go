@@ -38,12 +38,12 @@ var (
 
 // ReadOnlyRadio are provider commands that never change modem state.
 var ReadOnlyRadio = map[string]bool{"get_connection": true, "get_exploration": true, "status": true, "capabilities": true, "scenarios": true,
-	"get_config": true, "get_locks": true, "get_scan": true, "get_whitelist": true, "plan_config": true, "plan_whitelist": true, "get_job": true,
+	"get_config": true, "get_locks": true, "get_antenna": true, "get_scan": true, "get_whitelist": true, "plan_config": true, "plan_whitelist": true, "get_job": true,
 	"get_profiles": true, "get_activation": true, "get_roaming": true, "get_sim": true, "msg_status": true, "msg_list": true}
 
 // These operations require live radio state; capability/planning/job history
 // reads remain available during recovery. The provider decides readiness.
-var LiveRadioRead = map[string]bool{"get_connection": true, "get_exploration": true, "status": true, "get_sim": true, "get_config": true, "get_locks": true, "get_neighbours": true, "msg_status": true, "msg_list": true}
+var LiveRadioRead = map[string]bool{"get_connection": true, "get_exploration": true, "status": true, "get_sim": true, "get_config": true, "get_locks": true, "get_antenna": true, "get_neighbours": true, "msg_status": true, "msg_list": true}
 
 // Request is one client call.
 type Request struct {

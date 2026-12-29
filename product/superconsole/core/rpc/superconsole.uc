@@ -148,9 +148,9 @@ function relay(cmd, argf) {
 // radio_control submit: it validates and records the job, and procd runs the heritage
 // radio-job. Its job record is reported in the registry shape (design 07, ADR-0012) until the
 // registry executor (B-CORE-01) owns radio jobs; this facade then goes.
-const RADIO_KINDS = { config: 'radio.config', restore_config: 'radio.config_restore', cells: 'radio.cell_lock',
+const RADIO_KINDS = { antenna: 'radio.antenna', config: 'radio.config', restore_config: 'radio.config_restore', cells: 'radio.cell_lock',
 	cell_list: 'radio.cell_list', scan: 'radio.scan', wl_build: 'radio.whitelist_build',
-	wl_clear_build: 'radio.whitelist_clear_build', wl_preview: 'radio.whitelist_preview', wl_deploy: 'radio.whitelist_install' };
+	wl_clear_build: 'radio.whitelist_clear_build', wl_preview: 'radio.whitelist_preview', wl_endc: 'radio.whitelist_enforcement', wl_deploy: 'radio.whitelist_install' };
 const OUTCOMES = [ 'verified', 'acknowledged', 'failed', 'unknown' ];
 
 function job_record(h) {
@@ -630,6 +630,7 @@ const objects = {
 		// heritage radio controls). None changes the modem.
 		get_config: { call: relay('get_config') },
 		get_locks: { call: relay('get_locks') },
+		get_antenna: { call: relay('get_antenna') },
 		get_scan: { call: relay('get_scan') },
 		get_whitelist: { call: relay('get_whitelist') },
 		plan_config: {
@@ -642,6 +643,11 @@ const objects = {
 		},
 		apply_config: { args: WRITE_ARGS, call: radio_submit },
 		set_locks: { args: WRITE_ARGS, call: radio_submit },
+		set_antenna: { args: WRITE_ARGS, call: function(req) {
+			if (req.args?.kind != 'antenna' || !req.args?.state_hash)
+				return envelope('superconsole-radiod', null, { code: 'invalid_input', message: 'Review the antenna change first.' });
+			return radio_submit(req);
+		} },
 		start_scan: { args: WRITE_ARGS, call: radio_submit },
 		apply_whitelist: { args: WRITE_ARGS, call: radio_submit }
 	},

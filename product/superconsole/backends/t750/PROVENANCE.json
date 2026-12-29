@@ -9,6 +9,8 @@
  },
  "installed_on_persistent94": "six Lua modules byte-identical to the installed luci-app-superconsole 0.3.42-r36; radio_runtime.lua differs by one build-time line gating on the heritage image_owner selection (superconsole-e5-platform), which the common product replaces with the capability file and radiod",
  "changes": [
+  {"file": "lua/superconsole/radio_control.lua", "why": "Read both EN-DC switches and validate one confirmed enforcement or fallback change at a time."},
+  {"file": "libexec/radio-job", "why": "Dispatch the confirmed EN-DC enforcement job under the radio lock."},
   {"file": "lua/superconsole/cellular.lua", "why": "Use the selected cellular interface for T750 connection state and APN handling (5b88a5b4)."},
   {"file": "lua/superconsole/cellular_activate.lua", "why": "Use the selected cellular interface for T750 connection state and APN handling (5b88a5b4)."},
   {"file": "lua/superconsole/cellular_profiles.lua", "why": "Use the selected cellular interface for T750 connection state and APN handling (5b88a5b4)."},
@@ -116,7 +118,7 @@
    "heritage_path": "packages/luci-app-superconsole/root/usr/libexec/superconsole/cellular-activate"
   },
   "libexec/radio-job": {
-   "sha256": "7ffbbd7aa25e1cb9bb615092c076cb9238204d34bcc6074c9c15e536c86cb9f1",
+   "sha256": "60f40dc3471cffc6bc6fed33447cd3591bbccd60ef0db90bcc971872d0e0393f",
    "heritage_path": "packages/luci-app-superconsole/root/usr/libexec/superconsole/radio-job"
   },
   "lua/superconsole/at.lua": {
@@ -172,7 +174,7 @@
    "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/radio.lua"
   },
   "lua/superconsole/radio_control.lua": {
-   "sha256": "f0a3cce19ccdcdd91a4f8614715583ff01eab5ce5c280dd7dfbd2aaa9dc01db5",
+   "sha256": "a8ad5580981e0d98a8ad52b9e2e12016ee336d0a39cdfaadd1816ae92f9eed84",
    "heritage_path": "packages/luci-app-superconsole/root/usr/lib/lua/superconsole/radio_control.lua"
   },
   "lua/superconsole/radio_detail.lua": {

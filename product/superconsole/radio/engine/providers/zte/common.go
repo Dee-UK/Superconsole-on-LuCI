@@ -15,6 +15,7 @@ import (
 	"modemctl/mc7510/write"
 	"modemctl/mipc/celllist"
 	"modemctl/mtkphy"
+	"modemctl/providers/mtkendc"
 )
 
 // The retained runtime supplies an independent AT rpcd adapter.
@@ -32,8 +33,8 @@ func commonCapabilities(m modem.Modem) contract.Reply {
 	features := map[string]any{
 		"status": supported, "carriers": supported, "exploration": supported, "mode": supported, "bandLock": supported,
 		"cellLock": map[string]any{"state": "supported", "readback": false, "write": "none", "max_slots": celllist.MaxPerRAT},
-		"scan":     pending, "caWhitelist": supported,
-		"antenna": pending, "neighbours": pending, "at.console": pending,
+		"scan":     pending, "caWhitelist": map[string]any{"state": "supported", "write": "none", "kinds": []string{"opota", mtkendc.Capability, mtkendc.FallbackCapability}},
+		"antenna": supported, "neighbours": pending, "at.console": pending,
 		"sms": pending, "sim.pin": pending, "sim.operatorSelect": pending,
 	}
 	if executable(atPlugin) {
@@ -47,7 +48,7 @@ func commonCapabilities(m modem.Modem) contract.Reply {
 	}
 	if device != nil && engine != nil {
 		for _, feature := range []struct{ key, gate string }{
-			{"mode", write.Mode}, {"bandLock", write.Bands}, {"cellLock", write.Cells},
+			{"mode", write.Mode}, {"bandLock", write.Bands}, {"cellLock", write.Cells}, {"antenna", write.Antenna},
 			{"scan", write.Scan}, {"caWhitelist", write.Whitelist},
 			{"at.console", write.ATWrite}, {"sms", "messages"},
 		} {
@@ -103,6 +104,8 @@ func runCommon(out io.Writer, args []string, m modem.Modem) int {
 			}{Status: s, Contract: contract.Version})
 		case "get_config":
 			r = config(m, nil).(contract.Reply)
+		case "get_antenna":
+			r = answer(read.Antenna(m)).(contract.Reply)
 		case "get_locks":
 			r = locks(m).(contract.Reply)
 		case "get_sim":
@@ -201,12 +204,16 @@ func runCommon(out io.Writer, args []string, m modem.Modem) int {
 					r = planConfig(m, a).(contract.Reply)
 				}
 			case "plan_whitelist":
+				if requestData(a)["native"] == mtkendc.Query {
+					r = answer(mtkendc.Exchange(m.Read).Read()).(contract.Reply)
+					break
+				}
 				r = validateWhitelist(m, a).(contract.Reply)
 			case "submit":
 				if engine != nil {
 					switch a.text("kind") {
-					case "config", "restore_config", "cells", "cell_list", "scan",
-						"wl_build", "wl_clear_build", "wl_preview", "wl_deploy":
+					case "antenna", "config", "restore_config", "cells", "cell_list", "scan",
+						mtkendc.Kind, "wl_build", "wl_clear_build", "wl_preview", "wl_deploy":
 						r = submit(m, a).(contract.Reply)
 					}
 				}

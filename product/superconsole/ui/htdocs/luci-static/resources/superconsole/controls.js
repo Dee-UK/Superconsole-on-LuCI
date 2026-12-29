@@ -41,22 +41,69 @@ function create(o) {
             return can('antenna')?part('antenna',call('get_state',{area:'antenna'}).then(function(a){s.antenna=a.mode;s.antennaUsing=a.selected||a.using||'';s.antennaKnown=!!a.selected;s.antennaSwitches=a.switches||[];})):null;});
         if(page==='scan')return Promise.all([can('scan')?part('scan',call('get_state',{area:'scan'})):null,has('neighbours')?part('neighbours',call('get_state',{area:'neighbours'})):null]).then(function(v){s.scan=v[0]||{cells:[]};s.neighbours=v[1]&&v[1].cells||[];s.selectedScan=[];});
         if(!can('whitelist'))return Promise.resolve();
-        return part('whitelist',Promise.all([call('get_state',{area:'whitelist'}),call('get_state',{area:'packages'})])).then(function(v){s.whitelist=v?v[0]:null;s.packages=v&&v[1]&&v[1].packages||[];if(!s.selected&&s.packages.length)s.selected=s.packages[0].name;});
+        return part('whitelist',Promise.all([call('get_state',{area:'whitelist'}),call('get_state',{area:'packages'})])).then(function(v){s.whitelist=v?v[0]:null;s.packages=v&&v[1]&&v[1].packages||[];if(!s.selected&&s.packages.length)s.selected=s.packages[0].name;}).then(readEnforcement);
+    }
+    // Read the modem's saved list and switch separately from any editor draft.
+    var enforcement=model.feature(s.caps,'caWhitelist');
+    function offersEnforcement(){
+        return can('whitelist') && Array.isArray(enforcement.kinds) && enforcement.kinds.includes('endc-enforcement');
+    }
+    function readEnforcement(){
+        if(!offersEnforcement())return;
+        s.endc=null;
+        return part('endc',call('validate_whitelist',{data:{native:'endc_enforcement'}})).then(function(v){
+            if(v && typeof v.enabled==='boolean')s.endc=v;
+        });
+    }
+    function enforcementPanel(){
+        if(!offersEnforcement())return null;
+        var title='EN-DC whitelist', v=s.endc, busy=!!(s.job&&!s.job.done);
+        if(!v)return panel(title,'LTE + 5G NSA',message(busy && s.job.kind==='wl_endc'?'Waiting for the radio…':s.loading?'Reading the modem…':'Switch state unavailable. Refresh to retry.'));
+        var known=Number.isInteger(v.entries) && v.entries>=0, ready=v.enabled || (known && v.entries>0);
+        var writable=L.hasViewPermission() && ['classified','unrestricted'].includes(enforcement.write);
+        var count=known?v.entries+' stored '+(v.entries===1?'entry':'entries'):'Stored list unavailable';
+        function setting(key,name,number,allowed,warning){
+            var current=v[key], label=name+' · '+number;
+            if(typeof current!=='boolean')return h('p',{},label+' · Unavailable');
+            var disabled=!allowed || !writable || s.loading || busy || !/^[0-9a-f]{64}$/.test(v.revision||'');
+            function change(event){
+                // Keep the last readback visible until the confirmed job completes.
+                event.target.checked=current;
+                if(disabled || s.endc!==v || s.loading || (s.job&&!s.job.done))return;
+                var data={revision:v.revision};
+                data[key]=!current;
+                submit('wl_endc',data,(current?'Disable ':'Enable ')+name.toLowerCase()+' ('+number+') and restart the radio? '+
+                    'Cellular service will disconnect briefly. '+warning+' Saved lists stay unchanged.');
+            }
+            return h('label',{class:'sc-at-slider'},
+                h('input',{type:'checkbox',role:'switch','aria-label':label,checked:current,disabled:disabled,onchange:change}),
+                h('span',{class:'sc-at-switch-track','aria-hidden':'true'}),
+                h('strong',{},name+' · '+(current?'On':'Off')),h('span',{class:'sc-note'},'Feature '+number));
+        }
+        return panel(title,'LTE + 5G NSA · '+count,h('div',{},
+            setting('enabled','Whitelist enforcement',990,ready,
+                'This may also affect blacklist and NR SA filtering. Fallback matching stays unchanged.'),
+            !ready?message('A readable, non-empty EN-DC whitelist is needed to enable enforcement.'):null,
+            setting('fallback','Fallback matching',1353,enforcement.kinds.includes('endc-fallback'),
+                'This changes how combinations can match the stored list. Whitelist enforcement stays unchanged.'),
+            h('p',{class:'sc-note'},'Fallback matching may allow subsets of stored combinations. Each confirmed change restarts the radio. Unsaved edits are ignored.'),
+            writable?null:message('Read-only access.')));
     }
     function submit(kind,data,prompt,stateHash){
         if(prompt&&!window.confirm(prompt))return;
+        if(kind==='wl_endc')s.endc=null;
         var args={kind:kind,data:data||{},confirmed:true};if(stateHash)args.state_hash=stateHash;
-        action(function(){return call('submit',args).then(function(job){s.job=job;s.plan=null;});});
+        action(function(){return call('submit',args).then(function(job){s.job=job;s.plan=null;if(['wl_endc','antenna'].includes(kind)&&(!job||job.done))return reload(visible);});});
     }
     function review(kind,data){action(function(){return call('plan_config',{kind:kind,data:data||{}}).then(function(p){s.plan=Object.assign({},p,{data:data||{}});});});}
     function reviewed(kinds){var p=s.plan;if(!p||!p.state_hash||!kinds.includes(p.kind))return null;
         return h('div',{class:'sc-message'},h('strong',{},'Ready to apply'),(p.summary||[]).map(function(t){return h('p',{},t);}),p.disrupts?h('p',{},'Cellular service and access to this page may briefly drop.'):null,
-            button('Apply',function(){submit(p.kind,p.data,'Apply this change?',p.state_hash);}),button('Cancel',function(){s.plan=null;draw();}));}
+            button('Apply',function(){submit(p.kind,p.data,p.kind==='antenna'?'Apply this antenna mode to LTE and NR? Service may briefly drop.':'Apply this change?',p.state_hash);}),button('Cancel',function(){s.plan=null;draw();}));}
     function summary(){
         var j=s.job;if(!j||!j.id)return null;
         if(visible==='scan'&&j.kind!=='scan'||visible==='options'&&!['config','restore_config','cells','cell_list','antenna','reboot'].includes(j.kind)||visible==='whitelist'&&j.kind.indexOf('wl_')!==0&&j.kind!=='reboot')return null;
         var result=j.result&&j.result.value||j.result;
-        var labels={config:'Bands & mode',restore_config:'Restore bands & mode',cells:'Cell lock',cell_list:'Multi-cell lock',antenna:'Antenna',reboot:'Restart',scan:'Network scan',wl_build:'Build whitelist package',wl_clear_build:'Build clear package',wl_preview:'Installation preview',wl_deploy:'Install whitelist package'};
+        var labels={config:'Bands & mode',restore_config:'Restore bands & mode',cells:'Cell lock',cell_list:'Multi-cell lock',antenna:'Antenna',reboot:'Restart',scan:'Network scan',wl_endc:'EN-DC whitelist settings',wl_build:'Build whitelist package',wl_clear_build:'Build clear package',wl_preview:'Installation preview',wl_deploy:'Install whitelist package'};
         var report=result&&result.result||result||{}, detail='The operation finished successfully.';
         if(j.kind==='config'||j.kind==='restore_config')detail=report.verified?'Modem settings read back and verified.':'Settings submitted. Refresh to check the current configuration.';
         else if(j.kind==='scan')detail=(report.cells||[]).length+' cell records saved. Connection recovery: '+(report.recovery||'not reported')+'.';
@@ -122,8 +169,14 @@ function create(o) {
                 field('pci','PCI'),field('channel','Channel'),slotLock&&slotLock.needs_band?field('band','Band'):null,slotLock&&slotLock.needs_scs?field('scs','SCS (kHz)'):null,
                 button('Add Lock',function(){var r=Object.assign({},s.cell);delete r.rat;review('cells',r);}),button('Clear all locks',function(){review('cells',{clear:true});})):null,
             reviewed(['cells']))):null;
+        var antennaWrite=L.hasViewPermission() && ['classified','unrestricted'].includes(model.feature(s.caps,'antenna').write);
         var antenna=can('antenna')?panel('Modem Antenna',null,h('div',{},
-            h('label',{class:'sc-control-label'},'Antenna',h('select',{'aria-label':'Antenna',onchange:function(e){review('antenna',{mode:e.target.value});}},['auto','directional','wide','omni'].map(function(m){return h('option',{value:m,selected:m===s.antenna},m);}))),
+            h('label',{class:'sc-control-label'},'Antenna',h('select',{'aria-label':'Antenna',disabled:!antennaWrite||s.loading||!!(s.job&&!s.job.done),onchange:function(e){
+                if(!antennaWrite||s.loading||(s.job&&!s.job.done))return;
+                var mode=e.target.value;s.plan=null;
+                if(mode===s.antenna){draw();return;}
+                review('antenna',{mode:mode});
+            }},['auto','directional','wide','omni'].map(function(m){return h('option',{value:m,selected:m===s.antenna},m==='auto'?'Automatic':sentence(m));}))),
             s.antenna==='auto'?h('p',{class:'sc-note'},'Currently using: '+(s.antennaUsing||'not reported yet')):null,s.antennaSwitches.length&&!s.antennaKnown?h('p',{class:'sc-note'},'Switch positions: '+s.antennaSwitches.join(' · ')):null,reviewed(['antenna']))):null;
         var cellNotice=!can('cells')?panel('Cell locks',null,notOffered(['cellLock'])):s.readError.cells?panel('Cell locks',null,message(s.readError.cells,'error')):null;
         if(antenna&&s.readError.antenna)antenna=panel('Modem Antenna',null,message(s.readError.antenna,'error'));
@@ -193,11 +246,12 @@ function create(o) {
         h('p',{class:'sc-note'},'Results grouped by PLMN, then radio type. RSRP in dBm; RSRQ and SNR in dB. Selecting cells only prepares a lock draft.'),
         s.readError.scan?message(s.readError.scan,'error'):cells.length?scanGroups(cells):networks(v.networks)||message('No saved scan results.')));}
     function whitelist(){var st=s.whitelist&&(s.whitelist.state||(s.whitelist.feature_909?s.whitelist:null));return h('div',{},
-        panel('Running CA whitelist','Direct modem and installed-package verification',h('div',{},!can('whitelist')?notOffered(['caWhitelist']):s.readError.whitelist?message(s.readError.whitelist,'error'):st?h('div',{},
+        enforcementPanel(),
+        panel('Running LTE whitelist','Direct modem and installed-package verification',h('div',{},!can('whitelist')?notOffered(['caWhitelist']):s.readError.whitelist?message(s.readError.whitelist,'error'):st?h('div',{},
             h('p',{},'Active profile: '+st.active_sbpid+(st.operator?' ('+st.operator+')':'')+' · Feature 909: '+st.feature_909+(st.ca_switch==null?'':' · CA switch: '+(st.ca_switch?'on':'off'))),
             h('p',{},'Running combinations: '+st.running_combos+(st.ondisk_package_combos==null?'':' · Installed package: '+st.ondisk_package_combos+' · '+(st.result|| (st.applied?'Applied':'Not verified')))),
             h('details',{},h('summary',{},'View running combinations'),h('pre',{class:'sc-control-result'},(st.combos||[]).join('\n')))):message('Whitelist state is unavailable. Refresh to retry.'))),
-        !can('whitelist')?null:panel('Whitelist editor','Grammar, expansion and OPOTA validation',h('div',{},
+        !can('whitelist')?null:panel('Whitelist editor','LTE operator package · Feature 909',h('div',{},
             h('textarea',{class:'sc-combo-editor',rows:9,placeholder:'One CA combination per line',oninput:function(e){s.text=e.target.value;s.validation=null;}},s.text),
             h('div',{class:'sc-control-actions'},button('Validate',function(){action(function(){return call('validate_whitelist',{data:{text:s.text,strict:true,expand:false,minul:0,maxul:2}}).then(function(v){s.validation=v;});});}),
                 button('Expand combinations',function(){action(function(){return call('validate_whitelist',{data:{text:s.text,strict:true,expand:true,minul:0,maxul:2}}).then(function(v){s.validation=v;if(!v.error)s.text=(v.combos||[]).join('\n');});});}),

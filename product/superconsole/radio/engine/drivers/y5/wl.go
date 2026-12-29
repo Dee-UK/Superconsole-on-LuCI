@@ -20,6 +20,7 @@ import (
 	"time"
 
 	"modemctl/mtkca"
+	"modemctl/providers/mtkendc"
 )
 
 const (
@@ -853,4 +854,9 @@ func finishVerify(st *LiveState, matches bool) {
 	default:
 		st.Result = "NOT-VERIFIED"
 	}
+}
+
+// NativeEnforcement uses the ATCI transport under the console's inherited locks.
+func NativeEnforcement() mtkendc.Exchange {
+	return func(cmd string) (string, error) { return sshAT(Config{}, cmd) }
 }

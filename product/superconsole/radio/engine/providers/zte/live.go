@@ -13,6 +13,7 @@ import (
 	"modemctl/mc7510/whitelist"
 	"modemctl/mc7510/write"
 	"modemctl/mipc/scan"
+	"modemctl/providers/mtkendc"
 )
 
 const (
@@ -31,7 +32,7 @@ func production(m modem.Writer, data, helper, proc, vendor string) (*control.Eng
 	d := write.Device{M: m, Enabled: filepath.Join(data, "writes-enabled"), CellularDir: "/opt/sc-host/site/cellular", Scans: runner, WAN: nativeWAN(m)}
 	lockLists = &celllist.Runner{M: m, Helper: lockHelper, Dir: filepath.Join(data, "celllist"), Connected: d.Connected, Settle: 90 * time.Second, Poll: 2 * time.Second}
 	return &control.Engine{Store: control.Store{Dir: filepath.Join(data, "journal"), Keep: journalKept}, Device: d, Plans: d.Plan, Spawn: spawn, Tick: time.Second,
-		Workers: map[string]control.Worker{"cell_list": lockLists.Work, "scan": runner.Work, "wl_build": store.Build, "wl_clear_build": store.BuildClear, "wl_preview": store.Preview, "wl_deploy": store.Deploy}}, d, runner, store
+		Workers: map[string]control.Worker{mtkendc.Kind: d.EnforceENDC, "cell_list": lockLists.Work, "scan": runner.Work, "wl_build": store.Build, "wl_clear_build": store.BuildClear, "wl_preview": store.Preview, "wl_deploy": store.Deploy}}, d, runner, store
 }
 
 // nativeWAN is netifd's cellular WAN, the native release's authoritative state.

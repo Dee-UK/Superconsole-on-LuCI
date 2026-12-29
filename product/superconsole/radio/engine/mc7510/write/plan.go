@@ -13,6 +13,7 @@ import (
 	"modemctl/mc7510/read"
 	"modemctl/mipc/celllist"
 	"modemctl/mipc/scan"
+	"modemctl/providers/mtkendc"
 )
 
 // Bounds, from the old driver's retained polling.
@@ -118,6 +119,11 @@ func (d Device) Plan(kind string, data map[string]any, state control.State) (con
 		return d.cellList(data)
 	case "scan":
 		return d.survey(data)
+	case mtkendc.Kind:
+		if !d.Allowed(Whitelist) {
+			return control.Operation{}, notEnabled
+		}
+		return mtkendc.Plan(data)
 	case "wl_build", "wl_clear_build", "wl_preview", "wl_deploy":
 		if !d.enabled()[Whitelist] {
 			return control.Operation{}, notEnabled

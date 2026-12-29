@@ -141,7 +141,7 @@ async function restored(model, SESSION, cellEnv, wan, lan) {
     // Menu: the accepted heritage structure, every route served by a view in this package.
     const menu = JSON.parse(fs.readFileSync(path.join(ROOT, 'root/usr/share/luci/menu.d/luci-app-superconsole.json'), 'utf8'));
     const expect = { 'admin/superconsole': [ 'Cellular', 5 ], 'admin/superconsole/status': [ 'Status', 1 ], 'admin/superconsole/carriers': [ 'Carrier Detail', 2 ],
-        'admin/superconsole/scan': [ 'Network Scan', 3 ], 'admin/superconsole/whitelist': [ 'CA Whitelist', 4 ], 'admin/superconsole/locks': [ 'Modes & Locks', 5 ],
+        'admin/superconsole/scan': [ 'Network Scan', 3 ], 'admin/superconsole/whitelist': [ 'Carrier Aggregation', 4 ], 'admin/superconsole/locks': [ 'Modes & Locks', 5 ],
         'admin/superconsole/at_prompt': [ 'AT Prompt', 7 ], 'admin/status/cellular_wan': [ 'Cellular Network', 3 ], 'admin/telephony': [ 'Telephony', 55 ],
         'admin/telephony/cellular': [ 'Cellular WAN', 0 ], 'admin/telephony/messages': [ 'Messages', 10 ] };
     expect['admin/superconsole/rf'] = [ 'RF Engineering', 6 ];
@@ -200,6 +200,26 @@ async function restored(model, SESSION, cellEnv, wan, lan) {
     ok(pg.root.text.includes('capabilities are temporarily unavailable') && !pg.calls.some((c) => c.startsWith('superconsole.radio.')), 'locks: nothing read without capabilities');
     pg = await page('locks', { 'superconsole.system.get_capabilities': envelope(withFeatures({ cellLock: { state: 'temporarily_unavailable', reason: 'modem_restarting' } })) });
     ok(pg.root.text.includes('Cell locking is temporarily unavailable (modem_restarting)'), 'locks: temporary reason shown');
+
+    const antennaView = (write,confirm) => page('locks', {
+        'superconsole.system.get_capabilities': envelope(withFeatures({ antenna: { state:'supported',write } })),
+        'superconsole.jobs.list': envelope({jobs:[]}),
+        'superconsole.radio.get_antenna': envelope({ mode:'wide',selected:'wide',switches:[2,2,4,4] }),
+        'superconsole.radio.plan_config': envelope({kind:'antenna',state_hash:'pattern-review',summary:['Antenna change']}),
+        'superconsole.radio.set_antenna': envelope({job:{kind:'radio.antenna',id:'antenna-1',state:'running'}})
+    },{confirm});
+    const antennaSelect = (v) => v.root.find(n=>n.attrs['aria-label']==='Antenna');
+    const lockedAntenna=await antennaView('none',true);
+    ok(antennaSelect(lockedAntenna).attrs.disabled,'antenna read only when writes gated');
+    for(const approve of [false,true]){
+        const view=await antennaView('classified',approve),select=antennaSelect(view);
+        ok(!select.attrs.disabled && select.find(n=>n.attrs.value==='wide' && n.attrs.selected),'antenna readback selects Wide');
+        select.attrs.change({target:{value:'omni'}});await settle();
+        ok(view.args['superconsole.radio.plan_config'][0].kind==='antenna' && !view.calls.includes('superconsole.radio.set_antenna'),'antenna review makes no change');
+        button(view.root,'Apply').attrs.click();await settle();
+        const request=view.args['superconsole.radio.set_antenna']?.[0];
+        ok(approve ? request?.kind==='antenna' && request.data.mode==='omni' && request.state_hash==='pattern-review' && request.confirmed===true : !request,'antenna confirmation and reviewed hash');
+    }
 
     // Modes & Locks with a full provider: review, then apply through one registry job.
     const full = withFeatures({ mode: { state: 'supported' }, bandLock: { state: 'supported', groups: [ 'LTE', 'NR_SA' ] }, cellLock: { state: 'supported', max_slots: 2 }, antenna: { state: 'supported' } });
@@ -383,11 +403,71 @@ async function restored(model, SESSION, cellEnv, wan, lan) {
     await rt.load('superconsole.native-controls').request('cancel_scan');
     ok(rt.args['superconsole.jobs.cancel'][0].id === 'b'.repeat(32), 'scan: stop cancels the running scan job');
 
-    // CA Whitelist.
+    // Carrier Aggregation.
     pg = await page('whitelist', { 'superconsole.system.get_capabilities': envelope(CAPS) });
-    ok(pg.root.text.includes('CA Whitelist') && pg.root.text.includes('This device does not offer CA whitelisting') && !pg.root.text.includes('Whitelist editor'), 'whitelist: not offered on this device');
+    ok(pg.root.text.includes('Carrier Aggregation') && pg.root.text.includes('This device does not offer CA whitelisting') && !pg.root.text.includes('Whitelist editor'), 'whitelist: not offered on this device');
     pg = await page('whitelist', { 'superconsole.system.get_capabilities': envelope(withFeatures({ caWhitelist: { state: 'supported' } })) });
     ok(pg.root.text.includes('superconsole.radio.get_whitelist') && pg.root.text.includes('Whitelist editor') && pg.root.text.includes('Install a package'), 'whitelist: layout kept, missing backend named');
+
+    // The enforcement switch uses the stored list and a fresh modem revision.
+    const enforcementMethod='superconsole.radio.apply_whitelist', revision990='a'.repeat(64);
+    async function switchPage(state,options={},policy='classified'){
+        const features={state:'supported',write:policy,kinds:options.legacySwitch?['native','endc-enforcement']:['native','endc-enforcement','endc-fallback'],modes:{NSA:'supported'}};
+        const replies={
+            'superconsole.system.get_capabilities':envelope(withFeatures({caWhitelist:features})),
+            'superconsole.radio.get_whitelist':envelope({packages:[]}),
+            'superconsole.jobs.list':envelope({jobs:[]}),
+            'superconsole.radio.plan_whitelist':({data})=>data.native==='endc_enforcement'?envelope(state):
+                envelope({family:'endc',whitelist:[],blacklist:[],revision:revision990,limit:1500}),
+            [enforcementMethod]:({data})=>{
+                state={...state,...data};
+                return envelope({job:{...JOB,kind:'radio.whitelist_enforcement',state:'finished',outcome:'verified'}});
+            }
+        };
+        return page('whitelist',replies,options);
+    }
+    const off990={enabled:false,entries:4,fallback:false,revision:revision990};
+    const controlFor=id=>pg.root.find(n=>n.tag==='input' && n.attrs.role==='switch' && n.attrs['aria-label'].endsWith(' · '+id));
+    async function flip(id){
+        const input=controlFor(id);
+        input.checked=!input.attrs.checked;
+        input.attrs.change({target:input});await settle();
+        return input;
+    }
+    pg=await switchPage(off990);
+    ok(pg.root.text.includes('Whitelist enforcement · Off') && pg.root.text.includes('4 stored entries') && pg.root.text.includes('Fallback matching · Off'),'reads both switches and the stored count');
+    await flip(990);
+    const request990=pg.args[enforcementMethod][0];
+    ok(request990.kind==='wl_endc' && request990.confirmed && request990.data.enabled===true && request990.data.revision===revision990 &&
+        Object.keys(request990.data).length===2 && controlFor(990).attrs.checked,'990 job changes only enforcement and refreshes readback');
+    pg=await switchPage(off990,{confirm:false});
+    await flip(990);
+    const cancelled1353=await flip(1353);
+    ok(!pg.calls.includes(enforcementMethod) && cancelled1353.checked===false,'cancel restores the readback and sends nothing');
+    pg=await switchPage({...off990,entries:0});
+    ok(controlFor(990).attrs.disabled,'990 requires a non-empty saved list');
+    pg=await switchPage({...off990,enabled:true,fallback:true,entries:undefined});
+    ok(pg.root.text.includes('allow subsets') && !controlFor(990).attrs.disabled,'can disable when the list cannot be read');
+    await flip(990);
+    ok(pg.args[enforcementMethod][0].data.enabled===false,'990 disable preserves the false boolean');
+    pg=await switchPage({enabled:0});
+    ok(pg.root.text.includes('Switch state unavailable') && !controlFor(990) && !controlFor(1353),'invalid state cannot look disabled');
+    for(const on of [true,false]){
+        pg=await switchPage({...off990,enabled:true,fallback:on});
+        ok(!!controlFor(1353).attrs.checked===on && !controlFor(1353).attrs.disabled,'1353 displays the live state');
+        await flip(1353);
+        const req=pg.args[enforcementMethod][0];
+        ok(req.kind==='wl_endc' && req.confirmed && req.data.fallback===!on && req.data.revision===revision990 &&
+            Object.keys(req.data).length===2 && !!controlFor(1353).attrs.checked===!on && controlFor(990).attrs.checked,'1353 changes only fallback and refreshes both readbacks');
+    }
+    pg=await switchPage({...off990,fallback:undefined});
+    ok(!controlFor(1353) && pg.root.text.includes('1353 · Unavailable') && !controlFor(990).attrs.disabled,'missing fallback keeps enforcement available');
+    pg=await switchPage(off990,{legacySwitch:true});
+    ok(controlFor(1353).attrs.disabled && !controlFor(990).attrs.disabled,'older provider exposes read-only fallback');
+    pg=await switchPage(off990,{readonly:true});
+    ok(controlFor(990).attrs.disabled && controlFor(1353).attrs.disabled,'both switches respect read-only sessions');
+    pg=await switchPage(off990,{},'none');
+    ok(controlFor(990).attrs.disabled && controlFor(1353).attrs.disabled,'both switches respect provider write policy');
 
     // AT Prompt.
     pg = await page('at', { 'superconsole.system.get_capabilities': envelope(CAPS) });

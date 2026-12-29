@@ -22,7 +22,7 @@ local function run(command,payload)
  setup();local p=R..'/request-'..nx.getpid();put(p,payload or{});local f=need(io.popen(command..' < '..p..' 2> '..p..'.log'));local text=f:read(262145)or'';f:close();fs.unlink(p);fs.unlink(p..'.log');need(#text<=262144,'oversized_reply');local v=j.parse(text);need(type(v)=='table','worker_unavailable');return v
 end
 local function engine(action,data)
- local allowed={cell_state=true,wl_state=true,wl_packages=true,scan_saved=true,wl_validate=true};need(allowed[action],'unsupported_read')
+ local allowed={cell_state=true,wl_state=true,wl_packages=true,scan_saved=true,wl_endc_read=true,wl_validate=true};need(allowed[action],'unsupported_read')
  return run('/usr/libexec/superconsole/radio-engine '..action,data)
 end
 local function getraw()local r=run('/usr/libexec/superconsole/radio-config --read');need(r.ok==true,type(r.error)=='table'and r.error.code or'sdk_unavailable');return r end
@@ -72,7 +72,11 @@ function M.get_state(area)
  if area=='scan'then local s=json(B..'/scan.json');if s then local job=json(B..'/operation.json');if s.running and(not job or job.done or job.kind~='scan')then s.running=false;s.message='Saved or interrupted scan; no automatic restart.'end;return{ok=true,value=s}end;return engine('scan_saved',{})end
  local map={cells='cell_state',whitelist='wl_state',packages='wl_packages'};need(map[area],'unsupported_read');return engine(map[area],{})
 end
-function M.validate(data)need(type(data)=='table'and type(data.text)=='string'and #data.text<=16384,'invalid_whitelist');return engine('wl_validate',data)end
+function M.validate(data)
+ if type(data)=='table' and data.native=='endc_enforcement' then return engine('wl_endc_read',{}) end
+ need(type(data)=='table'and type(data.text)=='string'and #data.text<=16384,'invalid_whitelist')
+ return engine('wl_validate',data)
+end
 function M.plan(data)local r=getraw();return{ok=true,value=plan(data,r)}end
 local function scanPlan(data)
  need(type(data)=='table'and integer(data.rat,0,2)and(data.seconds==60 or data.seconds==120 or data.seconds==180 or data.seconds==300 or data.seconds==600),'invalid_scan')
@@ -83,13 +87,17 @@ local function scanPlan(data)
  return{rat=data.rat,seconds=data.seconds,backend=backend}
 end
 function M.submit(kind,data,confirmed)
- setup();local allowed={config=true,restore_config=true,cells=true,scan=true,wl_build=true,wl_clear_build=true,wl_preview=true,wl_deploy=true};need(allowed[kind],'unsupported_operation');need(type(data)=='table','invalid_request');need(confirmed==true,'confirmation_required')
+ setup();local allowed={config=true,restore_config=true,cells=true,scan=true,wl_endc=true,wl_build=true,wl_clear_build=true,wl_preview=true,wl_deploy=true};need(allowed[kind],'unsupported_operation');need(type(data)=='table','invalid_request');need(confirmed==true,'confirmation_required')
  local lock=need(nx.open(R..'/submit.lock','a+','600'));need(lock:lock('tlock'),'busy');local ok,result=pcall(function()
   local old=json(B..'/operation.json');need(not running()and(not old or old.done or os.time()-(old.started or 0)>3),'another_operation_is_running')
   if kind=='config'then need(CONFIG_WRITES_ACCEPTED,'band_mode_apply_awaiting_readback_verification');data=plan(data,getraw());put(B..'/previous-config.json',{current_hex=data.expected_hex,mode=data.expected_mode,nr_policy=data.expected_nr_policy})
   elseif kind=='restore_config'then local old=need(json(B..'/previous-config.json'),'no_saved_configuration');local r=getraw();need(hexok(old.current_hex)and integer(old.mode,0,255)and modes.known({mode=old.mode,nr_policy_readback=true,nr_policy=old.nr_policy})and modes.known(r),'saved_policy_readback_unavailable');data={expected_hex=r.current_hex,target_hex=old.current_hex,expected_mode=r.mode,mode=old.mode,expected_nr_policy=r.nr_policy,nr_policy=old.nr_policy}
   elseif kind=='scan'then data=scanPlan(data)
   elseif kind=='cells'then need(type(data.clear)=='boolean'and type(data.cells)=='table'and #data.cells<=32,'invalid_cells')
+  elseif kind=='wl_endc'then
+   local field=data.fallback~=nil and 'fallback' or 'enabled'
+   need(type(data[field])=='boolean' and type(data.revision)=='string' and #data.revision==64 and data.revision:match('^[0-9a-f]+$'),'invalid_request')
+   for key in pairs(data) do need(key==field or key=='revision','invalid_request') end
   elseif kind=='wl_build'then need(type(data.text)=='string'and #data.text>0 and #data.text<=16384,'invalid_whitelist')
   elseif kind=='wl_deploy'or kind=='wl_preview'then need(type(data.package)=='string'and #data.package<=180 and data.package:match('^[A-Za-z0-9][A-Za-z0-9._-]+%.mcfopota$'),'invalid_package')end
   local id=tostring(os.time())..'-'..nx.getpid();local job={id=id,kind=kind,started=os.time(),done=false,ok=false,request=data};put(B..'/operation.json',job)

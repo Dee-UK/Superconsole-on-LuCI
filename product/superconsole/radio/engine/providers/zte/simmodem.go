@@ -17,6 +17,7 @@ import (
 	"modemctl/mc7510/whitelist"
 	"modemctl/mc7510/write"
 	"modemctl/mipc/scan"
+	"modemctl/providers/mtkendc"
 )
 
 // offline answers no reads, so that this build can never reach a real modem.
@@ -71,7 +72,7 @@ func firmware(dir string) (modem.Modem, *control.Engine, write.Device) {
 		return op, err
 	}
 	lockLists = &celllist.Runner{M: z, Helper: os.Getenv("SC_SIM_HELPER"), Dir: filepath.Join(dir, "celllist"), Connected: d.Connected, Settle: 120 * time.Millisecond, Poll: 10 * time.Millisecond}
-	workers := map[string]control.Worker{"cell_list": lockLists.Work, "scan": scans.Work, "wl_build": lists.Build, "wl_clear_build": lists.BuildClear, "wl_preview": lists.Preview, "wl_deploy": lists.Deploy}
+	workers := map[string]control.Worker{mtkendc.Kind: d.EnforceENDC, "cell_list": lockLists.Work, "scan": scans.Work, "wl_build": lists.Build, "wl_clear_build": lists.BuildClear, "wl_preview": lists.Preview, "wl_deploy": lists.Deploy}
 	return z, &control.Engine{Store: control.Store{Dir: filepath.Join(dir, "journal"), Keep: 8}, Device: d, Plans: plans, Spawn: spawn, Tick: tick(), Workers: workers}, d
 }
 

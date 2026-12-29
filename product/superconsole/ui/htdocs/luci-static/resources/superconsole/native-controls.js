@@ -40,11 +40,11 @@ var v3 = {
 // Heritage operation kinds and their registry kinds; the apply method that starts each one.
 var KINDS = { config: 'radio.config', restore_config: 'radio.config_restore', cells: 'radio.cell_lock', cell_list: 'radio.cell_list',
     antenna: 'radio.antenna', scan: 'radio.scan', wl_build: 'radio.whitelist_build', wl_clear_build: 'radio.whitelist_clear_build',
-    wl_preview: 'radio.whitelist_preview', wl_deploy: 'radio.whitelist_install' };
+    wl_preview: 'radio.whitelist_preview', wl_endc: 'radio.whitelist_enforcement', wl_deploy: 'radio.whitelist_install' };
 // A missing state_hash is left out of the request (undefined), never sent as null: JSON null
 // has no ubus representation and the call fails with INVALID_ARGUMENT (30 Nov).
 var APPLY = { config: 'apply_config', restore_config: 'apply_config', cells: 'set_locks', cell_list: 'set_locks', antenna: 'set_antenna',
-    scan: 'start_scan', wl_build: 'apply_whitelist', wl_clear_build: 'apply_whitelist', wl_preview: 'apply_whitelist', wl_deploy: 'apply_whitelist' };
+    scan: 'start_scan', wl_build: 'apply_whitelist', wl_clear_build: 'apply_whitelist', wl_preview: 'apply_whitelist', wl_endc: 'apply_whitelist', wl_deploy: 'apply_whitelist' };
 var AREAS = { cells: 'get_locks', antenna: 'get_antenna', scan: 'get_scan', neighbours: 'get_neighbours', whitelist: 'get_whitelist', packages: 'get_whitelist' };
 var HERITAGE = {};
 Object.keys(KINDS).forEach(function(k) { HERITAGE[KINDS[k]] = k; });
@@ -88,7 +88,7 @@ function request(name, args) {
     return Promise.reject(Error('Unsupported operation'));
 }
 
-var TITLES = { options: 'Modes & Locks', scan: 'Network Scan', whitelist: 'CA Whitelist' };
+var TITLES = { options: 'Modes & Locks', scan: 'Network Scan', whitelist: 'Carrier Aggregation' };
 function controlView(page) { return view.extend({
     load: function() { return Promise.all([ native.loadStyle(), v3.capabilities().catch(function() { return null; }) ]); },
     render: function(data) {

@@ -22,6 +22,7 @@ import (
 	"modemctl/mc7510/modem"
 	"modemctl/mc7510/read"
 	"modemctl/mtkphy"
+	"modemctl/providers/mtkendc"
 )
 
 // Types of change, each enabled separately.
@@ -90,6 +91,14 @@ func (d Device) enabled() map[string]bool {
 
 // Allowed says whether a type of change is enabled.
 func (d Device) Allowed(kind string) bool { return d.enabled()[kind] }
+
+// EnforceENDC rechecks permission in the detached worker before using ATCI.
+func (d Device) EnforceENDC(t control.Task) contract.Outcome {
+	if !d.Allowed(Whitelist) {
+		return contract.Outcome{Result: contract.ResultFailed, Detail: "Whitelist writes are disabled."}
+	}
+	return mtkendc.Exchange(d.M.Raw).Apply(t.Data)
+}
 
 // Actions is what the capabilities offer the pages.
 func (d Device) Actions() []string {

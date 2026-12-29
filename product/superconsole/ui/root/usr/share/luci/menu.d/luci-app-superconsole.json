@@ -51,7 +51,7 @@
 		}
 	},
 	"admin/superconsole/whitelist": {
-		"title": "CA Whitelist",
+		"title": "Carrier Aggregation",
 		"order": 4,
 		"action": {
 			"type": "view",
