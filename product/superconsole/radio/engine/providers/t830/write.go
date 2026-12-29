@@ -23,6 +23,7 @@ import (
 	"modemctl/contract"
 	"modemctl/control"
 	"modemctl/mtkphy"
+	"modemctl/providers/mtkendc"
 )
 
 // Types of change, each enabled separately.
@@ -523,6 +524,11 @@ func (d Device) Plan(kind string, data map[string]any, state control.State) (con
 		return d.cells(data, state)
 	case "config":
 		return d.config(data, state)
+	case mtkendc.Kind:
+		if _, ok := data["lte_check"].(bool); !ok {
+			return control.Operation{}, notEnabled
+		}
+		return mtkendc.Plan(data)
 	case scanName:
 		return scanPlan(data)
 	case cellListKind:

@@ -95,7 +95,7 @@ function M.submit(kind,data,confirmed)
   elseif kind=='scan'then data=scanPlan(data)
   elseif kind=='cells'then need(type(data.clear)=='boolean'and type(data.cells)=='table'and #data.cells<=32,'invalid_cells')
   elseif kind=='wl_endc'then
-   local field=data.fallback~=nil and 'fallback' or 'enabled'
+   local field=data.lte_check~=nil and 'lte_check' or data.fallback~=nil and 'fallback' or 'enabled'
    need(type(data[field])=='boolean' and type(data.revision)=='string' and #data.revision==64 and data.revision:match('^[0-9a-f]+$'),'invalid_request')
    for key in pairs(data) do need(key==field or key=='revision','invalid_request') end
   elseif kind=='wl_build'then need(type(data.text)=='string'and #data.text>0 and #data.text<=16384,'invalid_whitelist')

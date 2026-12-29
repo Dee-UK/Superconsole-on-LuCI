@@ -87,8 +87,9 @@ var reads = map[string]bool{
 	"AT+CGCONTRDP": true, "AT+CGDCONT?": true, "AT+EGREG?": true, "AT+ECASW?": true, "AT+ESBP?": true, "AT+ECACOMB=0,0": true, "ATI": true,
 	`AT+ESBP=7,"SBP_CONFIG_CA_COMB_BY_SBPID"`: true,
 	"AT+ECACOMB=0,2": true,
-	`AT+ESBP=7,"SBP_CONFIG_ENDC_COMB_BY_SBPID"`: true,
-	`AT+ESBP=7,"SBP_NR_CA_WHITE_LIST_FALLBACK"`: true}
+	`AT+ESBP=7,"SBP_CONFIG_ENDC_COMB_BY_SBPID"`:     true,
+	`AT+ESBP=7,"SBP_ENDC_BC_CHECK_LTE_CA_REPORTED"`: true,
+	`AT+ESBP=7,"SBP_NR_CA_WHITE_LIST_FALLBACK"`:     true}
 
 // changes is the complete fixed list of radio setters and the native system restart. nwinfo_reset_band_cell_setting is
 // deliberately absent, because it clears the band lists as well as the cell locks.

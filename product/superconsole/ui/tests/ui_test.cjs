@@ -412,7 +412,7 @@ async function restored(model, SESSION, cellEnv, wan, lan) {
     // The enforcement switch uses the stored list and a fresh modem revision.
     const enforcementMethod='superconsole.radio.apply_whitelist', revision990='a'.repeat(64);
     async function switchPage(state,options={},policy='classified'){
-        const features={state:'supported',write:policy,kinds:options.legacySwitch?['native','endc-enforcement']:['native','endc-enforcement','endc-fallback'],modes:{NSA:'supported'}};
+        const features={state:'supported',write:policy,kinds:options.legacySwitch?['native','endc-enforcement']:['native','endc-enforcement','endc-fallback','endc-lte-check'],modes:{NSA:'supported'}};
         const replies={
             'superconsole.system.get_capabilities':envelope(withFeatures({caWhitelist:features})),
             'superconsole.radio.get_whitelist':envelope({packages:[]}),
@@ -434,6 +434,17 @@ async function restored(model, SESSION, cellEnv, wan, lan) {
         input.attrs.change({target:input});await settle();
         return input;
     }
+    const matchSwitch=()=>pg.root.find(n=>n.tag==='input' && n.attrs.role==='switch' && n.attrs['aria-label']==='Require LTE CA match');
+    pg=await switchPage({lte_check:true,revision:revision990});
+    ok(matchSwitch().attrs.checked && !controlFor(990),'LTE reporting check works without native lists or enforcement');
+    matchSwitch().attrs.change({target:matchSwitch()}); await settle();
+    const matchReq=pg.args[enforcementMethod][0];
+    ok(matchReq.kind==='wl_endc' && matchReq.confirmed && matchReq.data.lte_check===false && matchReq.data.revision===revision990 &&
+        Object.keys(matchReq.data).length===2 && !matchSwitch().attrs.checked,'LTE check confirmation changes only the named setting and reads it back');
+    pg=await switchPage({...off990,lte_check:false},{readonly:true});
+    ok(matchSwitch().attrs.disabled,'LTE check respects read-only sessions');
+    pg=await switchPage(off990);
+    ok(!matchSwitch(),'unsupported LTE reporting check is hidden');
     pg=await switchPage(off990);
     ok(pg.root.text.includes('Whitelist enforcement · Off') && pg.root.text.includes('4 stored entries') && pg.root.text.includes('Fallback matching · Off'),'reads both switches and the stored count');
     await flip(990);

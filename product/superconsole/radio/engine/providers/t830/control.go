@@ -132,6 +132,8 @@ func controlArgs(op, arg string) ([]string, error) {
 		return []string{op}, nil
 	case op == "cell-list" && listFrameHex(arg):
 		return []string{op, arg}, nil
+	case op == "endc-check" && (arg == "read" || arg == "enable" || arg == "disable" || arg == "status" || arg == "flight" || arg == "resume"):
+		return []string{op, arg}, nil
 	case op == "wl-state" && arg == "":
 		return []string{op}, nil
 	case (op == "wl-read" || op == "wl-restore") && all(1) && sbpidArg(args[0]):

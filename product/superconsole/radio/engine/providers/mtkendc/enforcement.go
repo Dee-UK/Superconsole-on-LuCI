@@ -18,6 +18,9 @@ const (
 	Query              = "endc_enforcement"
 	Capability         = "endc-enforcement"
 	FallbackCapability = "endc-fallback"
+	LTECheckCapability = "endc-lte-check"
+	LTECheckRead       = `AT+ESBP=7,"SBP_ENDC_BC_CHECK_LTE_CA_REPORTED"`
+	LTECheckSet        = `AT+ESBP=5,"SBP_ENDC_BC_CHECK_LTE_CA_REPORTED",`
 	FlagRead           = `AT+ESBP=7,"SBP_CONFIG_ENDC_COMB_BY_SBPID"`
 	FallbackRead       = `AT+ESBP=7,"SBP_NR_CA_WHITE_LIST_FALLBACK"`
 	ListRead           = "AT+ECACOMB=0,2"
@@ -28,7 +31,8 @@ const (
 type Exchange func(string) (string, error)
 
 type State struct {
-	Enabled  bool   `json:"enabled"`
+	Enabled  *bool  `json:"enabled,omitempty"`
+	LTECheck *bool  `json:"lte_check,omitempty"`
 	Fallback *bool  `json:"fallback,omitempty"`
 	Entries  *int   `json:"entries,omitempty"`
 	Revision string `json:"revision"`
@@ -81,48 +85,61 @@ func (x Exchange) whitelist() (*int, string) {
 	return &n, text
 }
 
+// The LTE reporting check is independent of native EN-DC list support.
 func (x Exchange) Read() (State, error) {
-	enabled := x.flag(FlagRead)
-	if enabled == nil {
-		return State{}, fmt.Errorf("EN-DC enforcement readback unavailable")
+	s := State{Enabled: x.flag(FlagRead), LTECheck: x.flag(LTECheckRead)}
+	if s.Enabled == nil && s.LTECheck == nil {
+		return State{}, fmt.Errorf("EN-DC settings unavailable")
 	}
-	entries, text := x.whitelist()
-	s := State{Enabled: *enabled, Fallback: x.flag(FallbackRead), Entries: entries}
-	// Bind confirmation to the actual rows, not just the displayed count.
-	fallback := "?"
-	if s.Fallback != nil {
-		fallback = fmt.Sprint(*s.Fallback)
+	var text string
+	if s.Enabled != nil {
+		s.Entries, text = x.whitelist()
+		s.Fallback = x.flag(FallbackRead)
 	}
-	s.Revision = fmt.Sprintf("%x", sha256.Sum256([]byte(fmt.Sprintf("%t/%s/%t/%s", s.Enabled, fallback, entries != nil, text))))
+	value := func(b *bool) string {
+		if b == nil {
+			return "?"
+		}
+		return fmt.Sprint(*b)
+	}
+	// Bind a confirmation to every known switch and the actual saved rows.
+	s.Revision = fmt.Sprintf("%x", sha256.Sum256([]byte(fmt.Sprintf("%s/%s/%s/%t/%s", value(s.Enabled), value(s.Fallback), value(s.LTECheck), s.Entries != nil, text))))
 	return s, nil
 }
 
 var revision = regexp.MustCompile("^[0-9a-f]{64}$")
 
-// The original 990 request keeps its wire format. A 1353 request has a
-// fallback boolean instead of enabled. Each confirmation covers one setting.
-func parseChange(data map[string]any) (fallback, want bool, err error) {
+type setting struct {
+	key, name, read, set string
+	current              *bool
+}
+
+func (s State) settings() []setting {
+	return []setting{
+		{"enabled", "Whitelist enforcement", FlagRead, flagSet, s.Enabled},
+		{"fallback", "Fallback matching", FallbackRead, fallbackSet, s.Fallback},
+		{"lte_check", "LTE CA reporting check", LTECheckRead, LTECheckSet, s.LTECheck},
+	}
+}
+
+func (s State) parseChange(data map[string]any) (setting, bool, error) {
 	rev, _ := data["revision"].(string)
 	if len(data) == 2 && revision.MatchString(rev) {
-		if v, ok := data["enabled"].(bool); ok {
-			return false, v, nil
-		}
-		if v, ok := data["fallback"].(bool); ok {
-			return true, v, nil
+		for _, sw := range s.settings() {
+			if want, ok := data[sw.key].(bool); ok {
+				return sw, want, nil
+			}
 		}
 	}
-	return false, false, control.Refusal{Code: "invalid_request", Message: "Refresh the EN-DC switches and change one setting at a time."}
+	return setting{}, false, control.Refusal{Code: "invalid_request", Message: "Refresh the EN-DC switches and change one setting at a time."}
 }
 
 func Plan(data map[string]any) (control.Operation, error) {
-	fallback, _, err := parseChange(data)
+	sw, _, err := (State{}).parseChange(data)
 	if err != nil {
 		return control.Operation{}, err
 	}
-	summary := "Change EN-DC whitelist enforcement and restart the radio."
-	if fallback {
-		summary = "Change EN-DC fallback matching and restart the radio."
-	}
+	summary := "Change EN-DC " + strings.ToLower(sw.name) + " and restart the radio."
 	return control.Operation{Kind: Kind, Data: data, Guard: 5 * time.Minute, Disrupts: true, Settle: 90 * time.Second,
 		Summary: []string{summary}}, nil
 }
@@ -138,7 +155,7 @@ func (x Exchange) apply(data map[string]any, restart func() contract.Outcome) co
 	unknown := func(msg string) contract.Outcome {
 		return contract.Outcome{Result: contract.ResultUnknown, Detail: msg}
 	}
-	fallback, want, err := parseChange(data)
+	_, _, err := (State{}).parseChange(data)
 	if err != nil {
 		return failed("Invalid EN-DC switch request.")
 	}
@@ -146,21 +163,14 @@ func (x Exchange) apply(data map[string]any, restart func() contract.Outcome) co
 	if err != nil || data["revision"] != s.Revision {
 		return failed("EN-DC settings changed or could not be read. Refresh and review them.")
 	}
-	current, read, set := s.Enabled, FlagRead, flagSet
-	other, otherRead := s.Fallback, FallbackRead
-	name := "Whitelist enforcement"
-	if fallback {
-		if s.Fallback == nil {
-			return failed("Fallback matching could not be read. No change made.")
-		}
-		current, read, set = *s.Fallback, FallbackRead, fallbackSet
-		other, otherRead = &s.Enabled, FlagRead
-		name = "Fallback matching"
+	sw, want, _ := s.parseChange(data)
+	if sw.current == nil {
+		return failed(sw.name + " could not be read. No change made.")
 	}
-	if want == current {
+	if want == *sw.current {
 		return contract.Outcome{Result: contract.ResultVerified, Detail: "Already in the requested state. No restart was needed."}
 	}
-	if !fallback && want && (s.Entries == nil || *s.Entries == 0) {
+	if sw.key == "enabled" && want && (s.Entries == nil || *s.Entries == 0) {
 		return failed("Read a non-empty stored EN-DC whitelist before enabling enforcement.")
 	}
 	if !x.radio("1") {
@@ -170,8 +180,8 @@ func (x Exchange) apply(data map[string]any, restart func() contract.Outcome) co
 	if want {
 		value = "1"
 	}
-	_, ack := x.response(set + value)
-	got := x.flag(read)
+	_, ack := x.response(sw.set + value)
+	got := x.flag(sw.read)
 	if got == nil {
 		return unknown("Switch readback unavailable after the write. Radio was not restarted. Refresh before retrying.")
 	}
@@ -183,16 +193,19 @@ func (x Exchange) apply(data map[string]any, restart func() contract.Outcome) co
 	if result := restart(); result.Result != contract.ResultVerified {
 		return unknown("Switch changed. " + result.Detail)
 	}
-	got = x.flag(read)
+	got = x.flag(sw.read)
 	if got == nil || *got != want {
 		return unknown("Radio restarted but the requested switch state could not be verified. Refresh before retrying.")
 	}
-	if other != nil {
-		if companion := x.flag(otherRead); companion == nil || *companion != *other {
-			return unknown(name + " verified, but the other EN-DC switch could not be confirmed unchanged. Refresh to check both settings.")
+	for _, other := range s.settings() {
+		if other.key == sw.key || other.current == nil {
+			continue
+		}
+		if got := x.flag(other.read); got == nil || *got != *other.current {
+			return unknown(sw.name + " verified, but " + other.name + " could not be confirmed unchanged.")
 		}
 	}
-	detail := name + " verified after radio restart. Service may take longer to return."
+	detail := sw.name + " verified after radio restart. Service may take longer to return."
 	if !ack {
 		detail = "Write acknowledgement missing. " + detail
 	}

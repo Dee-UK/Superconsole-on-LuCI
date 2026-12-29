@@ -7,7 +7,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=superconsole-radiod
 PKG_VERSION:=0.2.0
-PKG_RELEASE:=50
+PKG_RELEASE:=51
 
 PKG_LICENSE:=LicenseRef-SuperConsole-Private
 PKG_MAINTAINER:=SuperConsole programme

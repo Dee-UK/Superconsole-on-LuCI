@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"modemctl/control"
+	"modemctl/providers/mtkendc"
 )
 
 // Changes is the control engine and the device it drives. Nil means radio changes are
@@ -32,6 +33,7 @@ func platformChanges(path string, read func(context.Context, string) (string, er
 	scan := operatorScan{run: dev.Run, dir: filepath.Join(DataDir, scanName)}
 	wl := whitelist{run: dev.Run, dir: filepath.Join(DataDir, wlName)}
 	workers := wl.workers()
+	workers[mtkendc.Kind] = wl.applyLTECheck
 	workers[scanName] = scan.Work
 	lists := cellLists{dev: dev, dir: filepath.Join(DataDir, cellListKind)}
 	workers[cellListKind] = lists.Work
@@ -85,7 +87,7 @@ func decodeChange(raw string) (changeRequest, bool) {
 }
 
 var changeKinds = map[string]bool{"cells": true, "config": true, scanName: true, control.KindRestore: true,
-	"wl_build": true, "wl_clear_build": true, "wl_preview": true, "wl_deploy": true, cellListKind: true}
+	mtkendc.Kind: true, "wl_build": true, "wl_clear_build": true, "wl_preview": true, "wl_deploy": true, cellListKind: true}
 
 // runChange answers the change commands. It returns false for anything else.
 func runChange(c *Changes, args []string) (response, bool) {
@@ -133,6 +135,13 @@ func runChange(c *Changes, args []string) (response, bool) {
 		}
 		if req.Data == nil {
 			req.Data = map[string]any{}
+		}
+		if req.Data["native"] == mtkendc.Query {
+			state, err := mtkendc.Exchange(c.WL.endc).Read()
+			if err != nil {
+				return failure("unsupported", "LTE CA reporting check unavailable.", false), true
+			}
+			return reply(state), true
 		}
 		return reply(wlValidate(req.Data, c.Device.supportedLTE())), true
 	case len(args) == 1 && args[0] == "cancel_scan":

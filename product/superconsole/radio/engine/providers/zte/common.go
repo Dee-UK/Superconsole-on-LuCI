@@ -33,7 +33,7 @@ func commonCapabilities(m modem.Modem) contract.Reply {
 	features := map[string]any{
 		"status": supported, "carriers": supported, "exploration": supported, "mode": supported, "bandLock": supported,
 		"cellLock": map[string]any{"state": "supported", "readback": false, "write": "none", "max_slots": celllist.MaxPerRAT},
-		"scan":     pending, "caWhitelist": map[string]any{"state": "supported", "write": "none", "kinds": []string{"opota", mtkendc.Capability, mtkendc.FallbackCapability}},
+		"scan":     pending, "caWhitelist": map[string]any{"state": "supported", "write": "none", "kinds": []string{"opota", mtkendc.Capability, mtkendc.FallbackCapability, mtkendc.LTECheckCapability}},
 		"antenna": supported, "neighbours": pending, "at.console": pending,
 		"sms": pending, "sim.pin": pending, "sim.operatorSelect": pending,
 	}

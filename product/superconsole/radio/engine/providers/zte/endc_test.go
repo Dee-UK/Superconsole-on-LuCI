@@ -23,6 +23,8 @@ func (m *enforcementModem) Read(cmd string) (string, error) {
 	switch cmd {
 	case mtkendc.FlagRead:
 		return "+ESBP: 1\r\nOK", nil
+	case mtkendc.LTECheckRead:
+		return "+ESBP: 1\r\nOK", nil
 	case mtkendc.FallbackRead:
 		return "+ESBP: 0\r\nOK", nil
 	case mtkendc.ListRead:
@@ -39,7 +41,7 @@ func TestEnforcementBoundary(t *testing.T) {
 		OK    bool
 		Value mtkendc.State
 	}
-	if err := json.Unmarshal(out.Bytes(), &r); err != nil || !r.OK || !r.Value.Enabled || r.Value.Entries == nil || *r.Value.Entries != 1 {
+	if err := json.Unmarshal(out.Bytes(), &r); err != nil || !r.OK || r.Value.Enabled == nil || !*r.Value.Enabled || r.Value.LTECheck == nil || !*r.Value.LTECheck || r.Value.Entries == nil || *r.Value.Entries != 1 {
 		t.Fatalf("read: %s", out.String())
 	}
 	d := write.Device{Enabled: filepath.Join(t.TempDir(), "writes")}

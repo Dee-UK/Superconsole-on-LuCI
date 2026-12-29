@@ -46,13 +46,13 @@ function create(o) {
     // Read the modem's saved list and switch separately from any editor draft.
     var enforcement=model.feature(s.caps,'caWhitelist');
     function offersEnforcement(){
-        return can('whitelist') && Array.isArray(enforcement.kinds) && enforcement.kinds.includes('endc-enforcement');
+        return can('whitelist') && Array.isArray(enforcement.kinds) && (enforcement.kinds.includes('endc-enforcement') || enforcement.kinds.includes('endc-lte-check'));
     }
     function readEnforcement(){
         if(!offersEnforcement())return;
         s.endc=null;
         return part('endc',call('validate_whitelist',{data:{native:'endc_enforcement'}})).then(function(v){
-            if(v && typeof v.enabled==='boolean')s.endc=v;
+            if(v && (typeof v.enabled==='boolean' || typeof v.lte_check==='boolean'))s.endc=v;
         });
     }
     function enforcementPanel(){
@@ -63,7 +63,7 @@ function create(o) {
         var writable=L.hasViewPermission() && ['classified','unrestricted'].includes(enforcement.write);
         var count=known?v.entries+' stored '+(v.entries===1?'entry':'entries'):'Stored list unavailable';
         function setting(key,name,number,allowed,warning){
-            var current=v[key], label=name+' · '+number;
+            var current=v[key], label=number?name+' · '+number:name;
             if(typeof current!=='boolean')return h('p',{},label+' · Unavailable');
             var disabled=!allowed || !writable || s.loading || busy || !/^[0-9a-f]{64}$/.test(v.revision||'');
             function change(event){
@@ -72,21 +72,26 @@ function create(o) {
                 if(disabled || s.endc!==v || s.loading || (s.job&&!s.job.done))return;
                 var data={revision:v.revision};
                 data[key]=!current;
-                submit('wl_endc',data,(current?'Disable ':'Enable ')+name.toLowerCase()+' ('+number+') and restart the radio? '+
+                submit('wl_endc',data,(current?'Disable ':'Enable ')+label+' and restart the radio? '+
                     'Cellular service will disconnect briefly. '+warning+' Saved lists stay unchanged.');
             }
             return h('label',{class:'sc-at-slider'},
                 h('input',{type:'checkbox',role:'switch','aria-label':label,checked:current,disabled:disabled,onchange:change}),
                 h('span',{class:'sc-at-switch-track','aria-hidden':'true'}),
-                h('strong',{},name+' · '+(current?'On':'Off')),h('span',{class:'sc-note'},'Feature '+number));
+                h('strong',{},name+' · '+(current?'On':'Off')),number?h('span',{class:'sc-note'},'Feature '+number):null);
         }
-        return panel(title,'LTE + 5G NSA · '+count,h('div',{},
+        var lists=typeof v.enabled==='boolean', check=typeof v.lte_check==='boolean' && enforcement.kinds.includes('endc-lte-check');
+        return panel(lists?title:'EN-DC reporting',lists?'LTE + 5G NSA · '+count:'LTE + 5G NSA',h('div',{},
+            check?setting('lte_check','Require LTE CA match',null,true,
+                'When on, the LTE bands in an EN-DC combination must also be reported together for LTE alone.'):null,
+            check?h('p',{class:'sc-note'},'Off allows 4G + 5G combinations even when the 4G combination is missing from the LTE report.'):null,
+            lists?h('div',{},
             setting('enabled','Whitelist enforcement',990,ready,
                 'This may also affect blacklist and NR SA filtering. Fallback matching stays unchanged.'),
             !ready?message('A readable, non-empty EN-DC whitelist is needed to enable enforcement.'):null,
             setting('fallback','Fallback matching',1353,enforcement.kinds.includes('endc-fallback'),
                 'This changes how combinations can match the stored list. Whitelist enforcement stays unchanged.'),
-            h('p',{class:'sc-note'},'Fallback matching may allow subsets of stored combinations. Each confirmed change restarts the radio. Unsaved edits are ignored.'),
+            h('p',{class:'sc-note'},'Fallback matching may allow subsets of stored combinations. Each confirmed change restarts the radio. Unsaved edits are ignored.')):null,
             writable?null:message('Read-only access.')));
     }
     function submit(kind,data,prompt,stateHash){

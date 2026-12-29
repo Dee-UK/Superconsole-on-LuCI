@@ -12,6 +12,7 @@ import (
 	"modemctl/contract"
 	"modemctl/control"
 	"modemctl/mtkca"
+	"modemctl/providers/mtkendc"
 )
 
 // fakeIsland simulates the adapter's whitelist operations: the modem's flag and running
@@ -189,5 +190,31 @@ func TestWhitelistRefusals(t *testing.T) {
 	}
 	if f := capabilities(nil, true, false).(map[string]any)["features"].(map[string]feature)["caWhitelist"]; f.State != "supported" {
 		t.Fatalf("caWhitelist %+v", f)
+	}
+}
+
+func TestLTECheckWithoutListSelectors(t *testing.T) {
+	w := whitelist{run: func(_ context.Context, op, arg string) (string, error) {
+		if op != "endc-check" || arg != "read" {
+			t.Fatalf("unexpected adapter call %s %s", op, arg)
+		}
+		return "+ESBP: 0\r\nOK", nil
+	}}
+	result, handled := runChange(&Changes{WL: w}, []string{"plan_whitelist", `{"data":{"native":"endc_enforcement"}}`})
+	if !handled || !result.OK {
+		t.Fatal(result)
+	}
+	state := result.Value.(mtkendc.State)
+	if state.LTECheck == nil || *state.LTECheck || state.Enabled != nil || state.Entries != nil {
+		t.Fatal(state)
+	}
+	if _, err := (Device{}).Plan(mtkendc.Kind, map[string]any{"lte_check": true, "revision": state.Revision}, nil); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := (Device{}).Plan(mtkendc.Kind, map[string]any{"enabled": true, "revision": state.Revision}, nil); err == nil {
+		t.Fatal("unexpected list write")
+	}
+	if _, err := controlArgs("endc-check", "disable;AT+CFUN=0"); err == nil {
+		t.Fatal("untyped input")
 	}
 }

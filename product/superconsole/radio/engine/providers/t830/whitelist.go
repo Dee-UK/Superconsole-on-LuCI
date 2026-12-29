@@ -18,6 +18,7 @@ import (
 	"modemctl/control"
 	"modemctl/mtkca"
 	"modemctl/mtkphy"
+	"modemctl/providers/mtkendc"
 )
 
 // CA Whitelist on the T830: the modem's CA-combination whitelist is NV item LID 0xee0a /
@@ -485,4 +486,33 @@ func (w whitelist) flag(on bool) error {
 		return errors.New("the whitelist flag did not change")
 	}
 	return nil
+}
+
+// The T830 adapter exposes the reporting check independently of list selectors.
+// Only typed operations cross the platform boundary.
+func (w whitelist) endc(command string) (string, error) {
+	var action string
+	switch command {
+	case mtkendc.LTECheckRead:
+		action = "read"
+	case mtkendc.LTECheckSet + "1":
+		action = "enable"
+	case mtkendc.LTECheckSet + "0":
+		action = "disable"
+	case "AT+CFUN?":
+		action = "status"
+	case "AT+CFUN=4":
+		action = "flight"
+	case "AT+CFUN=1":
+		action = "resume"
+	default:
+		return "", errors.New("unsupported EN-DC operation")
+	}
+	ctx, cancel := w.ctx()
+	defer cancel()
+	return w.run(ctx, "endc-check", action)
+}
+
+func (w whitelist) applyLTECheck(t control.Task) contract.Outcome {
+	return mtkendc.Exchange(w.endc).Apply(t.Data)
 }
