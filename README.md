@@ -1,6 +1,6 @@
 # Superconsole on LuCI
 
-**[Modem Directory](Modem%20Directory/)** · [Installer guide](tools/installer/README.md) · [Device profiles](devices/) · [Contributing](AGENTS.md)
+**[Open the Modem Directory](https://dee-uk.github.io/Superconsole-on-LuCI/)** · [Installer guide](tools/installer/README.md) · [Device profiles](devices/) · [Contributing](AGENTS.md)
 
 SuperConsole adds cellular controls and diagnostics to OpenWrt through LuCI. A common interface uses the features reported by each modem. The source includes the radio services, device support, OpenWrt packages, kernel changes, build recipes and a universal SSH installer.
 
@@ -20,9 +20,11 @@ This engineering repository starts with a single source snapshot. Old Git revisi
 | Build or test a change | [Build recipes](build-platform/recipes/), [tools](tools/) and [qualification records](qualification/) |
 | Understand design choices | [Architecture](docs/architecture/SuperConsole-Architecture-Blueprint.md), [design notes](docs/design/) and [decisions](docs/adr/README.md) |
 
-## Explore offline
+## Explore the Modem Directory
 
-Clone the repository or download and extract the ZIP. Open `Modem Directory/Modem Directory.html` in a browser and keep `sbp.js` and the adjacent `data/` folder in place. Compare the MC7510 P35, Y5 P44 and E5 P39 under **SBP**. The E5 inventory comes from an offline backup. Try searching for `P35 990`, `Y5 1050`, `E5 1211`, `ECACOMB` or `MIPC-040F`. The directory and radio previews work without a connected modem.
+[Search the directory in your browser](https://dee-uk.github.io/Superconsole-on-LuCI/) or [compare the whitelist controls](https://dee-uk.github.io/Superconsole-on-LuCI/#SBP-compare). No download or modem connection is required.
+
+For offline use, clone the repository or download and extract the ZIP. Open `Modem Directory/Modem Directory.html` in a browser and keep `sbp.js` and the adjacent `data/` folder in place. Compare the MC7510 P35, Y5 P44 and E5 P39 under **SBP**. The E5 inventory comes from an offline backup. Try searching for `P35 990`, `Y5 1050`, `E5 1211`, `ECACOMB` or `MIPC-040F`. The directory and radio previews work without a connected modem.
 
 ```sh
 git clone https://github.com/Dee-UK/Superconsole-on-LuCI.git

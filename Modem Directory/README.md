@@ -1,6 +1,10 @@
 # Modem directory
 
-GitHub displays the HTML source. To use the interactive directory, clone the repository or download and extract its ZIP. Open [Modem Directory.html](Modem%20Directory.html) from a local checkout. Keep `sbp.js` and the `data/` folder alongside it. The page searches 4,370 entries offline. No modem connection is needed.
+**[Open the interactive Modem Directory](https://dee-uk.github.io/Superconsole-on-LuCI/)** · [Compare SBP whitelist controls](https://dee-uk.github.io/Superconsole-on-LuCI/#SBP-compare)
+
+Search and profile decoding run in your browser. The directory sends no modem commands and keeps pasted profiles in the current tab.
+
+For offline use, clone the repository or download and extract its ZIP. Open [Modem Directory.html](Modem%20Directory.html) from a local checkout. Keep `sbp.js` and the `data/` folder alongside it. The page searches 4,370 entries offline. No modem connection is needed.
 
 - [MIPC coverage and signal evidence](MIPC.md) links to the message inventory and field tables.
 - [Indication review](indication-review.html) and [CSV](indication-review.csv) cover 209 indications. References to archived experiments identify sources outside this checkout.
@@ -75,6 +79,8 @@ For a fresh comparison, select **Any modem**, open **Decode and compare saved pr
 - Feature IDs start at zero, least significant bit first. A matching reply length cannot identify a build. Check the source firmware before decoding.
 
 ### Maintenance
+
+[GitHub Pages](../.github/workflows/modem-directory-pages.yml) publishes the directory from `main`. It copies the HTML as `index.html`, plus `sbp.js` and the listed public data files. Update the workflow’s file list when adding a script. Keep local captures and saved profile comparisons out of the public files.
 
 [records-05.js](data/records-05.js) contains the P35 metadata. [records-06.js](data/records-06.js) contains the P44 firmware tables in index order. [records-08.js](data/records-08.js) contains the archived E5 P39 tables. [sbp.js](sbp.js) joins the inventories and links.
 

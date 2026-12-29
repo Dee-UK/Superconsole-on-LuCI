@@ -1,0 +1,69 @@
+name: Publish Modem Directory
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Modem Directory/Modem Directory.html'
+      - 'Modem Directory/sbp.js'
+      - 'Modem Directory/data/records-*.js'
+      - '.github/workflows/modem-directory-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: modem-directory-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Stage public browser files
+        working-directory: Modem Directory
+        shell: bash
+        run: |
+          # Only reviewed public tables belong here. Never include local profile snapshots.
+          mkdir -p ../_site/data
+          cp 'Modem Directory.html' ../_site/index.html
+          cp sbp.js ../_site/
+          cp data/records-{01,02,03,04,05,06,08}.js ../_site/data/
+          cd ../_site
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class Scripts(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  if tag == 'script' and 'src' in dict(attrs):
+                      sources.add(dict(attrs)['src'])
+
+          sources = set()
+          Scripts().feed(Path('index.html').read_text(encoding='utf-8'))
+          staged = {str(p) for p in Path('.').rglob('*.js')}
+          if sources != staged:
+              raise SystemExit(f"Check the public script list: {sources ^ staged}")
+          PY
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy directory
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
