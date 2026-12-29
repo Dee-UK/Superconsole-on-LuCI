@@ -11,7 +11,7 @@ LUCI_DEPENDS:=
 LUCI_EXTRA_DEPENDS:=luci-base (>=0), superconsole-core (>=0.2.0), superconsole-core-api-v1 (>=0), superconsole-exploration-api-v1 (>=0), superconsole-connection-details-v1 (>=0)
 LUCI_PKGARCH:=all
 PKG_VERSION:=0.6.3
-PKG_RELEASE:=25
+PKG_RELEASE:=26
 PKG_LICENSE:=LicenseRef-SuperConsole-Private
 PKG_MAINTAINER:=SuperConsole programme
 

@@ -267,6 +267,19 @@ case "$1:$#" in
 		printf '%s\n' "$R" | grep -Eqx 'OK|ERROR|\+CM[ES] ERROR.*' || { echo "no final result" >&2; exit 1; }
 		printf '%s\n' "$R" | head -c 15000
 		;;
+	endc-check:2)
+		case "$2" in
+			read) C='AT+ESBP=7,"SBP_ENDC_BC_CHECK_LTE_CA_REPORTED"' ;;
+			enable) C='AT+ESBP=5,"SBP_ENDC_BC_CHECK_LTE_CA_REPORTED",1' ;;
+			disable) C='AT+ESBP=5,"SBP_ENDC_BC_CHECK_LTE_CA_REPORTED",0' ;;
+			status) C='AT+CFUN?' ;;
+			flight) C='AT+CFUN=4' ;;
+			resume) C='AT+CFUN=1' ;;
+			*) exit 64 ;;
+		esac
+		at "$C" 5 || exit 1
+		printf '%s\n' "$R"
+		;;
 	wl-state:1)
 		at 'AT+ESBP?' 2 || exit 1
 		S=$(printf '%s\n' "$R" | sed -n 's/^+ESBP: *0, *\([0-9][0-9]*\),.*/\1/p' | head -n1)

@@ -169,7 +169,7 @@ func capabilities() map[string]any {
 	ca := map[string]any{"state": "supported"}
 	worker, _ := os.ReadFile("/usr/libexec/superconsole/radio-job")
 	if strings.Contains(string(worker), mtkendc.Kind+"=") {
-		ca["kinds"] = []string{"opota", mtkendc.Capability, mtkendc.FallbackCapability}
+		ca["kinds"] = []string{"opota", mtkendc.Capability, mtkendc.FallbackCapability, mtkendc.LTECheckCapability}
 		ca["write"] = "classified"
 	}
 	ok := map[string]any{"state": "supported"}

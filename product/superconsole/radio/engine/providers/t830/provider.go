@@ -14,6 +14,7 @@ import (
 	v2 "modemctl/contract"
 	v3 "modemctl/contract/v3"
 	"modemctl/mtkphy"
+	"modemctl/providers/mtkendc"
 )
 
 const Provider = "mediatek-t830"
@@ -84,7 +85,7 @@ func capabilities(sim *simControl, changes, console bool) any {
 		}
 		features["scan"] = feature{State: "supported", Kinds: kinds}
 		wlReadback := true
-		features["caWhitelist"] = feature{State: "supported", Readback: &wlReadback, Write: "classified"}
+		features["caWhitelist"] = feature{Kinds: []string{"opota", mtkendc.LTECheckCapability}, State: "supported", Readback: &wlReadback, Write: "classified"}
 	}
 	// SMS (sms.go) uses the same trusted adapter: its fixed sms-* operations.
 	if changes {

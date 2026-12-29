@@ -11,9 +11,9 @@ import (
 const rows = "b3AA-b7A-n78AA-n78A;b3A-b7AA-b32A-n78AA"
 
 type radio struct {
-	flag, fallback, list, mode string
-	writes                     []string
-	ignore, lost               bool
+	flag, fallback, list, mode, check string
+	writes                            []string
+	ignore, lost                      bool
 }
 
 func (r *radio) send(cmd string) (string, error) {
@@ -21,12 +21,17 @@ func (r *radio) send(cmd string) (string, error) {
 	switch cmd {
 	case FlagRead:
 		body = "+ESBP: " + r.flag
+	case LTECheckRead:
+		body = "+ESBP: " + r.check
 	case FallbackRead:
 		body = "+ESBP: " + r.fallback
 	case ListRead:
 		body = "+ECACOMB: \"\r\n" + r.list + "\r\n\""
 	case "AT+CFUN?":
 		body = "+CFUN: " + r.mode
+	case LTECheckSet + "0", LTECheckSet + "1":
+		r.writes = append(r.writes, cmd)
+		r.check = cmd[len(cmd)-1:]
 	case flagSet + "1", flagSet + "0", fallbackSet + "1", fallbackSet + "0":
 		r.writes = append(r.writes, cmd)
 		if !r.ignore {
@@ -49,13 +54,13 @@ func TestReads(t *testing.T) {
 	r := radio{flag: "1", fallback: "0", list: rows}
 	x := Exchange(r.send)
 	got, err := x.Read()
-	if err != nil || !got.Enabled || got.Fallback == nil || *got.Fallback || got.Entries == nil || *got.Entries != 2 || len(got.Revision) != 64 || len(r.writes) > 0 {
+	if err != nil || got.Enabled == nil || !*got.Enabled || got.Fallback == nil || *got.Fallback || got.Entries == nil || *got.Entries != 2 || len(got.Revision) != 64 || len(r.writes) > 0 {
 		t.Fatal(got, err)
 	}
 	r.fallback = "unknown"
 	r.list = "reset"
 	got, err = x.Read()
-	if err != nil || !got.Enabled || got.Entries != nil || got.Fallback != nil {
+	if err != nil || got.Enabled == nil || !*got.Enabled || got.Entries != nil || got.Fallback != nil {
 		t.Fatal(got, err)
 	}
 	for _, raw := range []string{"ERROR", "+ESBP: 0", "+ESBP: 0,1\r\nOK", "+ESBP: 1\r\n+ESBP: 0\r\nOK", "+ESBP: 0\r\nERROR\r\nOK"} {
@@ -193,5 +198,38 @@ func TestSwitch(t *testing.T) {
 				t.Fatal(got, r.writes, cycles)
 			}
 		})
+	}
+}
+
+func TestLTEReportingCheck(t *testing.T) {
+	for _, tc := range []struct {
+		initial, gate string
+		want, stale   bool
+		result        string
+		count         int
+	}{
+		{"1", "1", false, false, contract.ResultVerified, 1},
+		{"0", "?", true, false, contract.ResultVerified, 1},
+		{"0", "1", false, false, contract.ResultVerified, 0},
+		{"?", "1", false, false, contract.ResultFailed, 0},
+		{"1", "1", false, true, contract.ResultFailed, 0},
+	} {
+		r := radio{mode: "1", flag: tc.gate, check: tc.initial, list: "unavailable"}
+		x := Exchange(r.send)
+		s, err := x.Read()
+		if err != nil || s.Entries != nil {
+			t.Fatal(s, err)
+		}
+		if tc.stale {
+			r.check = "0"
+		}
+		cycles := 0
+		got := x.apply(map[string]any{"lte_check": tc.want, "revision": s.Revision}, func() contract.Outcome { cycles++; return contract.Outcome{Result: contract.ResultVerified} })
+		if got.Result != tc.result || cycles != tc.count || len(r.writes) != tc.count {
+			t.Fatal(tc, got, r.writes)
+		}
+		if tc.count == 1 && r.writes[0] != `AT+ESBP=5,"SBP_ENDC_BC_CHECK_LTE_CA_REPORTED",`+map[bool]string{true: "1", false: "0"}[tc.want] {
+			t.Fatal(r.writes)
+		}
 	}
 }

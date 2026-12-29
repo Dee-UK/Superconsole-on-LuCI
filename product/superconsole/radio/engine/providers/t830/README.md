@@ -169,7 +169,10 @@ profile's OP-OTA package (`MTK_OPOTA_SBPID_<n>.mcfopota` under the island's
 - `get_whitelist`: the adapter's `wl-state` (active profile, flag, CA switch, running
   list from `AT+ECACOMB=0,0`) and `wl-read` (installed package and the kept stock copy);
   `applied` means the flag is on and the running list equals the installed package.
-- `plan_whitelist`: grammar, optional expansion and size check (`mtkca`), no modem access.
+- `plan_whitelist` validates packages offline. The explicit `endc_enforcement` query
+  instead reads the named LTE CA reporting check through the typed adapter.
+  The UI offers the switch only after a valid read. The confirmed `wl_endc` job
+  changes this flag alone, restarts the radio and verifies the readback.
 - Jobs: `wl_build` builds a package on the stock package's header for the active
   profile and saves it under `/etc/superconsole/t830/whitelist/packages`;
   `wl_clear_build` saves the stock package itself (on the T830 a one-byte clear list);
